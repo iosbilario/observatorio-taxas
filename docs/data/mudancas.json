@@ -1,6 +1,27 @@
 {
   "coletas": [
     {
+      "base": "40258f7b343028d6c161e5e7f2bb544c95a1ee82",
+      "commit": null,
+      "gerado_em": "2026-11-29T01:33:26-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "28/11/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "29/11/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "0ff77c6c1114d2dc582f5550113dc9e05847c754",
       "commit": "43ed06576d6e624034baf20f35082de6e14872be",
       "gerado_em": "2026-11-27T21:50:03-03:00",
