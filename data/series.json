@@ -28,37 +28,37 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "26/11/2026",
+    "data_referencia": "27/11/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4348,
-    "ultima_mudanca": "26/11/2026",
-    "valor_atual": "0.1691"
+    "pontos": 4349,
+    "ultima_mudanca": "27/11/2026",
+    "valor_atual": "0.1445"
   },
   {
     "codigo": 25,
-    "data_referencia": "26/11/2026",
+    "data_referencia": "27/11/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-    "pontos": 4002,
-    "ultima_mudanca": "26/11/2026",
-    "valor_atual": "0.6699"
+    "pontos": 4003,
+    "ultima_mudanca": "27/11/2026",
+    "valor_atual": "0.6452"
   },
   {
     "codigo": 195,
-    "data_referencia": "26/11/2026",
+    "data_referencia": "27/11/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4002,
-    "ultima_mudanca": "26/11/2026",
-    "valor_atual": "0.6699"
+    "pontos": 4003,
+    "ultima_mudanca": "27/11/2026",
+    "valor_atual": "0.6452"
   },
   {
     "codigo": 4389,
-    "data_referencia": "26/11/2026",
+    "data_referencia": "27/11/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 2985,
+    "pontos": 2986,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -69,7 +69,7 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
-    "valor_atual": "0.87"
+    "valor_atual": "0.92"
   },
   {
     "codigo": 256,
@@ -136,30 +136,30 @@
   },
   {
     "codigo": 1,
-    "data_referencia": "27/11/2026",
+    "data_referencia": "30/11/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - venda",
-    "pontos": 2986,
-    "ultima_mudanca": "27/11/2026",
-    "valor_atual": "5.5430"
+    "pontos": 2987,
+    "ultima_mudanca": "30/11/2026",
+    "valor_atual": "5.5501"
   },
   {
     "codigo": 10813,
-    "data_referencia": "27/11/2026",
+    "data_referencia": "30/11/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - compra",
-    "pontos": 2986,
-    "ultima_mudanca": "27/11/2026",
-    "valor_atual": "5.5424"
+    "pontos": 2987,
+    "ultima_mudanca": "30/11/2026",
+    "valor_atual": "5.5495"
   },
   {
     "codigo": 21619,
-    "data_referencia": "27/11/2026",
+    "data_referencia": "30/11/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio EUR/BRL - venda",
-    "pontos": 2984,
-    "ultima_mudanca": "27/11/2026",
-    "valor_atual": "6.0646000"
+    "pontos": 2985,
+    "ultima_mudanca": "30/11/2026",
+    "valor_atual": "6.0391000"
   },
   {
     "codigo": 24363,
@@ -208,20 +208,20 @@
   },
   {
     "codigo": 13621,
-    "data_referencia": "26/11/2026",
+    "data_referencia": "27/11/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-    "pontos": 2985,
-    "ultima_mudanca": "26/11/2026",
-    "valor_atual": "362498"
+    "pontos": 2986,
+    "ultima_mudanca": "27/11/2026",
+    "valor_atual": "362303"
   },
   {
     "codigo": 4513,
-    "data_referencia": "01/09/2026",
+    "data_referencia": "01/10/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Dívida líquida do setor público (% do PIB)",
-    "pontos": 141,
-    "ultima_mudanca": "01/09/2026",
-    "valor_atual": "70.00"
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "69.70"
   }
 ]

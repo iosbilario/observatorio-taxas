@@ -1397,3 +1397,19 @@
     ↳ Câmbio USD/BRL - venda: caiu de 5,7446 para 5,543.
 [2026-11-27 16:54:11 +0000] Câmbio EUR/BRL - venda: 6.3041000 -> 6.0646000
     ↳ Câmbio EUR/BRL - venda: caiu de 6,3041 para 6,0646.
+[2026-11-30 17:44:39 +0000] TR - Taxa Referencial (%): 0.1691 -> 0.1445
+    ↳ TR - Taxa Referencial (%): caiu de 0,1691 para 0,1445.
+[2026-11-30 17:44:39 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6699 -> 0.6452
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6699 para 0,6452.
+[2026-11-30 17:44:39 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6699 -> 0.6452
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6699 para 0,6452.
+[2026-11-30 17:44:39 +0000] Câmbio USD/BRL - venda: 5.5430 -> 5.5501
+    ↳ Câmbio USD/BRL - venda: subiu de 5,543 para 5,5501.
+[2026-11-30 17:44:39 +0000] Câmbio USD/BRL - compra: 5.5424 -> 5.5495
+    ↳ Câmbio USD/BRL - compra: subiu de 5,5424 para 5,5495.
+[2026-11-30 17:44:39 +0000] Câmbio EUR/BRL - venda: 6.0646000 -> 6.0391000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0646 para 6,0391.
+[2026-11-30 17:44:39 +0000] Reservas internacionais - conceito caixa (US$ milhões): 362498 -> 362303
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 362498 para 362303.
+[2026-11-30 17:44:39 +0000] Dívida líquida do setor público (% do PIB): 70.00 -> 69.70
+    ↳ Dívida líquida do setor público (% do PIB): caiu de 70 para 69,7.
