@@ -66,7 +66,7 @@ footer a{color:var(--papel-70)}
 @media(max-width:640px){textarea.cc{min-height:7.6em}.pix{grid-template-columns:1fr}.pix-acoes{order:-1}.pix-qr{max-width:260px;margin:0 auto}}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="../nav.css?v=eb59306490" />
+  <link rel="stylesheet" href="../nav.css?v=5c775ecec0" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=25c56aab61" />
   <script src="../tema.js?v=02cb43da0a"></script>
@@ -79,6 +79,7 @@ footer a{color:var(--papel-70)}
   <link rel="manifest" href="../site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
   <!-- icones:end -->
+  <script src="../nav.js?v=4e1f9f9dc1" defer></script>
 </head>
 <body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <!-- nav:start -->
@@ -86,7 +87,8 @@ footer a{color:var(--papel-70)}
 <header class="nav-site">
   <div class="nav-caixa">
     <a class="nav-marca" href="../index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observatório de Taxas</a>
-    <nav class="nav-itens" aria-label="Navegação principal">
+    <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
+    <nav class="nav-itens" id="nav-principal" aria-label="Navegação principal">
       <a href="../index.html" data-nav="painel">Painel</a>
       <a href="../rebobinar.html" data-nav="rebobinador">Rebobinador</a>
       <a href="../var.html" data-nav="var" title="VAR da Economia">Conferir uma afirmação</a>

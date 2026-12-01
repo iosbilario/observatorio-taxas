@@ -115,35 +115,99 @@ body.tema-radar {
   outline-offset: 3px;
 }
 
-/* Até 480px: sem hambúrguer e sem JS. Os itens rolam na horizontal e um
-   fade na borda direita avisa que há mais coisa. */
-@media (max-width: 480px) {
-  .nav-caixa { gap: .7rem; padding: 0 1rem; }
+/* -------------------------------------------------------------------------
+   Header compacto, abaixo de 1240px.
+   Marca, os 6 links, GitHub e tema só cabem lado a lado a partir de ~1220px
+   (medido com as fontes do site; "Conferir uma afirmação" é o item longo).
+   Abaixo disso os links descem para uma segunda linha, inteira e quebrável:
+   nenhum link fica atrás dos controles nem fora da tela. Com JavaScript
+   (docs/nav.js) essa linha fica recolhida atrás do botão "Menu".
+   O mesmo valor está em docs/nav.js (matchMedia).
+   ------------------------------------------------------------------------- */
+.nav-menu { display: none; }
 
+@media (max-width: 1239px) {
+  /* Grade, não flex-wrap: com flex-wrap os controles desciam para baixo da
+     marca em vez de a marca encolher. Linha 1: marca (coluna flexível, pode
+     quebrar o nome em duas linhas) + GitHub + tema + Menu. Linha 2: links. */
+  .nav-caixa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    column-gap: .6rem;
+    row-gap: 0;
+    height: auto;
+    min-height: var(--altura-nav);
+  }
+  .nav-marca { grid-column: 1; grid-row: 1; min-width: 0; white-space: normal; line-height: 1.25; padding: .5rem 0; }
+  .nav-github { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .nav-site .nav-tema { grid-column: 3; grid-row: 1; margin-left: 0; }
+  .nav-site .nav-menu:not([hidden]) { grid-column: 4; grid-row: 1; }
+  .nav-itens {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: .2rem 1.2rem;
+    padding: 0 0 .75rem;
+  }
+  .nav-itens a { padding: .45rem 0; }
+
+  .nav-site .nav-menu:not([hidden]) {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: 34px;
+    margin: 0;
+    padding: 0 .7rem;
+    border: 1px solid var(--nav-linha);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--nav-texto-ativo);
+    font: inherit;
+    font-size: .74rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+  }
+  .nav-site .nav-menu:hover { border-color: var(--nav-texto); }
+  .nav-menu:focus-visible { outline: 2px solid var(--nav-texto-ativo); outline-offset: 2px; }
+  html[data-theme] .nav-menu:focus-visible { outline-color: var(--primary); }
+  .nav-menu .nav-menu-fechar { display: none; }
+  .nav-aberto .nav-menu .nav-menu-fechar { display: inline; }
+  .nav-aberto .nav-menu .nav-menu-abrir { display: none; }
+
+  /* Com JS: recolhido até abrir; aberto, uma coluna com alvos de toque de 44px. */
+  .nav-js .nav-itens { display: none; }
+  .nav-js.nav-aberto .nav-itens {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: .2rem 0 .6rem;
+    border-top: 1px solid var(--nav-linha);
+  }
+  .nav-js.nav-aberto .nav-itens a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    font-size: .82rem;
+    white-space: normal;
+    border-bottom: 1px solid var(--nav-linha);
+  }
+  .nav-js.nav-aberto .nav-itens a:last-child { border-bottom: 0; }
+  .nav-js.nav-aberto .nav-itens a[aria-current="page"] { border-bottom-color: var(--nav-linha); box-shadow: inset 3px 0 0 currentColor; padding-left: .7rem; }
+}
+
+/* Até 480px: marca menor e quebrável (o nome inteiro continua), controles mais justos. */
+@media (max-width: 480px) {
+  .nav-caixa { column-gap: .45rem; padding: 0 1rem; }
   .nav-marca { font-size: .66rem; letter-spacing: .1em; gap: .4rem; }
   .nav-marca-logo { width: 18px; height: 18px; }
-
-  .nav-itens {
-    flex: 1 1 auto;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    gap: 1rem;
-    padding-right: 1.4rem;
-  }
-  .nav-itens::-webkit-scrollbar { display: none; }
-
-  .nav-caixa::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 1px;
-    bottom: 1px;
-    width: 2rem;
-    background: linear-gradient(90deg, transparent, var(--nav-fundo));
-    pointer-events: none;
-  }
+}
+@media (max-width: 400px) {
+  .nav-menu-rotulo { display: none; }
+  .nav-site .nav-menu:not([hidden]) { width: 34px; padding: 0; justify-content: center; }
 }
 
 /* -------------------------------------------------------------------------
