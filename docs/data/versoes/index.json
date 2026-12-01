@@ -10,13 +10,13 @@
    "codigo": 1178,
    "nome": "Selic efetiva (anualizada)",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 118
+   "versoes": 119
   },
   {
    "codigo": 4390,
    "nome": "Selic acumulada no mês",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 118
+   "versoes": 119
   },
   {
    "codigo": 226,
@@ -52,7 +52,7 @@
    "codigo": 256,
    "nome": "TJLP",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 433,
