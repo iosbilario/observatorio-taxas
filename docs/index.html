@@ -203,7 +203,8 @@ h1,h2,h3{color:var(--ink-1);margin:0}
 .confianca a{color:inherit}
 
 /* ============ Grade principal: perguntas + lateral ============ */
-.principal{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(1.6rem,4vw,3rem);align-items:start;padding:clamp(2rem,5vw,3.4rem) 0 1rem}
+/* Só o padding vertical: o lateral é o do .wrap (o shorthand anterior zerava as margens). */
+.principal{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(1.6rem,4vw,3rem);align-items:start;padding-top:clamp(2rem,5vw,3.4rem);padding-bottom:1rem}
 @media(max-width:940px){.principal{grid-template-columns:1fr}}
 .respostas{border-top:1px solid var(--line)}
 .resp{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.2rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line)}
@@ -243,8 +244,8 @@ section.bloco{padding:clamp(2rem,5vw,3rem) 0;border-top:1px solid var(--line)}
 .bloco-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.5rem 1rem;margin:0 0 1.2rem}
 .bloco h2.tit{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.015em}
 .bloco .sub{color:var(--ink-3);max-width:62ch;margin:.4rem 0 0}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
-@media(max-width:800px){.duas{grid-template-columns:1fr}}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
+@media(max-width:800px){.duas{grid-template-columns:minmax(0,1fr)}}
 
 /* ============ Próximas divulgações (scripts/build_calendario.py) ============ */
 .cal-lista{list-style:none;margin:.6rem 0 0;padding:0;border-top:1px solid var(--line)}
@@ -267,7 +268,7 @@ section.bloco{padding:clamp(2rem,5vw,3rem) 0;border-top:1px solid var(--line)}
 .cat-painel-cab button::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--ink-3)}
 .cat-painel-cab button[aria-expanded="true"]::after{content:"−"}
 .cat-painel-cab button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.cat-linhas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cat-linhas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);container:catlinhas/inline-size}
 a.cat-linha{display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(8.5rem,13rem) 10.5rem;gap:.4rem 1rem;align-items:center;padding:.6rem .4rem;border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none}
 a.cat-linha:hover{background:var(--surface)}
 a.cat-linha:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
@@ -293,7 +294,10 @@ a.cat-linha:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 .cat.sanfona .cat-nav{display:none}
 .cat.sanfona .cat-painel{margin:0;border-bottom:1px solid var(--line)}
 .cat.sanfona .cat-painel-cab{margin:0}
-@media(max-width:759px){
+/* A linha de 4 colunas precisa de ~560px (112px + 8.5rem + 10.5rem fixos + nome).
+   Decide pela largura da LISTA, não da janela: com as abas (>=760px de janela)
+   o painel ao lado dos temas pode ter só ~400px. */
+@container catlinhas (max-width:559px){
   a.cat-linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nome valor" "spark var"}
   .cat-spark{max-width:100%}
   .cat-valor{white-space:normal}
@@ -321,7 +325,7 @@ a.rj-card:hover{border-color:var(--primary)}
 .rj-modes button{font-family:var(--font-body);font-size:.88rem;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
 .rj-modes button.active{color:var(--on-primary);background:var(--primary);border-color:var(--primary);font-weight:600}
 .rj-calc label,.carta label{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .3rem}
-.rj-calc .row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.rj-calc .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .rj-calc .row[hidden]{display:none}
 .rj-calc .row+.row{margin-top:.7rem}
 .rj-calc input,.rj-calc select,.carta input,.carta textarea{width:100%;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink-1);padding:.6rem .7rem;font:inherit;font-size:1rem}
@@ -375,11 +379,11 @@ pre.snip{background:var(--surface-2);border:1px solid var(--line);border-radius:
 .redacoes-lista li{padding:.45rem 0;border-top:1px solid var(--line);color:var(--ink-3)}
 .redacoes-lista li:last-child{border-bottom:1px solid var(--line)}
 .redacoes-lista a{font-weight:600}
-.redacoes .mail{font-weight:600;font-family:var(--font-mono)}
+.redacoes .mail{font-weight:600;font-family:var(--font-mono);overflow-wrap:anywhere}
 .carta{margin:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:1.2rem 1.3rem 1.3rem}
 .carta-sel{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-ink);margin:0 0 1rem}
-.carta-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.8rem}
-@media(max-width:520px){.carta-row{grid-template-columns:1fr}}
+.carta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-bottom:.8rem}
+@media(max-width:520px){.carta-row{grid-template-columns:minmax(0,1fr)}}
 .carta textarea{resize:vertical;margin-bottom:.9rem;line-height:1.5}
 .carta button{width:100%;font-family:var(--font-body);font-weight:700;font-size:.98rem;color:var(--on-primary);background:var(--primary);border:0;border-radius:var(--radius-md);padding:.75rem 1rem;cursor:pointer}
 .carta button:hover{filter:brightness(1.06)}
@@ -394,7 +398,7 @@ footer a{color:var(--ink-2)}
   .titulo .w,.subtitulo{animation:none;transform:none;opacity:1}
 }
   </style>
-  <link rel="stylesheet" href="nav.css?v=eb59306490" />
+  <link rel="stylesheet" href="nav.css?v=5c775ecec0" />
   <link rel="stylesheet" href="tema.css?v=25c56aab61" />
   <script src="tema.js?v=02cb43da0a"></script>
   <script src="estrelas.js?v=b002890fba" defer></script>
@@ -406,6 +410,7 @@ footer a{color:var(--ink-2)}
   <link rel="manifest" href="site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
   <!-- icones:end -->
+  <script src="nav.js?v=4e1f9f9dc1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -414,7 +419,8 @@ footer a{color:var(--ink-2)}
 <header class="nav-site">
   <div class="nav-caixa">
     <a class="nav-marca" href="index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observatório de Taxas</a>
-    <nav class="nav-itens" aria-label="Navegação principal">
+    <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
+    <nav class="nav-itens" id="nav-principal" aria-label="Navegação principal">
       <a href="index.html" data-nav="painel" aria-current="page">Painel</a>
       <a href="rebobinar.html" data-nav="rebobinador">Rebobinador</a>
       <a href="var.html" data-nav="var" title="VAR da Economia">Conferir uma afirmação</a>
