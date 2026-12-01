@@ -1,6 +1,35 @@
 {
   "coletas": [
     {
+      "base": "c49a69d5a1ad067be7416b31c98f92ea35d0662c",
+      "commit": null,
+      "gerado_em": "2026-12-01T05:05:17-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "30/11/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 256,
+          "data": "01/12/2026",
+          "nome": "TJLP - Taxa de Juros de Longo Prazo (% a.a.)",
+          "valor": "9.29"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.92",
+          "codigo": 4390,
+          "data": "01/11/2026",
+          "depois": "0.97",
+          "nome": "Selic - acumulada no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "ef931cc151d24b96dea62352c08664764a5acf15",
       "commit": "c49a69d5a1ad067be7416b31c98f92ea35d0662c",
       "gerado_em": "2026-11-30T14:44:52-03:00",
