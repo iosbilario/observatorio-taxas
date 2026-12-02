@@ -1413,3 +1413,23 @@
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 362498 para 362303.
 [2026-11-30 17:44:39 +0000] Dívida líquida do setor público (% do PIB): 70.00 -> 69.70
     ↳ Dívida líquida do setor público (% do PIB): caiu de 70 para 69,7.
+[2026-12-02 09:43:41 +0000] Selic - acumulada no mês (%): 0.97 -> 0.05
+    ↳ Selic - acumulada no mês (%): caiu de 0,97 para 0,05.
+[2026-12-02 09:43:41 +0000] TR - Taxa Referencial (%): 0.1445 -> 0.1117
+    ↳ TR - Taxa Referencial (%): caiu de 0,1445 para 0,1117.
+[2026-12-02 09:43:41 +0000] TR - Taxa Referencial (%): 0.1117 -> 0.1438
+    ↳ TR - Taxa Referencial (%): subiu de 0,1117 para 0,1438.
+[2026-12-02 09:43:41 +0000] TR - Taxa Referencial (%): 0.1438 -> 0.1690
+    ↳ TR - Taxa Referencial (%): subiu de 0,1438 para 0,169.
+[2026-12-02 09:43:41 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6452 -> 0.6123
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6452 para 0,6123.
+[2026-12-02 09:43:41 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6452 -> 0.6123
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6452 para 0,6123.
+[2026-12-02 09:43:41 +0000] Câmbio USD/BRL - venda: 5.5501 -> 5.5686
+    ↳ Câmbio USD/BRL - venda: subiu de 5,5501 para 5,5686.
+[2026-12-02 09:43:41 +0000] Câmbio USD/BRL - compra: 5.5495 -> 5.5680
+    ↳ Câmbio USD/BRL - compra: subiu de 5,5495 para 5,568.
+[2026-12-02 09:43:41 +0000] Câmbio EUR/BRL - venda: 6.0391000 -> 6.0553000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,0391 para 6,0553.
+[2026-12-02 09:43:41 +0000] Reservas internacionais - conceito caixa (US$ milhões): 362303 -> 359797
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 362303 para 359797.

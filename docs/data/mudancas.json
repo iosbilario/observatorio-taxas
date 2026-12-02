@@ -1,6 +1,95 @@
 {
   "coletas": [
     {
+      "base": "ff40ce83e06139ee40d16b3f99c30136c77eae9f",
+      "commit": null,
+      "gerado_em": "2026-12-02T06:43:55-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "01/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "nome": "Selic - acumulada no mês (%)",
+          "valor": "0.05"
+        },
+        {
+          "codigo": 226,
+          "data": "28/11/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1117"
+        },
+        {
+          "codigo": 226,
+          "data": "29/11/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1438"
+        },
+        {
+          "codigo": 226,
+          "data": "30/11/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1690"
+        },
+        {
+          "codigo": 25,
+          "data": "28/11/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6123"
+        },
+        {
+          "codigo": 195,
+          "data": "28/11/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6123"
+        },
+        {
+          "codigo": 4389,
+          "data": "30/11/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 1,
+          "data": "01/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.5686"
+        },
+        {
+          "codigo": 10813,
+          "data": "01/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.5680"
+        },
+        {
+          "codigo": 21619,
+          "data": "01/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.0553000"
+        },
+        {
+          "codigo": 13621,
+          "data": "30/11/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "359797"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.92",
+          "codigo": 4391,
+          "data": "01/11/2026",
+          "depois": "0.97",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "c49a69d5a1ad067be7416b31c98f92ea35d0662c",
       "commit": "ff40ce83e06139ee40d16b3f99c30136c77eae9f",
       "gerado_em": "2026-12-01T05:05:17-03:00",
