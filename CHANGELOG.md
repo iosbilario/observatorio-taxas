@@ -1433,3 +1433,27 @@
     ↳ Câmbio EUR/BRL - venda: subiu de 6,0391 para 6,0553.
 [2026-12-02 09:43:41 +0000] Reservas internacionais - conceito caixa (US$ milhões): 362303 -> 359797
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 362303 para 359797.
+[2026-12-03 14:05:37 +0000] TR - Taxa Referencial (%): 0.1690 -> 0.1705
+    ↳ TR - Taxa Referencial (%): subiu de 0,169 para 0,1705.
+[2026-12-03 14:05:37 +0000] TR - Taxa Referencial (%): 0.1690 -> 0.1705
+    ↳ TR - Taxa Referencial (%): subiu de 0,169 para 0,1705.
+[2026-12-03 14:05:37 +0000] TR - Taxa Referencial (%): 0.1705 -> 0.1688
+    ↳ TR - Taxa Referencial (%): caiu de 0,1705 para 0,1688.
+[2026-12-03 14:05:37 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6123 -> 0.6714
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6123 para 0,6714.
+[2026-12-03 14:05:37 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6714 -> 0.6696
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6714 para 0,6696.
+[2026-12-03 14:05:37 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6123 -> 0.6714
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6123 para 0,6714.
+[2026-12-03 14:05:37 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6714 -> 0.6696
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6714 para 0,6696.
+[2026-12-03 14:05:37 +0000] CDI - acumulado no mês (%): 0.97 -> 0.10
+    ↳ CDI - acumulado no mês (%): caiu de 0,97 para 0,1.
+[2026-12-03 14:05:37 +0000] Câmbio USD/BRL - compra: 5.5680 -> 5.5906
+    ↳ Câmbio USD/BRL - compra: subiu de 5,568 para 5,5906.
+[2026-12-03 14:05:37 +0000] Câmbio EUR/BRL - venda: 6.0553000 -> 6.0698000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,0553 para 6,0698.
+[2026-12-03 14:05:37 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359797 -> 359063
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359797 para 359063.
+[2026-12-03 14:05:37 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359063 -> 357567
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359063 para 357567.
