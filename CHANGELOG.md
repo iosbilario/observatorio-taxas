@@ -1457,3 +1457,11 @@
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359797 para 359063.
 [2026-12-03 14:05:37 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359063 -> 357567
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359063 para 357567.
+[2026-12-04 09:22:44 +0000] Câmbio USD/BRL - venda: 5.5686 -> 5.5912
+    ↳ Câmbio USD/BRL - venda: subiu de 5,5686 para 5,5912.
+[2026-12-04 09:22:44 +0000] Câmbio USD/BRL - venda: 5.5912 -> 5.6065
+    ↳ Câmbio USD/BRL - venda: subiu de 5,5912 para 5,6065.
+[2026-12-04 09:22:44 +0000] Câmbio USD/BRL - compra: 5.5906 -> 5.6059
+    ↳ Câmbio USD/BRL - compra: subiu de 5,5906 para 5,6059.
+[2026-12-04 09:22:44 +0000] Câmbio EUR/BRL - venda: 6.0698000 -> 6.0696000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0698 para 6,0696.

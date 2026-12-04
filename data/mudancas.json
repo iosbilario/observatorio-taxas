@@ -1,6 +1,60 @@
 {
   "coletas": [
     {
+      "base": "7f696af24d7c3843539777e9c2adfceafe12980d",
+      "commit": null,
+      "gerado_em": "2026-12-04T06:22:57-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "03/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 1,
+          "data": "02/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.5912"
+        },
+        {
+          "codigo": 1,
+          "data": "03/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.6065"
+        },
+        {
+          "codigo": 10813,
+          "data": "03/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6059"
+        },
+        {
+          "codigo": 21619,
+          "data": "03/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.0696000"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.10",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "0.15",
+          "nome": "Selic - acumulada no mês (%)"
+        },
+        {
+          "antes": "0.1705",
+          "codigo": 226,
+          "data": "01/12/2026",
+          "depois": "0.1687",
+          "nome": "TR - Taxa Referencial (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "ebc0726c6527f31506df52bd2a226a5d2aeeb15d",
       "commit": "7f696af24d7c3843539777e9c2adfceafe12980d",
       "gerado_em": "2026-12-03T11:05:52-03:00",
