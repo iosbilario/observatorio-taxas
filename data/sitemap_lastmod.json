@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "5fc46de0793b68e1",
+  "hash": "910c5b0736c05f88",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
@@ -216,31 +216,31 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/guias/": {
-  "hash": "a2478e2b63e89e0a",
+  "hash": "5fef7240c63be896",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
-  "hash": "921148549be84141",
+  "hash": "d47e5631da66bd31",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/correcao-monetaria/": {
-  "hash": "0d02d22a1efb152c",
+  "hash": "ede3bf690a3c89d0",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "4343ba759f9335bf",
+  "hash": "69dbc2c773147f57",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
-  "hash": "92e98de6dcc7a6b1",
+  "hash": "6ffb145964d2e269",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/reajuste-de-aluguel/": {
-  "hash": "d376e1da720b49a1",
+  "hash": "c7cd159ce913416f",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/guias/selic/": {
-  "hash": "eb2e2565936ecaeb",
+  "hash": "93a20e2c270c6773",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/historico/": {
@@ -248,16 +248,16 @@
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "58c2c04f94e68426",
+  "hash": "21ec8368ec648d10",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "8fb8dd2bd5f3248e",
-  "lastmod": "2026-12-03"
+  "hash": "656a4ec9a36dc208",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi/": {
-  "hash": "e1f40f6b0a626586",
-  "lastmod": "2026-12-03"
+  "hash": "940349d5b834ce52",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/desemprego/": {
   "hash": "5a1a9b25e2d5a0c3",
@@ -268,15 +268,15 @@
   "lastmod": "2026-11-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "54736dc465c14a9d",
+  "hash": "97aa9269186c9392",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "68624e546c5f4717",
+  "hash": "57d05478e5c89c18",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "f2c2688edd2fcc5f",
+  "hash": "4e4f086e0f6fa63f",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ibc-br/": {
@@ -320,16 +320,16 @@
   "lastmod": "2026-11-29"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/": {
-  "hash": "33084b734e816239",
-  "lastmod": "2026-12-03"
+  "hash": "d8a66088a711614d",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca/": {
-  "hash": "e8808d0bed57da67",
-  "lastmod": "2026-12-03"
+  "hash": "f3aa007f0fece500",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "2a1fb4c11e962c69",
-  "lastmod": "2026-12-03"
+  "hash": "aa0ccf8c80a71ccb",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
   "hash": "73389916dbd4a390",
@@ -348,7 +348,7 @@
   "lastmod": "2026-12-01"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
-  "hash": "cd459d62c11fcf24",
+  "hash": "d89f7fa377317c39",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
@@ -356,7 +356,7 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "1a2b4deaeccac204",
+  "hash": "ec40c56272eac382",
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
@@ -2480,8 +2480,8 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/simulador-cdi/": {
-  "hash": "b78677fbe2fc6e30",
-  "lastmod": "2026-12-03"
+  "hash": "fab1ef9f01dde012",
+  "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/sobre/": {
   "hash": "05111bf0470aa972",

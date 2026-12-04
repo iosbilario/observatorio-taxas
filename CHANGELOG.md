@@ -1465,3 +1465,17 @@
     ↳ Câmbio USD/BRL - compra: subiu de 5,5906 para 5,6059.
 [2026-12-04 09:22:44 +0000] Câmbio EUR/BRL - venda: 6.0698000 -> 6.0696000
     ↳ Câmbio EUR/BRL - venda: caiu de 6,0698 para 6,0696.
+[2026-12-04 20:03:33 +0000] TR - Taxa Referencial (%): 0.1688 -> 0.1388
+    ↳ TR - Taxa Referencial (%): caiu de 0,1688 para 0,1388.
+[2026-12-04 20:03:33 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6696 -> 0.6395
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6696 para 0,6395.
+[2026-12-04 20:03:33 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6696 -> 0.6395
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6696 para 0,6395.
+[2026-12-04 20:03:33 +0000] Câmbio USD/BRL - venda: 5.6065 -> 5.6934
+    ↳ Câmbio USD/BRL - venda: subiu de 5,6065 para 5,6934.
+[2026-12-04 20:03:33 +0000] Câmbio USD/BRL - compra: 5.6059 -> 5.6928
+    ↳ Câmbio USD/BRL - compra: subiu de 5,6059 para 5,6928.
+[2026-12-04 20:03:33 +0000] Câmbio EUR/BRL - venda: 6.0696000 -> 6.1728000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,0696 para 6,1728.
+[2026-12-04 20:03:33 +0000] Reservas internacionais - conceito caixa (US$ milhões): 357567 -> 357938
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 357567 para 357938.
