@@ -1,6 +1,59 @@
 {
   "coletas": [
     {
+      "base": "f2488a8e31dc33bed682d4b028da8fba31eb994c",
+      "commit": null,
+      "gerado_em": "2026-12-05T20:36:33-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "30/11/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "01/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "02/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "03/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "04/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "05/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.1705",
+          "codigo": 226,
+          "data": "01/12/2026",
+          "depois": "0.1687",
+          "nome": "TR - Taxa Referencial (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "9f1a65bede0c612c6fc5ee94d9aef7465757a376",
       "commit": "5041ae146e228b68f4d54096aae5cfd1d7eddb22",
       "gerado_em": "2026-12-05T02:09:16-03:00",
