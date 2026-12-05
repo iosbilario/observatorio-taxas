@@ -6,7 +6,15 @@
     <description>Leitura de cada nova competência dos indicadores acompanhados, com a conta e a versão dos dados.</description>
     <language>pt-BR</language>
     <atom:link href="https://observatoriodetaxas.tec.br/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 28 Nov 2026 14:44:16 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 05:09:44 GMT</lastBuildDate>
+    <item>
+      <title>Dólar PTAX na semana de 30/11 a 04/12/2026: R$ 5,6934, +2,71% na semana</title>
+      <link>https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/</link>
+      <guid isPermaLink="true">https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/</guid>
+      <pubDate>Sat, 05 Dec 2026 05:09:44 GMT</pubDate>
+      <category>Dólar PTAX (venda)</category>
+      <description>Período: semana de 30/11 a 04/12/2026. Na cotação de 04/12/2026, a PTAX de venda ficou em R$ 5,6934, +R$ 0,0869 (+1,55%) em relação à observação anterior, de 03/12/2026 (R$ 5,6065). Na semana de 30/11 a 04/12/2026, o dólar subiu: a última cotação, de sexta-feira 04/12/2026, foi R$ 5,6934, +R$ 0,1504 (+2,71%) contra a última da semana anterior, de sexta-feira 27/11/2026 (R$ 5,5430). Fonte: Banco Central do Brasil, via SGS 1 do Banco Central. Versão dos dados: 5041ae1.</description>
+    </item>
     <item>
       <title>Dólar PTAX na semana de 23/11 a 27/11/2026: R$ 5,5430, −5,87% na semana</title>
       <link>https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W48/</link>

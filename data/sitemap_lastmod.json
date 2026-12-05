@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "7b3a53625a2532f7",
+  "hash": "cbfb0f206dc1f590",
   "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
@@ -8,7 +8,7 @@
   "lastmod": "2026-11-13"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "5981907380c0eaa3",
+  "hash": "76e9578dbeed128e",
   "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -196,8 +196,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
-  "hash": "1a800773edc18000",
-  "lastmod": "2026-11-28"
+  "hash": "5f97adb21b651d80",
+  "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/cdi/2026-10/": {
   "hash": "adcc11ad863a8f27",
@@ -210,6 +210,10 @@
  "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W48/": {
   "hash": "b74d581d925615ba",
   "lastmod": "2026-11-28"
+ },
+ "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/": {
+  "hash": "343acf8d184a6c42",
+  "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/ipca/2026-10/": {
   "hash": "25d3d367d1391799",
@@ -244,8 +248,8 @@
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/historico/": {
-  "hash": "4ced4eed9977aa5d",
-  "lastmod": "2026-12-04"
+  "hash": "b95f7c6326bfe356",
+  "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
   "hash": "338449210f93bb24",
@@ -272,8 +276,8 @@
   "lastmod": "2026-12-04"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "57d05478e5c89c18",
-  "lastmod": "2026-12-04"
+  "hash": "fa5fa61e6e046748",
+  "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
   "hash": "4e4f086e0f6fa63f",
@@ -356,7 +360,7 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "0041e0a133943d66",
+  "hash": "0cc5f9dc9ca9e9c8",
   "lastmod": "2026-12-05"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {

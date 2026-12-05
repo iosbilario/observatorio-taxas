@@ -1,0 +1,22 @@
+﻿Observatório de Taxas;Dólar PTAX na semana de 30/11 a 04/12/2026: R$ 5,6934, +2,71% na semana
+Série;"Dólar PTAX (venda), produzido por Banco Central do Brasil; SGS 1"
+Recorte;semana de 30/11 a 04/12/2026
+Transformação;"variação em reais = cotação − cotação de comparação; em percentual = cotação ÷ cotação de comparação − 1"
+Unidade;R$ por dólar (PTAX de venda)
+Versão dos dados;5041ae146e228b68f4d54096aae5cfd1d7eddb22
+Regra;leitura-ptax-semanal-v1
+Registrado em;2026-12-05T05:09:44Z
+Citar (link permanente);https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/
+Acompanhar (visão atualizada);https://observatoriodetaxas.tec.br/indicadores/dolar/#leitura
+
+Dia;Semana;PTAX de venda (R$)
+segunda-feira 23/11/2026;anterior;5,9708
+terça-feira 24/11/2026;anterior;5,8573
+quarta-feira 25/11/2026;anterior;5,8825
+quinta-feira 26/11/2026;anterior;5,7446
+sexta-feira 27/11/2026;anterior;5,5430
+segunda-feira 30/11/2026;encerrada;5,5501
+terça-feira 01/12/2026;encerrada;5,5686
+quarta-feira 02/12/2026;encerrada;5,5912
+quinta-feira 03/12/2026;encerrada;5,6065
+sexta-feira 04/12/2026;encerrada;5,6934
