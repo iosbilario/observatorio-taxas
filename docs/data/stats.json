@@ -9,7 +9,7 @@
     ],
     "navegadores": [
       {
-        "acessos": 722,
+        "acessos": 737,
         "nome": "Chrome"
       },
       {
@@ -27,23 +27,23 @@
     ],
     "origens": [
       {
-        "acessos": 247,
+        "acessos": 251,
         "nome": "observatoriodetaxas.tec.br"
       },
       {
-        "acessos": 219,
+        "acessos": 223,
         "nome": "chatgpt.com"
       },
       {
-        "acessos": 155,
+        "acessos": 158,
         "nome": "Acesso direto ou sem origem"
       },
       {
-        "acessos": 111,
+        "acessos": 113,
         "nome": "Google"
       },
       {
-        "acessos": 101,
+        "acessos": 103,
         "nome": "Bing"
       },
       {
@@ -69,16 +69,20 @@
     ],
     "paises": [
       {
-        "acessos": 766,
+        "acessos": 777,
         "nome": "Brasil"
       },
       {
-        "acessos": 83,
+        "acessos": 85,
         "nome": "Estados Unidos"
       },
       {
         "acessos": 4,
         "nome": "Reino Unido"
+      },
+      {
+        "acessos": 3,
+        "nome": "Portugal"
       },
       {
         "acessos": 2,
@@ -103,15 +107,11 @@
       {
         "acessos": 1,
         "nome": "Áustria"
-      },
-      {
-        "acessos": 1,
-        "nome": "Colômbia"
       }
     ],
     "sistemas": [
       {
-        "acessos": 424,
+        "acessos": 430,
         "nome": "Windows"
       },
       {
@@ -123,11 +123,11 @@
         "nome": "iOS"
       },
       {
-        "acessos": 85,
+        "acessos": 92,
         "nome": "Android"
       },
       {
-        "acessos": 69,
+        "acessos": 71,
         "nome": "Linux"
       },
       {
@@ -137,7 +137,7 @@
     ],
     "telas": [
       {
-        "acessos": 204,
+        "acessos": 211,
         "nome": "Celular"
       },
       {
@@ -145,11 +145,11 @@
         "nome": "Tablet"
       },
       {
-        "acessos": 645,
+        "acessos": 649,
         "nome": "Computador"
       },
       {
-        "acessos": 12,
+        "acessos": 16,
         "nome": "Computador (tela grande)"
       },
       {
@@ -167,25 +167,25 @@
             "chave": "indicadores/cdi",
             "rotulo": "Visitantes da página do CDI",
             "tipo": "pagina",
-            "visitantes": 78
+            "visitantes": 81
           },
           {
             "chave": "cta-simulador-cdi",
             "rotulo": "Clicaram em “Simule quanto R$ 1.000 rende”",
             "tipo": "evento",
-            "visitantes": 14
+            "visitantes": 16
           },
           {
             "chave": "simulador-cdi",
             "rotulo": "Visitantes do simulador",
             "tipo": "pagina",
-            "visitantes": 19
+            "visitantes": 21
           },
           {
             "chave": "resultado-simulador-cdi",
             "rotulo": "Viram o resultado inicial (sem mexer)",
             "tipo": "evento",
-            "visitantes": 19
+            "visitantes": 21
           },
           {
             "chave": "calculo-simulador-cdi",
@@ -215,13 +215,13 @@
             "chave": "reajuste/igpm-",
             "rotulo": "Visitantes das páginas de reajuste pelo IGP-M",
             "tipo": "prefixo",
-            "visitantes": 16
+            "visitantes": 17
           },
           {
             "chave": "calculo-reajuste-igpm",
             "rotulo": "Calcularam um reajuste pelo IGP-M",
             "tipo": "evento",
-            "visitantes": 2
+            "visitantes": 3
           }
         ],
         "id": "igpm",
@@ -231,8 +231,8 @@
     "completo": true,
     "desde": "2026-11-27"
   },
-  "gerado_em": "2026-12-05T02:09:27-03:00",
-  "gerado_em_fmt": "05/12/2026 às 02:09",
+  "gerado_em": "2026-12-05T11:53:40-03:00",
+  "gerado_em_fmt": "05/12/2026 às 11:53",
   "grupos": {
     "Admin": {
       "acessos": 0,
@@ -252,10 +252,10 @@
       "sub": {}
     },
     "Reajuste": {
-      "acessos": 230,
+      "acessos": 231,
       "sub": {
         "IGP-DI": 9,
-        "IGP-M": 56,
+        "IGP-M": 57,
         "INPC": 14,
         "IPCA": 63
       }
@@ -265,15 +265,15 @@
     0.58,
     0.35,
     0.19,
-    0.19,
+    0.23,
     0.13,
-    0.26,
-    0.45,
+    0.39,
+    0.48,
     0.35,
-    1.42,
-    1.23,
-    2.03,
+    1.45,
+    1.29,
     2.06,
+    2.23,
     1.81,
     1.9,
     2.48,
@@ -289,18 +289,18 @@
   ],
   "origens_30d": {
     "completo": true,
-    "denominador": 873,
+    "denominador": 888,
     "externas": [
       {
-        "acessos": 219,
+        "acessos": 223,
         "nome": "chatgpt.com"
       },
       {
-        "acessos": 111,
+        "acessos": 113,
         "nome": "Google"
       },
       {
-        "acessos": 101,
+        "acessos": 103,
         "nome": "Bing"
       },
       {
@@ -334,18 +334,18 @@
     ],
     "outros_externos": 2,
     "totais": {
-      "direto": 155,
-      "externo": 471,
-      "interno": 247
+      "direto": 158,
+      "externo": 479,
+      "interno": 251
     }
   },
   "secoes_30d": [
     {
-      "acessos": 387,
+      "acessos": 392,
       "secao": "Indicadores"
     },
     {
-      "acessos": 109,
+      "acessos": 110,
       "secao": "Reajuste"
     },
     {
@@ -353,7 +353,7 @@
       "secao": "Home"
     },
     {
-      "acessos": 29,
+      "acessos": 31,
       "secao": "Simulador de CDI"
     },
     {
@@ -365,7 +365,7 @@
       "secao": "Institucional"
     },
     {
-      "acessos": 20,
+      "acessos": 22,
       "secao": "Calendário"
     },
     {
@@ -535,7 +535,7 @@
       "data": "2026-12-04"
     },
     {
-      "acessos": 7,
+      "acessos": 22,
       "data": "2026-12-05"
     }
   ],
@@ -548,7 +548,7 @@
       "path": "/"
     },
     {
-      "count": 186,
+      "count": 189,
       "event": false,
       "path": "/indicadores/cdi"
     },
@@ -563,7 +563,7 @@
       "path": "/rebobinar.html"
     },
     {
-      "count": 39,
+      "count": 40,
       "event": false,
       "path": "/indicadores"
     },
@@ -578,7 +578,7 @@
       "path": "/indicadores/dolar"
     },
     {
-      "count": 29,
+      "count": 31,
       "event": false,
       "path": "/simulador-cdi"
     },
@@ -608,7 +608,7 @@
       "path": "/indicadores/tr"
     },
     {
-      "count": 14,
+      "count": 15,
       "event": false,
       "path": "/indicadores/poupanca"
     },
@@ -620,7 +620,7 @@
   ],
   "top_paginas_30d": [
     {
-      "count": 186,
+      "count": 189,
       "event": false,
       "path": "/indicadores/cdi"
     },
@@ -635,7 +635,7 @@
       "path": "/reajuste"
     },
     {
-      "count": 39,
+      "count": 40,
       "event": false,
       "path": "/indicadores"
     },
@@ -645,7 +645,7 @@
       "path": "/indicadores/dolar"
     },
     {
-      "count": 29,
+      "count": 31,
       "event": false,
       "path": "/simulador-cdi"
     },
@@ -672,17 +672,17 @@
     {
       "count": 15,
       "event": false,
+      "path": "/indicadores/poupanca"
+    },
+    {
+      "count": 15,
+      "event": false,
       "path": "/correcao"
     },
     {
       "count": 15,
       "event": false,
       "path": "/var.html"
-    },
-    {
-      "count": 14,
-      "event": false,
-      "path": "/indicadores/poupanca"
     },
     {
       "count": 13,
@@ -692,63 +692,27 @@
     {
       "count": 11,
       "event": false,
-      "path": "/comparador"
+      "path": "/calendario/ipca-2026-11"
     }
   ],
   "totais": {
     "30d_anteriores": {
-      "visitantes": 117
+      "visitantes": 116
     },
     "all_time": {
-      "acessos": 1175,
-      "visitantes": 1293
+      "acessos": 1185,
+      "visitantes": 1308
     },
     "ultimos_30d": {
-      "acessos": 790,
-      "visitantes": 873
+      "acessos": 800,
+      "visitantes": 888
     }
   },
   "ultima_hora": {
     "acessos": 1,
-    "hora": "2026-12-05T01:00"
+    "hora": "2026-12-05T10:00"
   },
   "ultimas_48h": [
-    {
-      "acessos": 1,
-      "hora": "2026-12-03T02:00"
-    },
-    {
-      "acessos": 0,
-      "hora": "2026-12-03T03:00"
-    },
-    {
-      "acessos": 0,
-      "hora": "2026-12-03T04:00"
-    },
-    {
-      "acessos": 1,
-      "hora": "2026-12-03T05:00"
-    },
-    {
-      "acessos": 1,
-      "hora": "2026-12-03T06:00"
-    },
-    {
-      "acessos": 1,
-      "hora": "2026-12-03T07:00"
-    },
-    {
-      "acessos": 2,
-      "hora": "2026-12-03T08:00"
-    },
-    {
-      "acessos": 5,
-      "hora": "2026-12-03T09:00"
-    },
-    {
-      "acessos": 1,
-      "hora": "2026-12-03T10:00"
-    },
     {
       "acessos": 11,
       "hora": "2026-12-03T11:00"
@@ -904,6 +868,42 @@
     {
       "acessos": 1,
       "hora": "2026-12-05T01:00"
+    },
+    {
+      "acessos": 0,
+      "hora": "2026-12-05T02:00"
+    },
+    {
+      "acessos": 1,
+      "hora": "2026-12-05T03:00"
+    },
+    {
+      "acessos": 0,
+      "hora": "2026-12-05T04:00"
+    },
+    {
+      "acessos": 4,
+      "hora": "2026-12-05T05:00"
+    },
+    {
+      "acessos": 1,
+      "hora": "2026-12-05T06:00"
+    },
+    {
+      "acessos": 0,
+      "hora": "2026-12-05T07:00"
+    },
+    {
+      "acessos": 1,
+      "hora": "2026-12-05T08:00"
+    },
+    {
+      "acessos": 2,
+      "hora": "2026-12-05T09:00"
+    },
+    {
+      "acessos": 1,
+      "hora": "2026-12-05T10:00"
     }
   ]
 }
