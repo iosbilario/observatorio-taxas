@@ -1,10 +1,10 @@
 [
   {
     "codigo": 432,
-    "data_referencia": "05/12/2026",
+    "data_referencia": "07/12/2026",
     "grupo": "Juros",
     "nome": "Meta Selic (% a.a.)",
-    "pontos": 4357,
+    "pontos": 4359,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.75"
   },
