@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "63674077e54a81cf",
+  "hash": "3e2f1ba2b7015cd5",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
@@ -180,8 +180,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/correcao/igpdi/": {
-  "hash": "7c00ae8a2394c9ee",
-  "lastmod": "2026-11-26"
+  "hash": "23f17904ed41c7f0",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/correcao/igpm/": {
   "hash": "b0efb0e08fbc4be2",
@@ -220,8 +220,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/guias/": {
-  "hash": "5fef7240c63be896",
-  "lastmod": "2026-12-04"
+  "hash": "071008f3f0692a93",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
   "hash": "343baacbabc62bc1",
@@ -232,11 +232,11 @@
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "3dac4f857d3abb70",
+  "hash": "ae1b2298c7d09d8f",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
-  "hash": "e1a4fe99e8a3bdcb",
+  "hash": "7b0b81f6c1dca4f3",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/guias/reajuste-de-aluguel/": {
@@ -252,16 +252,16 @@
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "2f87c4f6a2dcda47",
+  "hash": "300c4c8460ffa4d7",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "656a4ec9a36dc208",
-  "lastmod": "2026-12-04"
+  "hash": "b371ddca544f07e2",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi/": {
-  "hash": "940349d5b834ce52",
-  "lastmod": "2026-12-04"
+  "hash": "7a8f8e3ea15fe651",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/desemprego/": {
   "hash": "5a1a9b25e2d5a0c3",
@@ -272,24 +272,24 @@
   "lastmod": "2026-11-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "97aa9269186c9392",
-  "lastmod": "2026-12-04"
+  "hash": "35c874c64bb73050",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "fa5fa61e6e046748",
-  "lastmod": "2026-12-05"
+  "hash": "c14bc95c534514f8",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "4e4f086e0f6fa63f",
-  "lastmod": "2026-12-04"
+  "hash": "c22905643008c3ff",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ibc-br/": {
   "hash": "3ab13f17a51827fa",
   "lastmod": "2026-11-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/igp-di/": {
-  "hash": "cac95ab84030e5e6",
-  "lastmod": "2026-11-26"
+  "hash": "e05a80f5c4ab952b",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/igp-m/": {
   "hash": "67dc80b5ef9206c8",
@@ -324,16 +324,16 @@
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/": {
-  "hash": "d8a66088a711614d",
-  "lastmod": "2026-12-04"
+  "hash": "ae69313979555467",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca/": {
-  "hash": "f3aa007f0fece500",
-  "lastmod": "2026-12-04"
+  "hash": "20fae7b7806807a9",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "aa0ccf8c80a71ccb",
-  "lastmod": "2026-12-04"
+  "hash": "8d8f5d7c90308493",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
   "hash": "73389916dbd4a390",
@@ -352,7 +352,7 @@
   "lastmod": "2026-12-01"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
-  "hash": "d952f502397442f1",
+  "hash": "04d6013b26cf77f4",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
@@ -360,7 +360,7 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "c2fdbba4fc2ea168",
+  "hash": "b729df290e399fca",
   "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
@@ -368,12 +368,12 @@
   "lastmod": "2026-11-13"
  },
  "https://observatoriodetaxas.tec.br/reajuste/": {
-  "hash": "2ecc7d944e541c08",
-  "lastmod": "2026-11-27"
+  "hash": "c4f13a31438b66fa",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/evolucao/": {
-  "hash": "a0683e5b44be6ca1",
-  "lastmod": "2026-11-27"
+  "hash": "a4dc530e6b461d38",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-abril-2016/": {
   "hash": "896ba2f805604ef5",
@@ -772,44 +772,48 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2016/": {
-  "hash": "2bbf69276c5f1a68",
-  "lastmod": "2026-11-26"
+  "hash": "7aae2c7d8d06f8ed",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2017/": {
-  "hash": "a6d9b2227f7a2882",
-  "lastmod": "2026-11-26"
+  "hash": "d11ec3a1c35c065e",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2018/": {
-  "hash": "0e1fa13450a24459",
-  "lastmod": "2026-11-26"
+  "hash": "978c3344d3d94b75",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2019/": {
-  "hash": "d80b3f9584c324bb",
-  "lastmod": "2026-11-26"
+  "hash": "ff963aa90ee21823",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2020/": {
-  "hash": "1dbffc6441502140",
-  "lastmod": "2026-11-26"
+  "hash": "97308947046fed9a",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2021/": {
-  "hash": "69d82a5902c1fd95",
-  "lastmod": "2026-11-26"
+  "hash": "39910be19574128d",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2022/": {
-  "hash": "0c91b4f2095321b2",
-  "lastmod": "2026-11-26"
+  "hash": "b1be4beec1b92863",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2023/": {
-  "hash": "36d0c47516aebb2d",
-  "lastmod": "2026-11-26"
+  "hash": "bac616085f09338d",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2024/": {
-  "hash": "66555053f99f2b9b",
-  "lastmod": "2026-11-26"
+  "hash": "5881a2f45f60d168",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2025/": {
-  "hash": "b8db285f39bedd2f",
-  "lastmod": "2026-11-26"
+  "hash": "db3b7aa24af172ed",
+  "lastmod": "2026-12-07"
+ },
+ "https://observatoriodetaxas.tec.br/reajuste/igpdi-novembro-2026/": {
+  "hash": "1015b0ba34d1b46d",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-outubro-2016/": {
   "hash": "09ff3d029d2944a3",
@@ -852,8 +856,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-outubro-2026/": {
-  "hash": "5cdd1d6a73217261",
-  "lastmod": "2026-11-26"
+  "hash": "bdea4b49816aaf1f",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpdi-setembro-2016/": {
   "hash": "f8d620ee3f67dac3",
@@ -1336,8 +1340,8 @@
   "lastmod": "2026-11-27"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpm-novembro-2026/": {
-  "hash": "0aa86ede920066fe",
-  "lastmod": "2026-11-27"
+  "hash": "73ca485633b672a7",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/reajuste/igpm-outubro-2016/": {
   "hash": "e07bed1e91da6b91",
@@ -2484,8 +2488,8 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/simulador-cdi/": {
-  "hash": "fab1ef9f01dde012",
-  "lastmod": "2026-12-04"
+  "hash": "e80500a39e260167",
+  "lastmod": "2026-12-07"
  },
  "https://observatoriodetaxas.tec.br/sobre/": {
   "hash": "05111bf0470aa972",

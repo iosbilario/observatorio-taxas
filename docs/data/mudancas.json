@@ -1,6 +1,84 @@
 {
   "coletas": [
     {
+      "base": "822e29b6a6ae2e540ed4f64753d4a150ad3e3eab",
+      "commit": null,
+      "gerado_em": "2026-12-07T14:51:38-03:00",
+      "novas": [
+        {
+          "codigo": 226,
+          "data": "04/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1098"
+        },
+        {
+          "codigo": 25,
+          "data": "04/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6103"
+        },
+        {
+          "codigo": 195,
+          "data": "04/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6103"
+        },
+        {
+          "codigo": 4389,
+          "data": "04/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 190,
+          "data": "01/11/2026",
+          "nome": "IGP-DI - variação mensal (%)",
+          "valor": "1.70"
+        },
+        {
+          "codigo": 1,
+          "data": "07/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.6706"
+        },
+        {
+          "codigo": 10813,
+          "data": "07/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6700"
+        },
+        {
+          "codigo": 21619,
+          "data": "07/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.1617000"
+        },
+        {
+          "codigo": 13621,
+          "data": "04/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "358464"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.1705",
+          "codigo": 226,
+          "data": "01/12/2026",
+          "depois": "0.1687",
+          "nome": "TR - Taxa Referencial (%)"
+        },
+        {
+          "antes": "0.15",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.20",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "25047179e6cdcfcda8f43f23739bf6f9ac2b8fb7",
       "commit": "822e29b6a6ae2e540ed4f64753d4a150ad3e3eab",
       "gerado_em": "2026-12-07T02:08:04-03:00",
