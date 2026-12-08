@@ -22,31 +22,31 @@
    "codigo": 226,
    "nome": "TR (Taxa Referencial)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 122
+   "versoes": 123
   },
   {
    "codigo": 25,
    "nome": "Poupança (depósitos até 03/05/2012)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 113
+   "versoes": 114
   },
   {
    "codigo": 195,
    "nome": "Rendimento da poupança",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 15
+   "versoes": 16
   },
   {
    "codigo": 4389,
    "nome": "CDI (taxa DI)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 15
+   "versoes": 16
   },
   {
    "codigo": 4391,
    "nome": "CDI acumulado no mês",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 15
+   "versoes": 16
   },
   {
    "codigo": 256,
@@ -94,19 +94,19 @@
    "codigo": 1,
    "nome": "Dólar",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 124
+   "versoes": 125
   },
   {
    "codigo": 10813,
    "nome": "Dólar (compra)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 123
+   "versoes": 124
   },
   {
    "codigo": 21619,
    "nome": "Euro",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 123
+   "versoes": 124
   },
   {
    "codigo": 24363,
@@ -142,7 +142,7 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 15
+   "versoes": 16
   },
   {
    "codigo": 4513,
