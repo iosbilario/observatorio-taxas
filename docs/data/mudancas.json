@@ -1,6 +1,77 @@
 {
   "coletas": [
     {
+      "base": "1c19ac3a0d63438efe866dadb8e6b867a1bcc578",
+      "commit": null,
+      "gerado_em": "2026-12-09T16:39:23-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "08/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 432,
+          "data": "09/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 226,
+          "data": "08/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1690"
+        },
+        {
+          "codigo": 25,
+          "data": "08/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6698"
+        },
+        {
+          "codigo": 195,
+          "data": "08/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6698"
+        },
+        {
+          "codigo": 1,
+          "data": "09/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.6853"
+        },
+        {
+          "codigo": 10813,
+          "data": "09/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6847"
+        },
+        {
+          "codigo": 21619,
+          "data": "09/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.1867000"
+        },
+        {
+          "codigo": 13621,
+          "data": "08/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "359067"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.25",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.31",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "43339164781e5e8fe4bae2c1bd9f3df172f8f787",
       "commit": "1c19ac3a0d63438efe866dadb8e6b867a1bcc578",
       "gerado_em": "2026-12-09T00:01:34-03:00",
