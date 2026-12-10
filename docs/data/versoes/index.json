@@ -4,19 +4,19 @@
    "codigo": 432,
    "nome": "Taxa Selic (meta)",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 35
+   "versoes": 36
   },
   {
    "codigo": 1178,
    "nome": "Selic efetiva (anualizada)",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 125
+   "versoes": 126
   },
   {
    "codigo": 4390,
    "nome": "Selic acumulada no mês",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 125
+   "versoes": 126
   },
   {
    "codigo": 226,
@@ -40,7 +40,7 @@
    "codigo": 4389,
    "nome": "CDI (taxa DI)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 16
+   "versoes": 17
   },
   {
    "codigo": 4391,
@@ -142,7 +142,7 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 17
+   "versoes": 18
   },
   {
    "codigo": 4513,

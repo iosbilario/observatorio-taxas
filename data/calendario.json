@@ -705,7 +705,7 @@
    "decisao": null,
    "detectado_em": null,
    "divulgacao_oficial": null,
-   "estado": "previsto",
+   "estado": "aguardando",
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",

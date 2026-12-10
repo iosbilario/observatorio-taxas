@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "0d7aa471062f53c0",
+  "hash": "b93f76740e00a75c",
   "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
@@ -8,7 +8,7 @@
   "lastmod": "2026-11-13"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "cfe6dd0959f082ac",
+  "hash": "b4fdf053a6cd4ab7",
   "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -40,8 +40,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-8/": {
-  "hash": "57021a9f72b74297",
-  "lastmod": "2026-11-26"
+  "hash": "8956a4c3366e3816",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2027-1/": {
   "hash": "232da98a8ed1252f",
@@ -248,8 +248,8 @@
   "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/historico/": {
-  "hash": "3bba9a7b8a58042d",
-  "lastmod": "2026-12-09"
+  "hash": "eae525c904ca2cf3",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
   "hash": "1b54112fc7a22443",
@@ -320,7 +320,7 @@
   "lastmod": "2026-11-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/meta-selic/": {
-  "hash": "68edb2e2d27b6f37",
+  "hash": "1ad7ff990ab9cea8",
   "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/": {
@@ -360,7 +360,7 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "03170c17138680dd",
+  "hash": "c50ff78ba53bcbc7",
   "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
