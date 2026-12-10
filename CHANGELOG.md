@@ -1535,3 +1535,5 @@
     ↳ Câmbio EUR/BRL - venda: caiu de 6,2783 para 6,1867.
 [2026-12-09 19:39:04 +0000] Reservas internacionais - conceito caixa (US$ milhões): 358773 -> 359067
     ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 358773 para 359067.
+[2026-12-10 11:59:44 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359067 -> 359397
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 359067 para 359397.
