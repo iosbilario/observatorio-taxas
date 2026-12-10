@@ -239,7 +239,9 @@ class Publicado(unittest.TestCase):
             ficha = (DOCS / ficha_rel / "index.html").read_text(encoding="utf-8")
             self.assertTrue('id="leitura"' in ficha and p["url"] in ficha, p["id"])
         capa = (DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="divulgacoes/ipca/', capa)
+        # A capa lista as divulgações mais recentes (o tipo muda a cada coleta).
+        recente = max(pubs, key=lambda p: (p["registrado_em"], p["competencia"], p["revisao"], p["id"]))
+        self.assertIn(f'href="{recente["url"].removeprefix(D.BASE_URL + "/")}"', capa)
         self.assertIn('href="feed.xml"', capa)
         sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://observatoriodetaxas.tec.br/divulgacoes/</loc>", sitemap)

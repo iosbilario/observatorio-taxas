@@ -93,8 +93,25 @@ class Classificar(unittest.TestCase):
     def test_ficha_mostra_as_mudancas_com_a_classificacao(self):
         html = (DOCS / "indicadores" / "cdi-acumulado-no-mes" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="mud-t">Mudanças recentes registradas', html)
-        self.assertRegex(html, r"<td>competência novembro de 2026</td><td>Atualização de período em andamento</td>"
-                               r"<td>0,76%</td><td>0,82%</td><td>26/11/2026 às 11:27</td>")
+        # A ficha mostra as últimas mudanças da série, que trocam a cada coleta.
+        # Confere a mais recente de mudancas.json, com a classificação do dia da coleta.
+        import json
+        from datetime import datetime
+        from build_indicadores import parse_date, valor
+        from tempo_series import classificar, referencia, rotulo_tipo
+        coletas = json.loads((ROOT / "data" / "mudancas.json").read_text(encoding="utf-8"))["coletas"]
+        itens = [(c["gerado_em"], t, r) for c in coletas
+                 for t, lista in (("revisao", c.get("revisoes", [])), ("nova", c.get("novas", [])))
+                 for r in lista if int(r.get("codigo", 0)) == 4391]
+        self.assertTrue(itens, "mudancas.json sem registro do CDI acumulado no mês")
+        quando, tipo, r = itens[0]
+        dt = parse_date(r["data"])
+        antes = valor(4391, float(r["antes"])) if tipo == "revisao" else "—"
+        depois = valor(4391, float(r["depois"] if tipo == "revisao" else r["valor"]))
+        dia = datetime.fromisoformat(quando).strftime("%d/%m/%Y às %H:%M")
+        linha = (f"<td>{referencia(4391, dt)}</td><td>{rotulo_tipo(classificar(tipo, 4391, r['data'], quando))}</td>"
+                 f"<td>{antes}</td><td>{depois}</td><td>{dia}</td>")
+        self.assertIn(linha, html)
 
     def test_registros_antigos_sem_tipo_continuam_legiveis(self):
         reg = {"revisao": 1, "leitura": {"titulo": "X"}, "revisa": {"alteracoes": [{"competencia": "2026-01",
