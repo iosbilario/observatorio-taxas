@@ -10,6 +10,7 @@ O Zenodo arquiva cada release publicada no GitHub e emite dois tipos de DOI:
 | DOI | Valor | Registro |
 | --- | --- | --- |
 | Conceito (todas as versões) | [10.5281/zenodo.24151062](https://doi.org/10.5281/zenodo.24151062) | sempre resolve para a versão mais recente |
+| Versão v1.11.0 | [10.5281/zenodo.25076309](https://doi.org/10.5281/zenodo.25076309) | [zenodo.org/records/25076309](https://zenodo.org/records/25076309) |
 | Versão v1.10.0 | [10.5281/zenodo.24593722](https://doi.org/10.5281/zenodo.24593722) | [zenodo.org/records/24593722](https://zenodo.org/records/24593722) |
 | Versão v1.9.0 | [10.5281/zenodo.24517515](https://doi.org/10.5281/zenodo.24517515) | [zenodo.org/records/24517515](https://zenodo.org/records/24517515) |
 | Versão v1.8.0 | [10.5281/zenodo.24208300](https://doi.org/10.5281/zenodo.24208300) | [zenodo.org/records/24208300](https://zenodo.org/records/24208300) |
@@ -30,6 +31,8 @@ O Zenodo arquiva cada release publicada no GitHub e emite dois tipos de DOI:
 | Registro da v1.9.0 | Conferido pela API (`/api/records/24517515`): título "Observatório de Taxas", versão v1.9.0, tipo Software, licença MIT, criador "Pereira, Leandro Borges", DOI conceito 10.5281/zenodo.24151062, um arquivo `iosbilario/observatorio-taxas-v1.9.0.zip` de 2.718.309 bytes |
 | Quinta release arquivada | v1.10.0 (contas refeitas na versão dos dados, divulgações e RSS, calendário, versão histórica, evolução do contrato), publicada no GitHub em 27/11/2026 no commit `4d7b7006` ([notas](RELEASE-v1.10.0.md)) |
 | Registro da v1.10.0 | Conferido pela API (`/api/records/24593722`): título "Observatório de Taxas", versão v1.10.0, tipo Software, licença MIT, criador "Pereira, Leandro Borges", DOI conceito 10.5281/zenodo.24151062, um arquivo `iosbilario/observatorio-taxas-v1.10.0.zip` de 3.180.360 bytes |
+| Sexta release arquivada | v1.11.0 (CSP por hashes em todas as páginas, Observatório de Acessos, medição do uso e cabeçalho responsivo), publicada no GitHub em 11/12/2026 no commit `78949622` ([notas](RELEASE-v1.11.0.md)) |
+| Registro da v1.11.0 | Conferido pela API (`/api/records/25076309`): título "Observatório de Taxas", versão v1.11.0, tipo Software, licença MIT, criador "Pereira, Leandro Borges", DOI conceito 10.5281/zenodo.24151062, um arquivo `iosbilario/observatorio-taxas-v1.11.0.zip` de 3.214.282 bytes |
 | Releases anteriores | v1.0.0 a v1.5.0, sem DOI (publicadas antes da integração) |
 
 A busca textual da API (`/api/records?q=...`) demorou a indexar o registro
