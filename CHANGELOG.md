@@ -1495,3 +1495,45 @@
     ↳ Câmbio EUR/BRL - venda: caiu de 6,1728 para 6,1617.
 [2026-12-07 17:51:14 +0000] Reservas internacionais - conceito caixa (US$ milhões): 357938 -> 358464
     ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 357938 para 358464.
+[2026-12-08 17:25:47 +0000] TR - Taxa Referencial (%): 0.1098 -> 0.1105
+    ↳ TR - Taxa Referencial (%): subiu de 0,1098 para 0,1105.
+[2026-12-08 17:25:47 +0000] TR - Taxa Referencial (%): 0.1105 -> 0.1426
+    ↳ TR - Taxa Referencial (%): subiu de 0,1105 para 0,1426.
+[2026-12-08 17:25:47 +0000] TR - Taxa Referencial (%): 0.1426 -> 0.1689
+    ↳ TR - Taxa Referencial (%): subiu de 0,1426 para 0,1689.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6103 -> 0.6111
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6103 para 0,6111.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6111 -> 0.6433
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6111 para 0,6433.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6433 -> 0.6697
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6433 para 0,6697.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6103 -> 0.6111
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6103 para 0,6111.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6111 -> 0.6433
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6111 para 0,6433.
+[2026-12-08 17:25:47 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6433 -> 0.6697
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6433 para 0,6697.
+[2026-12-08 17:25:47 +0000] Câmbio USD/BRL - venda: 5.6706 -> 5.7726
+    ↳ Câmbio USD/BRL - venda: subiu de 5,6706 para 5,7726.
+[2026-12-08 17:25:47 +0000] Câmbio USD/BRL - compra: 5.6700 -> 5.7720
+    ↳ Câmbio USD/BRL - compra: subiu de 5,67 para 5,772.
+[2026-12-08 17:25:47 +0000] Câmbio EUR/BRL - venda: 6.1617000 -> 6.2783000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,1617 para 6,2783.
+[2026-12-08 17:25:47 +0000] Reservas internacionais - conceito caixa (US$ milhões): 358464 -> 358773
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 358464 para 358773.
+[2026-12-09 19:39:04 +0000] TR - Taxa Referencial (%): 0.1689 -> 0.1690
+    ↳ TR - Taxa Referencial (%): subiu de 0,1689 para 0,169.
+[2026-12-09 19:39:04 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6697 -> 0.6698
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6697 para 0,6698.
+[2026-12-09 19:39:04 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6697 -> 0.6698
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6697 para 0,6698.
+[2026-12-09 19:39:04 +0000] Câmbio USD/BRL - venda: 5.7726 -> 5.6853
+    ↳ Câmbio USD/BRL - venda: caiu de 5,7726 para 5,6853.
+[2026-12-09 19:39:04 +0000] Câmbio USD/BRL - compra: 5.7720 -> 5.6847
+    ↳ Câmbio USD/BRL - compra: caiu de 5,772 para 5,6847.
+[2026-12-09 19:39:04 +0000] Câmbio EUR/BRL - venda: 6.2783000 -> 6.1867000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,2783 para 6,1867.
+[2026-12-09 19:39:04 +0000] Reservas internacionais - conceito caixa (US$ milhões): 358773 -> 359067
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 358773 para 359067.
+[2026-12-10 11:59:44 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359067 -> 359397
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 359067 para 359397.

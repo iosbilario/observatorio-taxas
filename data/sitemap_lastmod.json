@@ -1,15 +1,15 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "3e2f1ba2b7015cd5",
-  "lastmod": "2026-12-07"
+  "hash": "b93f76740e00a75c",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
   "hash": "36b7c8caf6249415",
   "lastmod": "2026-11-13"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "3cdb531dc41080c9",
-  "lastmod": "2026-12-07"
+  "hash": "b4fdf053a6cd4ab7",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
   "hash": "8f945bce8e12e77d",
@@ -40,8 +40,8 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-8/": {
-  "hash": "57021a9f72b74297",
-  "lastmod": "2026-11-26"
+  "hash": "8956a4c3366e3816",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2027-1/": {
   "hash": "232da98a8ed1252f",
@@ -76,100 +76,100 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-01/": {
-  "hash": "58f36330f63ec022",
-  "lastmod": "2026-12-07"
+  "hash": "50896cc0550bef41",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-02/": {
-  "hash": "55637203f134bc91",
-  "lastmod": "2026-12-07"
+  "hash": "3cf46fe34a3ee10e",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-03/": {
-  "hash": "2ac70e26456174c2",
-  "lastmod": "2026-12-07"
+  "hash": "51edecb091362a4a",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-04/": {
-  "hash": "a9e2aa27dec19f42",
-  "lastmod": "2026-12-07"
+  "hash": "ef3598bd8e12d2ca",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-05/": {
-  "hash": "6fed7b4522c3d18c",
-  "lastmod": "2026-12-07"
+  "hash": "a33752e10b0b47d6",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-06/": {
-  "hash": "e8112e028258ffea",
-  "lastmod": "2026-12-07"
+  "hash": "e9b129e0019335db",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-07/": {
-  "hash": "824fecc5aab236b6",
-  "lastmod": "2026-12-07"
+  "hash": "402e2987c90d29eb",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-08/": {
-  "hash": "ee5e6e037a7230e6",
-  "lastmod": "2026-12-07"
+  "hash": "0b30842abf8e90c8",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-09/": {
-  "hash": "9cb3d16dde168657",
-  "lastmod": "2026-12-07"
+  "hash": "b406a3c5de6a20a6",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-10/": {
-  "hash": "7eeb918e3adec61b",
-  "lastmod": "2026-12-07"
+  "hash": "2e016a4f94b06f8c",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-11/": {
-  "hash": "79d9c69b8de6eec9",
-  "lastmod": "2026-12-07"
+  "hash": "fc4306792db2e0b9",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca-2026-12/": {
-  "hash": "4c0f4956161ffc8a",
-  "lastmod": "2026-12-07"
+  "hash": "8e828eda038044fd",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-01/": {
-  "hash": "6d07a6981bb3d794",
-  "lastmod": "2026-12-07"
+  "hash": "069b1afcce834aba",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-02/": {
-  "hash": "74846256ed3e2bf3",
-  "lastmod": "2026-12-07"
+  "hash": "db2adc4590cb3d91",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-03/": {
-  "hash": "bcfc60d5f39061ce",
-  "lastmod": "2026-12-07"
+  "hash": "272624a7728cd167",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-04/": {
-  "hash": "409cf53438c2a684",
-  "lastmod": "2026-12-07"
+  "hash": "544119f1391a1150",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-05/": {
-  "hash": "a95cdbb9bf051ced",
-  "lastmod": "2026-12-07"
+  "hash": "9364557818551ded",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-06/": {
-  "hash": "857f235b15785c4f",
-  "lastmod": "2026-12-07"
+  "hash": "2799a7aaed43a5d0",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-07/": {
-  "hash": "e8db7308c56416ff",
-  "lastmod": "2026-12-07"
+  "hash": "ebb40719cbe9f928",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-08/": {
-  "hash": "df5017b0ed5a6860",
-  "lastmod": "2026-12-07"
+  "hash": "fff8473265bc450e",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-09/": {
-  "hash": "afb86e1f679192f8",
-  "lastmod": "2026-12-07"
+  "hash": "1fd08167cb52d087",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-10/": {
-  "hash": "d6d7b380c9f99676",
-  "lastmod": "2026-12-07"
+  "hash": "d0aeae9296031956",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-11/": {
-  "hash": "55480a58083e4ef2",
-  "lastmod": "2026-12-07"
+  "hash": "0a86074ed17aae77",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/": {
-  "hash": "ff1937cc0494a6db",
-  "lastmod": "2026-12-07"
+  "hash": "d8e30151b40ddbb5",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
   "hash": "fae83f29beca4307",
@@ -220,48 +220,48 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/guias/": {
-  "hash": "071008f3f0692a93",
-  "lastmod": "2026-12-07"
+  "hash": "45027ea2f5aaaec3",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
-  "hash": "343baacbabc62bc1",
-  "lastmod": "2026-12-07"
+  "hash": "0cc68263d1d04979",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/guias/correcao-monetaria/": {
-  "hash": "9a2aec8365c274cd",
-  "lastmod": "2026-12-07"
+  "hash": "1223d2dc563584d2",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "ae1b2298c7d09d8f",
-  "lastmod": "2026-12-07"
+  "hash": "1768e2e190f0fd96",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
-  "hash": "7b0b81f6c1dca4f3",
-  "lastmod": "2026-12-07"
+  "hash": "e99a7b987cf96b7d",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/guias/reajuste-de-aluguel/": {
-  "hash": "9c63e15fdc68c53a",
-  "lastmod": "2026-12-07"
+  "hash": "a9894a99049f18e2",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/guias/selic/": {
-  "hash": "85879d58803debca",
-  "lastmod": "2026-12-07"
+  "hash": "79febcd95c51f97d",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/historico/": {
-  "hash": "2427ebcb36d42a0c",
-  "lastmod": "2026-12-07"
+  "hash": "eae525c904ca2cf3",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "300c4c8460ffa4d7",
-  "lastmod": "2026-12-07"
+  "hash": "1b54112fc7a22443",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "b371ddca544f07e2",
-  "lastmod": "2026-12-07"
+  "hash": "279c36f7c41c4df9",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi/": {
-  "hash": "7a8f8e3ea15fe651",
-  "lastmod": "2026-12-07"
+  "hash": "7704fbb14d4af81b",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/desemprego/": {
   "hash": "5a1a9b25e2d5a0c3",
@@ -272,16 +272,16 @@
   "lastmod": "2026-11-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "35c874c64bb73050",
-  "lastmod": "2026-12-07"
+  "hash": "9306fabcabf19983",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "c14bc95c534514f8",
-  "lastmod": "2026-12-07"
+  "hash": "826e03e3ca7111fd",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "c22905643008c3ff",
-  "lastmod": "2026-12-07"
+  "hash": "3cf3a25cd46f1dbd",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ibc-br/": {
   "hash": "3ab13f17a51827fa",
@@ -308,60 +308,60 @@
   "lastmod": "2026-11-26"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "469b3748e53d0acc",
-  "lastmod": "2026-12-07"
+  "hash": "d69af8ee6bc092bc",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca/": {
-  "hash": "c65d828d6c8c3715",
-  "lastmod": "2026-12-07"
+  "hash": "0fdab4960471b804",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/": {
   "hash": "085bf873bc358a68",
   "lastmod": "2026-11-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/meta-selic/": {
-  "hash": "3b290015c528c066",
-  "lastmod": "2026-12-07"
+  "hash": "1ad7ff990ab9cea8",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/": {
-  "hash": "ae69313979555467",
-  "lastmod": "2026-12-07"
+  "hash": "01cd1ff147148859",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca/": {
-  "hash": "20fae7b7806807a9",
-  "lastmod": "2026-12-07"
+  "hash": "7716e721a79589c3",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "8d8f5d7c90308493",
-  "lastmod": "2026-12-07"
+  "hash": "9485f31012456002",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
   "hash": "73389916dbd4a390",
   "lastmod": "2026-11-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/": {
-  "hash": "c8601dbe1302efa4",
-  "lastmod": "2026-12-05"
+  "hash": "d21456c109ed094e",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/": {
-  "hash": "d27b7ccfc37e86ce",
-  "lastmod": "2026-12-05"
+  "hash": "3318372912c5cd44",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tjlp/": {
   "hash": "bf72a205a3431636",
   "lastmod": "2026-12-01"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
-  "hash": "04d6013b26cf77f4",
-  "lastmod": "2026-12-07"
+  "hash": "b225adaa40784a0b",
+  "lastmod": "2026-12-09"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
   "hash": "060ea9cf8fcb33d2",
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "0b82dee834de0697",
-  "lastmod": "2026-12-07"
+  "hash": "c50ff78ba53bcbc7",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
   "hash": "f4a21addde965a77",
@@ -2488,8 +2488,8 @@
   "lastmod": "2026-11-24"
  },
  "https://observatoriodetaxas.tec.br/simulador-cdi/": {
-  "hash": "e80500a39e260167",
-  "lastmod": "2026-12-07"
+  "hash": "583dd8162956d63b",
+  "lastmod": "2026-12-10"
  },
  "https://observatoriodetaxas.tec.br/sobre/": {
   "hash": "05111bf0470aa972",
