@@ -16,9 +16,9 @@
   <url><loc>https://observatoriodetaxas.tec.br/simulador-cdi/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/guias/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/mudancas/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/calendario/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://observatoriodetaxas.tec.br/historico/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/historico/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/reajuste/evolucao/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/reajuste/igpdi-abril-2016/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/reajuste/igpdi-abril-2017/</loc><lastmod>2026-11-26</lastmod></url>
@@ -624,8 +624,10 @@
   <url><loc>https://observatoriodetaxas.tec.br/calendario/ipca15-2026-11/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/cdi/2026-10/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/cdi/2026-11/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W47/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W48/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/ipca/2026-10/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/divulgacoes/ipca/2026-11/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

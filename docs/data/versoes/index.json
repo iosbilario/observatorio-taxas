@@ -4,49 +4,49 @@
    "codigo": 432,
    "nome": "Taxa Selic (meta)",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 36
+   "versoes": 37
   },
   {
    "codigo": 1178,
    "nome": "Selic efetiva (anualizada)",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 127
+   "versoes": 128
   },
   {
    "codigo": 4390,
    "nome": "Selic acumulada no mês",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 127
+   "versoes": 128
   },
   {
    "codigo": 226,
    "nome": "TR (Taxa Referencial)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 125
+   "versoes": 126
   },
   {
    "codigo": 25,
    "nome": "Poupança (depósitos até 03/05/2012)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 116
+   "versoes": 117
   },
   {
    "codigo": 195,
    "nome": "Rendimento da poupança",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 18
+   "versoes": 19
   },
   {
    "codigo": 4389,
    "nome": "CDI (taxa DI)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 18
+   "versoes": 19
   },
   {
    "codigo": 4391,
    "nome": "CDI acumulado no mês",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 18
+   "versoes": 19
   },
   {
    "codigo": 256,
@@ -58,19 +58,19 @@
    "codigo": 433,
    "nome": "IPCA (inflação oficial)",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 8
+   "versoes": 9
   },
   {
    "codigo": 13522,
    "nome": "IPCA acumulado em 12 meses",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 7
+   "versoes": 8
   },
   {
    "codigo": 188,
    "nome": "INPC",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 7
+   "versoes": 8
   },
   {
    "codigo": 189,
@@ -94,25 +94,25 @@
    "codigo": 1,
    "nome": "Dólar",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 127
+   "versoes": 128
   },
   {
    "codigo": 10813,
    "nome": "Dólar (compra)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 126
+   "versoes": 127
   },
   {
    "codigo": 21619,
    "nome": "Euro",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 126
+   "versoes": 127
   },
   {
    "codigo": 24363,
    "nome": "IBC-Br (prévia do PIB)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 9
+   "versoes": 10
   },
   {
    "codigo": 24369,
@@ -142,7 +142,7 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 18
+   "versoes": 19
   },
   {
    "codigo": 4513,
