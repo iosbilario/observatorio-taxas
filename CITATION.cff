@@ -23,7 +23,10 @@ abstract: >-
   commit dos dados usado e podem ser refeitos naquela versão; há divulgações
   permanentes com RSS, calendário oficial de divulgações (IBGE e Copom),
   consulta da série como estava numa data passada e evolução de um contrato
-  ao longo dos aniversários.
+  ao longo dos aniversários. A CSP libera os scripts inline por hash em todas
+  as páginas, o cabeçalho tem menu compacto acessível em qualquer largura e o
+  painel interno de acessos mede a origem das visitas e o uso das
+  ferramentas.
 type: software
 authors:
   - given-names: "Leandro Borges"
@@ -52,8 +55,8 @@ identifiers:
 repository-code: "https://github.com/iosbilario/observatorio-taxas"
 url: "https://observatoriodetaxas.tec.br/"
 license: MIT
-version: "1.10.0"
-date-released: "2026-11-27"
+version: "1.11.0"
+date-released: "2026-12-11"
 keywords:
   - indicadores econômicos
   - séries temporais

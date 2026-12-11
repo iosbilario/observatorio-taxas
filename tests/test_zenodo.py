@@ -90,7 +90,8 @@ if __name__ == "__main__":
 # --------------------------------------------------------------------------
 DOCS_MD = ["README.md", "organic-discovery/ZENODO.md", "organic-discovery/RELEASE-v1.6.0.md",
            "organic-discovery/RELEASE-v1.7.0.md", "organic-discovery/RELEASE-v1.8.0.md",
-           "organic-discovery/RELEASE-v1.9.0.md", "organic-discovery/RELEASE-v1.10.0.md", "desenvolvimento/REPRODUCAO.md", "desenvolvimento/GUIA.md", "desenvolvimento/METODOLOGIA-FERRAMENTAS.md"]
+           "organic-discovery/RELEASE-v1.9.0.md", "organic-discovery/RELEASE-v1.10.0.md",
+           "organic-discovery/RELEASE-v1.11.0.md", "desenvolvimento/REPRODUCAO.md", "desenvolvimento/GUIA.md", "desenvolvimento/METODOLOGIA-FERRAMENTAS.md"]
 
 
 def _arquivo() -> list[str]:
@@ -153,7 +154,8 @@ class TestReleasePreparada(unittest.TestCase):
     def test_comandos_de_reproducao_apontam_para_scripts_existentes(self):
         for rel in ("README.md", "desenvolvimento/REPRODUCAO.md", "organic-discovery/RELEASE-v1.6.0.md",
                     "organic-discovery/RELEASE-v1.7.0.md", "organic-discovery/RELEASE-v1.8.0.md",
-                    "organic-discovery/RELEASE-v1.9.0.md", "organic-discovery/RELEASE-v1.10.0.md"):
+                    "organic-discovery/RELEASE-v1.9.0.md", "organic-discovery/RELEASE-v1.10.0.md",
+                    "organic-discovery/RELEASE-v1.11.0.md"):
             for script in re.findall(r"python\S* (scripts/[a-z_]+\.py)", (ROOT / rel).read_text(encoding="utf-8")):
                 self.assertTrue((ROOT / script).is_file(), f"{rel}: {script}")
             self.assertNotIn("backfill.py 5", (ROOT / rel).read_text(encoding="utf-8"))
@@ -191,7 +193,9 @@ class TestReleasePreparada(unittest.TestCase):
                   "LICENSE-DADOS.md", "desenvolvimento/REPRODUCAO.md", "organic-discovery/ZENODO.md",
                   "organic-discovery/RELEASE-v1.6.0.md", "organic-discovery/RELEASE-v1.7.0.md",
                   "organic-discovery/RELEASE-v1.8.0.md", "organic-discovery/RELEASE-v1.9.0.md",
-                  "organic-discovery/RELEASE-v1.10.0.md", "docs/demonstrativo.js", "docs/evolucao.js",
+                  "organic-discovery/RELEASE-v1.10.0.md", "organic-discovery/RELEASE-v1.11.0.md",
+                  "docs/demonstrativo.js", "docs/evolucao.js", "docs/nav.js", "docs/admin.js",
+                  "scripts/csp_hashes.py", "tests/test_csp.py", "tests/test_nav_responsivo.py",
                   "docs/historico.js", "scripts/build_calendario.py", "scripts/build_historico.py",
                   "scripts/build_evolucao.py", "scripts/build_mudancas.py", "scripts/build_divulgacoes.py",
                   "docs/calculos.js", "scripts/build_ferramentas.py", "scripts/build_guias.py",
