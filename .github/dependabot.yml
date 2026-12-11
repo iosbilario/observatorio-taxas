@@ -12,6 +12,17 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
+  # Dependências Python do servidor MCP (lock com hashes). O #76 mostrou que
+  # uma atualização de versão passa por aqui; sem este bloco, só os alertas
+  # de segurança cobrem este diretório.
+  - package-ecosystem: "pip"
+    directory: "/servidor_mcp"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps-mcp)"
+
   # Actions usadas em .github/workflows/*.yml (atualiza os pins por SHA).
   - package-ecosystem: "github-actions"
     directory: "/"
