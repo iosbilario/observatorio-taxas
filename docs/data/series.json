@@ -10,10 +10,10 @@
   },
   {
     "codigo": 1178,
-    "data_referencia": "09/12/2026",
+    "data_referencia": "10/12/2026",
     "grupo": "Juros",
     "nome": "Selic anualizada (% a.a.)",
-    "pontos": 2994,
+    "pontos": 2995,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -24,41 +24,41 @@
     "nome": "Selic - acumulada no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.36"
+    "valor_atual": "0.41"
   },
   {
     "codigo": 226,
-    "data_referencia": "08/12/2026",
+    "data_referencia": "09/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4360,
-    "ultima_mudanca": "08/12/2026",
-    "valor_atual": "0.1690"
+    "pontos": 4361,
+    "ultima_mudanca": "09/12/2026",
+    "valor_atual": "0.1689"
   },
   {
     "codigo": 25,
-    "data_referencia": "08/12/2026",
+    "data_referencia": "09/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-    "pontos": 4012,
-    "ultima_mudanca": "08/12/2026",
-    "valor_atual": "0.6698"
+    "pontos": 4013,
+    "ultima_mudanca": "09/12/2026",
+    "valor_atual": "0.6697"
   },
   {
     "codigo": 195,
-    "data_referencia": "08/12/2026",
+    "data_referencia": "09/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4012,
-    "ultima_mudanca": "08/12/2026",
-    "valor_atual": "0.6698"
+    "pontos": 4013,
+    "ultima_mudanca": "09/12/2026",
+    "valor_atual": "0.6697"
   },
   {
     "codigo": 4389,
-    "data_referencia": "08/12/2026",
+    "data_referencia": "09/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 2993,
+    "pontos": 2994,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -69,7 +69,7 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.31"
+    "valor_atual": "0.36"
   },
   {
     "codigo": 256,
@@ -136,30 +136,30 @@
   },
   {
     "codigo": 1,
-    "data_referencia": "09/12/2026",
+    "data_referencia": "10/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - venda",
-    "pontos": 2994,
-    "ultima_mudanca": "09/12/2026",
-    "valor_atual": "5.6853"
+    "pontos": 2995,
+    "ultima_mudanca": "10/12/2026",
+    "valor_atual": "5.7344"
   },
   {
     "codigo": 10813,
-    "data_referencia": "09/12/2026",
+    "data_referencia": "10/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - compra",
-    "pontos": 2994,
-    "ultima_mudanca": "09/12/2026",
-    "valor_atual": "5.6847"
+    "pontos": 2995,
+    "ultima_mudanca": "10/12/2026",
+    "valor_atual": "5.7338"
   },
   {
     "codigo": 21619,
-    "data_referencia": "09/12/2026",
+    "data_referencia": "10/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio EUR/BRL - venda",
-    "pontos": 2992,
-    "ultima_mudanca": "09/12/2026",
-    "valor_atual": "6.1867000"
+    "pontos": 2993,
+    "ultima_mudanca": "10/12/2026",
+    "valor_atual": "6.1834000"
   },
   {
     "codigo": 24363,
