@@ -1549,3 +1549,25 @@
     ↳ Câmbio USD/BRL - compra: subiu de 5,6847 para 5,7338.
 [2026-12-11 00:54:31 +0000] Câmbio EUR/BRL - venda: 6.1867000 -> 6.1834000
     ↳ Câmbio EUR/BRL - venda: caiu de 6,1867 para 6,1834.
+[2026-12-11 22:38:58 +0000] TR - Taxa Referencial (%): 0.1689 -> 0.1440
+    ↳ TR - Taxa Referencial (%): caiu de 0,1689 para 0,144.
+[2026-12-11 22:38:58 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6697 -> 0.6447
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6697 para 0,6447.
+[2026-12-11 22:38:58 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6697 -> 0.6447
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6697 para 0,6447.
+[2026-12-11 22:38:58 +0000] IPCA - variação mensal (%): 0.14 -> 0.36
+    ↳ IPCA - variação mensal (%): subiu de 0,14 para 0,36.
+[2026-12-11 22:38:58 +0000] IPCA - acumulado 12 meses (%): 4.63 -> 4.82
+    ↳ IPCA - acumulado 12 meses (%): subiu de 4,63 para 4,82.
+[2026-12-11 22:38:58 +0000] INPC - variação mensal (%): 0.22 -> 0.41
+    ↳ INPC - variação mensal (%): subiu de 0,22 para 0,41.
+[2026-12-11 22:38:58 +0000] Câmbio USD/BRL - venda: 5.7344 -> 5.7407
+    ↳ Câmbio USD/BRL - venda: subiu de 5,7344 para 5,7407.
+[2026-12-11 22:38:58 +0000] Câmbio USD/BRL - compra: 5.7338 -> 5.7401
+    ↳ Câmbio USD/BRL - compra: subiu de 5,7338 para 5,7401.
+[2026-12-11 22:38:58 +0000] Câmbio EUR/BRL - venda: 6.1834000 -> 6.1919000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,1834 para 6,1919.
+[2026-12-11 22:38:58 +0000] IBC-Br - índice (proxy do PIB): 109.43335 -> 109.21477
+    ↳ IBC-Br - índice (proxy do PIB): caiu de 109,4334 para 109,2148.
+[2026-12-11 22:38:58 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359397 -> 356843
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359397 para 356843.

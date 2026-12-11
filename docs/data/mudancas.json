@@ -1,6 +1,163 @@
 {
   "coletas": [
     {
+      "base": "7e538d8a97950cc74461285dba5a31135faf644b",
+      "commit": null,
+      "gerado_em": "2026-12-11T19:39:13-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "11/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        },
+        {
+          "codigo": 1178,
+          "data": "11/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 226,
+          "data": "10/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1440"
+        },
+        {
+          "codigo": 25,
+          "data": "10/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6447"
+        },
+        {
+          "codigo": 195,
+          "data": "10/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6447"
+        },
+        {
+          "codigo": 4389,
+          "data": "10/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 433,
+          "data": "01/11/2026",
+          "nome": "IPCA - variação mensal (%)",
+          "valor": "0.36"
+        },
+        {
+          "codigo": 13522,
+          "data": "01/11/2026",
+          "nome": "IPCA - acumulado 12 meses (%)",
+          "valor": "4.82"
+        },
+        {
+          "codigo": 188,
+          "data": "01/11/2026",
+          "nome": "INPC - variação mensal (%)",
+          "valor": "0.41"
+        },
+        {
+          "codigo": 1,
+          "data": "11/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.7407"
+        },
+        {
+          "codigo": 10813,
+          "data": "11/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.7401"
+        },
+        {
+          "codigo": 21619,
+          "data": "11/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.1919000"
+        },
+        {
+          "codigo": 24363,
+          "data": "01/10/2026",
+          "nome": "IBC-Br - índice (proxy do PIB)",
+          "valor": "109.21477"
+        },
+        {
+          "codigo": 13621,
+          "data": "10/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "356843"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.41",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "0.46",
+          "nome": "Selic - acumulada no mês (%)"
+        },
+        {
+          "antes": "0.36",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.41",
+          "nome": "CDI - acumulado no mês (%)"
+        },
+        {
+          "antes": "118.10766",
+          "codigo": 24363,
+          "data": "01/03/2026",
+          "depois": "118.21067",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "114.20027",
+          "codigo": 24363,
+          "data": "01/04/2026",
+          "depois": "114.27687",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "109.84989",
+          "codigo": 24363,
+          "data": "01/05/2026",
+          "depois": "109.83719",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "110.22304",
+          "codigo": 24363,
+          "data": "01/06/2026",
+          "depois": "110.22636",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "114.49761",
+          "codigo": 24363,
+          "data": "01/07/2026",
+          "depois": "114.53159",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "111.39747",
+          "codigo": 24363,
+          "data": "01/08/2026",
+          "depois": "111.42339",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        },
+        {
+          "antes": "109.42914",
+          "codigo": 24363,
+          "data": "01/09/2026",
+          "depois": "109.43335",
+          "nome": "IBC-Br - índice (proxy do PIB)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "4737def630dc55768bc8c634467f4de5ed0710f3",
       "commit": "aa3ea164cfc762337b255d751b60b78bd28e5203",
       "gerado_em": "2026-12-10T21:54:45-03:00",
