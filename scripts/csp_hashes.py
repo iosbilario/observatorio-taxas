@@ -15,9 +15,11 @@ Com hash presente, o navegador passa a executar SÓ os blocos listados: um
 SEMPRE depois de qualquer gerador que reescreva estas páginas (no workflow,
 depois de render_index.py e sync_nav.py). Idempotente, só stdlib.
 
-Escopo atual: index.html e embed.html (páginas de maior tráfego, sem handlers
-inline). Para ampliar, basta acrescentar em PAGINAS — mas a página não pode
-ter atributos on*= (hash não cobre event handlers) nem javascript: em href.
+Escopo: todas as páginas HTML de docs/. Todas têm meta CSP (conferido) e nenhuma
+tem atributo on*= ou href="javascript:" (hash não cobre event handlers). O
+script descobre as páginas sozinho para uma página nova não ficar de fora.
+Páginas sem script inline continuam com a CSP que têm; as que usam
+'unsafe-inline' passam a listar só os hashes dos blocos existentes.
 
     python scripts/csp_hashes.py            # aplica
     python scripts/csp_hashes.py --conferir # só reporta, não escreve (CI)
@@ -34,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
-PAGINAS = ["index.html", "embed.html", "apoie/index.html", "sobre/index.html", "privacidade/index.html", "termos/index.html", "mcp/index.html"]
+PAGINAS = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.html"))
 
 RE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 RE_META_CSP = re.compile(
@@ -71,6 +73,12 @@ def reescreve_csp(html: str, hashes: list[str], rel: str) -> str:
             novas.append(d)
             continue
         achou = True
+        # Página com AdSense ativo usa 'strict-dynamic' e precisa de
+        # 'unsafe-inline' como fallback para os scripts do Google: o AdSense
+        # é opcional e fica de fora do endurecimento.
+        if "'strict-dynamic'" in fontes:
+            novas.append(d)
+            continue
         mantidas = [f for f in fontes
                     if f != "'unsafe-inline'" and not f.startswith("'sha256-")]
         novas.append(" ".join([nome] + mantidas + hashes))
