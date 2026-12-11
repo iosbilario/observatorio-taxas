@@ -1,12 +1,7 @@
 {
  "copom_decisoes": {
-  "conferido_em": "2026-12-09",
+  "conferido_em": "2026-12-10",
   "itens": [
-   {
-    "data": "2024-06-19",
-    "reuniao": 263,
-    "titulo": "263ª reunião - Copom mantém a taxa Selic em 10,50% a.a."
-   },
    {
     "data": "2024-07-31",
     "reuniao": 264,
@@ -101,6 +96,11 @@
     "data": "2026-11-04",
     "reuniao": 282,
     "titulo": "282ª reunião - Copom mantém a taxa Selic em 13,75% a.a."
+   },
+   {
+    "data": "2026-12-09",
+    "reuniao": 283,
+    "titulo": "283ª reunião - Copom mantém a taxa Selic em 13,75% a.a."
    }
   ],
   "url": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"

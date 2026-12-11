@@ -1,6 +1,78 @@
 {
   "coletas": [
     {
+      "base": "4737def630dc55768bc8c634467f4de5ed0710f3",
+      "commit": "aa3ea164cfc762337b255d751b60b78bd28e5203",
+      "gerado_em": "2026-12-10T21:54:45-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "10/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 226,
+          "data": "09/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1689"
+        },
+        {
+          "codigo": 25,
+          "data": "09/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6697"
+        },
+        {
+          "codigo": 195,
+          "data": "09/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6697"
+        },
+        {
+          "codigo": 4389,
+          "data": "09/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 1,
+          "data": "10/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.7344"
+        },
+        {
+          "codigo": 10813,
+          "data": "10/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.7338"
+        },
+        {
+          "codigo": 21619,
+          "data": "10/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.1834000"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.36",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "0.41",
+          "nome": "Selic - acumulada no mês (%)"
+        },
+        {
+          "antes": "0.31",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.36",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "b7cc10bdc0750a474a73a43075c9d5511be09c45",
       "commit": "4737def630dc55768bc8c634467f4de5ed0710f3",
       "gerado_em": "2026-12-10T08:59:59-03:00",

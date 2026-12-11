@@ -37,7 +37,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -136,7 +136,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -235,7 +235,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -334,7 +334,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -433,7 +433,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -532,7 +532,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -631,7 +631,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -702,14 +702,14 @@
    "analise": null,
    "data_prevista": "2026-12-09",
    "datas_anteriores": [],
-   "decisao": null,
+   "decisao": "283ª reunião - Copom mantém a taxa Selic em 13,75% a.a.",
    "detectado_em": null,
-   "divulgacao_oficial": null,
-   "estado": "aguardando",
+   "divulgacao_oficial": "2026-12-09",
+   "estado": "publicado",
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -717,18 +717,22 @@
    "horario": null,
    "horario_nota": "O comunicado da decisão sai no segundo dia da reunião; a fonte usada não confirma o horário.",
    "id": "copom-2026-8",
-   "publicado": false,
+   "publicado": true,
    "reuniao": {
     "ano": 2026,
     "dias": [
      "2026-12-08",
      "2026-12-09"
     ],
-    "numero": null,
+    "numero": 283,
     "ordem": 8
    },
-   "titulo": "Copom, 8ª reunião de 2026",
-   "vigencia": null
+   "titulo": "Copom, 283ª reunião",
+   "vigencia": {
+    "detectado_em": "2026-12-10T08:59:59-03:00",
+    "inicio": "2026-12-10",
+    "meta": 13.75
+   }
   },
   {
    "analise": null,
@@ -804,7 +808,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -836,7 +840,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -868,7 +872,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -900,7 +904,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -932,7 +936,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -964,7 +968,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -996,7 +1000,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1028,7 +1032,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-09",
+    "decisoes_conferidas_em": "2026-12-10",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
