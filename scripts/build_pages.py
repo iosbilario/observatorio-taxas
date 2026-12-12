@@ -763,9 +763,27 @@ def _mapa_meses_js(paginas: dict) -> str:
 
 def build_hub(paginas: dict, resumo: dict) -> str:
     url = f"{BASE_URL}/reajuste/"
-    title = "Calculadora de reajuste de contrato: IPCA, IGP-M, INPC e IGP-DI"
-    desc = ("Calcule o reajuste anual do seu aluguel ou contrato pelo IPCA, IGP-M, INPC ou IGP-DI, "
-            "com acumulado de 12 meses, memória de cálculo e dados oficiais do IBGE e da FGV obtidos no SGS do Banco Central.")
+    # Título dinâmico pelo mês de aniversário corrente: quem reajusta neste mês
+    # usa o acumulado até o mês anterior, que é a referência mais recente dos
+    # índices. É como a busca acontece e como os concorrentes intitulam.
+    refs = [r["dt"] for r in resumo.values() if r.get("dt")]
+    aniversario = _vizinho(max(refs), 1) if refs else None
+    if aniversario:
+        title = (f"Reajuste de aluguel em {mes_ano(aniversario)}: calculadora IGP-M, IPCA, INPC e IGP-DI")
+        partes = []
+        for key in ("igpm", "ipca"):
+            r = resumo.get(key)
+            if r:
+                partes.append(f"{fmt_num(r['ac'])}% pelo {INDICES[key]['nome']} "
+                              f"(12 meses até {r['refTxt']})")
+        desc = (f"Contrato com aniversário em {mes_ano(aniversario)}: reajuste de "
+                + " e ".join(partes)
+                + ". Calcule o novo aluguel ou contrato com acumulado de 12 meses, memória de cálculo e "
+                  "dados oficiais do IBGE e da FGV obtidos no SGS do Banco Central.")
+    else:
+        title = "Calculadora de reajuste de contrato: IPCA, IGP-M, INPC e IGP-DI"
+        desc = ("Calcule o reajuste anual do seu aluguel ou contrato pelo IPCA, IGP-M, INPC ou IGP-DI, "
+                "com acumulado de 12 meses, memória de cálculo e dados oficiais do IBGE e da FGV obtidos no SGS do Banco Central.")
 
     opcoes_indice = "".join(
         f'<option value="{key}">{info["nome"]}</option>' for key, info in INDICES.items()
@@ -828,8 +846,10 @@ de onde o Observatório coleta os dados. Conteúdo informativo, não é orienta�
 <ul>{produtores}</ul>
 </section>"""
 
+    h1 = (f"Reajuste de aluguel em {mes_ano(aniversario)}" if aniversario
+          else "Reajuste de contratos e aluguel")
     html = head(title, desc, url, ld, crumb) + f"""
-<h1>Reajuste de contratos e aluguel</h1>
+<h1>{h1}</h1>
 <p>Acumulado de 12 meses, fator de reajuste e calculadora para cada índice, mês a mês, com dados
 oficiais coletados automaticamente do SGS do Banco Central e <a href="https://github.com/iosbilario/observatorio-taxas">versionados em aberto</a>.</p>
 <p class="mut">Precisa corrigir um valor entre duas datas, e não reajustar um contrato?
@@ -896,7 +916,7 @@ def main() -> None:
             j = janelas[key][-1]
             ac = acumulado(j)
             ref = j[-1]["dt"]
-            resumo[key] = {"slug": f"{key}-{slug_mes(ref)}", "ac": ac,
+            resumo[key] = {"slug": f"{key}-{slug_mes(ref)}", "ac": ac, "dt": ref,
                            "fator": 1.0 + ac / 100.0, "refTxt": mes_ano(ref)}
 
     # 2ª passada: gerar páginas.

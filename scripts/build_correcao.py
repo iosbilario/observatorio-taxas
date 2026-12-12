@@ -381,14 +381,29 @@ def build_index_page(key: str, info: dict, pts: list[dict]) -> tuple[str, str]:
 
 def build_hub(series_all: dict) -> str:
     url = f"{BASE_URL}/correcao/"
-    title = "Calculadora de correção monetária: IPCA, IGP-M, INPC e IGP-DI"
-    desc = ("Corrija (atualize) um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI, com fator de "
-            "correção, percentual acumulado e dados oficiais do IBGE e da FGV obtidos no SGS do Banco Central. "
-            "Gratuito e sem cadastro.")
+    # Título dinâmico pelo mês mais recente dos índices, no mesmo padrão do
+    # hub de reajuste: a busca traz o mês corrente.
+    ultimos = [s["ultimo_dt"] for s in series_all.values() if s.get("ultimo_dt")]
+    if ultimos:
+        ref = max(ultimos)
+        seguinte = datetime(ref.year + (ref.month == 12), ref.month % 12 + 1, 1)
+        title = f"Correção monetária em {mes_ano(seguinte)}: calculadora IPCA, IGP-M, INPC e IGP-DI"
+        desc = (f"Corrija (atualize) um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI, com os índices "
+                f"publicados até {mes_ano(ref)}, fator de correção, percentual acumulado e dados oficiais do "
+                "IBGE e da FGV obtidos no SGS do Banco Central. Gratuito e sem cadastro.")
+        h1 = f"Correção monetária em {mes_ano(seguinte)}"
+    else:
+        title = "Calculadora de correção monetária: IPCA, IGP-M, INPC e IGP-DI"
+        desc = ("Corrija (atualize) um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI, com fator de "
+                "correção, percentual acumulado e dados oficiais do IBGE e da FGV obtidos no SGS do Banco Central. "
+                "Gratuito e sem cadastro.")
+        h1 = "Correção monetária entre datas"
 
     js = (CALC_JS
           .replace("__PREFIXO__", "../")
-          .replace("__SERIES_JSON__", json.dumps(series_all, ensure_ascii=False))
+          .replace("__SERIES_JSON__", json.dumps(
+              {k: {"nome": s["nome"], "pts": s["pts"]} for k, s in series_all.items()},
+              ensure_ascii=False))
           .replace("__DEFAULT_KEY__", json.dumps(next(iter(INDICES)))))
 
     cards = "".join(
@@ -415,7 +430,7 @@ def build_hub(series_all: dict) -> str:
     faq = faq_ld(url, title, crumb_ld, perguntas)
 
     html = head(title, desc, url, faq, crumb) + f"""
-<h1>Correção monetária entre datas</h1>
+<h1>{h1}</h1>
 <p>Atualize qualquer valor entre duas datas por um índice de inflação oficial, com fator de correção e
 percentual acumulado. Dados coletados automaticamente do SGS do Banco Central e
 <a href="https://github.com/iosbilario/observatorio-taxas">versionados em aberto</a>.</p>
@@ -440,7 +455,7 @@ def main() -> None:
         pts = load_history(info["codigo"])
         if len(pts) < 2:
             continue
-        series_all[key] = {"nome": info["nome"], "pts": serie_js(pts)}
+        series_all[key] = {"nome": info["nome"], "pts": serie_js(pts), "ultimo_dt": pts[-1]["dt"]}
         rel, html = build_index_page(key, info, pts)
         out = DOCS_DIR / rel
         out.parent.mkdir(parents=True, exist_ok=True)
