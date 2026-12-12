@@ -7,12 +7,21 @@
     "url": "https://github.com/iosbilario/observatorio-taxas",
     "source": "github"
   },
-  "version": "1.14.0",
+  "version": "1.14.1",
   "websiteUrl": "https://observatoriodetaxas.tec.br/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://observatorio-taxas-mcp.onrender.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://observatoriodetaxas.tec.br/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
