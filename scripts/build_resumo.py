@@ -123,7 +123,7 @@ def imagem(ano: int, mes: int, itens: list[tuple[str, str, str]]) -> None:
 def pagina(ano: int, mes: int, itens: list[tuple[str, str, str]]) -> str:
     nome_mes = f"{bi.MESES[mes - 1]} de {ano}"
     texto = texto_pronto(ano, mes, itens)
-    title = f"Resumo do mês: fechamento de {nome_mes} com Selic, IPCA, IGP-M e dólar | Observatório de Taxas"
+    title = f"Resumo do mês: fechamento de {nome_mes} | Observatório de Taxas"
     desc = (f"Os números do fechamento de {nome_mes} com a fonte de cada um, texto pronto para copiar e "
             "imagem para compartilhar. Dados oficiais do Banco Central, IBGE, FGV e B3.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"),
@@ -145,8 +145,8 @@ para copiar e a imagem para compartilhar, do jeito que saem daqui, com a fonte j
 width="1200" height="630" style="max-width:100%;height:auto;border-radius:10px"/></p>
 <p><a class="pill" href="{RESUMO_URL}resumo.png" download>Baixar a imagem (PNG)</a></p>
 </section>
-<p class="mut">O retrato completo do mês, com todos os indicadores, está em
-<a href="{bi.HUB_URL}{bi.MESES[mes - 1]}-{ano}/">índices de {nome_mes}</a>. Esta página é refeita a cada
+<p class="mut">O retrato completo, com todos os indicadores e o histórico de cada um, está em
+<a href="{bi.HUB_URL}">Indicadores</a>. Esta página é refeita a cada
 coleta e sempre mostra o mês fechado mais recente.</p>
 </article>"""
     html = bi.head(title, desc, RESUMO_URL, jsonld, crumb_html) + corpo + bi.rodape(
