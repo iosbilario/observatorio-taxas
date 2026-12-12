@@ -749,6 +749,10 @@ def main() -> None:
                        "produtor": cat.SERIES[cod]["produtor"]["sigla"]})
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
+    # As páginas-pergunta de rendimento derivam das mesmas taxas e entram
+    # aqui para rodarem junto em toda coleta, sem um passo a mais no pipeline.
+    import build_perguntas
+    build_perguntas.main()
 
 
 if __name__ == "__main__":
