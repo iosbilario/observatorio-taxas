@@ -312,8 +312,9 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
 .rodape-site a.rodape-rede {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  padding: .45rem .85rem;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--nav-linha);
   border-radius: var(--radius-pill, 9999px);
   font-weight: 600;
