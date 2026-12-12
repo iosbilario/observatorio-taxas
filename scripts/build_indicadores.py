@@ -199,6 +199,21 @@ PAGINAS: dict[int, dict] = {
                      "Central e empresas estatais), em % do PIB.",
                uso="É um dos principais indicadores da situação fiscal do país.",
                outros=["dívida pública", "DLSP"]),
+    29543: dict(slug="taxa-legal", curto="Taxa Legal", casas=4, suf="%",
+                o_que="Taxa dos juros de mora quando o contrato ou a lei não fixam outra, prevista no artigo 406 "
+                      "do Código Civil na redação da Lei 14.905/2024. Corresponde à Selic deduzida do IPCA-15 do "
+                      "mês anterior, com piso zero, apurada e divulgada pelo Banco Central conforme a Resolução "
+                      "CMN 5.171/2024.",
+                uso="É a parcela de juros que se soma à correção monetária pelo IPCA nas obrigações civis em atraso "
+                    "desde 30/08/2024, quando não há taxa convencionada. Como a apuração usa o IPCA-15 do mês "
+                    "anterior, o valor oficial não é a subtração simples da Selic e do IPCA do mesmo mês.",
+                outros=["taxa legal hoje", "juros legais", "artigo 406", "Lei 14.905"]),
+    1619: dict(slug="salario-minimo", curto="Salário mínimo", casas=2, pref="R$ ",
+               o_que="Valor mensal do salário mínimo nacional vigente em cada mês, fixado por decreto do governo "
+                     "federal e distribuído pelo Banco Central na série 1619 do SGS.",
+               uso="É o piso da remuneração do trabalho formal e a referência de benefícios como aposentadorias "
+                   "do INSS, BPC e seguro-desemprego, além de reajustes e contratos atrelados ao mínimo.",
+               outros=["salário mínimo hoje", "valor do salário mínimo", "piso nacional"]),
 }
 
 EXTRA_CSS = """
@@ -749,6 +764,10 @@ def main() -> None:
                        "produtor": cat.SERIES[cod]["produtor"]["sigla"]})
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
+    # A página do Tesouro Direto entra aqui para rodar junto em toda coleta,
+    # sem um passo a mais no pipeline.
+    import build_tesouro
+    build_tesouro.main()
 
 
 if __name__ == "__main__":
