@@ -77,6 +77,15 @@ As taxas e os preços dos títulos do Tesouro Direto vêm do conjunto
 publicado em `data/tesouro.json` e na página do Tesouro Direto segue os mesmos
 termos.
 
+## 2.2 IPCA por região e por grupo (IBGE SIDRA)
+
+O recorte do IPCA por área de coleta e por grupo de despesas vem direto do
+IBGE, da tabela 7060 do SIDRA pela API de agregados, e fica em
+`data/ipca_regiao_grupo.json` e `docs/data/ipca_regiao_grupo.json`. Vale o
+mesmo da seção 2: o Observatório não relicencia a série, o uso segue os
+termos do IBGE e qualquer reutilização deve citar o produtor (IBGE) e o
+canal (SIDRA, tabela 7060). Essas séries não entram no servidor MCP.
+
 ## 3. Valores calculados pelo Observatório
 
 Acumulados de 12 meses, fatores de reajuste e de correção e tabelas de

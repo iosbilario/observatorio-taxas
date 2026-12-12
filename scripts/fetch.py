@@ -372,6 +372,17 @@ def main() -> None:
                                "commit": None, "novas": observacoes, "revisoes": revisoes,
                                "series_novas": series_novas})
     append_changelog(eventos)
+    # IPCA por região e por grupo (IBGE SIDRA tabela 7060): retrato próprio em
+    # data/ipca_regiao_grupo.json, coletado aqui para andar junto com a coleta
+    # de 6 em 6 horas do monitor.yml. Em falha, o coletor mantém o retrato
+    # guardado. As páginas são geradas depois, do retrato, sem rede
+    # (build_indicadores.py), então o CI de PR não depende da API do IBGE.
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_ipca_regiao_grupo
+        build_ipca_regiao_grupo.coletar()
+    except Exception as exc:
+        print(f"[aviso] IPCA por região e grupo: {exc}", file=sys.stderr)
     print(f"\nResumo: {ok} série(s) OK, {falhas} falha(s), "
           f"{len([e for e in eventos if not e.startswith('    ')])} mudança(s).")
 
