@@ -147,8 +147,7 @@ def pagina(dados: dict) -> str:
             curto = {"IPCA": "IPCA", "Selic": "Selic", "PIB Total": "PIB", "Câmbio": "dólar"}[nome]
             destaques.append(f"{curto} de {fmt_valor(unidade, casas, atual['Mediana'])} em {ano0}")
 
-    title = (f"Boletim Focus hoje: projeções do mercado para IPCA, Selic, PIB e dólar em {ano0} "
-             "| Observatório de Taxas")
+    title = f"Boletim Focus hoje: projeções para {ano0} | Observatório de Taxas"
     desc = (f"Mediana das projeções do Boletim Focus de {data_br(ultima)}: " + ", ".join(destaques)
             + f", e os anos seguintes até {anos[-1]}. Expectativas das instituições que respondem ao "
               "Banco Central, coletadas na API Olinda.")
