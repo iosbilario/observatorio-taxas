@@ -586,6 +586,8 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
         "variableMeasured": {"@type": "PropertyValue", "name": m["nome"], "unitText": m["unidade"],
                              "value": ult["valor"]},
         "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv",
+             "contentUrl": f"{BASE_URL}/data/{codigo}_history.csv"},
             {"@type": "DataDownload", "encodingFormat": "application/json",
              "contentUrl": f"{BASE_URL}/data/{codigo}_history.json"},
             {"@type": "DataDownload", "encodingFormat": "application/json",
@@ -663,7 +665,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 </dl></section>
 {faq_html(perguntas)}
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Ferramentas e dados</h2>
-<p>{"".join(relacionados)}<a class="pill" href="{BASE_URL}/data/{codigo}_history.json">Série em JSON</a><a class="pill" href="{HUB_URL}">Todos os indicadores</a></p>
+<p>{"".join(relacionados)}<a class="pill" href="{BASE_URL}/data/{codigo}_history.csv" download>Série em CSV (Excel)</a><a class="pill" href="{BASE_URL}/data/{codigo}_history.json">Série em JSON</a><a class="pill" href="{BASE_URL}/dados/">Dados abertos</a><a class="pill" href="{HUB_URL}">Todos os indicadores</a></p>
 </section>
 </article>"""
     produtores = f"{m['nome']} produzido por {prod['nome']} ({prod['sigla']})"
@@ -712,7 +714,8 @@ def hub(linhas: list[dict]) -> str:
 a data de referência e quem produz cada número. Todos vêm da API pública do SGS do Banco Central do Brasil e são
 conferidos a cada 6 horas.</p>
 <p class="mut">Cada indicador tem uma página com o que ele mede, os últimos 12 meses, gráfico, ficha técnica e a
-série completa em JSON. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>,
+série completa em JSON. Para baixar tudo em CSV pronto para o Excel ou em JSON, veja
+<a href="{BASE_URL}/dados/">dados abertos</a>. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>,
 e assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
 {"".join(blocos)}
 </article>"""
@@ -743,6 +746,10 @@ def main() -> None:
                        "produtor": cat.SERIES[cod]["produtor"]["sigla"]})
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
+    # Os CSV e a página /dados/ derivam das mesmas séries e entram aqui para
+    # rodarem junto em toda coleta, sem um passo a mais no pipeline.
+    import build_dados
+    build_dados.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""
+build_dados.py — Séries em CSV (Excel brasileiro) e a página /dados/.
+
+Para cada série de config.yml, escreve docs/data/<codigo>_history.csv a partir
+de data/<codigo>_history.json, no formato que o Excel em português abre sem
+assistente de importação: separador ponto e vírgula, vírgula decimal, datas
+dd/mm/aaaa e BOM UTF-8 para os acentos. O JSON continua sendo o formato de
+máquina; o CSV é para quem trabalha com planilha.
+
+E gera docs/dados/index.html, a página de download com cada série, produtor,
+licença, último dado e os links de CSV e JSON. Sem data/hora da coleta no
+conteúdo: a página só muda quando algum dado muda.
+
+    python scripts/build_dados.py
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_indicadores as bi  # noqa: E402
+from build_pages import jsonld_script, migalhas  # noqa: E402
+from servidor_mcp import catalogo as cat  # noqa: E402
+
+DATA_DIR = ROOT / "data"
+DOCS_DATA = ROOT / "docs" / "data"
+OUT_DIR = ROOT / "docs" / "dados"
+BASE_URL = bi.BASE_URL
+DADOS_URL = f"{BASE_URL}/dados/"
+
+
+def csv_da_serie(codigo: int) -> str:
+    """CSV da série inteira: data;valor, vírgula decimal, BOM para o Excel."""
+    pts = json.loads((DATA_DIR / f"{codigo}_history.json").read_text(encoding="utf-8"))
+    pts.sort(key=lambda p: bi.parse_date(p["data"]))
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    w.writerow(["data", "valor"])
+    for p in pts:
+        w.writerow([p["data"], str(p["valor"]).replace(".", ",")])
+    return "﻿" + buf.getvalue()
+
+
+def licenca_txt(codigo: int) -> str:
+    prod = cat.SERIES[codigo]["produtor"]
+    if prod is cat.BCB:
+        return "ODbL 1.0, com atribuição ao Banco Central do Brasil"
+    return f"termos do produtor ({prod['sigla']}); o Observatório não relicencia a série"
+
+
+def pagina(linhas: list[dict]) -> str:
+    title = "Dados abertos em CSV e JSON: Selic, IPCA, dólar e as demais séries | Observatório de Taxas"
+    desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
+            "com produtor, licença e último dado de cada uma. Séries oficiais do SGS do Banco Central, "
+            "coletadas a cada 6 horas e versionadas em aberto.")
+    crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
+    catalogo = {
+        "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",
+        "name": "Observatório de Taxas — dados abertos em CSV e JSON", "url": DADOS_URL, "inLanguage": "pt-BR",
+        "publisher": {"@type": "Organization", "name": "Observatório de Taxas", "url": f"{BASE_URL}/"},
+        "dataset": [{"@type": "Dataset", "name": f"{l['nome']} (SGS {l['codigo']})",
+                     "url": l["pagina"], "license": bi.licenca_url(l["codigo"]),
+                     "creator": {"@type": "Organization", "name": l["produtor_nome"]},
+                     "distribution": [
+                         {"@type": "DataDownload", "encodingFormat": "text/csv",
+                          "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.csv"},
+                         {"@type": "DataDownload", "encodingFormat": "application/json",
+                          "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.json"}]}
+                    for l in linhas],
+    }
+    jsonld = (jsonld_script(catalogo) + "\n"
+              + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
+    blocos, grupo_atual = [], None
+    for l in linhas:
+        if l["grupo"] != grupo_atual:
+            if grupo_atual is not None:
+                blocos.append("</tbody></table></div>")
+            grupo_atual = l["grupo"]
+            gid = "g-" + "".join(c if c.isalnum() else "-" for c in grupo_atual.lower())
+            blocos.append(f'<h2 class="grupo" id="{gid}">{bi.e(grupo_atual)}</h2>'
+                          '<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Série</th>'
+                          '<th scope="col">Último dado</th><th scope="col">Produtor e licença</th>'
+                          '<th scope="col">Baixar</th></tr></thead><tbody>')
+        blocos.append(
+            f'<tr><td><a href="{l["pagina"]}">{bi.e(l["nome"])}</a><br>'
+            f'<span class="mut">SGS {l["codigo"]} · {bi.e(l["unidade"])} · desde {l["desde"]}</span></td>'
+            f'<td class="num">{bi.e(l["valor"])}<br><span class="mut">{bi.e(l["ref"])}</span></td>'
+            f'<td>{bi.e(l["produtor_nome"])}<br><span class="mut">{bi.e(licenca_txt(l["codigo"]))} '
+            f'(<a href="{bi.licenca_url(l["codigo"])}">termos</a>)</span></td>'
+            f'<td><a href="{BASE_URL}/data/{l["codigo"]}_history.csv" download>CSV</a> · '
+            f'<a href="{BASE_URL}/data/{l["codigo"]}_history.json">JSON</a></td></tr>')
+    blocos.append("</tbody></table></div>")
+    corpo = f"""<article>
+<h1>Dados abertos em CSV e JSON</h1>
+<p class="lead">As {len(linhas)} séries acompanhadas pelo Observatório de Taxas, prontas para baixar: CSV no formato
+que o Excel em português abre direto e JSON para programas. Cada linha diz quem produz o número e sob qual licença
+ele pode ser reutilizado.</p>
+<p class="mut">O CSV usa separador ponto e vírgula, vírgula decimal e datas em dd/mm/aaaa, com uma observação por
+linha e o histórico completo da série. Os valores são os publicados no SGS do Banco Central do Brasil, coletados a
+cada 6 horas sem alteração, e cada mudança vira um commit no
+<a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>, então dá para conferir o que
+mudou e quando. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>, e
+assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
+{"".join(blocos)}
+<section class="card" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2>
+<p>Para as séries do Banco Central, a licença ODbL pede atribuição. Um formato que resolve: fonte, Banco Central
+do Brasil (SGS, série correspondente); dados via Observatório de Taxas ({DADOS_URL}). Para as séries de outros
+produtores, cite o produtor indicado em cada linha e confira os termos dele antes de redistribuir.</p></section>
+</article>"""
+    return bi.head(title, desc, DADOS_URL, jsonld, crumb_html) + corpo + bi.rodape(
+        "IPCA, IPCA-15, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
+        "as demais séries pelo Banco Central do Brasil")
+
+
+def main() -> None:
+    DOCS_DATA.mkdir(parents=True, exist_ok=True)
+    linhas = []
+    for item in bi.series_config():
+        cod = item["codigo"]
+        pts = bi.load_history(cod)
+        if not pts:
+            print(f"[aviso] série {cod} sem histórico; CSV não gerado.")
+            continue
+        (DOCS_DATA / f"{cod}_history.csv").write_text(csv_da_serie(cod), encoding="utf-8", newline="")
+        fechados, _ = bi.completos(cod, pts)
+        ult = fechados[-1]
+        linhas.append({"codigo": cod, "nome": cat.SERIES[cod]["nome"], "grupo": item.get("grupo", "Outros"),
+                       "unidade": cat.SERIES[cod]["unidade"], "pagina": bi.url_pagina(cod),
+                       "produtor_nome": cat.SERIES[cod]["produtor"]["nome"],
+                       "valor": bi.valor(cod, ult["valor"]), "ref": bi.data_ref(cod, ult["dt"]),
+                       "desde": pts[0]["dt"].strftime("%d/%m/%Y")})
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "index.html").write_text(pagina(linhas), encoding="utf-8")
+    print(f"Gerados {len(linhas)} CSV em docs/data/ + página em docs/dados/.")
+
+
+if __name__ == "__main__":
+    main()
