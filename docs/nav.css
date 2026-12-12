@@ -306,6 +306,25 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
   gap: 1.6rem 2rem;
 }
 .rodape-marca p { margin: .35rem 0 0; max-width: 34ch; }
+/* Redes sociais sob a marca: botões de contorno com ícone à esquerda
+   (16px, como o leadingIcon do Button do Refy), raio pill dos tokens. */
+.rodape-redes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.rodape-site a.rodape-rede {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--nav-linha);
+  border-radius: var(--radius-pill, 9999px);
+  font-weight: 600;
+  line-height: 1;
+}
+.rodape-site a.rodape-rede:hover {
+  color: var(--nav-texto-ativo);
+  border-color: var(--nav-texto);
+  text-decoration: none;
+}
+.rodape-rede svg { flex: none; display: block; }
 .rodape-site a.rodape-nome {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: .78rem;
