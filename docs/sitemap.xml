@@ -11,7 +11,8 @@
   <url><loc>https://observatoriodetaxas.tec.br/privacidade/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/termos/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/mcp/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://observatoriodetaxas.tec.br/indicadores/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/tesouro-direto/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/comparador/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/simulador-cdi/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/guias/</loc><lastmod>2026-12-11</lastmod></url>
@@ -572,9 +573,11 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/poupanca/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/salario-minimo/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/taxa-legal/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/tjlp/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/tr/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/</loc><lastmod>2026-12-11</lastmod></url>

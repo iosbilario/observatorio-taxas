@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "9dd4ee28f86e4876",
+  "hash": "e9f18bec7418114d",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
@@ -264,8 +264,8 @@
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "e76550bd7f9dfeff",
-  "lastmod": "2026-12-11"
+  "hash": "65ac8e029acbcf46",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
   "hash": "03072263813229c7",
@@ -347,6 +347,10 @@
   "hash": "3ce90a1f58833896",
   "lastmod": "2026-12-11"
  },
+ "https://observatoriodetaxas.tec.br/indicadores/salario-minimo/": {
+  "hash": "ed11d5b199e31623",
+  "lastmod": "2026-12-12"
+ },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
   "hash": "73389916dbd4a390",
   "lastmod": "2026-11-27"
@@ -358,6 +362,10 @@
  "https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/": {
   "hash": "846eb2c5f453a3bf",
   "lastmod": "2026-12-11"
+ },
+ "https://observatoriodetaxas.tec.br/indicadores/taxa-legal/": {
+  "hash": "dad83138eeeb630d",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tjlp/": {
   "hash": "bf72a205a3431636",
@@ -2518,6 +2526,10 @@
  "https://observatoriodetaxas.tec.br/termos/": {
   "hash": "ee8314d0ca6843ac",
   "lastmod": "2026-11-13"
+ },
+ "https://observatoriodetaxas.tec.br/tesouro-direto/": {
+  "hash": "68278d22ada61bd5",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/var.html": {
   "hash": "f056cbc2366161de",
