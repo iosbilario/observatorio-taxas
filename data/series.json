@@ -223,5 +223,23 @@
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
     "valor_atual": "69.70"
+  },
+  {
+    "codigo": 29543,
+    "data_referencia": "01/12/2026",
+    "grupo": "Juros",
+    "nome": "Taxa Legal - mensal (%)",
+    "pontos": 10,
+    "ultima_mudanca": "01/12/2026",
+    "valor_atual": "0.747751"
+  },
+  {
+    "codigo": 1619,
+    "data_referencia": "01/12/2026",
+    "grupo": "Atividade & Emprego",
+    "nome": "Salário mínimo nacional (R$)",
+    "pontos": 144,
+    "ultima_mudanca": "01/01/2026",
+    "valor_atual": "1621"
   }
 ]

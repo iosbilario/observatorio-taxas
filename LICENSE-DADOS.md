@@ -26,6 +26,8 @@ CSS e JavaScript das páginas em docs/) está sob a licença MIT (arquivo
 | 20539, 20714, 21082 | Crédito: saldo da carteira, taxa média de juros e inadimplência (totais) |
 | 13621 | Reservas internacionais, conceito caixa |
 | 4513 | Dívida líquida do setor público (% do PIB) |
+| 29543 | Taxa Legal (Lei 14.905/2024) |
+| 1619 | Salário mínimo |
 
 O Banco Central publica essas séries no
 [Portal de Dados Abertos do BCB](https://dadosabertos.bcb.gov.br/) sob a
@@ -66,6 +68,14 @@ portal sem autorização. O Observatório não copia conteúdo desse portal; obt
 os valores agregados mensais pelo SGS, onde são públicos. Quem pretende
 redistribuir IGP-M ou IGP-DI em escala ou com fins comerciais deve consultar
 a FGV IBRE.
+
+## 2.1 Taxas do Tesouro Direto
+
+As taxas e os preços dos títulos do Tesouro Direto vêm do conjunto
+"Taxas dos Títulos Ofertados pelo Tesouro Direto", do Tesouro Transparente
+(Secretaria do Tesouro Nacional), sob **ODbL 1.0**, com atribuição. O recorte
+publicado em `data/tesouro.json` e na página do Tesouro Direto segue os mesmos
+termos.
 
 ## 3. Valores calculados pelo Observatório
 

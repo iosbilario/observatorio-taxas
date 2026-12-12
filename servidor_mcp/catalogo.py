@@ -106,6 +106,12 @@ SERIES: dict[int, dict] = {
                 natureza="estoque", produtor=BCB, apelidos=["reservas", "reservas-internacionais"]),
     4513: dict(nome="Dívida líquida do setor público", unidade="% do PIB", periodicidade="mensal",
                natureza="taxa_nivel", produtor=BCB, apelidos=["divida-liquida", "dlsp", "divida-publica"]),
+    29543: dict(nome="Taxa Legal — mensal", unidade="% no mês", periodicidade="mensal",
+                natureza="variacao_mensal", produtor=BCB,
+                apelidos=["taxa-legal", "juros-legais", "art-406"]),
+    1619: dict(nome="Salário mínimo nacional", unidade="R$ por mês", periodicidade="mensal",
+               natureza="estoque", produtor=BCB,
+               apelidos=["salario-minimo", "minimo", "piso-nacional"]),
 }
 
 

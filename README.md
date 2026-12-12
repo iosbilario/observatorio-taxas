@@ -41,7 +41,7 @@
 </p>
 
 O Observatório de Taxas publica indicadores econômicos do Brasil (Selic,
-IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 25 séries) com o histórico completo de
+IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 27 séries) com o histórico completo de
 cada número. Um robô coleta as séries a cada 6 horas e grava cada mudança como
 um commit neste repositório. O site é estático, gratuito e sem cadastro, com
 modo claro e escuro feitos com o [Refy Design](https://refy.design/).

@@ -82,6 +82,11 @@ series:
   - codigo: 256
     nome: "TJLP - Taxa de Juros de Longo Prazo (% a.a.)"
     grupo: "Juros"
+  - codigo: 29543
+    # Taxa Legal mensal (Lei 14.905/2024, Resolução CMN 5.171/2024): Selic
+    # deduzida do IPCA-15 do mês anterior, com piso zero, apurada pelo BCB.
+    nome: "Taxa Legal - mensal (%)"
+    grupo: "Juros"
   # --- Inflação ---
   - codigo: 433
     nome: "IPCA - variação mensal (%)"
@@ -117,6 +122,9 @@ series:
     grupo: "Atividade & Emprego"
   - codigo: 24369
     nome: "Taxa de desocupação - PNAD (%)"
+    grupo: "Atividade & Emprego"
+  - codigo: 1619
+    nome: "Salário mínimo nacional (R$)"
     grupo: "Atividade & Emprego"
   # --- Crédito --- (nomes conferidos no Portal de Dados Abertos do BCB, 13/11/2026)
   - codigo: 20539

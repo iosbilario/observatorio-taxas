@@ -15,7 +15,7 @@ Site 100% estático (GitHub Pages), gratuito e sem cadastro. Os dados são arqui
 
 ## Indicadores
 
-- [Indicadores econômicos do Brasil hoje](https://observatoriodetaxas.tec.br/indicadores/): tabela com as 25 séries, valor atual, data de referência e produtor, em HTML estático
+- [Indicadores econômicos do Brasil hoje](https://observatoriodetaxas.tec.br/indicadores/): tabela com as 27 séries, valor atual, data de referência e produtor, em HTML estático
 - Uma página por indicador em `https://observatoriodetaxas.tec.br/indicadores/<slug>/` (ex.: [meta-selic](https://observatoriodetaxas.tec.br/indicadores/meta-selic/), [ipca](https://observatoriodetaxas.tec.br/indicadores/ipca/), [dolar](https://observatoriodetaxas.tec.br/indicadores/dolar/), [cdi](https://observatoriodetaxas.tec.br/indicadores/cdi/)): a primeira frase traz valor, unidade, referência e produtor; seguem o que o indicador mede, últimos 12 meses, ficha técnica e JSON-LD Dataset e FAQPage
 
 ## Ferramentas de cálculo
