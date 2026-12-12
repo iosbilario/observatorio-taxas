@@ -757,10 +757,10 @@ def main() -> None:
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
     # As páginas por mês e por ano, os CSV com a página /dados/, a página
-    # do Focus e as páginas-pergunta de rendimento derivam das mesmas séries
-    # e entram aqui para rodarem junto em toda coleta, sem um passo a mais no
-    # pipeline. Se a API do Focus não responder, a página usa o último
-    # retrato guardado em data/focus.json.
+    # do Focus, as páginas-pergunta de rendimento e o resumo do mês derivam
+    # das mesmas séries e entram aqui para rodarem junto em toda coleta, sem
+    # um passo a mais no pipeline. Se a API do Focus não responder, a página
+    # usa o último retrato guardado em data/focus.json.
     import build_periodos
     build_periodos.main()
     import build_dados
@@ -769,6 +769,8 @@ def main() -> None:
     build_focus.main()
     import build_perguntas
     build_perguntas.main()
+    import build_resumo
+    build_resumo.main()
 
 
 if __name__ == "__main__":
