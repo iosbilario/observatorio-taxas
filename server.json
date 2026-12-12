@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iosbilario/observatorio-de-taxas",
+  "title": "Observatório de Taxas",
+  "description": "Brazilian economic indicators (Selic, IPCA, PTAX, Focus) with source and history since 2015.",
+  "repository": {
+    "url": "https://github.com/iosbilario/observatorio-taxas",
+    "source": "github"
+  },
+  "version": "1.14.0",
+  "websiteUrl": "https://observatoriodetaxas.tec.br/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://observatorio-taxas-mcp.onrender.com/mcp"
+    }
+  ]
+}
