@@ -113,7 +113,7 @@ def pagina_mes(ano: int, mes: int, hist: dict[int, list[dict]],
     if i < len(meses) - 1:
         a, m = meses[i + 1]
         nav.append(f'<a class="pill" href="{url_mes(a, m)}">{MESES[m - 1]} de {a} →</a>')
-    title = f"Índices de {nome_mes}: Selic, IPCA, dólar e os demais indicadores | Observatório de Taxas"
+    title = f"Índices de {nome_mes} | Observatório de Taxas"
     desc = (f"Os números fechados de {nome_mes} lado a lado: " + ", ".join(destaques)
             + ". Juros, inflação, câmbio, desemprego, crédito e dívida, com a fonte de cada número "
               "(Banco Central, IBGE, FGV e B3).")
@@ -171,7 +171,7 @@ def pagina_ano(ano: int, hist: dict[int, list[dict]], meses: list[tuple[int, int
                             fim["dt"].strftime("%d/%m/%Y")))
         destaques.append(f"dólar a {bi.valor(1, fim['valor'])}")
     nav_meses = "".join(f'<a class="pill" href="{url_mes(ano, m)}">{MESES[m - 1]}</a>' for m in do_ano)
-    title = f"Índices do ano de {ano}: CDI, IPCA, Selic e dólar | Observatório de Taxas"
+    title = f"Índices do ano de {ano} | Observatório de Taxas"
     desc = (f"Os acumulados de {periodo} lado a lado: " + ", ".join(destaques)
             + ". Com a fonte de cada número (Banco Central, IBGE, FGV e B3) e o retrato de cada mês.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Indicadores", HUB_URL),
