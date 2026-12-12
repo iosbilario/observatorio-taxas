@@ -789,6 +789,8 @@ def main() -> None:
     build_resumo.main()
     import build_tesouro
     build_tesouro.main()
+    import build_multa_juros
+    build_multa_juros.main()
 
 
 if __name__ == "__main__":
