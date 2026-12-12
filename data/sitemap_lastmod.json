@@ -1,14 +1,14 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "bdbe5f1d8aed721a",
-  "lastmod": "2026-12-11"
+  "hash": "9dd4ee28f86e4876",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/apoie/": {
   "hash": "36b7c8caf6249415",
   "lastmod": "2026-11-13"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "49ed48eff83cb49c",
+  "hash": "2c7677a7809eba10",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -196,8 +196,8 @@
   "lastmod": "2026-12-11"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
-  "hash": "0e829b756d5814f2",
-  "lastmod": "2026-12-11"
+  "hash": "e1e9d4ce3cdc91a2",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/cdi/2026-10/": {
   "hash": "adcc11ad863a8f27",
@@ -218,6 +218,10 @@
  "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W49/": {
   "hash": "343acf8d184a6c42",
   "lastmod": "2026-12-05"
+ },
+ "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W50/": {
+  "hash": "6083fa5c03ce8cb0",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/ipca/2026-10/": {
   "hash": "25d3d367d1391799",
@@ -256,8 +260,8 @@
   "lastmod": "2026-12-11"
  },
  "https://observatoriodetaxas.tec.br/historico/": {
-  "hash": "6aa87ad97df7ea6e",
-  "lastmod": "2026-12-11"
+  "hash": "ab5855cc77d641d3",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
   "hash": "e76550bd7f9dfeff",
@@ -284,8 +288,8 @@
   "lastmod": "2026-12-11"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "0f929c9d45391cc9",
-  "lastmod": "2026-12-11"
+  "hash": "a6f45aa150ebeb64",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
   "hash": "afc839bfe58462b7",
@@ -320,7 +324,7 @@
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca/": {
-  "hash": "ab077467baa7bf97",
+  "hash": "5b6b9725b897f8e7",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/": {

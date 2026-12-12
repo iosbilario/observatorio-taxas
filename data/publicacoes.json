@@ -1024,6 +1024,139 @@
     "curto": "43dd132",
     "sha": "43dd1325d711751f0dc8cdd19a43de35b2d30aec"
    }
+  },
+  {
+   "carga_inicial": false,
+   "codigo": 1,
+   "competencia": "2026-W50",
+   "divulgacao_oficial": null,
+   "id": "dolar-2026-W50",
+   "identificado": {
+    "commit": "43dd1325d711751f0dc8cdd19a43de35b2d30aec",
+    "gerado_em": "2026-12-11T19:39:13-03:00"
+   },
+   "leitura": {
+    "codigo": 1,
+    "competencia": "2026-W50",
+    "diaria": {
+     "data": "2026-12-11",
+     "data_anterior": "2026-12-10",
+     "valor": 5.7407,
+     "valor_anterior": 5.7344,
+     "variacao_pct": 0.10986328125,
+     "variacao_reais": 0.006300000000000416
+    },
+    "entradas": {
+     "2026-12-04": 5.6934,
+     "2026-12-11": 5.7407
+    },
+    "fechamento": {
+     "data": "2026-12-11",
+     "data_anterior": "2026-12-04",
+     "semana": "2026-W50",
+     "semana_anterior": "2026-W49",
+     "valor": 5.7407,
+     "valor_anterior": 5.6934,
+     "variacao_pct": 0.8307865247479729,
+     "variacao_reais": 0.047300000000000786
+    },
+    "frases": [
+     "Na cotação de 11/12/2026, a PTAX de venda ficou em R$ 5,7407, +R$ 0,0063 (+0,11%) em relação à observação anterior, de 10/12/2026 (R$ 5,7344).",
+     "Na semana de 07/12 a 11/12/2026, o dólar subiu: a última cotação, de sexta-feira 11/12/2026, foi R$ 5,7407, +R$ 0,0473 (+0,83%) contra a última da semana anterior, de sexta-feira 04/12/2026 (R$ 5,6934)."
+    ],
+    "hoje": "2026-12-12",
+    "kpis": [
+     [
+      "Última cotação",
+      "R$ 5,7407 em 11/12/2026"
+     ],
+     [
+      "Contra a observação anterior",
+      "+R$ 0,0063 (+0,11%) desde 10/12/2026"
+     ],
+     [
+      "Fechamento da semana",
+      "R$ 5,7407 em 11/12/2026"
+     ],
+     [
+      "Contra a semana anterior",
+      "+R$ 0,0473 (+0,83%) desde 04/12/2026"
+     ]
+    ],
+    "nome": "Dólar PTAX (venda)",
+    "nota": "A PTAX é a taxa de referência calculada pelo Banco Central em cada dia útil. Variação em reais = cotação nova − cotação de comparação; em percentual = cotação nova ÷ cotação de comparação − 1. A explicação mostra só o movimento da cotação: atribuí-lo a juros, fluxo ou notícias exigiria outros dados.",
+    "parcial": null,
+    "regra": "leitura-ptax-semanal-v1",
+    "tabela": {
+     "cab": [
+      "Dia",
+      "Semana",
+      "PTAX de venda (R$)"
+     ],
+     "linhas": [
+      [
+       "segunda-feira 30/11/2026",
+       "anterior",
+       "5,5501"
+      ],
+      [
+       "terça-feira 01/12/2026",
+       "anterior",
+       "5,5686"
+      ],
+      [
+       "quarta-feira 02/12/2026",
+       "anterior",
+       "5,5912"
+      ],
+      [
+       "quinta-feira 03/12/2026",
+       "anterior",
+       "5,6065"
+      ],
+      [
+       "sexta-feira 04/12/2026",
+       "anterior",
+       "5,6934"
+      ],
+      [
+       "segunda-feira 07/12/2026",
+       "encerrada",
+       "5,6706"
+      ],
+      [
+       "terça-feira 08/12/2026",
+       "encerrada",
+       "5,7726"
+      ],
+      [
+       "quarta-feira 09/12/2026",
+       "encerrada",
+       "5,6853"
+      ],
+      [
+       "quinta-feira 10/12/2026",
+       "encerrada",
+       "5,7344"
+      ],
+      [
+       "sexta-feira 11/12/2026",
+       "encerrada",
+       "5,7407"
+      ]
+     ]
+    },
+    "titulo": "Dólar PTAX na semana de 07/12 a 11/12/2026: R$ 5,7407, +0,83% na semana"
+   },
+   "registrado_em": "2026-12-12T12:58:50Z",
+   "revisa": null,
+   "revisao": 0,
+   "serie": "dolar",
+   "url": "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W50/",
+   "versao_dados": {
+    "curto": "b62b4dc",
+    "sha": "b62b4dcbe65547ca5e7a847b69bb08bda4f93bfc"
+   }
   }
  ]
 }
