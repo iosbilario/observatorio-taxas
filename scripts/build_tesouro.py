@@ -146,7 +146,8 @@ até o vencimento. As taxas são as indicativas da manhã do arquivo oficial, e 
 licença ODbL 1.0, com atribuição. O recorte desta página, em JSON, está em
 <a href="{BASE_URL}/data/tesouro.json">tesouro.json</a>, e cada coleta que muda algum número vira um commit
 no <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>. Para comparar com o
-CDI e a poupança nas taxas de hoje, veja o <a href="{BASE_URL}/comparador/">comparador Selic, CDI e IPCA</a> e o
+CDI e a poupança nas taxas de hoje, veja o <a href="{BASE_URL}/comparador/">comparador Selic, CDI e IPCA</a>, o
+<a href="{BASE_URL}/juro-real-hoje/">juro real de hoje</a> e o
 <a href="{BASE_URL}/simulador-cdi/">simulador de CDI</a>. Conteúdo informativo, sem recomendação de
 investimento.</p></section>
 </article>"""

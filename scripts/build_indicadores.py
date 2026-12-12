@@ -604,6 +604,8 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
         "variableMeasured": {"@type": "PropertyValue", "name": m["nome"], "unitText": m["unidade"],
                              "value": ult["valor"]},
         "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv",
+             "contentUrl": f"{BASE_URL}/data/{codigo}_history.csv"},
             {"@type": "DataDownload", "encodingFormat": "application/json",
              "contentUrl": f"{BASE_URL}/data/{codigo}_history.json"},
             {"@type": "DataDownload", "encodingFormat": "application/json",
@@ -684,7 +686,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 </dl></section>
 {faq_html(perguntas)}
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Ferramentas e dados</h2>
-<p>{"".join(relacionados)}<a class="pill" href="{BASE_URL}/data/{codigo}_history.json">Série em JSON</a><a class="pill" href="{HUB_URL}">Todos os indicadores</a></p>
+<p>{"".join(relacionados)}<a class="pill" href="{BASE_URL}/data/{codigo}_history.csv" download>Série em CSV (Excel)</a><a class="pill" href="{BASE_URL}/data/{codigo}_history.json">Série em JSON</a><a class="pill" href="{BASE_URL}/dados/">Dados abertos</a><a class="pill" href="{HUB_URL}">Todos os indicadores</a></p>
 </section>
 </article>"""
     produtores = f"{m['nome']} produzido por {prod['nome']} ({prod['sigla']})"
@@ -694,6 +696,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 
 
 def hub(linhas: list[dict]) -> str:
+    ultimo_ipca = load_history(433)[-1]["dt"]
     title = "Indicadores econômicos do Brasil hoje | Observatório de Taxas"
     desc = (f"Os {len(linhas)} indicadores acompanhados pelo Observatório de Taxas, com valor atual, data de referência "
             "e produtor: juros, inflação, câmbio, atividade, crédito, setor externo e fiscal. Dados oficiais do SGS do "
@@ -733,7 +736,11 @@ def hub(linhas: list[dict]) -> str:
 a data de referência e quem produz cada número. Todos vêm da API pública do SGS do Banco Central do Brasil e são
 conferidos a cada 6 horas.</p>
 <p class="mut">Cada indicador tem uma página com o que ele mede, os últimos 12 meses, gráfico, ficha técnica e a
-série completa em JSON. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>,
+série completa em JSON. Os números fechados de cada mês e de cada ano ficam lado a lado nas páginas de
+<a href="{HUB_URL}{MESES[ultimo_ipca.month - 1]}-{ultimo_ipca.year}/">índices de {MESES[ultimo_ipca.month - 1]} de {ultimo_ipca.year}</a>
+e de <a href="{HUB_URL}{ultimo_ipca.year}/">índices do ano de {ultimo_ipca.year}</a>, com navegação para os
+períodos anteriores. Para baixar tudo em CSV pronto para o Excel ou em JSON, veja
+<a href="{BASE_URL}/dados/">dados abertos</a>. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>,
 e assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
 {"".join(blocos)}
 </article>"""
@@ -764,8 +771,22 @@ def main() -> None:
                        "produtor": cat.SERIES[cod]["produtor"]["sigla"]})
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
-    # A página do Tesouro Direto entra aqui para rodar junto em toda coleta,
-    # sem um passo a mais no pipeline.
+    # As páginas por mês e por ano, os CSV com a página /dados/, a página
+    # do Focus, as páginas-pergunta de rendimento, o resumo do mês e a
+    # página do Tesouro Direto derivam das mesmas séries e entram aqui para
+    # rodarem junto em toda coleta, sem um passo a mais no pipeline. Se a
+    # API do Focus não responder, a página usa o último retrato guardado em
+    # data/focus.json.
+    import build_periodos
+    build_periodos.main()
+    import build_dados
+    build_dados.main()
+    import build_focus
+    build_focus.main()
+    import build_perguntas
+    build_perguntas.main()
+    import build_resumo
+    build_resumo.main()
     import build_tesouro
     build_tesouro.main()
 
