@@ -491,6 +491,16 @@ def bloco_leitura(codigo: int, pts: list[dict]) -> str:
             f'{D.conta_de(lt, chave, "../../", "leitura-conta-t", h="h3")}{perm}{anteriores}</section>')
 
 
+def bloco_regiao_grupo(codigo: int) -> str:
+    """Na página do IPCA nacional (mês e 12 meses), o caminho para o mesmo
+    índice aberto por área de coleta e por grupo de despesas
+    (build_ipca_regiao_grupo.py, IBGE SIDRA tabela 7060)."""
+    if codigo not in (433, 13522):
+        return ""
+    import build_ipca_regiao_grupo as R
+    return R.bloco_na_pagina_nacional()
+
+
 CALENDARIO_POR_CODIGO = {433: "ipca", 7478: "ipca15", 432: "copom"}
 
 
@@ -661,6 +671,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 {convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}
 {bloco_proximo_evento(codigo)}
 {bloco_leitura(codigo, pts)}
+{bloco_regiao_grupo(codigo)}
 {bloco_mudancas(codigo)}
 <section class="card" aria-labelledby="oque-t"><h2 id="oque-t">O que é</h2>
 <p>{e(p['o_que'])}</p><p>{e(p['uso'])}</p>
@@ -739,7 +750,10 @@ conferidos a cada 6 horas.</p>
 série completa em JSON. Os números fechados de cada mês e de cada ano ficam lado a lado nas páginas de
 <a href="{HUB_URL}{MESES[ultimo_ipca.month - 1]}-{ultimo_ipca.year}/">índices de {MESES[ultimo_ipca.month - 1]} de {ultimo_ipca.year}</a>
 e de <a href="{HUB_URL}{ultimo_ipca.year}/">índices do ano de {ultimo_ipca.year}</a>, com navegação para os
-períodos anteriores. Para baixar tudo em CSV pronto para o Excel ou em JSON, veja
+períodos anteriores. O IPCA também está aberto por
+<a href="{HUB_URL}ipca-por-regiao/">área de coleta</a>, com ranking das regiões e uma página para cada
+cidade, e por <a href="{HUB_URL}ipca-por-grupo/">grupo de despesas</a>, com peso e contribuição de
+cada grupo. Para baixar tudo em CSV pronto para o Excel ou em JSON, veja
 <a href="{BASE_URL}/dados/">dados abertos</a>. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>,
 e assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
 {"".join(blocos)}
@@ -789,6 +803,12 @@ def main() -> None:
     build_resumo.main()
     import build_tesouro
     build_tesouro.main()
+    # IPCA por região e por grupo (IBGE SIDRA 7060): gera só do retrato
+    # guardado em data/ipca_regiao_grupo.json, sem rede. Quem coleta é o
+    # fetch.py na coleta do monitor (build_ipca_regiao_grupo.coletar()),
+    # para a regeneração do CI de PR não depender da API do IBGE.
+    import build_ipca_regiao_grupo
+    build_ipca_regiao_grupo.main([])
 
 
 if __name__ == "__main__":
