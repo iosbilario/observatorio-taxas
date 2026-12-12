@@ -186,8 +186,7 @@ já com o IR.</p>
                       f"<td class=\"num\">{fmt_num(regra, 2)} anos</td></tr>")
     out["em-quanto-tempo-o-dinheiro-dobra"] = pagina(
         "em-quanto-tempo-o-dinheiro-dobra",
-        f"Em quanto tempo o dinheiro dobra hoje: {fmt_num(anos_para_dobrar(t['cdi']), 1)} anos a 100% do CDI "
-        "| Observatório de Taxas",
+        "Em quanto tempo o dinheiro dobra hoje | Observatório de Taxas",
         f"A 100% do CDI, {fmt_num(t['cdi'], 2)}% ao ano, o dinheiro dobra em "
         f"{fmt_num(anos_para_dobrar(t['cdi']), 2)} anos pela conta exata. Na poupança, "
         f"{fmt_num(anos_para_dobrar(t['poup_ano']), 2)} anos. Conta exata, regra de 72 e o prazo em poder "
@@ -249,7 +248,7 @@ regressivo sobre o rendimento, o que reduz o juro real líquido.</p></section>
 = {fmt_num(juro_real_selic, 2)}% ao ano. A subtração simples daria
 {fmt_num(t['selic'] - t['ipca12'], 2)}% ao ano, um pouco acima do valor certo.</p>
 <p>O IPCA usado é o dos últimos 12 meses já divulgados, não uma projeção. Para o que o mercado espera da
-inflação e da Selic, veja o <a href="{BASE_URL}/focus/">Boletim Focus</a>.</p>
+inflação e da Selic, veja o <a href="https://www.bcb.gov.br/publicacoes/focus">Boletim Focus do Banco Central</a>.</p>
 <p>Fontes: meta Selic e poupança do Banco Central (séries 432 e 195), CDI da B3 (série 4389, {cdi_ref}),
 IPCA do IBGE (série 13522, {ipca_ref}).</p></section>""",
         [("O que é juro real?",

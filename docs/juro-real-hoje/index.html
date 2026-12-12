@@ -66,6 +66,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -145,7 +148,7 @@ regressivo sobre o rendimento, o que reduz o juro real líquido.</p></section>
 = 8,52% ao ano. A subtração simples daria
 8,93% ao ano, um pouco acima do valor certo.</p>
 <p>O IPCA usado é o dos últimos 12 meses já divulgados, não uma projeção. Para o que o mercado espera da
-inflação e da Selic, veja o <a href="https://observatoriodetaxas.tec.br/focus/">Boletim Focus</a>.</p>
+inflação e da Selic, veja o <a href="https://www.bcb.gov.br/publicacoes/focus">Boletim Focus do Banco Central</a>.</p>
 <p>Fontes: meta Selic e poupança do Banco Central (séries 432 e 195), CDI da B3 (série 4389, 10/12/2026),
 IPCA do IBGE (série 13522, novembro de 2026).</p></section>
 <section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>O que é juro real?</h3><p>É o rendimento que sobra depois de descontar a inflação do período. Mede o ganho de poder de compra, e não só o crescimento do saldo em reais.</p><h3>Por que não subtrair a inflação da Selic?</h3><p>Porque os percentuais incidem sobre bases diferentes. O certo é dividir os fatores, como na fórmula de Fisher mostrada na página. A subtração aproxima, mas superestima o juro real.</p></section>
