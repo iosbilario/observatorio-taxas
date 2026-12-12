@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-pMJ00se25PJveBnvJzLY2CbaBrAPEcW+JWBcL3oXZIE='; connect-src 'self' https://observatoriotaxas.goatcounter.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
+<title>Correção monetária com multa e juros de mora em janeiro de 2027</title>
+<meta name="description" content="Calcule quanto vale hoje uma dívida vencida: correção pelo IPCA, IGP-M, INPC, IGP-DI, Selic ou taxa legal, mais multa e juros de mora pro rata die, com a conta aberta linha a linha e a fonte de cada índice. Gratuito e sem cadastro."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Correção monetária com multa e juros de mora em janeiro de 2027"/>
+<meta property="og:description" content="Calcule quanto vale hoje uma dívida vencida: correção pelo IPCA, IGP-M, INPC, IGP-DI, Selic ou taxa legal, mais multa e juros de mora pro rata die, com a conta aberta linha a linha e a fonte de cada índice. Gratuito e sem cadastro."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Correção monetária com multa e juros de mora", "url": "https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "isPartOf": {"@id": "https://observatoriodetaxas.tec.br/#website"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Observatório de Taxas", "item": "https://observatoriodetaxas.tec.br/"}, {"@type": "ListItem", "position": 2, "name": "Correção monetária", "item": "https://observatoriodetaxas.tec.br/correcao/"}, {"@type": "ListItem", "position": 3, "name": "Multa e juros de mora", "item": "https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/"}]}}, {"@type": "FAQPage", "url": "https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/", "name": "Correção monetária com multa e juros de mora em janeiro de 2027", "inLanguage": "pt-BR", "isPartOf": {"@id": "https://observatoriodetaxas.tec.br/#website"}, "mainEntity": [{"@type": "Question", "name": "Como calcular correção monetária com multa e juros de mora?", "acceptedAnswer": {"@type": "Answer", "text": "Primeiro o valor original é corrigido pelo índice do contrato ou da decisão, aplicando de forma composta a variação mensal dos meses posteriores ao vencimento até o pagamento. Sobre o valor corrigido incide a multa percentual. Os juros de mora são simples: taxa mensal dividida por 30, vezes os dias de atraso, sobre a base combinada. A calculadora mostra cada parcela separada."}}, {"@type": "Question", "name": "A multa incide sobre o valor original ou o corrigido?", "acceptedAnswer": {"@type": "Answer", "text": "Nesta calculadora, sobre o valor corrigido, que é a convenção mais comum em contrato e em cobrança de condomínio. Se o seu contrato diz outra coisa, ajuste o percentual até reproduzir a cláusula e confira a conta linha a linha."}}, {"@type": "Question", "name": "Juros de mora de 1% ao mês por 45 dias são quanto?", "acceptedAnswer": {"@type": "Answer", "text": "Juros simples pro rata die: 1% dividido por 30 dias, vezes 45, dá 1,5% sobre a base. Num valor corrigido de R$ 1.000,00, são R$ 15,00 de juros no período."}}, {"@type": "Question", "name": "Posso usar a Selic ou a taxa legal como índice de correção?", "acceptedAnswer": {"@type": "Answer", "text": "Pode, as duas estão na calculadora. Só atenção para não contar duas vezes: se a correção já é pela Selic ou pela taxa legal, que embutem juros, somar juros de mora por cima pode duplicar o encargo. Confira o que o contrato ou a decisão determina."}}, {"@type": "Question", "name": "Isso substitui o cálculo do contador ou do advogado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É uma simulação com hipóteses declaradas na página, feita com índices oficiais. Contrato, convenção de condomínio e decisão judicial podem definir índice, multa e juros diferentes, e é essa definição que vale."}}]}]}</script>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibmplexmono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+/* Foco visível e consistente (WCAG 2.4.7) + link "pular para o conteúdo" */
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none;border-bottom:0}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.crumb{font-family:"IBM Plex Mono",monospace;color:var(--papel-45);font-size:.78rem;letter-spacing:.02em;border-bottom:0}
+.crumb a{color:var(--papel-70);border-bottom:0}.crumb a:hover{color:var(--papel)}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.08;letter-spacing:-.015em;margin:.5em 0 .35em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.1rem 1.2rem 1.3rem;margin:1rem 0}
+.big{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5vw,2.7rem);color:var(--carimbo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}.big.neg{color:var(--queda)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--linha)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--papel-45);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+tfoot th{color:var(--papel);border-bottom:0;padding-top:12px}
+input,select{background:var(--campo);border:1px solid var(--linha);border-radius:8px;color:var(--papel);padding:.6rem .7rem;font:inherit;font-size:1rem;width:100%}
+input:focus-visible,select:focus-visible{outline:2px solid var(--carimbo);outline-offset:1px}
+label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
+button:hover{filter:brightness(1.06)}
+button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.mut{color:var(--papel-45);font-size:.84rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
+a.pill{border-bottom:1px solid var(--linha)}a.pill:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent);color:var(--papel)}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.faq h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+.faq p{margin:0 0 .4rem;color:var(--papel-70)}
+</style>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../nav.css?v=ff08b0b359" />
+  <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
+  <link rel="stylesheet" href="../tema.css?v=36324d6552" />
+  <script src="../tema.js?v=02cb43da0a"></script>
+  <script src="../estrelas.js?v=b002890fba" defer></script>
+  <script src="../nav.js?v=4e1f9f9dc1" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- Header replicado de partials/nav.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<header class="nav-site">
+  <div class="nav-caixa">
+    <a class="nav-marca" href="../index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observatório de Taxas</a>
+    <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
+    <nav class="nav-itens" id="nav-principal" aria-label="Navegação principal">
+      <a href="../index.html" data-nav="painel">Painel</a>
+      <a href="../rebobinar.html" data-nav="rebobinador">Rebobinador</a>
+      <a href="../var.html" data-nav="var" title="VAR da Economia">Conferir uma afirmação</a>
+      <a href="../indicadores/" data-nav="indicadores">Indicadores</a>
+      <a href="../reajuste/index.html" data-nav="calculadoras">Calculadoras</a>
+      <a href="../retransmissora.html" data-nav="embeds">Embeds</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
+      <svg class="nav-github-logo" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="nav-github-rotulo"><span aria-hidden="true">☆</span> Estrela</span>
+      <span class="nav-github-total" data-estrelas hidden></span>
+    </a>
+    <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- nav:end -->
+<div class="wrap">
+<nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/correcao/">Correção monetária</a> › <span aria-current="page">Multa e juros de mora</span></nav>
+<main id="conteudo">
+
+<h1>Correção monetária com multa e juros de mora</h1>
+<p>Quanto vale hoje uma dívida que venceu meses atrás? Informe o valor, as datas e as
+regras do seu contrato. A conta sai aberta, parcela por parcela, com índice oficial e
+a hipótese de cada encargo declarada.</p>
+<div class="card">
+<h2>Calcule o valor atualizado</h2>
+<form id="calc-form">
+<label for="valor">Valor original (R$)</label>
+<input id="valor" type="text" inputmode="decimal" placeholder="1.000,00"/>
+<label for="indice">Índice de correção</label>
+<select id="indice"><option value="ipca">IPCA</option><option value="igpm">IGP-M</option><option value="inpc">INPC</option><option value="igpdi">IGP-DI</option><option value="selic">Selic acumulada no mês</option><option value="taxa-legal">Taxa legal (Lei 14.905/2024)</option></select>
+<div class="grid">
+<div><label for="venc">Data do vencimento</label><input id="venc" type="date"/></div>
+<div><label for="pag">Data do pagamento</label><input id="pag" type="date"/></div>
+</div>
+<div class="grid">
+<div><label for="multa">Multa (%)</label><input id="multa" type="text" inputmode="decimal" value="2"/></div>
+<div><label for="juros">Juros de mora (% ao mês)</label><input id="juros" type="text" inputmode="decimal" value="1"/></div>
+</div>
+<fieldset style="border:0;padding:0;margin:12px 0 0">
+<legend class="mut">Juros calculados sobre</legend>
+<label style="display:inline-block;text-transform:none;letter-spacing:0;font-size:.95rem;margin-right:1rem">
+<input type="radio" name="base" value="corrigido" checked style="width:auto"/> valor corrigido</label>
+<label style="display:inline-block;text-transform:none;letter-spacing:0;font-size:.95rem">
+<input type="radio" name="base" value="original" style="width:auto"/> valor original</label>
+</fieldset>
+<button type="submit">Calcular total</button>
+</form>
+<div id="res" aria-live="polite"></div>
+<p class="mut">Convenção desta calculadora: a correção aplica a variação mensal do índice dos
+meses posteriores ao mês do vencimento até o mês do pagamento. A multa incide sobre o valor
+corrigido. Os juros são simples, taxa mensal dividida por 30 vezes os dias de atraso.</p>
+</div>
+
+<div class="card">
+<h2>Exemplo de condomínio atrasado</h2>
+<p>Valor de R$ 850,00 vencido em 10/07/2026 e pago em
+12/11/2026, 125 dias depois. Correção pelo IPCA, multa de
+2,00% sobre o valor corrigido e juros de mora de 1,00%
+ao mês sobre o valor corrigido.</p>
+<table>
+<tr><td>Valor original</td><td>R$ 850,00</td></tr>
+<tr><td>Correção pelo IPCA (fator 1,010004)</td><td>R$ 8,50</td></tr>
+<tr><td>Valor corrigido</td><td>R$ 858,50</td></tr>
+<tr><td>Multa de 2,00%</td><td>R$ 17,17</td></tr>
+<tr><td>Juros de 1,00% ao mês por 125 dias</td><td>R$ 35,77</td></tr>
+</table>
+<p class="res">Total a pagar: <b>R$ 911,44</b></p>
+</div>
+<div class="card">
+<h2>Exemplo de boleto atrasado</h2>
+<p>Valor de R$ 1.299,90 vencido em 15/09/2026 e pago em
+12/11/2026, 58 dias depois. Correção pelo INPC, multa de
+2,00% sobre o valor corrigido e juros de mora de 1,00%
+ao mês sobre o valor corrigido.</p>
+<table>
+<tr><td>Valor original</td><td>R$ 1.299,90</td></tr>
+<tr><td>Correção pelo INPC (fator 1,006309)</td><td>R$ 8,20</td></tr>
+<tr><td>Valor corrigido</td><td>R$ 1.308,10</td></tr>
+<tr><td>Multa de 2,00%</td><td>R$ 26,16</td></tr>
+<tr><td>Juros de 1,00% ao mês por 58 dias</td><td>R$ 25,29</td></tr>
+</table>
+<p class="res">Total a pagar: <b>R$ 1.359,55</b></p>
+</div>
+<div class="card">
+<h2>Exemplo de contrato com multa maior</h2>
+<p>Valor de R$ 20.000,00 vencido em 01/02/2026 e pago em
+12/11/2026, 284 dias depois. Correção pelo IGP-M, multa de
+10,00% sobre o valor corrigido e juros de mora de 1,00%
+ao mês sobre o valor corrigido.</p>
+<table>
+<tr><td>Valor original</td><td>R$ 20.000,00</td></tr>
+<tr><td>Correção pelo IGP-M (fator 1,066196)</td><td>R$ 1.323,93</td></tr>
+<tr><td>Valor corrigido</td><td>R$ 21.323,93</td></tr>
+<tr><td>Multa de 10,00%</td><td>R$ 2.132,39</td></tr>
+<tr><td>Juros de 1,00% ao mês por 284 dias</td><td>R$ 2.018,66</td></tr>
+</table>
+<p class="res">Total a pagar: <b>R$ 25.474,98</b></p>
+</div>
+<div class="card">
+<h2>A fórmula, sem mistério</h2>
+<p>Valor corrigido é o valor original vezes o fator do índice no período. Multa é o valor
+corrigido vezes o percentual da multa. Juros são a base escolhida vezes a taxa mensal,
+dividida por 30 e multiplicada pelos dias de atraso. O total é a soma do valor corrigido
+com a multa e os juros.</p>
+<p class="mut">Se a correção for pela Selic ou pela taxa legal, cuidado para não somar juros
+de mora por cima sem conferir o contrato, porque esses índices já embutem juros.</p>
+</div>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>Como calcular correção monetária com multa e juros de mora?</h3><p>Primeiro o valor original é corrigido pelo índice do contrato ou da decisão, aplicando de forma composta a variação mensal dos meses posteriores ao vencimento até o pagamento. Sobre o valor corrigido incide a multa percentual. Os juros de mora são simples: taxa mensal dividida por 30, vezes os dias de atraso, sobre a base combinada. A calculadora mostra cada parcela separada.</p><h3>A multa incide sobre o valor original ou o corrigido?</h3><p>Nesta calculadora, sobre o valor corrigido, que é a convenção mais comum em contrato e em cobrança de condomínio. Se o seu contrato diz outra coisa, ajuste o percentual até reproduzir a cláusula e confira a conta linha a linha.</p><h3>Juros de mora de 1% ao mês por 45 dias são quanto?</h3><p>Juros simples pro rata die: 1% dividido por 30 dias, vezes 45, dá 1,5% sobre a base. Num valor corrigido de R$ 1.000,00, são R$ 15,00 de juros no período.</p><h3>Posso usar a Selic ou a taxa legal como índice de correção?</h3><p>Pode, as duas estão na calculadora. Só atenção para não contar duas vezes: se a correção já é pela Selic ou pela taxa legal, que embutem juros, somar juros de mora por cima pode duplicar o encargo. Confira o que o contrato ou a decisão determina.</p><h3>Isso substitui o cálculo do contador ou do advogado?</h3><p>Não. É uma simulação com hipóteses declaradas na página, feita com índices oficiais. Contrato, convenção de condomínio e decisão judicial podem definir índice, multa e juros diferentes, e é essa definição que vale.</p></section>
+<div class="card"><h2>Só precisa corrigir, sem multa nem juros?</h2>
+<p class="mut">Use a <a href="https://observatoriodetaxas.tec.br/correcao/">calculadora de correção monetária</a> entre
+datas livres, ou a <a href="https://observatoriodetaxas.tec.br/reajuste/">calculadora de reajuste</a> para o reajuste
+anual fechado de contrato.</p></div>
+
+<script src="../demonstrativo.js?v=843502151e"></script>
+<script>
+const SERIES = {"ipca": {"nome": "IPCA", "fonte": "Índice Nacional de Preços ao Consumidor Amplo, série 433 do SGS do Banco Central", "pts": [{"ano": 2015, "mes": 1, "v": 1.24}, {"ano": 2015, "mes": 2, "v": 1.22}, {"ano": 2015, "mes": 3, "v": 1.32}, {"ano": 2015, "mes": 4, "v": 0.71}, {"ano": 2015, "mes": 5, "v": 0.74}, {"ano": 2015, "mes": 6, "v": 0.79}, {"ano": 2015, "mes": 7, "v": 0.62}, {"ano": 2015, "mes": 8, "v": 0.22}, {"ano": 2015, "mes": 9, "v": 0.54}, {"ano": 2015, "mes": 10, "v": 0.82}, {"ano": 2015, "mes": 11, "v": 1.01}, {"ano": 2015, "mes": 12, "v": 0.96}, {"ano": 2016, "mes": 1, "v": 1.27}, {"ano": 2016, "mes": 2, "v": 0.9}, {"ano": 2016, "mes": 3, "v": 0.43}, {"ano": 2016, "mes": 4, "v": 0.61}, {"ano": 2016, "mes": 5, "v": 0.78}, {"ano": 2016, "mes": 6, "v": 0.35}, {"ano": 2016, "mes": 7, "v": 0.52}, {"ano": 2016, "mes": 8, "v": 0.44}, {"ano": 2016, "mes": 9, "v": 0.08}, {"ano": 2016, "mes": 10, "v": 0.26}, {"ano": 2016, "mes": 11, "v": 0.18}, {"ano": 2016, "mes": 12, "v": 0.3}, {"ano": 2017, "mes": 1, "v": 0.38}, {"ano": 2017, "mes": 2, "v": 0.33}, {"ano": 2017, "mes": 3, "v": 0.25}, {"ano": 2017, "mes": 4, "v": 0.14}, {"ano": 2017, "mes": 5, "v": 0.31}, {"ano": 2017, "mes": 6, "v": -0.23}, {"ano": 2017, "mes": 7, "v": 0.24}, {"ano": 2017, "mes": 8, "v": 0.19}, {"ano": 2017, "mes": 9, "v": 0.16}, {"ano": 2017, "mes": 10, "v": 0.42}, {"ano": 2017, "mes": 11, "v": 0.28}, {"ano": 2017, "mes": 12, "v": 0.44}, {"ano": 2018, "mes": 1, "v": 0.29}, {"ano": 2018, "mes": 2, "v": 0.32}, {"ano": 2018, "mes": 3, "v": 0.09}, {"ano": 2018, "mes": 4, "v": 0.22}, {"ano": 2018, "mes": 5, "v": 0.4}, {"ano": 2018, "mes": 6, "v": 1.26}, {"ano": 2018, "mes": 7, "v": 0.33}, {"ano": 2018, "mes": 8, "v": -0.09}, {"ano": 2018, "mes": 9, "v": 0.48}, {"ano": 2018, "mes": 10, "v": 0.45}, {"ano": 2018, "mes": 11, "v": -0.21}, {"ano": 2018, "mes": 12, "v": 0.15}, {"ano": 2019, "mes": 1, "v": 0.32}, {"ano": 2019, "mes": 2, "v": 0.43}, {"ano": 2019, "mes": 3, "v": 0.75}, {"ano": 2019, "mes": 4, "v": 0.57}, {"ano": 2019, "mes": 5, "v": 0.13}, {"ano": 2019, "mes": 6, "v": 0.01}, {"ano": 2019, "mes": 7, "v": 0.19}, {"ano": 2019, "mes": 8, "v": 0.11}, {"ano": 2019, "mes": 9, "v": -0.04}, {"ano": 2019, "mes": 10, "v": 0.1}, {"ano": 2019, "mes": 11, "v": 0.51}, {"ano": 2019, "mes": 12, "v": 1.15}, {"ano": 2020, "mes": 1, "v": 0.21}, {"ano": 2020, "mes": 2, "v": 0.25}, {"ano": 2020, "mes": 3, "v": 0.07}, {"ano": 2020, "mes": 4, "v": -0.31}, {"ano": 2020, "mes": 5, "v": -0.38}, {"ano": 2020, "mes": 6, "v": 0.26}, {"ano": 2020, "mes": 7, "v": 0.36}, {"ano": 2020, "mes": 8, "v": 0.24}, {"ano": 2020, "mes": 9, "v": 0.64}, {"ano": 2020, "mes": 10, "v": 0.86}, {"ano": 2020, "mes": 11, "v": 0.89}, {"ano": 2020, "mes": 12, "v": 1.35}, {"ano": 2021, "mes": 1, "v": 0.25}, {"ano": 2021, "mes": 2, "v": 0.86}, {"ano": 2021, "mes": 3, "v": 0.93}, {"ano": 2021, "mes": 4, "v": 0.31}, {"ano": 2021, "mes": 5, "v": 0.83}, {"ano": 2021, "mes": 6, "v": 0.53}, {"ano": 2021, "mes": 7, "v": 0.96}, {"ano": 2021, "mes": 8, "v": 0.87}, {"ano": 2021, "mes": 9, "v": 1.16}, {"ano": 2021, "mes": 10, "v": 1.25}, {"ano": 2021, "mes": 11, "v": 0.95}, {"ano": 2021, "mes": 12, "v": 0.73}, {"ano": 2022, "mes": 1, "v": 0.54}, {"ano": 2022, "mes": 2, "v": 1.01}, {"ano": 2022, "mes": 3, "v": 1.62}, {"ano": 2022, "mes": 4, "v": 1.06}, {"ano": 2022, "mes": 5, "v": 0.47}, {"ano": 2022, "mes": 6, "v": 0.67}, {"ano": 2022, "mes": 7, "v": -0.68}, {"ano": 2022, "mes": 8, "v": -0.36}, {"ano": 2022, "mes": 9, "v": -0.29}, {"ano": 2022, "mes": 10, "v": 0.59}, {"ano": 2022, "mes": 11, "v": 0.41}, {"ano": 2022, "mes": 12, "v": 0.62}, {"ano": 2023, "mes": 1, "v": 0.53}, {"ano": 2023, "mes": 2, "v": 0.84}, {"ano": 2023, "mes": 3, "v": 0.71}, {"ano": 2023, "mes": 4, "v": 0.61}, {"ano": 2023, "mes": 5, "v": 0.23}, {"ano": 2023, "mes": 6, "v": -0.08}, {"ano": 2023, "mes": 7, "v": 0.12}, {"ano": 2023, "mes": 8, "v": 0.23}, {"ano": 2023, "mes": 9, "v": 0.26}, {"ano": 2023, "mes": 10, "v": 0.24}, {"ano": 2023, "mes": 11, "v": 0.28}, {"ano": 2023, "mes": 12, "v": 0.56}, {"ano": 2024, "mes": 1, "v": 0.42}, {"ano": 2024, "mes": 2, "v": 0.83}, {"ano": 2024, "mes": 3, "v": 0.16}, {"ano": 2024, "mes": 4, "v": 0.38}, {"ano": 2024, "mes": 5, "v": 0.46}, {"ano": 2024, "mes": 6, "v": 0.21}, {"ano": 2024, "mes": 7, "v": 0.38}, {"ano": 2024, "mes": 8, "v": -0.02}, {"ano": 2024, "mes": 9, "v": 0.44}, {"ano": 2024, "mes": 10, "v": 0.56}, {"ano": 2024, "mes": 11, "v": 0.39}, {"ano": 2024, "mes": 12, "v": 0.52}, {"ano": 2025, "mes": 1, "v": 0.16}, {"ano": 2025, "mes": 2, "v": 1.31}, {"ano": 2025, "mes": 3, "v": 0.56}, {"ano": 2025, "mes": 4, "v": 0.43}, {"ano": 2025, "mes": 5, "v": 0.26}, {"ano": 2025, "mes": 6, "v": 0.24}, {"ano": 2025, "mes": 7, "v": 0.26}, {"ano": 2025, "mes": 8, "v": -0.11}, {"ano": 2025, "mes": 9, "v": 0.48}, {"ano": 2025, "mes": 10, "v": 0.09}, {"ano": 2025, "mes": 11, "v": 0.18}, {"ano": 2025, "mes": 12, "v": 0.33}, {"ano": 2026, "mes": 1, "v": 0.33}, {"ano": 2026, "mes": 2, "v": 0.7}, {"ano": 2026, "mes": 3, "v": 0.88}, {"ano": 2026, "mes": 4, "v": 0.67}, {"ano": 2026, "mes": 5, "v": 0.58}, {"ano": 2026, "mes": 6, "v": 0.16}, {"ano": 2026, "mes": 7, "v": 0.07}, {"ano": 2026, "mes": 8, "v": -0.32}, {"ano": 2026, "mes": 9, "v": 0.82}, {"ano": 2026, "mes": 10, "v": 0.14}, {"ano": 2026, "mes": 11, "v": 0.36}]}, "igpm": {"nome": "IGP-M", "fonte": "Índice Geral de Preços – Mercado, série 189 do SGS do Banco Central", "pts": [{"ano": 2015, "mes": 1, "v": 0.76}, {"ano": 2015, "mes": 2, "v": 0.27}, {"ano": 2015, "mes": 3, "v": 0.98}, {"ano": 2015, "mes": 4, "v": 1.17}, {"ano": 2015, "mes": 5, "v": 0.41}, {"ano": 2015, "mes": 6, "v": 0.67}, {"ano": 2015, "mes": 7, "v": 0.69}, {"ano": 2015, "mes": 8, "v": 0.28}, {"ano": 2015, "mes": 9, "v": 0.95}, {"ano": 2015, "mes": 10, "v": 1.89}, {"ano": 2015, "mes": 11, "v": 1.52}, {"ano": 2015, "mes": 12, "v": 0.49}, {"ano": 2016, "mes": 1, "v": 1.14}, {"ano": 2016, "mes": 2, "v": 1.29}, {"ano": 2016, "mes": 3, "v": 0.51}, {"ano": 2016, "mes": 4, "v": 0.33}, {"ano": 2016, "mes": 5, "v": 0.82}, {"ano": 2016, "mes": 6, "v": 1.69}, {"ano": 2016, "mes": 7, "v": 0.18}, {"ano": 2016, "mes": 8, "v": 0.15}, {"ano": 2016, "mes": 9, "v": 0.2}, {"ano": 2016, "mes": 10, "v": 0.16}, {"ano": 2016, "mes": 11, "v": -0.03}, {"ano": 2016, "mes": 12, "v": 0.54}, {"ano": 2017, "mes": 1, "v": 0.64}, {"ano": 2017, "mes": 2, "v": 0.08}, {"ano": 2017, "mes": 3, "v": 0.01}, {"ano": 2017, "mes": 4, "v": -1.1}, {"ano": 2017, "mes": 5, "v": -0.93}, {"ano": 2017, "mes": 6, "v": -0.67}, {"ano": 2017, "mes": 7, "v": -0.72}, {"ano": 2017, "mes": 8, "v": 0.1}, {"ano": 2017, "mes": 9, "v": 0.47}, {"ano": 2017, "mes": 10, "v": 0.2}, {"ano": 2017, "mes": 11, "v": 0.52}, {"ano": 2017, "mes": 12, "v": 0.89}, {"ano": 2018, "mes": 1, "v": 0.76}, {"ano": 2018, "mes": 2, "v": 0.07}, {"ano": 2018, "mes": 3, "v": 0.64}, {"ano": 2018, "mes": 4, "v": 0.57}, {"ano": 2018, "mes": 5, "v": 1.38}, {"ano": 2018, "mes": 6, "v": 1.87}, {"ano": 2018, "mes": 7, "v": 0.51}, {"ano": 2018, "mes": 8, "v": 0.7}, {"ano": 2018, "mes": 9, "v": 1.52}, {"ano": 2018, "mes": 10, "v": 0.89}, {"ano": 2018, "mes": 11, "v": -0.49}, {"ano": 2018, "mes": 12, "v": -1.08}, {"ano": 2019, "mes": 1, "v": 0.01}, {"ano": 2019, "mes": 2, "v": 0.88}, {"ano": 2019, "mes": 3, "v": 1.26}, {"ano": 2019, "mes": 4, "v": 0.92}, {"ano": 2019, "mes": 5, "v": 0.45}, {"ano": 2019, "mes": 6, "v": 0.8}, {"ano": 2019, "mes": 7, "v": 0.4}, {"ano": 2019, "mes": 8, "v": -0.67}, {"ano": 2019, "mes": 9, "v": -0.01}, {"ano": 2019, "mes": 10, "v": 0.68}, {"ano": 2019, "mes": 11, "v": 0.3}, {"ano": 2019, "mes": 12, "v": 2.09}, {"ano": 2020, "mes": 1, "v": 0.48}, {"ano": 2020, "mes": 2, "v": -0.04}, {"ano": 2020, "mes": 3, "v": 1.24}, {"ano": 2020, "mes": 4, "v": 0.8}, {"ano": 2020, "mes": 5, "v": 0.28}, {"ano": 2020, "mes": 6, "v": 1.56}, {"ano": 2020, "mes": 7, "v": 2.23}, {"ano": 2020, "mes": 8, "v": 2.74}, {"ano": 2020, "mes": 9, "v": 4.34}, {"ano": 2020, "mes": 10, "v": 3.23}, {"ano": 2020, "mes": 11, "v": 3.28}, {"ano": 2020, "mes": 12, "v": 0.96}, {"ano": 2021, "mes": 1, "v": 2.58}, {"ano": 2021, "mes": 2, "v": 2.53}, {"ano": 2021, "mes": 3, "v": 2.94}, {"ano": 2021, "mes": 4, "v": 1.51}, {"ano": 2021, "mes": 5, "v": 4.1}, {"ano": 2021, "mes": 6, "v": 0.6}, {"ano": 2021, "mes": 7, "v": 0.78}, {"ano": 2021, "mes": 8, "v": 0.66}, {"ano": 2021, "mes": 9, "v": -0.64}, {"ano": 2021, "mes": 10, "v": 0.64}, {"ano": 2021, "mes": 11, "v": 0.02}, {"ano": 2021, "mes": 12, "v": 0.87}, {"ano": 2022, "mes": 1, "v": 1.82}, {"ano": 2022, "mes": 2, "v": 1.83}, {"ano": 2022, "mes": 3, "v": 1.74}, {"ano": 2022, "mes": 4, "v": 1.41}, {"ano": 2022, "mes": 5, "v": 0.52}, {"ano": 2022, "mes": 6, "v": 0.59}, {"ano": 2022, "mes": 7, "v": 0.21}, {"ano": 2022, "mes": 8, "v": -0.7}, {"ano": 2022, "mes": 9, "v": -0.95}, {"ano": 2022, "mes": 10, "v": -0.97}, {"ano": 2022, "mes": 11, "v": -0.56}, {"ano": 2022, "mes": 12, "v": 0.45}, {"ano": 2023, "mes": 1, "v": 0.21}, {"ano": 2023, "mes": 2, "v": -0.06}, {"ano": 2023, "mes": 3, "v": 0.05}, {"ano": 2023, "mes": 4, "v": -0.95}, {"ano": 2023, "mes": 5, "v": -1.84}, {"ano": 2023, "mes": 6, "v": -1.93}, {"ano": 2023, "mes": 7, "v": -0.72}, {"ano": 2023, "mes": 8, "v": -0.14}, {"ano": 2023, "mes": 9, "v": 0.37}, {"ano": 2023, "mes": 10, "v": 0.5}, {"ano": 2023, "mes": 11, "v": 0.59}, {"ano": 2023, "mes": 12, "v": 0.74}, {"ano": 2024, "mes": 1, "v": 0.07}, {"ano": 2024, "mes": 2, "v": -0.52}, {"ano": 2024, "mes": 3, "v": -0.47}, {"ano": 2024, "mes": 4, "v": 0.31}, {"ano": 2024, "mes": 5, "v": 0.89}, {"ano": 2024, "mes": 6, "v": 0.81}, {"ano": 2024, "mes": 7, "v": 0.61}, {"ano": 2024, "mes": 8, "v": 0.29}, {"ano": 2024, "mes": 9, "v": 0.62}, {"ano": 2024, "mes": 10, "v": 1.52}, {"ano": 2024, "mes": 11, "v": 1.3}, {"ano": 2024, "mes": 12, "v": 0.94}, {"ano": 2025, "mes": 1, "v": 0.27}, {"ano": 2025, "mes": 2, "v": 1.06}, {"ano": 2025, "mes": 3, "v": -0.34}, {"ano": 2025, "mes": 4, "v": 0.24}, {"ano": 2025, "mes": 5, "v": -0.49}, {"ano": 2025, "mes": 6, "v": -1.67}, {"ano": 2025, "mes": 7, "v": -0.77}, {"ano": 2025, "mes": 8, "v": 0.36}, {"ano": 2025, "mes": 9, "v": 0.42}, {"ano": 2025, "mes": 10, "v": -0.36}, {"ano": 2025, "mes": 11, "v": 0.27}, {"ano": 2025, "mes": 12, "v": -0.01}, {"ano": 2026, "mes": 1, "v": 0.41}, {"ano": 2026, "mes": 2, "v": -0.73}, {"ano": 2026, "mes": 3, "v": 0.52}, {"ano": 2026, "mes": 4, "v": 2.73}, {"ano": 2026, "mes": 5, "v": 0.84}, {"ano": 2026, "mes": 6, "v": -0.5}, {"ano": 2026, "mes": 7, "v": -1.16}, {"ano": 2026, "mes": 8, "v": -0.22}, {"ano": 2026, "mes": 9, "v": 1.57}, {"ano": 2026, "mes": 10, "v": 1.47}, {"ano": 2026, "mes": 11, "v": 1.24}]}, "inpc": {"nome": "INPC", "fonte": "Índice Nacional de Preços ao Consumidor, série 188 do SGS do Banco Central", "pts": [{"ano": 2015, "mes": 1, "v": 1.48}, {"ano": 2015, "mes": 2, "v": 1.16}, {"ano": 2015, "mes": 3, "v": 1.51}, {"ano": 2015, "mes": 4, "v": 0.71}, {"ano": 2015, "mes": 5, "v": 0.99}, {"ano": 2015, "mes": 6, "v": 0.77}, {"ano": 2015, "mes": 7, "v": 0.58}, {"ano": 2015, "mes": 8, "v": 0.25}, {"ano": 2015, "mes": 9, "v": 0.51}, {"ano": 2015, "mes": 10, "v": 0.77}, {"ano": 2015, "mes": 11, "v": 1.11}, {"ano": 2015, "mes": 12, "v": 0.9}, {"ano": 2016, "mes": 1, "v": 1.51}, {"ano": 2016, "mes": 2, "v": 0.95}, {"ano": 2016, "mes": 3, "v": 0.44}, {"ano": 2016, "mes": 4, "v": 0.64}, {"ano": 2016, "mes": 5, "v": 0.98}, {"ano": 2016, "mes": 6, "v": 0.47}, {"ano": 2016, "mes": 7, "v": 0.64}, {"ano": 2016, "mes": 8, "v": 0.31}, {"ano": 2016, "mes": 9, "v": 0.08}, {"ano": 2016, "mes": 10, "v": 0.17}, {"ano": 2016, "mes": 11, "v": 0.07}, {"ano": 2016, "mes": 12, "v": 0.14}, {"ano": 2017, "mes": 1, "v": 0.42}, {"ano": 2017, "mes": 2, "v": 0.24}, {"ano": 2017, "mes": 3, "v": 0.32}, {"ano": 2017, "mes": 4, "v": 0.08}, {"ano": 2017, "mes": 5, "v": 0.36}, {"ano": 2017, "mes": 6, "v": -0.3}, {"ano": 2017, "mes": 7, "v": 0.17}, {"ano": 2017, "mes": 8, "v": -0.03}, {"ano": 2017, "mes": 9, "v": -0.02}, {"ano": 2017, "mes": 10, "v": 0.37}, {"ano": 2017, "mes": 11, "v": 0.18}, {"ano": 2017, "mes": 12, "v": 0.26}, {"ano": 2018, "mes": 1, "v": 0.23}, {"ano": 2018, "mes": 2, "v": 0.18}, {"ano": 2018, "mes": 3, "v": 0.07}, {"ano": 2018, "mes": 4, "v": 0.21}, {"ano": 2018, "mes": 5, "v": 0.43}, {"ano": 2018, "mes": 6, "v": 1.43}, {"ano": 2018, "mes": 7, "v": 0.25}, {"ano": 2018, "mes": 8, "v": 0.0}, {"ano": 2018, "mes": 9, "v": 0.3}, {"ano": 2018, "mes": 10, "v": 0.4}, {"ano": 2018, "mes": 11, "v": -0.25}, {"ano": 2018, "mes": 12, "v": 0.14}, {"ano": 2019, "mes": 1, "v": 0.36}, {"ano": 2019, "mes": 2, "v": 0.54}, {"ano": 2019, "mes": 3, "v": 0.77}, {"ano": 2019, "mes": 4, "v": 0.6}, {"ano": 2019, "mes": 5, "v": 0.15}, {"ano": 2019, "mes": 6, "v": 0.01}, {"ano": 2019, "mes": 7, "v": 0.1}, {"ano": 2019, "mes": 8, "v": 0.12}, {"ano": 2019, "mes": 9, "v": -0.05}, {"ano": 2019, "mes": 10, "v": 0.04}, {"ano": 2019, "mes": 11, "v": 0.54}, {"ano": 2019, "mes": 12, "v": 1.22}, {"ano": 2020, "mes": 1, "v": 0.19}, {"ano": 2020, "mes": 2, "v": 0.17}, {"ano": 2020, "mes": 3, "v": 0.18}, {"ano": 2020, "mes": 4, "v": -0.23}, {"ano": 2020, "mes": 5, "v": -0.25}, {"ano": 2020, "mes": 6, "v": 0.3}, {"ano": 2020, "mes": 7, "v": 0.44}, {"ano": 2020, "mes": 8, "v": 0.36}, {"ano": 2020, "mes": 9, "v": 0.87}, {"ano": 2020, "mes": 10, "v": 0.89}, {"ano": 2020, "mes": 11, "v": 0.95}, {"ano": 2020, "mes": 12, "v": 1.46}, {"ano": 2021, "mes": 1, "v": 0.27}, {"ano": 2021, "mes": 2, "v": 0.82}, {"ano": 2021, "mes": 3, "v": 0.86}, {"ano": 2021, "mes": 4, "v": 0.38}, {"ano": 2021, "mes": 5, "v": 0.96}, {"ano": 2021, "mes": 6, "v": 0.6}, {"ano": 2021, "mes": 7, "v": 1.02}, {"ano": 2021, "mes": 8, "v": 0.88}, {"ano": 2021, "mes": 9, "v": 1.2}, {"ano": 2021, "mes": 10, "v": 1.16}, {"ano": 2021, "mes": 11, "v": 0.84}, {"ano": 2021, "mes": 12, "v": 0.73}, {"ano": 2022, "mes": 1, "v": 0.67}, {"ano": 2022, "mes": 2, "v": 1.0}, {"ano": 2022, "mes": 3, "v": 1.71}, {"ano": 2022, "mes": 4, "v": 1.04}, {"ano": 2022, "mes": 5, "v": 0.45}, {"ano": 2022, "mes": 6, "v": 0.62}, {"ano": 2022, "mes": 7, "v": -0.6}, {"ano": 2022, "mes": 8, "v": -0.31}, {"ano": 2022, "mes": 9, "v": -0.32}, {"ano": 2022, "mes": 10, "v": 0.47}, {"ano": 2022, "mes": 11, "v": 0.38}, {"ano": 2022, "mes": 12, "v": 0.69}, {"ano": 2023, "mes": 1, "v": 0.46}, {"ano": 2023, "mes": 2, "v": 0.77}, {"ano": 2023, "mes": 3, "v": 0.64}, {"ano": 2023, "mes": 4, "v": 0.53}, {"ano": 2023, "mes": 5, "v": 0.36}, {"ano": 2023, "mes": 6, "v": -0.1}, {"ano": 2023, "mes": 7, "v": -0.09}, {"ano": 2023, "mes": 8, "v": 0.2}, {"ano": 2023, "mes": 9, "v": 0.11}, {"ano": 2023, "mes": 10, "v": 0.12}, {"ano": 2023, "mes": 11, "v": 0.1}, {"ano": 2023, "mes": 12, "v": 0.55}, {"ano": 2024, "mes": 1, "v": 0.57}, {"ano": 2024, "mes": 2, "v": 0.81}, {"ano": 2024, "mes": 3, "v": 0.19}, {"ano": 2024, "mes": 4, "v": 0.37}, {"ano": 2024, "mes": 5, "v": 0.46}, {"ano": 2024, "mes": 6, "v": 0.25}, {"ano": 2024, "mes": 7, "v": 0.26}, {"ano": 2024, "mes": 8, "v": -0.14}, {"ano": 2024, "mes": 9, "v": 0.48}, {"ano": 2024, "mes": 10, "v": 0.61}, {"ano": 2024, "mes": 11, "v": 0.33}, {"ano": 2024, "mes": 12, "v": 0.48}, {"ano": 2025, "mes": 1, "v": 0.0}, {"ano": 2025, "mes": 2, "v": 1.48}, {"ano": 2025, "mes": 3, "v": 0.51}, {"ano": 2025, "mes": 4, "v": 0.48}, {"ano": 2025, "mes": 5, "v": 0.35}, {"ano": 2025, "mes": 6, "v": 0.23}, {"ano": 2025, "mes": 7, "v": 0.21}, {"ano": 2025, "mes": 8, "v": -0.21}, {"ano": 2025, "mes": 9, "v": 0.52}, {"ano": 2025, "mes": 10, "v": 0.03}, {"ano": 2025, "mes": 11, "v": 0.03}, {"ano": 2025, "mes": 12, "v": 0.21}, {"ano": 2026, "mes": 1, "v": 0.39}, {"ano": 2026, "mes": 2, "v": 0.56}, {"ano": 2026, "mes": 3, "v": 0.91}, {"ano": 2026, "mes": 4, "v": 0.81}, {"ano": 2026, "mes": 5, "v": 0.65}, {"ano": 2026, "mes": 6, "v": 0.14}, {"ano": 2026, "mes": 7, "v": -0.01}, {"ano": 2026, "mes": 8, "v": -0.32}, {"ano": 2026, "mes": 9, "v": 0.82}, {"ano": 2026, "mes": 10, "v": 0.22}, {"ano": 2026, "mes": 11, "v": 0.41}]}, "igpdi": {"nome": "IGP-DI", "fonte": "Índice Geral de Preços – Disponibilidade Interna, série 190 do SGS do Banco Central", "pts": [{"ano": 2015, "mes": 1, "v": 0.67}, {"ano": 2015, "mes": 2, "v": 0.53}, {"ano": 2015, "mes": 3, "v": 1.21}, {"ano": 2015, "mes": 4, "v": 0.92}, {"ano": 2015, "mes": 5, "v": 0.4}, {"ano": 2015, "mes": 6, "v": 0.68}, {"ano": 2015, "mes": 7, "v": 0.58}, {"ano": 2015, "mes": 8, "v": 0.4}, {"ano": 2015, "mes": 9, "v": 1.42}, {"ano": 2015, "mes": 10, "v": 1.76}, {"ano": 2015, "mes": 11, "v": 1.19}, {"ano": 2015, "mes": 12, "v": 0.44}, {"ano": 2016, "mes": 1, "v": 1.53}, {"ano": 2016, "mes": 2, "v": 0.79}, {"ano": 2016, "mes": 3, "v": 0.43}, {"ano": 2016, "mes": 4, "v": 0.36}, {"ano": 2016, "mes": 5, "v": 1.13}, {"ano": 2016, "mes": 6, "v": 1.63}, {"ano": 2016, "mes": 7, "v": -0.39}, {"ano": 2016, "mes": 8, "v": 0.43}, {"ano": 2016, "mes": 9, "v": 0.03}, {"ano": 2016, "mes": 10, "v": 0.13}, {"ano": 2016, "mes": 11, "v": 0.05}, {"ano": 2016, "mes": 12, "v": 0.83}, {"ano": 2017, "mes": 1, "v": 0.43}, {"ano": 2017, "mes": 2, "v": 0.06}, {"ano": 2017, "mes": 3, "v": -0.38}, {"ano": 2017, "mes": 4, "v": -1.24}, {"ano": 2017, "mes": 5, "v": -0.51}, {"ano": 2017, "mes": 6, "v": -0.96}, {"ano": 2017, "mes": 7, "v": -0.3}, {"ano": 2017, "mes": 8, "v": 0.24}, {"ano": 2017, "mes": 9, "v": 0.62}, {"ano": 2017, "mes": 10, "v": 0.1}, {"ano": 2017, "mes": 11, "v": 0.8}, {"ano": 2017, "mes": 12, "v": 0.74}, {"ano": 2018, "mes": 1, "v": 0.58}, {"ano": 2018, "mes": 2, "v": 0.15}, {"ano": 2018, "mes": 3, "v": 0.56}, {"ano": 2018, "mes": 4, "v": 0.93}, {"ano": 2018, "mes": 5, "v": 1.64}, {"ano": 2018, "mes": 6, "v": 1.48}, {"ano": 2018, "mes": 7, "v": 0.44}, {"ano": 2018, "mes": 8, "v": 0.68}, {"ano": 2018, "mes": 9, "v": 1.79}, {"ano": 2018, "mes": 10, "v": 0.26}, {"ano": 2018, "mes": 11, "v": -1.14}, {"ano": 2018, "mes": 12, "v": -0.45}, {"ano": 2019, "mes": 1, "v": 0.07}, {"ano": 2019, "mes": 2, "v": 1.25}, {"ano": 2019, "mes": 3, "v": 1.07}, {"ano": 2019, "mes": 4, "v": 0.9}, {"ano": 2019, "mes": 5, "v": 0.4}, {"ano": 2019, "mes": 6, "v": 0.63}, {"ano": 2019, "mes": 7, "v": -0.01}, {"ano": 2019, "mes": 8, "v": -0.51}, {"ano": 2019, "mes": 9, "v": 0.5}, {"ano": 2019, "mes": 10, "v": 0.55}, {"ano": 2019, "mes": 11, "v": 0.85}, {"ano": 2019, "mes": 12, "v": 1.74}, {"ano": 2020, "mes": 1, "v": 0.09}, {"ano": 2020, "mes": 2, "v": 0.01}, {"ano": 2020, "mes": 3, "v": 1.64}, {"ano": 2020, "mes": 4, "v": 0.05}, {"ano": 2020, "mes": 5, "v": 1.07}, {"ano": 2020, "mes": 6, "v": 1.6}, {"ano": 2020, "mes": 7, "v": 2.34}, {"ano": 2020, "mes": 8, "v": 3.87}, {"ano": 2020, "mes": 9, "v": 3.3}, {"ano": 2020, "mes": 10, "v": 3.68}, {"ano": 2020, "mes": 11, "v": 2.64}, {"ano": 2020, "mes": 12, "v": 0.76}, {"ano": 2021, "mes": 1, "v": 2.91}, {"ano": 2021, "mes": 2, "v": 2.71}, {"ano": 2021, "mes": 3, "v": 2.17}, {"ano": 2021, "mes": 4, "v": 2.22}, {"ano": 2021, "mes": 5, "v": 3.4}, {"ano": 2021, "mes": 6, "v": 0.11}, {"ano": 2021, "mes": 7, "v": 1.45}, {"ano": 2021, "mes": 8, "v": -0.14}, {"ano": 2021, "mes": 9, "v": -0.55}, {"ano": 2021, "mes": 10, "v": 1.6}, {"ano": 2021, "mes": 11, "v": -0.58}, {"ano": 2021, "mes": 12, "v": 1.25}, {"ano": 2022, "mes": 1, "v": 2.01}, {"ano": 2022, "mes": 2, "v": 1.5}, {"ano": 2022, "mes": 3, "v": 2.37}, {"ano": 2022, "mes": 4, "v": 0.41}, {"ano": 2022, "mes": 5, "v": 0.69}, {"ano": 2022, "mes": 6, "v": 0.62}, {"ano": 2022, "mes": 7, "v": -0.38}, {"ano": 2022, "mes": 8, "v": -0.55}, {"ano": 2022, "mes": 9, "v": -1.22}, {"ano": 2022, "mes": 10, "v": -0.62}, {"ano": 2022, "mes": 11, "v": -0.18}, {"ano": 2022, "mes": 12, "v": 0.31}, {"ano": 2023, "mes": 1, "v": 0.06}, {"ano": 2023, "mes": 2, "v": 0.04}, {"ano": 2023, "mes": 3, "v": -0.34}, {"ano": 2023, "mes": 4, "v": -1.01}, {"ano": 2023, "mes": 5, "v": -2.33}, {"ano": 2023, "mes": 6, "v": -1.45}, {"ano": 2023, "mes": 7, "v": -0.4}, {"ano": 2023, "mes": 8, "v": 0.05}, {"ano": 2023, "mes": 9, "v": 0.45}, {"ano": 2023, "mes": 10, "v": 0.51}, {"ano": 2023, "mes": 11, "v": 0.5}, {"ano": 2023, "mes": 12, "v": 0.64}, {"ano": 2024, "mes": 1, "v": -0.27}, {"ano": 2024, "mes": 2, "v": -0.41}, {"ano": 2024, "mes": 3, "v": -0.3}, {"ano": 2024, "mes": 4, "v": 0.72}, {"ano": 2024, "mes": 5, "v": 0.87}, {"ano": 2024, "mes": 6, "v": 0.5}, {"ano": 2024, "mes": 7, "v": 0.83}, {"ano": 2024, "mes": 8, "v": 0.12}, {"ano": 2024, "mes": 9, "v": 1.03}, {"ano": 2024, "mes": 10, "v": 1.54}, {"ano": 2024, "mes": 11, "v": 1.18}, {"ano": 2024, "mes": 12, "v": 0.87}, {"ano": 2025, "mes": 1, "v": 0.11}, {"ano": 2025, "mes": 2, "v": 1.0}, {"ano": 2025, "mes": 3, "v": -0.5}, {"ano": 2025, "mes": 4, "v": 0.3}, {"ano": 2025, "mes": 5, "v": -0.85}, {"ano": 2025, "mes": 6, "v": -1.8}, {"ano": 2025, "mes": 7, "v": -0.07}, {"ano": 2025, "mes": 8, "v": 0.2}, {"ano": 2025, "mes": 9, "v": 0.36}, {"ano": 2025, "mes": 10, "v": -0.03}, {"ano": 2025, "mes": 11, "v": 0.01}, {"ano": 2025, "mes": 12, "v": 0.1}, {"ano": 2026, "mes": 1, "v": 0.2}, {"ano": 2026, "mes": 2, "v": -0.84}, {"ano": 2026, "mes": 3, "v": 1.14}, {"ano": 2026, "mes": 4, "v": 2.41}, {"ano": 2026, "mes": 5, "v": 0.87}, {"ano": 2026, "mes": 6, "v": -0.79}, {"ano": 2026, "mes": 7, "v": -0.86}, {"ano": 2026, "mes": 8, "v": 0.06}, {"ano": 2026, "mes": 9, "v": 1.5}, {"ano": 2026, "mes": 10, "v": 1.15}, {"ano": 2026, "mes": 11, "v": 1.7}]}, "selic": {"nome": "Selic acumulada no mês", "fonte": "Selic acumulada no mês, série 4390 do SGS do Banco Central", "pts": [{"ano": 2015, "mes": 1, "v": 0.94}, {"ano": 2015, "mes": 2, "v": 0.82}, {"ano": 2015, "mes": 3, "v": 1.04}, {"ano": 2015, "mes": 4, "v": 0.95}, {"ano": 2015, "mes": 5, "v": 0.99}, {"ano": 2015, "mes": 6, "v": 1.07}, {"ano": 2015, "mes": 7, "v": 1.18}, {"ano": 2015, "mes": 8, "v": 1.11}, {"ano": 2015, "mes": 9, "v": 1.11}, {"ano": 2015, "mes": 10, "v": 1.11}, {"ano": 2015, "mes": 11, "v": 1.06}, {"ano": 2015, "mes": 12, "v": 1.16}, {"ano": 2016, "mes": 1, "v": 1.06}, {"ano": 2016, "mes": 2, "v": 1.0}, {"ano": 2016, "mes": 3, "v": 1.16}, {"ano": 2016, "mes": 4, "v": 1.06}, {"ano": 2016, "mes": 5, "v": 1.11}, {"ano": 2016, "mes": 6, "v": 1.16}, {"ano": 2016, "mes": 7, "v": 1.11}, {"ano": 2016, "mes": 8, "v": 1.22}, {"ano": 2016, "mes": 9, "v": 1.11}, {"ano": 2016, "mes": 10, "v": 1.05}, {"ano": 2016, "mes": 11, "v": 1.04}, {"ano": 2016, "mes": 12, "v": 1.12}, {"ano": 2017, "mes": 1, "v": 1.09}, {"ano": 2017, "mes": 2, "v": 0.87}, {"ano": 2017, "mes": 3, "v": 1.05}, {"ano": 2017, "mes": 4, "v": 0.79}, {"ano": 2017, "mes": 5, "v": 0.93}, {"ano": 2017, "mes": 6, "v": 0.81}, {"ano": 2017, "mes": 7, "v": 0.8}, {"ano": 2017, "mes": 8, "v": 0.8}, {"ano": 2017, "mes": 9, "v": 0.64}, {"ano": 2017, "mes": 10, "v": 0.64}, {"ano": 2017, "mes": 11, "v": 0.57}, {"ano": 2017, "mes": 12, "v": 0.54}, {"ano": 2018, "mes": 1, "v": 0.58}, {"ano": 2018, "mes": 2, "v": 0.47}, {"ano": 2018, "mes": 3, "v": 0.53}, {"ano": 2018, "mes": 4, "v": 0.52}, {"ano": 2018, "mes": 5, "v": 0.52}, {"ano": 2018, "mes": 6, "v": 0.52}, {"ano": 2018, "mes": 7, "v": 0.54}, {"ano": 2018, "mes": 8, "v": 0.57}, {"ano": 2018, "mes": 9, "v": 0.47}, {"ano": 2018, "mes": 10, "v": 0.54}, {"ano": 2018, "mes": 11, "v": 0.49}, {"ano": 2018, "mes": 12, "v": 0.49}, {"ano": 2019, "mes": 1, "v": 0.54}, {"ano": 2019, "mes": 2, "v": 0.49}, {"ano": 2019, "mes": 3, "v": 0.47}, {"ano": 2019, "mes": 4, "v": 0.52}, {"ano": 2019, "mes": 5, "v": 0.54}, {"ano": 2019, "mes": 6, "v": 0.47}, {"ano": 2019, "mes": 7, "v": 0.57}, {"ano": 2019, "mes": 8, "v": 0.5}, {"ano": 2019, "mes": 9, "v": 0.46}, {"ano": 2019, "mes": 10, "v": 0.48}, {"ano": 2019, "mes": 11, "v": 0.38}, {"ano": 2019, "mes": 12, "v": 0.37}, {"ano": 2020, "mes": 1, "v": 0.38}, {"ano": 2020, "mes": 2, "v": 0.29}, {"ano": 2020, "mes": 3, "v": 0.34}, {"ano": 2020, "mes": 4, "v": 0.28}, {"ano": 2020, "mes": 5, "v": 0.24}, {"ano": 2020, "mes": 6, "v": 0.21}, {"ano": 2020, "mes": 7, "v": 0.19}, {"ano": 2020, "mes": 8, "v": 0.16}, {"ano": 2020, "mes": 9, "v": 0.16}, {"ano": 2020, "mes": 10, "v": 0.16}, {"ano": 2020, "mes": 11, "v": 0.15}, {"ano": 2020, "mes": 12, "v": 0.16}, {"ano": 2021, "mes": 1, "v": 0.15}, {"ano": 2021, "mes": 2, "v": 0.13}, {"ano": 2021, "mes": 3, "v": 0.2}, {"ano": 2021, "mes": 4, "v": 0.21}, {"ano": 2021, "mes": 5, "v": 0.27}, {"ano": 2021, "mes": 6, "v": 0.31}, {"ano": 2021, "mes": 7, "v": 0.36}, {"ano": 2021, "mes": 8, "v": 0.43}, {"ano": 2021, "mes": 9, "v": 0.44}, {"ano": 2021, "mes": 10, "v": 0.49}, {"ano": 2021, "mes": 11, "v": 0.59}, {"ano": 2021, "mes": 12, "v": 0.77}, {"ano": 2022, "mes": 1, "v": 0.73}, {"ano": 2022, "mes": 2, "v": 0.76}, {"ano": 2022, "mes": 3, "v": 0.93}, {"ano": 2022, "mes": 4, "v": 0.83}, {"ano": 2022, "mes": 5, "v": 1.03}, {"ano": 2022, "mes": 6, "v": 1.02}, {"ano": 2022, "mes": 7, "v": 1.03}, {"ano": 2022, "mes": 8, "v": 1.17}, {"ano": 2022, "mes": 9, "v": 1.07}, {"ano": 2022, "mes": 10, "v": 1.02}, {"ano": 2022, "mes": 11, "v": 1.02}, {"ano": 2022, "mes": 12, "v": 1.12}, {"ano": 2023, "mes": 1, "v": 1.12}, {"ano": 2023, "mes": 2, "v": 0.92}, {"ano": 2023, "mes": 3, "v": 1.17}, {"ano": 2023, "mes": 4, "v": 0.92}, {"ano": 2023, "mes": 5, "v": 1.12}, {"ano": 2023, "mes": 6, "v": 1.07}, {"ano": 2023, "mes": 7, "v": 1.07}, {"ano": 2023, "mes": 8, "v": 1.14}, {"ano": 2023, "mes": 9, "v": 0.97}, {"ano": 2023, "mes": 10, "v": 1.0}, {"ano": 2023, "mes": 11, "v": 0.92}, {"ano": 2023, "mes": 12, "v": 0.89}, {"ano": 2024, "mes": 1, "v": 0.97}, {"ano": 2024, "mes": 2, "v": 0.8}, {"ano": 2024, "mes": 3, "v": 0.83}, {"ano": 2024, "mes": 4, "v": 0.89}, {"ano": 2024, "mes": 5, "v": 0.83}, {"ano": 2024, "mes": 6, "v": 0.79}, {"ano": 2024, "mes": 7, "v": 0.91}, {"ano": 2024, "mes": 8, "v": 0.87}, {"ano": 2024, "mes": 9, "v": 0.84}, {"ano": 2024, "mes": 10, "v": 0.93}, {"ano": 2024, "mes": 11, "v": 0.79}, {"ano": 2024, "mes": 12, "v": 0.93}, {"ano": 2025, "mes": 1, "v": 1.01}, {"ano": 2025, "mes": 2, "v": 0.99}, {"ano": 2025, "mes": 3, "v": 0.96}, {"ano": 2025, "mes": 4, "v": 1.06}, {"ano": 2025, "mes": 5, "v": 1.14}, {"ano": 2025, "mes": 6, "v": 1.1}, {"ano": 2025, "mes": 7, "v": 1.28}, {"ano": 2025, "mes": 8, "v": 1.16}, {"ano": 2025, "mes": 9, "v": 1.22}, {"ano": 2025, "mes": 10, "v": 1.28}, {"ano": 2025, "mes": 11, "v": 1.05}, {"ano": 2025, "mes": 12, "v": 1.22}, {"ano": 2026, "mes": 1, "v": 1.16}, {"ano": 2026, "mes": 2, "v": 1.0}, {"ano": 2026, "mes": 3, "v": 1.21}, {"ano": 2026, "mes": 4, "v": 1.09}, {"ano": 2026, "mes": 5, "v": 1.07}, {"ano": 2026, "mes": 6, "v": 1.12}, {"ano": 2026, "mes": 7, "v": 1.22}, {"ano": 2026, "mes": 8, "v": 1.09}, {"ano": 2026, "mes": 9, "v": 1.08}, {"ano": 2026, "mes": 10, "v": 1.07}, {"ano": 2026, "mes": 11, "v": 0.97}, {"ano": 2026, "mes": 12, "v": 0.46}]}, "taxa-legal": {"nome": "Taxa legal (Lei 14.905/2024)", "fonte": "Taxa legal (Lei 14.905/2024), série 29543 do SGS do Banco Central", "pts": [{"ano": 2024, "mes": 8, "v": 0.605306}, {"ano": 2024, "mes": 11, "v": 0.385874}, {"ano": 2024, "mes": 12, "v": 0.171924}, {"ano": 2025, "mes": 1, "v": 0.589427}, {"ano": 2025, "mes": 3, "v": 0.0}, {"ano": 2026, "mes": 8, "v": 1.154527}, {"ano": 2026, "mes": 9, "v": 1.499119}, {"ano": 2026, "mes": 10, "v": 0.37902}, {"ano": 2026, "mes": 11, "v": 0.749583}, {"ano": 2026, "mes": 12, "v": 0.747751}]}};
+function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';}
+function calc(){
+  var key=document.getElementById('indice').value;
+  var serie=SERIES[key];
+  var v=ObsDemo.parseValor(document.getElementById('valor').value);
+  var res=document.getElementById('res');
+  var venc=new Date(document.getElementById('venc').value+'T12:00:00');
+  var pag=new Date(document.getElementById('pag').value+'T12:00:00');
+  var multa=parseFloat(document.getElementById('multa').value.replace(',','.'))||0;
+  var jurosMes=parseFloat(document.getElementById('juros').value.replace(',','.'))||0;
+  var base=document.querySelector('input[name=base]:checked').value;
+  if(v===null){res.textContent='Informe o valor original, como 1.000,00 ou 1000.';return;}
+  if(isNaN(venc)||isNaN(pag)||pag<=venc){res.textContent='A data do pagamento precisa ser posterior ao vencimento.';return;}
+  var porMes={};
+  serie.pts.forEach(function(p){porMes[p.ano+'-'+p.mes]=p.v;});
+  var ano=venc.getFullYear(), mes=venc.getMonth()+1, fator=1.0, meses=[];
+  while(ano<pag.getFullYear()||(ano===pag.getFullYear()&&mes<pag.getMonth()+1)){
+    mes++; if(mes===13){ano++;mes=1;}
+    var k=ano+'-'+mes;
+    if(!(k in porMes)){res.textContent='A série do '+serie.nome+' não tem o mês '+mes+'/'+ano+'. Sem esse dado a conta não é feita, para não inventar número.';return;}
+    fator*=1+porMes[k]/100; meses.push(mes+'/'+ano);
+  }
+  var dias=Math.round((pag-venc)/86400000);
+  var corrigido=v*fator;
+  var multaV=corrigido*multa/100;
+  var baseV=(base==='corrigido')?corrigido:v;
+  var jurosV=baseV*(jurosMes/100)/30*dias;
+  var total=corrigido+multaV+jurosV;
+  res.innerHTML=
+    '<table>'
+    +'<tr><td>Valor original</td><td>'+brl(v)+'</td></tr>'
+    +'<tr><td>Correção pelo '+serie.nome+' ('+pct((fator-1)*100,2)+')</td><td>'+brl(corrigido-v)+'</td></tr>'
+    +'<tr><td>Valor corrigido</td><td>'+brl(corrigido)+'</td></tr>'
+    +'<tr><td>Multa de '+pct(multa,2)+' sobre o corrigido</td><td>'+brl(multaV)+'</td></tr>'
+    +'<tr><td>Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base+'</td><td>'+brl(jurosV)+'</td></tr>'
+    +'</table>'
+    +'<p class="res">Total a pagar: <b>'+brl(total)+'</b></p>'
+    +'<p class="mut">Fator de correção '+fator.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})
+    +(meses.length?' aplicado sobre os meses '+meses.join(', '):' (mesmo mês do vencimento, sem variação aplicada)')
+    +'. Fonte do índice: '+serie.fonte+'.</p>';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('calc-form').addEventListener('submit',function(ev){ev.preventDefault();calc();});
+});
+</script>
+
+
+</main>
+<footer>Dados: IPCA e INPC produzidos pelo IBGE; IGP-M e IGP-DI produzidos pela FGV IBRE. O Observatório obtém as séries na <a href="https://www3.bcb.gov.br/sgspub/">API pública do SGS</a> do Banco Central do Brasil, que as redistribui, e calcula acumulados e fatores a partir das variações mensais publicadas. Série histórica versionada e auditável no
+<a href="https://github.com/iosbilario/observatorio-taxas">GitHub</a>. Conteúdo informativo; confira o índice e a
+convenção de correção previstos no seu contrato ou decisão.
+<!-- rodape:start -->
+<!-- Rodapé replicado de partials/rodape.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<div class="rodape-site">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="rodape-nome" href="../index.html">Observatório de Taxas</a>
+      <p>Os números mudam. O histórico fica.</p>
+      <p>Indicadores econômicos do Brasil com histórico versionado e cálculos verificáveis.</p>
+      <div class="rodape-redes">
+        <a class="rodape-rede" href="https://www.linkedin.com/company/observatorio-de-taxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas no LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="rodape-rede" href="https://www.instagram.com/observatoriodetaxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas no Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="rodape-coluna" aria-labelledby="rodape-produto">
+      <h2 id="rodape-produto">Produto</h2>
+      <ul>
+        <li><a href="../index.html">Painel</a></li>
+        <li><a href="../indicadores/">Indicadores</a></li>
+        <li><a href="../focus/">Boletim Focus</a></li>
+        <li><a href="../indicadores/ipca-por-regiao/">IPCA por região</a> · <a href="../indicadores/ipca-por-grupo/">IPCA por grupo</a></li>
+        <li><a href="../resumo-do-mes/">Resumo do mês</a></li>
+        <li><a href="../tesouro-direto/">Tesouro Direto</a></li>
+        <li><a href="../guias/">Guias</a></li>
+        <li><a href="../rebobinar.html">Rebobinar</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ferramentas">
+      <h2 id="rodape-ferramentas">Ferramentas</h2>
+      <ul>
+        <li><a href="../comparador/">Comparador Selic, CDI e IPCA</a></li>
+        <li><a href="../simulador-cdi/">Simulador de CDI</a></li>
+        <li><a href="../reajuste/">Reajuste de contratos</a></li>
+        <li><a href="../correcao/">Correção monetária</a></li>
+        <li><a href="../correcao-monetaria-com-multa-e-juros/">Multa e juros de mora</a></li>
+        <li><a href="../var.html">VAR da Economia</a></li>
+        <li><a href="../retransmissora.html">Embeds</a></li>
+        <li><a href="../dados/">Dados em CSV</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-docs">
+      <h2 id="rodape-docs">Documentação</h2>
+      <ul>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas#dados-e-metodologia">Metodologia</a></li>
+        <li><a href="../data/series.json">Dados abertos (JSON)</a></li>
+        <li><a href="../divulgacoes/">Divulgações</a> · <a href="../feed.xml">RSS</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/desenvolvimento/GUIA.md">Guia do desenvolvedor</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/desenvolvimento/REPRODUCAO.md">Reprodução</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/releases">Versões</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24151062">Como citar (DOI)</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ias">
+      <h2 id="rodape-ias">Para IAs</h2>
+      <ul>
+        <li><a href="../mcp/">Visão geral</a></li>
+        <li><a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">Plugin no ChatGPT</a></li>
+        <li><a href="../mcp/#usar-t">Servidor MCP</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/tree/main/servidor_mcp">Código do servidor</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-projeto">
+      <h2 id="rodape-projeto">Projeto</h2>
+      <ul>
+        <li><a href="../sobre/">Sobre e contato</a></li>
+        <li><a href="../apoie/">Apoie o projeto ♡</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas">Código no GitHub</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/SECURITY.md">Segurança</a></li>
+        <li><a href="../privacidade/">Privacidade</a></li>
+        <li><a href="../termos/">Termos de uso</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Licenças</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Feito pela LBP Tecnologia. Conteúdo informativo, sem caráter de recomendação financeira.</p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central</p>
+  </div>
+</div>
+<!-- rodape:end -->
+</footer>
+</div></body></html>

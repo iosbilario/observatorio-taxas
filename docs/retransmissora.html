@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-Gr0IbVUk2yt8tq+iQm5TOYqLCRpuvRuefMtrTRqqGuQ='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-adyoSE92EiAiSllsNFUBy71wbUkhVcSoW32LSCOTx+M='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -105,6 +105,15 @@
     button.copiar:focus-visible { outline: 2px solid var(--papel); outline-offset: 2px; }
     button.copiar.ghost:hover { color: var(--papel); border-color: var(--carimbo); }
 
+    .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; margin: 0 0 2rem; }
+    .catalogo button { text-align: left; background: transparent; border: 1px solid var(--linha); border-radius: 14px; padding: .9rem 1rem; cursor: pointer; color: var(--papel); font: inherit; min-height: 44px; }
+    .catalogo button:hover, .catalogo button:focus-visible { border-color: var(--carimbo); }
+    .catalogo .cat-nome { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.05rem; margin-bottom: .25rem; }
+    .catalogo .cat-uso { display: block; font-size: .82rem; color: var(--papel-70); line-height: 1.45; }
+    .usos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem; margin: 1rem 0; }
+    .usos div { border: 1px solid var(--linha); border-radius: 14px; padding: 1rem; }
+    .usos h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .usos p { margin: 0; font-size: .9rem; }
     .redacoes { margin-top: 2.6rem; border-top: 1px solid var(--linha); padding-top: 1.8rem; }
     .redacoes h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.5rem; margin: 0 0 .6rem; }
     .redacoes p { color: var(--papel-70); max-width: 65ch; margin: 0 0 .6rem; }
@@ -162,7 +171,18 @@
     <h1>Retransmissora</h1>
     <p class="lead">Publique os gráficos ao vivo do Observatório, com dados oficiais do SGS do Banco Central, no seu site, newsletter ou portal. Escolha a série, o período e o tema, copie o código e cole. Atualiza sozinho a cada coleta, e a fonte fica sempre creditada.</p>
 
-    <div class="grid">
+
+    <h2 style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;margin:0 0 .4rem">Widgets prontos para publicar</h2>
+    <p class="lead" style="margin-bottom:1rem">Comece por um dos mais pedidos. Ao clicar, o configurador abaixo já abre com a série escolhida, e o código sai com o crédito e o link para a página do indicador.</p>
+    <div class="catalogo" id="catalogo">
+      <button type="button" data-serie="432"><span class="cat-nome">Meta Selic</span><span class="cat-uso">Para matéria de juros, crédito e reunião do Copom.</span></button>
+      <button type="button" data-serie="433"><span class="cat-nome">IPCA do mês</span><span class="cat-uso">Para pauta de inflação e custo de vida.</span></button>
+      <button type="button" data-serie="13522"><span class="cat-nome">IPCA em 12 meses</span><span class="cat-uso">Para reajuste, contrato e comparação anual.</span></button>
+      <button type="button" data-serie="1"><span class="cat-nome">Dólar PTAX</span><span class="cat-uso">Para câmbio, importação e viagem.</span></button>
+      <button type="button" data-serie="189"><span class="cat-nome">IGP-M</span><span class="cat-uso">Para aluguel e mercado imobiliário.</span></button>
+      <button type="button" data-serie="24369"><span class="cat-nome">Desemprego</span><span class="cat-uso">Para mercado de trabalho e economia local.</span></button>
+    </div>
+    <div class="grid" id="configurador">
       <div class="painel">
         <h2>Configurar</h2>
         <div class="campo">
@@ -186,6 +206,10 @@
           <div class="campo">
             <label for="tema">Tema</label>
             <select id="tema"><option value="claro">Claro</option><option value="escuro">Escuro</option></select>
+          </div>
+          <div class="campo">
+            <label for="largura">Largura</label>
+            <select id="largura"><option value="100%">Do seu layout (100%)</option><option value="640">640 px</option><option value="480">480 px</option></select>
           </div>
           <div class="campo">
             <label for="altura">Altura (px)</label>
@@ -212,6 +236,17 @@
         </div>
       </div>
     </div>
+
+    <section class="redacoes">
+      <h2>Quem publica com a Retransmissora</h2>
+      <div class="usos">
+        <div><h3>Blog e newsletter</h3><p>O gráfico da Selic ou do IPCA dentro do texto, sempre com o número mais recente, sem você voltar para atualizar a imagem.</p></div>
+        <div><h3>Jornal local</h3><p>Dólar e inflação da pauta do dia com fonte oficial creditada, prontos para a matéria sair sem esperar o fechamento.</p></div>
+        <div><h3>Site de condomínio</h3><p>O IGP-M ou o IPCA ao lado do aviso de reajuste, para o morador conferir o índice na mesma página.</p></div>
+        <div><h3>Contabilidade</h3><p>Selic, CDI e salário mínimo na página de tabelas do escritório, atualizados a cada coleta.</p></div>
+      </div>
+      <p>O código gerado traz o crédito com link para a página do indicador. É esse crédito que mantém o serviço gratuito, então ele faz parte do combinado.</p>
+    </section>
 
     <section class="redacoes">
       <h2>Para redações e newsletters</h2>
@@ -260,6 +295,7 @@
         <li><a href="simulador-cdi/">Simulador de CDI</a></li>
         <li><a href="reajuste/">Reajuste de contratos</a></li>
         <li><a href="correcao/">Correção monetária</a></li>
+        <li><a href="correcao-monetaria-com-multa-e-juros/">Multa e juros de mora</a></li>
         <li><a href="var.html">VAR da Economia</a></li>
         <li><a href="retransmissora.html">Embeds</a></li>
         <li><a href="dados/">Dados em CSV</a></li>
@@ -347,11 +383,27 @@
     }
     function embedRel() { return "embed.html?" + params(); }        // prévia (local + prod)
 
+    var SLUGS = {432:"meta-selic",1178:"selic-efetiva",4390:"selic-acumulada-no-mes",226:"tr",
+      195:"poupanca",4389:"cdi",4391:"cdi-acumulado-no-mes",256:"tjlp",433:"ipca",
+      13522:"ipca-12-meses",188:"inpc",189:"igp-m",190:"igp-di",7478:"ipca-15",1:"dolar",
+      10813:"dolar-compra",21619:"euro",24363:"ibc-br",24369:"desemprego",
+      29543:"taxa-legal",1619:"salario-minimo"};
+    function paginaIndicador() {
+      var slug = SLUGS[st.s];
+      return BASE + (slug ? "/indicadores/" + slug + "/" : "/") +
+        "?utm_source=embed&utm_medium=widget&utm_campaign=retransmissora";
+    }
     function snippet() {
       var titulo = st.nome + " — Observatório de Taxas";
+      var largura = st.largura || "100%";
+      var estilo = largura === "100%" ? "border:0;width:100%;max-width:100%"
+                                      : "border:0;width:" + largura + "px;max-width:100%";
       return '<iframe src="' + BASE + "/embed.html?" + params() + '" ' +
-        'width="100%" height="' + st.h + '" style="border:0;width:100%" ' +
-        'loading="lazy" title="' + titulo.replace(/"/g, "&quot;") + '"></iframe>';
+        'width="' + largura + '" height="' + st.h + '" style="' + estilo + '" ' +
+        'loading="lazy" title="' + titulo.replace(/"/g, "&quot;") + '"></iframe>\n' +
+        '<p style="font:12px system-ui,sans-serif;margin:4px 0">Dados: ' +
+        '<a href="' + paginaIndicador() + '" target="_blank" rel="noopener">' +
+        st.nome + ' no Observatório de Taxas</a>, com fonte oficial e histórico desde 2015.</p>';
     }
 
     function atualiza() {
@@ -399,6 +451,14 @@
       $("de").addEventListener("change", function () { if (st.periodo === "custom") atualiza(); });
       $("ate").addEventListener("change", function () { if (st.periodo === "custom") atualiza(); });
       $("tema").addEventListener("change", function () { st.tema = this.value; atualiza(); });
+      $("largura").addEventListener("change", function () { st.largura = this.value; atualiza(); });
+      $("catalogo").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-serie]"); if (!b) return;
+        st.s = Number(b.dataset.serie);
+        $("serie").value = String(st.s);
+        aplicaSerie(); atualiza();
+        $("configurador").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       $("altura").addEventListener("input", function () { var v = Math.max(220, Math.min(900, Number(this.value) || 400)); st.h = v; atualiza(); });
       $("copySnippet").addEventListener("click", function () { copia(snippet(), this, "copiar código"); });
       $("copyUrl").addEventListener("click", function () { copia(BASE + "/embed.html?" + params(), this, "copiar link"); });

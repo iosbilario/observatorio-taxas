@@ -809,6 +809,8 @@ def main() -> None:
     # para a regeneração do CI de PR não depender da API do IBGE.
     import build_ipca_regiao_grupo
     build_ipca_regiao_grupo.main([])
+    import build_multa_juros
+    build_multa_juros.main()
 
 
 if __name__ == "__main__":
