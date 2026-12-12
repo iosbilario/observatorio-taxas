@@ -812,7 +812,7 @@ o acumulado de 12 meses, o fator e a calculadora daquela referência.</p>
 <p class="mut">Usado em {info["uso"]}.</p>
 <a class="destaque" href="{r["slug"]}/">
 <span class="d-num{neg}">{fmt_num(r["ac"])}%</span>
-<span class="d-leg">acumulado 12 meses até {r["refTxt"]} · fator {fator_txt(r["fator"])} — abrir cálculo completo →</span>
+<span class="d-leg">acumulado de 12 meses até {r["refTxt"]} · abrir cálculo completo →</span>
 </a>
 {bloco_meses(key, info["nome"], paginas)}
 </div>"""
@@ -854,8 +854,9 @@ de onde o Observatório coleta os dados. Conteúdo informativo, não é orienta�
 oficiais coletados automaticamente do SGS do Banco Central e <a href="https://github.com/iosbilario/observatorio-taxas">versionados em aberto</a>.</p>
 <p class="mut">Precisa corrigir um valor entre duas datas, e não reajustar um contrato?
 Use a <a href="{BASE_URL}/correcao/">correção monetária</a>.</p>
-<p><a class="pill" href="{BASE_URL}/reajuste/evolucao/">Ver evolução desde o início do contrato</a> <span class="mut">os reajustes
-anuais desde o primeiro aniversário, com a memória de cada ano, e a comparação com outro índice.</span></p>
+<p class="mut">Quer os reajustes anuais desde o primeiro aniversário, com a memória de cada ano e a
+comparação com outro índice?</p>
+<p class="pills"><a class="pill" href="{BASE_URL}/reajuste/evolucao/">Ver evolução desde o início do contrato</a></p>
 {seletor}
 {email_block()}
 {cards}

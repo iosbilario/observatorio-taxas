@@ -51,7 +51,9 @@ body.tema-radar {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 0 clamp(1rem, 4vw, 2.4rem);
+  max-width: var(--maxw, 1120px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
 }
 
 .nav-marca {
@@ -73,18 +75,18 @@ body.tema-radar {
 .nav-itens {
   display: flex;
   align-items: center;
-  gap: clamp(.9rem, 2.2vw, 1.6rem);
+  gap: clamp(.8rem, 1.6vw, 1.25rem);
   min-width: 0;
 }
 
 .nav-itens a {
-  font-size: .78rem;
+  font-size: .74rem;
   letter-spacing: .06em;
   text-decoration: none;
   white-space: nowrap;
   color: var(--nav-texto);
   border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
+  padding: .7rem 0;
 }
 
 .nav-itens a:hover {
@@ -157,7 +159,7 @@ body.tema-radar {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    height: 34px;
+    height: 44px;
     margin: 0;
     padding: 0 .7rem;
     border: 1px solid var(--nav-linha);
@@ -207,7 +209,7 @@ body.tema-radar {
 }
 @media (max-width: 400px) {
   .nav-menu-rotulo { display: none; }
-  .nav-site .nav-menu:not([hidden]) { width: 34px; padding: 0; justify-content: center; }
+  .nav-site .nav-menu:not([hidden]) { width: 44px; padding: 0; justify-content: center; }
 }
 
 /* -------------------------------------------------------------------------
@@ -220,7 +222,8 @@ body.tema-radar {
   align-items: center;
   gap: .5rem;
   margin-left: auto;
-  padding: .3rem .65rem;
+  padding: .55rem .75rem;
+  min-height: 44px;
   border: 1px solid var(--nav-linha);
   border-radius: 6px;
   color: var(--nav-texto);
@@ -266,8 +269,8 @@ html[data-theme] .nav-site a:focus-visible, html[data-theme] .rodape-site a:focu
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   margin: 0 0 0 .6rem;
   padding: 0;
   border: 1px solid var(--nav-linha);
@@ -302,7 +305,7 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
 }
 .rodape-grade {
   display: grid;
-  grid-template-columns: minmax(200px, 1.6fr) repeat(4, minmax(120px, 1fr));
+  grid-template-columns: minmax(190px, 1.5fr) repeat(5, minmax(0, 1fr));
   gap: 1.6rem 2rem;
 }
 .rodape-marca p { margin: .35rem 0 0; max-width: 34ch; }
@@ -313,8 +316,8 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--nav-linha);
   border-radius: var(--radius-pill, 9999px);
   font-weight: 600;
@@ -343,7 +346,8 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
   color: var(--nav-texto-ativo);
 }
 .rodape-coluna ul { list-style: none; margin: 0; padding: 0; }
-.rodape-coluna li { margin: 0 0 .55rem; }
+.rodape-coluna li { margin: 0; }
+.rodape-coluna li a { display: inline-block; padding: .32rem 0; }
 /* Algumas páginas estilizam "footer nav" (flex) e "footer nav a" (mono):
    as colunas do rodapé neutralizam isso com seletores de classe. */
 .rodape-site .rodape-coluna { display: block; margin: 0; gap: 0; }
@@ -370,10 +374,13 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
 .rodape-site .rodape-base p { margin: 0; max-width: none; }
 
 /* Páginas estreitas (reajuste, correção) e tablets: marca em cima, 4 colunas. */
-@media (max-width: 960px) {
-  .rodape-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1020px) {
+  .rodape-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rodape-marca { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
-  .rodape-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rodape-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+}
+@media (max-width: 360px) {
+  .rodape-grade { grid-template-columns: minmax(0, 1fr); }
 }

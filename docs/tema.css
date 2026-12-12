@@ -80,3 +80,100 @@ html[data-theme] .nav-site{
   -webkit-backdrop-filter:blur(18px) saturate(1.6);
   backdrop-filter:blur(18px) saturate(1.6);
 }
+
+/* =========================================================================
+   Revisão responsiva (12/12/2026): uma largura só, tabelas que rolam no
+   próprio contêiner, alvos de toque de verdade e texto secundário legível
+   em celular em pé e deitado, tablet, notebook e desktop.
+   Esta folha carrega por último em todas as páginas, então a camada vale
+   para home e internas sem tocar nos geradores um a um.
+   ========================================================================= */
+
+/* Largura única do contêiner: home e internas alinham com cabeçalho e
+   rodapé. O texto corrido mantém medida de leitura própria. */
+html[data-theme]{--maxw:1120px}
+html[data-theme] .wrap{padding-inline:clamp(1rem,4vw,2rem)}
+html[data-theme] main p,html[data-theme] main li{max-width:72ch}
+html[data-theme] main .card p,html[data-theme] main td p{max-width:none}
+html[data-theme] body{overflow-x:hidden}
+html[data-theme] img,html[data-theme] svg,html[data-theme] iframe{max-width:100%}
+html[data-theme] pre{overflow-x:auto;max-width:100%}
+
+/* Contraste do texto secundário: o ink-3 do Vidro é fraco para texto
+   pequeno, principalmente no escuro. Sobe um degrau nos dois modos. */
+html[data-theme="light"]{--ink-3:#56565e}
+html[data-theme="dark"]{--ink-3:#a7a8b0;--ink-2:#d6d6db}
+
+/* Rótulos mono pequenos demais para informação útil: piso de 11px. */
+html[data-theme] .rot,html[data-theme] .resp-rot,html[data-theme] .num-ref,
+html[data-theme] .cat-var-base,html[data-theme] .grupo-rot,
+html[data-theme] label{font-size:max(.7rem,11px)}
+html[data-theme] thead th{font-size:max(.7rem,11px);letter-spacing:.06em}
+
+/* Tabelas: nunca espremem nem empurram a página. Rolam dentro do
+   contêiner, com a primeira coluna legível e números sem quebra. */
+html[data-theme] .rolagem,html[data-theme] .tabela-rolagem{
+  overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin}
+html[data-theme] .rolagem table{min-width:720px}
+html[data-theme] .tabela-rolagem table{min-width:600px}
+html[data-theme] main table th,html[data-theme] main table td{
+  padding:.55rem .7rem;vertical-align:top}
+html[data-theme] main table td{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  html[data-theme] main table{font-size:.86rem}
+  html[data-theme] main table th,html[data-theme] main table td{padding:.5rem .55rem}
+}
+/* Tabela mês a mês e ficha: sem vão enorme entre as colunas no desktop. */
+html[data-theme] dl.ficha{grid-template-columns:minmax(10rem,16rem) minmax(0,1fr);max-width:56rem}
+@media(max-width:560px){
+  html[data-theme] dl.ficha{grid-template-columns:1fr;gap:.15rem 0}
+  html[data-theme] dl.ficha dd{margin-bottom:.55rem}
+}
+
+/* Breadcrumb com alvo de toque e tamanho legível. */
+html[data-theme] .crumb{font-size:.84rem;line-height:1.5}
+html[data-theme] .crumb a{display:inline-block;padding:.35rem .15rem}
+
+/* Pílulas e chips: alvo mínimo de 40px, grade regular nos meses. */
+html[data-theme] .pill{display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:.45rem .9rem;margin:.2rem}
+html[data-theme] .pill.mini{min-height:36px;min-width:44px;padding:.35rem .6rem}
+html[data-theme] .pills{display:flex;flex-wrap:wrap;gap:.1rem}
+html[data-theme] .ano-grp{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem}
+html[data-theme] details.meses summary{min-height:44px;display:flex;align-items:center}
+html[data-theme] .chip{padding:.2rem .6rem;margin-left:.5rem}
+
+/* Formulários: campo não precisa atravessar a página inteira. */
+html[data-theme] main select,html[data-theme] main input[type="text"],
+html[data-theme] main input[type="email"],html[data-theme] main input[type="number"]{
+  max-width:26rem;min-height:48px}
+html[data-theme] main button{min-height:48px}
+html[data-theme] .ir-form{max-width:52rem}
+
+/* Home: metadados sem órfão, selo novo com respiro, variação sem quebra
+   feia, guias com altura pareja, embeds largos e FAQ na largura toda. */
+html[data-theme] .carimbo-linha{line-height:1.9;text-wrap:balance;max-width:72ch}
+html[data-theme] .resp{grid-template-columns:minmax(0,1fr) minmax(190px,230px)}
+@media(max-width:640px){html[data-theme] .resp{grid-template-columns:minmax(0,1fr)}}
+html[data-theme] .num-delta{white-space:nowrap}
+html[data-theme] .guias-grade{align-items:stretch}
+html[data-theme] a.guia-card{height:100%}
+html[data-theme] .faq{max-width:none}
+html[data-theme] .faq details p{max-width:72ch}
+html[data-theme] .faq summary{min-height:44px;display:flex;align-items:center}
+html[data-theme] pre.snip{white-space:pre;word-break:normal;font-size:.8rem}
+html[data-theme] .carro-seta{width:2.75rem;height:2.75rem}
+html[data-theme] .carro-pontos{gap:2px}
+html[data-theme] .carro-pontos span{width:24px;height:24px;border:0;background:transparent;position:relative}
+html[data-theme] .carro-pontos span::after{content:"";position:absolute;inset:8px;border-radius:50%;
+  border:1px solid var(--ink-3)}
+html[data-theme] .carro-pontos span.ativo::after{background:var(--primary);border-color:var(--primary)}
+html[data-theme] .rj-modes button{min-height:44px;padding:.5rem 1rem}
+html[data-theme] .rj-calc input::placeholder,html[data-theme] input::placeholder{
+  color:var(--ink-3);opacity:.75;font-style:italic}
+html[data-theme] .cal-lista a{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem}
+html[data-theme] .lateral li a{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+/* Selo do Carimbo: cartão claro deliberado, não destoa no escuro. */
+html[data-theme] footer img[src*="carimbo.tec.br"]{
+  background:#fff;border-radius:14px;padding:6px}
