@@ -68,6 +68,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -134,7 +137,10 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <main id="conteudo">
 <article>
 <h1>Taxa Legal hoje</h1>
+<section class="resposta-rapida" aria-label="Resposta rápida">
+<span class="rotulo">Resposta rápida</span>
 <p class="lead">Taxa Legal — mensal: <b>0,7478%</b>, referência dezembro de 2026. Fonte: Banco Central do Brasil (BCB), série 29543 do SGS do Banco Central.</p>
+</section>
 <div class="kpis"><div class="kpi"><span>Valor atual</span><b>0,7478%</b></div><div class="kpi"><span>Referência</span><b>dezembro de 2026</b></div><div class="kpi"><span>Última mudança</span><b>dezembro de 2026</b></div><div class="kpi"><span>Em 12 meses</span><b>+0,75 p.p.</b></div></div>
 <p>A última mudança foi em dezembro de 2026: de 0,7496% para 0,7478% (−0,00 p.p.).</p><p>Há um ano, em março de 2025, o valor era 0,0000% (+0,75 p.p. até agora).</p><p>Nos últimos 12 meses, o maior valor foi 1,4991% (setembro de 2026) e o menor, 0,3790% (outubro de 2026).</p>
 
@@ -195,6 +201,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
       <ul>
         <li><a href="../../index.html">Painel</a></li>
         <li><a href="../../indicadores/">Indicadores</a></li>
+        <li><a href="../../tesouro-direto/">Tesouro Direto</a></li>
         <li><a href="../../comparador/">Comparador Selic, CDI e IPCA</a></li>
         <li><a href="../../simulador-cdi/">Simulador de CDI</a></li>
         <li><a href="../../reajuste/">Reajuste de contratos</a></li>

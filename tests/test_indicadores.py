@@ -50,6 +50,17 @@ class TestVitrine(unittest.TestCase):
             self.assertIn(cat.SERIES[cod]["produtor"]["nome"], lead, cod)
             self.assertIn(f"série {cod}", lead, cod)
 
+    def test_resposta_rapida_rotulada_no_topo(self):
+        for s in CFG:
+            cod = s["codigo"]
+            html = ler(cod)
+            bloco = re.search(r'<section class="resposta-rapida" aria-label="Resposta rápida">(.*?)</section>',
+                              html, re.S)
+            self.assertIsNotNone(bloco, cod)
+            self.assertIn('<span class="rotulo">Resposta rápida</span>', bloco.group(1), cod)
+            self.assertIn('<p class="lead">', bloco.group(1), cod)
+            self.assertLess(html.index("resposta-rapida"), html.index('class="kpis"'), cod)
+
     def test_valor_bate_com_o_json_publicado(self):
         for cod in (432, 1, 13621, 20539):
             bruto = json.loads((ROOT / "data" / f"{cod}_history.json").read_text(encoding="utf-8"))

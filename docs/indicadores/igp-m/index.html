@@ -68,6 +68,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -135,7 +138,10 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <style>.convite{margin:.2rem 0 1.2rem}.convite-a{display:inline-block;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.6rem 1rem;font-weight:600}.convite-a:hover{border:0;filter:brightness(1.08)}</style>
 <article>
 <h1>IGP-M hoje</h1>
+<section class="resposta-rapida" aria-label="Resposta rápida">
+<span class="rotulo">Resposta rápida</span>
 <p class="lead">IGP-M — variação mensal: <b>1,24%</b>, referência novembro de 2026. Fonte: Instituto Brasileiro de Economia da Fundação Getulio Vargas (FGV IBRE), série 189 do SGS do Banco Central.</p>
+</section>
 <div class="kpis"><div class="kpi"><span>Valor atual</span><b>1,24%</b></div><div class="kpi"><span>Referência</span><b>novembro de 2026</b></div><div class="kpi"><span>Acumulado em 12 meses</span><b>6,26%</b></div><div class="kpi"><span>Acumulado em 2026</span><b>6,28%</b></div></div>
 <p class="convite"><a class="convite-a" href="https://observatoriodetaxas.tec.br/reajuste/igpm-novembro-2026/" data-goatcounter-click="cta-reajuste-igpm" data-goatcounter-title="Convite do IGP-M para o reajuste">Calcule o reajuste do aluguel pelo IGP-M</a></p>
 <p>Nos 12 meses até novembro de 2026, a variação acumulada foi de 6,26% (produto de 1 + variação mensal ÷ 100, menos 1). Em 2026, até novembro, o acumulado é de 6,28%.</p>
@@ -197,6 +203,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
       <ul>
         <li><a href="../../index.html">Painel</a></li>
         <li><a href="../../indicadores/">Indicadores</a></li>
+        <li><a href="../../tesouro-direto/">Tesouro Direto</a></li>
         <li><a href="../../comparador/">Comparador Selic, CDI e IPCA</a></li>
         <li><a href="../../simulador-cdi/">Simulador de CDI</a></li>
         <li><a href="../../reajuste/">Reajuste de contratos</a></li>

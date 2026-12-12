@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<title>Tesouro Direto hoje: taxas e preços dos títulos em 11/12/2026 | Observatório de Taxas</title>
+<title>Tesouro Direto hoje: taxas e preços | Observatório de Taxas</title>
 <meta name="description" content="Taxas e preços de compra e venda dos 58 títulos do Tesouro Direto no dia-base 11/12/2026, do arquivo oficial do Tesouro Transparente. O Tesouro Selic mais curto paga Selic + 0,06% ao ano na compra. Sem recomendação, só o dado oficial com a fonte."/>
 <meta name="robots" content="index, follow, max-snippet:-1"/>
 <meta name="theme-color" content="#ffffff"/>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="pt_BR"/>
 <meta property="og:site_name" content="Observatório de Taxas"/>
-<meta property="og:title" content="Tesouro Direto hoje: taxas e preços dos títulos em 11/12/2026 | Observatório de Taxas"/>
+<meta property="og:title" content="Tesouro Direto hoje: taxas e preços | Observatório de Taxas"/>
 <meta property="og:description" content="Taxas e preços de compra e venda dos 58 títulos do Tesouro Direto no dia-base 11/12/2026, do arquivo oficial do Tesouro Transparente. O Tesouro Selic mais curto paga Selic + 0,06% ao ano na compra. Sem recomendação, só o dado oficial com a fonte."/>
 <meta property="og:url" content="https://observatoriodetaxas.tec.br/tesouro-direto/"/>
 <meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
@@ -66,6 +66,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -144,7 +147,7 @@ até o vencimento. As taxas são as indicativas da manhã do arquivo oficial, e 
 licença ODbL 1.0, com atribuição. O recorte desta página, em JSON, está em
 <a href="https://observatoriodetaxas.tec.br/data/tesouro.json">tesouro.json</a>, e cada coleta que muda algum número vira um commit
 no <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>. Para comparar com o
-CDI e a poupança nas taxas de hoje, veja <a href="https://observatoriodetaxas.tec.br/juro-real-hoje/">juro real hoje</a> e o
+CDI e a poupança nas taxas de hoje, veja o <a href="https://observatoriodetaxas.tec.br/comparador/">comparador Selic, CDI e IPCA</a> e o
 <a href="https://observatoriodetaxas.tec.br/simulador-cdi/">simulador de CDI</a>. Conteúdo informativo, sem recomendação de
 investimento.</p></section>
 </article>
@@ -176,6 +179,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
       <ul>
         <li><a href="../index.html">Painel</a></li>
         <li><a href="../indicadores/">Indicadores</a></li>
+        <li><a href="../tesouro-direto/">Tesouro Direto</a></li>
         <li><a href="../comparador/">Comparador Selic, CDI e IPCA</a></li>
         <li><a href="../simulador-cdi/">Simulador de CDI</a></li>
         <li><a href="../reajuste/">Reajuste de contratos</a></li>
