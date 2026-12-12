@@ -58,7 +58,7 @@ def licenca_txt(codigo: int) -> str:
 
 
 def pagina(linhas: list[dict]) -> str:
-    title = "Dados abertos em CSV e JSON: Selic, IPCA, dólar e as demais séries | Observatório de Taxas"
+    title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
             "com produtor, licença e último dado de cada uma. Séries oficiais do SGS do Banco Central, "
             "coletadas a cada 6 horas e versionadas em aberto.")
