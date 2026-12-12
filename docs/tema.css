@@ -47,3 +47,36 @@ html[data-theme]{
 }
 html[data-theme] body{background:var(--bg);color:var(--ink-2)}
 html[data-theme] ::selection{background:color-mix(in srgb,var(--obs-destaque) 22%,transparent)}
+
+/* Tema Vidro do Refy (refy.design, tema "vidro", material glass).
+   Tokens copiados do tema publicado no site do Refy em 12/12/2026:
+   superfícies neutras frias, azul #1b6fd8, raios grandes e controles
+   em pílula. A tipografia do Observatório fica (IBM Plex Serif nos
+   títulos), porque ela é a identidade do site; o Vidro entra nas
+   cores, nos raios e no material translúcido do cabeçalho. */
+html[data-theme]{
+  --radius-xs:6px;--radius-sm:10px;--radius-md:14px;--radius-lg:28px;--radius-xl:28px;
+  --card-radius:28px;--control-radius:9999px;--button-radius:9999px;--chip-radius:9999px;
+}
+html[data-theme="light"]{
+  --bg:#fbfbfc;--surface:#ffffff;--surface-2:#f3f3f5;
+  --ink-1:#0b0b0c;--ink-2:#3d3d42;--ink-3:#66666e;
+  --line:#e4e4e7;--line-soft:#efeff1;
+  --obs-destaque:#1b6fd8;--obs-destaque-texto:#1b5bcc;
+  --obs-sobe:#1f7a35;--obs-cai:#d70015;
+}
+html[data-theme="dark"]{
+  --bg:#08090a;--surface:#131416;--surface-2:#1b1c1f;
+  --ink-1:#f4f4f5;--ink-2:#c9c9ce;--ink-3:#8e8f98;
+  --line:#2a2b30;--line-soft:#1f2024;
+  --obs-destaque:#6aafff;--obs-destaque-texto:#a8cbf7;
+  --obs-sobe:#30d158;--obs-cai:#ff6961;
+}
+/* Material vidro: cabeçalho translúcido com desfoque e saturação,
+   como os seletores do tema. Sem suporte a backdrop-filter, o fundo
+   semitransparente continua legível sobre o --bg. */
+html[data-theme] .nav-site{
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+}
