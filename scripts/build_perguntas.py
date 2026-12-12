@@ -248,7 +248,7 @@ regressivo sobre o rendimento, o que reduz o juro real líquido.</p></section>
 = {fmt_num(juro_real_selic, 2)}% ao ano. A subtração simples daria
 {fmt_num(t['selic'] - t['ipca12'], 2)}% ao ano, um pouco acima do valor certo.</p>
 <p>O IPCA usado é o dos últimos 12 meses já divulgados, não uma projeção. Para o que o mercado espera da
-inflação e da Selic, veja o <a href="https://www.bcb.gov.br/publicacoes/focus">Boletim Focus do Banco Central</a>.</p>
+inflação e da Selic, veja o <a href="{BASE_URL}/focus/">Boletim Focus</a>.</p>
 <p>Fontes: meta Selic e poupança do Banco Central (séries 432 e 195), CDI da B3 (série 4389, {cdi_ref}),
 IPCA do IBGE (série 13522, {ipca_ref}).</p></section>""",
         [("O que é juro real?",
