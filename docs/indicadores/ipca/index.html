@@ -68,6 +68,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -134,7 +137,10 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <main id="conteudo">
 <article>
 <h1>IPCA (inflação oficial) hoje</h1>
+<section class="resposta-rapida" aria-label="Resposta rápida">
+<span class="rotulo">Resposta rápida</span>
 <p class="lead">IPCA — variação mensal: <b>0,36%</b>, referência novembro de 2026. Fonte: Instituto Brasileiro de Geografia e Estatística (IBGE), série 433 do SGS do Banco Central.</p>
+</section>
 <div class="kpis"><div class="kpi"><span>Valor atual</span><b>0,36%</b></div><div class="kpi"><span>Referência</span><b>novembro de 2026</b></div><div class="kpi"><span>Acumulado em 12 meses</span><b>4,82%</b></div><div class="kpi"><span>Acumulado em 2026</span><b>4,47%</b></div></div>
 <p>Nos 12 meses até novembro de 2026, a variação acumulada foi de 4,82% (produto de 1 + variação mensal ÷ 100, menos 1). Em 2026, até novembro, o acumulado é de 4,47%.</p>
 <section class="card" aria-labelledby="agenda-t"><h2 id="agenda-t">Próxima divulgação</h2><p><a href="https://observatoriodetaxas.tec.br/calendario/ipca-2026-12/"><b>IPCA de dezembro de 2026</b> · 12/01/2027 <span class="estado">previsto</span></a></p><p class="mut">Data prevista na agenda oficial (Calendário de divulgações do IBGE (API), conferida em 12/12/2026). <a href="https://observatoriodetaxas.tec.br/calendario/">Calendário completo</a>.</p></section>
