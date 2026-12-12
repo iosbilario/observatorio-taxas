@@ -769,7 +769,7 @@ def build_hub(paginas: dict, resumo: dict) -> str:
     refs = [r["dt"] for r in resumo.values() if r.get("dt")]
     aniversario = _vizinho(max(refs), 1) if refs else None
     if aniversario:
-        title = (f"Reajuste de aluguel em {mes_ano(aniversario)}: calculadora IGP-M, IPCA, INPC e IGP-DI")
+        title = (f"Reajuste de aluguel em {mes_ano(aniversario)} | Observatório de Taxas")
         partes = []
         for key in ("igpm", "ipca"):
             r = resumo.get(key)

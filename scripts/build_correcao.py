@@ -387,7 +387,7 @@ def build_hub(series_all: dict) -> str:
     if ultimos:
         ref = max(ultimos)
         seguinte = datetime(ref.year + (ref.month == 12), ref.month % 12 + 1, 1)
-        title = f"Correção monetária em {mes_ano(seguinte)}: calculadora IPCA, IGP-M, INPC e IGP-DI"
+        title = f"Correção monetária em {mes_ano(seguinte)} | Observatório de Taxas"
         desc = (f"Corrija (atualize) um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI, com os índices "
                 f"publicados até {mes_ano(ref)}, fator de correção, percentual acumulado e dados oficiais do "
                 "IBGE e da FGV obtidos no SGS do Banco Central. Gratuito e sem cadastro.")
