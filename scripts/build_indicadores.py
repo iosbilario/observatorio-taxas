@@ -756,13 +756,16 @@ def main() -> None:
                        "produtor": cat.SERIES[cod]["produtor"]["sigla"]})
     (OUT_DIR / "index.html").write_text(hub(linhas), encoding="utf-8")
     print(f"Geradas {gerados} páginas de indicador + hub em docs/indicadores/.")
-    # As páginas por mês e por ano e os CSV com a página /dados/ derivam das
-    # mesmas séries e entram aqui para rodarem junto em toda coleta, sem um
-    # passo a mais no pipeline.
+    # As páginas por mês e por ano, os CSV com a página /dados/ e a página
+    # do Focus derivam das mesmas séries e entram aqui para rodarem junto em
+    # toda coleta, sem um passo a mais no pipeline. Se a API do Focus não
+    # responder, a página usa o último retrato guardado em data/focus.json.
     import build_periodos
     build_periodos.main()
     import build_dados
     build_dados.main()
+    import build_focus
+    build_focus.main()
 
 
 if __name__ == "__main__":
