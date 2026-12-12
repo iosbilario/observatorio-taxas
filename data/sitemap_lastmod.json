@@ -195,6 +195,10 @@
   "hash": "853c0530276eaac3",
   "lastmod": "2026-12-11"
  },
+ "https://observatoriodetaxas.tec.br/dados/": {
+  "hash": "75b6781744d0363d",
+  "lastmod": "2026-12-12"
+ },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
   "hash": "e1e9d4ce3cdc91a2",
   "lastmod": "2026-12-12"
@@ -264,107 +268,107 @@
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "e76550bd7f9dfeff",
-  "lastmod": "2026-12-11"
+  "hash": "8ac807c29aefdecf",
+  "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "19f1f1f42ac103a5",
+  "hash": "f71ba901fd8e3468",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi/": {
-  "hash": "9994781557bd1c8a",
+  "hash": "ff9bd5bafe63a130",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/desemprego/": {
-  "hash": "72d052dde4a3e897",
+  "hash": "018731545f59f525",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/divida-liquida/": {
-  "hash": "7ce03b80ed440699",
+  "hash": "578092cc830b1cb6",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "c488db467243007f",
+  "hash": "a150b9c5c252c013",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "b226f796e7d5df3a",
+  "hash": "8bfcd7266139fc6d",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "4205a27771df8d9c",
+  "hash": "6b56520c464846ef",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ibc-br/": {
-  "hash": "2c0afc313872ab70",
+  "hash": "c35f571844d144c1",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/igp-di/": {
-  "hash": "65e81d30ee27cbf8",
+  "hash": "e432e50380515daf",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/igp-m/": {
-  "hash": "fe490cab31f2eae0",
+  "hash": "3eaac5701cb4dad2",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/inadimplencia/": {
-  "hash": "6e80affecb99b48c",
+  "hash": "10a202986e33c891",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/inpc/": {
-  "hash": "ae8b23a919f5af51",
+  "hash": "0b761e4a15974ced",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-12-meses/": {
-  "hash": "93a8892d8c6838fa",
+  "hash": "17ad40bdd49c76e2",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "9aea95bf89dd0802",
+  "hash": "7b4bc27157e6e73d",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca/": {
-  "hash": "ff8248b921111af2",
+  "hash": "47aacda0b4e24782",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/": {
-  "hash": "452543e43ea16ddc",
+  "hash": "24b746a9df4e9a41",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/meta-selic/": {
-  "hash": "f14a3c9055497061",
+  "hash": "37e940dd053b0756",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/": {
-  "hash": "338148f90249b9b3",
+  "hash": "4ec4c9b2ce5d719a",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/poupanca/": {
-  "hash": "b9e1c51009141433",
+  "hash": "0a9fa6ac2760620a",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "50d8ddc3791e50ca",
+  "hash": "7d177d56c5b152e2",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
-  "hash": "fc25dba2c9707e52",
+  "hash": "6a7bf7de71fb7b39",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/": {
-  "hash": "6ead0e64e6d266b1",
+  "hash": "ede15f86d64e3f04",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/": {
-  "hash": "878e69f2129bcf13",
+  "hash": "56dc3b4eedf0a189",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tjlp/": {
-  "hash": "35d857443dc6b2b8",
+  "hash": "e2855629e8491425",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
-  "hash": "c2bb02fc4c9f2c96",
+  "hash": "1688b21d88dd8763",
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
