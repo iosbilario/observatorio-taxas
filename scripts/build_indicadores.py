@@ -204,6 +204,9 @@ PAGINAS: dict[int, dict] = {
 EXTRA_CSS = """
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -633,7 +636,10 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 
     corpo = f"""<article>
 <h1>{e(nome_curto)} hoje</h1>
+<section class="resposta-rapida" aria-label="Resposta rápida">
+<span class="rotulo">Resposta rápida</span>
 <p class="lead">{resposta}</p>
+</section>
 {nota_parcial}<div class="kpis">{kpi_html}</div>
 {convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}
 {bloco_proximo_evento(codigo)}
