@@ -68,6 +68,9 @@ footer a{color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
 .lead b{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -134,7 +137,10 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <main id="conteudo">
 <article>
 <h1>IBC-Br (prévia do PIB) hoje</h1>
+<section class="resposta-rapida" aria-label="Resposta rápida">
+<span class="rotulo">Resposta rápida</span>
 <p class="lead">IBC-Br — índice de atividade econômica: <b>109,21</b>, referência outubro de 2026. Fonte: Banco Central do Brasil (BCB), série 24363 do SGS do Banco Central.</p>
+</section>
 <div class="kpis"><div class="kpi"><span>Valor atual</span><b>109,21</b></div><div class="kpi"><span>Referência</span><b>outubro de 2026</b></div><div class="kpi"><span>Última mudança</span><b>outubro de 2026</b></div><div class="kpi"><span>Em 12 meses</span><b>−0,86%</b></div></div>
 <p>A última mudança foi em outubro de 2026: de 109,43 para 109,21 (−0,20%).</p><p>Há um ano, em outubro de 2025, o valor era 110,16 (−0,86% até agora).</p><p>Nos últimos 12 meses, o maior valor foi 118,21 (março de 2026) e o menor, 103,92 (janeiro de 2026).</p>
 
