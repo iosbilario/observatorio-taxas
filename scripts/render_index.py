@@ -6,6 +6,9 @@ index.html, blocos ESTÁTICOS (funcionam sem JavaScript):
 
   <!-- carimbo:inicio -->   data, hora da coleta e commit
   <!-- boletim:inicio -->   as 5 perguntas do dia, com resposta, valor e direcionador
+  <!-- divulgacoes:inicio --> últimas divulgações e próximas (agenda)
+  <!-- novidades:inicio -->   páginas novas em destaque (Focus, resumo, Tesouro,
+                              dados em CSV, índices do mês e do ano, perguntas)
   <!-- mais:inicio -->      indicadores por tema (scripts/catalogo_home.py)
   <!-- var:inicio -->       recibo do VAR (IPCA 2019-2022 vs 2023-hoje), com veredito
   <!-- rebobinar:inicio -->  fita de 6 meses + a manchete do mês atual
@@ -419,6 +422,35 @@ def bloco_divulgacoes(n: int = 3) -> str:
             '<p class="sub" style="margin-top:1rem"><a href="feed.xml">Assinar o RSS das divulgações</a></p>')
 
 
+def bloco_novidades() -> str:
+    """Páginas novas em destaque na home, para quem volta ao site enxergar o
+    que entrou. O cartão de período aponta para o mês fechado mais recente
+    (competência do IPCA) e para o ano corrente, andando sozinho a cada
+    coleta. Mesmos cartões dos guias, sem estilo novo."""
+    pts = load_history(433)
+    ref = pts[-1]["dt"] if pts else _meta_dt()
+    mes = f"{MESC[ref.month - 1]} de {ref.year}"
+    cards = [
+        ("focus/", "Projeções do mercado", "Boletim Focus",
+         "O que as instituições consultadas pelo Banco Central projetam para IPCA, Selic, PIB e dólar, com a mediana de cada ano."),
+        ("resumo-do-mes/", "Fechamento do mês", "Resumo do mês",
+         "Os números do mês fechado numa página só, com texto pronto para copiar e imagem para compartilhar."),
+        ("tesouro-direto/", "Títulos públicos", "Tesouro Direto",
+         "Taxas e preços de compra e venda dos títulos do dia, direto do arquivo oficial do Tesouro Transparente."),
+        ("dados/", "Dados abertos", "Séries em CSV para Excel",
+         "Todas as séries em arquivo pronto para planilha, com fonte e licença de cada uma. O JSON continua lá."),
+        (f"indicadores/{MESC[ref.month - 1]}-{ref.year}/", "Mês e ano fechados", f"Índices de {mes}",
+         f"Os números fechados de {mes} lado a lado, e os do ano em curso, com a fonte de cada linha."),
+        ("quanto-rende-a-poupanca/", "Conta aberta", "Quanto rende a poupança?",
+         "A conta com a taxa de hoje e a fórmula à vista. Tem também CDI, juro real e em quanto tempo o dinheiro dobra."),
+    ]
+    itens = "".join(
+        f'<a class="guia-card" href="{href}"><span class="rot">{esc(rot)}</span>'
+        f'<h3>{esc(titulo)}</h3><p>{esc(texto)}</p></a>'
+        for href, rot, titulo, texto in cards)
+    return f'<div class="guias-grade">{itens}</div>'
+
+
 def bloco_agenda() -> str:
     """Próximas divulgações (build_calendario.py), ao lado das últimas."""
     import build_calendario as K
@@ -575,6 +607,7 @@ def main() -> None:
     html = inject(html, "boletim", bloco_boletim())
     html = inject(html, "mais", bloco_mais())
     html = inject(html, "divulgacoes", bloco_divulgacoes())
+    html = inject(html, "novidades", bloco_novidades())
     html = inject(html, "agenda", bloco_agenda())
     html = inject(html, "var", bloco_var())
     html = inject(html, "rebobinar", bloco_rebobinar())

@@ -64,6 +64,20 @@ class PaginaInicial(unittest.TestCase):
             self.assertTrue((DOCS / rel / "index.html").is_file(), rel)
         self.assertEqual(bloco.count('class="cat-var"'), len(links))
 
+    def test_novidades_destacam_paginas_novas(self):
+        html = home()
+        bloco = re.search(r"<!-- novidades:inicio -->(.*?)<!-- novidades:fim -->", html, re.S).group(1)
+        for href in ("focus/", "resumo-do-mes/", "tesouro-direto/", "dados/",
+                     "quanto-rende-a-poupanca/"):
+            self.assertIn(f'href="{href}"', bloco)
+            self.assertTrue((DOCS / href / "index.html").is_file(), href)
+        # O cartão de período aponta para o mês fechado mais recente do IPCA.
+        ref = ri.load_history(433)[-1]["dt"]
+        periodo = f"indicadores/{ri.MESC[ref.month - 1]}-{ref.year}/"
+        self.assertIn(f'href="{periodo}"', bloco)
+        self.assertTrue((DOCS / periodo / "index.html").is_file(), periodo)
+        self.assertIn("Novidades no Observatório", html)
+
     def test_links_internos_da_home_existem(self):
         html = home()
         corpo = html.split('<main id="conteudo">', 1)[1].split("</main>", 1)[0]
