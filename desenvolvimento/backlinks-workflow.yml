@@ -1,0 +1,64 @@
+# ============================================================================
+# backlinks.yml — Coleta semanal de backlinks (quem cita o Observatório).
+#
+# ESTE ARQUIVO AINDA NÃO ESTÁ ATIVO. Para ativar, copie-o para
+# .github/workflows/backlinks.yml (quem commita precisa de permissão de
+# workflow no repositório) e confira que o secret BING_WEBMASTER_API_KEY
+# existe em Settings, Secrets and variables, Actions.
+#
+# Uma vez por semana (segunda de manhã, horário de Brasília) e sob demanda,
+# roda scripts/fetch_backlinks.py: lê a API do Bing Webmaster com a chave do
+# secret, funde com o registro conhecido e com o CSV opcional do Search
+# Console, e commita data/backlinks.json e docs/data/backlinks.json somente
+# quando algo mudou. Sem chave ou com a API fora do ar, o coletor mantém o
+# snapshot anterior e o job termina sem erro e sem commit.
+# ============================================================================
+name: backlinks
+
+on:
+  schedule:
+    - cron: "23 11 * * 1"   # segunda, 11h23 UTC, 08h23 em Brasília
+  workflow_dispatch:        # execução manual pela aba Actions
+
+permissions:
+  contents: write           # necessário para o commit/push automático
+
+concurrency:
+  group: backlinks
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain), mesmo do monitor.yml. Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup Python
+        # Pinado por SHA de commit (supply-chain), mesmo do monitor.yml. Tag: v6.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      # requirements.txt é um lock com hashes, igual ao monitor.yml.
+      - name: Instalar dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      # A chave só aparece neste step, via secret, e nunca é impressa.
+      - name: Coletar backlinks (Bing Webmaster, registro conhecido, CSV)
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: python scripts/fetch_backlinks.py
+
+      - name: Commit + push se houver mudança
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backlinks.json docs/data/backlinks.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança, nada a commitar."
+          else
+            git commit -m "chore: backlinks $(date -u +%Y-%m-%d)"
+            git push
+          fi

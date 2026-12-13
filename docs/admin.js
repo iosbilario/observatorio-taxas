@@ -1,9 +1,10 @@
 /* admin.js — Observatório de Acessos (/admin/).
 
-   Lê só /data/stats.json, gravado por scripts/fetch_stats.py a cada coleta, e
-   desenha tudo com SVG e CSS do próprio site: sem biblioteca externa, cores
-   pelas variáveis do tema (claro e escuro). Campos que um stats.json antigo
-   ainda não tem aparecem como "a partir da próxima coleta". */
+   Lê /data/stats.json, gravado por scripts/fetch_stats.py a cada coleta, e
+   /data/backlinks.json, gravado por scripts/fetch_backlinks.py uma vez por
+   semana, e desenha tudo com SVG e CSS do próprio site: sem biblioteca
+   externa, cores pelas variáveis do tema (claro e escuro). Campos que um
+   stats.json antigo ainda não tem aparecem como "a partir da próxima coleta". */
 (function () {
   "use strict";
   var app = document.getElementById("app");
@@ -82,7 +83,77 @@
     if (d) c.appendChild(el("div", d, "d" + (dcls ? " " + dcls : ""))); return c;
   }
 
-  function render(s) {
+  function dataCurta(iso) {
+    if (!iso) return "—";
+    var p = String(iso).slice(0, 10).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso);
+  }
+  function caminhoDestino(u) {
+    try { var x = new URL(u); return x.pathname === "/" ? "/ (página inicial)" : x.pathname; }
+    catch (e) { return String(u || ""); }
+  }
+
+  // Quem cita o Observatório: backlinks do snapshot semanal, cruzando os
+  // acessos de cada domínio com as origens externas do GoatCounter.
+  function cardBacklinks(b, origens) {
+    var c = card("Quem cita o Observatório");
+    if (!b || !(b.links || []).length) {
+      c.appendChild(el("p", "Ainda sem lista de citações: ela nasce do registro conhecido e da primeira coleta semanal do Bing Webmaster.", "vazio"));
+      return c;
+    }
+    var t = b.totais || {};
+    var k = el("div", null, "kpis tres");
+    k.appendChild(kpi("Domínios que citam", fmt(t.dominios), "com link ativo conhecido"));
+    k.appendChild(kpi("Backlinks conhecidos", fmt(t.backlinks), "páginas de origem ativas"));
+    k.appendChild(kpi("Domínios novos em 30 dias", fmt(t.novos_30d), "primeira vez vistos no período"));
+    c.appendChild(k);
+    c.appendChild(el("p", b.ultima_coleta_bing
+      ? "Última coleta do Bing Webmaster: " + dataCurta(b.ultima_coleta_bing) + ". A lista junta essa coleta, o registro conhecido de citações conquistadas de propósito e o CSV do Search Console quando houver um no repositório."
+      : "Ainda não houve coleta do Bing Webmaster: esta lista inicial vem só do registro conhecido de citações conquistadas de propósito. A primeira coleta semanal completa a lista.", "mut"));
+    if (b.coleta_bing_truncada) c.appendChild(el("p", "A última coleta do Bing bateu nos tetos de paginação do coletor, então pode faltar link no fim da lista.", "aviso"));
+
+    var acessos = {};
+    (origens || []).forEach(function (o) { acessos[String(o.nome || "").toLowerCase()] = o.acessos; });
+    var links = (b.links || []).slice().sort(function (a, z) {
+      return String(z.ultima_vez_visto).localeCompare(String(a.ultima_vez_visto)) ||
+             String(a.dominio).localeCompare(String(z.dominio));
+    });
+    var regiao = el("div", null, "tabela-rolagem");
+    regiao.setAttribute("role", "region");
+    regiao.setAttribute("aria-label", "Tabela de backlinks, domínios que citam o Observatório");
+    regiao.setAttribute("tabindex", "0");
+    var tb = el("table", null, "backlinks");
+    tb.appendChild(el("caption", "Citações conhecidas, da vista mais recentemente para a mais antiga. Acessos são os visitantes vindos daquele domínio nos últimos 30 dias, pelo GoatCounter."));
+    var th = el("thead"), tr = el("tr");
+    ["Domínio", "Página de origem", "Página de destino", "Texto âncora", "Fonte", "Primeira vez", "Última vez", "Acessos em 30 dias"]
+      .forEach(function (x) { var h = el("th", x); h.scope = "col"; tr.appendChild(h); });
+    th.appendChild(tr); tb.appendChild(th);
+    var bd = el("tbody");
+    links.forEach(function (l) {
+      var r = el("tr", null, l.ativo === false ? "inativo" : null);
+      var tdDom = el("td"); tdDom.appendChild(el("span", l.dominio, "dom"));
+      if (l.tipo) tdDom.appendChild(el("div", l.tipo, "mut"));
+      if (l.ativo === false) tdDom.appendChild(el("div", "não apareceu na última coleta", "mut"));
+      r.appendChild(tdDom);
+      var tdOrigem = el("td", null, "url");
+      var a = el("a", l.origem); a.href = l.origem; a.target = "_blank"; a.rel = "noopener noreferrer";
+      tdOrigem.appendChild(a); r.appendChild(tdOrigem);
+      r.appendChild(el("td", caminhoDestino(l.destino), "url"));
+      r.appendChild(el("td", l.ancora || "—"));
+      r.appendChild(el("td", l.fonte || (l.fontes || []).join(" + ")));
+      r.appendChild(el("td", dataCurta(l.primeira_vez_visto)));
+      r.appendChild(el("td", dataCurta(l.ultima_vez_visto)));
+      var n = acessos[String(l.dominio || "").toLowerCase()];
+      if (n == null) n = l.acessos_30d || 0;
+      r.appendChild(el("td", n ? fmt(n) : "—", "num"));
+      bd.appendChild(r);
+    });
+    tb.appendChild(bd); regiao.appendChild(tb); c.appendChild(regiao);
+    c.appendChild(el("p", "Limite da lista: nenhuma fonte gratuita enxerga todos os backlinks. O Bing vê o que o índice dele conhece, rede social fechada fica de fora e o Search Console entrega amostra. Isto acompanha crescimento e descobre citação nova, não audita o total absoluto. Acessos com traço significam nenhum clique registrado no período, ou domínio fora das principais origens do GoatCounter.", "aviso"));
+    return c;
+  }
+
+  function render(s, b) {
     app.textContent = "";
     var t = s.totais || {}, m30 = t.ultimos_30d || {}, ant = t["30d_anteriores"] || {}, tudo = t.all_time || {};
     var velhos = s.blocos_da_coleta_anterior || [];
@@ -208,6 +279,9 @@
     });
     app.appendChild(d2);
 
+    // Backlinks: quem cita, com a fonte de cada registro e os acessos do domínio.
+    app.appendChild(cardBacklinks(b, (o && o.externas) || []));
+
     // Reajuste e correção por índice (desde o início)
     var g = s.grupos || {}, cr = card("Reajuste e correção por índice", "Visitas a páginas desde o início da contagem.");
     var tb = el("table"), th = el("thead"), tr = el("tr");
@@ -225,12 +299,17 @@
     tb.appendChild(bd); cr.appendChild(tb); app.appendChild(cr);
   }
 
-  fetch("../data/stats.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (s) {
+  function lerJson(url) {
+    return fetch(url, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  Promise.all([lerJson("../data/stats.json"),
+               lerJson("../data/backlinks.json").catch(function () { return null; })])
+    .then(function (par) {
+      var s = par[0], b = par[1];
       var tem = s && s.totais && ((s.totais.all_time || {}).visitantes || (s.serie_diaria || []).length);
       if (!tem) { app.textContent = ""; app.appendChild(el("p", "Ainda coletando: volte depois da primeira execução do robô.", "vazio")); return; }
-      render(s);
+      render(s, b);
     })
     .catch(function () { app.textContent = ""; app.appendChild(el("p", "Não foi possível ler stats.json agora.", "vazio")); });
 })();
