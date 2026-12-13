@@ -442,7 +442,7 @@ def bloco_novidades() -> str:
         (f"indicadores/{MESC[ref.month - 1]}-{ref.year}/", "Mês e ano fechados", f"Índices de {mes}",
          f"Os números fechados de {mes} lado a lado, e os do ano em curso, com a fonte de cada linha."),
         ("quanto-rende-a-poupanca/", "Conta aberta", "Quanto rende a poupança?",
-         "A conta com a taxa de hoje e a fórmula à vista. Tem também CDI, juro real e em quanto tempo o dinheiro dobra."),
+         "A conta com a taxa de hoje e a fórmula à vista. Tem também CDI, Tesouro Selic, juro real, Selic hoje, IPCA acumulado, dólar e salário mínimo."),
     ]
     itens = "".join(
         f'<a class="guia-card" href="{href}"><span class="rot">{esc(rot)}</span>'
@@ -552,7 +552,7 @@ def rebuild_sitemap() -> int:
     # divulgadas enquanto o coletor não estiver no ar.
     urls = [f"{BASE_URL}/", f"{BASE_URL}/rebobinar.html",
             f"{BASE_URL}/var.html", f"{BASE_URL}/retransmissora.html",
-            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
+            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
     for sub in ("reajuste", "correcao", "indicadores", "guias"):
         for idx in sorted((docs / sub).glob("*/index.html")):
             urls.append(f"{BASE_URL}/{sub}/{idx.parent.name}/")
