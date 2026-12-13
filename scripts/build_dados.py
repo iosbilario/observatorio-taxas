@@ -68,8 +68,17 @@ def pagina(linhas: list[dict]) -> str:
         "name": "Observatório de Taxas — dados abertos em CSV e JSON", "url": DADOS_URL, "inLanguage": "pt-BR",
         "publisher": {"@type": "Organization", "name": "Observatório de Taxas", "url": f"{BASE_URL}/"},
         "dataset": [{"@type": "Dataset", "name": f"{l['nome']} (SGS {l['codigo']})",
+                     "description": (f"Série histórica de {l['nome']} ({l['unidade']}), produzida por "
+                                     f"{l['produtor_nome']} e distribuída na série {l['codigo']} do SGS do "
+                                     f"Banco Central, desde {l['desde']}. Coletada e versionada pelo "
+                                     "Observatório de Taxas, em CSV e JSON abertos."),
                      "url": l["pagina"], "license": bi.licenca_url(l["codigo"]),
-                     "creator": {"@type": "Organization", "name": l["produtor_nome"]},
+                     "creator": {"@type": "Organization", "name": l["produtor_nome"],
+                                 "url": l["produtor_url"]},
+                     "provider": {"@type": "Organization", "name": "Banco Central do Brasil",
+                                  "url": "https://www.bcb.gov.br/"},
+                     "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+                     "temporalCoverage": f"{l['desde_iso']}/..",
                      "distribution": [
                          {"@type": "DataDownload", "encodingFormat": "text/csv",
                           "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.csv"},
@@ -136,6 +145,8 @@ def main() -> None:
         linhas.append({"codigo": cod, "nome": cat.SERIES[cod]["nome"], "grupo": item.get("grupo", "Outros"),
                        "unidade": cat.SERIES[cod]["unidade"], "pagina": bi.url_pagina(cod),
                        "produtor_nome": cat.SERIES[cod]["produtor"]["nome"],
+                       "produtor_url": cat.SERIES[cod]["produtor"]["url"],
+                       "desde_iso": pts[0]["dt"].strftime("%Y-%m-%d"),
                        "valor": bi.valor(cod, ult["valor"]), "ref": bi.data_ref(cod, ult["dt"]),
                        "desde": pts[0]["dt"].strftime("%d/%m/%Y")})
     OUT_DIR.mkdir(parents=True, exist_ok=True)
