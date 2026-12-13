@@ -111,7 +111,7 @@ class Indice(unittest.TestCase):
 
     def test_indice_publicado_e_pagina(self):
         idx = json.loads((DOCS / "data" / "versoes" / "index.json").read_text(encoding="utf-8"))["series"]
-        self.assertEqual(len(idx), 25)
+        self.assertEqual(len(idx), 27)
         for s in idx:
             d = json.loads((DOCS / "data" / "versoes" / f"{s['codigo']}.json").read_text(encoding="utf-8"))
             ts = [v["registrado_em"] for v in d["versoes"]]

@@ -44,6 +44,7 @@ sys.path.insert(0, str(ROOT))
 from build_correcao import CSS, faq_html, faq_ld  # noqa: E402
 from build_pages import (FAVICON, INDICES as REAJUSTE, WEBSITE_ID, acumulado, fmt_num,  # noqa: E402
                          goatcounter_beacon, jsonld_script, migalhas, slug_mes)
+from revisoes import revisao_recente  # noqa: E402
 from servidor_mcp import catalogo as cat  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -222,6 +223,7 @@ EXTRA_CSS = """
 .resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
 .resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
 .resposta-rapida .lead{margin:0}
+.resposta-rapida .revisado{margin:.5rem 0 0;font-size:.92rem;color:var(--papel-70,var(--papel))}
 main{overflow-wrap:anywhere}
 .rolagem{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
@@ -558,6 +560,21 @@ def bloco_mudancas(codigo: int, n: int = 5) -> str:
             'em cada coleta</a>.</p></section>')
 
 
+def nota_revisao(codigo: int) -> str:
+    """'Revisado em' ao lado do número: a revisão mais recente registrada
+    nas coletas guardadas (data/mudancas.json), com a referência revisada
+    e o valor anterior. Sem revisão, nada aparece."""
+    from tempo_series import referencia
+    r = revisao_recente(codigo)
+    if not r:
+        return ""
+    quando = datetime.fromisoformat(r["gerado_em"]).strftime("%d/%m/%Y")
+    ref = referencia(codigo, parse_date(r["data"]))
+    return (f'<p class="revisado"><b>Revisado em {quando}:</b> o valor de {e(ref)} '
+            f'passou de {e(valor(codigo, r["antes"]))} para {e(valor(codigo, r["depois"]))}, '
+            f'na fonte. <a href="{BASE_URL}/mudancas/">O que mudou em cada coleta</a>.</p>\n')
+
+
 def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     m = cat.SERIES[codigo]
     p = PAGINAS[codigo]
@@ -669,7 +686,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 <section class="resposta-rapida" aria-label="Resposta rápida">
 <span class="rotulo">Resposta rápida</span>
 <p class="lead">{resposta}</p>
-</section>
+{nota_revisao(codigo)}</section>
 {nota_parcial}<div class="kpis">{kpi_html}</div>
 {convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}
 {bloco_proximo_evento(codigo)}

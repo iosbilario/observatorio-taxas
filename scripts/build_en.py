@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_correcao import CSS  # noqa: E402
 from build_indicadores import PAGINAS  # noqa: E402
+from revisoes import revisao_recente  # noqa: E402
 from servidor_mcp import catalogo as cat  # noqa: E402
 
 DATA = ROOT / "data"
@@ -241,6 +242,19 @@ def linha_serie(codigo: int) -> str:
             f'<td>SGS {codigo}</td></tr>')
 
 
+def nota_revisao_en(codigo: int) -> str:
+    """'Revised on' next to the number, from the same record as the PT page."""
+    r = revisao_recente(codigo)
+    if not r:
+        return ""
+    quando = data_en(datetime.fromisoformat(r["gerado_em"]).strftime("%d/%m/%Y"))
+    ref = data_en(r["data"])
+    return (f'<p class="mut"><b>Revised on {esc(quando)}:</b> the value for {esc(ref)} '
+            f'changed from {esc(valor_fmt(codigo, r["antes"]))} to '
+            f'{esc(valor_fmt(codigo, r["depois"]))} at the source. '
+            f'<a href="{BASE}/mudancas/">What changed in each collection</a> (in Portuguese).</p>')
+
+
 def pagina_indicador(codigo: int) -> None:
     slug = PAGINAS[codigo]["slug"]
     rel = f"indicadores/{slug}/"
@@ -274,7 +288,7 @@ def pagina_indicador(codigo: int) -> None:
 <p class="big">{esc(valor_fmt(codigo, valor))}</p>
 <p>Reference date: <b>{esc(data_en(a['data']))}</b> · Producer: {esc(produtor_en(codigo))} ·
 Source: SGS series {codigo} from the Central Bank of Brazil.</p>
-<p class="mut">Collected every 6 hours and versioned in Git since 2015. Every change is an auditable commit.</p>
+{nota_revisao_en(codigo)}<p class="mut">Collected every 6 hours and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 <section class="card">
 <h2>Recent observations</h2>
