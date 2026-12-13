@@ -206,3 +206,22 @@ class Minigrafico(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LayoutLinha(unittest.TestCase):
+    """A coluna do nome não pode voltar a espremer: em 12/12/2026 o valor
+    tinha coluna de até 13rem e o nome quebrava palavra por palavra."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (DOCS / "index.html").read_text(encoding="utf-8")
+
+    def test_nome_com_largura_minima_e_valor_compacto(self):
+        m = re.search(r"a\.cat-linha\{[^}]*grid-template-columns:([^;]+);", self.html)
+        self.assertIsNotNone(m)
+        colunas = m.group(1)
+        self.assertIn("minmax(13rem,1fr)", colunas)
+        self.assertNotIn("13rem) 10.5rem", colunas)
+
+    def test_duas_fileiras_antes_de_espremer(self):
+        self.assertIn("@container catlinhas (max-width:719px)", self.html)

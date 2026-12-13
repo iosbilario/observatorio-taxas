@@ -97,7 +97,7 @@ class MargensDaHome(unittest.TestCase):
 
     def test_catalogo_decide_pela_largura_da_lista(self):
         self.assertIn("container:catlinhas/inline-size", HOME)
-        self.assertIn("@container catlinhas (max-width:559px)", HOME)
+        self.assertIn("@container catlinhas (max-width:719px)", HOME)
         self.assertNotIn("@media(max-width:759px){\n  a.cat-linha", HOME)
 
     def test_grades_de_duas_colunas_encolhem(self):
