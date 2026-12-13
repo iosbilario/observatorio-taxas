@@ -279,7 +279,7 @@ section.bloco{padding:clamp(2rem,5vw,3rem) 0;border-top:1px solid var(--line)}
 .cat-painel-cab button[aria-expanded="true"]::after{content:"−"}
 .cat-painel-cab button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .cat-linhas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);container:catlinhas/inline-size}
-a.cat-linha{display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(8.5rem,13rem) 10.5rem;gap:.4rem 1rem;align-items:center;padding:.6rem .4rem;border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none}
+a.cat-linha{display:grid;grid-template-columns:minmax(13rem,1fr) 112px minmax(6.5rem,auto) 11.5rem;gap:.4rem 1rem;align-items:center;padding:.6rem .4rem;border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none}
 a.cat-linha:hover{background:var(--surface)}
 a.cat-linha:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 .cat-nome{color:var(--ink-1);font-weight:600}
@@ -287,7 +287,7 @@ a.cat-linha:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 .cat-spark{color:var(--primary)}
 .cat-spark path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .cat-spark circle{fill:currentColor}
-.cat-valor{font-family:var(--font-heading);font-weight:800;color:var(--ink-1);text-align:right;font-variant-numeric:tabular-nums;white-space:normal}
+.cat-valor{font-family:var(--font-heading);font-weight:800;color:var(--ink-1);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cat-var{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right}
 .cat-var-base{display:block;color:var(--ink-3);font-size:.68rem}
 .cat-acao{margin:.8rem 0 0}
@@ -304,10 +304,12 @@ a.cat-linha:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 .cat.sanfona .cat-nav{display:none}
 .cat.sanfona .cat-painel{margin:0;border-bottom:1px solid var(--line)}
 .cat.sanfona .cat-painel-cab{margin:0}
-/* A linha de 4 colunas precisa de ~560px (112px + 8.5rem + 10.5rem fixos + nome).
-   Decide pela largura da LISTA, não da janela: com as abas (>=760px de janela)
-   o painel ao lado dos temas pode ter só ~400px. */
-@container catlinhas (max-width:559px){
+/* A linha de 4 colunas precisa de ~720px (nome de 13rem + sparkline de 112px
+   + valor + variação de 11.5rem). Abaixo disso o nome quebra palavra por
+   palavra, então a linha vira duas fileiras. Decide pela largura da LISTA,
+   não da janela: com as abas (>=760px de janela) o painel ao lado dos temas
+   pode ter só ~400px. */
+@container catlinhas (max-width:719px){
   a.cat-linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nome valor" "spark var"}
   .cat-spark{max-width:100%}
   .cat-valor{white-space:normal}
