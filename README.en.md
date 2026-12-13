@@ -20,6 +20,7 @@
   <a href="https://observatoriodetaxas.tec.br/var.html?utm_source=github&utm_campaign=readme">VAR</a> ·
   <a href="https://observatoriodetaxas.tec.br/en/dados/?utm_source=github&utm_campaign=readme">Open data</a> ·
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">ChatGPT plugin</a> ·
+  <a href="https://claude.ai/directory/connectors/observatorio-de-taxas">Claude connector</a> ·
   <a href="https://observatoriodetaxas.tec.br/en/mcp/?utm_source=github&utm_campaign=readme">MCP</a> ·
   <a href="https://github.com/iosbilario/observatorio-taxas/wiki">Wiki</a> ·
   <a href="desenvolvimento/GUIA.md">Developer guide</a> ·
@@ -136,7 +137,10 @@ HTTP). The code lives in [`servidor_mcp/`](servidor_mcp/).
   2026-11-24: [Observatório de Taxas on ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279).
   A usage guide with real screenshots, including a daily dollar alert with a
   scheduled task: [how to use Observatório de Taxas on ChatGPT](https://lbptecnologia.com.br/blog/observatorio-de-taxas-no-chatgpt/) (in Portuguese).
-- **On Claude and other MCP clients:** step by step at
+- **On Claude:** approved as a community connector in the Claude directory
+  on 2026-12-13: [Observatório de Taxas on Claude](https://claude.ai/directory/connectors/observatorio-de-taxas).
+  A community connector is not the same as a connector verified by Anthropic.
+- **On other MCP clients:** step by step at
   [observatoriodetaxas.tec.br/en/mcp](https://observatoriodetaxas.tec.br/en/mcp/?utm_source=github&utm_campaign=readme).
 - **Registry and verification:** listed in the official MCP registry as
   `io.github.iosbilario/observatorio-de-taxas`, verified by

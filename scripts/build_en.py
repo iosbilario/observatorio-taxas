@@ -510,10 +510,13 @@ plugin</a> from the ChatGPT directory, then type <b>@</b> in a conversation and
 choose Observatório de Taxas. Or add it manually as a custom MCP server with the
 address above and no authentication.</p>
 <h3>Claude</h3>
-<p>Open <a href="https://claude.ai/customize/connectors">Customize, then Connectors</a>,
-add a custom connector named Observatório de Taxas with the address above, and
-enable it in the conversation's tool menu.</p>
-<p>Both services warn that custom connectors are not verified by them. This server
+<p>Observatório de Taxas was approved as a community connector in the Claude
+directory: <a href="https://claude.ai/directory/connectors/observatorio-de-taxas">install the connector</a>
+and enable it in the conversation's tool menu. Or add it manually: open
+<a href="https://claude.ai/customize/connectors">Customize, then Connectors</a>,
+add a custom connector named Observatório de Taxas with the address above.</p>
+<p>A community connector is not the same as a connector verified by Anthropic.
+Both services warn that custom connectors are not verified by them. This server
 only reads public data.</p>
 </section>
 <section class="card">
