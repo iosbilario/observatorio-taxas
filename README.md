@@ -34,6 +34,7 @@
   <a href="https://github.com/iosbilario/observatorio-taxas/stargazers"><img src="https://img.shields.io/github/stars/iosbilario/observatorio-taxas?style=social" alt="Estrelas no GitHub"></a>
   <br>
   <a href="https://observatoriodetaxas.tec.br/?utm_source=github&utm_campaign=readme"><img src="https://img.shields.io/website?url=https%3A%2F%2Fobservatoriodetaxas.tec.br&label=site" alt="Situação do site"></a>
+  <a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas"><img src="https://mcptry.com/badge/io.github.iosbilario/observatorio-de-taxas" alt="Servidor MCP verificado pelo mcptry, nota e status ao vivo"></a>
   <a href="https://observatoriodetaxas.tec.br/indicadores/?utm_source=github&utm_campaign=readme"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fdata%2Fseries.json&query=%24.length&label=s%C3%A9ries&color=1B5FAB" alt="Número de séries acompanhadas"></a>
   <a href="https://observatoriodetaxas.tec.br/data/meta.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fdata%2Fmeta.json&query=%24.gerado_em_fmt&label=%C3%BAltima%20coleta&color=111113" alt="Horário da última coleta com mudança"></a>
   <a href="https://doi.org/10.5281/zenodo.24151062"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24151062.svg" alt="DOI 10.5281/zenodo.24151062 (todas as versões, Zenodo)"></a>
