@@ -449,6 +449,7 @@ Data collected every 6 hours; each change becomes an auditable Git commit.</p>
         "publisher": {"@type": "Organization", "name": "LBP Tecnologia",
                       "sameAs": ["https://www.instagram.com/observatoriodetaxas/",
                                  "https://www.linkedin.com/company/observatorio-de-taxas/",
+                                 "https://www.facebook.com/profile.php?id=61597567529227",
                                  "https://github.com/iosbilario/observatorio-taxas"]},
     }
     escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
