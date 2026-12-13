@@ -450,7 +450,7 @@ def tabela(codigo: int, pts: list[dict]) -> str:
     corpo = "".join(f"<tr><td>{data_ref(codigo, p['dt']) if mensal(codigo) else p['dt'].strftime('%d/%m/%Y')}</td>"
                     f"<td>{valor(codigo, p['valor'])}</td></tr>" for p in linhas)
     return (f'<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">{titulo}</h2>'
-            f'<table><thead><tr><th scope="col">Referência</th><th scope="col">Valor</th></tr></thead>'
+            f'<table><caption>{titulo} da série</caption><thead><tr><th scope="col">Referência</th><th scope="col">Valor</th></tr></thead>'
             f"<tbody>{corpo}</tbody></table>"
             f'<p class="mut">Histórico completo desde {pts[0]["dt"].strftime("%d/%m/%Y")} em '
             f'<a href="{BASE_URL}/data/{codigo}_history.json">{codigo}_history.json</a>.</p></section>')
@@ -552,7 +552,7 @@ def bloco_mudancas(codigo: int, n: int = 5) -> str:
         linhas.append(f"<tr><td>{e(referencia(codigo, parse_date(r['data'])))}</td><td>{e(rotulo_tipo(t))}</td>"
                       f"<td>{e(antes)}</td><td>{e(depois)}</td><td>{e(dia)}</td></tr>")
     return ('<section class="card" aria-labelledby="mud-t"><h2 id="mud-t">Mudanças recentes registradas</h2>'
-            '<div class="tabela-rolagem" role="region" aria-labelledby="mud-t" tabindex="0"><table><thead><tr>'
+            '<div class="tabela-rolagem" role="region" aria-label="Tabela de mudanças recentes" tabindex="0"><table><caption>Mudanças recentes registradas nesta série</caption><thead><tr>'
             '<th scope="col">Referência</th><th scope="col">O que mudou</th><th scope="col">Valor anterior</th>'
             '<th scope="col">Valor novo</th><th scope="col">Registrado em (Brasília)</th></tr></thead>'
             f'<tbody>{"".join(linhas)}</tbody></table></div>'

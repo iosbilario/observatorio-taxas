@@ -96,7 +96,7 @@ def pagina(linhas: list[dict]) -> str:
             grupo_atual = l["grupo"]
             gid = "g-" + "".join(c if c.isalnum() else "-" for c in grupo_atual.lower())
             blocos.append(f'<h2 class="grupo" id="{gid}">{bi.e(grupo_atual)}</h2>'
-                          '<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Série</th>'
+                          f'<div class="rolagem"><table class="tabela-hub"><caption>Séries de {bi.e(grupo_atual)}: último dado, produtor, licença e download</caption><thead><tr><th scope="col">Série</th>'
                           '<th scope="col">Último dado</th><th scope="col">Produtor e licença</th>'
                           '<th scope="col">Baixar</th></tr></thead><tbody>')
         blocos.append(
@@ -104,9 +104,9 @@ def pagina(linhas: list[dict]) -> str:
             f'<span class="mut">SGS {l["codigo"]} · {bi.e(l["unidade"])} · desde {l["desde"]}</span></td>'
             f'<td class="num">{bi.e(l["valor"])}<br><span class="mut">{bi.e(l["ref"])}</span></td>'
             f'<td>{bi.e(l["produtor_nome"])}<br><span class="mut">{bi.e(licenca_txt(l["codigo"]))} '
-            f'(<a href="{bi.licenca_url(l["codigo"])}">termos</a>)</span></td>'
-            f'<td><a href="{BASE_URL}/data/{l["codigo"]}_history.csv" download>CSV</a> · '
-            f'<a href="{BASE_URL}/data/{l["codigo"]}_history.json">JSON</a></td></tr>')
+            f'(<a class="alvo" href="{bi.licenca_url(l["codigo"])}" aria-label="Termos de uso da série {bi.e(l["nome"])}">termos</a>)</span></td>'
+            f'<td><a class="alvo" href="{BASE_URL}/data/{l["codigo"]}_history.csv" download aria-label="CSV da série {bi.e(l["nome"])}">CSV</a> · '
+            f'<a class="alvo" href="{BASE_URL}/data/{l["codigo"]}_history.json" aria-label="JSON da série {bi.e(l["nome"])}">JSON</a></td></tr>')
     blocos.append("</tbody></table></div>")
     corpo = f"""<article>
 <h1>Dados abertos em CSV e JSON</h1>

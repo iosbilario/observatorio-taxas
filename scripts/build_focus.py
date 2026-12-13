@@ -161,7 +161,7 @@ Banco Central é: {bi.e(", ".join(destaques))}.</p>
 <p class="mut">O Focus é o levantamento semanal de expectativas do Banco Central. As projeções são das
 instituições participantes; o Banco Central só calcula as estatísticas das respostas. A mediana é o valor do
 meio: metade das instituições projeta acima dela, metade abaixo. Projeção não é promessa nem recomendação.</p>
-<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Indicador</th>{cab_anos}
+<div class="rolagem"><table class="tabela-hub"><caption>Projeções medianas do Boletim Focus por indicador e ano</caption><thead><tr><th scope="col">Indicador</th>{cab_anos}
 <th scope="col">{ano0} contra 4 semanas antes</th><th scope="col">Respostas</th></tr></thead>
 <tbody>{"".join(linhas)}</tbody></table></div>
 <section class="card" aria-labelledby="como-t"><h2 id="como-t">Como ler e de onde vem</h2>
