@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://carimbo.tec.br; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-2D0yPViBCVtZ3BwKbogRO2iJy8HeYkshUpJ8803uzQg=' 'sha256-upGMNuiCVYq1QhBobAdB0fKI//LVQoyKsuC1Fhg09u4='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://carimbo.tec.br; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-2D0yPViBCVtZ3BwKbogRO2iJy8HeYkshUpJ8803uzQg=' 'sha256-uUILreipdYncC6kL7hObun/rRO0t4MalNzdBWiGEu1Q='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -334,11 +334,11 @@ a.rj-card:hover{border-color:var(--primary)}
 .rj-modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
 .rj-modes button{font-family:var(--font-body);font-size:.88rem;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
 .rj-modes button.active{color:var(--on-primary);background:var(--primary);border-color:var(--primary);font-weight:600}
-.rj-calc label,.carta label{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .3rem}
+.rj-calc label{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .3rem}
 .rj-calc .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .rj-calc .row[hidden]{display:none}
 .rj-calc .row+.row{margin-top:.7rem}
-.rj-calc input,.rj-calc select,.carta input,.carta textarea{width:100%;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink-1);padding:.6rem .7rem;font:inherit;font-size:1rem}
+.rj-calc input,.rj-calc select{width:100%;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink-1);padding:.6rem .7rem;font:inherit;font-size:1rem}
 .rj-res{margin:1rem 0 0;color:var(--ink-2)}
 .rj-res .novo{font-family:var(--font-heading);font-weight:800;font-size:1.4rem;color:var(--ink-1)}
 .rj-res .memo{display:inline-block;margin-top:.3rem;font-size:.9rem}
@@ -390,14 +390,9 @@ pre.snip{background:var(--surface-2);border:1px solid var(--line);border-radius:
 .redacoes-lista li:last-child{border-bottom:1px solid var(--line)}
 .redacoes-lista a{font-weight:600}
 .redacoes .mail{font-weight:600;font-family:var(--font-mono);overflow-wrap:anywhere}
-.carta{margin:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:1.2rem 1.3rem 1.3rem}
-.carta-sel{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-ink);margin:0 0 1rem}
-.carta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-bottom:.8rem}
-@media(max-width:520px){.carta-row{grid-template-columns:minmax(0,1fr)}}
-.carta textarea{resize:vertical;margin-bottom:.9rem;line-height:1.5}
-.carta button{width:100%;font-family:var(--font-body);font-weight:700;font-size:.98rem;color:var(--on-primary);background:var(--primary);border:0;border-radius:var(--radius-md);padding:.75rem 1rem;cursor:pointer}
-.carta button:hover{filter:brightness(1.06)}
-.carta-alt{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-3);margin:.9rem 0 0;text-align:center}
+.contato-email{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:1.2rem 1.3rem 1.3rem}
+.contato-email .rot{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-ink);margin:0 0 .8rem}
+.contato-email p{color:var(--ink-2);margin:0 0 .8rem}
 
 footer{border-top:1px solid var(--line);margin-top:1rem}
 footer .wrap{padding:1.8rem clamp(1rem,4vw,2rem) 2.2rem;color:var(--ink-3);font-size:.85rem}
@@ -408,10 +403,10 @@ footer a{color:var(--ink-2)}
   .titulo .w,.subtitulo{animation:none;transform:none;opacity:1}
 }
   </style>
-  <link rel="stylesheet" href="nav.css?v=fc6f9f9db0" />
+  <link rel="stylesheet" href="nav.css?v=34725842fb" />
   <link rel="stylesheet" href="tema.css?v=36324d6552" />
   <script src="tema.js?v=02cb43da0a"></script>
-  <script src="estrelas.js?v=b002890fba" defer></script>
+  <script src="estrelas.js?v=4dbe197388" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -439,9 +434,7 @@ footer a{color:var(--ink-2)}
       <a href="retransmissora.html" data-nav="embeds">Embeds</a>
     </nav>
     <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
-      <svg class="nav-github-logo" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      <span class="nav-github-rotulo"><span aria-hidden="true">☆</span> Estrela</span>
-      <span class="nav-github-total" data-estrelas hidden></span>
+      <svg class="nav-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
     <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
@@ -764,24 +757,13 @@ footer a{color:var(--ink-2)}
             <li><a href="retransmissora.html">Gráficos para incorporar</a>, que se atualizam sozinhos</li>
             <li><a href="https://doi.org/10.5281/zenodo.24151062">Como citar</a>, com DOI no Zenodo</li>
           </ul>
-          <p class="sub">Precisa de uma série, um recorte ou um formato que não está aqui? Escreva para a redação.</p>
+          <p class="sub">Precisa de uma série, um recorte ou um formato que não está aqui?</p>
         </div>
-      <form class="carta" id="carta">
-        <p class="carta-sel">Carta à redação</p>
-        <div class="carta-row">
-          <div><label for="c-nome">Seu nome</label><input id="c-nome" name="nome" type="text" autocomplete="name" /></div>
-          <div><label for="c-veiculo">Veículo ou newsletter</label><input id="c-veiculo" name="veiculo" type="text" /></div>
-        </div>
-        <label for="c-msg">O que você precisa</label>
-        <textarea id="c-msg" name="mensagem" rows="3" placeholder="Ex.: quero o IGP-M dos últimos 24 meses em CSV para uma matéria de aluguel."></textarea>
-        <!-- Honeypot: invisível para humanos, atrai bots. Se vier preenchido, ignoramos. -->
-        <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
-          <label for="c-website">Não preencha este campo</label>
-          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <button type="submit" id="c-btn" aria-live="polite">Escrever para a redação →</button>
-        <p class="carta-alt">Prefere escrever do seu jeito? <a class="mail" href="mailto:contato@observatoriodetaxas.tec.br?subject=Observat%C3%B3rio%20de%20Taxas%2C%20contato%20da%20reda%C3%A7%C3%A3o">contato@observatoriodetaxas.tec.br</a></p>
-      </form>
+      <div class="contato-email">
+        <p class="rot">Contato</p>
+        <p>Escreva direto, do seu e-mail, contando o que a sua redação ou newsletter precisa.</p>
+        <p><a class="mail" href="mailto:leandro.data.eng+observatorio@gmail.com?subject=Observat%C3%B3rio%20de%20Taxas%2C%20contato%20da%20reda%C3%A7%C3%A3o">leandro.data.eng+observatorio@gmail.com</a></p>
+      </div>
       </div>
     </section>
   </main>
@@ -918,30 +900,6 @@ footer a{color:var(--ink-2)}
     }
     hidrataSparklines();
 
-    // Carta à redação: compõe um e-mail já formatado (sem servidor nem terceiros).
-    (function () {
-      const carta = document.getElementById("carta");
-      if (!carta) return;
-      const btn = document.getElementById("c-btn");
-      const hp = document.getElementById("c-website");
-      carta.addEventListener("submit", (e) => {
-        e.preventDefault();
-        // Honeypot preenchido = bot. Silenciosamente não faz nada.
-        if (hp && hp.value.trim() !== "") return;
-        const nome = document.getElementById("c-nome").value.trim();
-        const veic = document.getElementById("c-veiculo").value.trim();
-        const msg = document.getElementById("c-msg").value.trim();
-        const assunto = "Observatório de Taxas · " + (veic || nome || "contato da redação");
-        const cab = [];
-        if (nome) cab.push("Nome: " + nome);
-        if (veic) cab.push("Veículo: " + veic);
-        const corpo = cab.length ? cab.join("\n") + "\n\n" + msg : msg;
-        window.location.href = "mailto:contato@observatoriodetaxas.tec.br?subject=" +
-          encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
-        btn.textContent = "Abrindo seu e-mail…";
-        setTimeout(() => { btn.textContent = "Escrever para a redação →"; }, 2500);
-      });
-    })();
 
     // ---------------- Calculadora de reajuste (mantida do index anterior) ----------------
     const RJ_INDICES = [

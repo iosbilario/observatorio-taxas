@@ -226,42 +226,26 @@ body.tema-radar {
 }
 
 /* -------------------------------------------------------------------------
-   Link do GitHub com contador de estrelas (header).
-   O número vem de data/github.json via estrelas.js; sem JS, só o link.
+   Link do GitHub só com ícone, como as redes sociais do rodapé.
+   O número de estrelas vem de data/github.json via estrelas.js e entra
+   só no aria-label, sem custo visual. Sem JS, o rótulo continua claro.
    ------------------------------------------------------------------------- */
 .nav-github {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   margin-left: auto;
-  padding: .55rem .75rem;
-  min-height: 44px;
   border: 1px solid var(--nav-linha);
-  border-radius: 6px;
+  border-radius: var(--radius-pill, 9999px);
   color: var(--nav-texto);
   text-decoration: none;
-  font-size: .74rem;
-  letter-spacing: .04em;
-  white-space: nowrap;
 }
 .nav-github:hover { color: var(--nav-texto-ativo); border-color: var(--nav-texto); }
+.nav-github:focus-visible { outline: 2px solid var(--nav-texto-ativo); outline-offset: 2px; }
 .nav-github-logo { flex: none; }
-.nav-github-total {
-  padding-left: .5rem;
-  border-left: 1px solid var(--nav-linha);
-  font-variant-numeric: tabular-nums;
-  color: var(--nav-texto-ativo);
-}
-.nav-github-total[hidden] { display: none; }
-
-@media (max-width: 760px) {
-  .nav-github-rotulo { display: none; }
-}
-@media (max-width: 480px) {
-  .nav-github { padding: .25rem .45rem; gap: .35rem; }
-  .nav-github-total { padding-left: .35rem; }
-}
 
 
 /* Seletor de idioma PT/EN: pill segmentado no padrão Refy, ao lado do tema.
