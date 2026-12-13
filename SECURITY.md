@@ -2,7 +2,7 @@
 
 Site 100% estático no GitHub Pages: não há servidor nem headers HTTP sob nosso
 controle, então toda a superfície de segurança vive no HTML/JS. Para relatar uma
-vulnerabilidade, escreva para **contato@observatoriodetaxas.tec.br**
+vulnerabilidade, escreva para **leandro.data.eng+observatorio@gmail.com**
 (ver também [`/.well-known/security.txt`](docs/.well-known/security.txt)).
 
 ## Regras vigentes

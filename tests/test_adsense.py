@@ -109,7 +109,7 @@ class TestDesligado(unittest.TestCase):
         t = seo_audit.analisar_pagina(DOCS / "privacidade" / "index.html", DOCS)["texto"]
         for trecho in ("Fornecedores terceiros, incluindo o Google, usam cookies",
                        "Configurações de anúncios do Google", "www.aboutads.info",
-                       "Espaço Econômico Europeu", "contato@observatoriodetaxas.tec.br"):
+                       "Espaço Econômico Europeu", "leandro.data.eng+observatorio@gmail.com"):
             self.assertIn(trecho, t)
         h = (DOCS / "privacidade" / "index.html").read_text(encoding="utf-8")
         self.assertIn("https://adssettings.google.com/", h)

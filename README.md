@@ -20,6 +20,7 @@
   <a href="https://observatoriodetaxas.tec.br/var.html?utm_source=github&utm_campaign=readme">VAR</a> ·
   <a href="https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme">Dados abertos</a> ·
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">Plugin no ChatGPT</a> ·
+  <a href="https://claude.ai/directory/connectors/observatorio-de-taxas">Conector no Claude</a> ·
   <a href="https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme">MCP</a> ·
   <a href="https://github.com/iosbilario/observatorio-taxas/wiki">Wiki</a> ·
   <a href="desenvolvimento/GUIA.md">Guia do desenvolvedor</a> ·
@@ -135,7 +136,10 @@ fica em [`servidor_mcp/`](servidor_mcp/).
   [Observatório de Taxas no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279).
   Guia de uso com telas reais, incluindo um alerta diário do dólar com tarefa
   agendada: [como usar o Observatório de Taxas no ChatGPT](https://lbptecnologia.com.br/blog/observatorio-de-taxas-no-chatgpt/).
-- **No Claude e em outros clientes MCP:** passo a passo em
+- **No Claude:** aprovado como conector da comunidade no diretório do Claude
+  em 13/12/2026: [Observatório de Taxas no Claude](https://claude.ai/directory/connectors/observatorio-de-taxas).
+  Conector da comunidade não é o mesmo que conector verificado pela Anthropic.
+- **Em outros clientes MCP:** passo a passo em
   [observatoriodetaxas.tec.br/mcp](https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme).
 - **Registro e verificação:** listado no registro oficial de MCP como
   `io.github.iosbilario/observatorio-de-taxas`, verificado pelo
