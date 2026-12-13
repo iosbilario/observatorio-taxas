@@ -293,7 +293,7 @@ Source: SGS series {codigo} from the Central Bank of Brazil.</p>
 <section class="card">
 <h2>Recent observations</h2>
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Reference date</th><th>Value ({esc(unidade)})</th></tr></thead>
+<thead><tr><th scope="col">Reference date</th><th scope="col">Value ({esc(unidade)})</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 </section>
@@ -324,7 +324,7 @@ def pagina_indice_indicadores() -> None:
 each with its source, reference date and history since 2015.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Indicator</th><th>Latest value</th><th>Reference date</th><th>Source</th></tr></thead>
+<caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 </section>
@@ -347,7 +347,7 @@ Free, no sign-up, open code.</p>
 <section class="card">
 <h2>Today's numbers</h2>
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Indicator</th><th>Latest value</th><th>Reference date</th><th>Source</th></tr></thead>
+<caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">All 27 series: <a href="indicadores/">indicators index</a>.
@@ -403,7 +403,7 @@ reference date. History since 2015, collected every 6 hours from the Central
 Bank of Brazil's SGS and versioned in Git.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Series</th><th>Code</th><th>Producer</th><th>Latest data</th><th>License</th><th>Download</th></tr></thead>
+<thead><tr><th scope="col">Series</th><th scope="col">Code</th><th scope="col">Producer</th><th scope="col">Latest data</th><th scope="col">License</th><th scope="col">Download</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">Central Bank series are ODbL 1.0. IBGE, FGV IBRE and B3 series keep
@@ -443,7 +443,7 @@ def pagina_focus() -> None:
         linhas += (f'<tr><td>{esc(nome)} <span class="mut">({esc(unidade)})</span></td>'
                    f'{celulas}</tr>')
     anos_cab = sorted({r["DataReferencia"] for r in dados["registros"]})[:4]
-    cab = "".join(f"<th>{a}</th>" for a in anos_cab)
+    cab = "".join(f'<th scope="col">{a}</th>' for a in anos_cab)
     corpo = f"""
 <p class="crumb"><a href="../index.html">Dashboard</a> / Focus survey</p>
 <h1>Focus survey: market expectations</h1>
@@ -452,7 +452,7 @@ statistic of {MESES_EN[dt.month - 1]} {dt.day}, {dt.year}. Institutions surveyed
 by the central bank project IPCA, Selic, GDP and the dollar for this year and the next three.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Indicator (median)</th>{cab}</tr></thead>
+<thead><tr><th scope="col">Indicator (median)</th>{cab}</tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">Source: Central Bank of Brazil, Olinda API, Expectativas service.
@@ -482,7 +482,7 @@ individuals through Tesouro Direto, base date {esc(data_en(dados['data_base']))}
 from the official Tesouro Transparente file.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Bond</th><th>Maturity</th><th>Buy rate</th><th>Sell rate</th><th>Buy price</th><th>Sell price</th></tr></thead>
+<thead><tr><th scope="col">Bond</th><th scope="col">Maturity</th><th scope="col">Buy rate</th><th scope="col">Sell rate</th><th scope="col">Buy price</th><th scope="col">Sell price</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">Source: National Treasury, Tesouro Transparente (ODbL 1.0).
@@ -621,7 +621,7 @@ by an inflation index. The table shows the accumulated 12-month variation of the
 main indexes and what it does to a BRL 2,000.00 monthly payment.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Index</th><th>Accumulated 12 months</th><th>Period</th><th>BRL 2,000.00 becomes</th></tr></thead>
+<thead><tr><th scope="col">Index</th><th scope="col">Accumulated 12 months</th><th scope="col">Period</th><th scope="col">BRL 2,000.00 becomes</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">Compounded from the monthly series published by IBGE (IPCA, INPC) and
@@ -659,7 +659,7 @@ def pagina_comparador() -> None:
 compounded month by month from the official series, through {esc(mes_ano_en(ate))}.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Period</th><th>Selic</th><th>CDI</th><th>IPCA</th></tr></thead>
+<thead><tr><th scope="col">Period</th><th scope="col">Selic</th><th scope="col">CDI</th><th scope="col">IPCA</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p>Over the last 12 months the CDI returned {fmt(ac_cdi, 2)}% against
@@ -692,7 +692,7 @@ def pagina_simulador() -> None:
 which accumulated {fmt(ac, 2)}% in the period.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
-<thead><tr><th>Rate</th><th>Earnings</th><th>Final amount</th></tr></thead>
+<thead><tr><th scope="col">Rate</th><th scope="col">Earnings</th><th scope="col">Final amount</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">Before income tax and fees, applying the percentage to the accumulated

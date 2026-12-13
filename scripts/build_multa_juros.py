@@ -90,11 +90,12 @@ def exemplo(titulo: str, valor: float, indice: str, venc: date, pag: date,
 {fmt(multa_pct)}% sobre o valor corrigido e juros de mora de {fmt(juros_pct)}%
 ao mês sobre o valor corrigido.</p>
 <table>
-<tr><td>Valor original</td><td>R$ {fmt(valor)}</td></tr>
-<tr><td>Correção pelo {nome} (fator {fator_txt})</td><td>R$ {fmt(r['corrigido'] - valor)}</td></tr>
-<tr><td>Valor corrigido</td><td>R$ {fmt(r['corrigido'])}</td></tr>
-<tr><td>Multa de {fmt(multa_pct)}%</td><td>R$ {fmt(r['multa'])}</td></tr>
-<tr><td>Juros de {fmt(juros_pct)}% ao mês por {dias} dias</td><td>R$ {fmt(r['juros'])}</td></tr>
+<caption>Conta do exemplo, parcela por parcela</caption>
+<tr><th scope="row">Valor original</th><td>R$ {fmt(valor)}</td></tr>
+<tr><th scope="row">Correção pelo {nome} (fator {fator_txt})</th><td>R$ {fmt(r['corrigido'] - valor)}</td></tr>
+<tr><th scope="row">Valor corrigido</th><td>R$ {fmt(r['corrigido'])}</td></tr>
+<tr><th scope="row">Multa de {fmt(multa_pct)}%</th><td>R$ {fmt(r['multa'])}</td></tr>
+<tr><th scope="row">Juros de {fmt(juros_pct)}% ao mês por {dias} dias</th><td>R$ {fmt(r['juros'])}</td></tr>
 </table>
 <p class="res">Total a pagar: <b>R$ {fmt(r['total'])}</b></p>
 </div>"""
@@ -134,12 +135,12 @@ function calc(){
   var jurosV=baseV*(jurosMes/100)/30*dias;
   var total=corrigido+multaV+jurosV;
   res.innerHTML=
-    '<table>'
-    +'<tr><td>Valor original</td><td>'+brl(v)+'</td></tr>'
-    +'<tr><td>Correção pelo '+serie.nome+' ('+pct((fator-1)*100,2)+')</td><td>'+brl(corrigido-v)+'</td></tr>'
-    +'<tr><td>Valor corrigido</td><td>'+brl(corrigido)+'</td></tr>'
-    +'<tr><td>Multa de '+pct(multa,2)+' sobre o corrigido</td><td>'+brl(multaV)+'</td></tr>'
-    +'<tr><td>Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base+'</td><td>'+brl(jurosV)+'</td></tr>'
+    '<table><caption>Conta do cálculo, parcela por parcela</caption>'
+    +'<tr><th scope="row">Valor original</th><td>'+brl(v)+'</td></tr>'
+    +'<tr><th scope="row">Correção pelo '+serie.nome+' ('+pct((fator-1)*100,2)+')</th><td>'+brl(corrigido-v)+'</td></tr>'
+    +'<tr><th scope="row">Valor corrigido</th><td>'+brl(corrigido)+'</td></tr>'
+    +'<tr><th scope="row">Multa de '+pct(multa,2)+' sobre o corrigido</th><td>'+brl(multaV)+'</td></tr>'
+    +'<tr><th scope="row">Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base+'</th><td>'+brl(jurosV)+'</td></tr>'
     +'</table>'
     +'<p class="res">Total a pagar: <b>'+brl(total)+'</b></p>'
     +'<p class="mut">Fator de correção '+fator.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})

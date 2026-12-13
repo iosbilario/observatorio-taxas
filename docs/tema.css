@@ -177,3 +177,14 @@ html[data-theme] .lateral li a{min-height:44px;display:flex;flex-direction:colum
 /* Selo do Carimbo: cartão claro deliberado, não destoa no escuro. */
 html[data-theme] footer img[src*="carimbo.tec.br"]{
   background:#fff;border-radius:14px;padding:6px}
+
+/* Acessibilidade (auditoria de 13/12/2026): e-mail e URL longa quebram
+   dentro do cartão em vez de empurrar a página em tela estreita. */
+html[data-theme] main a{overflow-wrap:anywhere}
+/* Alvo de toque dos links repetidos de download em dados abertos. */
+html[data-theme] a.alvo{display:inline-flex;align-items:center;min-height:40px;
+  min-width:40px;padding:.35rem .45rem;margin:-.35rem -.2rem;justify-content:center}
+/* Caption nomeia a tabela para leitor de tela sem virar título visual novo. */
+html[data-theme] main table caption{text-align:left;font-weight:600;color:var(--ink-1);
+  padding:.55rem .7rem .2rem;caption-side:top}
+html[data-theme] main table th[scope="row"]{text-align:left;font-weight:400}
