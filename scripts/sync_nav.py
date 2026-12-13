@@ -32,6 +32,7 @@ nenhum — o script insere sozinho, depois do skip link. Depois é só rodar.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from datetime import date
@@ -118,8 +119,21 @@ def corpo_do_partial(caminho: Path = PARTIAL) -> str:
     return sem_comentario.strip()
 
 
+def ultima_publicacao() -> str:
+    """Quando a coleta publicou dados novos pela última vez (meta.json).
+    Vai no header de cada página para o nav.js avisar, no navegador do
+    visitante, se a última publicação passar de 12 horas. O aviso precisa
+    aparecer mesmo quando a coleta para, por isso a comparação é com o
+    relógio de quem visita, não na geração da página."""
+    try:
+        return json.loads((DOCS / "data" / "meta.json").read_text(encoding="utf-8")).get("gerado_em", "")
+    except (OSError, ValueError):
+        return ""
+
+
 def bloco(corpo: str, prefixo: str, ativo: str | None, lang_href: str = "") -> str:
-    html = corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
+    html = (corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
+            .replace("{{ULTIMA_PUBLICACAO}}", ultima_publicacao()))
     if ativo:
         alvo = f'data-nav="{ativo}"'
         if alvo not in html:

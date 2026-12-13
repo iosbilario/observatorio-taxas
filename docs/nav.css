@@ -415,3 +415,18 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
 @media (max-width: 360px) {
   .rodape-grade { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Aviso de coleta velha, inserido pelo nav.js quando a última publicação
+   de dados novos passa de 12 horas. Discreto, no padrão do header. */
+.alerta-coleta {
+  max-width: 1120px;
+  margin: .6rem auto 0;
+  padding: .55rem .9rem;
+  border: 1px solid var(--nav-linha);
+  border-left: 3px solid var(--nav-destaque, #F0A32F);
+  border-radius: 10px;
+  font-size: .88rem;
+  color: var(--nav-texto);
+  background: var(--nav-fundo, transparent);
+}
+.alerta-coleta p { margin: 0; }
