@@ -255,6 +255,79 @@ def nota_revisao_en(codigo: int) -> str:
             f'<a href="{BASE}/mudancas/">What changed in each collection</a> (in Portuguese).</p>')
 
 
+# "What to do with this number": next step for a visitor landing on an
+# indicator page, linking only to pages that exist in English.
+NEXT_EN: dict[int, list[tuple[str, str, str]]] = {
+    432: [("Compare Selic, CDI and IPCA", "/en/comparador/", "The three rates over the period you choose."),
+          ("Tesouro Direto", "/en/tesouro-direto/", "Government bond rates and prices."),
+          ("Focus bulletin", "/en/focus/", "Market projections for the Selic.")],
+    1178: [("Tesouro Direto", "/en/tesouro-direto/", "The Tesouro Selic bond earns this rate."),
+           ("Compare Selic, CDI and IPCA", "/en/comparador/", "The three rates side by side.")],
+    4390: [("Compare Selic, CDI and IPCA", "/en/comparador/", "Accumulated return over your period."),
+           ("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index.")],
+    226: [("Savings yield", "/en/indicadores/poupanca/", "TR is part of the savings yield."),
+          ("Compare Selic, CDI and IPCA", "/en/comparador/", "How savings compares with the main rates.")],
+    25: [("Savings yield, current rule", "/en/indicadores/poupanca/", "Deposits from May 4, 2012."),
+         ("Compare Selic, CDI and IPCA", "/en/comparador/", "How savings compares with the main rates.")],
+    195: [("Compare Selic, CDI and IPCA", "/en/comparador/", "Savings against the main rates."),
+          ("CDI simulator", "/en/simulador-cdi/", "What a percentage of the CDI returns.")],
+    4389: [("CDI simulator", "/en/simulador-cdi/", "Your amount, percentage and term, with income tax."),
+           ("Compare Selic, CDI and IPCA", "/en/comparador/", "Which rate returned more.")],
+    4391: [("CDI simulator", "/en/simulador-cdi/", "Your amount, percentage and term, with income tax."),
+           ("Compare Selic, CDI and IPCA", "/en/comparador/", "Which rate returned more.")],
+    256: [("Selic target rate", "/en/indicadores/meta-selic/", "The benchmark rate, for comparison."),
+          ("Focus bulletin", "/en/focus/", "Market projections for interest rates.")],
+    433: [("Contract readjustment", "/en/reajuste/", "How much a contract rises by IPCA or IGP-M."),
+          ("Monetary correction", "/en/correcao/", "Bring an old amount to today by the index."),
+          ("Compare Selic, CDI and IPCA", "/en/comparador/", "Rates against inflation.")],
+    13522: [("Contract readjustment", "/en/reajuste/", "How much a contract rises by IPCA or IGP-M."),
+            ("Compare Selic, CDI and IPCA", "/en/comparador/", "Rates against inflation.")],
+    188: [("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index."),
+          ("Contract readjustment", "/en/reajuste/", "IPCA and IGP-M readjustment, month by month.")],
+    189: [("Contract readjustment", "/en/reajuste/", "IGP-M against IPCA in your anniversary month."),
+          ("Monetary correction", "/en/correcao/", "Bring an old amount to today by the index.")],
+    190: [("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index."),
+          ("Contract readjustment", "/en/reajuste/", "IPCA and IGP-M readjustment, month by month.")],
+    7478: [("IPCA inflation, monthly", "/en/indicadores/ipca/", "The closed IPCA, once published."),
+           ("Focus bulletin", "/en/focus/", "Market projections for inflation.")],
+    1: [("Focus bulletin", "/en/focus/", "Market projections for the dollar."),
+        ("Euro rate", "/en/indicadores/euro/", "The other PTAX currency.")],
+    10813: [("US dollar, sell rate", "/en/indicadores/dolar/", "The selling side of the PTAX."),
+            ("Focus bulletin", "/en/focus/", "Market projections for the dollar.")],
+    21619: [("US dollar, sell rate", "/en/indicadores/dolar/", "The official PTAX dollar rate."),
+            ("Focus bulletin", "/en/focus/", "Market projections for exchange rates.")],
+    24363: [("Focus bulletin", "/en/focus/", "Market projections for GDP."),
+            ("Unemployment rate", "/en/indicadores/desemprego/", "The labor-market side of activity.")],
+    24369: [("Focus bulletin", "/en/focus/", "Market projections for unemployment."),
+            ("IBC-Br activity index", "/en/indicadores/ibc-br/", "Economic activity, month by month.")],
+    20539: [("Average credit interest rate", "/en/indicadores/juros-do-credito/", "What borrowing costs on average."),
+            ("Credit delinquency rate", "/en/indicadores/inadimplencia/", "The overdue share of the portfolio.")],
+    20714: [("Credit delinquency rate", "/en/indicadores/inadimplencia/", "The overdue share of the portfolio."),
+            ("Total credit balance", "/en/indicadores/saldo-de-credito/", "The size of the credit portfolio.")],
+    21082: [("Average credit interest rate", "/en/indicadores/juros-do-credito/", "What borrowing costs on average."),
+            ("Total credit balance", "/en/indicadores/saldo-de-credito/", "The size of the credit portfolio.")],
+    13621: [("US dollar, sell rate", "/en/indicadores/dolar/", "The official PTAX rate."),
+            ("Focus bulletin", "/en/focus/", "Market projections for the dollar.")],
+    4513: [("Tesouro Direto", "/en/tesouro-direto/", "The bonds that finance the debt."),
+           ("Focus bulletin", "/en/focus/", "Market projections for net debt.")],
+    29543: [("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index."),
+            ("Selic target rate", "/en/indicadores/meta-selic/", "The rate the legal rate derives from.")],
+    1619: [("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index."),
+           ("Open data", "/en/dados/", "Every series in CSV and JSON.")],
+}
+
+
+def bloco_next_en(codigo: int) -> str:
+    itens = NEXT_EN.get(codigo) or []
+    if not itens:
+        return ""
+    lis = "".join(
+        f'<li><a href="{BASE}{caminho}">{esc(rotulo)}</a><p>{esc(desc)}</p></li>'
+        for rotulo, caminho, desc in itens)
+    return ('<section class="card"><h2>What to do with this number</h2>'
+            f'<ul>{lis}</ul></section>')
+
+
 def pagina_indicador(codigo: int) -> None:
     slug = PAGINAS[codigo]["slug"]
     rel = f"indicadores/{slug}/"
@@ -290,6 +363,7 @@ def pagina_indicador(codigo: int) -> None:
 Source: SGS series {codigo} from the Central Bank of Brazil.</p>
 {nota_revisao_en(codigo)}<p class="mut">Collected every 6 hours and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
+{bloco_next_en(codigo)}
 <section class="card">
 <h2>Recent observations</h2>
 <div style="overflow-x:auto"><table>

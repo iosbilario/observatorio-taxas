@@ -14,6 +14,11 @@ já coleta e a fórmula à vista:
   /quanto-vale-o-dolar-hoje/       PTAX de compra e venda do último fechamento
   /qual-o-salario-minimo-hoje/     valor vigente e tabela histórica
   /copom/                          próxima reunião, última decisão, Focus e histórico
+  /quanto-custa-o-credito/         taxa média do crédito e a conta de uma dívida
+  /quanto-era-a-selic-em-AAAA/     portas históricas do Rebobinar, por ano desde 2015
+  /quanto-valia-o-dolar-em-AAAA/   idem, dólar PTAX
+  /qual-foi-o-ipca-em-AAAA/        idem, IPCA do ano
+  /quanto-era-o-salario-minimo-em-AAAA/  idem, salário mínimo
 
 Tudo é simulação com a taxa de hoje mantida constante, dito na página, sem
 recomendação de investimento e sem imposto, salvo onde a conta mostra o
@@ -101,7 +106,8 @@ def pagina(slug: str, title: str, desc: str, h1: str, lead: str, corpo: str,
 <a href="{BASE_URL}/quanto-rende-o-cdi/">quanto rende o CDI</a>,
 <a href="{BASE_URL}/quanto-rende-o-tesouro-selic/">quanto rende o Tesouro Selic</a>,
 <a href="{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/">em quanto tempo o dinheiro dobra</a> e
-<a href="{BASE_URL}/juro-real-hoje/">juro real hoje</a>.</p>
+<a href="{BASE_URL}/juro-real-hoje/">juro real hoje</a> e
+<a href="{BASE_URL}/quanto-custa-o-credito/">quanto custa o crédito</a>.</p>
 </article>"""
     return bi.head(title, desc, url, jsonld, crumb_html) + html + bi.rodape(fontes)
 
@@ -143,6 +149,229 @@ def focus_selic() -> tuple[dict, dict]:
     f = json.loads((ROOT / "data" / "focus.json").read_text(encoding="utf-8"))
     regs = {r["DataReferencia"]: r for r in f.get("registros", []) if r["Indicador"] == "Selic"}
     return f, regs
+
+
+
+def _fim_de_mes(pts: list[dict]) -> list[dict]:
+    """Última observação de cada mês, para a tabela das páginas históricas."""
+    por_mes: dict[tuple[int, int], dict] = {}
+    for p in pts:
+        por_mes[(p["dt"].year, p["dt"].month)] = p
+    return [por_mes[k] for k in sorted(por_mes)]
+
+
+def _tabela_ano(rotulo: str, linhas: list[tuple[str, str]]) -> str:
+    corpo = "".join(f'<tr><td>{bi.e(m)}</td><td class="num">{bi.e(v)}</td></tr>'
+                    for m, v in linhas)
+    return ('<div class="rolagem" tabindex="0" role="region" '
+            f'aria-label="Tabela de {bi.e(rotulo)} mês a mês"><table class="tabela-hub">'
+            f'<caption>{bi.e(rotulo)} mês a mês, na fonte oficial</caption>'
+            '<thead><tr><th scope="col">Mês</th><th scope="col">Valor</th></tr></thead>'
+            f'<tbody>{corpo}</tbody></table></div>')
+
+
+def _nav_anos(prefixo: str, ano: int, anos: list[int]) -> str:
+    links = []
+    if ano - 1 in anos:
+        links.append(f'<a href="{BASE_URL}/{prefixo}-{ano - 1}/">ano anterior, {ano - 1}</a>')
+    if ano + 1 in anos:
+        links.append(f'<a href="{BASE_URL}/{prefixo}-{ano + 1}/">ano seguinte, {ano + 1}</a>')
+    return ("<p>Outros anos: " + " e ".join(links) + ".</p>") if links else ""
+
+
+def paginas_historicas() -> dict[str, str]:
+    """Portas de entrada do Rebobinar com a pergunta no título.
+
+    Uma página por ano, desde 2015, para as séries com busca histórica real:
+    Selic, dólar, IPCA e salário mínimo. Cada página traz a tabela do ano,
+    mínimo, máximo e fechamento quando fazem sentido, a comparação com hoje
+    e o link para o Rebobinar. O Rebobinar não aceita parâmetro de período
+    na URL, então o link é simples, dito na página.
+    """
+    out: dict[str, str] = {}
+    rebobinar = (f'<p>Para ver este ano no meio da história inteira, mês a mês e com os outros '
+                 f'indicadores do mesmo mês, abra o <a href="{BASE_URL}/rebobinar.html">Rebobinar</a> '
+                 f'e volte até o período. A ferramenta ainda não aceita o período no endereço, '
+                 f'então o link abre na data mais recente.</p>')
+
+    # Selic (meta, diária): fim de cada mês, mínimo, máximo e fechamento.
+    pts = serie(432)
+    anos = sorted({p["dt"].year for p in pts})
+    hoje = pts[-1]
+    for ano in anos:
+        do_ano = [p for p in pts if p["dt"].year == ano]
+        meses = _fim_de_mes(do_ano)
+        minimo = min(p["valor"] for p in do_ano)
+        maximo = max(p["valor"] for p in do_ano)
+        fecho = do_ano[-1]
+        parcial = ano == anos[-1]
+        quando = f"até {bi.MESES[fecho['dt'].month - 1]} de {ano}" if parcial else f"em {ano}"
+        linhas = [(f"{bi.MESES[p['dt'].month - 1]} de {ano}", f"{fmt_num(p['valor'], 2)}% ao ano")
+                  for p in meses]
+        out[f"quanto-era-a-selic-em-{ano}"] = pagina(
+            f"quanto-era-a-selic-em-{ano}",
+            f"Quanto era a Selic em {ano} | Observatório de Taxas",
+            f"A meta Selic fechou {ano} em {fmt_num(fecho['valor'], 2)}% ao ano, com mínima de "
+            f"{fmt_num(minimo, 2)}% e máxima de {fmt_num(maximo, 2)}% no ano. Tabela mês a mês da "
+            "série 432 do SGS, com a fonte do Banco Central.",
+            f"Quanto era a Selic em {ano}?",
+            f"A meta Selic fechou {quando} em <b>{fmt_num(fecho['valor'], 2)}% ao ano</b> "
+            f"(série 432 do SGS). No ano, a mínima foi {fmt_num(minimo, 2)}% ao ano e a máxima, "
+            f"{fmt_num(maximo, 2)}% ao ano. Hoje a meta está em {fmt_num(hoje['valor'], 2)}% ao ano.",
+            f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">A Selic em {ano}, mês a mês</h2>
+{_tabela_ano(f"Meta Selic em {ano}", linhas)}
+<p class="mut">Valor da meta no fim de cada mês. A meta só muda nas reuniões do Copom, então meses
+seguidos com o mesmo valor são meses sem mudança de decisão.</p>
+{_nav_anos("quanto-era-a-selic-em", ano, anos)}
+<p>Histórico completo e gráfico na página da <a href="{bi.url_pagina(432)}">meta Selic</a>. Para a
+resposta de hoje, veja <a href="{BASE_URL}/qual-a-selic-hoje/">qual a Selic hoje</a>.</p>
+{rebobinar}
+<p>Fonte: Banco Central do Brasil, série 432 do SGS.</p></section>""",
+            [(f"Quanto era a Selic em {ano}?",
+              f"A meta fechou {quando} em {fmt_num(fecho['valor'], 2)}% ao ano, com mínima de "
+              f"{fmt_num(minimo, 2)}% e máxima de {fmt_num(maximo, 2)}% ao ano no período, pela "
+              "série 432 do SGS do Banco Central."),
+             ("Quem define a Selic?",
+              "O Copom, o Comitê de Política Monetária do Banco Central, em reuniões a cada seis "
+              "semanas, aproximadamente.")],
+            "Meta Selic produzida pelo Banco Central do Brasil")
+
+    # Dólar PTAX de venda (diária): fim de mês, mínimo, máximo, fechamento.
+    pts = serie(1)
+    anos = sorted({p["dt"].year for p in pts})
+    hoje = pts[-1]
+    fechos = {}
+    for ano in anos:
+        fechos[ano] = [p for p in pts if p["dt"].year == ano][-1]
+    for ano in anos:
+        do_ano = [p for p in pts if p["dt"].year == ano]
+        meses = _fim_de_mes(do_ano)
+        p_min = min(do_ano, key=lambda p: p["valor"])
+        p_max = max(do_ano, key=lambda p: p["valor"])
+        fecho = fechos[ano]
+        parcial = ano == anos[-1]
+        quando = f"até {fecho['dt'].strftime('%d/%m/%Y')}" if parcial else f"em {ano}"
+        variacao = ""
+        if ano - 1 in fechos:
+            var = (fecho["valor"] / fechos[ano - 1]["valor"] - 1) * 100
+            variacao = (f" Contra o fechamento de {ano - 1}, "
+                        f"R$ {fmt_num(fechos[ano - 1]['valor'], 4)}, a variação foi de "
+                        f"{fmt_num(var, 2)}%.")
+        linhas = [(f"{bi.MESES[p['dt'].month - 1]} de {ano}", f"R$ {fmt_num(p['valor'], 4)}")
+                  for p in meses]
+        out[f"quanto-valia-o-dolar-em-{ano}"] = pagina(
+            f"quanto-valia-o-dolar-em-{ano}",
+            f"Quanto valia o dólar em {ano} | Observatório de Taxas",
+            f"O dólar PTAX de venda fechou {ano} em R$ {fmt_num(fecho['valor'], 4)}, com mínima de "
+            f"R$ {fmt_num(p_min['valor'], 4)} e máxima de R$ {fmt_num(p_max['valor'], 4)} no ano. "
+            "Tabela mês a mês da série 1 do SGS, taxa oficial do Banco Central.",
+            f"Quanto valia o dólar em {ano}?",
+            f"O dólar PTAX de venda fechou {quando} em <b>R$ {fmt_num(fecho['valor'], 4)}</b> "
+            f"(série 1 do SGS). No ano, a mínima foi R$ {fmt_num(p_min['valor'], 4)} em "
+            f"{p_min['dt'].strftime('%d/%m/%Y')} e a máxima, R$ {fmt_num(p_max['valor'], 4)} em "
+            f"{p_max['dt'].strftime('%d/%m/%Y')}.{variacao} O último fechamento é "
+            f"R$ {fmt_num(hoje['valor'], 4)}, em {hoje['dt'].strftime('%d/%m/%Y')}.",
+            f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">O dólar em {ano}, mês a mês</h2>
+{_tabela_ano(f"Dólar PTAX de venda em {ano}", linhas)}
+<p class="mut">Fechamento do último dia útil de cada mês. É a PTAX oficial do Banco Central, não a
+cotação de balcão de casa de câmbio.</p>
+{_nav_anos("quanto-valia-o-dolar-em", ano, anos)}
+<p>Histórico completo e gráfico na página do <a href="{bi.url_pagina(1)}">dólar</a>. Para a resposta
+de hoje, veja <a href="{BASE_URL}/quanto-vale-o-dolar-hoje/">quanto vale o dólar hoje</a>.</p>
+{rebobinar}
+<p>Fonte: Banco Central do Brasil, série 1 do SGS.</p></section>""",
+            [(f"Quanto valia o dólar em {ano}?",
+              f"A PTAX de venda fechou {quando} em R$ {fmt_num(fecho['valor'], 4)}, com mínima de "
+              f"R$ {fmt_num(p_min['valor'], 4)} e máxima de R$ {fmt_num(p_max['valor'], 4)} no ano, "
+              "pela série 1 do SGS do Banco Central."),
+             ("O que é a PTAX?",
+              "É a taxa de câmbio oficial do Banco Central para o dia, calculada das operações do "
+              "mercado interbancário.")],
+            "Dólar PTAX de venda produzido pelo Banco Central do Brasil")
+
+    # IPCA (mensal): tabela do ano e acumulado composto.
+    pts = serie(433)
+    anos = sorted({p["dt"].year for p in pts})
+    for ano in anos:
+        do_ano = [p for p in pts if p["dt"].year == ano]
+        acumulado = (math.prod(1 + p["valor"] / 100 for p in do_ano) - 1) * 100
+        p_max = max(do_ano, key=lambda p: p["valor"])
+        parcial = ano == anos[-1] and len(do_ano) < 12
+        quando = (f"de janeiro a {bi.MESES[do_ano[-1]['dt'].month - 1]} de {ano}"
+                  if parcial else f"em {ano}")
+        linhas = [(f"{bi.MESES[p['dt'].month - 1]} de {ano}", f"{fmt_num(p['valor'], 2)}%")
+                  for p in do_ano]
+        out[f"qual-foi-o-ipca-em-{ano}"] = pagina(
+            f"qual-foi-o-ipca-em-{ano}",
+            f"Qual foi o IPCA em {ano}: {fmt_num(acumulado, 2)}% | Observatório de Taxas",
+            f"O IPCA acumulado {quando} foi {fmt_num(acumulado, 2)}%, com o maior mês em "
+            f"{bi.MESES[p_max['dt'].month - 1]}, {fmt_num(p_max['valor'], 2)}%. Tabela mês a mês da "
+            "série 433 do SGS, com dados do IBGE.",
+            f"Qual foi o IPCA em {ano}?",
+            f"O IPCA acumulado {quando} foi <b>{fmt_num(acumulado, 2)}%</b> (série 433 do SGS, "
+            f"produzida pelo IBGE). O maior mês do período foi {bi.MESES[p_max['dt'].month - 1]}, "
+            f"com {fmt_num(p_max['valor'], 2)}%.",
+            f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">O IPCA em {ano}, mês a mês</h2>
+{_tabela_ano(f"IPCA em {ano}", linhas)}
+<p class="mut">O acumulado compõe os meses multiplicando os fatores, não somando os percentuais:
+{' × '.join(f"(1 + {fmt_num(p['valor'], 2)} ÷ 100)" for p in do_ano[:3])} e assim por diante, menos 1,
+dá {fmt_num(acumulado, 2)}%.</p>
+{_nav_anos("qual-foi-o-ipca-em", ano, anos)}
+<p>Para corrigir um valor por este período, use a <a href="{BASE_URL}/correcao/">correção
+monetária</a>. Histórico completo na página do <a href="{bi.url_pagina(433)}">IPCA</a> e a resposta
+de hoje em <a href="{BASE_URL}/qual-o-ipca-acumulado/">qual o IPCA acumulado</a>.</p>
+{rebobinar}
+<p>Fonte: IBGE, distribuído pelo Banco Central na série 433 do SGS.</p></section>""",
+            [(f"Qual foi o IPCA em {ano}?",
+              f"O acumulado {quando} foi {fmt_num(acumulado, 2)}%, compondo os meses divulgados da "
+              "série 433 do SGS, com dados do IBGE."),
+             ("Quem mede o IPCA?",
+              "O IBGE. O Banco Central distribui o número nas séries do SGS, mas a coleta de preços "
+              "e o cálculo são do IBGE.")],
+            "IPCA produzido pelo IBGE e distribuído pelo Banco Central do Brasil")
+
+    # Salário mínimo (mensal): valor do ano e reajuste.
+    pts = serie(1619)
+    anos = sorted({p["dt"].year for p in pts})
+    hoje = pts[-1]
+    for ano in anos:
+        do_ano = [p for p in pts if p["dt"].year == ano]
+        ini, fim = do_ano[0], do_ano[-1]
+        parcial = ano == anos[-1]
+        faixa = (reais(ini["valor"]) if ini["valor"] == fim["valor"]
+                 else f"{reais(ini['valor'])} a {reais(fim['valor'])}")
+        reajuste = ""
+        anterior = [p for p in pts if p["dt"].year == ano - 1]
+        if anterior:
+            var = (fim["valor"] / anterior[-1]["valor"] - 1) * 100
+            reajuste = (f" Contra o fim de {ano - 1}, {reais(anterior[-1]['valor'])}, "
+                        f"o reajuste foi de {fmt_num(var, 2)}%.")
+        linhas = [(f"{bi.MESES[p['dt'].month - 1]} de {ano}", reais(p["valor"])) for p in do_ano]
+        out[f"quanto-era-o-salario-minimo-em-{ano}"] = pagina(
+            f"quanto-era-o-salario-minimo-em-{ano}",
+            f"Salário mínimo em {ano}: {faixa}" + ("" if " a " in faixa else " | Observatório de Taxas"),
+            f"O salário mínimo em {ano} foi {faixa} por mês, pela série 1619 do SGS. Tabela mês a "
+            "mês, reajuste sobre o ano anterior e comparação com o valor de hoje.",
+            f"Quanto era o salário mínimo em {ano}?",
+            f"O salário mínimo em {ano} foi <b>{faixa}</b> por mês (série 1619 do SGS)."
+            f"{reajuste} Hoje o valor vigente é {reais(hoje['valor'])}.",
+            f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">O salário mínimo em {ano}, mês a mês</h2>
+{_tabela_ano(f"Salário mínimo em {ano}", linhas)}
+<p class="mut">Valor mensal vigente em cada mês. Em ano com reajuste no meio, a tabela mostra a
+mudança no mês em que ela entrou em vigor.</p>
+{_nav_anos("quanto-era-o-salario-minimo-em", ano, anos)}
+<p>Tabela histórica completa e valor por dia e por hora em
+<a href="{BASE_URL}/qual-o-salario-minimo-hoje/">qual o salário mínimo hoje</a>. Histórico e gráfico
+na página do <a href="{bi.url_pagina(1619)}">salário mínimo</a>.</p>
+{rebobinar}
+<p>Fonte: Banco Central do Brasil, série 1619 do SGS, a partir do valor fixado em lei.</p></section>""",
+            [(f"Quanto era o salário mínimo em {ano}?",
+              f"Foi {faixa} por mês em {ano}, pela série 1619 do SGS do Banco Central."),
+             ("Quando o salário mínimo muda?",
+              "Em regra uma vez por ano, com vigência a partir de janeiro, por lei ou medida "
+              "provisória.")],
+            "Salário mínimo distribuído pelo Banco Central do Brasil na série 1619 do SGS")
+    return out
 
 
 def paginas(t: dict) -> dict[str, str]:
@@ -412,7 +641,8 @@ Selic efetiva do Banco Central, série 1178 do SGS, na página da
 <tbody>{linhas_dec}</tbody></table></div>
 <p>Histórico completo, gráfico e dados para baixar na página da
 <a href="{bi.url_pagina(432)}">meta Selic</a> e da <a href="{bi.url_pagina(1178)}">Selic efetiva</a>.
-Para o que a taxa rende acima da inflação, veja o <a href="{BASE_URL}/juro-real-hoje/">juro real hoje</a>.</p>
+Para o que a taxa rende acima da inflação, veja o <a href="{BASE_URL}/juro-real-hoje/">juro real hoje</a> e
+<a href="{BASE_URL}/quanto-custa-o-credito/">quanto custa o crédito</a>.</p>
 <p>Fonte: Banco Central do Brasil, séries 432 e 1178 do SGS e comunicados do Copom.</p></section>""",
         [("Qual a diferença entre meta Selic e Selic efetiva?",
           f"A meta é a taxa que o Copom define, hoje {fmt_num(t['selic'], 2)}% ao ano. A efetiva é a taxa "
@@ -630,6 +860,78 @@ Boletim Focus.</p></section>""",
            f"de {dia_txt(focus['data_estatistica'])}. É projeção de mercado, não decisão antecipada."
            if f_atual and f_seguinte else "Veja o Boletim Focus do Observatório."))],
         "Calendário, comunicados e Focus produzidos pelo Banco Central do Brasil")
+
+    # --------------------------------------------------------- custo do crédito
+    juros_pts = serie(20714)
+    juros = juros_pts[-1]
+    inad = ultimo(21082)
+    taxa_mes = ((1 + juros["valor"] / 100) ** (1 / 12) - 1) * 100
+    ref_juros = bi.data_ref(20714, juros["dt"])
+    linhas_divida = []
+    for valor in VALORES:
+        celulas = "".join(
+            f'<td class="num">{reais(valor * (1 + juros["valor"] / 100) ** (meses / 12))}</td>'
+            for meses in (1, 3, 6, 12))
+        linhas_divida.append(f'<tr><td class="num">{reais(valor)}</td>{celulas}</tr>')
+    linhas_hist_juros = "".join(
+        f'<tr><td>{bi.MESES[p["dt"].month - 1]} de {p["dt"].year}</td>'
+        f'<td class="num">{fmt_num(p["valor"], 2)}% ao ano</td></tr>'
+        for p in reversed(juros_pts[-12:]))
+    out["quanto-custa-o-credito"] = pagina(
+        "quanto-custa-o-credito",
+        f"Quanto custa o crédito hoje: {fmt_num(juros['valor'], 2)}% ao ano | Observatório de Taxas",
+        f"A taxa média de juros das novas operações de crédito foi {fmt_num(juros['valor'], 2)}% ao ano "
+        f"em {ref_juros}, série 20714 do SGS. Veja quanto uma dívida cresce a essa taxa em 1, 3, 6 e 12 "
+        "meses, e o que a média não mostra sobre cartão e empréstimo pessoal.",
+        "Quanto custa o crédito hoje?",
+        f"A taxa média de juros das novas operações de crédito foi <b>{fmt_num(juros['valor'], 2)}% ao "
+        f"ano</b> em {ref_juros} (série 20714 do SGS), o equivalente a cerca de "
+        f"<b>{fmt_num(taxa_mes, 2)}% ao mês</b>. É a média ponderada de tudo que foi contratado no mês, "
+        f"não uma oferta: a taxa do seu contrato pode ficar muito acima ou muito abaixo dela.",
+        f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Quanto uma dívida cresce a esta taxa</h2>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de crescimento de uma dívida à taxa média do crédito"><table class="tabela-hub">
+<caption>Dívida sem nenhum pagamento, à taxa média de {fmt_num(juros['valor'], 2)}% ao ano de {ref_juros}</caption>
+<thead><tr><th scope="col">Valor devido</th><th scope="col">1 mês</th><th scope="col">3 meses</th>
+<th scope="col">6 meses</th><th scope="col">12 meses</th></tr></thead>
+<tbody>{"".join(linhas_divida)}</tbody></table></div>
+<p class="mut">Conta de juros compostos com a taxa média mantida constante e nenhum pagamento no
+período. Valor final = valor devido × (1 + {fmt_num(juros['valor'], 2)} ÷ 100)<sup>meses ÷ 12</sup>.
+Uma dívida de R$ 1.000 parada por 12 meses vira {reais(1000 * (1 + juros['valor'] / 100))} só de juros
+a esta taxa. Multa, mora e encargos do contrato entram por cima e não estão nesta conta.</p></section>
+<section class="card" aria-labelledby="media-t"><h2 id="media-t">O que a média mostra e o que ela esconde</h2>
+<p>A série 20714 é a taxa média de todas as novas operações de crédito do Sistema Financeiro Nacional,
+ponderada pelo valor contratado. Ela não separa cartão de crédito de empréstimo pessoal, nem pessoa
+física de empresa, nem crédito livre de crédito direcionado. Por isso esta página não responde quanto
+custa rolar a fatura do cartão nem qual é a taxa do empréstimo pessoal: o dado coletado não tem esse
+recorte, e inventar um número seria pior do que declarar o limite.</p>
+<p>O que a média serve para mostrar é a ordem de grandeza do crédito no país e para onde ele anda. A
+taxa do seu contrato está no documento que você assinou, e é ela que vale na conta. Para comparar com
+o rendimento de quem empresta para o banco, a meta Selic está em {fmt_num(t['selic'], 2)}% ao ano e o
+CDI em {fmt_num(t['cdi'], 2)}% ao ano.</p>
+<p>A inadimplência da carteira, parcela com atraso acima de 90 dias, está em
+{fmt_num(inad['valor'], 2)}% em {bi.data_ref(21082, inad['dt'])} (série 21082 do SGS), na página da
+<a href="{bi.url_pagina(21082)}">inadimplência do crédito</a>. Histórico e gráfico da taxa média na
+página dos <a href="{bi.url_pagina(20714)}">juros médios do crédito</a>.</p></section>
+<section class="card" aria-labelledby="hist-t"><h2 id="hist-t">A taxa média nos últimos 12 meses</h2>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela da taxa média de juros do crédito nos últimos 12 meses"><table class="tabela-hub">
+<caption>Taxa média de juros das novas operações de crédito, série 20714 do SGS</caption>
+<thead><tr><th scope="col">Mês</th><th scope="col">Taxa média</th></tr></thead>
+<tbody>{linhas_hist_juros}</tbody></table></div>
+<p>Fonte: Banco Central do Brasil, séries 20714 e 21082 do SGS. Esta página mostra a conta com a taxa
+média oficial, sem recomendar produto ou instituição.</p></section>""",
+        [("Qual a taxa média de juros do crédito hoje?",
+          f"{fmt_num(juros['valor'], 2)}% ao ano em {ref_juros}, cerca de {fmt_num(taxa_mes, 2)}% ao "
+          "mês, pela série 20714 do SGS do Banco Central. É média de todas as novas operações, não "
+          "oferta de nenhum banco."),
+         ("Quanto custa rolar a fatura do cartão?",
+          "A série coletada não separa o cartão rotativo do resto do crédito, então esta página não "
+          "traz esse número. A taxa do rotativo está no contrato do seu cartão, e a conta é a mesma "
+          "da tabela: valor devido vezes (1 + taxa) elevado aos meses."),
+         ("Qual a taxa média do empréstimo pessoal?",
+          "Também não sai da série 20714, que junta todas as modalidades numa média só. O que dá para "
+          f"afirmar com a fonte é a média geral, {fmt_num(juros['valor'], 2)}% ao ano em {ref_juros}.")],
+        "Taxa média de juros e inadimplência do crédito produzidas pelo Banco Central do Brasil")
+    out.update(paginas_historicas())
     return out
 
 
