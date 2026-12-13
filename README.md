@@ -7,6 +7,8 @@
   </a>
 </p>
 
+<p align="center"><sub><b>Português</b> · <a href="README.en.md">Read in English</a></sub></p>
+
 <p align="center">
   <a href="https://observatoriodetaxas.tec.br/?utm_source=github&utm_campaign=readme"><b>Site</b></a> ·
   <a href="https://observatoriodetaxas.tec.br/indicadores/?utm_source=github&utm_campaign=readme">Indicadores</a> ·
@@ -16,9 +18,10 @@
   <a href="https://observatoriodetaxas.tec.br/correcao/?utm_source=github&utm_campaign=readme">Correção monetária</a> ·
   <a href="https://observatoriodetaxas.tec.br/guias/?utm_source=github&utm_campaign=readme">Guias</a> ·
   <a href="https://observatoriodetaxas.tec.br/var.html?utm_source=github&utm_campaign=readme">VAR</a> ·
-  <a href="https://observatoriodetaxas.tec.br/data/series.json">Dados (JSON)</a> ·
+  <a href="https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme">Dados abertos</a> ·
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">Plugin no ChatGPT</a> ·
   <a href="https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme">MCP</a> ·
+  <a href="https://github.com/iosbilario/observatorio-taxas/wiki">Wiki</a> ·
   <a href="desenvolvimento/GUIA.md">Guia do desenvolvedor</a> ·
   <a href="https://observatoriodetaxas.tec.br/apoie/?utm_source=github&utm_campaign=readme">Apoie</a>
 </p>
@@ -47,6 +50,10 @@ IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 27 séries) com 
 cada número. Um robô coleta as séries a cada 6 horas e grava cada mudança como
 um commit neste repositório. O site é estático, gratuito e sem cadastro, com
 modo claro e escuro feitos com o [Refy Design](https://refy.design/).
+O núcleo do site também existe em inglês, em
+[observatoriodetaxas.tec.br/en](https://observatoriodetaxas.tec.br/en/?utm_source=github&utm_campaign=readme):
+home, as 27 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
+dados. São 852 URLs no sitemap.
 
 ## Conheça o Observatório
 
@@ -63,8 +70,9 @@ O Observatório guarda esse caminho:
   O histórico do Git é a linha do tempo de cada indicador, e qualquer número
   publicado pode ser conferido no ponto exato em que entrou.
 - **Disponível em quatro formas.** Páginas em HTML (legíveis sem JavaScript),
-  arquivos JSON em `/data/`, gráficos para incorporar em outros sites e um
-  servidor MCP para assistentes como ChatGPT e Claude.
+  arquivos JSON e CSV em [dados abertos](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme),
+  gráficos para incorporar em outros sites e um servidor MCP para assistentes
+  como ChatGPT e Claude.
 - **Feito para ler.** A página inicial responde as perguntas do dia ("Qual é a
   Selic hoje?", "Quanto vai subir o aluguel?") em uma frase, com o número, a
   variação no mês (▲ ▼ ■) e a data de referência. Cada mês de reajuste traz uma
@@ -77,13 +85,18 @@ O Observatório guarda esse caminho:
 
 | Ferramenta | O que faz | Link |
 | --- | --- | --- |
-| Painel | As cinco perguntas do dia (Selic, inflação, dólar, aluguel, desemprego) respondidas em uma frase, com variação no mês, e mais 12 indicadores | [observatoriodetaxas.tec.br](https://observatoriodetaxas.tec.br/?utm_source=github&utm_campaign=readme) |
-| Indicadores | Uma página por série (25) com valor atual, contexto, últimos 12 meses e ficha técnica, mais uma tabela com todas | [/indicadores/](https://observatoriodetaxas.tec.br/indicadores/?utm_source=github&utm_campaign=readme) |
+| Painel | As cinco perguntas do dia (Selic, inflação, dólar, aluguel, desemprego) respondidas em uma frase, com variação no mês, e os demais indicadores | [observatoriodetaxas.tec.br](https://observatoriodetaxas.tec.br/?utm_source=github&utm_campaign=readme) |
+| Indicadores | Uma página por série (27) com valor atual, contexto, últimos 12 meses e ficha técnica, mais uma tabela com todas | [/indicadores/](https://observatoriodetaxas.tec.br/indicadores/?utm_source=github&utm_campaign=readme) |
 | Comparador | Selic, CDI e IPCA acumulados em qualquer período, com gráfico, tabela mês a mês e link compartilhável | [/comparador/](https://observatoriodetaxas.tec.br/comparador/?utm_source=github&utm_campaign=readme) |
 | Simulador de CDI | Quanto rende X% do CDI com a taxa DI diária, IR e IOF do CDB, inflação do período e memória de cálculo em CSV | [/simulador-cdi/](https://observatoriodetaxas.tec.br/simulador-cdi/?utm_source=github&utm_campaign=readme) |
 | Reajuste de contratos | Acumulado de 12 meses, fator e calculadora por índice e mês: uma página para cada mês desde dezembro de 2015, com a leitura do mês (o que mudou e por quê, posição no histórico, comparação com os outros índices) e um demonstrativo para copiar, com link que refaz a conta na mesma versão dos dados | [/reajuste/](https://observatoriodetaxas.tec.br/reajuste/?utm_source=github&utm_campaign=readme) |
 | Evolução do contrato | Valor de um contrato a cada aniversário desde o início, por um índice, com comparação com outro índice. O valor não sai do navegador | [/reajuste/evolucao/](https://observatoriodetaxas.tec.br/reajuste/evolucao/?utm_source=github&utm_campaign=readme) |
 | Correção monetária | Atualiza um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI | [/correcao/](https://observatoriodetaxas.tec.br/correcao/?utm_source=github&utm_campaign=readme) |
+| Correção com multa e juros | Correção monetária com multa e juros de mora, conta aberta linha a linha, com aviso de dupla contagem para Selic e taxa legal | [/correcao-monetaria-com-multa-e-juros/](https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/?utm_source=github&utm_campaign=readme) |
+| Boletim Focus | Mediana das projeções do mercado para IPCA, Selic, PIB, dólar e mais, do ano corrente e dos três seguintes, com a variação em quatro semanas | [/focus/](https://observatoriodetaxas.tec.br/focus/?utm_source=github&utm_campaign=readme) |
+| Tesouro Direto | Taxas e preços de compra e venda dos títulos do dia, do arquivo oficial do Tesouro Transparente | [/tesouro-direto/](https://observatoriodetaxas.tec.br/tesouro-direto/?utm_source=github&utm_campaign=readme) |
+| IPCA por região e grupo | Ranking das 16 áreas pesquisadas e contribuição de cada grupo para o índice do mês, da tabela 7060 do SIDRA/IBGE | [/indicadores/ipca-por-regiao/](https://observatoriodetaxas.tec.br/indicadores/ipca-por-regiao/?utm_source=github&utm_campaign=readme) |
+| Resumo do mês | Os números do mês fechado numa página só, com texto pronto para copiar e imagem para compartilhar | [/resumo-do-mes/](https://observatoriodetaxas.tec.br/resumo-do-mes/?utm_source=github&utm_campaign=readme) |
 | Guias | Reajuste de aluguel, IPCA x INPC x IGP-M x IGP-DI, cálculo do acumulado, correção monetária, Selic e dólar PTAX, com exemplos atualizados a cada coleta | [/guias/](https://observatoriodetaxas.tec.br/guias/?utm_source=github&utm_campaign=readme) |
 | Rebobinar | A economia mês a mês, como uma linha do tempo de commits | [/rebobinar.html](https://observatoriodetaxas.tec.br/rebobinar.html?utm_source=github&utm_campaign=readme) |
 | VAR da Economia | Confere uma afirmação comparando dois períodos de uma série e emite um recibo com link permanente, refeito no commit dos dados usado | [/var.html](https://observatoriodetaxas.tec.br/var.html?utm_source=github&utm_campaign=readme) |
@@ -92,7 +105,7 @@ O Observatório guarda esse caminho:
 | O que mudou nesta coleta? | Observações novas e valores alterados na última coleta, separando período em andamento de período encerrado | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Versão histórica | A série como o Observatório a registrou até uma data, comparada com a atual, com link para compartilhar | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Gera o código para incorporar um gráfico que se atualiza sozinho | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
-| Dados abertos | Séries em JSON e manifesto de todas as séries | [/data/series.json](https://observatoriodetaxas.tec.br/data/series.json) |
+| Dados abertos | As 27 séries em JSON e CSV no formato do Excel brasileiro, com produtor, licença e último dado de cada uma | [/dados/](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme) |
 | Servidor MCP | Consulta indicadores, séries e cálculos de dentro do ChatGPT, do Claude e de outros clientes MCP | [/mcp/](https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme) |
 
 ## Servidor MCP (ChatGPT e Claude)
@@ -124,6 +137,12 @@ fica em [`servidor_mcp/`](servidor_mcp/).
   agendada: [como usar o Observatório de Taxas no ChatGPT](https://lbptecnologia.com.br/blog/observatorio-de-taxas-no-chatgpt/).
 - **No Claude e em outros clientes MCP:** passo a passo em
   [observatoriodetaxas.tec.br/mcp](https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme).
+- **Registro e verificação:** listado no registro oficial de MCP como
+  `io.github.iosbilario/observatorio-de-taxas`, verificado pelo
+  [mcptry](https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas)
+  e pelo [Glama](https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas),
+  com propriedade verificada nos dois. Os selos no topo deste README mostram
+  nota e status ao vivo.
 - **Custo:** R$ 0. Render Free num workspace sem cartão; o serviço dorme após
   15 minutos sem uso e leva cerca de 1 minuto para acordar.
 
@@ -151,7 +170,8 @@ O tema inteiro (cor, fonte, raio, modo claro e escuro) fica num arquivo de token
 
 O Observatório mostra o Refy num cenário diferente do habitual. O site é HTML
 estático gerado por Python, sem React. Mesmo assim, só os tokens bastaram para
-redesenhar 574 páginas:
+redesenhar o site inteiro, hoje com 852 URLs, incluindo o tema Vidro do
+Refy aplicado num arquivo só:
 
 - [`docs/refy/tokens.css`](docs/refy/tokens.css) é o arquivo de tokens do
   `@refy-design/web` 1.11.0, servido pelo próprio site (a CSP continua
@@ -222,9 +242,14 @@ URLs que mudaram, conferindo antes que o Pages já serve a versão nova
 | Poupança (depósitos desde 04/05/2012), TJLP | Banco Central | 195, 256 |
 | Crédito: saldo, taxa média de juros, inadimplência | Banco Central | 20539, 20714, 21082 |
 | Reservas internacionais, dívida líquida do setor público | Banco Central | 13621, 4513 |
+| Salário mínimo nacional, taxa legal | Banco Central | 1619, 29543 |
 
 O SGS do Banco Central distribui todas essas séries, mas o Banco Central não
-produz o IPCA, o IPCA-15, o INPC, o IGP-M, o IGP-DI nem o CDI.
+produz o IPCA, o IPCA-15, o INPC, o IGP-M, o IGP-DI nem o CDI. Três frentes
+vêm de outras fontes oficiais, sempre com retrato versionado e volta para o
+último retrato bom se a fonte cair: Boletim Focus da API de Expectativas do
+Banco Central, IPCA por região e grupo da tabela 7060 do SIDRA/IBGE e
+Tesouro Direto do arquivo oficial do Tesouro Transparente.
 
 **Acumulados.** O acumulado de um período é composto, não somado:
 
@@ -264,6 +289,11 @@ python scripts/build_correcao.py          # páginas de correção
 python scripts/build_indicadores.py       # /indicadores/ (uma página por série)
 python scripts/build_ferramentas.py       # /comparador/ e /simulador-cdi/
 python scripts/build_guias.py             # /guias/
+python scripts/build_mudancas.py          # /mudancas/
+python scripts/build_divulgacoes.py       # /divulgacoes/
+python scripts/build_calendario.py        # /calendario/
+python scripts/build_historico.py         # /historico/
+python scripts/build_evolucao.py          # /reajuste/evolucao/
 python scripts/render_index.py            # perguntas do dia na página inicial + sitemap
 python scripts/sync_nav.py                # header, rodapé e tema claro/escuro em todas as páginas
 python scripts/adsense.py                 # ads.txt; anúncios só se ligados em config.yml
@@ -312,6 +342,10 @@ O status de cada execução fica na aba [Actions](https://github.com/iosbilario/
   Altere os geradores em `scripts/` (não o HTML gerado em `docs/reajuste/` e
   `docs/correcao/`), rode o pipeline e os testes, e commite o resultado. O
   `validate.yml` confere isso no PR.
+- **Ideia de série ou ferramenta:** conte na
+  [discussão aberta](https://github.com/iosbilario/observatorio-taxas/discussions/109),
+  que pergunta justamente o que falta aqui. A [wiki](https://github.com/iosbilario/observatorio-taxas/wiki)
+  resume ferramentas, dados, licenças e como citar.
 - **Segurança:** veja [`SECURITY.md`](SECURITY.md).
 
 ## Como citar e reutilizar
