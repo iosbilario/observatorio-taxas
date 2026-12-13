@@ -126,6 +126,18 @@ body.tema-radar {
    (docs/nav.js) essa linha fica recolhida atrás do botão "Menu".
    O mesmo valor está em docs/nav.js (matchMedia).
    ------------------------------------------------------------------------- */
+/* Desktop: o conteúdo do cabeçalho (marca, 6 links, GitHub, tema) somava
+   mais que os 1096px úteis do contêiner de 1160px, e o último link
+   encostava no botão do GitHub em qualquer largura acima do breakpoint,
+   sobrepondo com fontes mais largas. Espaçamentos e tracking menores
+   só nesta faixa devolvem folga sem mudar o desenho. */
+@media (min-width: 1240px) {
+  .nav-caixa { gap: .75rem; }
+  .nav-marca { letter-spacing: .11em; }
+  .nav-itens { gap: clamp(.65rem, .9vw, .95rem); }
+  .nav-itens a { letter-spacing: .03em; }
+}
+
 .nav-menu { display: none; }
 
 @media (max-width: 1239px) {

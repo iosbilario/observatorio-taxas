@@ -30,6 +30,16 @@ class LarguraUnica(unittest.TestCase):
         self.assertIn("overflow-x:hidden", TEMA)
 
 
+class CabecalhoDesktop(unittest.TestCase):
+    def test_folga_acima_do_breakpoint(self):
+        # Acima de 1239px o conteúdo do cabeçalho somava mais que o
+        # contêiner e o último link encostava no botão do GitHub.
+        # As regras compactas de desktop devolvem a folga.
+        self.assertIn("@media (min-width: 1240px)", NAV)
+        self.assertIn(".nav-caixa { gap: .75rem; }", NAV)
+        self.assertIn(".nav-itens { gap: clamp(.65rem, .9vw, .95rem); }", NAV)
+
+
 class Tabelas(unittest.TestCase):
     def test_tabela_larga_rola_no_continer(self):
         self.assertIn(".rolagem table{min-width:720px}", TEMA)
