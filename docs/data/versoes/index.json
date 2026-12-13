@@ -4,7 +4,7 @@
    "codigo": 432,
    "nome": "Taxa Selic (meta)",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 37
+   "versoes": 38
   },
   {
    "codigo": 1178,
@@ -52,6 +52,12 @@
    "codigo": 256,
    "nome": "TJLP",
    "primeira": "2026-11-13T13:34:20-03:00",
+   "versoes": 2
+  },
+  {
+   "codigo": 29543,
+   "nome": "Taxa Legal",
+   "primeira": "2026-12-12T16:49:39-03:00",
    "versoes": 2
   },
   {
@@ -119,6 +125,12 @@
    "nome": "Taxa de desemprego",
    "primeira": "2026-06-15T15:06:04-03:00",
    "versoes": 8
+  },
+  {
+   "codigo": 1619,
+   "nome": "Salário mínimo",
+   "primeira": "2026-12-12T16:49:39-03:00",
+   "versoes": 2
   },
   {
    "codigo": 20539,
