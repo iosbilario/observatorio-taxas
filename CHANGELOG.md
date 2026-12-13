@@ -1571,3 +1571,9 @@
     ↳ IBC-Br - índice (proxy do PIB): caiu de 109,4334 para 109,2148.
 [2026-12-11 22:38:58 +0000] Reservas internacionais - conceito caixa (US$ milhões): 359397 -> 356843
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 359397 para 356843.
+[2026-12-13 07:11:56 +0000] Taxa Legal - mensal (%): 0 -> 0.198293
+    ↳ Taxa Legal - mensal (%): subiu de 0 para 0,1983.
+[2026-12-13 07:11:56 +0000] Taxa Legal - mensal (%): 0.198293 -> 0.450641
+    ↳ Taxa Legal - mensal (%): subiu de 0,1983 para 0,4506.
+[2026-12-13 07:11:56 +0000] Taxa Legal - mensal (%): 0.450641 -> 0.706607
+    ↳ Taxa Legal - mensal (%): subiu de 0,4506 para 0,7066.

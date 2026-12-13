@@ -1,10 +1,10 @@
 [
   {
     "codigo": 432,
-    "data_referencia": "11/12/2026",
+    "data_referencia": "13/12/2026",
     "grupo": "Juros",
     "nome": "Meta Selic (% a.a.)",
-    "pontos": 4363,
+    "pontos": 4365,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.75"
   },
@@ -79,6 +79,15 @@
     "pontos": 144,
     "ultima_mudanca": "01/10/2026",
     "valor_atual": "9.29"
+  },
+  {
+    "codigo": 29543,
+    "data_referencia": "01/12/2026",
+    "grupo": "Juros",
+    "nome": "Taxa Legal - mensal (%)",
+    "pontos": 13,
+    "ultima_mudanca": "01/12/2026",
+    "valor_atual": "0.747751"
   },
   {
     "codigo": 433,
@@ -180,6 +189,15 @@
     "valor_atual": "5.1"
   },
   {
+    "codigo": 1619,
+    "data_referencia": "01/12/2026",
+    "grupo": "Atividade & Emprego",
+    "nome": "Salário mínimo nacional (R$)",
+    "pontos": 144,
+    "ultima_mudanca": "01/05/2026",
+    "valor_atual": "1621.00"
+  },
+  {
     "codigo": 20539,
     "data_referencia": "01/10/2026",
     "grupo": "Crédito",
@@ -223,23 +241,5 @@
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
     "valor_atual": "69.70"
-  },
-  {
-    "codigo": 29543,
-    "data_referencia": "01/12/2026",
-    "grupo": "Juros",
-    "nome": "Taxa Legal - mensal (%)",
-    "pontos": 10,
-    "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.747751"
-  },
-  {
-    "codigo": 1619,
-    "data_referencia": "01/12/2026",
-    "grupo": "Atividade & Emprego",
-    "nome": "Salário mínimo nacional (R$)",
-    "pontos": 144,
-    "ultima_mudanca": "01/01/2026",
-    "valor_atual": "1621"
   }
 ]
