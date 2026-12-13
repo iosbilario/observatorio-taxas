@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "31acb1451200b278",
+  "hash": "8259fbcfb2a37d91",
   "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -179,6 +179,10 @@
   "hash": "60a492b09131e5f2",
   "lastmod": "2026-12-11"
  },
+ "https://observatoriodetaxas.tec.br/copom/": {
+  "hash": "8293d9b61aa76d0e",
+  "lastmod": "2026-12-13"
+ },
  "https://observatoriodetaxas.tec.br/correcao-monetaria-com-multa-e-juros/": {
   "hash": "f02af44bdfc206b0",
   "lastmod": "2026-12-13"
@@ -244,8 +248,8 @@
   "lastmod": "2026-12-11"
  },
  "https://observatoriodetaxas.tec.br/em-quanto-tempo-o-dinheiro-dobra/": {
-  "hash": "495895e09f82e71b",
-  "lastmod": "2026-12-12"
+  "hash": "bf94b58622d6c292",
+  "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/en/": {
   "hash": "039d126cec6b503f",
@@ -1236,8 +1240,8 @@
   "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/juro-real-hoje/": {
-  "hash": "01648a9850d3a72a",
-  "lastmod": "2026-12-12"
+  "hash": "2ee3653d4098ef14",
+  "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
   "hash": "609863a6ac63296c",
@@ -1251,13 +1255,33 @@
   "hash": "0cd084d6c4e09636",
   "lastmod": "2026-12-13"
  },
+ "https://observatoriodetaxas.tec.br/qual-a-selic-hoje/": {
+  "hash": "b14e1790d4b7da3e",
+  "lastmod": "2026-12-13"
+ },
+ "https://observatoriodetaxas.tec.br/qual-o-ipca-acumulado/": {
+  "hash": "3e254941d7281100",
+  "lastmod": "2026-12-13"
+ },
+ "https://observatoriodetaxas.tec.br/qual-o-salario-minimo-hoje/": {
+  "hash": "d14631f056b759fd",
+  "lastmod": "2026-12-13"
+ },
  "https://observatoriodetaxas.tec.br/quanto-rende-a-poupanca/": {
-  "hash": "ad7962d3ae1d8fba",
+  "hash": "e78bae34125bd2d7",
   "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/quanto-rende-o-cdi/": {
-  "hash": "c5d68b354da70f92",
-  "lastmod": "2026-12-12"
+  "hash": "1f84b83c9ac6d297",
+  "lastmod": "2026-12-13"
+ },
+ "https://observatoriodetaxas.tec.br/quanto-rende-o-tesouro-selic/": {
+  "hash": "dc7460d012d9f6e1",
+  "lastmod": "2026-12-13"
+ },
+ "https://observatoriodetaxas.tec.br/quanto-vale-o-dolar-hoje/": {
+  "hash": "6ac7cda133fe3012",
+  "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/reajuste/": {
   "hash": "cbd056c8c48c665f",
