@@ -1,0 +1,75 @@
+<!--
+  English footer, counterpart of partials/rodape.html. Replicated into every
+  docs/en/ page by scripts/sync_nav.py. Links point to English core pages
+  where they exist; sections not yet translated link to the Portuguese page
+  and say so.
+-->
+<div class="rodape-site">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="rodape-nome" href="{{P}}en/index.html">Observatório de Taxas</a>
+      <p>The numbers change. The history stays.</p>
+      <p>Brazilian economic indicators with versioned history and verifiable calculations.</p>
+      <div class="rodape-redes">
+        <a class="rodape-rede" href="https://www.linkedin.com/company/observatorio-de-taxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas on LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="rodape-rede" href="https://www.instagram.com/observatoriodetaxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas on Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="rodape-coluna" aria-labelledby="rodape-produto">
+      <h2 id="rodape-produto">Product</h2>
+      <ul>
+        <li><a href="{{P}}en/index.html">Dashboard</a></li>
+        <li><a href="{{P}}en/indicadores/">Indicators</a></li>
+        <li><a href="{{P}}en/focus/">Focus survey</a></li>
+        <li><a href="{{P}}en/tesouro-direto/">Tesouro Direto bonds</a></li>
+        <li><a href="{{P}}guias/">Guides (in Portuguese)</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ferramentas">
+      <h2 id="rodape-ferramentas">Tools</h2>
+      <ul>
+        <li><a href="{{P}}en/comparador/">Selic, CDI and IPCA comparator</a></li>
+        <li><a href="{{P}}en/simulador-cdi/">CDI simulator</a></li>
+        <li><a href="{{P}}en/reajuste/">Contract adjustment</a></li>
+        <li><a href="{{P}}en/correcao/">Monetary correction</a></li>
+        <li><a href="{{P}}en/dados/">Data in CSV</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-docs">
+      <h2 id="rodape-docs">Documentation</h2>
+      <ul>
+        <li><a href="{{P}}en/dados/">Open data</a></li>
+        <li><a href="{{P}}feed.xml">RSS</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas">Source code on GitHub</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24151062">How to cite (DOI)</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Data licenses</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ias">
+      <h2 id="rodape-ias">For AI assistants</h2>
+      <ul>
+        <li><a href="{{P}}en/mcp/">MCP server</a></li>
+        <li><a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">ChatGPT plugin</a></li>
+        <li><a href="{{P}}llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/tree/main/servidor_mcp">Server code</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-projeto">
+      <h2 id="rodape-projeto">Project</h2>
+      <ul>
+        <li><a href="{{P}}index.html">Portuguese version</a></li>
+        <li><a href="{{P}}sobre/">About and contact (in Portuguese)</a></li>
+        <li><a href="{{P}}privacidade/">Privacy (in Portuguese)</a></li>
+        <li><a href="{{P}}termos/">Terms of use (in Portuguese)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Built by LBP Tecnologia. Informational content, not financial advice.</p>
+    <p>© {{ANO}} Observatório de Taxas · MIT code · Data via the central bank's SGS</p>
+  </div>
+</div>

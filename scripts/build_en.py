@@ -1,0 +1,710 @@
+#!/usr/bin/env python3
+"""build_en.py — Núcleo em inglês do site, sob docs/en/.
+
+Gera as páginas EN do núcleo (home, indicadores e as 27 séries, calculadoras
+principais, MCP, dados abertos, Focus e Tesouro Direto) a partir dos mesmos
+arquivos de dados e do mesmo catálogo das páginas PT. Nenhuma conta é
+duplicada: valores vêm de data/*.json e das funções compartilhadas; aqui
+mora só a apresentação em inglês (textos, formatos de número e data).
+
+O cabeçalho e o rodapé EN são replicados por sync_nav.py a partir de
+partials/nav-en.html e partials/rodape-en.html, como no PT. Este script é
+chamado por render_index.py antes de reconstruir o sitemap, para as URLs EN
+entrarem nele na mesma passada do pipeline.
+
+    python scripts/build_en.py
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from build_correcao import CSS  # noqa: E402
+from build_indicadores import PAGINAS  # noqa: E402
+from servidor_mcp import catalogo as cat  # noqa: E402
+
+DATA = ROOT / "data"
+DOCS = ROOT / "docs"
+EN = DOCS / "en"
+BASE = "https://observatoriodetaxas.tec.br"
+
+MESES_EN = ["January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"]
+
+# Nome e descrição em inglês de cada série. O resto (produtor, unidade,
+# licença, slug) vem do catálogo e de PAGINAS, as mesmas fontes do PT.
+SERIES_EN: dict[int, dict] = {
+    432: dict(name="Selic target rate", desc="Brazil's benchmark policy interest rate target, set by the central bank's Copom committee."),
+    1178: dict(name="Effective Selic rate (annualized)", desc="Average overnight rate on repurchase operations backed by federal government securities, annualized on a 252-business-day basis and tracking the Selic target."),
+    4390: dict(name="Selic accumulated in the month", desc="Effective Selic rate compounded over each calendar month."),
+    226: dict(name="TR reference rate", desc="Reference rate calculated by the central bank from federal government security yields, with each daily value applying to the one-month period starting on that date."),
+    25: dict(name="Savings yield (deposits through May 3, 2012)", desc="Yield on savings deposits made through May 3, 2012 under the old rule of 0.5% a month plus TR, for the one-month period starting on the reference date."),
+    195: dict(name="Savings yield (deposits from May 4, 2012)", desc="Yield on savings deposits made from May 4, 2012 under the current rule linked to the Selic target plus TR, for the one-month period starting on the reference date."),
+    4389: dict(name="CDI rate (annualized)", desc="Average overnight interbank deposit rate (DI) calculated by B3 and annualized on a 252-business-day basis, the main benchmark for Brazilian fixed income."),
+    4391: dict(name="CDI accumulated in the month", desc="DI rate compounded over each calendar month, showing what an investment earning 100% of the CDI returned that month."),
+    256: dict(name="TJLP long-term interest rate", desc="Long-term interest rate set by the National Monetary Council (CMN) and published by the central bank, still applied to older BNDES loan contracts."),
+    433: dict(name="IPCA inflation (monthly)", desc="Brazil's official consumer inflation index, measured by IBGE for households earning 1 to 40 minimum wages."),
+    13522: dict(name="IPCA inflation (12 months)", desc="Change in the IPCA consumer price index over the previous 12 months, the figure compared against the inflation target."),
+    188: dict(name="INPC inflation (monthly)", desc="Consumer inflation index measured by IBGE for lower-income households earning 1 to 5 minimum wages."),
+    189: dict(name="IGP-M inflation (monthly)", desc="Broad price index from FGV IBRE combining producer, consumer and construction prices, traditionally used to adjust rent contracts."),
+    190: dict(name="IGP-DI inflation (monthly)", desc="Broad price index from FGV IBRE with the same composition as the IGP-M, but using prices collected over the full reference month."),
+    7478: dict(name="IPCA-15 inflation preview (monthly)", desc="Early preview of official IPCA inflation, using prices collected from the middle of the previous month to the middle of the reference month."),
+    1: dict(name="US dollar (USD/BRL, sell)", desc="Official PTAX selling rate for the US dollar in reais, published by the central bank each business day."),
+    10813: dict(name="US dollar (USD/BRL, buy)", desc="Official PTAX buying rate for the US dollar in reais, published by the central bank each business day."),
+    21619: dict(name="Euro (EUR/BRL, sell)", desc="Official selling rate for the euro in reais, published by the central bank each business day."),
+    24363: dict(name="IBC-Br economic activity index", desc="Monthly index tracking Brazilian economic activity, often read as a preview of GDP, in its not seasonally adjusted version."),
+    24369: dict(name="Unemployment rate", desc="Share of the labor force that is unemployed, measured by IBGE in the PNAD Contínua survey over moving quarters."),
+    20539: dict(name="Total credit balance", desc="Outstanding balance at month-end of all credit operations in the Brazilian financial system, for households and businesses, with free and earmarked funds."),
+    20714: dict(name="Average credit interest rate", desc="Volume-weighted average interest rate on new credit operations contracted in the month across the financial system."),
+    21082: dict(name="Credit delinquency rate", desc="Share of the financial system's credit portfolio with at least one installment more than 90 days overdue."),
+    13621: dict(name="International reserves (cash concept)", desc="Stock of Brazil's international reserves under the cash concept, managed by the central bank."),
+    4513: dict(name="Public-sector net debt", desc="Consolidated net debt of the public sector, covering federal, state and municipal governments, the central bank and state-owned companies, as a share of GDP."),
+    29543: dict(name="Legal interest rate (monthly)", desc="Statutory default interest rate for civil obligations when no other rate applies, equal to the Selic minus the previous month's IPCA-15, floored at zero."),
+    1619: dict(name="National minimum wage", desc="Monthly national minimum wage in force, set by federal decree and distributed by the central bank through the SGS."),
+}
+
+PRODUTOR_EN = {
+    "Banco Central do Brasil": "Central Bank of Brazil",
+    "Instituto Brasileiro de Geografia e Estatística": "IBGE (Brazilian Institute of Geography and Statistics)",
+    "IBGE": "IBGE (Brazilian Institute of Geography and Statistics)",
+    "FGV IBRE": "FGV IBRE",
+    "B3 S.A. — Brasil, Bolsa, Balcão": "B3 (Brazilian stock exchange)",
+    "Instituto Brasileiro de Economia da Fundação Getulio Vargas": "FGV IBRE",
+}
+
+UNIDADE_EN = {
+    "% a.a.": "% per year", "% no mês": "% in the month", "% em 12 meses": "% in 12 months",
+    "% no período": "% in the period", "R$ por US$": "BRL per USD", "R$ por €": "BRL per EUR",
+    "número-índice": "index number", "% da força de trabalho": "% of the labor force",
+    "R$ milhões": "BRL millions", "US$ milhões": "USD millions", "% do PIB": "% of GDP",
+    "% da carteira": "% of the portfolio", "R$ por mês": "BRL per month",
+}
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def fmt(valor: float, casas: int = 2) -> str:
+    """Número em formato inglês: 1,234.56."""
+    return f"{valor:,.{casas}f}"
+
+
+def data_en(d: str) -> str:
+    """dd/mm/aaaa -> December 11, 2026."""
+    dt = datetime.strptime(d, "%d/%m/%Y")
+    return f"{MESES_EN[dt.month - 1]} {dt.day}, {dt.year}"
+
+
+def mes_ano_en(d: str) -> str:
+    dt = datetime.strptime(d, "%d/%m/%Y")
+    return f"{MESES_EN[dt.month - 1]} {dt.year}"
+
+
+def atual(codigo: int) -> dict:
+    return json.loads((DATA / f"{codigo}.json").read_text(encoding="utf-8"))
+
+
+def historico(codigo: int) -> list[dict]:
+    p = DATA / f"{codigo}_history.json"
+    if not p.exists():
+        return []
+    pts = json.loads(p.read_text(encoding="utf-8"))
+    pts.sort(key=lambda x: datetime.strptime(x["data"], "%d/%m/%Y"))
+    return pts
+
+
+def valor_fmt(codigo: int, valor: float) -> str:
+    pagina = PAGINAS[codigo]
+    casas = pagina.get("casas", 2)
+    pre = pagina.get("pref", "")
+    suf = pagina.get("suf", "")
+    suf_en = {"% a.a.": "% per year", "%": "%", " milhões": " million"}.get(suf, suf)
+    if pre == "R$ ":
+        return "BRL " + fmt(valor, casas) + suf_en
+    if pre == "US$ ":
+        return "USD " + fmt(valor, casas) + suf_en
+    return fmt(valor, casas) + (f" {suf_en}" if suf_en and not suf_en.startswith("%") else suf_en)
+
+
+def produtor_en(codigo: int) -> str:
+    produtor = cat.SERIES[codigo]["produtor"]
+    nome = produtor["nome"] if isinstance(produtor, dict) else produtor
+    return PRODUTOR_EN.get(nome, nome)
+
+
+CSP = ("default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; "
+       "img-src 'self' data: https://observatoriotaxas.goatcounter.com; "
+       "style-src 'self' 'unsafe-inline'; font-src 'self'; "
+       "script-src 'self' https://gc.zgo.at; "
+       "connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'")
+
+
+def pagina(rel: str, titulo: str, descricao: str, corpo: str, ld: dict | None = None,
+           extra_head: str = "") -> str:
+    """Esqueleto de página EN. rel é o caminho sob en/ ('' = home EN)."""
+    profundidade = 1 + rel.count("/") if rel else 1
+    prefixo = "../" * profundidade
+    url = f"{BASE}/en/{rel}"
+    ld_html = ""
+    if ld is not None:
+        ld_html = ('<script type="application/ld+json">'
+                   + json.dumps(ld, ensure_ascii=False) + "</script>\n")
+    return f"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="{CSP}"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(descricao)}"/>
+<meta name="robots" content="index, follow, max-snippet:-1"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="{url}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="{esc(titulo)}"/>
+<meta property="og:description" content="{esc(descricao)}"/>
+<meta property="og:url" content="{url}"/>
+<meta property="og:image" content="{BASE}/og-image.png"/>
+{ld_html}{extra_head}<style>{CSS}</style>
+<link rel="stylesheet" href="{prefixo}nav.css" />
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<!-- nav:start -->
+<!-- nav:end -->
+<main class="wrap" id="conteudo">
+{corpo}
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</main>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+"""
+
+
+def escreve(rel: str, conteudo: str) -> None:
+    destino = EN / rel / "index.html" if rel else EN / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(conteudo, encoding="utf-8")
+
+
+def dataset_ld(codigo: int, url: str) -> dict:
+    meta = cat.SERIES[codigo]
+    lic = cat.licenca(codigo)
+    hist = historico(codigo)
+    ld = {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "@id": url + "#dataset",
+        "name": f"{SERIES_EN[codigo]['name']} — historical series (SGS {codigo})",
+        "description": (SERIES_EN[codigo]["desc"]
+                        + f" SGS series {codigo} from the Central Bank of Brazil, "
+                          "collected and versioned by Observatório de Taxas since 2015."),
+        "url": url, "inLanguage": "en",
+        "creator": {"@type": "Organization", "name": produtor_en(codigo)},
+        "provider": {"@type": "Organization", "name": "Central Bank of Brazil"},
+        "license": lic["licenca_url"],
+        "spatialCoverage": "Brazil",
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "application/json",
+             "contentUrl": f"{BASE}/data/{codigo}_history.json"},
+            {"@type": "DataDownload", "encodingFormat": "text/csv",
+             "contentUrl": f"{BASE}/data/{codigo}_history.csv"},
+        ],
+    }
+    if hist:
+        ld["temporalCoverage"] = (
+            f"{datetime.strptime(hist[0]['data'], '%d/%m/%Y').date().isoformat()}/..")
+    return ld
+
+
+def linha_serie(codigo: int) -> str:
+    a = atual(codigo)
+    slug = PAGINAS[codigo]["slug"]
+    return (f'<tr><td><a href="{slug}/">{esc(SERIES_EN[codigo]["name"])}</a></td>'
+            f'<td>{esc(valor_fmt(codigo, float(a["valor"])))}</td>'
+            f'<td>{esc(data_en(a["data"]))}</td>'
+            f'<td>SGS {codigo}</td></tr>')
+
+
+def pagina_indicador(codigo: int) -> None:
+    slug = PAGINAS[codigo]["slug"]
+    rel = f"indicadores/{slug}/"
+    a = atual(codigo)
+    valor = float(a["valor"])
+    nome = SERIES_EN[codigo]["name"]
+    desc = SERIES_EN[codigo]["desc"]
+    unidade = UNIDADE_EN.get(cat.SERIES[codigo]["unidade"], cat.SERIES[codigo]["unidade"])
+    lic = cat.licenca(codigo)
+    licenca_txt = ("ODbL 1.0" if lic["licenca"].startswith("ODbL")
+                   else "Producer's terms, not relicensed")
+    hist = historico(codigo)
+    recentes = hist[-13:][::-1]
+    linhas = "".join(
+        f'<tr><td>{esc(data_en(p["data"]))}</td>'
+        f'<td>{esc(valor_fmt(codigo, float(p["valor"])))}</td></tr>'
+        for p in recentes)
+    titulo = f"{nome} today: {valor_fmt(codigo, valor)} ({data_en(a['data'])})"
+    descricao = (f"{nome}: {valor_fmt(codigo, valor)} as of {data_en(a['data'])}, "
+                 f"according to {produtor_en(codigo)} (SGS series {codigo}). "
+                 "What it measures, history since 2015 and open data in JSON and CSV.")
+    if len(titulo) > 70:
+        titulo = f"{nome}: {valor_fmt(codigo, valor)}"
+    if len(titulo) > 70:
+        titulo = nome
+    corpo = f"""
+<p class="crumb"><a href="../../index.html">Dashboard</a> / <a href="../">Indicators</a> / {esc(nome)}</p>
+<h1>{esc(nome)}</h1>
+<p class="lead">{esc(desc)}</p>
+<section class="card" aria-label="Latest value">
+<p class="big">{esc(valor_fmt(codigo, valor))}</p>
+<p>Reference date: <b>{esc(data_en(a['data']))}</b> · Producer: {esc(produtor_en(codigo))} ·
+Source: SGS series {codigo} from the Central Bank of Brazil.</p>
+<p class="mut">Collected every 6 hours and versioned in Git since 2015. Every change is an auditable commit.</p>
+</section>
+<section class="card">
+<h2>Recent observations</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Reference date</th><th>Value ({esc(unidade)})</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+</section>
+<section class="card">
+<h2>Technical sheet</h2>
+<table><tbody>
+<tr><td>Producer</td><td>{esc(produtor_en(codigo))}</td></tr>
+<tr><td>Source series</td><td>SGS {codigo} (Central Bank of Brazil)</td></tr>
+<tr><td>Unit</td><td>{esc(unidade)}</td></tr>
+<tr><td>License</td><td><a href="{esc(lic['licenca_url'])}">{esc(licenca_txt)}</a></td></tr>
+<tr><td>Open data</td><td><a href="{BASE}/data/{codigo}_history.json">JSON</a> ·
+<a href="{BASE}/data/{codigo}_history.csv">CSV</a></td></tr>
+</tbody></table>
+</section>
+<p class="mut">Portuguese version with chart and full history:
+<a href="{BASE}/indicadores/{slug}/">observatoriodetaxas.tec.br/indicadores/{slug}/</a></p>
+"""
+    escreve(rel, pagina(rel, titulo, descricao, corpo, dataset_ld(codigo, f"{BASE}/en/{rel}")))
+
+
+def pagina_indice_indicadores() -> None:
+    rel = "indicadores/"
+    linhas = "".join(linha_serie(c) for c in SERIES_EN)
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Indicators</p>
+<h1>Brazilian economic indicators</h1>
+<p class="lead">Official series from the Central Bank of Brazil, IBGE, FGV IBRE and B3,
+each with its source, reference date and history since 2015.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Indicator</th><th>Latest value</th><th>Reference date</th><th>Source</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+</section>
+"""
+    escreve(rel, pagina(rel, "Brazilian economic indicators | Observatório de Taxas",
+                        "Selic, IPCA, CDI, USD/BRL and 23 more official Brazilian series with source, reference date and history since 2015.",
+                        corpo))
+
+
+def pagina_home() -> None:
+    destaques = [432, 13522, 433, 1, 4389, 24369]
+    linhas = "".join(linha_serie(c).replace('href="', 'href="indicadores/') for c in destaques)
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    coletado = meta.get("gerado_em_fmt", "")
+    corpo = f"""
+<h1>Brazil's indicators, today.</h1>
+<p class="lead">Selic, IPCA, the dollar and 24 more official series straight from the
+Central Bank of Brazil, with the source of every number and history since 2015.
+Free, no sign-up, open code.</p>
+<section class="card">
+<h2>Today's numbers</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Indicator</th><th>Latest value</th><th>Reference date</th><th>Source</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">All 27 series: <a href="indicadores/">indicators index</a>.
+Data collected every 6 hours; each change becomes an auditable Git commit.</p>
+</section>
+<section class="card">
+<h2>Tools</h2>
+<p><a class="pill" href="reajuste/">Contract adjustment</a>
+<a class="pill" href="correcao/">Monetary correction</a>
+<a class="pill" href="comparador/">Selic, CDI and IPCA comparator</a>
+<a class="pill" href="simulador-cdi/">CDI simulator</a>
+<a class="pill" href="focus/">Focus survey</a>
+<a class="pill" href="tesouro-direto/">Tesouro Direto bonds</a>
+<a class="pill" href="dados/">Open data</a>
+<a class="pill" href="mcp/">MCP server</a></p>
+<p class="mut">Guides, the time machine and embeds are still in Portuguese:
+<a href="{BASE}/">see the full site</a>.</p>
+</section>
+"""
+    ld = {
+        "@context": "https://schema.org", "@type": "WebSite",
+        "@id": f"{BASE}/en/#website", "url": f"{BASE}/en/",
+        "name": "Observatório de Taxas", "inLanguage": "en",
+        "description": "Official Brazilian economic indicators with source and history since 2015.",
+        "publisher": {"@type": "Organization", "name": "LBP Tecnologia",
+                      "sameAs": ["https://www.instagram.com/observatoriodetaxas/",
+                                 "https://www.linkedin.com/company/observatorio-de-taxas/",
+                                 "https://github.com/iosbilario/observatorio-taxas"]},
+    }
+    escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
+                       "Selic, IPCA, USD/BRL, CDI and 23 more official Brazilian series, with the source of every number and history since 2015. Free and open.",
+                       corpo, ld))
+
+
+def pagina_dados() -> None:
+    rel = "dados/"
+    linhas = ""
+    for codigo in SERIES_EN:
+        a = atual(codigo)
+        lic = cat.licenca(codigo)
+        licenca_txt = "ODbL 1.0" if lic["licenca"].startswith("ODbL") else "Producer's terms"
+        linhas += (f'<tr><td><a href="../indicadores/{PAGINAS[codigo]["slug"]}/">'
+                   f'{esc(SERIES_EN[codigo]["name"])}</a></td>'
+                   f'<td>SGS {codigo}</td><td>{esc(produtor_en(codigo))}</td>'
+                   f'<td>{esc(data_en(a["data"]))}</td><td>{esc(licenca_txt)}</td>'
+                   f'<td><a href="{BASE}/data/{codigo}_history.csv">CSV</a> · '
+                   f'<a href="{BASE}/data/{codigo}_history.json">JSON</a></td></tr>')
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Open data</p>
+<h1>Open data</h1>
+<p class="lead">Every series as CSV and JSON, with producer, license and latest
+reference date. History since 2015, collected every 6 hours from the Central
+Bank of Brazil's SGS and versioned in Git.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Series</th><th>Code</th><th>Producer</th><th>Latest data</th><th>License</th><th>Download</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">Central Bank series are ODbL 1.0. IBGE, FGV IBRE and B3 series keep
+their producers' terms and are not relicensed. Full terms in
+<a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">LICENSE-DADOS.md</a>.</p>
+</section>
+"""
+    escreve(rel, pagina(rel, "Open data: Brazilian series in CSV and JSON | Observatório de Taxas",
+                        "Download Selic, IPCA, CDI, USD/BRL and 23 more official Brazilian series in CSV and JSON, with producer, license and history since 2015.",
+                        corpo))
+
+
+FOCUS_EN = {
+    "Câmbio": ("USD/BRL exchange rate (year-end)", "BRL per USD"),
+    "Dívida líquida do setor público": ("Public-sector net debt", "% of GDP"),
+    "IGP-M": ("IGP-M inflation", "%"),
+    "IPCA": ("IPCA inflation", "%"),
+    "PIB Total": ("GDP growth", "%"),
+    "Selic": ("Selic target (year-end)", "% per year"),
+    "Taxa de desocupação": ("Unemployment rate", "%"),
+}
+
+
+def pagina_focus() -> None:
+    rel = "focus/"
+    dados = json.loads((DATA / "focus.json").read_text(encoding="utf-8"))
+    estatistica = dados["data_estatistica"]
+    dt = datetime.strptime(estatistica, "%Y-%m-%d")
+    linhas = ""
+    for indicador, (nome, unidade) in FOCUS_EN.items():
+        regs = {r["DataReferencia"]: r for r in dados["registros"]
+                if r["Indicador"] == indicador}
+        if not regs:
+            continue
+        anos = sorted(regs)[:4]
+        celulas = "".join(f'<td>{fmt(float(regs[a]["Mediana"]), 2)}</td>' for a in anos)
+        linhas += (f'<tr><td>{esc(nome)} <span class="mut">({esc(unidade)})</span></td>'
+                   f'{celulas}</tr>')
+    anos_cab = sorted({r["DataReferencia"] for r in dados["registros"]})[:4]
+    cab = "".join(f"<th>{a}</th>" for a in anos_cab)
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Focus survey</p>
+<h1>Focus survey: market expectations</h1>
+<p class="lead">Median projections from the Central Bank of Brazil's Focus survey,
+statistic of {MESES_EN[dt.month - 1]} {dt.day}, {dt.year}. Institutions surveyed
+by the central bank project IPCA, Selic, GDP and the dollar for this year and the next three.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Indicator (median)</th>{cab}</tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">Source: Central Bank of Brazil, Olinda API, Expectativas service.
+Projections are market expectations, not official forecasts or investment advice.</p>
+</section>
+"""
+    escreve(rel, pagina(rel, "Focus survey: Brazil market expectations | Observatório de Taxas",
+                        "Median Focus survey projections for IPCA, Selic, GDP and USD/BRL, straight from the Central Bank of Brazil.",
+                        corpo))
+
+
+def pagina_tesouro() -> None:
+    rel = "tesouro-direto/"
+    dados = json.loads((DATA / "tesouro.json").read_text(encoding="utf-8"))
+    linhas = ""
+    for t in dados["titulos"]:
+        linhas += (f'<tr><td>{esc(t["titulo"])}</td><td>{esc(data_en(t["vencimento"]))}</td>'
+                   f'<td>{fmt(float(t["taxa_compra"]), 2)}%</td>'
+                   f'<td>{fmt(float(t["taxa_venda"]), 2)}%</td>'
+                   f'<td>BRL {fmt(float(t["pu_compra"]), 2)}</td>'
+                   f'<td>BRL {fmt(float(t["pu_venda"]), 2)}</td></tr>')
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Tesouro Direto</p>
+<h1>Tesouro Direto bonds</h1>
+<p class="lead">Rates and prices of the {len(dados['titulos'])} federal bonds sold to
+individuals through Tesouro Direto, base date {esc(data_en(dados['data_base']))},
+from the official Tesouro Transparente file.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Bond</th><th>Maturity</th><th>Buy rate</th><th>Sell rate</th><th>Buy price</th><th>Sell price</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">Source: National Treasury, Tesouro Transparente (ODbL 1.0).
+Rates and prices change every business day. This page is information, not investment advice.</p>
+</section>
+"""
+    escreve(rel, pagina(rel, "Tesouro Direto bond rates and prices | Observatório de Taxas",
+                        "Rates and prices of Tesouro Selic, Tesouro IPCA+ and Tesouro Prefixado bonds, from the official Tesouro Transparente file.",
+                        corpo))
+
+
+def pagina_mcp() -> None:
+    rel = "mcp/"
+    corpo = """
+<p class="crumb"><a href="../index.html">Dashboard</a> / MCP server</p>
+<h1>MCP server for ChatGPT and Claude</h1>
+<p class="lead">Observatório de Taxas runs a public, free, read-only MCP
+(Model Context Protocol) server. Assistants such as ChatGPT and Claude can use it
+to look up Brazilian indicators, read historical series and run adjustment
+calculations with the same formula as the website.</p>
+<section class="card">
+<h2>Address and status</h2>
+<p>Status: <b>available</b>. Server address:</p>
+<p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
+<p>Transport: Streamable HTTP, no login and no access key.</p>
+<p>Data is the same the website publishes, collected from the Central Bank of
+Brazil's SGS every 6 hours. It is not real-time data.</p>
+<p>Registry: listed in the <a href="https://registry.modelcontextprotocol.io/">official
+MCP registry</a> as <code>io.github.iosbilario/observatorio-de-taxas</code>, verified by
+<a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas">mcptry</a>
+and by <a href="https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas">Glama</a>,
+which test the endpoint independently. Both listings were claimed by the maintainer.</p>
+</section>
+<section class="card">
+<h2>How to connect</h2>
+<h3>ChatGPT</h3>
+<p>Install the <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">official
+plugin</a> from the ChatGPT directory, then type <b>@</b> in a conversation and
+choose Observatório de Taxas. Or add it manually as a custom MCP server with the
+address above and no authentication.</p>
+<h3>Claude</h3>
+<p>Open <a href="https://claude.ai/customize/connectors">Customize, then Connectors</a>,
+add a custom connector named Observatório de Taxas with the address above, and
+enable it in the conversation's tool menu.</p>
+<p>Both services warn that custom connectors are not verified by them. This server
+only reads public data.</p>
+</section>
+<section class="card">
+<h2>Tools</h2>
+<ul>
+<li><b>get_latest_indicator</b>: latest published value of an indicator, with unit, reference date, collection date, producer, SGS code and links.</li>
+<li><b>get_indicator_history</b>: series between two dates, up to 500 points per call, with pagination.</li>
+<li><b>calculate_adjustment</b>: adjusts an amount by a monthly index between two months, with formula and calculation breakdown.</li>
+<li><b>compare_indicators</b>: compares two indicators, aligning point by point only series of the same nature, unit and frequency.</li>
+</ul>
+</section>
+"""
+    escreve(rel, pagina(rel, "MCP server for Brazilian indicators | Observatório de Taxas",
+                        "Public read-only MCP server with Selic, IPCA, USD/BRL and Focus data for ChatGPT and Claude. No login, no key.",
+                        corpo))
+
+
+def acumulado_12m(codigo: int, meses: int = 12) -> tuple[float, str, str]:
+    """Composição dos últimos N meses da série mensal, mesma conta do site."""
+    hist = historico(codigo)[-meses:]
+    fator = 1.0
+    for p in hist:
+        fator *= 1 + float(p["valor"]) / 100
+    return (fator - 1) * 100, hist[0]["data"], hist[-1]["data"]
+
+
+def pagina_correcao() -> None:
+    from build_correcao import INDICES, calc_js
+    rel = "correcao/"
+    series = {}
+    for chave, info in INDICES.items():
+        hist = historico(info["codigo"])
+        series[chave] = {"nome": info["nome"], "pts": [
+            {"label": mes_ano_en(p["data"]), "v": float(p["valor"])} for p in hist]}
+    js = calc_js(json.dumps(series, ensure_ascii=False), "ipca", "../../", lang="en")
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Monetary correction</p>
+<h1>Monetary correction calculator</h1>
+<p class="lead">Adjust any amount between two months by an official Brazilian
+inflation index, with the correction factor and accumulated percentage shown.
+Data from IBGE and FGV IBRE via the Central Bank of Brazil's SGS.</p>
+<section class="card">
+<h2>Calculate the adjustment</h2>
+<form id="calc-form">
+<label for="indice">Index</label><select id="indice"><option value="ipca">IPCA</option><option value="igpm">IGP-M</option><option value="inpc">INPC</option><option value="igpdi">IGP-DI</option></select>
+<label for="valor">Amount to adjust (BRL)</label>
+<input id="valor" type="text" inputmode="decimal" placeholder="1,000.00"/>
+<div class="grid">
+<div><label for="de">From month</label><select id="de"></select></div>
+<div><label for="ate">To month</label><select id="ate"></select></div>
+</div>
+<button type="submit">Adjust amount</button>
+</form>
+<p class="res" id="res" aria-live="polite"></p>
+<p class="mut">The adjustment compounds the monthly variation of each month after
+the initial one through the final month, the same rule as the Portuguese calculator.</p>
+</section>
+<section class="card faq">
+<h2>Questions and answers</h2>
+<h3>What is monetary correction?</h3>
+<p>Updating an amount over time by a price index such as IPCA or IGP-M, preserving
+purchasing power between the original date and today.</p>
+<h3>Which index should I use?</h3>
+<p>The one named in the contract, the law or the applicable decision. As a rule of
+thumb: IPCA for general updating, IGP-M in rent contracts, INPC for wage-linked
+amounts and IGP-DI in public and supply contracts.</p>
+</section>
+{js}
+"""
+    escreve(rel, pagina(rel, "Monetary correction calculator: IPCA, IGP-M, INPC, IGP-DI",
+                        "Adjust an amount between two months by IPCA, IGP-M, INPC or IGP-DI, with factor and accumulated percentage from official IBGE and FGV data.",
+                        corpo))
+
+
+def pagina_reajuste() -> None:
+    rel = "reajuste/"
+    linhas = ""
+    for codigo, nome in [(433, "IPCA"), (189, "IGP-M"), (188, "INPC"), (190, "IGP-DI")]:
+        ac, de, ate = acumulado_12m(codigo)
+        linhas += (f'<tr><td>{nome}</td><td>{fmt(ac, 2)}%</td>'
+                   f'<td>{esc(mes_ano_en(de))} to {esc(mes_ano_en(ate))}</td>'
+                   f'<td>BRL {fmt(2000 * (1 + ac / 100), 2)}</td></tr>')
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Contract adjustment</p>
+<h1>Contract adjustment in Brazil</h1>
+<p class="lead">Brazilian contracts, rent above all, are usually adjusted once a year
+by an inflation index. The table shows the accumulated 12-month variation of the
+main indexes and what it does to a BRL 2,000.00 monthly payment.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Index</th><th>Accumulated 12 months</th><th>Period</th><th>BRL 2,000.00 becomes</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">Compounded from the monthly series published by IBGE (IPCA, INPC) and
+FGV IBRE (IGP-M, IGP-DI), via the Central Bank of Brazil's SGS. For any other amount
+or period, use the <a href="../correcao/">monetary correction calculator</a>.</p>
+</section>
+<section class="card">
+<h2>Other calculators</h2>
+<p><a class="pill" href="../correcao/">Monetary correction</a>
+<a class="pill" href="../comparador/">Selic, CDI and IPCA comparator</a>
+<a class="pill" href="../simulador-cdi/">CDI simulator</a></p>
+</section>
+"""
+    escreve(rel, pagina(rel, "Contract adjustment in Brazil: IPCA, IGP-M, INPC, IGP-DI",
+                        "Accumulated 12-month IPCA, IGP-M, INPC and IGP-DI for annual contract adjustment in Brazil, with a worked example.",
+                        corpo))
+
+
+def pagina_comparador() -> None:
+    rel = "comparador/"
+    linhas = ""
+    for meses in (12, 24, 60):
+        celulas = ""
+        for codigo in (4390, 4391, 433):
+            ac, de, ate = acumulado_12m(codigo, meses)
+            celulas += f"<td>{fmt(ac, 2)}%</td>"
+        linhas += f"<tr><td>Last {meses} months</td>{celulas}</tr>"
+    ac_cdi, de, ate = acumulado_12m(4391)
+    ac_ipca, _, _ = acumulado_12m(433)
+    real = ((1 + ac_cdi / 100) / (1 + ac_ipca / 100) - 1) * 100
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / Comparator</p>
+<h1>Selic, CDI and IPCA compared</h1>
+<p class="lead">Accumulated returns of the Selic and the CDI against IPCA inflation,
+compounded month by month from the official series, through {esc(mes_ano_en(ate))}.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Period</th><th>Selic</th><th>CDI</th><th>IPCA</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p>Over the last 12 months the CDI returned {fmt(ac_cdi, 2)}% against
+{fmt(ac_ipca, 2)}% of IPCA inflation, a real gain of {fmt(real, 2)}% before taxes and fees.</p>
+<p class="mut">Selic accumulated in the month (SGS 4390, Central Bank of Brazil),
+CDI accumulated in the month (SGS 4391, B3) and IPCA monthly variation (SGS 433, IBGE).
+The interactive comparator with custom periods is in Portuguese:
+<a href="{BASE}/comparador/">observatoriodetaxas.tec.br/comparador/</a></p>
+</section>
+"""
+    escreve(rel, pagina(rel, "Selic, CDI and IPCA compared | Observatório de Taxas",
+                        "Accumulated Selic and CDI returns against IPCA inflation over 12, 24 and 60 months, from official Brazilian series.",
+                        corpo))
+
+
+def pagina_simulador() -> None:
+    rel = "simulador-cdi/"
+    ac, de, ate = acumulado_12m(4391)
+    linhas = ""
+    for pct in (80, 90, 100, 110):
+        # Aproximação declarada: percentual do CDI aplicado ao acumulado do período.
+        ganho = 10000 * ac / 100 * pct / 100
+        linhas += (f"<tr><td>{pct}% of CDI</td><td>BRL {fmt(ganho, 2)}</td>"
+                   f"<td>BRL {fmt(10000 + ganho, 2)}</td></tr>")
+    corpo = f"""
+<p class="crumb"><a href="../index.html">Dashboard</a> / CDI simulator</p>
+<h1>CDI simulator</h1>
+<p class="lead">What BRL 10,000.00 would have earned over the last 12 months
+({esc(mes_ano_en(de))} to {esc(mes_ano_en(ate))}) at different percentages of the CDI,
+which accumulated {fmt(ac, 2)}% in the period.</p>
+<section class="card">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Rate</th><th>Earnings</th><th>Final amount</th></tr></thead>
+<tbody>{linhas}</tbody>
+</table></div>
+<p class="mut">Before income tax and fees, applying the percentage to the accumulated
+CDI of the period (SGS 4391, B3 via the Central Bank of Brazil). The interactive
+simulator with custom amounts and dates is in Portuguese:
+<a href="{BASE}/simulador-cdi/">observatoriodetaxas.tec.br/simulador-cdi/</a></p>
+</section>
+"""
+    escreve(rel, pagina(rel, "CDI simulator | Observatório de Taxas",
+                        "What an investment earning a percentage of the CDI returned over the last 12 months in Brazil, before taxes and fees.",
+                        corpo))
+
+
+def main() -> None:
+    pagina_home()
+    pagina_indice_indicadores()
+    for codigo in SERIES_EN:
+        pagina_indicador(codigo)
+    pagina_correcao()
+    pagina_reajuste()
+    pagina_comparador()
+    pagina_simulador()
+    pagina_mcp()
+    pagina_dados()
+    pagina_focus()
+    pagina_tesouro()
+    total = len(list(EN.rglob("index.html")))
+    print(f"núcleo EN: {total} páginas em docs/en/.")
+
+
+if __name__ == "__main__":
+    main()

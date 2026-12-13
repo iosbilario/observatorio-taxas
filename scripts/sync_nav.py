@@ -41,6 +41,21 @@ RAIZ = Path(__file__).resolve().parent.parent
 DOCS = RAIZ / "docs"
 PARTIAL = RAIZ / "partials" / "nav.html"
 PARTIAL_RODAPE = RAIZ / "partials" / "rodape.html"
+PARTIAL_EN = RAIZ / "partials" / "nav-en.html"
+PARTIAL_RODAPE_EN = RAIZ / "partials" / "rodape-en.html"
+BASE_URL = "https://observatoriodetaxas.tec.br"
+
+import sys as _sys
+_sys.path.insert(0, str(RAIZ / "scripts"))
+from nucleo_en import caminhos_nucleo, par_en, par_pt  # noqa: E402
+
+
+def _slugs_series() -> list[str]:
+    texto = (RAIZ / "scripts" / "build_indicadores.py").read_text(encoding="utf-8")
+    return re.findall(r'slug="([a-z0-9-]+)"', texto)
+
+
+NUCLEO = set(caminhos_nucleo(_slugs_series()))
 
 INICIO = "<!-- nav:start -->"
 FIM = "<!-- nav:end -->"
@@ -62,6 +77,21 @@ IGNORADAS = {
 
 def chave_ativa(rel: str) -> str | None:
     """Qual item do menu representa esta página. None = nenhum."""
+    if rel.startswith("en/"):
+        resto = rel[3:]
+        if resto in ("", "index.html"):
+            return "painel"
+        if resto.startswith("indicadores/"):
+            return "indicadores"
+        if resto.startswith(("reajuste/", "correcao/", "comparador/", "simulador-cdi/")):
+            return "calculadoras"
+        if resto.startswith("focus/"):
+            return "focus"
+        if resto.startswith("dados/"):
+            return "dados"
+        if resto.startswith("mcp/"):
+            return "mcp"
+        return None
     if rel == "index.html":
         return "painel"
     if rel == "rebobinar.html":
@@ -88,8 +118,8 @@ def corpo_do_partial(caminho: Path = PARTIAL) -> str:
     return sem_comentario.strip()
 
 
-def bloco(corpo: str, prefixo: str, ativo: str | None) -> str:
-    html = corpo.replace("{{P}}", prefixo)
+def bloco(corpo: str, prefixo: str, ativo: str | None, lang_href: str = "") -> str:
+    html = corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
     if ativo:
         alvo = f'data-nav="{ativo}"'
         if alvo not in html:
@@ -287,6 +317,50 @@ def versiona_arquivos(html: str) -> str:
     return html
 
 
+HREFLANG_INICIO = "<!-- hreflang:start -->"
+HREFLANG_FIM = "<!-- hreflang:end -->"
+
+
+def garante_hreflang(html: str, rel: str) -> str:
+    """hreflang recíproco nas páginas do núcleo bilíngue; fora dele, nada."""
+    if rel.startswith("en/"):
+        pt = par_pt(rel)
+        caminho_pt = pt[: -len("index.html")] if pt.endswith("index.html") else pt
+        caminho_en = "en/" + caminho_pt
+    else:
+        en = par_en(rel, NUCLEO)
+        if en is None:
+            return html
+        caminho_pt = rel[: -len("index.html")] if rel.endswith("index.html") else rel
+        if caminho_pt == "index.html":
+            caminho_pt = ""
+        caminho_en = en
+    bloco_h = (
+        f"{HREFLANG_INICIO}\n"
+        f'  <link rel="alternate" hreflang="pt-BR" href="{BASE_URL}/{caminho_pt}" />\n'
+        f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/{caminho_en}" />\n'
+        f'  <link rel="alternate" hreflang="x-default" href="{BASE_URL}/{caminho_pt}" />\n'
+        f"  {HREFLANG_FIM}"
+    )
+    if HREFLANG_INICIO in html:
+        return re.sub(re.escape(HREFLANG_INICIO) + r".*?" + re.escape(HREFLANG_FIM),
+                      lambda _: bloco_h, html, count=1, flags=re.S)
+    canonica = re.search(r'[ \t]*<link rel="canonical"[^>]*>\n?', html)
+    if canonica:
+        return html[:canonica.end()] + "  " + bloco_h + "\n" + html[canonica.end():]
+    if "</head>" not in html:
+        raise SystemExit(f"{rel} sem </head>")
+    return html.replace("</head>", "  " + bloco_h + "\n</head>", 1)
+
+
+def lang_href(rel: str, prefixo: str) -> str:
+    """Destino do seletor de idioma: página equivalente ou home do idioma."""
+    if rel.startswith("en/"):
+        return prefixo + par_pt(rel)
+    en = par_en(rel, NUCLEO)
+    return prefixo + (en if en else "en/index.html")
+
+
 def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | None = None) -> bool:
     rel = caminho.relative_to(DOCS).as_posix()
     original = caminho.read_text(encoding="utf-8")
@@ -300,8 +374,9 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_tema_site(html, rel, prefixo)
     html = garante_icones(html, prefixo)
     html = versiona_arquivos(html)
+    html = garante_hreflang(html, rel)
 
-    novo_bloco = bloco(corpo, prefixo, chave_ativa(rel))
+    novo_bloco = bloco(corpo, prefixo, chave_ativa(rel), lang_href(rel, prefixo))
     html = re.sub(
         re.escape(INICIO) + r".*?" + re.escape(FIM),
         lambda _: novo_bloco,          # lambda: o bloco tem \1, \g e afins
@@ -331,6 +406,12 @@ def main() -> None:
     conferir = "--conferir" in sys.argv
     corpo = corpo_do_partial()
     rodape = corpo_do_partial(PARTIAL_RODAPE)
+    corpo_en = corpo_do_partial(PARTIAL_EN)
+    rodape_en = corpo_do_partial(PARTIAL_RODAPE_EN)
+
+    def partials_de(caminho: Path):
+        rel = caminho.relative_to(DOCS).as_posix()
+        return (corpo_en, rodape_en) if rel.startswith("en/") else (corpo, rodape)
     ano = date.today().year
 
     alvos, puladas = [], []
@@ -345,7 +426,8 @@ def main() -> None:
         pendentes = []
         for caminho in alvos:
             antes = caminho.read_text(encoding="utf-8")
-            if sincroniza(caminho, corpo, rodape, ano):
+            c, r = partials_de(caminho)
+            if sincroniza(caminho, c, r, ano):
                 caminho.write_text(antes, encoding="utf-8")
                 pendentes.append(caminho.relative_to(DOCS).as_posix())
         if pendentes:
@@ -356,7 +438,7 @@ def main() -> None:
         print(f"nav em dia nas {len(alvos)} páginas.")
         return
 
-    mudadas = sum(sincroniza(caminho, corpo, rodape, ano) for caminho in alvos)
+    mudadas = sum(sincroniza(caminho, *partials_de(caminho), ano) for caminho in alvos)
     sem_item = sum(1 for c in alvos
                    if chave_ativa(c.relative_to(DOCS).as_posix()) is None)
 
