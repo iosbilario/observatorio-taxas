@@ -244,6 +244,10 @@ h2.grupo{margin-top:1.6rem}
 .tabela-rolagem table{min-width:560px}
 .tabela-rolagem caption{caption-side:bottom;text-align:left;padding-top:.5rem}
 span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:1px 8px;margin-left:.4rem;white-space:nowrap}
+.proximos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.proximos li{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
+.proximos a{font-weight:600}
+.proximos p{margin:.3rem 0 0;font-size:.92rem}
 """
 
 CSP = ("default-src 'self'; base-uri 'self'; object-src 'none'; "
@@ -559,6 +563,101 @@ def bloco_mudancas(codigo: int, n: int = 5) -> str:
             f'<p class="mut">Das coletas mais recentes guardadas pelo site. <a href="{BASE_URL}/mudancas/">O que mudou '
             'em cada coleta</a>.</p></section>')
 
+# "O que fazer com este número": próximo passo de quem chega pelo buscador
+# numa página de indicador, sem depender do menu. Mapa série -> (rótulo,
+# caminho, o que a pessoa resolve lá). Série sem ferramenta natural aponta
+# para o que existe de honesto, sem link forçado.
+PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
+    432: [("Qual a Selic hoje", "/qual-a-selic-hoje/", "Meta e Selic efetiva lado a lado, com a última decisão."),
+          ("Copom", "/copom/", "Próxima reunião, decisão anterior e expectativa do Focus."),
+          ("Quanto rende o Tesouro Selic", "/quanto-rende-o-tesouro-selic/", "A conta com taxa, imposto e custódia."),
+          ("Guia da Selic", "/guias/selic/", "O que a taxa básica move na economia.")],
+    1178: [("Quanto rende o Tesouro Selic", "/quanto-rende-o-tesouro-selic/", "O título rende esta taxa, mais o ágio ou deságio."),
+           ("Qual a Selic hoje", "/qual-a-selic-hoje/", "Meta e efetiva, e por que as duas diferem."),
+           ("Comparar Selic, CDI e IPCA", "/comparador/", "As três taxas no mesmo período, com a conta.")],
+    4390: [("Correção com multa e juros", "/correcao-monetaria-com-multa-e-juros/", "A Selic acumulada entra na conta de atraso."),
+           ("Qual a Selic hoje", "/qual-a-selic-hoje/", "A meta vigente e a última decisão do Copom."),
+           ("Comparar Selic, CDI e IPCA", "/comparador/", "Rendimento acumulado no período que você escolher.")],
+    226: [("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "A TR compõe o rendimento da poupança."),
+          ("Rendimento da poupança", "/indicadores/poupanca/", "A taxa do mês, com histórico e fonte.")],
+    25: [("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "A regra atual, para comparar com a antiga."),
+         ("Rendimento da poupança", "/indicadores/poupanca/", "Depósitos a partir de 04/05/2012.")],
+    195: [("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "Quanto rendem R$ 1.000, R$ 10.000 e R$ 100.000."),
+          ("Em quanto tempo o dinheiro dobra", "/em-quanto-tempo-o-dinheiro-dobra/", "Conta exata e regra de 72."),
+          ("Comparar Selic, CDI e IPCA", "/comparador/", "A poupança contra as outras taxas.")],
+    4389: [("Simular rendimento do CDI", "/simulador-cdi/", "Seu valor, percentual e prazo, já com o IR."),
+           ("Quanto rende o CDI", "/quanto-rende-o-cdi/", "100% do CDI em valores e prazos."),
+           ("Comparar Selic, CDI e IPCA", "/comparador/", "Quem rendeu mais no período.")],
+    4391: [("Simular rendimento do CDI", "/simulador-cdi/", "Seu valor, percentual e prazo, já com o IR."),
+           ("Quanto rende o CDI", "/quanto-rende-o-cdi/", "100% do CDI em valores e prazos."),
+           ("Comparar Selic, CDI e IPCA", "/comparador/", "Quem rendeu mais no período.")],
+    256: [("Qual a Selic hoje", "/qual-a-selic-hoje/", "A taxa básica, para comparar com a TJLP."),
+          ("Boletim Focus", "/focus/", "O que o mercado espera de Selic, IPCA e dólar.")],
+    433: [("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "Mês, ano e 12 meses, com a tabela."),
+          ("Reajuste de contrato", "/reajuste/", "Quanto um contrato sobe pelo IPCA ou pelo IGP-M."),
+          ("Correção monetária", "/correcao/", "Um valor antigo trazido para hoje pelo índice."),
+          ("IPCA por região", "/indicadores/ipca-por-regiao/", "A inflação de cada área de coleta do IBGE.")],
+    13522: [("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "Mês, ano e 12 meses, com a tabela."),
+            ("Juro real hoje", "/juro-real-hoje/", "Selic e CDI descontados desta inflação."),
+            ("Reajuste de contrato", "/reajuste/", "Quanto um contrato sobe pelo IPCA ou pelo IGP-M.")],
+    188: [("Reajuste de contrato", "/reajuste/", "IPCA e IGP-M lado a lado no seu mês de aniversário."),
+          ("Correção pelo INPC", "/correcao/inpc/", "Um valor antigo corrigido pelo INPC."),
+          ("IPCA, IGP-M, INPC ou IGP-DI", "/guias/ipca-igpm-inpc-igpdi/", "Qual índice serve para cada contrato.")],
+    189: [("Reajuste de contrato", "/reajuste/", "O IGP-M contra o IPCA no seu mês de aniversário."),
+          ("Correção pelo IGP-M", "/correcao/igpm/", "Um valor antigo corrigido pelo IGP-M."),
+          ("Guia do reajuste de aluguel", "/guias/reajuste-de-aluguel/", "Como a conta do reajuste funciona.")],
+    190: [("Correção pelo IGP-DI", "/correcao/igpdi/", "Um valor antigo corrigido pelo IGP-DI."),
+          ("IPCA, IGP-M, INPC ou IGP-DI", "/guias/ipca-igpm-inpc-igpdi/", "Qual índice serve para cada contrato.")],
+    7478: [("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "O IPCA fechado, mês, ano e 12 meses."),
+           ("Calendário de divulgações", "/calendario/", "Quando sai o próximo IPCA e o próximo IPCA-15.")],
+    1: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "PTAX de compra e venda e a conversão."),
+        ("Guia do dólar PTAX", "/guias/dolar-ptax/", "Como a taxa oficial é calculada."),
+        ("Quanto valia o dólar em 2015", "/quanto-valia-o-dolar-em-2015/", "O ano inteiro, com mínimo, máximo e fechamento."),
+        ("Boletim Focus", "/focus/", "O que o mercado espera do dólar.")],
+    10813: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "PTAX de compra e venda e a conversão."),
+            ("Guia do dólar PTAX", "/guias/dolar-ptax/", "Como a taxa oficial é calculada.")],
+    21619: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "A outra moeda da PTAX, com conversão."),
+            ("Boletim Focus", "/focus/", "O que o mercado espera do câmbio.")],
+    24363: [("Boletim Focus", "/focus/", "A projeção do mercado para o PIB."),
+            ("Taxa de desemprego", "/indicadores/desemprego/", "O outro lado da atividade, o mercado de trabalho."),
+            ("Calendário de divulgações", "/calendario/", "Quando sai o próximo IBC-Br.")],
+    24369: [("Boletim Focus", "/focus/", "A projeção do mercado para a desocupação."),
+            ("IBC-Br, a prévia do PIB", "/indicadores/ibc-br/", "A atividade econômica mês a mês."),
+            ("Calendário de divulgações", "/calendario/", "Quando sai a próxima PNAD Contínua.")],
+    20539: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida."),
+            ("Juros médios do crédito", "/indicadores/juros-do-credito/", "Quanto custa tomar crédito, em média."),
+            ("Inadimplência do crédito", "/indicadores/inadimplencia/", "A parcela da carteira em atraso.")],
+    20714: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A conta de rolar uma dívida a esta taxa média."),
+            ("Inadimplência do crédito", "/indicadores/inadimplencia/", "A parcela da carteira em atraso há mais de 90 dias."),
+            ("Saldo do crédito", "/indicadores/saldo-de-credito/", "O tamanho da carteira de crédito do país.")],
+    21082: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida."),
+            ("Juros médios do crédito", "/indicadores/juros-do-credito/", "Quanto custa tomar crédito, em média."),
+            ("Saldo do crédito", "/indicadores/saldo-de-credito/", "O tamanho da carteira de crédito do país.")],
+    13621: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "A PTAX oficial de compra e venda."),
+            ("Boletim Focus", "/focus/", "O que o mercado espera do dólar e das contas externas.")],
+    4513: [("Tesouro Direto", "/tesouro-direto/", "Taxas e preços dos títulos que financiam a dívida."),
+           ("Boletim Focus", "/focus/", "A projeção do mercado para a dívida líquida."),
+           ("Copom", "/copom/", "A decisão de juros que pesa no custo da dívida.")],
+    29543: [("Correção com multa e juros", "/correcao-monetaria-com-multa-e-juros/", "Onde a Taxa Legal entra na conta de atraso."),
+            ("Correção monetária", "/correcao/", "Um valor antigo trazido para hoje pelo índice."),
+            ("Qual a Selic hoje", "/qual-a-selic-hoje/", "A Selic é a base de onde a Taxa Legal parte.")],
+    1619: [("Qual o salário mínimo hoje", "/qual-o-salario-minimo-hoje/", "Valor vigente, por dia e por hora, e a tabela histórica."),
+           ("Quanto era o salário mínimo em 2015", "/quanto-era-o-salario-minimo-em-2015/", "O ano inteiro e a comparação com hoje."),
+           ("Correção monetária", "/correcao/", "Um valor antigo trazido para hoje pelo índice.")],
+}
+
+
+def bloco_proximos(codigo: int) -> str:
+    itens = PROXIMOS.get(codigo) or []
+    if not itens:
+        return ""
+    lis = "".join(
+        f'<li><a href="{BASE_URL}{caminho}">{e(rotulo)}</a><p>{e(desc)}</p></li>'
+        for rotulo, caminho, desc in itens)
+    return ('<section class="card proximos" aria-labelledby="prox-t">'
+            '<h2 id="prox-t">O que fazer com este número</h2>'
+            f'<ul>{lis}</ul></section>\n')
+
 
 def nota_revisao(codigo: int) -> str:
     """'Revisado em' ao lado do número: a revisão mais recente registrada
@@ -689,7 +788,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 {nota_revisao(codigo)}</section>
 {nota_parcial}<div class="kpis">{kpi_html}</div>
 {convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}
-{bloco_proximo_evento(codigo)}
+{bloco_proximos(codigo)}{bloco_proximo_evento(codigo)}
 {bloco_leitura(codigo, pts)}
 {bloco_regiao_grupo(codigo)}
 {bloco_mudancas(codigo)}

@@ -552,7 +552,12 @@ def rebuild_sitemap() -> int:
     # divulgadas enquanto o coletor não estiver no ar.
     urls = [f"{BASE_URL}/", f"{BASE_URL}/rebobinar.html",
             f"{BASE_URL}/var.html", f"{BASE_URL}/retransmissora.html",
-            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
+            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/quanto-custa-o-credito/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
+    # Portas históricas do Rebobinar: uma página por ano e série.
+    for padrao in ("quanto-era-a-selic-em-*", "quanto-valia-o-dolar-em-*",
+                   "qual-foi-o-ipca-em-*", "quanto-era-o-salario-minimo-em-*"):
+        for idx in sorted(docs.glob(padrao + "/index.html")):
+            urls.append(f"{BASE_URL}/{idx.parent.name}/")
     for sub in ("reajuste", "correcao", "indicadores", "guias"):
         for idx in sorted((docs / sub).glob("*/index.html")):
             urls.append(f"{BASE_URL}/{sub}/{idx.parent.name}/")
