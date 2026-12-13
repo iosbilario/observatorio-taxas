@@ -21,6 +21,7 @@ import fetch_github  # noqa: E402
 import sync_nav  # noqa: E402
 
 COLUNAS = ("Produto", "Documentação", "Para IAs", "Projeto")
+COLUNAS_EN = ("Product", "Documentation", "For AI assistants", "Project")
 
 
 def paginas():
@@ -38,7 +39,8 @@ class TestRodape(unittest.TestCase):
             footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
             self.assertIn(sync_nav.RODAPE_INICIO, footer, rel)
             self.assertIn(sync_nav.RODAPE_FIM, footer, rel)
-            for coluna in COLUNAS:
+            colunas = COLUNAS_EN if rel.startswith("en/") else COLUNAS
+            for coluna in colunas:
                 self.assertIn(f">{coluna}</h2>", footer, f"{rel}: {coluna}")
             total += 1
         self.assertGreater(total, 500)

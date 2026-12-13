@@ -260,18 +260,18 @@ function calc(){
   // 1.000.000,00, 1000000 e 1000.50 são lidos certo; texto sobrando é recusado.
   var v=ObsDemo.parseValor(document.getElementById('valor').value);
   var res=document.getElementById('res');
-  if(v===null){res.textContent='Informe um valor entre R$ 0,01 e '+ObsDemo.brl(ObsDemo.VALOR_MAX)+', como 1.000,00 ou 1000.';return;}
-  if(i1<=i0){res.textContent='O mês final deve ser posterior ao inicial.';return;}
+  if(v===null){res.textContent=__TXT_VALOR__+ObsDemo.brl(ObsDemo.VALOR_MAX)+__TXT_VALOR2__;return;}
+  if(i1<=i0){res.textContent=__TXT_MES__;return;}
   var fator=1.0;
   for(var k=i0+1;k<=i1;k++){fator*=1+pts[k].v/100;}
   // Mesma regra de docs/demonstrativo.js: fator com 10 casas e a conta feita
   // com o fator exibido, em centavos inteiros, meio centavo para cima.
   var fInt=BigInt(Math.round(fator*1e10)), esc=BigInt(1e10);
   var novo=Number((BigInt(Math.round(v*100))*fInt+esc/BigInt(2))/esc)/100, ac=(fator-1)*100;
-  var f6=(Number(fInt)/1e10).toLocaleString('pt-BR',{minimumFractionDigits:10,maximumFractionDigits:10});
-  res.innerHTML='Valor corrigido: <b>R$ '+novo.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
-    +'<br><span class="mut">'+SERIES[key].nome+' acumulado no período: '+ac.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
-    +' · fator '+f6+' · de '+pts[i0].label+' a '+pts[i1].label+'</span>';
+  var f6=(Number(fInt)/1e10).toLocaleString(__LOCALE__,{minimumFractionDigits:10,maximumFractionDigits:10});
+  res.innerHTML=__TXT_RESULTADO__+novo.toLocaleString(__LOCALE__,{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
+    +'<br><span class="mut">'+SERIES[key].nome+__TXT_ACUMULADO__+ac.toLocaleString(__LOCALE__,{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
+    +__TXT_FATOR__+f6+__TXT_DE__+pts[i0].label+__TXT_ATE__+pts[i1].label+'</span>';
 }
 document.addEventListener('DOMContentLoaded',function(){
   fillMeses();
@@ -281,6 +281,39 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 """
+
+
+CALC_TXT = {
+    "pt": dict(locale="pt-BR", valor="Informe um valor entre R$ 0,01 e ",
+               valor2=", como 1.000,00 ou 1000.",
+               mes="O mês final deve ser posterior ao inicial.",
+               resultado="Valor corrigido: <b>R$ ",
+               acumulado=" acumulado no período: ",
+               fator=" · fator ", de=" · de ", ate=" a "),
+    "en": dict(locale="en-US", valor="Enter an amount between BRL 0.01 and ",
+               valor2=", such as 1,000.00 or 1000.",
+               mes="The final month must be after the initial month.",
+               resultado="Adjusted amount: <b>BRL ",
+               acumulado=" accumulated over the period: ",
+               fator=" · factor ", de=" · from ", ate=" to "),
+}
+
+
+def calc_js(series_json: str, default_key: str, prefixo: str, lang: str = "pt") -> str:
+    """JS da calculadora de correção, mesmo código nos dois idiomas."""
+    t = CALC_TXT[lang]
+    return (CALC_JS.replace("__SERIES_JSON__", series_json)
+            .replace("__DEFAULT_KEY__", json.dumps(default_key))
+            .replace("__PREFIXO__", prefixo)
+            .replace("__LOCALE__", json.dumps(t["locale"]))
+            .replace("__TXT_VALOR2__", json.dumps(t["valor2"]))
+            .replace("__TXT_VALOR__", json.dumps(t["valor"]))
+            .replace("__TXT_MES__", json.dumps(t["mes"]))
+            .replace("__TXT_RESULTADO__", json.dumps(t["resultado"]))
+            .replace("__TXT_ACUMULADO__", json.dumps(t["acumulado"]))
+            .replace("__TXT_FATOR__", json.dumps(t["fator"]))
+            .replace("__TXT_DE__", json.dumps(t["de"]))
+            .replace("__TXT_ATE__", json.dumps(t["ate"])))
 
 
 def calc_card(default_key: str, com_seletor: bool) -> str:
@@ -348,10 +381,8 @@ def build_index_page(key: str, info: dict, pts: list[dict]) -> tuple[str, str]:
     faq = faq_ld(url, title, crumb_ld, perguntas)
     slug_reaj = f"{key}-{MESES[pts[last]['dt'].month - 1]}-{pts[last]['dt'].year}"
 
-    js = (CALC_JS
-          .replace("__PREFIXO__", "../../")
-          .replace("__SERIES_JSON__", json.dumps({key: {"nome": nome, "pts": serie_js(pts)}}, ensure_ascii=False))
-          .replace("__DEFAULT_KEY__", json.dumps(key)))
+    js = calc_js(json.dumps({key: {"nome": nome, "pts": serie_js(pts)}}, ensure_ascii=False),
+                 key, "../../")
 
     outros = "".join(
         f'<a class="pill" href="{BASE_URL}/correcao/{k}/">{i["nome"]}</a>'
@@ -399,12 +430,10 @@ def build_hub(series_all: dict) -> str:
                 "Gratuito e sem cadastro.")
         h1 = "Correção monetária entre datas"
 
-    js = (CALC_JS
-          .replace("__PREFIXO__", "../")
-          .replace("__SERIES_JSON__", json.dumps(
+    js = calc_js(json.dumps(
               {k: {"nome": s["nome"], "pts": s["pts"]} for k, s in series_all.items()},
-              ensure_ascii=False))
-          .replace("__DEFAULT_KEY__", json.dumps(next(iter(INDICES)))))
+              ensure_ascii=False),
+              next(iter(INDICES)), "../")
 
     cards = "".join(
         f'<a class="pill" href="{BASE_URL}/correcao/{k}/">{i["nome"]}</a>' for k, i in INDICES.items()

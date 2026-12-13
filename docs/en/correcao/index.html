@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-nNwhdACyP7Rqo3lBlvhXxr8wVby/kXmym8COiu1TlA0='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Monetary correction calculator: IPCA, IGP-M, INPC, IGP-DI</title>
+<meta name="description" content="Adjust an amount between two months by IPCA, IGP-M, INPC or IGP-DI, with factor and accumulated percentage from official IBGE and FGV data."/>
+<meta name="robots" content="index, follow, max-snippet:-1"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/en/correcao/"/>
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="pt-BR" href="https://observatoriodetaxas.tec.br/correcao/" />
+  <link rel="alternate" hreflang="en" href="https://observatoriodetaxas.tec.br/en/correcao/" />
+  <link rel="alternate" hreflang="x-default" href="https://observatoriodetaxas.tec.br/correcao/" />
+  <!-- hreflang:end -->
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Monetary correction calculator: IPCA, IGP-M, INPC, IGP-DI"/>
+<meta property="og:description" content="Adjust an amount between two months by IPCA, IGP-M, INPC or IGP-DI, with factor and accumulated percentage from official IBGE and FGV data."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/en/correcao/"/>
+<meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibmplexmono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+/* Foco visível e consistente (WCAG 2.4.7) + link "pular para o conteúdo" */
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none;border-bottom:0}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.crumb{font-family:"IBM Plex Mono",monospace;color:var(--papel-45);font-size:.78rem;letter-spacing:.02em;border-bottom:0}
+.crumb a{color:var(--papel-70);border-bottom:0}.crumb a:hover{color:var(--papel)}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.08;letter-spacing:-.015em;margin:.5em 0 .35em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.1rem 1.2rem 1.3rem;margin:1rem 0}
+.big{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5vw,2.7rem);color:var(--carimbo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}.big.neg{color:var(--queda)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--linha)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--papel-45);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+tfoot th{color:var(--papel);border-bottom:0;padding-top:12px}
+input,select{background:var(--campo);border:1px solid var(--linha);border-radius:8px;color:var(--papel);padding:.6rem .7rem;font:inherit;font-size:1rem;width:100%}
+input:focus-visible,select:focus-visible{outline:2px solid var(--carimbo);outline-offset:1px}
+label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
+button:hover{filter:brightness(1.06)}
+button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.mut{color:var(--papel-45);font-size:.84rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
+a.pill{border-bottom:1px solid var(--linha)}a.pill:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent);color:var(--papel)}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.faq h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+.faq p{margin:0 0 .4rem;color:var(--papel-70)}
+</style>
+<link rel="stylesheet" href="../../nav.css?v=fc6f9f9db0" />
+  <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
+  <link rel="stylesheet" href="../../tema.css?v=36324d6552" />
+  <script src="../../tema.js?v=02cb43da0a"></script>
+  <script src="../../estrelas.js?v=b002890fba" defer></script>
+  <script src="../../nav.js?v=4e1f9f9dc1" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<!-- nav:start -->
+<!-- Header replicado de partials/nav.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<header class="nav-site">
+  <div class="nav-caixa">
+    <a class="nav-marca" href="../../en/index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observatório de Taxas</a>
+    <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
+    <nav class="nav-itens" id="nav-principal" aria-label="Main navigation">
+      <a href="../../en/index.html" data-nav="painel">Dashboard</a>
+      <a href="../../en/indicadores/" data-nav="indicadores">Indicators</a>
+      <a href="../../en/reajuste/index.html" data-nav="calculadoras" aria-current="page">Calculators</a>
+      <a href="../../en/focus/" data-nav="focus">Focus survey</a>
+      <a href="../../en/dados/" data-nav="dados">Open data</a>
+      <a href="../../en/mcp/" data-nav="mcp">MCP</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Source code on GitHub">
+      <svg class="nav-github-logo" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="nav-github-rotulo"><span aria-hidden="true">☆</span> Star</span>
+      <span class="nav-github-total" data-estrelas hidden></span>
+    </a>
+    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><a href="../../correcao/index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a><span class="nav-idioma-atual" aria-current="true">EN</span></span>
+    <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<!-- nav:end -->
+<main class="wrap" id="conteudo">
+
+<p class="crumb"><a href="../index.html">Dashboard</a> / Monetary correction</p>
+<h1>Monetary correction calculator</h1>
+<p class="lead">Adjust any amount between two months by an official Brazilian
+inflation index, with the correction factor and accumulated percentage shown.
+Data from IBGE and FGV IBRE via the Central Bank of Brazil's SGS.</p>
+<section class="card">
+<h2>Calculate the adjustment</h2>
+<form id="calc-form">
+<label for="indice">Index</label><select id="indice"><option value="ipca">IPCA</option><option value="igpm">IGP-M</option><option value="inpc">INPC</option><option value="igpdi">IGP-DI</option></select>
+<label for="valor">Amount to adjust (BRL)</label>
+<input id="valor" type="text" inputmode="decimal" placeholder="1,000.00"/>
+<div class="grid">
+<div><label for="de">From month</label><select id="de"></select></div>
+<div><label for="ate">To month</label><select id="ate"></select></div>
+</div>
+<button type="submit">Adjust amount</button>
+</form>
+<p class="res" id="res" aria-live="polite"></p>
+<p class="mut">The adjustment compounds the monthly variation of each month after
+the initial one through the final month, the same rule as the Portuguese calculator.</p>
+</section>
+<section class="card faq">
+<h2>Questions and answers</h2>
+<h3>What is monetary correction?</h3>
+<p>Updating an amount over time by a price index such as IPCA or IGP-M, preserving
+purchasing power between the original date and today.</p>
+<h3>Which index should I use?</h3>
+<p>The one named in the contract, the law or the applicable decision. As a rule of
+thumb: IPCA for general updating, IGP-M in rent contracts, INPC for wage-linked
+amounts and IGP-DI in public and supply contracts.</p>
+</section>
+
+<script src="../../demonstrativo.js?v=843502151e"></script>
+<script>
+const SERIES = {"ipca": {"nome": "IPCA", "pts": [{"label": "January 2015", "v": 1.24}, {"label": "February 2015", "v": 1.22}, {"label": "March 2015", "v": 1.32}, {"label": "April 2015", "v": 0.71}, {"label": "May 2015", "v": 0.74}, {"label": "June 2015", "v": 0.79}, {"label": "July 2015", "v": 0.62}, {"label": "August 2015", "v": 0.22}, {"label": "September 2015", "v": 0.54}, {"label": "October 2015", "v": 0.82}, {"label": "November 2015", "v": 1.01}, {"label": "December 2015", "v": 0.96}, {"label": "January 2016", "v": 1.27}, {"label": "February 2016", "v": 0.9}, {"label": "March 2016", "v": 0.43}, {"label": "April 2016", "v": 0.61}, {"label": "May 2016", "v": 0.78}, {"label": "June 2016", "v": 0.35}, {"label": "July 2016", "v": 0.52}, {"label": "August 2016", "v": 0.44}, {"label": "September 2016", "v": 0.08}, {"label": "October 2016", "v": 0.26}, {"label": "November 2016", "v": 0.18}, {"label": "December 2016", "v": 0.3}, {"label": "January 2017", "v": 0.38}, {"label": "February 2017", "v": 0.33}, {"label": "March 2017", "v": 0.25}, {"label": "April 2017", "v": 0.14}, {"label": "May 2017", "v": 0.31}, {"label": "June 2017", "v": -0.23}, {"label": "July 2017", "v": 0.24}, {"label": "August 2017", "v": 0.19}, {"label": "September 2017", "v": 0.16}, {"label": "October 2017", "v": 0.42}, {"label": "November 2017", "v": 0.28}, {"label": "December 2017", "v": 0.44}, {"label": "January 2018", "v": 0.29}, {"label": "February 2018", "v": 0.32}, {"label": "March 2018", "v": 0.09}, {"label": "April 2018", "v": 0.22}, {"label": "May 2018", "v": 0.4}, {"label": "June 2018", "v": 1.26}, {"label": "July 2018", "v": 0.33}, {"label": "August 2018", "v": -0.09}, {"label": "September 2018", "v": 0.48}, {"label": "October 2018", "v": 0.45}, {"label": "November 2018", "v": -0.21}, {"label": "December 2018", "v": 0.15}, {"label": "January 2019", "v": 0.32}, {"label": "February 2019", "v": 0.43}, {"label": "March 2019", "v": 0.75}, {"label": "April 2019", "v": 0.57}, {"label": "May 2019", "v": 0.13}, {"label": "June 2019", "v": 0.01}, {"label": "July 2019", "v": 0.19}, {"label": "August 2019", "v": 0.11}, {"label": "September 2019", "v": -0.04}, {"label": "October 2019", "v": 0.1}, {"label": "November 2019", "v": 0.51}, {"label": "December 2019", "v": 1.15}, {"label": "January 2020", "v": 0.21}, {"label": "February 2020", "v": 0.25}, {"label": "March 2020", "v": 0.07}, {"label": "April 2020", "v": -0.31}, {"label": "May 2020", "v": -0.38}, {"label": "June 2020", "v": 0.26}, {"label": "July 2020", "v": 0.36}, {"label": "August 2020", "v": 0.24}, {"label": "September 2020", "v": 0.64}, {"label": "October 2020", "v": 0.86}, {"label": "November 2020", "v": 0.89}, {"label": "December 2020", "v": 1.35}, {"label": "January 2021", "v": 0.25}, {"label": "February 2021", "v": 0.86}, {"label": "March 2021", "v": 0.93}, {"label": "April 2021", "v": 0.31}, {"label": "May 2021", "v": 0.83}, {"label": "June 2021", "v": 0.53}, {"label": "July 2021", "v": 0.96}, {"label": "August 2021", "v": 0.87}, {"label": "September 2021", "v": 1.16}, {"label": "October 2021", "v": 1.25}, {"label": "November 2021", "v": 0.95}, {"label": "December 2021", "v": 0.73}, {"label": "January 2022", "v": 0.54}, {"label": "February 2022", "v": 1.01}, {"label": "March 2022", "v": 1.62}, {"label": "April 2022", "v": 1.06}, {"label": "May 2022", "v": 0.47}, {"label": "June 2022", "v": 0.67}, {"label": "July 2022", "v": -0.68}, {"label": "August 2022", "v": -0.36}, {"label": "September 2022", "v": -0.29}, {"label": "October 2022", "v": 0.59}, {"label": "November 2022", "v": 0.41}, {"label": "December 2022", "v": 0.62}, {"label": "January 2023", "v": 0.53}, {"label": "February 2023", "v": 0.84}, {"label": "March 2023", "v": 0.71}, {"label": "April 2023", "v": 0.61}, {"label": "May 2023", "v": 0.23}, {"label": "June 2023", "v": -0.08}, {"label": "July 2023", "v": 0.12}, {"label": "August 2023", "v": 0.23}, {"label": "September 2023", "v": 0.26}, {"label": "October 2023", "v": 0.24}, {"label": "November 2023", "v": 0.28}, {"label": "December 2023", "v": 0.56}, {"label": "January 2024", "v": 0.42}, {"label": "February 2024", "v": 0.83}, {"label": "March 2024", "v": 0.16}, {"label": "April 2024", "v": 0.38}, {"label": "May 2024", "v": 0.46}, {"label": "June 2024", "v": 0.21}, {"label": "July 2024", "v": 0.38}, {"label": "August 2024", "v": -0.02}, {"label": "September 2024", "v": 0.44}, {"label": "October 2024", "v": 0.56}, {"label": "November 2024", "v": 0.39}, {"label": "December 2024", "v": 0.52}, {"label": "January 2025", "v": 0.16}, {"label": "February 2025", "v": 1.31}, {"label": "March 2025", "v": 0.56}, {"label": "April 2025", "v": 0.43}, {"label": "May 2025", "v": 0.26}, {"label": "June 2025", "v": 0.24}, {"label": "July 2025", "v": 0.26}, {"label": "August 2025", "v": -0.11}, {"label": "September 2025", "v": 0.48}, {"label": "October 2025", "v": 0.09}, {"label": "November 2025", "v": 0.18}, {"label": "December 2025", "v": 0.33}, {"label": "January 2026", "v": 0.33}, {"label": "February 2026", "v": 0.7}, {"label": "March 2026", "v": 0.88}, {"label": "April 2026", "v": 0.67}, {"label": "May 2026", "v": 0.58}, {"label": "June 2026", "v": 0.16}, {"label": "July 2026", "v": 0.07}, {"label": "August 2026", "v": -0.32}, {"label": "September 2026", "v": 0.82}, {"label": "October 2026", "v": 0.14}, {"label": "November 2026", "v": 0.36}]}, "igpm": {"nome": "IGP-M", "pts": [{"label": "January 2015", "v": 0.76}, {"label": "February 2015", "v": 0.27}, {"label": "March 2015", "v": 0.98}, {"label": "April 2015", "v": 1.17}, {"label": "May 2015", "v": 0.41}, {"label": "June 2015", "v": 0.67}, {"label": "July 2015", "v": 0.69}, {"label": "August 2015", "v": 0.28}, {"label": "September 2015", "v": 0.95}, {"label": "October 2015", "v": 1.89}, {"label": "November 2015", "v": 1.52}, {"label": "December 2015", "v": 0.49}, {"label": "January 2016", "v": 1.14}, {"label": "February 2016", "v": 1.29}, {"label": "March 2016", "v": 0.51}, {"label": "April 2016", "v": 0.33}, {"label": "May 2016", "v": 0.82}, {"label": "June 2016", "v": 1.69}, {"label": "July 2016", "v": 0.18}, {"label": "August 2016", "v": 0.15}, {"label": "September 2016", "v": 0.2}, {"label": "October 2016", "v": 0.16}, {"label": "November 2016", "v": -0.03}, {"label": "December 2016", "v": 0.54}, {"label": "January 2017", "v": 0.64}, {"label": "February 2017", "v": 0.08}, {"label": "March 2017", "v": 0.01}, {"label": "April 2017", "v": -1.1}, {"label": "May 2017", "v": -0.93}, {"label": "June 2017", "v": -0.67}, {"label": "July 2017", "v": -0.72}, {"label": "August 2017", "v": 0.1}, {"label": "September 2017", "v": 0.47}, {"label": "October 2017", "v": 0.2}, {"label": "November 2017", "v": 0.52}, {"label": "December 2017", "v": 0.89}, {"label": "January 2018", "v": 0.76}, {"label": "February 2018", "v": 0.07}, {"label": "March 2018", "v": 0.64}, {"label": "April 2018", "v": 0.57}, {"label": "May 2018", "v": 1.38}, {"label": "June 2018", "v": 1.87}, {"label": "July 2018", "v": 0.51}, {"label": "August 2018", "v": 0.7}, {"label": "September 2018", "v": 1.52}, {"label": "October 2018", "v": 0.89}, {"label": "November 2018", "v": -0.49}, {"label": "December 2018", "v": -1.08}, {"label": "January 2019", "v": 0.01}, {"label": "February 2019", "v": 0.88}, {"label": "March 2019", "v": 1.26}, {"label": "April 2019", "v": 0.92}, {"label": "May 2019", "v": 0.45}, {"label": "June 2019", "v": 0.8}, {"label": "July 2019", "v": 0.4}, {"label": "August 2019", "v": -0.67}, {"label": "September 2019", "v": -0.01}, {"label": "October 2019", "v": 0.68}, {"label": "November 2019", "v": 0.3}, {"label": "December 2019", "v": 2.09}, {"label": "January 2020", "v": 0.48}, {"label": "February 2020", "v": -0.04}, {"label": "March 2020", "v": 1.24}, {"label": "April 2020", "v": 0.8}, {"label": "May 2020", "v": 0.28}, {"label": "June 2020", "v": 1.56}, {"label": "July 2020", "v": 2.23}, {"label": "August 2020", "v": 2.74}, {"label": "September 2020", "v": 4.34}, {"label": "October 2020", "v": 3.23}, {"label": "November 2020", "v": 3.28}, {"label": "December 2020", "v": 0.96}, {"label": "January 2021", "v": 2.58}, {"label": "February 2021", "v": 2.53}, {"label": "March 2021", "v": 2.94}, {"label": "April 2021", "v": 1.51}, {"label": "May 2021", "v": 4.1}, {"label": "June 2021", "v": 0.6}, {"label": "July 2021", "v": 0.78}, {"label": "August 2021", "v": 0.66}, {"label": "September 2021", "v": -0.64}, {"label": "October 2021", "v": 0.64}, {"label": "November 2021", "v": 0.02}, {"label": "December 2021", "v": 0.87}, {"label": "January 2022", "v": 1.82}, {"label": "February 2022", "v": 1.83}, {"label": "March 2022", "v": 1.74}, {"label": "April 2022", "v": 1.41}, {"label": "May 2022", "v": 0.52}, {"label": "June 2022", "v": 0.59}, {"label": "July 2022", "v": 0.21}, {"label": "August 2022", "v": -0.7}, {"label": "September 2022", "v": -0.95}, {"label": "October 2022", "v": -0.97}, {"label": "November 2022", "v": -0.56}, {"label": "December 2022", "v": 0.45}, {"label": "January 2023", "v": 0.21}, {"label": "February 2023", "v": -0.06}, {"label": "March 2023", "v": 0.05}, {"label": "April 2023", "v": -0.95}, {"label": "May 2023", "v": -1.84}, {"label": "June 2023", "v": -1.93}, {"label": "July 2023", "v": -0.72}, {"label": "August 2023", "v": -0.14}, {"label": "September 2023", "v": 0.37}, {"label": "October 2023", "v": 0.5}, {"label": "November 2023", "v": 0.59}, {"label": "December 2023", "v": 0.74}, {"label": "January 2024", "v": 0.07}, {"label": "February 2024", "v": -0.52}, {"label": "March 2024", "v": -0.47}, {"label": "April 2024", "v": 0.31}, {"label": "May 2024", "v": 0.89}, {"label": "June 2024", "v": 0.81}, {"label": "July 2024", "v": 0.61}, {"label": "August 2024", "v": 0.29}, {"label": "September 2024", "v": 0.62}, {"label": "October 2024", "v": 1.52}, {"label": "November 2024", "v": 1.3}, {"label": "December 2024", "v": 0.94}, {"label": "January 2025", "v": 0.27}, {"label": "February 2025", "v": 1.06}, {"label": "March 2025", "v": -0.34}, {"label": "April 2025", "v": 0.24}, {"label": "May 2025", "v": -0.49}, {"label": "June 2025", "v": -1.67}, {"label": "July 2025", "v": -0.77}, {"label": "August 2025", "v": 0.36}, {"label": "September 2025", "v": 0.42}, {"label": "October 2025", "v": -0.36}, {"label": "November 2025", "v": 0.27}, {"label": "December 2025", "v": -0.01}, {"label": "January 2026", "v": 0.41}, {"label": "February 2026", "v": -0.73}, {"label": "March 2026", "v": 0.52}, {"label": "April 2026", "v": 2.73}, {"label": "May 2026", "v": 0.84}, {"label": "June 2026", "v": -0.5}, {"label": "July 2026", "v": -1.16}, {"label": "August 2026", "v": -0.22}, {"label": "September 2026", "v": 1.57}, {"label": "October 2026", "v": 1.47}, {"label": "November 2026", "v": 1.24}]}, "inpc": {"nome": "INPC", "pts": [{"label": "January 2015", "v": 1.48}, {"label": "February 2015", "v": 1.16}, {"label": "March 2015", "v": 1.51}, {"label": "April 2015", "v": 0.71}, {"label": "May 2015", "v": 0.99}, {"label": "June 2015", "v": 0.77}, {"label": "July 2015", "v": 0.58}, {"label": "August 2015", "v": 0.25}, {"label": "September 2015", "v": 0.51}, {"label": "October 2015", "v": 0.77}, {"label": "November 2015", "v": 1.11}, {"label": "December 2015", "v": 0.9}, {"label": "January 2016", "v": 1.51}, {"label": "February 2016", "v": 0.95}, {"label": "March 2016", "v": 0.44}, {"label": "April 2016", "v": 0.64}, {"label": "May 2016", "v": 0.98}, {"label": "June 2016", "v": 0.47}, {"label": "July 2016", "v": 0.64}, {"label": "August 2016", "v": 0.31}, {"label": "September 2016", "v": 0.08}, {"label": "October 2016", "v": 0.17}, {"label": "November 2016", "v": 0.07}, {"label": "December 2016", "v": 0.14}, {"label": "January 2017", "v": 0.42}, {"label": "February 2017", "v": 0.24}, {"label": "March 2017", "v": 0.32}, {"label": "April 2017", "v": 0.08}, {"label": "May 2017", "v": 0.36}, {"label": "June 2017", "v": -0.3}, {"label": "July 2017", "v": 0.17}, {"label": "August 2017", "v": -0.03}, {"label": "September 2017", "v": -0.02}, {"label": "October 2017", "v": 0.37}, {"label": "November 2017", "v": 0.18}, {"label": "December 2017", "v": 0.26}, {"label": "January 2018", "v": 0.23}, {"label": "February 2018", "v": 0.18}, {"label": "March 2018", "v": 0.07}, {"label": "April 2018", "v": 0.21}, {"label": "May 2018", "v": 0.43}, {"label": "June 2018", "v": 1.43}, {"label": "July 2018", "v": 0.25}, {"label": "August 2018", "v": 0.0}, {"label": "September 2018", "v": 0.3}, {"label": "October 2018", "v": 0.4}, {"label": "November 2018", "v": -0.25}, {"label": "December 2018", "v": 0.14}, {"label": "January 2019", "v": 0.36}, {"label": "February 2019", "v": 0.54}, {"label": "March 2019", "v": 0.77}, {"label": "April 2019", "v": 0.6}, {"label": "May 2019", "v": 0.15}, {"label": "June 2019", "v": 0.01}, {"label": "July 2019", "v": 0.1}, {"label": "August 2019", "v": 0.12}, {"label": "September 2019", "v": -0.05}, {"label": "October 2019", "v": 0.04}, {"label": "November 2019", "v": 0.54}, {"label": "December 2019", "v": 1.22}, {"label": "January 2020", "v": 0.19}, {"label": "February 2020", "v": 0.17}, {"label": "March 2020", "v": 0.18}, {"label": "April 2020", "v": -0.23}, {"label": "May 2020", "v": -0.25}, {"label": "June 2020", "v": 0.3}, {"label": "July 2020", "v": 0.44}, {"label": "August 2020", "v": 0.36}, {"label": "September 2020", "v": 0.87}, {"label": "October 2020", "v": 0.89}, {"label": "November 2020", "v": 0.95}, {"label": "December 2020", "v": 1.46}, {"label": "January 2021", "v": 0.27}, {"label": "February 2021", "v": 0.82}, {"label": "March 2021", "v": 0.86}, {"label": "April 2021", "v": 0.38}, {"label": "May 2021", "v": 0.96}, {"label": "June 2021", "v": 0.6}, {"label": "July 2021", "v": 1.02}, {"label": "August 2021", "v": 0.88}, {"label": "September 2021", "v": 1.2}, {"label": "October 2021", "v": 1.16}, {"label": "November 2021", "v": 0.84}, {"label": "December 2021", "v": 0.73}, {"label": "January 2022", "v": 0.67}, {"label": "February 2022", "v": 1.0}, {"label": "March 2022", "v": 1.71}, {"label": "April 2022", "v": 1.04}, {"label": "May 2022", "v": 0.45}, {"label": "June 2022", "v": 0.62}, {"label": "July 2022", "v": -0.6}, {"label": "August 2022", "v": -0.31}, {"label": "September 2022", "v": -0.32}, {"label": "October 2022", "v": 0.47}, {"label": "November 2022", "v": 0.38}, {"label": "December 2022", "v": 0.69}, {"label": "January 2023", "v": 0.46}, {"label": "February 2023", "v": 0.77}, {"label": "March 2023", "v": 0.64}, {"label": "April 2023", "v": 0.53}, {"label": "May 2023", "v": 0.36}, {"label": "June 2023", "v": -0.1}, {"label": "July 2023", "v": -0.09}, {"label": "August 2023", "v": 0.2}, {"label": "September 2023", "v": 0.11}, {"label": "October 2023", "v": 0.12}, {"label": "November 2023", "v": 0.1}, {"label": "December 2023", "v": 0.55}, {"label": "January 2024", "v": 0.57}, {"label": "February 2024", "v": 0.81}, {"label": "March 2024", "v": 0.19}, {"label": "April 2024", "v": 0.37}, {"label": "May 2024", "v": 0.46}, {"label": "June 2024", "v": 0.25}, {"label": "July 2024", "v": 0.26}, {"label": "August 2024", "v": -0.14}, {"label": "September 2024", "v": 0.48}, {"label": "October 2024", "v": 0.61}, {"label": "November 2024", "v": 0.33}, {"label": "December 2024", "v": 0.48}, {"label": "January 2025", "v": 0.0}, {"label": "February 2025", "v": 1.48}, {"label": "March 2025", "v": 0.51}, {"label": "April 2025", "v": 0.48}, {"label": "May 2025", "v": 0.35}, {"label": "June 2025", "v": 0.23}, {"label": "July 2025", "v": 0.21}, {"label": "August 2025", "v": -0.21}, {"label": "September 2025", "v": 0.52}, {"label": "October 2025", "v": 0.03}, {"label": "November 2025", "v": 0.03}, {"label": "December 2025", "v": 0.21}, {"label": "January 2026", "v": 0.39}, {"label": "February 2026", "v": 0.56}, {"label": "March 2026", "v": 0.91}, {"label": "April 2026", "v": 0.81}, {"label": "May 2026", "v": 0.65}, {"label": "June 2026", "v": 0.14}, {"label": "July 2026", "v": -0.01}, {"label": "August 2026", "v": -0.32}, {"label": "September 2026", "v": 0.82}, {"label": "October 2026", "v": 0.22}, {"label": "November 2026", "v": 0.41}]}, "igpdi": {"nome": "IGP-DI", "pts": [{"label": "January 2015", "v": 0.67}, {"label": "February 2015", "v": 0.53}, {"label": "March 2015", "v": 1.21}, {"label": "April 2015", "v": 0.92}, {"label": "May 2015", "v": 0.4}, {"label": "June 2015", "v": 0.68}, {"label": "July 2015", "v": 0.58}, {"label": "August 2015", "v": 0.4}, {"label": "September 2015", "v": 1.42}, {"label": "October 2015", "v": 1.76}, {"label": "November 2015", "v": 1.19}, {"label": "December 2015", "v": 0.44}, {"label": "January 2016", "v": 1.53}, {"label": "February 2016", "v": 0.79}, {"label": "March 2016", "v": 0.43}, {"label": "April 2016", "v": 0.36}, {"label": "May 2016", "v": 1.13}, {"label": "June 2016", "v": 1.63}, {"label": "July 2016", "v": -0.39}, {"label": "August 2016", "v": 0.43}, {"label": "September 2016", "v": 0.03}, {"label": "October 2016", "v": 0.13}, {"label": "November 2016", "v": 0.05}, {"label": "December 2016", "v": 0.83}, {"label": "January 2017", "v": 0.43}, {"label": "February 2017", "v": 0.06}, {"label": "March 2017", "v": -0.38}, {"label": "April 2017", "v": -1.24}, {"label": "May 2017", "v": -0.51}, {"label": "June 2017", "v": -0.96}, {"label": "July 2017", "v": -0.3}, {"label": "August 2017", "v": 0.24}, {"label": "September 2017", "v": 0.62}, {"label": "October 2017", "v": 0.1}, {"label": "November 2017", "v": 0.8}, {"label": "December 2017", "v": 0.74}, {"label": "January 2018", "v": 0.58}, {"label": "February 2018", "v": 0.15}, {"label": "March 2018", "v": 0.56}, {"label": "April 2018", "v": 0.93}, {"label": "May 2018", "v": 1.64}, {"label": "June 2018", "v": 1.48}, {"label": "July 2018", "v": 0.44}, {"label": "August 2018", "v": 0.68}, {"label": "September 2018", "v": 1.79}, {"label": "October 2018", "v": 0.26}, {"label": "November 2018", "v": -1.14}, {"label": "December 2018", "v": -0.45}, {"label": "January 2019", "v": 0.07}, {"label": "February 2019", "v": 1.25}, {"label": "March 2019", "v": 1.07}, {"label": "April 2019", "v": 0.9}, {"label": "May 2019", "v": 0.4}, {"label": "June 2019", "v": 0.63}, {"label": "July 2019", "v": -0.01}, {"label": "August 2019", "v": -0.51}, {"label": "September 2019", "v": 0.5}, {"label": "October 2019", "v": 0.55}, {"label": "November 2019", "v": 0.85}, {"label": "December 2019", "v": 1.74}, {"label": "January 2020", "v": 0.09}, {"label": "February 2020", "v": 0.01}, {"label": "March 2020", "v": 1.64}, {"label": "April 2020", "v": 0.05}, {"label": "May 2020", "v": 1.07}, {"label": "June 2020", "v": 1.6}, {"label": "July 2020", "v": 2.34}, {"label": "August 2020", "v": 3.87}, {"label": "September 2020", "v": 3.3}, {"label": "October 2020", "v": 3.68}, {"label": "November 2020", "v": 2.64}, {"label": "December 2020", "v": 0.76}, {"label": "January 2021", "v": 2.91}, {"label": "February 2021", "v": 2.71}, {"label": "March 2021", "v": 2.17}, {"label": "April 2021", "v": 2.22}, {"label": "May 2021", "v": 3.4}, {"label": "June 2021", "v": 0.11}, {"label": "July 2021", "v": 1.45}, {"label": "August 2021", "v": -0.14}, {"label": "September 2021", "v": -0.55}, {"label": "October 2021", "v": 1.6}, {"label": "November 2021", "v": -0.58}, {"label": "December 2021", "v": 1.25}, {"label": "January 2022", "v": 2.01}, {"label": "February 2022", "v": 1.5}, {"label": "March 2022", "v": 2.37}, {"label": "April 2022", "v": 0.41}, {"label": "May 2022", "v": 0.69}, {"label": "June 2022", "v": 0.62}, {"label": "July 2022", "v": -0.38}, {"label": "August 2022", "v": -0.55}, {"label": "September 2022", "v": -1.22}, {"label": "October 2022", "v": -0.62}, {"label": "November 2022", "v": -0.18}, {"label": "December 2022", "v": 0.31}, {"label": "January 2023", "v": 0.06}, {"label": "February 2023", "v": 0.04}, {"label": "March 2023", "v": -0.34}, {"label": "April 2023", "v": -1.01}, {"label": "May 2023", "v": -2.33}, {"label": "June 2023", "v": -1.45}, {"label": "July 2023", "v": -0.4}, {"label": "August 2023", "v": 0.05}, {"label": "September 2023", "v": 0.45}, {"label": "October 2023", "v": 0.51}, {"label": "November 2023", "v": 0.5}, {"label": "December 2023", "v": 0.64}, {"label": "January 2024", "v": -0.27}, {"label": "February 2024", "v": -0.41}, {"label": "March 2024", "v": -0.3}, {"label": "April 2024", "v": 0.72}, {"label": "May 2024", "v": 0.87}, {"label": "June 2024", "v": 0.5}, {"label": "July 2024", "v": 0.83}, {"label": "August 2024", "v": 0.12}, {"label": "September 2024", "v": 1.03}, {"label": "October 2024", "v": 1.54}, {"label": "November 2024", "v": 1.18}, {"label": "December 2024", "v": 0.87}, {"label": "January 2025", "v": 0.11}, {"label": "February 2025", "v": 1.0}, {"label": "March 2025", "v": -0.5}, {"label": "April 2025", "v": 0.3}, {"label": "May 2025", "v": -0.85}, {"label": "June 2025", "v": -1.8}, {"label": "July 2025", "v": -0.07}, {"label": "August 2025", "v": 0.2}, {"label": "September 2025", "v": 0.36}, {"label": "October 2025", "v": -0.03}, {"label": "November 2025", "v": 0.01}, {"label": "December 2025", "v": 0.1}, {"label": "January 2026", "v": 0.2}, {"label": "February 2026", "v": -0.84}, {"label": "March 2026", "v": 1.14}, {"label": "April 2026", "v": 2.41}, {"label": "May 2026", "v": 0.87}, {"label": "June 2026", "v": -0.79}, {"label": "July 2026", "v": -0.86}, {"label": "August 2026", "v": 0.06}, {"label": "September 2026", "v": 1.5}, {"label": "October 2026", "v": 1.15}, {"label": "November 2026", "v": 1.7}]}};
+const DEFAULT_KEY = "ipca";
+function opt(sel,i,txt){var o=document.createElement('option');o.value=i;o.textContent=txt;sel.appendChild(o);}
+function fillMeses(){
+  var key = idxKey();
+  var pts = SERIES[key].pts;
+  var de = document.getElementById('de'), ate = document.getElementById('ate');
+  var deVal = de.value, ateVal = ate.value;
+  de.innerHTML=''; ate.innerHTML='';
+  for(var i=0;i<pts.length;i++){opt(de,i,pts[i].label);opt(ate,i,pts[i].label);}
+  // padrões: de = 12 meses antes do fim; ate = último mês disponível
+  var last = pts.length-1, start = Math.max(0,last-12);
+  de.value = (deVal!==''&&deVal<pts.length)?deVal:start;
+  ate.value = (ateVal!==''&&ateVal<pts.length)?ateVal:last;
+}
+function idxKey(){
+  var s=document.getElementById('indice');
+  return s?s.value:DEFAULT_KEY;
+}
+function calc(){
+  var key=idxKey(), pts=SERIES[key].pts;
+  var i0=parseInt(document.getElementById('de').value,10);
+  var i1=parseInt(document.getElementById('ate').value,10);
+  // Mesmo leitor estrito das páginas de reajuste (docs/demonstrativo.js):
+  // 1.000.000,00, 1000000 e 1000.50 são lidos certo; texto sobrando é recusado.
+  var v=ObsDemo.parseValor(document.getElementById('valor').value);
+  var res=document.getElementById('res');
+  if(v===null){res.textContent="Enter an amount between BRL 0.01 and "+ObsDemo.brl(ObsDemo.VALOR_MAX)+", such as 1,000.00 or 1000.";return;}
+  if(i1<=i0){res.textContent="The final month must be after the initial month.";return;}
+  var fator=1.0;
+  for(var k=i0+1;k<=i1;k++){fator*=1+pts[k].v/100;}
+  // Mesma regra de docs/demonstrativo.js: fator com 10 casas e a conta feita
+  // com o fator exibido, em centavos inteiros, meio centavo para cima.
+  var fInt=BigInt(Math.round(fator*1e10)), esc=BigInt(1e10);
+  var novo=Number((BigInt(Math.round(v*100))*fInt+esc/BigInt(2))/esc)/100, ac=(fator-1)*100;
+  var f6=(Number(fInt)/1e10).toLocaleString("en-US",{minimumFractionDigits:10,maximumFractionDigits:10});
+  res.innerHTML="Adjusted amount: <b>BRL "+novo.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
+    +'<br><span class="mut">'+SERIES[key].nome+" accumulated over the period: "+ac.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
+    +" \u00b7 factor "+f6+" \u00b7 from "+pts[i0].label+" to "+pts[i1].label+'</span>';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  fillMeses();
+  document.getElementById('calc-form').addEventListener('submit',function(ev){ev.preventDefault();calc();});
+  var is=document.getElementById('indice');
+  if(is){is.addEventListener('change',fillMeses);}
+});
+</script>
+
+
+<footer>
+<!-- rodape:start -->
+<!-- Rodapé replicado de partials/rodape.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<div class="rodape-site">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="rodape-nome" href="../../en/index.html">Observatório de Taxas</a>
+      <p>The numbers change. The history stays.</p>
+      <p>Brazilian economic indicators with versioned history and verifiable calculations.</p>
+      <div class="rodape-redes">
+        <a class="rodape-rede" href="https://www.linkedin.com/company/observatorio-de-taxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas on LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="rodape-rede" href="https://www.instagram.com/observatoriodetaxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas on Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="rodape-coluna" aria-labelledby="rodape-produto">
+      <h2 id="rodape-produto">Product</h2>
+      <ul>
+        <li><a href="../../en/index.html">Dashboard</a></li>
+        <li><a href="../../en/indicadores/">Indicators</a></li>
+        <li><a href="../../en/focus/">Focus survey</a></li>
+        <li><a href="../../en/tesouro-direto/">Tesouro Direto bonds</a></li>
+        <li><a href="../../guias/">Guides (in Portuguese)</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ferramentas">
+      <h2 id="rodape-ferramentas">Tools</h2>
+      <ul>
+        <li><a href="../../en/comparador/">Selic, CDI and IPCA comparator</a></li>
+        <li><a href="../../en/simulador-cdi/">CDI simulator</a></li>
+        <li><a href="../../en/reajuste/">Contract adjustment</a></li>
+        <li><a href="../../en/correcao/">Monetary correction</a></li>
+        <li><a href="../../en/dados/">Data in CSV</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-docs">
+      <h2 id="rodape-docs">Documentation</h2>
+      <ul>
+        <li><a href="../../en/dados/">Open data</a></li>
+        <li><a href="../../feed.xml">RSS</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas">Source code on GitHub</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24151062">How to cite (DOI)</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Data licenses</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ias">
+      <h2 id="rodape-ias">For AI assistants</h2>
+      <ul>
+        <li><a href="../../en/mcp/">MCP server</a></li>
+        <li><a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">ChatGPT plugin</a></li>
+        <li><a href="../../llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/tree/main/servidor_mcp">Server code</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-projeto">
+      <h2 id="rodape-projeto">Project</h2>
+      <ul>
+        <li><a href="../../index.html">Portuguese version</a></li>
+        <li><a href="../../sobre/">About and contact (in Portuguese)</a></li>
+        <li><a href="../../privacidade/">Privacy (in Portuguese)</a></li>
+        <li><a href="../../termos/">Terms of use (in Portuguese)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Built by LBP Tecnologia. Informational content, not financial advice.</p>
+    <p>© 2026 Observatório de Taxas · MIT code · Data via the central bank's SGS</p>
+  </div>
+</div>
+<!-- rodape:end -->
+</footer>
+</main>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

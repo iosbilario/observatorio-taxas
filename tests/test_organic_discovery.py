@@ -170,9 +170,12 @@ class TestMetadados(unittest.TestCase):
             self.assertEqual(len(pg["h1"]), 1, f"{rel}: {pg['h1']}")
 
     def test_idioma_pt_br(self):
+        # Site bilíngue desde o núcleo EN: docs/en/ declara lang="en",
+        # todo o resto continua pt-BR.
         for rel in indexaveis():
             html = (DOCS / rel).read_text(encoding="utf-8")
-            self.assertIn('<html lang="pt-BR"', html, rel)
+            esperado = '<html lang="en"' if rel.startswith("en/") else '<html lang="pt-BR"'
+            self.assertIn(esperado, html, rel)
 
     def test_paginas_de_mes_tem_h1_coerente_com_a_url(self):
         for rel, pg in indexaveis().items():

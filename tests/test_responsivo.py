@@ -34,10 +34,12 @@ class CabecalhoDesktop(unittest.TestCase):
     def test_folga_acima_do_breakpoint(self):
         # Acima de 1239px o conteúdo do cabeçalho somava mais que o
         # contêiner e o último link encostava no botão do GitHub.
-        # As regras compactas de desktop devolvem a folga.
+        # As regras compactas de desktop devolvem a folga. Com o seletor
+        # de idioma PT/EN ao lado do tema, os gaps apertaram um pouco mais.
         self.assertIn("@media (min-width: 1240px)", NAV)
-        self.assertIn(".nav-caixa { gap: .75rem; }", NAV)
-        self.assertIn(".nav-itens { gap: clamp(.65rem, .9vw, .95rem); }", NAV)
+        self.assertIn(".nav-caixa { gap: .6rem; }", NAV)
+        self.assertIn(".nav-itens { gap: clamp(.55rem, .8vw, .85rem); }", NAV)
+        self.assertIn(".nav-idioma {", NAV)
 
 
 class Tabelas(unittest.TestCase):

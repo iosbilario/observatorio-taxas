@@ -132,9 +132,9 @@ body.tema-radar {
    sobrepondo com fontes mais largas. Espaçamentos e tracking menores
    só nesta faixa devolvem folga sem mudar o desenho. */
 @media (min-width: 1240px) {
-  .nav-caixa { gap: .75rem; }
+  .nav-caixa { gap: .6rem; }
   .nav-marca { letter-spacing: .11em; }
-  .nav-itens { gap: clamp(.65rem, .9vw, .95rem); }
+  .nav-itens { gap: clamp(.55rem, .8vw, .85rem); }
   .nav-itens a { letter-spacing: .03em; }
 }
 
@@ -146,7 +146,7 @@ body.tema-radar {
      quebrar o nome em duas linhas) + GitHub + tema + Menu. Linha 2: links. */
   .nav-caixa {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
     align-items: center;
     column-gap: .6rem;
     row-gap: 0;
@@ -155,8 +155,9 @@ body.tema-radar {
   }
   .nav-marca { grid-column: 1; grid-row: 1; min-width: 0; white-space: normal; line-height: 1.25; padding: .5rem 0; }
   .nav-github { grid-column: 2; grid-row: 1; margin-left: 0; }
-  .nav-site .nav-tema { grid-column: 3; grid-row: 1; margin-left: 0; }
-  .nav-site .nav-menu:not([hidden]) { grid-column: 4; grid-row: 1; }
+  .nav-idioma { grid-column: 3; grid-row: 1; }
+  .nav-site .nav-tema { grid-column: 4; grid-row: 1; margin-left: 0; }
+  .nav-site .nav-menu:not([hidden]) { grid-column: 5; grid-row: 1; }
   .nav-itens {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -260,6 +261,40 @@ body.tema-radar {
 @media (max-width: 480px) {
   .nav-github { padding: .25rem .45rem; gap: .35rem; }
   .nav-github-total { padding-left: .35rem; }
+}
+
+
+/* Seletor de idioma PT/EN: pill segmentado no padrão Refy, ao lado do tema.
+   Compacto de propósito, o cabeçalho desktop tem folga medida. */
+.nav-idioma {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  margin-left: .6rem;
+  padding: .2rem;
+  border: 1px solid var(--nav-linha);
+  border-radius: var(--radius-pill, 9999px);
+  font-size: .68rem;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.nav-idioma a, .nav-idioma-atual {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 .3rem;
+  border-radius: var(--radius-pill, 9999px);
+  text-decoration: none;
+  color: var(--nav-texto);
+}
+.nav-idioma a:hover { color: var(--nav-texto-ativo); }
+.nav-idioma-atual { color: var(--nav-texto-ativo); font-weight: 700; background: color-mix(in srgb, var(--nav-texto-ativo) 12%, transparent); }
+@media (max-width: 1239px) { .nav-idioma { margin-left: 0; } }
+@media (max-width: 480px) {
+  .nav-idioma a, .nav-idioma-atual { min-width: 1.7rem; padding: 0 .15rem; }
+  .nav-caixa { column-gap: .35rem; }
 }
 
 /* -------------------------------------------------------------------------

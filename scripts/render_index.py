@@ -560,6 +560,10 @@ def rebuild_sitemap() -> int:
         urls.append(f"{BASE_URL}/calendario/{idx.parent.name}/")
     for idx in sorted((docs / "divulgacoes").glob("*/*/**/index.html")):
         urls.append(f"{BASE_URL}/{idx.parent.relative_to(docs).as_posix()}/")
+    # Núcleo em inglês (docs/en/): todas as páginas geradas por build_en.py.
+    for idx in sorted((docs / "en").rglob("index.html")):
+        rel = idx.parent.relative_to(docs).as_posix()
+        urls.append(f"{BASE_URL}/{rel}/")
     vistos, unicas = set(), []
     for u in urls:
         if u not in vistos and _arquivo_da_url(u).is_file():
@@ -612,6 +616,11 @@ def main() -> None:
     html = inject(html, "var", bloco_var())
     html = inject(html, "rebobinar", bloco_rebobinar())
     INDEX.write_text(html, encoding="utf-8")
+    # Núcleo em inglês: regenera docs/en/ dos mesmos dados antes do sitemap,
+    # para as URLs EN entrarem nele na mesma passada.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_en
+    build_en.main()
     n = rebuild_sitemap()
     print(f"index.html: carimbo + perguntas + mais indicadores + VAR + rebobinar assados. sitemap.xml: {n} URLs.")
 
