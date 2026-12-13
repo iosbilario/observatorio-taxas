@@ -77,6 +77,26 @@ class TestEstrelas(unittest.TestCase):
             prefixo = "../" * rel.count("/")
             self.assertRegex(html, rf'<script src="{re.escape(prefixo)}estrelas\.js\?v=[0-9a-f]{{10}}" defer></script>', rel)
 
+    def test_botao_do_github_so_com_icone(self):
+        # Sem texto nem contador visível, como as redes sociais do rodapé.
+        # O número de estrelas vive só no aria-label, via estrelas.js.
+        for partial in ("nav.html", "nav-en.html"):
+            corpo = (ROOT / "partials" / partial).read_text(encoding="utf-8")
+            bloco = corpo.split('class="nav-github"')[1].split("</a>")[0]
+            self.assertNotIn("nav-github-rotulo", bloco, partial)
+            self.assertNotIn("nav-github-total", bloco, partial)
+            self.assertNotIn("data-estrelas", bloco, partial)
+            self.assertIn("aria-label=", corpo.split('class="nav-github"')[1].split(">")[0], partial)
+        js = (DOCS / "estrelas.js").read_text(encoding="utf-8")
+        self.assertIn('querySelector(".nav-github")', js)
+        self.assertIn("aria-label", js)
+
+    def test_home_sem_formulario_so_email(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('id="carta"', html)
+        self.assertNotIn("Carta à redação", html)
+        self.assertIn("mailto:leandro.data.eng+observatorio@gmail.com", html)
+
     def test_script_nao_fala_com_o_github(self):
         js = (DOCS / "estrelas.js").read_text(encoding="utf-8")
         codigo = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
