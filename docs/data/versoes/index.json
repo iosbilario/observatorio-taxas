@@ -4,7 +4,7 @@
    "codigo": 432,
    "nome": "Taxa Selic (meta)",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 38
+   "versoes": 39
   },
   {
    "codigo": 1178,
@@ -22,13 +22,13 @@
    "codigo": 226,
    "nome": "TR (Taxa Referencial)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 126
+   "versoes": 127
   },
   {
    "codigo": 25,
    "nome": "Poupança (depósitos até 03/05/2012)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 117
+   "versoes": 118
   },
   {
    "codigo": 195,
