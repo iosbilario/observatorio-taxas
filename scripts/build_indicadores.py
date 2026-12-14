@@ -290,7 +290,7 @@ def fim_de_cada_mes(pts: list[dict]) -> list[dict]:
 def ultima_mudanca(pts: list[dict]) -> tuple[dict, dict] | None:
     """(ponto anterior, ponto novo) da mudança de valor mais recente."""
     for i in range(len(pts) - 1, 0, -1):
-        if pts[i]["valor"] != pts[i - 1]["valor"]:
+        if float(pts[i]["valor"]) != float(pts[i - 1]["valor"]):
             return pts[i - 1], pts[i]
     return None
 
@@ -704,9 +704,9 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
         (f"O que é {m['nome']}?", f"{p['o_que']} {p['uso']}"),
         (f"Quem calcula {m['nome']}?",
          f"{prod['nome']} ({prod['sigla']}). O Banco Central distribui a série no SGS com o código {codigo}, "
-         "e o Observatório de Taxas coleta os valores a cada 6 horas, sem alterá-los."),
+         "e o Observatório de Taxas confere os valores em tentativas de hora em hora, sem alterá-los."),
         ("Com que frequência o dado é atualizado?",
-         f"A periodicidade da série é {m['periodicidade']}. O Observatório confere o SGS a cada 6 horas e "
+         f"A periodicidade da série é {m['periodicidade']}. O Observatório tenta conferir o SGS de hora em hora e "
          "atualiza esta página quando sai um valor novo ou revisado."),
         ("Onde baixar a série histórica?",
          f"Em {BASE_URL}/data/{codigo}_history.json (JSON aberto, desde {pts[0]['dt'].strftime('%d/%m/%Y')}) "
@@ -830,7 +830,7 @@ def hub(linhas: list[dict]) -> str:
     title = "Indicadores econômicos do Brasil hoje | Observatório de Taxas"
     desc = (f"Os {len(linhas)} indicadores acompanhados pelo Observatório de Taxas, com valor atual, data de referência "
             "e produtor: juros, inflação, câmbio, atividade, crédito, setor externo e fiscal. Dados oficiais do SGS do "
-            "Banco Central, atualizados a cada 6 horas.")
+            "Banco Central, conferidos em tentativas de hora em hora.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Indicadores", HUB_URL)])
     lista = {
         "@context": "https://schema.org", "@type": "ItemList", "name": "Indicadores econômicos do Brasil",
@@ -864,7 +864,7 @@ def hub(linhas: list[dict]) -> str:
 <h1>Indicadores econômicos do Brasil hoje</h1>
 <p class="lead">Os {len(linhas)} indicadores acompanhados pelo Observatório de Taxas, com o último valor publicado,
 a data de referência e quem produz cada número. Todos vêm da API pública do SGS do Banco Central do Brasil e são
-conferidos a cada 6 horas.</p>
+conferidos em tentativas de hora em hora.</p>
 <p class="mut">Cada indicador tem uma página com o que ele mede, os últimos 12 meses, gráfico, ficha técnica e a
 série completa em JSON. Os números fechados de cada mês e de cada ano ficam lado a lado nas páginas de
 <a href="{HUB_URL}{MESES[ultimo_ipca.month - 1]}-{ultimo_ipca.year}/">índices de {MESES[ultimo_ipca.month - 1]} de {ultimo_ipca.year}</a>

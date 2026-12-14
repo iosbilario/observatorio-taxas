@@ -142,8 +142,8 @@ def verificacao(gerado_em: str | None) -> str:
     """Última verificação, separada da última mudança. Preenchida no navegador
     por mudancas.js (API pública do GitHub Actions); sem JS, a frase fixa."""
     return (f'<p data-verificacao data-publicado="{e(gerado_em or "")}" data-repo="{REPO}">'
-            "<b>Última verificação:</b> a coleta consulta o Banco Central a cada 6 horas e só publica quando algum "
-            "dado muda. Uma verificação sem mudança não gera publicação.</p>")
+            "<b>Última verificação:</b> a coleta tenta consultar o Banco Central de hora em hora. Quando nenhum "
+            "dado muda, ela só renova o sinal de vida da última conferência, no máximo a cada 6 horas.</p>")
 
 
 def corpo(dados: dict, versao: dict) -> str:
@@ -205,7 +205,7 @@ def pagina(dados: dict, versao: dict) -> str:
     topo = topo.replace(CSP, CSP_PAGINA, 1).replace("</style>", CSS_PAGINA + "</style>", 1)
     topo = topo.replace("</head>", '<script src="../mudancas.js" defer></script>\n</head>', 1)
     return (topo + "<h1>O que mudou nesta coleta?</h1>\n"
-            '<p class="mut">A coleta consulta o SGS do Banco Central a cada 6 horas. Esta página separa as '
+            '<p class="mut">A coleta tenta consultar o SGS do Banco Central de hora em hora. Esta página separa as '
             "observações novas das revisões de valores que já estavam publicados.</p>\n"
             + corpo(dados, versao) + RODAPE)
 

@@ -30,7 +30,7 @@ from .dados import Dados, FonteIndisponivel  # noqa: E402
 
 MAX_PONTOS = 500
 MAX_VALOR = 1e12
-AVISO_ATUALIZACAO = ("Dados coletados do SGS a cada 6 horas e publicados pelo Observatório; não são em tempo real. "
+AVISO_ATUALIZACAO = ("Dados conferidos no SGS em tentativas de hora em hora e publicados pelo Observatório; não são em tempo real. "
                      "A data de divulgação oficial não é registrada; a data de referência é a do SGS.")
 
 

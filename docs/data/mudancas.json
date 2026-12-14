@@ -36,64 +36,7 @@
           "valor": "0.706607"
         }
       ],
-      "revisoes": [
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/05/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/06/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/07/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/08/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/09/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/10/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/11/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        },
-        {
-          "antes": "1621",
-          "codigo": 1619,
-          "data": "01/12/2026",
-          "depois": "1621.00",
-          "nome": "Salário mínimo nacional (R$)"
-        }
-      ],
+      "revisoes": [],
       "series_novas": []
     },
     {
