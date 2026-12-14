@@ -34,19 +34,19 @@
    "codigo": 195,
    "nome": "Rendimento da poupança",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 19
+   "versoes": 20
   },
   {
    "codigo": 4389,
    "nome": "CDI (taxa DI)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 19
+   "versoes": 20
   },
   {
    "codigo": 4391,
    "nome": "CDI acumulado no mês",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 19
+   "versoes": 20
   },
   {
    "codigo": 256,
