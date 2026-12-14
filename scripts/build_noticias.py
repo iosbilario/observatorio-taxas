@@ -44,6 +44,9 @@ NOTICIA_CSS = """
 .noticia .situacao{border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
 .noticia .situacao p{margin:0}
 .noticia .fontes li{overflow-wrap:anywhere}
+.noticia figure.embed{margin:1rem 0}
+.noticia figure.embed iframe{display:block;width:100%;max-width:100%;height:400px;border:1px solid var(--linha);border-radius:10px;background:#fff}
+.noticia figure.embed figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -60,6 +63,17 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 """
 
 ARTIGOS = [
+    {
+        "slug": "focus-ipca-2026-5-20-por-cento",
+        "titulo": "Focus projeta IPCA de 5,20% em 2026, acima do teto da meta",
+        "h1": "Focus projeta IPCA de 5,20 por cento em 2026, acima do teto da meta",
+        "desc": ("A mediana das projeções do Boletim Focus para o IPCA de 2026 subiu para 5,20 por cento. "
+                 "Veja a série histórica da inflação no gráfico do próprio site e o que a conta de dezembro precisa entregar."),
+        "resumo": ("Quarta alta seguida da projeção para 2026. O IPCA de 12 meses já está em 4,82 por cento "
+                   "e o teto da meta é 4,50 por cento."),
+        "publicado": date(2026, 12, 14),
+        "revisado": date(2026, 12, 14),
+    },
     {
         "slug": "lci-lca-imposto-de-renda-5-por-cento",
         "titulo": "LCI e LCA novas vão pagar Imposto de Renda de 5%?",
@@ -169,7 +183,97 @@ para a publicação oficial.</p>
 """
 
 
+def corpo_focus_ipca() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 14 de dezembro de 2026.</b> O Boletim Focus divulgado nesta segunda-feira traz a mediana das
+projeções para o IPCA de 2026 em 5,20 por cento, com estatística de 11 de dezembro. É a quarta alta seguida da
+projeção e o número fica acima do teto da meta de inflação, que é de 4,50 por cento.</p>
+</div>
+
+<p class="resposta">O mercado espera que a inflação feche 2026 em 5,20 por cento. Um mês atrás, na estatística de
+13 de novembro, a mediana estava em 5,11 por cento. Depois ela passou por 5,15 por cento em 19 de novembro,
+5,17 por cento em 27 de novembro e 5,18 por cento em 4 de dezembro, até chegar aos 5,20 por cento de agora. São
+145 instituições respondentes na leitura mais recente, e quem calcula as estatísticas é o Banco Central.</p>
+
+<p>Projeção não é inflação medida. O Focus é a mediana do que as instituições esperam, e ele muda toda semana.
+O que já foi medido é o IPCA de novembro, que subiu 0,36 por cento no mês e levou o acumulado de 12 meses a
+4,82 por cento. No ano, de janeiro a novembro, o acumulado é de 4,47 por cento.</p>
+
+<h2>A série histórica, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 13522 do Banco Central, que é o IPCA acumulado em 12 meses. Ele se
+atualiza sozinho a cada coleta, então este texto continua mostrando o número mais recente sem ninguém precisar
+trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13522&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA acumulado em 12 meses, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA acumulado em 12 meses, série 13522 do SGS do Banco Central, com o IPCA calculado pelo IBGE.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>.</figcaption>
+</figure>
+<p>O que a série mostra é uma inflação que voltou a subir no fim do ano. O acumulado de 12 meses estava em
+4,22 por cento em agosto, dentro do intervalo da meta. Depois foi a 4,58 por cento em setembro, 4,63 por cento
+em outubro e 4,82 por cento em novembro. São três meses seguidos acima do teto de 4,50 por cento.</p>
+
+<h2>O que significa ficar acima do teto</h2>
+<p>A meta de inflação é de 3 por cento, com tolerância de 1,5 ponto para cima ou para baixo. O intervalo vai de
+1,50 a 4,50 por cento. Desde janeiro de 2025 a meta é contínua, ou seja, a comparação é feita todo mês com o
+IPCA acumulado em 12 meses, e não só no fechamento de dezembro.</p>
+<p>A meta é considerada descumprida quando a inflação fica fora do intervalo por seis meses consecutivos. Com
+três meses seguidos acima do teto, a contagem está na metade do caminho. Se o IPCA de 12 meses voltar para
+dentro do intervalo, a contagem zera.</p>
+<p>Para 2026 fechar dentro do teto, a conta de dezembro teria que ser bem comportada. O acumulado do ano até
+novembro é de 4,47 por cento, então um IPCA de dezembro perto de zero manteria o ano abaixo de 4,50 por cento.
+A projeção de 5,20 por cento do Focus embute um dezembro bem mais forte, na casa de 0,7 por cento no mês.</p>
+
+<h2>E a Selic nessa história</h2>
+<p>No mesmo boletim, a mediana para a Selic no fim de 2027 ficou em 13 por cento ao ano. A meta Selic de hoje é
+de 13,75 por cento ao ano, mantida pelo Copom na reunião de dezembro. Ou seja, o mercado espera algum corte ao
+longo de 2027, mas espera também que o juro continue alto por bastante tempo, o que combina com uma inflação
+projetada acima da meta nos dois anos. Para 2027, a mediana do IPCA no Focus está em 5,32 por cento.</p>
+<p>Isso não diz o que o Copom vai fazer. Diz o que as instituições que respondem à pesquisa esperam hoje, e
+expectativa muda com cada divulgação nova de inflação, câmbio e atividade.</p>
+
+<h2>O que observar nas próximas semanas</h2>
+<p>O próximo Focus, na segunda-feira que vem, mostra se a sequência de altas continua ou se a projeção
+estabiliza. O IPCA de dezembro, divulgado em janeiro, fecha a conta de 2026 e diz se o ano terminou acima do
+teto. E a contagem da meta contínua segue mês a mês, com o acumulado de 12 meses precisando voltar para baixo
+de 4,50 por cento para zerar.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Projeção de mercado não é promessa de
+resultado, e os números aqui têm data porque eles mudam.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../../focus/">Boletim Focus no site</a>
+<a class="pill" href="../../copom/">Página do Copom</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil, API Olinda, serviço Expectativas, recurso ExpectativasMercadoAnuais com baseCalculo 0.
+Estatísticas de 13 de novembro, 19 de novembro, 27 de novembro, 4 de dezembro e 11 de dezembro de 2026, consultadas
+em 14 de dezembro de 2026. A página do <a href="../../focus/">Boletim Focus no site</a> usa a mesma fonte.</li>
+<li>Banco Central do Brasil, SGS série 433, IPCA variação mensal, e série 13522, IPCA acumulado em 12 meses, com
+o IPCA calculado pelo IBGE. Valores de novembro de 2026 consultados na coleta do Observatório em 14 de dezembro
+de 2026.</li>
+<li>Banco Central do Brasil, <a href="https://www.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609p.pdf">Relatório
+de Política Monetária de setembro de 2026</a>, sobre a meta contínua de 3 por cento com intervalo de 1,50 a 4,50 por
+cento, o Decreto 12.079 de 2024 e a Resolução CMN 5.141 de 2024.</li>
+<li>Times Brasil. <a href="https://timesbrasil.com.br/brasil/indicadores/focus-mercado-eleva-previsao-de-inflacao-para-520-em-2026-e-reduz-projecao-do-pib-de-2027/">Focus, mercado eleva previsão de inflação para 5,20 por cento em 2026</a>. Consultado em 14 de dezembro de 2026.</li>
+</ul>
+<p class="mut">Quando sair o próximo boletim ou o IPCA de dezembro, este mesmo texto será atualizado com a nova
+situação e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "focus-ipca-2026-5-20-por-cento": corpo_focus_ipca,
     "lci-lca-imposto-de-renda-5-por-cento": corpo_lci_lca,
 }
 

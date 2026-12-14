@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_noticias  # noqa: E402
 
 SLUG = "lci-lca-imposto-de-renda-5-por-cento"
+SLUG_FOCUS = "focus-ipca-2026-5-20-por-cento"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -30,11 +31,13 @@ class Noticias(unittest.TestCase):
         cls.hub = cls.saida["noticias/index.html"]
         cls.artigo = cls.saida[f"noticias/{SLUG}/index.html"]
         cls.feed = cls.saida["noticias/feed.xml"]
+        cls.focus = cls.saida[f"noticias/{SLUG_FOCUS}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
             "noticias/index.html",
             f"noticias/{SLUG}/index.html",
+            f"noticias/{SLUG_FOCUS}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -102,9 +105,35 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 1)
-        self.assertEqual(itens[0].findtext("link"), URL)
+        self.assertEqual(len(itens), 2)
+        self.assertEqual(itens[0].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
+        self.assertEqual(itens[1].findtext("link"), URL)
         self.assertIn("14 Dec 2026", itens[0].findtext("pubDate"))
+
+    def test_focus_com_embed_da_serie_historica(self):
+        for trecho in (
+            "Situação em 14 de dezembro de 2026",
+            "5,20 por cento",
+            "quarta alta seguida",
+            "4,82 por cento",
+            "teto de 4,50 por cento",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "API Olinda",
+        ):
+            self.assertIn(trecho, self.focus)
+        self.assertIn("../../embed.html?s=13522", self.focus)
+        self.assertIn("frame-src 'self'", self.focus)
+        for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
+                     "../../focus/", "../../copom/"):
+            self.assertIn(f'href="{href}"', self.focus)
+            alvo = (DOCS / "noticias" / SLUG_FOCUS / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.focus)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
