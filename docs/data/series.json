@@ -46,19 +46,19 @@
   },
   {
     "codigo": 195,
-    "data_referencia": "10/12/2026",
+    "data_referencia": "11/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4014,
-    "ultima_mudanca": "10/12/2026",
-    "valor_atual": "0.6447"
+    "pontos": 4015,
+    "ultima_mudanca": "11/12/2026",
+    "valor_atual": "0.6109"
   },
   {
     "codigo": 4389,
-    "data_referencia": "10/12/2026",
+    "data_referencia": "11/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 2995,
+    "pontos": 2996,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -69,7 +69,7 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.41"
+    "valor_atual": "0.46"
   },
   {
     "codigo": 256,
@@ -194,7 +194,7 @@
     "grupo": "Atividade & Emprego",
     "nome": "Salário mínimo nacional (R$)",
     "pontos": 144,
-    "ultima_mudanca": "01/05/2026",
+    "ultima_mudanca": "01/01/2026",
     "valor_atual": "1621.00"
   },
   {

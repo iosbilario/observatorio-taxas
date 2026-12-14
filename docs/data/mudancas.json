@@ -1,6 +1,35 @@
 {
   "coletas": [
     {
+      "base": "83ee5343b7dd6b65569a805c8f38abe66bab110f",
+      "commit": null,
+      "gerado_em": "2026-12-14T12:27:54-03:00",
+      "novas": [
+        {
+          "codigo": 195,
+          "data": "11/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6109"
+        },
+        {
+          "codigo": 4389,
+          "data": "11/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.41",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.46",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "af7fef551496862f22f82bc109ca0a628183e4d1",
       "commit": "c28fce8de53a780f7e2ad3090ed0ed7a8042cb00",
       "gerado_em": "2026-12-14T11:04:41-03:00",

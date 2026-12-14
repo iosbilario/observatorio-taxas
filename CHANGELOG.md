@@ -1581,3 +1581,5 @@
     ↳ TR - Taxa Referencial (%): caiu de 0,144 para 0,1103.
 [2026-12-14 14:04:03 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6447 -> 0.6109
     ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6447 para 0,6109.
+[2026-12-14 15:27:37 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6447 -> 0.6109
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6447 para 0,6109.
