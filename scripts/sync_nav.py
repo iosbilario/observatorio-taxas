@@ -99,8 +99,8 @@ def chave_ativa(rel: str) -> str | None:
         return "rebobinador"
     if rel == "var.html":
         return "var"
-    if rel == "retransmissora.html":
-        return "embeds"
+    if rel.startswith("noticias/"):
+        return "noticias"
     if rel.startswith(("reajuste/", "correcao/", "comparador/", "simulador-cdi/")):
         return "calculadoras"
     if rel.startswith("indicadores/"):

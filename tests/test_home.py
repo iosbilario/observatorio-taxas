@@ -67,8 +67,8 @@ class PaginaInicial(unittest.TestCase):
     def test_novidades_destacam_paginas_novas(self):
         html = home()
         bloco = re.search(r"<!-- novidades:inicio -->(.*?)<!-- novidades:fim -->", html, re.S).group(1)
-        for href in ("focus/", "resumo-do-mes/", "tesouro-direto/", "dados/",
-                     "quanto-rende-a-poupanca/"):
+        for href in ("noticias/lci-lca-imposto-de-renda-5-por-cento/", "focus/", "resumo-do-mes/",
+                     "tesouro-direto/", "quanto-rende-a-poupanca/"):
             self.assertIn(f'href="{href}"', bloco)
             self.assertTrue((DOCS / href / "index.html").is_file(), href)
         # O cartão de período aponta para o mês fechado mais recente do IPCA.

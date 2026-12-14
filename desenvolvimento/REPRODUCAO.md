@@ -44,6 +44,7 @@ python scripts/build_correcao.py        # páginas de correção
 python scripts/build_indicadores.py     # /indicadores/ (a partir da v1.8.0)
 python scripts/build_ferramentas.py     # comparador e simulador (a partir da v1.8.0)
 python scripts/build_guias.py           # /guias/ (a partir da v1.9.0)
+python scripts/build_noticias.py        # /noticias/ e /noticias/feed.xml
 python scripts/build_evolucao.py        # /reajuste/evolucao/ (a partir da v1.10.0)
 python scripts/build_mudancas.py        # /mudancas/ (a partir da v1.10.0)
 python scripts/build_divulgacoes.py     # /divulgacoes/ e feed.xml (a partir da v1.10.0)

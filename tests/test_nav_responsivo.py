@@ -1,7 +1,7 @@
 """Regressão do header compacto e das margens da home (bug de responsividade).
 
 Reproduzido em 01/12/2026, Chrome, zoom 100%:
-- 1100 px: "Calculadoras" e "Embeds" por baixo do botão do GitHub (o <nav>
+- 1100 px: "Calculadoras" e o último item do menu por baixo do botão do GitHub (o <nav>
   tinha min-width:0 e white-space:nowrap nos links, então encolhia e os links
   vazavam sobre os controles);
 - 768 px: links fora da tela e rolagem horizontal (scrollWidth 925), e o
