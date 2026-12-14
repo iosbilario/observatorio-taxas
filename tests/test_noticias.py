@@ -115,6 +115,11 @@ class Noticias(unittest.TestCase):
         self.assertIn('<a href="{{P}}retransmissora.html">Embeds</a>', rodape)
         self.assertIn('<a href="{{P}}noticias/">Notícias</a>', rodape)
 
+    def test_render_index_regenera_noticias_antes_do_sitemap(self):
+        render = (ROOT / "scripts" / "render_index.py").read_text(encoding="utf-8")
+        self.assertIn("import build_noticias", render)
+        self.assertLess(render.index("build_noticias.main()"), render.index("n = rebuild_sitemap()"))
+
     def test_noticias_publicadas_estao_no_sitemap(self):
         sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://observatoriodetaxas.tec.br/noticias/</loc>", sitemap)

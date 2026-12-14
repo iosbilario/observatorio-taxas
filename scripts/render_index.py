@@ -13,7 +13,9 @@ index.html, blocos ESTÁTICOS (funcionam sem JavaScript):
   <!-- var:inicio -->       recibo do VAR (IPCA 2019-2022 vs 2023-hoje), com veredito
   <!-- rebobinar:inicio -->  fita de 6 meses + a manchete do mês atual
 
-Também regenera docs/sitemap.xml com todas as páginas (topo + reajuste + correção).
+Também regenera a seção editorial /noticias/ e docs/sitemap.xml com todas as
+páginas (topo + reajuste + correção). Notícias entra aqui porque monitor e
+validate já chamam este script antes de sync_nav.py e do sitemap.
 
 Roda DEPOIS do fetch no cron. O JS da página hidrata por cima (sparklines,
 calculadora), mas todos os números aparecem no HTML cru. Idempotente, só stdlib.
@@ -621,6 +623,10 @@ def main() -> None:
     html = inject(html, "var", bloco_var())
     html = inject(html, "rebobinar", bloco_rebobinar())
     INDEX.write_text(html, encoding="utf-8")
+    # Notícias: textos editoriais estáticos, regenerados antes do sitemap e
+    # do sync_nav.py dos workflows, para menu e rodapé entrarem nas páginas.
+    import build_noticias
+    build_noticias.main()
     # Núcleo em inglês: regenera docs/en/ dos mesmos dados antes do sitemap,
     # para as URLs EN entrarem nele na mesma passada.
     sys.path.insert(0, str(ROOT / "scripts"))
