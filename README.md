@@ -147,6 +147,10 @@ fica em [`servidor_mcp/`](servidor_mcp/).
   e pelo [Glama](https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas),
   com propriedade verificada nos dois. Os selos no topo deste README mostram
   nota e status ao vivo.
+- **Listagens:** o Observatório está nas listas brasileiras de APIs públicas
+  [apis-publicas-brasil](https://github.com/LuisGustavoDev/apis-publicas-brasil)
+  e [APIs-PublicasBrasil](https://github.com/IF-TI/APIs-PublicasBrasil),
+  na categoria de economia.
 - **Custo:** R$ 0. Render Free num workspace sem cartão; o serviço dorme após
   15 minutos sem uso e leva cerca de 1 minuto para acordar.
 

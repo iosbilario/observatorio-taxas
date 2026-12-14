@@ -63,6 +63,20 @@
             "origem": "https://www.instagram.com/observatoriodetaxas/",
             "tipo": "perfil no Instagram, link da bio",
             "visto_em": "2026-12-12"
+        },
+        {
+            "ancora": "Observat\u00f3rio de Taxas",
+            "destino": "https://observatoriodetaxas.tec.br/",
+            "origem": "https://github.com/LuisGustavoDev/apis-publicas-brasil",
+            "tipo": "lista brasileira de APIs p\u00fablicas, categoria economia",
+            "visto_em": "2026-12-14"
+        },
+        {
+            "ancora": "Observat\u00f3rio de Taxas",
+            "destino": "https://observatoriodetaxas.tec.br/",
+            "origem": "https://github.com/IF-TI/APIs-PublicasBrasil",
+            "tipo": "lista brasileira de APIs p\u00fablicas, categoria economia",
+            "visto_em": "2026-12-14"
         }
     ]
 }

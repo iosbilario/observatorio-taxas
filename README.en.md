@@ -148,6 +148,10 @@ HTTP). The code lives in [`servidor_mcp/`](servidor_mcp/).
   and by [Glama](https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas),
   with ownership verified on both. The badges at the top of this README show
   live score and status.
+- **Listings:** Observatório is listed in the Brazilian public API lists
+  [apis-publicas-brasil](https://github.com/LuisGustavoDev/apis-publicas-brasil)
+  and [APIs-PublicasBrasil](https://github.com/IF-TI/APIs-PublicasBrasil),
+  under the economy category.
 - **Cost:** R$ 0. Render Free on a workspace with no card; the service sleeps
   after 15 minutes idle and takes about 1 minute to wake up.
 
