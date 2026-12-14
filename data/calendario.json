@@ -453,7 +453,7 @@
    },
    "titulo": "Copom, 280ª reunião",
    "vigencia": {
-    "detectado_em": "2026-11-25T17:40:47-03:00",
+    "detectado_em": null,
     "inicio": "2026-08-06",
     "meta": 14.0
    }
@@ -552,7 +552,7 @@
    },
    "titulo": "Copom, 281ª reunião",
    "vigencia": {
-    "detectado_em": "2026-11-25T17:40:47-03:00",
+    "detectado_em": null,
     "inicio": "2026-09-17",
     "meta": 13.75
    }
@@ -651,7 +651,7 @@
    },
    "titulo": "Copom, 282ª reunião",
    "vigencia": {
-    "detectado_em": "2026-11-25T17:40:47-03:00",
+    "detectado_em": null,
     "inicio": "2026-11-05",
     "meta": 13.75
    }
