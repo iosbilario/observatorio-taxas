@@ -154,13 +154,13 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 19
+   "versoes": 20
   },
   {
    "codigo": 4513,
    "nome": "Dívida líquida do setor público",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 3
+   "versoes": 4
   }
  ]
 }
