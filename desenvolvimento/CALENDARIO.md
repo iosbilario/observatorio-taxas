@@ -8,8 +8,8 @@ divulgação" (fichas do IPCA, do IPCA-15 e da Meta Selic) saem de
 
 | Família | Fonte | Tipo | Arquivo no repositório |
 | --- | --- | --- | --- |
-| IPCA (produto 9256) e IPCA-15 (produto 9260) | [API do calendário do IBGE](https://servicodados.ibge.gov.br/api/v3/calendario/) | estruturada, coletada a cada 6 horas por `fetch_calendario.py` | `data/calendario_fontes.json` (`ibge`) |
-| Decisões já comunicadas do Copom | [API de comunicados do Copom](https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20) | estruturada, coletada a cada 6 horas | `data/calendario_fontes.json` (`copom_decisoes`) |
+| IPCA (produto 9256) e IPCA-15 (produto 9260) | [API do calendário do IBGE](https://servicodados.ibge.gov.br/api/v3/calendario/) | estruturada, consultada nas tentativas horárias do monitor por `fetch_calendario.py` | `data/calendario_fontes.json` (`ibge`) |
+| Decisões já comunicadas do Copom | [API de comunicados do Copom](https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20) | estruturada, consultada nas tentativas horárias do monitor | `data/calendario_fontes.json` (`copom_decisoes`) |
 | Datas das reuniões futuras do Copom | notas oficiais do BC: [calendário 2026](https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739) (Comunicado nº 43.383, 24/06/2025) e [calendário 2027](https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173) (Comunicado nº 45.452, 23/06/2026) | editorial: não há interface estável para as reuniões futuras | `data/calendario_copom.json` |
 
 Cobertura conferida em 26/11/2026: IPCA até a divulgação de 12/01/2027

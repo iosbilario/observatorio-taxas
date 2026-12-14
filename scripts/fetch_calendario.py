@@ -62,7 +62,7 @@ def main() -> None:
     if SAIDA.exists():
         anterior = json.loads(SAIDA.read_text(encoding="utf-8"))
     novo = dict(anterior)
-    # Só o dia: a conferência roda a cada 6 horas, e a hora mudaria o arquivo
+    # Só o dia: a conferência tenta de hora em hora, e a hora mudaria o arquivo
     # (e geraria commit) em toda coleta.
     agora = datetime.now(timezone.utc).astimezone(BRT).date().isoformat()
     for nome, url, extrai in (("ibge", IBGE, ibge), ("copom_decisoes", COPOM, copom)):

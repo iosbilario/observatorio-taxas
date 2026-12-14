@@ -36,7 +36,7 @@ Console entrega amostra. A lista serve para acompanhar crescimento e descobrir
 citação nova, não para auditar o total absoluto.
 
 A coleta roda uma vez por semana num workflow próprio (backlinks.yml), fora do
-robô de 6 horas das séries. O arquivo do workflow fica pronto em
+robô horário das séries. O arquivo do workflow fica pronto em
 `desenvolvimento/backlinks-workflow.yml` para ser copiado para
 `.github/workflows/backlinks.yml` por quem tem permissão de workflow no repo.
 """

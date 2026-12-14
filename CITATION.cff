@@ -9,7 +9,7 @@ title: "Observatório de Taxas"
 abstract: >-
   Software de engenharia de dados que coleta indicadores econômicos brasileiros
   na API pública do SGS (Sistema Gerenciador de Séries Temporais) do Banco
-  Central do Brasil a cada 6 horas, versiona as séries históricas em Git (um
+  Central do Brasil com tentativas de hora em hora, versiona as séries históricas em Git (um
   commit por mudança de valor) e gera um site estático com reajuste de
   contratos pelo acumulado de 12 meses, correção monetária entre datas e
   gráficos incorporáveis. Acumulados e fatores são calculados por composição

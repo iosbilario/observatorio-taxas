@@ -45,7 +45,7 @@ canônico continua sendo `data/` na raiz.
 ```
 observatorio-taxas/
 ├── .github/workflows/
-│   ├── monitor.yml          # a cada 6 h: coleta → páginas → commit/push
+│   ├── monitor.yml          # tentativas de hora em hora: coleta → páginas → commit/push
 │   ├── validate.yml         # testes em pull request (não toca na coleta)
 │   └── indexnow.yml         # avisa buscadores das URLs alteradas, após o deploy
 ├── .github/FUNDING.yml      # botão Sponsor → /apoie/
@@ -212,4 +212,4 @@ a conta continuarem ativas.
 1. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*, para o `monitor.yml` commitar os snapshots com o `GITHUB_TOKEN`.
 2. **Settings → Pages:** *Deploy from a branch*, branch `main`, pasta `/docs`.
 3. Domínio próprio em `docs/CNAME` (`observatoriodetaxas.tec.br`).
-4. Rode o workflow uma vez (**Actions → monitor → Run workflow**) para gerar os primeiros JSONs. Depois ele roda sozinho a cada 6 horas.
+4. Rode o workflow uma vez (**Actions → monitor → Run workflow**) para gerar os primeiros JSONs. Depois as tentativas de coleta rodam de hora em hora, disparadas por um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva.
