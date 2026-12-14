@@ -123,6 +123,16 @@ def completa_janela(base_url: str, codigo, novos: list[dict], hoje) -> list[dict
     return sorted(por_data.values(), key=lambda p: _chave_data(p["data"]))
 
 
+def mesmo_valor(a, b) -> bool:
+    """Igualdade de valor da série como número, não como texto: o SGS pode
+    devolver o mesmo número com outra formatação (1621 e 1621.00) e isso
+    não é revisão. Sem número dos dois lados, compara o texto."""
+    try:
+        return float(str(a).replace(",", ".")) == float(str(b).replace(",", "."))
+    except ValueError:
+        return str(a) == str(b)
+
+
 def merge_history(existing: list[dict], novos: list[dict]) -> list[dict]:
     """Funde por data (novos sobrescrevem revisões), remove duplicatas, ordena."""
     por_data = {p["data"]: {"data": p["data"], "valor": p["valor"]} for p in existing}
@@ -135,7 +145,7 @@ def data_ultima_mudanca(history: list[dict]):
     """Data de referência do ponto mais recente cujo valor diferiu do anterior."""
     ultima = history[0]["data"] if history else None
     for i in range(1, len(history)):
-        if str(history[i]["valor"]) != str(history[i - 1]["valor"]):
+        if not mesmo_valor(history[i]["valor"], history[i - 1]["valor"]):
             ultima = history[i]["data"]
     return ultima
 
@@ -240,7 +250,7 @@ def compara(codigo, nome: str, existing: list[dict], novos: list[dict]) -> tuple
     for p in sorted(novos, key=lambda p: _chave_data(p["data"])):
         if p["data"] not in antigos:
             obs.append({"codigo": codigo, "nome": nome, "data": p["data"], "valor": str(p["valor"])})
-        elif antigos[p["data"]] != str(p["valor"]):
+        elif not mesmo_valor(antigos[p["data"]], p["valor"]):
             rev.append({"codigo": codigo, "nome": nome, "data": p["data"],
                         "antes": antigos[p["data"]], "depois": str(p["valor"])})
     return obs, rev
@@ -411,7 +421,7 @@ def main() -> None:
     append_changelog(eventos)
     # IPCA por região e por grupo (IBGE SIDRA tabela 7060): retrato próprio em
     # data/ipca_regiao_grupo.json, coletado aqui para andar junto com a coleta
-    # de 6 em 6 horas do monitor.yml. Em falha, o coletor mantém o retrato
+    # de hora em hora do monitor.yml. Em falha, o coletor mantém o retrato
     # guardado. As páginas são geradas depois, do retrato, sem rede
     # (build_indicadores.py), então o CI de PR não depende da API do IBGE.
     try:

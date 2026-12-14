@@ -460,7 +460,7 @@ footer a{color:var(--ink-2)}
           <p class="subtitulo">Selic, IPCA, dólar, IGP-M e desemprego direto do Banco Central, com a fonte de cada número e histórico desde 2015.</p>
           <ul class="confianca">
             <li>Fonte: <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener noreferrer">SGS do Banco Central</a></li>
-            <li>Atualizado a cada 6 horas</li>
+            <li>Conferido em tentativas de hora em hora</li>
             <li>Histórico <a href="https://github.com/iosbilario/observatorio-taxas" target="_blank" rel="noopener noreferrer">versionado no Git</a></li>
             <li>Código aberto, grátis e sem cadastro</li>
           </ul>
@@ -742,7 +742,7 @@ footer a{color:var(--ink-2)}
         </div>
         <div class="faq">
         <details open><summary>De onde vêm os números?</summary><p>Da API pública do SGS, o Sistema Gerenciador de Séries Temporais do Banco Central. O Banco Central também distribui séries de outros produtores: IPCA, INPC e desemprego são do IBGE, e IGP-M e IGP-DI são da FGV IBRE. Cada página informa o produtor e o código da série.</p></details>
-        <details><summary>Com que frequência o site é atualizado?</summary><p>A coleta roda a cada 6 horas. Um número só muda quando o Banco Central ou o produtor publica um valor novo, e cada mudança fica registrada como um commit no repositório.</p></details>
+        <details><summary>Com que frequência o site é atualizado?</summary><p>A coleta tenta rodar de hora em hora. Um número só muda quando o Banco Central ou o produtor publica um valor novo, e cada mudança fica registrada como um commit no repositório.</p></details>
         <details><summary>O que significam ▲, ▼ e ■?</summary><p>É a variação em relação ao último valor do mês anterior: ▲ subiu, ▼ caiu e ■ ficou igual. Para taxas, a diferença é em pontos percentuais; para o dólar, em reais.</p></details>
         <details><summary>Posso usar os números num contrato ou numa matéria?</summary><p>Pode citar, com a fonte. Para um contrato, vale o índice e o mês que o contrato prevê. O conteúdo é informativo e não é recomendação financeira nem orientação jurídica.</p></details>
         <details><summary>O site é gratuito?</summary><p>Sim. Não tem cadastro, o código é aberto e os dados podem ser baixados em JSON.</p></details>

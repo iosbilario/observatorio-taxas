@@ -746,7 +746,7 @@ R$ {fmt_num(spread, 4)}, bem menor que o spread de balcão, que embute o lucro d
     sal = sal_pts[-1]
     sal_desde = sal["dt"]
     for p in reversed(sal_pts):
-        if p["valor"] != sal["valor"]:
+        if float(p["valor"]) != float(sal["valor"]):
             break
         sal_desde = p["dt"]
     por_ano: dict[int, list[dict]] = {}

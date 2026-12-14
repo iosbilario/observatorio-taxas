@@ -88,6 +88,14 @@ class Coleta(unittest.TestCase):
         self.assertEqual(obs, [{"codigo": 433, "nome": "IPCA", "data": "01/10/2026", "valor": "0.30"}])
         self.assertEqual(rev, [{"codigo": 433, "nome": "IPCA", "data": "01/09/2026", "antes": "0.20", "depois": "0.25"}])
 
+    def test_mesmo_numero_com_outra_formatacao_nao_e_revisao(self):
+        # O SGS devolveu o salário mínimo como 1621.00 onde o histórico tinha
+        # 1621, e a página inventou 8 revisões de valor igual (14/12/2026).
+        antes = [{"data": "01/05/2026", "valor": "1621"}]
+        novos = [{"data": "01/05/2026", "valor": "1621.00"}]
+        obs, rev = fetch.compara(1619, "Salário mínimo", antes, novos)
+        self.assertEqual((obs, rev), ([], []))
+
     def _roda(self, raiz: Path, respostas: dict, versao: str | None = SHA_A):
         (raiz / "data").mkdir(exist_ok=True)
         (raiz / "docs" / "data").mkdir(parents=True, exist_ok=True)
@@ -190,7 +198,7 @@ class Pagina(unittest.TestCase):
         html = bm.pagina({"coletas": [self.COLETA]}, {})
         self.assertIn("<b>Última mudança publicada:</b>", html)
         self.assertIn('data-verificacao data-publicado="2026-11-25T13:26:01-03:00"', html)
-        self.assertIn("Uma verificação sem mudança não gera publicação.", html)
+        self.assertIn("só renova o sinal de vida da última conferência", html)
         self.assertIn("connect-src 'self' https://api.github.com", html)
         self.assertIn('src="../mudancas.js"', html)
 

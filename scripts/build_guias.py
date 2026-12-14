@@ -304,7 +304,7 @@ Matematicamente o valor diminuiria. Em contratos, aplicar ou não a redução de
 
 <h2>De onde vêm os números</h2>
 <p>As variações mensais saem da API pública do SGS: série 433 (IPCA), 188 (INPC), 189 (IGP-M) e 190 (IGP-DI). A
-coleta roda a cada 6 horas e o histórico fica versionado no
+coleta tenta rodar de hora em hora e o histórico fica versionado no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório do projeto</a>, onde dá para refazer
 qualquer conta.</p>
 """

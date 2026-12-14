@@ -2,7 +2,7 @@
 dados.py — Leitura das séries publicadas pelo Observatório, com cache.
 
 Fonte padrão: os JSON públicos do site (https://observatoriodetaxas.tec.br/data/),
-os mesmos que o GitHub Pages serve e que o robô atualiza a cada 6 horas. O
+os mesmos que o GitHub Pages serve e que o robô tenta atualizar de hora em hora. O
 servidor MCP não consulta o SGS diretamente: devolve exatamente o que o
 Observatório publicou, com a data da coleta.
 

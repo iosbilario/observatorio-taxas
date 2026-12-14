@@ -50,7 +50,7 @@ DADOS = Dados()
 INSTRUCOES = (
     "Indicadores econômicos brasileiros publicados pelo Observatório de Taxas a partir do SGS do Banco Central, "
     "com cálculos de correção pelo produto das variações mensais. Cada resposta informa produtor, distribuidor, "
-    "licença, unidade, data de referência e data da coleta. Os dados são atualizados a cada 6 horas."
+    "licença, unidade, data de referência e data da coleta. Os dados são conferidos em tentativas de hora em hora."
 )
 
 mcp = MCPServer(name="observatorio-taxas", title="Observatório de Taxas", instructions=INSTRUCOES,

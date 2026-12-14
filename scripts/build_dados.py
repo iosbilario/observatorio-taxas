@@ -61,7 +61,7 @@ def pagina(linhas: list[dict]) -> str:
     title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
             "com produtor, licença e último dado de cada uma. Séries oficiais do SGS do Banco Central, "
-            "coletadas a cada 6 horas e versionadas em aberto.")
+            "conferidas em tentativas de hora em hora e versionadas em aberto.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
     catalogo = {
         "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",
@@ -114,8 +114,8 @@ def pagina(linhas: list[dict]) -> str:
 que o Excel em português abre direto e JSON para programas. Cada linha diz quem produz o número e sob qual licença
 ele pode ser reutilizado.</p>
 <p class="mut">O CSV usa separador ponto e vírgula, vírgula decimal e datas em dd/mm/aaaa, com uma observação por
-linha e o histórico completo da série. Os valores são os publicados no SGS do Banco Central do Brasil, coletados a
-cada 6 horas sem alteração, e cada mudança vira um commit no
+linha e o histórico completo da série. Os valores são os publicados no SGS do Banco Central do Brasil, conferidos em tentativas
+de hora em hora sem alteração, e cada mudança vira um commit no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>, então dá para conferir o que
 mudou e quando. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>, e
 assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
