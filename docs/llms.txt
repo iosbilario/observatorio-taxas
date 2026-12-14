@@ -1,6 +1,6 @@
 # Observatório de Taxas
 
-> Indicadores econômicos oficiais do Brasil — Selic, IPCA, dólar, IGP-M, desemprego e outros — coletados da API pública do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central a cada 6 horas. O histórico completo vive versionado em Git desde 2015: cada coleta é um commit, então todo número é auditável ponto a ponto no repositório.
+> Indicadores econômicos oficiais do Brasil — Selic, IPCA, dólar, IGP-M, desemprego e outros — coletados da API pública do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central, com tentativas de coleta de hora em hora. O histórico completo vive versionado em Git desde 2015: cada coleta é um commit, então todo número é auditável ponto a ponto no repositório.
 
 Site 100% estático (GitHub Pages), gratuito e sem cadastro. Os dados são arquivos JSON sob `/data/`, no formato `[{"data": "dd/mm/aaaa", "valor": "14.25"}, ...]` — `valor` é string com ponto decimal, ordenado por data. Os números do dia são "assados" direto no HTML da primeira página (entre os marcadores `<!-- boletim:inicio -->` e `<!-- boletim:fim -->`, reescritos a cada coleta), então funcionam sem JavaScript. Termos de uso por série em https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md: séries do Banco Central sob ODbL 1.0; IPCA, INPC, IGP-M e IGP-DI seguem os termos do IBGE e da FGV IBRE (não são relicenciadas). Código sob MIT. Código e histórico: https://github.com/iosbilario/observatorio-taxas — mantido por LBP Tecnologia.
 

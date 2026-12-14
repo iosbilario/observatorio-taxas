@@ -19,7 +19,7 @@ Dois modos, de propósito separados:
 
   python scripts/build_ipca_regiao_grupo.py --coletar
       Consulta a API e grava o retrato em data/ipca_regiao_grupo.json (e o
-      espelho docs/data/ipca_regiao_grupo.json). Quem roda este modo é o fetch.py, na coleta de 6 em 6 horas do
+      espelho docs/data/ipca_regiao_grupo.json). Quem roda este modo é o fetch.py, nas tentativas horárias de coleta do
       monitor.yml. Se a API não responder, mantém o retrato guardado e avisa, sem
       derrubar a coleta. Se nada mudou, o arquivo não é tocado, então a
       data da coleta exibida nas páginas é a data em que o retrato atual

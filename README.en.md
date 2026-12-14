@@ -49,7 +49,7 @@
 Observatório de Taxas (Rates Observatory) publishes Brazilian economic
 indicators (Selic, IPCA, INPC, IGP-M, CDI, exchange rates, credit,
 unemployment and more, 27 series) with the full history behind every number.
-A robot collects the series every 6 hours and records each change as a commit
+A robot tries to collect the series every hour and records each change as a commit
 in this repository. The site is static, free and needs no account, with light
 and dark modes built with [Refy Design](https://refy.design/). The core of
 the site also exists in English, at
@@ -331,7 +331,7 @@ endpoint: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-m
 
 | Workflow | When it runs | What it does |
 | --- | --- | --- |
-| [`monitor.yml`](.github/workflows/monitor.yml) | Hourly attempts and on demand | Collects the series and the repository stars, generates the pages, updates CSP and social card, and commits only if something changed or the check record is older than 6 hours. GitHub scheduling delays and drops runs, so attempts are hourly and the check record in meta.json is the heartbeat the stale-collection warning reads |
+| [`monitor.yml`](.github/workflows/monitor.yml) | Hourly attempts and on demand | Collects the series and the repository stars, generates the pages, updates CSP and social card, and commits only if something changed or the check record is older than 6 hours. GitHub scheduling delays and drops runs, so an external trigger on cron-job.org fires the hourly attempt via workflow_dispatch, with the GitHub cron as backup and the check record in meta.json is the heartbeat the stale-collection warning reads |
 | [`validate.yml`](.github/workflows/validate.yml) | On pull requests | Runs the site and MCP server tests, regenerates the pages and checks the result matches what was committed. It does not touch collection |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | After the monitor, on pushes to `main` and every 6 hours | Notifies search engines only about changed URLs, after deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | Every 5 minutes, by schedule | Calls the MCP server's `/health` so it does not sleep. GitHub can delay this schedule by hours, so the server sometimes takes about 1 minute to answer the first call |

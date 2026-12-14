@@ -361,7 +361,7 @@ def pagina_indicador(codigo: int) -> None:
 <p class="big">{esc(valor_fmt(codigo, valor))}</p>
 <p>Reference date: <b>{esc(data_en(a['data']))}</b> · Producer: {esc(produtor_en(codigo))} ·
 Source: SGS series {codigo} from the Central Bank of Brazil.</p>
-{nota_revisao_en(codigo)}<p class="mut">Collected every 6 hours and versioned in Git since 2015. Every change is an auditable commit.</p>
+{nota_revisao_en(codigo)}<p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 {bloco_next_en(codigo)}
 <section class="card">
@@ -425,7 +425,7 @@ Free, no sign-up, open code.</p>
 <tbody>{linhas}</tbody>
 </table></div>
 <p class="mut">All 27 series: <a href="indicadores/">indicators index</a>.
-Data collected every 6 hours; each change becomes an auditable Git commit.</p>
+Collection attempted every hour; each change becomes an auditable Git commit.</p>
 </section>
 <section class="card">
 <h2>Tools</h2>
@@ -474,7 +474,7 @@ def pagina_dados() -> None:
 <p class="crumb"><a href="../index.html">Dashboard</a> / Open data</p>
 <h1>Open data</h1>
 <p class="lead">Every series as CSV and JSON, with producer, license and latest
-reference date. History since 2015, collected every 6 hours from the Central
+reference date. History since 2015, with collection attempted every hour from the Central
 Bank of Brazil's SGS and versioned in Git.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
@@ -584,7 +584,7 @@ calculations with the same formula as the website.</p>
 <p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
 <p>Transport: Streamable HTTP, no login and no access key.</p>
 <p>Data is the same the website publishes, collected from the Central Bank of
-Brazil's SGS every 6 hours. It is not real-time data.</p>
+Brazil's SGS, with collection attempts every hour. It is not real-time data.</p>
 <p>Registry: listed in the <a href="https://registry.modelcontextprotocol.io/">official
 MCP registry</a> as <code>io.github.iosbilario/observatorio-de-taxas</code>, verified by
 <a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas">mcptry</a>

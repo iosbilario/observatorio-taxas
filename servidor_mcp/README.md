@@ -9,7 +9,7 @@ Página pública: [observatoriodetaxas.tec.br/mcp](https://observatoriodetaxas.t
 ## Arquitetura
 
 ```
-SGS/BCB ──(robô a cada 6 h, monitor.yml)──> data/*.json ──> GitHub Pages
+SGS/BCB ──(robô de hora em hora, monitor.yml)──> data/*.json ──> GitHub Pages
                                                               │ /data/<codigo>_history.json
                                                               ▼
                       ChatGPT / Claude ──HTTPS──> servidor MCP (este diretório)
