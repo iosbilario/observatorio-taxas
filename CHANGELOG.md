@@ -1577,3 +1577,7 @@
     ↳ Taxa Legal - mensal (%): subiu de 0,1983 para 0,4506.
 [2026-12-13 07:11:56 +0000] Taxa Legal - mensal (%): 0.450641 -> 0.706607
     ↳ Taxa Legal - mensal (%): subiu de 0,4506 para 0,7066.
+[2026-12-14 14:04:03 +0000] TR - Taxa Referencial (%): 0.1440 -> 0.1103
+    ↳ TR - Taxa Referencial (%): caiu de 0,144 para 0,1103.
+[2026-12-14 14:04:03 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6447 -> 0.6109
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6447 para 0,6109.
