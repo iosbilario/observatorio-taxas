@@ -119,21 +119,26 @@ def corpo_do_partial(caminho: Path = PARTIAL) -> str:
     return sem_comentario.strip()
 
 
-def ultima_publicacao() -> str:
-    """Quando a coleta publicou dados novos pela última vez (meta.json).
-    Vai no header de cada página para o nav.js avisar, no navegador do
-    visitante, se a última publicação passar de 12 horas. O aviso precisa
-    aparecer mesmo quando a coleta para, por isso a comparação é com o
-    relógio de quem visita, não na geração da página."""
+def ultima_conferencia() -> str:
+    """Quando a coleta conferiu as fontes pela última vez (meta.json).
+
+    É o sinal de vida gravado pelo fetch.py, no máximo a cada 6 horas,
+    e não a última publicação de dados novos: fim de semana quieto não
+    é coleta parada. Vai no header de cada página para o nav.js avisar,
+    no navegador do visitante, se a última conferência passar de 12
+    horas. A comparação é com o relógio de quem visita, não na geração
+    da página, para o aviso aparecer justamente quando a coleta para.
+    Meta antigo, sem conferido_em, cai para o gerado_em."""
     try:
-        return json.loads((DOCS / "data" / "meta.json").read_text(encoding="utf-8")).get("gerado_em", "")
+        meta = json.loads((DOCS / "data" / "meta.json").read_text(encoding="utf-8"))
+        return meta.get("conferido_em") or meta.get("gerado_em", "")
     except (OSError, ValueError):
         return ""
 
 
 def bloco(corpo: str, prefixo: str, ativo: str | None, lang_href: str = "") -> str:
     html = (corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
-            .replace("{{ULTIMA_PUBLICACAO}}", ultima_publicacao()))
+            .replace("{{ULTIMA_CONFERENCIA}}", ultima_conferencia()))
     if ativo:
         alvo = f'data-nav="{ativo}"'
         if alvo not in html:

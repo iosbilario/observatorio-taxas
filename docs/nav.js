@@ -47,19 +47,20 @@
   else if (estreito.addListener) estreito.addListener(aoMudar);
 })();
 
-/* Aviso de coleta velha. O header carrega, em data-ultima-publicacao, o
-   instante em que a coleta publicou dados novos pela última vez
-   (docs/data/meta.json, replicado pelo sync_nav.py). Se esse instante
-   estiver a mais de 12 horas do relógio do visitante, aparece um aviso
-   discreto abaixo do header. A comparação é no navegador de propósito:
-   o aviso precisa aparecer justamente quando a coleta para de gerar
-   páginas novas. Sem JavaScript, nada muda. */
+/* Aviso de coleta velha. O header carrega, em data-ultima-conferencia,
+   o instante em que a coleta conferiu as fontes pela última vez
+   (conferido_em do docs/data/meta.json, replicado pelo sync_nav.py).
+   É sinal de vida, não última publicação: período quieto sem número
+   novo não dispara o aviso. Se a conferência passar de 12 horas do
+   relógio do visitante, aparece um aviso discreto abaixo do header.
+   A comparação é no navegador de propósito: o aviso precisa aparecer
+   justamente quando a coleta para. Sem JavaScript, nada muda. */
 (function () {
   "use strict";
   var LIMITE_MS = 12 * 60 * 60 * 1000;
-  var site = document.querySelector(".nav-site[data-ultima-publicacao]");
+  var site = document.querySelector(".nav-site[data-ultima-conferencia]");
   if (!site || !site.getAttribute) return;
-  var iso = site.getAttribute("data-ultima-publicacao");
+  var iso = site.getAttribute("data-ultima-conferencia");
   var publicado = Date.parse(iso || "");
   if (!publicado || Date.now() - publicado <= LIMITE_MS) return;
   var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
@@ -70,10 +71,10 @@
   aviso.setAttribute("role", "status");
   var p = document.createElement("p");
   p.textContent = en
-    ? "Heads up: the latest data publication here was on " + quando +
-      ", more than 12 hours ago. Collection checks every 6 hours and only publishes when something changes, so this may just be a quiet period, but treat the numbers as possibly stale."
-    : "Atenção: a última publicação de dados novos aqui foi em " + quando +
-      ", há mais de 12 horas. A coleta confere a cada 6 horas e só publica quando algo muda, então pode ser só um período sem divulgação nova, mas trate os números como possivelmente desatualizados.";
+    ? "Heads up: the last recorded check of the sources here was on " + quando +
+      ", more than 12 hours ago. Collection tries to check every hour and only publishes when something changes, so treat the numbers as possibly stale."
+    : "Atenção: a última conferência registrada das fontes aqui foi em " + quando +
+      ", há mais de 12 horas. A coleta tenta conferir de hora em hora e só publica quando algo muda, então trate os números como possivelmente desatualizados.";
   aviso.appendChild(p);
   site.parentNode.insertBefore(aviso, site.nextSibling);
 })();
