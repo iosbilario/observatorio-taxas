@@ -293,6 +293,7 @@ python scripts/build_correcao.py          # páginas de correção
 python scripts/build_indicadores.py       # /indicadores/ (uma página por série)
 python scripts/build_ferramentas.py       # /comparador/ e /simulador-cdi/
 python scripts/build_guias.py             # /guias/
+python scripts/build_noticias.py          # /noticias/ e /noticias/feed.xml
 python scripts/build_mudancas.py          # /mudancas/
 python scripts/build_divulgacoes.py       # /divulgacoes/
 python scripts/build_calendario.py        # /calendario/

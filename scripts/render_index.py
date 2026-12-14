@@ -431,14 +431,14 @@ def bloco_novidades() -> str:
     ref = pts[-1]["dt"] if pts else _meta_dt()
     mes = f"{MESC[ref.month - 1]} de {ref.year}"
     cards = [
+        ("noticias/lci-lca-imposto-de-renda-5-por-cento/", "Notícias", "LCI e LCA novas vão pagar Imposto de Renda?",
+         "O que continua isento, a conta do rendimento líquido e o que ainda falta para a regra virar lei."),
         ("focus/", "Projeções do mercado", "Boletim Focus",
          "O que as instituições consultadas pelo Banco Central projetam para IPCA, Selic, PIB e dólar, com a mediana de cada ano."),
         ("resumo-do-mes/", "Fechamento do mês", "Resumo do mês",
          "Os números do mês fechado numa página só, com texto pronto para copiar e imagem para compartilhar."),
         ("tesouro-direto/", "Títulos públicos", "Tesouro Direto",
          "Taxas e preços de compra e venda dos títulos do dia, direto do arquivo oficial do Tesouro Transparente."),
-        ("dados/", "Dados abertos", "Séries em CSV para Excel",
-         "Todas as séries em arquivo pronto para planilha, com fonte e licença de cada uma. O JSON continua lá."),
         (f"indicadores/{MESC[ref.month - 1]}-{ref.year}/", "Mês e ano fechados", f"Índices de {mes}",
          f"Os números fechados de {mes} lado a lado, e os do ano em curso, com a fonte de cada linha."),
         ("quanto-rende-a-poupanca/", "Conta aberta", "Quanto rende a poupança?",
@@ -552,13 +552,13 @@ def rebuild_sitemap() -> int:
     # divulgadas enquanto o coletor não estiver no ar.
     urls = [f"{BASE_URL}/", f"{BASE_URL}/rebobinar.html",
             f"{BASE_URL}/var.html", f"{BASE_URL}/retransmissora.html",
-            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/quanto-custa-o-credito/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
+            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/quanto-custa-o-credito/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/noticias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
     # Portas históricas do Rebobinar: uma página por ano e série.
     for padrao in ("quanto-era-a-selic-em-*", "quanto-valia-o-dolar-em-*",
                    "qual-foi-o-ipca-em-*", "quanto-era-o-salario-minimo-em-*"):
         for idx in sorted(docs.glob(padrao + "/index.html")):
             urls.append(f"{BASE_URL}/{idx.parent.name}/")
-    for sub in ("reajuste", "correcao", "indicadores", "guias"):
+    for sub in ("reajuste", "correcao", "indicadores", "guias", "noticias"):
         for idx in sorted((docs / sub).glob("*/index.html")):
             urls.append(f"{BASE_URL}/{sub}/{idx.parent.name}/")
     for idx in sorted((docs / "calendario").glob("*/index.html")):

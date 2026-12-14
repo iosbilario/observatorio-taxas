@@ -23,6 +23,12 @@ Site 100% estático (GitHub Pages), gratuito e sem cadastro. Os dados são arqui
 - [Comparador Selic, CDI e IPCA](https://observatoriodetaxas.tec.br/comparador/): acumulado por competência mensal das séries de Selic, CDI e IPCA acumulados no mês, gráfico, tabela e metodologia; parâmetros `de`, `ate` (aaaa-mm), `i` (cdi,selic,ipca) e `ver` (pct ou reais)
 - [Simulador de rendimento do CDI](https://observatoriodetaxas.tec.br/simulador-cdi/): X% do CDI com a taxa DI diária (SGS 4389), IR e IOF do CDB, IPCA do período e memória de cálculo em CSV; parâmetros `valor`, `percentual`, `periodo` (6m, 12m, 24m, 36m, 60m) ou `de` e `ate` (aaaa-mm-dd), `modo` (liquido ou bruto)
 
+## Notícias
+
+- [Notícias](https://observatoriodetaxas.tec.br/noticias/): mudanças de regra, decisões e divulgações explicadas com fonte aberta, data de revisão e a conta que muda
+- [LCI e LCA novas vão pagar Imposto de Renda de 5 por cento](https://observatoriodetaxas.tec.br/noticias/lci-lca-imposto-de-renda-5-por-cento/): situação em 14/12/2026, aguardando sanção, com o que continua isento e a conta do rendimento líquido
+- [RSS de Notícias](https://observatoriodetaxas.tec.br/noticias/feed.xml): feed próprio da seção, separado do RSS de divulgações
+
 ## Guias
 
 - [Guias](https://observatoriodetaxas.tec.br/guias/): textos práticos com números de exemplo atualizados a cada coleta

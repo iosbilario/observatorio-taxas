@@ -1,7 +1,7 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "8259fbcfb2a37d91",
-  "lastmod": "2026-12-13"
+  "hash": "e3223f1957fd4559",
+  "lastmod": "2026-12-14"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
   "hash": "ec7fef9d3440fb26",
@@ -1250,6 +1250,14 @@
  "https://observatoriodetaxas.tec.br/mudancas/": {
   "hash": "1d4e154d6958bd52",
   "lastmod": "2026-12-13"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/": {
+  "hash": "5163c6970608141b",
+  "lastmod": "2026-12-14"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/lci-lca-imposto-de-renda-5-por-cento/": {
+  "hash": "9617322f93f16af4",
+  "lastmod": "2026-12-14"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
   "hash": "0cd084d6c4e09636",

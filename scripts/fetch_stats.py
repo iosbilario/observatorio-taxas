@@ -80,6 +80,7 @@ SECOES = [
     ("Comparador", ("comparador",)),
     ("Simulador de CDI", ("simulador-cdi",)),
     ("VAR da Economia", ("var.html",)),
+    ("Notícias", ("noticias",)),
     ("Divulgações", ("divulgacoes", "feed.xml")),
     ("Calendário", ("calendario",)),
     ("O que mudou", ("mudancas",)),

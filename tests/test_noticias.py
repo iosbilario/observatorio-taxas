@@ -1,0 +1,125 @@
+"""Notícias em /noticias/: hub, texto piloto, feed próprio e menu.
+
+    python -m unittest tests.test_noticias -v
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_noticias  # noqa: E402
+
+SLUG = "lci-lca-imposto-de-renda-5-por-cento"
+URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
+
+
+class Noticias(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.saida = build_noticias.gerar()
+        cls.hub = cls.saida["noticias/index.html"]
+        cls.artigo = cls.saida[f"noticias/{SLUG}/index.html"]
+        cls.feed = cls.saida["noticias/feed.xml"]
+
+    def test_gera_hub_texto_e_feed(self):
+        self.assertEqual(set(self.saida), {
+            "noticias/index.html",
+            f"noticias/{SLUG}/index.html",
+            "noticias/feed.xml",
+        })
+        self.assertIn(f'href="{SLUG}/"', self.hub)
+        self.assertIn('href="feed.xml"', self.hub)
+
+    def test_metadados_do_texto(self):
+        titulo = re.search(r"<title>([^<]+)</title>", self.artigo).group(1)
+        self.assertLessEqual(len(titulo), 70)
+        self.assertIn(f'<link rel="canonical" href="{URL}"/>', self.artigo)
+        self.assertIn('<meta property="og:type" content="article"/>', self.artigo)
+        self.assertIn('<meta property="article:published_time" content="2026-12-14"/>', self.artigo)
+        self.assertIn('<meta property="article:modified_time" content="2026-12-14"/>', self.artigo)
+        self.assertIn('href="https://observatoriodetaxas.tec.br/noticias/feed.xml"', self.artigo)
+        self.assertEqual(self.artigo.count("<h1>"), 1)
+
+    def test_dados_estruturados_de_noticia(self):
+        blocos = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.artigo, re.S)
+        tipos = [json.loads(b)["@type"] for b in blocos]
+        self.assertIn("NewsArticle", tipos)
+        noticia = next(json.loads(b) for b in blocos if json.loads(b)["@type"] == "NewsArticle")
+        self.assertEqual(noticia["datePublished"], "2026-12-14")
+        self.assertEqual(noticia["dateModified"], "2026-12-14")
+        self.assertEqual(noticia["url"], URL)
+
+    def test_situacao_conta_fontes_e_aviso(self):
+        for trecho in (
+            "Situação em 14 de dezembro de 2026",
+            "aguarda sanção",
+            "Ainda não é lei",
+            "emitidos e",
+            "integralizados até 31 de dezembro de 2026 continuam isentos",
+            "85,5 por cento do CDI",
+            "94,7 por cento do CDI",
+            "não fecha essa lista antes da publicação oficial",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "lucascanuto.adv.br",
+            "bittarantunes.com",
+            "modusconsultoria.com.br",
+            "planalto.gov.br",
+        ):
+            self.assertIn(trecho, self.artigo)
+
+    def test_links_internos_relacionados_existem(self):
+        for href in (
+            "../../indicadores/cdi/",
+            "../../simulador-cdi/",
+            "../../comparador/",
+            "../../guias/selic/",
+            "../../quanto-rende-a-poupanca/",
+            "../../tesouro-direto/",
+        ):
+            self.assertIn(f'href="{href}"', self.artigo)
+            alvo = (DOCS / "noticias" / SLUG / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+
+    def test_texto_sem_marcas_proibidas(self):
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.artigo)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+        self.assertNotIn("None", texto)
+        self.assertNotIn("{", corpo)
+
+    def test_feed_proprio_valido(self):
+        raiz = ET.fromstring(self.feed)
+        itens = raiz.findall("./channel/item")
+        self.assertEqual(len(itens), 1)
+        self.assertEqual(itens[0].findtext("link"), URL)
+        self.assertIn("14 Dec 2026", itens[0].findtext("pubDate"))
+
+    def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
+        nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'<a href="\{\{P\}\}[^"]*" data-nav=', nav)), 6)
+        self.assertIn('<a href="{{P}}noticias/" data-nav="noticias">Notícias</a>', nav)
+        self.assertNotIn('data-nav="embeds"', nav)
+        rodape = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="{{P}}retransmissora.html">Embeds</a>', rodape)
+        self.assertIn('<a href="{{P}}noticias/">Notícias</a>', rodape)
+
+    def test_noticias_publicadas_estao_no_sitemap(self):
+        sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<loc>https://observatoriodetaxas.tec.br/noticias/</loc>", sitemap)
+        self.assertIn(f"<loc>{URL}</loc>", sitemap)
+
+
+if __name__ == "__main__":
+    unittest.main()
