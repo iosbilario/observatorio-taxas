@@ -208,7 +208,7 @@ flowchart TD
   G --> H["IndexNow<br/>changed URLs"]
   G -- "/data/*.json" --> I["servidor_mcp/<br/>Render Free"]
   I --> J["ChatGPT, Claude<br/>and other MCP clients"]
-  M{{"GitHub Actions<br/>monitor.yml, every 6 h"}} -.-> C
+  M{{"GitHub Actions<br/>monitor.yml, hourly attempts"}} -.-> C
   M -.-> E
   M -. "commit + push" .-> D
 ```
@@ -331,7 +331,7 @@ endpoint: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-m
 
 | Workflow | When it runs | What it does |
 | --- | --- | --- |
-| [`monitor.yml`](.github/workflows/monitor.yml) | Every 6 hours and on demand | Collects the series and the repository stars, generates the pages, updates CSP and social card, and commits only if something changed |
+| [`monitor.yml`](.github/workflows/monitor.yml) | Hourly attempts and on demand | Collects the series and the repository stars, generates the pages, updates CSP and social card, and commits only if something changed or the check record is older than 6 hours. GitHub scheduling delays and drops runs, so attempts are hourly and the check record in meta.json is the heartbeat the stale-collection warning reads |
 | [`validate.yml`](.github/workflows/validate.yml) | On pull requests | Runs the site and MCP server tests, regenerates the pages and checks the result matches what was committed. It does not touch collection |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | After the monitor, on pushes to `main` and every 6 hours | Notifies search engines only about changed URLs, after deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | Every 5 minutes, by schedule | Calls the MCP server's `/health` so it does not sleep. GitHub can delay this schedule by hours, so the server sometimes takes about 1 minute to answer the first call |

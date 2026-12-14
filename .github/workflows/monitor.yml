@@ -1,7 +1,7 @@
 # ============================================================================
 # monitor.yml — Motor do observatório (GitHub Actions).
 #
-# A cada 6 horas (e sob demanda via workflow_dispatch) consulta o SGS/BACEN,
+# Com tentativas de hora em hora (e sob demanda via workflow_dispatch) consulta o SGS/BACEN,
 # atualiza os snapshots em data/ e o CHANGELOG.md, e commita/empurra de volta
 # SOMENTE quando algo mudou. Custo zero, idempotente.
 # ============================================================================
@@ -9,7 +9,13 @@ name: monitor
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # a cada 6 horas (UTC)
+    # Tentativa de hora em hora, fora do minuto zero. O agendamento do
+    # GitHub atrasa e pula execuções, principalmente no começo da hora:
+    # com cron de 6 em 6 horas o monitor rodava uma ou duas vezes por
+    # dia. A coleta é idempotente e só commita quando algo muda ou o
+    # registro de conferência do meta.json vence 6 horas, então a
+    # tentativa horária não gera commit à toa.
+    - cron: "17 * * * *"
   workflow_dispatch:         # execução manual pela aba Actions
 
 permissions:

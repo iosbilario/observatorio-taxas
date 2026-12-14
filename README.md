@@ -206,7 +206,7 @@ flowchart TD
   G --> H["IndexNow<br/>URLs alteradas"]
   G -- "/data/*.json" --> I["servidor_mcp/<br/>Render Free"]
   I --> J["ChatGPT, Claude<br/>e outros clientes MCP"]
-  M{{"GitHub Actions<br/>monitor.yml, a cada 6 h"}} -.-> C
+  M{{"GitHub Actions<br/>monitor.yml, tentativas de hora em hora"}} -.-> C
   M -.-> E
   M -. "commit + push" .-> D
 ```
@@ -326,7 +326,7 @@ publicado: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-
 
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
-| [`monitor.yml`](.github/workflows/monitor.yml) | A cada 6 horas e sob demanda | Coleta as séries e as estrelas do repositório, gera as páginas, atualiza CSP e card social, e commita só se algo mudou |
+| [`monitor.yml`](.github/workflows/monitor.yml) | Tentativas de hora em hora e sob demanda | Coleta as séries e as estrelas do repositório, gera as páginas, atualiza CSP e card social, e commita só se algo mudou ou se o registro de conferência venceu 6 horas. O agendamento do GitHub atrasa e pula execuções, então a tentativa é horária e o registro de conferência no meta.json é o sinal de vida que o aviso de coleta velha lê |
 | [`validate.yml`](.github/workflows/validate.yml) | Em pull requests | Roda os testes do site e do servidor MCP, regenera as páginas e confere que o resultado é igual ao commitado. Não toca na coleta |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do monitor, em push na `main` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | A cada 5 minutos, pelo agendamento | Chama o `/health` do servidor MCP para ele não dormir. O GitHub pode atrasar esse agendamento em horas, então o servidor às vezes leva cerca de 1 minuto para responder à primeira chamada |

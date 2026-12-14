@@ -462,6 +462,23 @@ def agrega_grupos(hits: list[dict]) -> dict:
 # --------------------------------------------------------------------------- #
 # Orquestração
 # --------------------------------------------------------------------------- #
+STATS_MIN_HORAS = 6  # o monitor tenta de hora em hora, as estatísticas seguem de 6 em 6
+
+
+def stats_recente(agora: datetime) -> bool:
+    """True quando o stats.json guardado tem menos de STATS_MIN_HORAS.
+
+    Sem este limite, cada tentativa horária do monitor regravaria o
+    stats.json com a hora nova e viraria um commit, mesmo sem série nova.
+    """
+    try:
+        anterior = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
+        gerado = datetime.fromisoformat(str(anterior.get("gerado_em", "")))
+    except (OSError, ValueError):
+        return False
+    return agora - gerado < timedelta(hours=STATS_MIN_HORAS)
+
+
 def main() -> None:
     token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     if not token:
@@ -475,6 +492,9 @@ def main() -> None:
         return
 
     agora = datetime.now(timezone.utc)
+    if stats_recente(agora):
+        print("[info] estatísticas coletadas há menos de 6 horas, mantendo o stats.json atual.")
+        return
     fim = rfc3339(agora)
     ini_30d = rfc3339(agora - timedelta(days=DIAS_JANELA))
 

@@ -169,18 +169,51 @@ def write_manifest(manifesto: list[dict]) -> None:
     write_json(DOCS_DATA_DIR / "series.json", manifesto)
 
 
-def write_meta(agora: datetime | None = None) -> None:
-    """Registra o instante da coleta (horário de Brasília) para o rodapé do site.
+CONFERENCIA_MIN_HORAS = 6  # registro de conferência no meta.json, no máximo a cada 6 h
 
-    Gravado SOMENTE quando houve mudança de dados (ver main), de modo a não
-    quebrar a idempotência do job — sem mudança, nada é commitado.
+
+def _instante(valor) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(valor))
+    except ValueError:
+        return None
+
+
+def meta_atualizado(anterior: dict, agora: datetime, houve_mudanca: bool) -> dict | None:
+    """Meta novo, ou None quando nada precisa ser gravado.
+
+    ``gerado_em`` continua sendo a última publicação de dados novos e só
+    anda quando uma série muda. ``conferido_em`` é o sinal de vida da
+    coleta: anda na mudança e, sem mudança, no máximo a cada
+    CONFERENCIA_MIN_HORAS. É ele que o aviso de coleta velha lê, para um
+    fim de semana quieto não parecer coleta parada, e para uma coleta que
+    parou de verdade continuar aparecendo. O monitor tenta rodar de hora
+    em hora porque o agendamento do GitHub atrasa e pula execuções; o
+    limite de 6 horas aqui evita um commit de sinal de vida por tentativa.
+    """
+    conferido = _instante(anterior.get("conferido_em")) or _instante(anterior.get("gerado_em"))
+    if not houve_mudanca and conferido and agora - conferido < timedelta(hours=CONFERENCIA_MIN_HORAS):
+        return None
+    meta = dict(anterior)
+    if houve_mudanca or not anterior.get("gerado_em"):
+        meta["gerado_em"] = agora.isoformat(timespec="seconds")
+        meta["gerado_em_fmt"] = agora.strftime("%d/%m/%Y às %H:%M")
+    meta["conferido_em"] = agora.isoformat(timespec="seconds")
+    meta["conferido_em_fmt"] = agora.strftime("%d/%m/%Y às %H:%M")
+    meta["timezone"] = "America/Sao_Paulo (UTC-3)"
+    return meta
+
+
+def write_meta(agora: datetime | None = None, houve_mudanca: bool = True) -> None:
+    """Registra publicação e conferência da coleta no meta.json.
+
+    Sem mudança de série e com conferência recente registrada, não grava
+    nada: a tentativa horária do monitor segue idempotente e sem commit.
     """
     agora = agora or datetime.now(timezone.utc).astimezone(BRT)
-    meta = {
-        "gerado_em": agora.isoformat(timespec="seconds"),
-        "gerado_em_fmt": agora.strftime("%d/%m/%Y às %H:%M"),
-        "timezone": "America/Sao_Paulo (UTC-3)",
-    }
+    meta = meta_atualizado(read_json(DATA_DIR / "meta.json", {}), agora, houve_mudanca)
+    if meta is None:
+        return
     write_json(DATA_DIR / "meta.json", meta)
     write_json(DOCS_DATA_DIR / "meta.json", meta)
 
@@ -364,9 +397,13 @@ def main() -> None:
             print(f"[OK] {nome}: {len(novas_datas)} ponto(s) novo(s), sem mudança de valor")
 
     write_manifest(manifesto)
+    agora = datetime.now(timezone.utc).astimezone(BRT)
+    if ok:
+        # Sinal de vida mesmo sem mudança de série, com o limite de 6 horas
+        # dentro de write_meta. Se nenhuma série respondeu, não registra:
+        # conferência que falhou inteira não pode esconder a parada.
+        write_meta(agora, houve_mudanca)
     if houve_mudanca:
-        agora = datetime.now(timezone.utc).astimezone(BRT)
-        write_meta(agora)
         if observacoes or revisoes or series_novas:
             registra_mudancas({"gerado_em": agora.isoformat(timespec="seconds"), "base": base,
                                "commit": None, "novas": observacoes, "revisoes": revisoes,
