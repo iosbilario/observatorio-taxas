@@ -64,6 +64,17 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "salario-minimo-2027-1743-reais",
+        "titulo": "Salário mínimo de 2027 deve ser R$ 1.743, falta o decreto",
+        "h1": "Salário mínimo de 2027 deve ser de 1.743 reais, falta o decreto",
+        "desc": ("A conta da regra de valorização fechou em 1.743 reais para 2027, com INPC de 4,89 por cento "
+                 "e ganho real de 2,5 por cento. Veja a conta aberta, a série histórica e o que muda junto."),
+        "resumo": ("São 122 reais a mais que os 1.621 de 2026, alta de 7,53 por cento. O valor ainda depende "
+                   "do decreto para valer a partir de 1º de janeiro de 2027."),
+        "publicado": date(2026, 12, 14),
+        "revisado": date(2026, 12, 14),
+    },
+    {
         "slug": "focus-ipca-2026-5-20-por-cento",
         "titulo": "Focus projeta IPCA de 5,20% em 2026, acima do teto da meta",
         "h1": "Focus projeta IPCA de 5,20 por cento em 2026, acima do teto da meta",
@@ -272,7 +283,108 @@ situação e a data de revisão.</p>
 """
 
 
+def corpo_salario_minimo_2027() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 14 de dezembro de 2026.</b> A conta da regra de valorização fechou em 1.743 reais para o
+salário mínimo de 2027, e o Ministério do Planejamento e Orçamento confirmou esse valor. Ainda falta o decreto
+presidencial que oficializa o piso. Enquanto o decreto não sai, o valor que vale é o de 2026, de 1.621 reais.</p>
+</div>
+
+<p class="resposta">Se o decreto confirmar a conta, o salário mínimo passa de 1.621 para 1.743 reais em
+1º de janeiro de 2027. São 122 reais a mais por mês, uma alta de 7,53 por cento. O reajuste junta a reposição
+da inflação medida pelo INPC com um ganho real de 2,5 por cento, que é o teto da regra atual.</p>
+
+<h2>A conta aberta</h2>
+<p>A política de valorização da Lei 14.663 de 2023 manda corrigir o piso pelo INPC acumulado nos 12 meses até
+novembro e somar, de forma cumulativa, o crescimento real do PIB de dois anos antes. Desde 2025, a Lei 15.077
+de 2024 prende esse ganho real ao limite do arcabouço fiscal, que vai de 0,6 a 2,5 por cento ao ano.</p>
+<p>Neste ano as duas pontas bateram no teto. O IBGE divulgou em 11 de dezembro o INPC de novembro, com alta de
+0,41 por cento no mês e 4,89 por cento em 12 meses. E o crescimento do PIB de 2025, revisado pelo IBGE no
+começo de dezembro, ficou em 2,5 por cento, exatamente o teto do ganho real.</p>
+<ol>
+<li>Correção pela inflação. 1.621 reais vezes 1,0489 dá 1.700,27 reais.</li>
+<li>Ganho real de 2,5 por cento sobre o valor corrigido. 1.700,27 vezes 1,025 dá 1.742,77 reais.</li>
+<li>Arredondamento. A lei manda elevar para o real inteiro seguinte, e a conta fecha em 1.743 reais.</li>
+</ol>
+<p>O valor ficou 2 reais acima dos 1.741 reais previstos no Projeto de Lei Orçamentária Anual enviado ao
+Congresso em agosto. Na época, a projeção usava crescimento menor para o PIB de 2025. A revisão do IBGE para
+2,5 por cento empurrou a conta para cima, mesmo com o INPC vindo um pouco abaixo do previsto.</p>
+<p>Na coleta do Observatório, o INPC de 12 meses até novembro também fecha em 4,89 por cento, calculado mês a
+mês a partir da série 188 do Banco Central. É o mesmo número divulgado pelo IBGE, o que permite conferir a
+conta aqui dentro, sem depender só da manchete.</p>
+
+<h2>A série histórica, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 1619 do Banco Central, que é o salário mínimo nacional em reais.
+Ele se atualiza sozinho a cada coleta. Quando o decreto sair e a série registrar o valor novo, o degrau de
+2027 aparece aqui sem ninguém precisar trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Salário mínimo nacional, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Salário mínimo nacional em reais, série 1619 do SGS do Banco Central. Gráfico vivo do Observatório
+de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/salario-minimo/">Salário mínimo</a>.</figcaption>
+</figure>
+<p>O que a série mostra é um piso que sobe todo janeiro e fica parado o resto do ano. Foi assim de 1.518 reais
+em 2025 para 1.621 reais em 2026, alta de 6,79 por cento. A alta desenhada para 2027, de 7,53 por cento, é
+maior porque a inflação do INPC veio mais alta e o ganho real encostou no teto de novo.</p>
+
+<h2>O que muda junto com o piso</h2>
+<p>O salário mínimo é a régua de vários pagamentos. Quando ele sobe 122 reais, tudo que foi fixado como
+múltiplo ou fração dele sobe na mesma proporção, sem precisar de nova decisão.</p>
+<ul>
+<li><b>Piso do INSS.</b> Aposentadoria, pensão e auxílio que substituem o salário não podem ficar abaixo do
+mínimo. Quem recebe o piso passa de 1.621 para 1.743 reais. Quem recebe acima do piso tem reajuste só pela
+inflação, sem o ganho real.</li>
+<li><b>BPC.</b> O Benefício de Prestação Continuada paga exatamente um salário mínimo, então vai a 1.743 reais.
+O limite de renda por pessoa da família, que é um quarto do mínimo, sobe de 405,25 para 435,75 reais.</li>
+<li><b>Seguro-desemprego e abono salarial.</b> A parcela mínima do seguro-desemprego não pode ficar abaixo do
+mínimo, e o abono do PIS e do Pasep paga até um salário mínimo, conforme os meses trabalhados no ano-base.</li>
+<li><b>Contrato em múltiplos do mínimo.</b> Um aluguel, uma pensão ou um serviço fixado em dois salários
+mínimos passa de 3.242 para 3.486 reais. Uma pensão de 30 por cento do mínimo passa de 486,30 para 522,90
+reais. A conta é só multiplicar pelo piso novo.</li>
+<li><b>Contribuição do MEI.</b> O INSS do microempreendedor individual é 5 por cento do mínimo. Sai de 81,05
+para 87,15 reais por mês, sem contar os valores fixos de ICMS e ISS de cada atividade.</li>
+</ul>
+<p>Para quem corrige contrato por índice, vale separar as duas coisas. Reajuste por INPC ou IPCA segue a
+inflação do período, e a nossa <a href="../../reajuste/">calculadora de reajuste</a> faz essa conta com as
+séries coletadas. Contrato atrelado ao salário mínimo segue o piso, e aí o reajuste de janeiro é o de
+7,53 por cento, maior que a inflação de 4,89 por cento porque carrega o ganho real junto.</p>
+
+<h2>O que ainda falta</h2>
+<p>Falta o decreto. O valor oficial do salário mínimo sai por decreto presidencial publicado no fim de
+dezembro, com vigência a partir de 1º de janeiro. A conta está fechada e confirmada pelo Ministério do
+Planejamento e Orçamento, mas conta confirmada ainda não é valor oficial. Se o decreto trouxer outro número,
+é o número do decreto que vale.</p>
+<p>Este texto é informativo e não é orientação jurídica ou trabalhista. Para folha de pagamento, benefício ou
+contrato, confira o decreto quando ele for publicado e a regra do seu caso.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/salario-minimo/">Indicador do salário mínimo</a>
+<a class="pill" href="../../indicadores/inpc/">Indicador do INPC</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../qual-o-salario-minimo-hoje/">Qual o salário mínimo hoje</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>IBGE, Agência de Notícias. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro">IPCA fica em 0,36 por cento em novembro</a>, com o INPC de 0,41 por cento no mês e 4,89 por cento em 12 meses. Divulgado em 11 de dezembro de 2026.</li>
+<li>Contábeis. <a href="https://www.contabeis.com.br/noticias/81757/salario-minimo-2027-sera-de-r-1-743/">Salário mínimo 2027 será de 1.743 reais</a>, com a confirmação do Ministério do Planejamento e Orçamento e as etapas da conta. Publicado em 14 de dezembro de 2026.</li>
+<li>SBT News. <a href="http://sbt.news/noticia/economia/salario-minimo-como-ficam-bpc-seguro-desemprego-e-pensao-do-inss">Salário mínimo, como ficam BPC, seguro-desemprego e pensão do INSS</a>. Consultado em 14 de dezembro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional, e série 188, INPC variação mensal, com o INPC calculado pelo IBGE. Valores consultados na coleta do Observatório em 14 de dezembro de 2026. A regra de valorização é a da Lei 14.663 de 2023, com o limite de ganho real da Lei 15.077 de 2024.</li>
+</ul>
+<p class="mut">Quando o decreto for publicado, este mesmo texto será atualizado com o valor oficial, o link para
+a publicação e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "salario-minimo-2027-1743-reais": corpo_salario_minimo_2027,
     "focus-ipca-2026-5-20-por-cento": corpo_focus_ipca,
     "lci-lca-imposto-de-renda-5-por-cento": corpo_lci_lca,
 }
