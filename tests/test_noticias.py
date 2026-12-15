@@ -20,6 +20,7 @@ import build_noticias  # noqa: E402
 
 SLUG = "lci-lca-imposto-de-renda-5-por-cento"
 SLUG_FOCUS = "focus-ipca-2026-5-20-por-cento"
+SLUG_SALARIO = "salario-minimo-2027-1743-reais"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -32,12 +33,14 @@ class Noticias(unittest.TestCase):
         cls.artigo = cls.saida[f"noticias/{SLUG}/index.html"]
         cls.feed = cls.saida["noticias/feed.xml"]
         cls.focus = cls.saida[f"noticias/{SLUG_FOCUS}/index.html"]
+        cls.salario = cls.saida[f"noticias/{SLUG_SALARIO}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
             "noticias/index.html",
             f"noticias/{SLUG}/index.html",
             f"noticias/{SLUG_FOCUS}/index.html",
+            f"noticias/{SLUG_SALARIO}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -105,10 +108,12 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 2)
+        self.assertEqual(len(itens), 3)
         self.assertEqual(itens[0].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[1].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[1].findtext("link"), URL)
+        self.assertEqual(itens[2].findtext("link"), URL)
         self.assertIn("14 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
@@ -134,6 +139,36 @@ class Noticias(unittest.TestCase):
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+    def test_salario_minimo_com_embed_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 14 de dezembro de 2026",
+            "Ainda falta o decreto",
+            "1.743 reais",
+            "122 reais a mais",
+            "7,53 por cento",
+            "4,89 por cento em 12 meses",
+            "1.700,27",
+            "1.742,77",
+            "435,75 reais",
+            "não é orientação jurídica",
+            "Fontes consultadas",
+            "agenciadenoticias.ibge.gov.br",
+            "contabeis.com.br",
+        ):
+            self.assertIn(trecho, self.salario)
+        self.assertIn("../../embed.html?s=1619", self.salario)
+        self.assertIn("frame-src 'self'", self.salario)
+        for href in ("../../indicadores/salario-minimo/", "../../indicadores/inpc/",
+                     "../../reajuste/", "../../qual-o-salario-minimo-hoje/"):
+            self.assertIn(f'href="{href}"', self.salario)
+            alvo = (DOCS / "noticias" / SLUG_SALARIO / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.salario)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
 
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
