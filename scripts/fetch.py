@@ -18,6 +18,11 @@ A coleta busca os ÚLTIMOS N pontos (cobre execuções perdidas) e funde por dat
 sem duplicar. A carga inicial de 2 anos é feita por scripts/backfill.py.
 
 A API do SGS é pública (sem autenticação). Falha de uma série não derruba o job.
+
+Se a interface principal (api.bcb.gov.br) falhar numa série, a coleta tenta
+a interface OData da nova plataforma do SGS como reserva, só para aquela
+chamada, e registra no log qual interface respondeu. A principal continua
+sendo a fonte normal; o OData não é migração, é plano B para manhã de 503.
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 import requests
 import yaml
@@ -85,13 +91,9 @@ def _chave_data(s: str):
         return (0, 0, 0)
 
 
-def fetch_pontos(base_url: str, codigo, *, ultimos=None,
-                 data_inicial=None, data_final=None) -> list[dict]:
-    """
-    Busca pontos da API do SGS e devolve [{data, valor}, ...].
-    - ultimos=N         -> /dados/ultimos/N
-    - data_inicial/final -> /dados?dataInicial=&dataFinal=  (intervalo histórico)
-    """
+def _fetch_pontos_principal(base_url: str, codigo, *, ultimos=None,
+                            data_inicial=None, data_final=None) -> list[dict]:
+    """Interface principal do SGS (api.bcb.gov.br), como sempre foi."""
     base = base_url.format(codigo=codigo)
     if ultimos:
         url = f"{base}/ultimos/{ultimos}?formato=json"
@@ -107,6 +109,94 @@ def fetch_pontos(base_url: str, codigo, *, ultimos=None,
     if not pontos:
         raise ValueError("resposta vazia")
     return pontos
+
+
+# Interface OData da nova plataforma do SGS (lançada em 15/12/2026), usada
+# só como reserva quando a principal falha. Defeitos medidos no lançamento:
+# teto rígido de 500 itens por página mesmo pedindo mais, @odata.nextLink
+# apontando para host interno do BC (paginação é manual, com $skip) e
+# código inválido ou período vazio devolvendo HTTP 200 com lista vazia,
+# que aqui é falha, nunca série vazia válida. E espaço na query precisa
+# ir como %20: com o + que o requests usa por padrão, a plataforma
+# responde 400, por isso a query é montada à mão com quote.
+ODATA_URL = "https://www3.bcb.gov.br/sgspub/rest/odata/Valores"
+ODATA_PAGINA = 500        # teto da plataforma por requisição
+ODATA_MAX_PAGINAS = 100   # trava contra paginação infinita (50 mil pontos)
+
+
+def _fetch_pontos_odata(codigo, *, ultimos=None,
+                        data_inicial=None, data_final=None) -> list[dict]:
+    """Reserva OData: mesmos pontos, convertidos para {data, valor} com
+    data em dd/mm/aaaa e valor como texto, igual à interface principal.
+    O parse_float=str preserva a formatação do número como veio (1621.00,
+    5.10), para a reserva não gerar diff de formatação no histórico."""
+    filtro = f"CodigoSerie eq {int(codigo)}"
+    if ultimos:
+        ordem, limite = "Data desc", int(ultimos)
+    else:
+        ini = datetime.strptime(data_inicial, "%d/%m/%Y").date().isoformat()
+        fim = datetime.strptime(data_final, "%d/%m/%Y").date().isoformat()
+        filtro += f" and Data ge {ini} and Data le {fim}"
+        ordem, limite = "Data asc", None
+
+    pontos: list[dict] = []
+    for pagina in range(ODATA_MAX_PAGINAS):
+        top = ODATA_PAGINA if limite is None else min(ODATA_PAGINA, limite - len(pontos))
+        if top <= 0:
+            break
+        query = urlencode({"$filter": filtro, "$orderby": ordem,
+                           "$format": "json", "$top": top,
+                           "$skip": pagina * ODATA_PAGINA}, quote_via=quote)
+        resp = requests.get(f"{ODATA_URL}?{query}", timeout=TIMEOUT)
+        resp.raise_for_status()
+        dados = resp.json(parse_float=str, parse_int=str)
+        valores = dados.get("value") if isinstance(dados, dict) else None
+        if not isinstance(valores, list):
+            raise ValueError("resposta OData em formato inesperado")
+        if not valores and not pontos:
+            raise ValueError("resposta OData vazia")
+        for v in valores:
+            if "Data" in v and "Valor" in v:
+                iso = str(v["Data"])[:10]
+                pontos.append({"data": f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}",
+                               "valor": str(v["Valor"])})
+        if len(valores) < top:
+            break
+    else:
+        raise ValueError("paginação OData não terminou")
+    if not pontos:
+        raise ValueError("resposta OData vazia")
+    return sorted(pontos, key=lambda p: _chave_data(p["data"]))
+
+
+def fetch_pontos(base_url: str, codigo, *, ultimos=None,
+                 data_inicial=None, data_final=None) -> list[dict]:
+    """
+    Busca pontos da API do SGS e devolve [{data, valor}, ...].
+    - ultimos=N         -> /dados/ultimos/N
+    - data_inicial/final -> /dados?dataInicial=&dataFinal=  (intervalo histórico)
+
+    Se a interface principal falhar, tenta a reserva OData da mesma série
+    e registra no log. Principal saudável, OData nem é chamado. Se as
+    duas falharem, o erro traz as duas causas.
+    """
+    try:
+        return _fetch_pontos_principal(base_url, codigo, ultimos=ultimos,
+                                       data_inicial=data_inicial,
+                                       data_final=data_final)
+    except Exception as exc_principal:
+        try:
+            pontos = _fetch_pontos_odata(codigo, ultimos=ultimos,
+                                         data_inicial=data_inicial,
+                                         data_final=data_final)
+        except Exception as exc_odata:
+            raise RuntimeError(
+                f"interface principal: {exc_principal}; reserva OData: {exc_odata}"
+            ) from exc_odata
+        print(f"[reserva] série {codigo}: interface principal falhou "
+              f"({exc_principal}); OData respondeu com {len(pontos)} ponto(s).",
+              file=sys.stderr)
+        return pontos
 
 
 def completa_janela(base_url: str, codigo, novos: list[dict], hoje) -> list[dict]:
