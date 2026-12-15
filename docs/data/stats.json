@@ -7,12 +7,16 @@
         "nome": "bio"
       },
       {
-        "acessos": 3,
+        "acessos": 4,
         "nome": "readme"
       },
       {
         "acessos": 1,
         "nome": "noticias-lci-lca"
+      },
+      {
+        "acessos": 1,
+        "nome": "noticias-salario-minimo-2027"
       },
       {
         "acessos": 1,
@@ -25,15 +29,15 @@
     ],
     "navegadores": [
       {
-        "acessos": 1201,
+        "acessos": 1221,
         "nome": "Chrome"
       },
       {
-        "acessos": 355,
+        "acessos": 367,
         "nome": "Safari"
       },
       {
-        "acessos": 27,
+        "acessos": 28,
         "nome": "Firefox"
       },
       {
@@ -47,24 +51,24 @@
     ],
     "origens": [
       {
-        "acessos": 499,
+        "acessos": 505,
         "nome": "observatoriodetaxas.tec.br"
       },
       {
-        "acessos": 375,
+        "acessos": 384,
         "nome": "chatgpt.com"
       },
       {
-        "acessos": 292,
+        "acessos": 296,
         "nome": "Acesso direto ou sem origem"
       },
       {
-        "acessos": 168,
-        "nome": "Google"
+        "acessos": 171,
+        "nome": "Bing"
       },
       {
-        "acessos": 166,
-        "nome": "Bing"
+        "acessos": 170,
+        "nome": "Google"
       },
       {
         "acessos": 32,
@@ -75,7 +79,7 @@
         "nome": "raw.githack.com"
       },
       {
-        "acessos": 7,
+        "acessos": 8,
         "nome": "Instagram"
       },
       {
@@ -83,21 +87,21 @@
         "nome": "DuckDuckGo"
       },
       {
-        "acessos": 3,
-        "nome": "facebook.com"
+        "acessos": 4,
+        "nome": "github"
       }
     ],
     "paises": [
       {
-        "acessos": 1417,
+        "acessos": 1445,
         "nome": "Brasil"
       },
       {
-        "acessos": 124,
+        "acessos": 127,
         "nome": "Estados Unidos"
       },
       {
-        "acessos": 7,
+        "acessos": 8,
         "nome": "Portugal"
       },
       {
@@ -126,28 +130,28 @@
       },
       {
         "acessos": 2,
-        "nome": "Itália"
+        "nome": "Irlanda"
       }
     ],
     "sistemas": [
       {
-        "acessos": 738,
+        "acessos": 752,
         "nome": "Windows"
       },
       {
-        "acessos": 335,
+        "acessos": 347,
         "nome": "iOS"
       },
       {
-        "acessos": 224,
+        "acessos": 226,
         "nome": "macOS"
       },
       {
-        "acessos": 180,
+        "acessos": 184,
         "nome": "Android"
       },
       {
-        "acessos": 107,
+        "acessos": 108,
         "nome": "Linux"
       },
       {
@@ -161,11 +165,11 @@
     ],
     "telas": [
       {
-        "acessos": 1021,
+        "acessos": 1038,
         "nome": "Computador"
       },
       {
-        "acessos": 515,
+        "acessos": 530,
         "nome": "Celular"
       },
       {
@@ -173,7 +177,7 @@
         "nome": "Computador (tela grande)"
       },
       {
-        "acessos": 14,
+        "acessos": 15,
         "nome": "Tablet"
       },
       {
@@ -191,25 +195,25 @@
             "chave": "indicadores/cdi",
             "rotulo": "Visitantes da página do CDI",
             "tipo": "pagina",
-            "visitantes": 185
+            "visitantes": 194
           },
           {
             "chave": "cta-simulador-cdi",
             "rotulo": "Clicaram em “Simule quanto R$ 1.000 rende”",
             "tipo": "evento",
-            "visitantes": 37
+            "visitantes": 38
           },
           {
             "chave": "simulador-cdi",
             "rotulo": "Visitantes do simulador",
             "tipo": "pagina",
-            "visitantes": 50
+            "visitantes": 51
           },
           {
             "chave": "resultado-simulador-cdi",
             "rotulo": "Viram o resultado inicial (sem mexer)",
             "tipo": "evento",
-            "visitantes": 50
+            "visitantes": 51
           },
           {
             "chave": "calculo-simulador-cdi",
@@ -255,8 +259,8 @@
     "completo": false,
     "desde": "2026-11-27"
   },
-  "gerado_em": "2026-12-15T11:18:19-03:00",
-  "gerado_em_fmt": "15/12/2026 às 11:18",
+  "gerado_em": "2026-12-15T17:18:31-03:00",
+  "gerado_em_fmt": "15/12/2026 às 17:18",
   "grupos": {
     "Admin": {
       "acessos": 0,
@@ -272,7 +276,7 @@
       }
     },
     "Home": {
-      "acessos": 350,
+      "acessos": 353,
       "sub": {}
     },
     "Reajuste": {
@@ -297,13 +301,13 @@
     2.29,
     2.94,
     4.45,
-    3.97,
-    3.16,
-    2.74,
-    3.74,
-    3.35,
-    3.1,
-    2.94,
+    4.19,
+    3.19,
+    2.87,
+    4.13,
+    3.45,
+    3.13,
+    2.97,
     3.35,
     2.13,
     2.0,
@@ -313,19 +317,19 @@
   ],
   "origens_30d": {
     "completo": false,
-    "denominador": 1585,
+    "denominador": 1614,
     "externas": [
       {
-        "acessos": 375,
+        "acessos": 384,
         "nome": "chatgpt.com"
       },
       {
-        "acessos": 168,
-        "nome": "Google"
+        "acessos": 171,
+        "nome": "Bing"
       },
       {
-        "acessos": 166,
-        "nome": "Bing"
+        "acessos": 170,
+        "nome": "Google"
       },
       {
         "acessos": 32,
@@ -336,12 +340,16 @@
         "nome": "raw.githack.com"
       },
       {
-        "acessos": 7,
+        "acessos": 8,
         "nome": "Instagram"
       },
       {
         "acessos": 4,
         "nome": "DuckDuckGo"
+      },
+      {
+        "acessos": 4,
+        "nome": "github"
       },
       {
         "acessos": 3,
@@ -350,26 +358,22 @@
       {
         "acessos": 3,
         "nome": "gemini.google.com"
-      },
-      {
-        "acessos": 3,
-        "nome": "github"
       }
     ],
     "outros_externos": null,
     "totais": {
-      "direto": 292,
-      "externo": 790,
-      "interno": 499
+      "direto": 296,
+      "externo": 808,
+      "interno": 505
     }
   },
   "secoes_30d": [
     {
-      "acessos": 631,
+      "acessos": 641,
       "secao": "Indicadores"
     },
     {
-      "acessos": 170,
+      "acessos": 173,
       "secao": "Home"
     },
     {
@@ -377,23 +381,23 @@
       "secao": "Reajuste"
     },
     {
-      "acessos": 62,
+      "acessos": 64,
       "secao": "Calendário"
     },
     {
-      "acessos": 59,
+      "acessos": 60,
       "secao": "Simulador de CDI"
     },
     {
-      "acessos": 54,
+      "acessos": 55,
       "secao": "Divulgações"
     },
     {
-      "acessos": 46,
+      "acessos": 48,
       "secao": "Outras"
     },
     {
-      "acessos": 41,
+      "acessos": 44,
       "secao": "Guias"
     },
     {
@@ -413,7 +417,7 @@
       "secao": "Rebobinar"
     },
     {
-      "acessos": 17,
+      "acessos": 19,
       "secao": "Notícias"
     },
     {
@@ -443,7 +447,7 @@
   ],
   "serie_diaria": [
     {
-      "acessos": 8,
+      "acessos": 4,
       "data": "2026-11-15"
     },
     {
@@ -563,7 +567,7 @@
       "data": "2026-12-14"
     },
     {
-      "acessos": 36,
+      "acessos": 69,
       "data": "2026-12-15"
     }
   ],
@@ -571,12 +575,12 @@
   "timezone": "America/Sao_Paulo (UTC-3)",
   "top_paginas": [
     {
-      "count": 350,
+      "count": 353,
       "event": false,
       "path": "/"
     },
     {
-      "count": 293,
+      "count": 302,
       "event": false,
       "path": "/indicadores/cdi"
     },
@@ -591,17 +595,17 @@
       "path": "/rebobinar.html"
     },
     {
-      "count": 60,
-      "event": false,
-      "path": "/simulador-cdi"
-    },
-    {
-      "count": 60,
+      "count": 63,
       "event": false,
       "path": "/indicadores"
     },
     {
-      "count": 56,
+      "count": 61,
+      "event": false,
+      "path": "/simulador-cdi"
+    },
+    {
+      "count": 58,
       "event": false,
       "path": "/indicadores/dolar"
     },
@@ -648,12 +652,12 @@
   ],
   "top_paginas_30d": [
     {
-      "count": 293,
+      "count": 300,
       "event": false,
       "path": "/indicadores/cdi"
     },
     {
-      "count": 170,
+      "count": 173,
       "event": false,
       "path": "/"
     },
@@ -663,17 +667,17 @@
       "path": "/reajuste"
     },
     {
-      "count": 59,
+      "count": 60,
       "event": false,
       "path": "/simulador-cdi"
     },
     {
-      "count": 58,
+      "count": 60,
       "event": false,
       "path": "/indicadores"
     },
     {
-      "count": 56,
+      "count": 57,
       "event": false,
       "path": "/indicadores/dolar"
     },
@@ -725,46 +729,22 @@
   ],
   "totais": {
     "30d_anteriores": {
-      "visitantes": 168
+      "visitantes": 174
     },
     "all_time": {
-      "acessos": 1819,
-      "visitantes": 2091
+      "acessos": 1846,
+      "visitantes": 2124
     },
     "ultimos_30d": {
-      "acessos": 1383,
-      "visitantes": 1585
+      "acessos": 1407,
+      "visitantes": 1614
     }
   },
   "ultima_hora": {
-    "acessos": 13,
-    "hora": "2026-12-15T10:00"
+    "acessos": 3,
+    "hora": "2026-12-15T16:00"
   },
   "ultimas_48h": [
-    {
-      "acessos": 7,
-      "hora": "2026-12-13T11:00"
-    },
-    {
-      "acessos": 12,
-      "hora": "2026-12-13T12:00"
-    },
-    {
-      "acessos": 9,
-      "hora": "2026-12-13T13:00"
-    },
-    {
-      "acessos": 5,
-      "hora": "2026-12-13T14:00"
-    },
-    {
-      "acessos": 5,
-      "hora": "2026-12-13T15:00"
-    },
-    {
-      "acessos": 7,
-      "hora": "2026-12-13T16:00"
-    },
     {
       "acessos": 3,
       "hora": "2026-12-13T17:00"
@@ -932,6 +912,30 @@
     {
       "acessos": 13,
       "hora": "2026-12-15T10:00"
+    },
+    {
+      "acessos": 10,
+      "hora": "2026-12-15T11:00"
+    },
+    {
+      "acessos": 1,
+      "hora": "2026-12-15T12:00"
+    },
+    {
+      "acessos": 4,
+      "hora": "2026-12-15T13:00"
+    },
+    {
+      "acessos": 14,
+      "hora": "2026-12-15T14:00"
+    },
+    {
+      "acessos": 3,
+      "hora": "2026-12-15T15:00"
+    },
+    {
+      "acessos": 3,
+      "hora": "2026-12-15T16:00"
     }
   ]
 }
