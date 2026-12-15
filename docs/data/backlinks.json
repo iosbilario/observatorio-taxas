@@ -1,8 +1,38 @@
 {
   "coleta_bing_truncada": false,
-  "gerado_em": "2026-12-13T12:41:41-03:00",
-  "gerado_em_fmt": "13/12/2026 às 12:41",
+  "gerado_em": "2026-12-15T05:47:26-03:00",
+  "gerado_em_fmt": "15/12/2026 às 05:47",
   "links": [
+    {
+      "acessos_30d": 0,
+      "ancora": "Observatório de Taxas",
+      "ativo": true,
+      "destino": "https://observatoriodetaxas.tec.br/",
+      "dominio": "github.com",
+      "fonte": "registro conhecido",
+      "fontes": [
+        "registro conhecido"
+      ],
+      "origem": "https://github.com/LuisGustavoDev/apis-publicas-brasil",
+      "primeira_vez_visto": "2026-12-14",
+      "tipo": "lista brasileira de APIs públicas, categoria economia",
+      "ultima_vez_visto": "2026-12-14"
+    },
+    {
+      "acessos_30d": 0,
+      "ancora": "Observatório de Taxas",
+      "ativo": true,
+      "destino": "https://observatoriodetaxas.tec.br/",
+      "dominio": "github.com",
+      "fonte": "registro conhecido",
+      "fontes": [
+        "registro conhecido"
+      ],
+      "origem": "https://github.com/IF-TI/APIs-PublicasBrasil",
+      "primeira_vez_visto": "2026-12-14",
+      "tipo": "lista brasileira de APIs públicas, categoria economia",
+      "ultima_vez_visto": "2026-12-14"
+    },
     {
       "acessos_30d": 0,
       "ancora": "",
@@ -124,7 +154,7 @@
       "ultima_vez_visto": "2026-12-12"
     },
     {
-      "acessos_30d": 331,
+      "acessos_30d": 372,
       "ancora": "",
       "ativo": true,
       "destino": "https://observatoriodetaxas.tec.br/",
@@ -140,9 +170,9 @@
     }
   ],
   "totais": {
-    "backlinks": 9,
+    "backlinks": 11,
     "dominios": 9,
     "novos_30d": 9
   },
-  "ultima_coleta_bing": "2026-12-13"
+  "ultima_coleta_bing": "2026-12-15"
 }
