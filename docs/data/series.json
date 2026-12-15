@@ -28,30 +28,30 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "11/12/2026",
+    "data_referencia": "14/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4363,
-    "ultima_mudanca": "11/12/2026",
-    "valor_atual": "0.1103"
+    "pontos": 4366,
+    "ultima_mudanca": "14/12/2026",
+    "valor_atual": "0.1690"
   },
   {
     "codigo": 25,
-    "data_referencia": "11/12/2026",
+    "data_referencia": "14/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-    "pontos": 4015,
-    "ultima_mudanca": "11/12/2026",
-    "valor_atual": "0.6109"
+    "pontos": 4018,
+    "ultima_mudanca": "14/12/2026",
+    "valor_atual": "0.6698"
   },
   {
     "codigo": 195,
-    "data_referencia": "11/12/2026",
+    "data_referencia": "14/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4015,
-    "ultima_mudanca": "11/12/2026",
-    "valor_atual": "0.6109"
+    "pontos": 4018,
+    "ultima_mudanca": "14/12/2026",
+    "valor_atual": "0.6698"
   },
   {
     "codigo": 4389,
