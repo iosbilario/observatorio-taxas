@@ -137,6 +137,21 @@ class Coletor(unittest.TestCase):
         for n, esperado in casos.items():
             self.assertEqual(FS.nome_origem(n), esperado, n)
 
+    def test_campanha_repetida_por_origem_soma(self):
+        # Caso real de 14/12/2026: bio vinha em três linhas, 3, 1 e 1.
+        itens = [{"name": "bio", "count": 3}, {"name": "readme", "count": 3},
+                 {"name": "bio", "count": 1}, {"name": "bio", "count": 1},
+                 {"name": "page", "count": 1}]
+        self.assertEqual(FS.soma_detalhe("campaigns", itens),
+                         [{"nome": "bio", "acessos": 5}, {"nome": "readme", "acessos": 3},
+                          {"nome": "page", "acessos": 1}])
+        # A soma vale para qualquer lista de detalhe, inclusive país com
+        # grafias diferentes que viram o mesmo nome em português.
+        paises = [{"name": "Turkey", "count": 2}, {"name": "Türkiye", "count": 4},
+                  {"name": "Brazil", "count": 9}]
+        self.assertEqual(FS.soma_detalhe("locations", paises),
+                         [{"nome": "Brasil", "acessos": 9}, {"nome": "Turquia", "acessos": 6}])
+
     def test_por_hora_corta_a_hora_em_andamento(self):
         serie = [{"data": "2026-11-26", "acessos": 0, "por_hora": list(range(24))},
                  {"data": "2026-11-27", "acessos": 0, "por_hora": [5] * 24}]

@@ -67,6 +67,8 @@ BRT = timezone(timedelta(hours=-3))
 IDX_NOMES = {"ipca": "IPCA", "igpm": "IGP-M", "inpc": "INPC", "igpdi": "IGP-DI"}
 
 TOP_DETALHE = 10      # itens por lista de origem, navegador, sistema, tela, país
+LIMITE_DETALHE = 100  # pede mais que o top 10: a API separa campanhas por
+                      # origem e meio, e a soma por nome vem antes do corte
 DETALHES = {"origens": "toprefs", "navegadores": "browsers", "sistemas": "systems",
             "telas": "sizes", "paises": "locations", "campanhas": "campaigns"}
 
@@ -159,6 +161,23 @@ def nome_detalhe(pagina: str, s: dict) -> str:
     if pagina == "toprefs" and not nome:
         return "Acesso direto ou sem origem"
     return nome or "Desconhecido"
+
+
+def soma_detalhe(pagina: str, itens: list[dict]) -> list[dict]:
+    """Top de /stats/{pagina} somado pelo nome de exibição.
+
+    A API devolve uma entrada por combinação que ela distingue e o nome
+    guardado nem sempre é essa combinação: em campaigns, a mesma campanha
+    (bio) vem separada por origem e meio; em locations, grafias diferentes
+    (Turkey e Türkiye) viram o mesmo país em português. Sem somar, o admin
+    mostrava a campanha bio em três linhas, 3, 1 e 1, em vez de 5.
+    """
+    soma: dict[str, int] = {}
+    for s in itens:
+        k = nome_detalhe(pagina, s)
+        soma[k] = soma.get(k, 0) + int(s.get("count") or 0)
+    ordenado = sorted(soma.items(), key=lambda x: (-x[1], x[0]))
+    return [{"nome": k, "acessos": v} for k, v in ordenado[:TOP_DETALHE]]
 
 
 # Origem dos acessos: o painel separa quem veio de fora, quem chegou sem
@@ -331,10 +350,10 @@ class GoatCounter:
 
     def detalhe(self, pagina: str, start: str, end: str) -> list[dict]:
         """Top de /stats/{pagina} (browsers, sizes...): [{nome, acessos}, ...]."""
-        itens, _ = self.detalhe_cru(pagina, start, end, TOP_DETALHE)  # None = falhou
+        itens, _ = self.detalhe_cru(pagina, start, end, LIMITE_DETALHE)  # None = falhou
         if itens is None:
             return None
-        return [{"nome": nome_detalhe(pagina, s), "acessos": int(s.get("count") or 0)} for s in itens][:TOP_DETALHE]
+        return soma_detalhe(pagina, itens)
 
     def detalhe_cru(self, pagina: str, start: str, end: str, limite: int) -> tuple[list[dict], bool | None]:
         """(itens crus de /stats/{pagina}, completo?). completo=None se falhou."""
