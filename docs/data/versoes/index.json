@@ -22,19 +22,19 @@
    "codigo": 226,
    "nome": "TR (Taxa Referencial)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 127
+   "versoes": 128
   },
   {
    "codigo": 25,
    "nome": "Poupança (depósitos até 03/05/2012)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 118
+   "versoes": 119
   },
   {
    "codigo": 195,
    "nome": "Rendimento da poupança",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 20
+   "versoes": 21
   },
   {
    "codigo": 4389,
