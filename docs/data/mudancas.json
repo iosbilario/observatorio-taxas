@@ -1,6 +1,35 @@
 {
   "coletas": [
     {
+      "base": "5713cff28ef94b719b030959a6098a83cfd7beae",
+      "commit": null,
+      "gerado_em": "2026-12-15T09:17:46-03:00",
+      "novas": [
+        {
+          "codigo": 4389,
+          "data": "14/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 13621,
+          "data": "14/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "356627"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.46",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.51",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "4a740a7bc2e7ec5956a0a82fb79ea86c8125092b",
       "commit": "57d3f021fc09b24bcf7300dfe86bfa4b5ff8c695",
       "gerado_em": "2026-12-15T01:17:48-03:00",
@@ -1437,27 +1466,6 @@
           "data": "27/11/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.5424"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "704aa0f21d6f134f61aa84c54f4f5359e281f8cf",
-      "commit": "4d0897c112361e1e90819aeea8d7e65b53c0f69a",
-      "gerado_em": "2026-11-27T12:57:17-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "26/11/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        },
-        {
-          "codigo": 432,
-          "data": "27/11/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
         }
       ],
       "revisoes": [],
