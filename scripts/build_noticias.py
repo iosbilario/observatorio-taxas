@@ -64,6 +64,17 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "igp-10-dezembro-2026-atacado-alivia-consumo-nao",
+        "titulo": "IGP-10 sobe 0,65% em dezembro, atacado alivia e consumo não",
+        "h1": "IGP-10 sobe 0,65 por cento em dezembro, atacado alivia e consumo não",
+        "desc": ("O IGP-10 desacelerou em dezembro porque o atacado aliviou, mas o preço ao consumidor dentro "
+                 "do índice dobrou e a alimentação subiu 2,01 por cento. Veja a conta e o gráfico do IGP-M."),
+        "resumo": ("Fecha 2026 com alta de 6,27 por cento. A desaceleração veio do IPA-10, enquanto o IPC-10 "
+                   "acelerou de 0,33 para 0,66 por cento no mês."),
+        "publicado": date(2026, 12, 15),
+        "revisado": date(2026, 12, 15),
+    },
+    {
         "slug": "salario-minimo-2027-1743-reais",
         "titulo": "Salário mínimo de 2027 deve ser R$ 1.743, falta o decreto",
         "h1": "Salário mínimo de 2027 deve ser de 1.743 reais, falta o decreto",
@@ -383,7 +394,102 @@ a publicação e a data de revisão.</p>
 """
 
 
+def corpo_igp10_dezembro() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 15 de dezembro de 2026.</b> A FGV divulgou hoje o IGP-10 de dezembro, com alta de 0,65 por
+cento no mês e 6,27 por cento no acumulado de 2026. O índice geral desacelerou em relação aos 0,76 por cento
+de novembro, mas a composição pede cuidado na leitura, porque o alívio veio do atacado e o consumo acelerou.</p>
+</div>
+
+<p class="resposta">Quem olhar só o número geral vai ler desaceleração. Quem abrir o índice encontra outra
+história. O IPA-10, que mede o atacado e pesa 60 por cento do IGP-10, caiu de 0,94 para 0,71 por cento. O
+IPC-10, que mede o consumo e pesa 30 por cento, dobrou de 0,33 para 0,66 por cento, com a alimentação
+subindo 2,01 por cento no mês. Atacado alivia, mesa não.</p>
+
+<h2>A conta aberta</h2>
+<p>O IGP-10 junta três índices da FGV IBRE com pesos fixos. O IPA-10 entra com 60 por cento, o IPC-10 com
+30 por cento e o INCC-10, da construção, com 10 por cento. A coleta vai do dia 11 do mês anterior ao dia 10
+do mês de referência, e é dessa janela que vem o 10 do nome.</p>
+<ol>
+<li>Atacado. 0,71 por cento vezes o peso de 60 por cento contribui com 0,426 ponto percentual.</li>
+<li>Consumo. 0,66 por cento vezes o peso de 30 por cento contribui com 0,198 ponto percentual.</li>
+<li>Construção. O INCC-10 subiu 0,24 por cento, abaixo dos 0,33 por cento de novembro, e contribui com
+0,024 ponto percentual.</li>
+<li>Soma. 0,426 mais 0,198 mais 0,024 dá 0,648, que arredonda para os 0,65 por cento divulgados.</li>
+</ol>
+<p>Segundo a FGV, o alívio do atacado veio principalmente do recuo de matérias-primas brutas minerais e do
+petróleo, com a acomodação das cotações internacionais, e de quedas em suínos, leite in natura e laranja no
+agropecuário. Do outro lado, a alimentação dentro do IPC-10 acelerou de 1,00 para 2,01 por cento. É esse
+contraste que separa o resultado de uma leitura só de desaceleração. A pressão que recuou foi a de insumo e
+commodity. A que chegou na compra do mês aumentou.</p>
+
+<h2>O gráfico do próprio site, e por que ele é do IGP-M</h2>
+<p>O Observatório não coleta o IGP-10 entre as suas 27 séries, então não vamos fingir uma série que não
+temos. O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a> com o IGP-M,
+série 189 do Banco Central, que é o irmão do IGP-10 na mesma família da FGV. A composição é a mesma, 60 por
+cento de atacado, 30 por cento de consumo e 10 por cento de construção. O que muda é a janela de coleta. O
+IGP-10 vai do dia 11 ao dia 10, o IGP-M vai do dia 21 ao dia 20 e o IGP-DI cobre o mês cheio.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=189&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IGP-M mensal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IGP-M, variação mensal em por cento, série 189 do SGS do Banco Central, com dados da FGV IBRE.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/igp-m/">IGP-M</a>.</figcaption>
+</figure>
+<p>Na nossa coleta, o IGP-M de novembro subiu 1,24 por cento e acumula 6,26 por cento em 12 meses. O número
+fica colado nos 6,27 por cento do IGP-10 no ano, mas é coincidência de vizinhança, não o mesmo índice nem o
+mesmo período. O que o gráfico mostra de útil é o comportamento da família. Os IGPs oscilam mais que a
+inflação ao consumidor porque o atacado pesa 60 por cento e reage a câmbio e commodity. Foi esse pedaço que
+aliviou em dezembro no IGP-10, e é ele que costuma virar o sinal primeiro, para cima e para baixo.</p>
+
+<h2>O que muda para quem tem contrato</h2>
+<p>IGP-10 quase não aparece em contrato de aluguel ou de serviço. Quem reajusta de verdade é o IGP-M, e em
+menor escala o IGP-DI. O IGP-10 serve como leitura antecipada da família, porque fecha a coleta no dia 10 e
+costuma antecipar o clima do IGP-M do mês, sem garantir o número dele.</p>
+<ul>
+<li><b>Aluguel pelo IGP-M.</b> Vale o acumulado de 12 meses do índice do contrato no aniversário, não o
+IGP-10 de dezembro. Com o IGP-M acumulado até novembro em 6,26 por cento na nossa coleta, um aluguel de
+2.000 reais iria a 2.125,20 reais.</li>
+<li><b>Aluguel pelo IPCA.</b> Com o IPCA de 12 meses em 4,82 por cento até novembro, o mesmo aluguel de
+2.000 reais iria a 2.096,40 reais. São 28,80 reais por mês de diferença entre os dois índices neste momento,
+e a diferença muda todo mês.</li>
+<li><b>Contrato de empresa ligado a insumo.</b> Para quem compra matéria-prima, o alívio do IPA-10 é a parte
+relevante da notícia, porque o atacado é justamente o pedaço que os IGPs captam e o IPCA não vê.</li>
+<li><b>Orçamento da casa.</b> Para a compra do mês, o número que importa aqui é o outro, alimentação a
+2,01 por cento dentro do IPC-10. Desaceleração do índice geral não significa alívio na mesa em dezembro.</li>
+</ul>
+<p>A conta do seu caso sai na nossa <a href="../../reajuste/">calculadora de reajuste</a>, com as séries
+coletadas do Banco Central, e o guia de índices explica por que IPCA, IGP-M, INPC e IGP-DI contam histórias
+diferentes no mesmo mês.</p>
+<p>Este texto é informativo e não é recomendação financeira nem orientação jurídica. Para reajustar um
+contrato, confira o índice e o período escritos na cláusula.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/igp-m/">Indicador do IGP-M</a>
+<a class="pill" href="../../indicadores/igp-di/">Indicador do IGP-DI</a>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../guias/reajuste-de-aluguel/">Guia do reajuste de aluguel</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Reuters. <a href="https://www.reuters.com/pt/economia/4GWHLQGWA5KBRBAU5HU6QQIK5M-2026-12-15/">IGP-10 sobe 0,65 por cento em dezembro e fecha ano com alta acumulada de 6,27 por cento, mostra FGV</a>, com IPA-10, IPC-10 e INCC-10 da divulgação da FGV IBRE. Publicado em 15 de dezembro de 2026.</li>
+<li>Bolsa e Mercado. <a href="https://bolsaemercado.com.br/igp-10-registra-alta-de-065-em-dezembro-totalizando-627-de-aumento-em-2026/amp/">IGP-10 registra alta de 0,65 por cento em dezembro, totalizando 6,27 por cento de aumento em 2026</a>, com o detalhamento da alimentação dentro do IPC-10. Consultado em 15 de dezembro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 189, IGP-M variação mensal, e série 433, IPCA variação mensal, com dados da FGV IBRE e do IBGE. Valores e acumulados de 12 meses consultados na coleta do Observatório em 15 de dezembro de 2026.</li>
+</ul>
+<p class="mut">Quando o IGP-M de dezembro sair, este mesmo texto pode ser atualizado com o número do índice
+que reajusta contrato e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "igp-10-dezembro-2026-atacado-alivia-consumo-nao": corpo_igp10_dezembro,
     "salario-minimo-2027-1743-reais": corpo_salario_minimo_2027,
     "focus-ipca-2026-5-20-por-cento": corpo_focus_ipca,
     "lci-lca-imposto-de-renda-5-por-cento": corpo_lci_lca,

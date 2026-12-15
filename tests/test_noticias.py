@@ -21,6 +21,7 @@ import build_noticias  # noqa: E402
 SLUG = "lci-lca-imposto-de-renda-5-por-cento"
 SLUG_FOCUS = "focus-ipca-2026-5-20-por-cento"
 SLUG_SALARIO = "salario-minimo-2027-1743-reais"
+SLUG_IGP10 = "igp-10-dezembro-2026-atacado-alivia-consumo-nao"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -34,6 +35,7 @@ class Noticias(unittest.TestCase):
         cls.feed = cls.saida["noticias/feed.xml"]
         cls.focus = cls.saida[f"noticias/{SLUG_FOCUS}/index.html"]
         cls.salario = cls.saida[f"noticias/{SLUG_SALARIO}/index.html"]
+        cls.igp10 = cls.saida[f"noticias/{SLUG_IGP10}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -41,6 +43,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG}/index.html",
             f"noticias/{SLUG_FOCUS}/index.html",
             f"noticias/{SLUG_SALARIO}/index.html",
+            f"noticias/{SLUG_IGP10}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -108,13 +111,15 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 3)
+        self.assertEqual(len(itens), 4)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[1].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[2].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[2].findtext("link"), URL)
-        self.assertIn("14 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[3].findtext("link"), URL)
+        self.assertIn("15 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
         for trecho in (
@@ -165,6 +170,34 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_SALARIO / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.salario)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+
+    def test_igp10_com_embed_do_igpm_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 15 de dezembro de 2026",
+            "0,65 por cento",
+            "6,27 por cento",
+            "0,71 por cento",
+            "2,01 por cento",
+            "0,648",
+            "não coleta o IGP-10",
+            "2.125,20 reais",
+            "não é recomendação financeira",
+            "Fontes consultadas",
+            "reuters.com",
+        ):
+            self.assertIn(trecho, self.igp10)
+        self.assertIn("../../embed.html?s=189", self.igp10)
+        self.assertIn("frame-src 'self'", self.igp10)
+        for href in ("../../indicadores/igp-m/", "../../indicadores/igp-di/",
+                     "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/"):
+            self.assertIn(f'href="{href}"', self.igp10)
+            alvo = (DOCS / "noticias" / SLUG_IGP10 / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.igp10)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
