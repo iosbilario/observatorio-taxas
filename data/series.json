@@ -154,21 +154,21 @@
   },
   {
     "codigo": 10813,
-    "data_referencia": "14/12/2026",
+    "data_referencia": "15/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - compra",
-    "pontos": 2997,
-    "ultima_mudanca": "14/12/2026",
-    "valor_atual": "5.7680"
+    "pontos": 2998,
+    "ultima_mudanca": "15/12/2026",
+    "valor_atual": "5.7862"
   },
   {
     "codigo": 21619,
-    "data_referencia": "14/12/2026",
+    "data_referencia": "15/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio EUR/BRL - venda",
-    "pontos": 2995,
-    "ultima_mudanca": "14/12/2026",
-    "valor_atual": "6.1961000"
+    "pontos": 2996,
+    "ultima_mudanca": "15/12/2026",
+    "valor_atual": "6.2208000"
   },
   {
     "codigo": 24363,
