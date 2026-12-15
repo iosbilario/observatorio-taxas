@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "bd29859c796aea4b72f3dc5c7fefbdf13ddcc7cd",
+      "commit": null,
+      "gerado_em": "2026-12-15T14:17:37-03:00",
+      "novas": [
+        {
+          "codigo": 1,
+          "data": "15/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.7868"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "d5ece59fc5ca4a9a4bf8409427c5c6e10c274f18",
       "commit": "bd29859c796aea4b72f3dc5c7fefbdf13ddcc7cd",
       "gerado_em": "2026-12-15T13:17:41-03:00",
@@ -1494,29 +1509,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "0ff77c6c1114d2dc582f5550113dc9e05847c754",
-      "commit": "43ed06576d6e624034baf20f35082de6e14872be",
-      "gerado_em": "2026-11-27T21:50:03-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "27/11/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.87",
-          "codigo": 4390,
-          "data": "01/11/2026",
-          "depois": "0.92",
-          "nome": "Selic - acumulada no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]

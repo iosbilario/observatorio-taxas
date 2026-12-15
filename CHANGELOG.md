@@ -1615,3 +1615,5 @@
     ↳ Câmbio USD/BRL - compra: subiu de 5,768 para 5,7862.
 [2026-12-15 16:17:22 +0000] Câmbio EUR/BRL - venda: 6.1961000 -> 6.2208000
     ↳ Câmbio EUR/BRL - venda: subiu de 6,1961 para 6,2208.
+[2026-12-15 17:17:21 +0000] Câmbio USD/BRL - venda: 5.7686 -> 5.7868
+    ↳ Câmbio USD/BRL - venda: subiu de 5,7686 para 5,7868.
