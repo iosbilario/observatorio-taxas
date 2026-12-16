@@ -52,12 +52,14 @@ NOTICIA_CSS = """
 .noticia figure.foto img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--linha);border-radius:10px}
 .noticia figure.foto figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
 
-.noticia .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
-.noticia .compartilhar .rotulo{color:var(--papel-45);font-size:.85rem;margin-right:.2rem}
-.noticia .compartilhar a,.noticia .compartilhar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.1rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel);font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
-.noticia .compartilhar a:hover,.noticia .compartilhar button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;margin:.75rem 0}
+.noticia .compartilhar a,.noticia .compartilhar button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:.3rem;width:auto;min-width:44px;min-height:44px;margin:0;padding:.35rem .55rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel-70);font:inherit;font-size:.78rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .compartilhar svg{width:14px;height:14px;flex:0 0 auto}
+.noticia .compartilhar a:hover,.noticia .compartilhar button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha));color:var(--papel)}
 .noticia .compartilhar a:focus-visible,.noticia .compartilhar button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
-.noticia .compartilhar .confirmacao{color:var(--papel-70);font-size:.85rem}
+.noticia .compartilhar .confirmacao{flex:1 0 100%;color:var(--papel-70);font-size:.82rem}
+.noticia .compartilhar .confirmacao:empty{display:none}
+@media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
@@ -961,15 +963,23 @@ def compartilhar(artigo: dict, url: str) -> str:
          + "&url=" + quote(url_compartilhada(url, "x"), safe=""))
     insta = url_compartilhada(url, "instagram")
     copiar = url_compartilhada(url, "copiar-link")
+    icone = (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+        'aria-hidden="true" focusable="false">{}</svg>'
+    )
     return f"""
 <nav class="compartilhar" aria-label="Compartilhar esta notícia">
-<span class="rotulo">Compartilhar</span>
-<a href="{e(wa)}" target="_blank" rel="noopener">WhatsApp</a>
+<a href="{e(wa)}" target="_blank" rel="noopener"
+ aria-label="Compartilhar no WhatsApp">{icone.format('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/>')}<span>WhatsApp</span></a>
 <button type="button" data-compartilhar-nativo data-url="{e(insta)}"
- data-titulo="{e(titulo)}">Instagram</button>
-<a href="{e(fb)}" target="_blank" rel="noopener">Facebook</a>
-<a href="{e(x)}" target="_blank" rel="noopener">X</a>
-<button type="button" data-copiar-link data-url="{e(copiar)}">Copiar link</button>
+ data-titulo="{e(titulo)}" aria-label="Compartilhar no Instagram">{icone.format('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>')}<span>Insta</span></button>
+<a href="{e(fb)}" target="_blank" rel="noopener"
+ aria-label="Compartilhar no Facebook">{icone.format('<path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8c0-.5.4-.8.9-.8H15z"/>')}<span>Facebook</span></a>
+<a href="{e(x)}" target="_blank" rel="noopener"
+ aria-label="Compartilhar no X">{icone.format('<path d="M4 4l16 16M20 4L4 20"/>')}<span>X</span></a>
+<button type="button" data-copiar-link data-url="{e(copiar)}"
+ aria-label="Copiar link da notícia">{icone.format('<path d="M10 14a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.1"/><path d="M14 10a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.1"/>')}<span>Copiar</span></button>
 <span class="confirmacao" role="status" aria-live="polite"></span>
 </nav>
 """

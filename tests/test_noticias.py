@@ -331,7 +331,9 @@ class Noticias(unittest.TestCase):
             # Topo e fim do texto.
             self.assertEqual(html.count('class="compartilhar"'), 2, artigo["slug"])
             self.assertIn('<script src="../../compartilhar.js" defer></script>', html)
-            hrefs = re.findall(r'href="([^"]+)"[^>]*>(WhatsApp|Facebook|X)</a>', html)
+            hrefs = re.findall(
+                r'href="([^"]+)"[^>]*aria-label="Compartilhar no (WhatsApp|Facebook|X)"',
+                html)
             por_rede = {}
             for href, rede in hrefs:
                 por_rede.setdefault(rede, href.replace("&amp;", "&"))
@@ -358,6 +360,22 @@ class Noticias(unittest.TestCase):
             self.assertIn("utm_source=copiar-link", html)
             self.assertIn('aria-live="polite"', html)
             self.assertNotIn("instagram.com/sharer", html)
+            # Linha compacta: ícone e nome curto, sem o rótulo comprido.
+            for rotulo in ("<span>WhatsApp</span>", "<span>Insta</span>",
+                           "<span>Facebook</span>", "<span>X</span>",
+                           "<span>Copiar</span>"):
+                self.assertEqual(html.count(rotulo), 2, rotulo)
+            self.assertNotIn('<span class="rotulo">Compartilhar</span>', html)
+            self.assertEqual(html.count('aria-hidden="true" focusable="false"'), 10)
+        css = build_noticias.NOTICIA_CSS
+        # O botão genérico da base tem width:100% e margin-top; a pílula
+        # precisa cancelar os dois para não virar bloco gigante no celular.
+        self.assertIn("flex:0 0 auto", css)
+        self.assertIn("width:auto;min-width:44px;min-height:44px;margin:0", css)
+        self.assertIn("padding:.35rem .55rem", css)
+        self.assertIn("font-size:.78rem", css)
+        self.assertIn("@media (max-width:420px)", css)
+        self.assertIn("font-size:.72rem", css)
         js = (DOCS / "compartilhar.js").read_text(encoding="utf-8")
         self.assertIn("navigator.share", js)
         self.assertIn("navigator.clipboard.writeText", js)
