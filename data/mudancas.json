@@ -1,6 +1,41 @@
 {
   "coletas": [
     {
+      "base": "1411c021c5e7a54478c32fa16fff220cda3b830d",
+      "commit": null,
+      "gerado_em": "2026-12-16T09:17:36-03:00",
+      "novas": [
+        {
+          "codigo": 226,
+          "data": "15/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1690"
+        },
+        {
+          "codigo": 25,
+          "data": "15/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6698"
+        },
+        {
+          "codigo": 4389,
+          "data": "15/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.51",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.56",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "cafcf0ecf37c1782dfb105c7e2cfaf583515eccd",
       "commit": "479dda73195c0aa89834c5f10496e03672f0cb88",
       "gerado_em": "2026-12-16T00:17:44-03:00",
@@ -1424,35 +1459,6 @@
           "data": "01/11/2026",
           "depois": "0.97",
           "nome": "CDI - acumulado no mês (%)"
-        }
-      ],
-      "series_novas": []
-    },
-    {
-      "base": "c49a69d5a1ad067be7416b31c98f92ea35d0662c",
-      "commit": "ff40ce83e06139ee40d16b3f99c30136c77eae9f",
-      "gerado_em": "2026-12-01T05:05:17-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "30/11/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 256,
-          "data": "01/12/2026",
-          "nome": "TJLP - Taxa de Juros de Longo Prazo (% a.a.)",
-          "valor": "9.29"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.92",
-          "codigo": 4390,
-          "data": "01/11/2026",
-          "depois": "0.97",
-          "nome": "Selic - acumulada no mês (%)"
         }
       ],
       "series_novas": []
