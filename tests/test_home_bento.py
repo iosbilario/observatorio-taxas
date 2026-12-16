@@ -22,7 +22,8 @@ SECOES = [
 TITULOS = [
     "Qual é a Selic hoje?", "Qual é a inflação acumulada em 12 meses?",
     "Quanto está o dólar hoje?", "Quanto vai subir o aluguel?",
-    "Qual é a taxa de desemprego?", "Calculadoras", "Explore",
+    "Qual é a taxa de desemprego?", "Quanto está o salário mínimo?",
+    "Quanto está o CDI?", "Calculadoras", "Explore",
     "Pergunte no ChatGPT ou no Claude", "Últimas divulgações",
     "Notícias com conta aberta", "Guias para usar os números",
     "Indicadores por tema", "Quanto reajustar um aluguel ou contrato",
@@ -61,6 +62,16 @@ class TestHomeBento(unittest.TestCase):
             self.assertIn(titulo, HOME)
         for link in LINKS:
             self.assertIn(f'href="{link}', HOME)
+
+    def test_trio_desemprego_salario_cdi(self):
+        # Desemprego não é mais bloco largo sozinho: trio com salário
+        # mínimo e CDI, cada um com link para a página do indicador.
+        self.assertNotIn(".bento-home #desemprego{grid-column:span 12}", HOME)
+        for anchor, link in (("desemprego", "indicadores/desemprego/"),
+                             ("salario-minimo", "indicadores/salario-minimo/"),
+                             ("cdi", "indicadores/cdi/")):
+            self.assertIn(f'id="{anchor}"', HOME)
+            self.assertIn(f'href="{link}"', HOME)
 
     def test_noticias_e_guias_antes_do_catalogo(self):
         self.assertLess(HOME.index('id="noticias-sec"'), HOME.index('id="catalogo"'))
