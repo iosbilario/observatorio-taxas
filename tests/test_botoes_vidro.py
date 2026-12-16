@@ -35,7 +35,7 @@ class BotoesVidro(unittest.TestCase):
     def test_primario_pilula_gradiente_dos_tokens(self):
         for trecho in (
             '--obs-botao-1:var(--obs-destaque)',
-            'border-radius:var(--button-radius)',
+            'border-radius:9999px;',
             'background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2))',
             'button[type="submit"]',
             '.btn-pri',
@@ -59,7 +59,7 @@ class BotoesVidro(unittest.TestCase):
             self.assertIn(trecho, self.tema)
 
     def test_controles_em_pilula_e_foco_visivel(self):
-        self.assertIn('border-radius:var(--control-radius)', self.tema)
+        self.assertIn('border-radius:9999px', self.tema)
         self.assertIn(':focus-visible', self.tema)
         self.assertIn('prefers-reduced-transparency', self.tema)
         self.assertIn('prefers-reduced-motion', self.tema)
@@ -97,6 +97,24 @@ class BotoesVidro(unittest.TestCase):
                     achadas.add(cls)
         novas = achadas - conhecidas - excecoes
         self.assertEqual(novas, set(), f"classes de botão novas: {novas}")
+
+    def test_raio_pilula_vence_tokens_do_refy(self):
+        # Os tokens do Refy usam [data-theme]:not([data-refy-scope]) e
+        # redefinem --button-radius para 7px. O bloco de raios do tema
+        # precisa de especificidade maior e a camada usa 9999px direto,
+        # senão o botão sai retangular como em 16/12/2026.
+        self.assertIn('html[data-theme]:not([data-refy-scope]){', self.tema)
+        self.assertIn('--button-radius:9999px', self.tema)
+        camada = self.tema.split("Botões no Tema Vidro", 1)[1]
+        self.assertNotIn('border-radius:var(--button-radius)', camada)
+        self.assertGreaterEqual(camada.count('border-radius:9999px'), 4)
+
+    def test_respiro_entre_botoes_vizinhos(self):
+        self.assertIn('main .plugin{display:flex;flex-direction:column;',
+                      self.tema)
+        self.assertIn('gap:.65rem', self.tema)
+        self.assertIn('margin-inline-start:.6rem', self.tema)
+        self.assertIn('min-height:44px;padding:.55rem 1.35rem', self.tema)
 
     def test_radar_ganha_forma_sem_perder_paleta(self):
         self.assertIn(".botao {\n  border-radius: 999px;", self.radar)

@@ -54,7 +54,10 @@ html[data-theme] ::selection{background:color-mix(in srgb,var(--obs-destaque) 22
    em pílula. A tipografia do Observatório fica (IBM Plex Serif nos
    títulos), porque ela é a identidade do site; o Vidro entra nas
    cores, nos raios e no material translúcido do cabeçalho. */
-html[data-theme]{
+/* Especificidade maior que a dos tokens do Refy ([data-theme]:not(...),
+   que redefine --button-radius para 7px): sem o :not aqui, o raio de
+   pílula declarado perdia e o botão saía retangular (16/12/2026). */
+html[data-theme]:not([data-refy-scope]){
   --radius-xs:6px;--radius-sm:10px;--radius-md:14px;--radius-lg:28px;--radius-xl:28px;
   --card-radius:28px;--control-radius:9999px;--button-radius:9999px;--chip-radius:9999px;
 }
@@ -210,13 +213,14 @@ html[data-theme="dark"]{
 html[data-theme] main :is(button[type="submit"],input[type="submit"],
   input[type="button"],.btn-pri,.conferir,.convite-a,.botao,.btn-atual,
   #copySnippet){
-  border-radius:var(--button-radius);
+  border-radius:9999px;
   border:1px solid color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
   background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
   color:var(--obs-botao-texto);
   box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 38%,transparent),
     0 6px 16px -8px color-mix(in srgb,var(--obs-botao-2) 65%,transparent);
   text-decoration:none;
+  min-height:44px;padding:.55rem 1.35rem;
   transition:filter .15s,box-shadow .15s;
 }
 html[data-theme] main :is(button[type="submit"],input[type="submit"],
@@ -233,7 +237,7 @@ html[data-theme] main :is(button[type="submit"],input[type="submit"],
 /* Secundário: vidro claro com borda, como o "Ver no GitHub" do Refy. */
 html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
   .copiar-demo,.rj-copiar,.acoes button,#btnLink,#btnPng){
-  border-radius:var(--button-radius);
+  border-radius:9999px;
   border:1px solid var(--line);
   background:linear-gradient(180deg,
     color-mix(in srgb,var(--surface) 82%,transparent),
@@ -241,6 +245,7 @@ html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
   color:var(--ink-1);
   box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 55%,transparent);
   text-decoration:none;
+  min-height:44px;padding:.55rem 1.35rem;
   transition:border-color .15s,background .15s;
 }
 html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
@@ -252,7 +257,7 @@ html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
 /* Chips, segmentos e navegação por mês: pílula de vidro; o estado
    pressionado ou ativo vira primário, sem mudar de tamanho. */
 html[data-theme] main :is(.pill,.seg,.preset,.chips button,.rj-modes button){
-  border-radius:var(--chip-radius);
+  border-radius:9999px;
   border:1px solid var(--line);
   background:linear-gradient(180deg,
     color-mix(in srgb,var(--surface) 82%,transparent),
@@ -302,7 +307,7 @@ html[data-theme] main .carro-seta{
 html[data-theme] main :is(input[type="text"],input[type="email"],
   input[type="number"],input[type="search"],input[type="date"],
   input[type="month"],select){
-  border-radius:var(--control-radius);
+  border-radius:9999px;
   border:1px solid var(--line);
   background:linear-gradient(180deg,
     color-mix(in srgb,var(--surface) 88%,transparent),var(--surface));
@@ -316,6 +321,16 @@ html[data-theme] main textarea{
     color-mix(in srgb,var(--surface) 88%,transparent),var(--surface));
   color:var(--ink-1);
 }
+/* Respiro entre botões vizinhos, empilhados ou lado a lado: o bloco
+   do ChatGPT e do Claude na home colava um botão no outro. */
+html[data-theme] main .plugin{display:flex;flex-direction:column;
+  align-items:flex-start;gap:.65rem}
+html[data-theme] main .plugin p{margin-bottom:.15rem}
+html[data-theme] main :is(.btn,.botao,.convite-a,.btn-atual,.conferir,
+  .copiar,.copiar-demo,.rj-copiar) + :is(.btn,.botao,.convite-a,
+  .btn-atual,.conferir,.copiar,.copiar-demo,.rj-copiar){margin-inline-start:.6rem}
+html[data-theme] main .plugin :is(.btn,.botao) + :is(.btn,.botao){
+  margin-inline-start:0}
 html[data-theme] main :is(button,a.btn,a.botao,a.convite-a,a.btn-atual,
   a.pill,input,select,textarea):focus-visible{
   outline:2px solid var(--obs-destaque);outline-offset:2px;
