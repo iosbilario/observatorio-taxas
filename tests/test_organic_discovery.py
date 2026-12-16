@@ -72,16 +72,24 @@ class TestRastreamento(unittest.TestCase):
         base = FIX.joinpath("urls_baseline.txt").read_text(encoding="utf-8").split()
         atuais = {u["loc"] for u in seo_audit.sitemap_urls(DOCS)}
         sem_arquivo = [u for u in base if seo_audit.arquivo_de(u, DOCS) is None]
-        fora = [u for u in base if u not in atuais]
+        # Exceção de 16/12/2026 (auditoria AdSense): páginas-ferramenta
+        # fracas saíram do sitemap de propósito, sem sair do ar.
+        fora_do_sitemap_de_proposito = {
+            "https://observatoriodetaxas.tec.br/retransmissora.html"}
+        fora = [u for u in base if u not in atuais
+                and u not in fora_do_sitemap_de_proposito]
         self.assertEqual(sem_arquivo, [])
         self.assertEqual(fora, [])
 
     def test_sitemap_so_com_urls_canonicas_publicaveis(self):
         a = auditoria()["achados"]
         for chave in ("sitemap_url_sem_arquivo", "sitemap_url_noindex",
-                      "sitemap_url_nao_canonica", "sitemap_url_duplicada",
-                      "indexavel_fora_do_sitemap"):
+                      "sitemap_url_nao_canonica", "sitemap_url_duplicada"):
             self.assertEqual(a.get(chave, []), [], chave)
+        # Fora do sitemap de propósito desde 16/12/2026 (auditoria AdSense):
+        # páginas-ferramenta fracas, no ar mas sem entrar na amostra.
+        self.assertEqual(sorted(a.get("indexavel_fora_do_sitemap", [])),
+                         ["historico/index.html", "retransmissora.html"])
 
     def test_sitemap_com_urls_escapadas(self):
         """Protocolo de sitemaps: URL escapada (sem 'ç' cru, sem '&' solto)."""

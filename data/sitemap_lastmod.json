@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "6d71e6f844c68f56",
+  "hash": "bc20bfa561ccbdde",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -408,31 +408,27 @@
   "lastmod": "2026-12-15"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
-  "hash": "b3cfd181a8b7cbdf",
+  "hash": "e5737e831f3043a1",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/guias/correcao-monetaria/": {
-  "hash": "741941f4e8ee0542",
+  "hash": "3328d4abe09c962f",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "de071ea15f1c1e39",
+  "hash": "5d1199697303a23a",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
-  "hash": "4756f72bfb46a8a4",
+  "hash": "cdd7519532412124",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/guias/reajuste-de-aluguel/": {
-  "hash": "6fb817400583dbf0",
+  "hash": "5aa65b3d23bc314b",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/guias/selic/": {
-  "hash": "a4c16d2292ce980b",
-  "lastmod": "2026-12-16"
- },
- "https://observatoriodetaxas.tec.br/historico/": {
-  "hash": "a2ee4dc906410297",
+  "hash": "bbeedff6901f8620",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
@@ -1256,24 +1252,24 @@
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/noticias/focus-ipca-2026-5-20-por-cento/": {
-  "hash": "ac904043d45f9368",
-  "lastmod": "2026-12-14"
+  "hash": "3de01efebcecb76d",
+  "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/noticias/igp-10-dezembro-2026-atacado-alivia-consumo-nao/": {
-  "hash": "668a5f0ca0a2b053",
-  "lastmod": "2026-12-15"
+  "hash": "31a5d58e51c3bf65",
+  "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/noticias/lci-lca-imposto-de-renda-5-por-cento/": {
-  "hash": "9617322f93f16af4",
-  "lastmod": "2026-12-14"
+  "hash": "579eb55b05aa71c7",
+  "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/noticias/nova-cesta-ipca-2027-plano-de-saude-maior-peso/": {
-  "hash": "f90ae193c9f561a4",
+  "hash": "61e77608701a9787",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/": {
-  "hash": "ab07c1b2dcfd891f",
-  "lastmod": "2026-12-14"
+  "hash": "c6d69b7e17a68854",
+  "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
   "hash": "0cd084d6c4e09636",
@@ -3631,17 +3627,13 @@
   "hash": "2812598d54db5a6c",
   "lastmod": "2026-12-12"
  },
- "https://observatoriodetaxas.tec.br/retransmissora.html": {
-  "hash": "1c0d058dcd6dcacb",
-  "lastmod": "2026-12-13"
- },
  "https://observatoriodetaxas.tec.br/simulador-cdi/": {
   "hash": "d235d5fb402715e1",
   "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/sobre/": {
-  "hash": "4d294a33f7d157a1",
-  "lastmod": "2026-12-14"
+  "hash": "1c2fc6b0aa89256e",
+  "lastmod": "2026-12-16"
  },
  "https://observatoriodetaxas.tec.br/termos/": {
   "hash": "d08a5ec5ebe4e5fc",

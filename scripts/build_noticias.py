@@ -648,7 +648,8 @@ def pagina_artigo(artigo: dict) -> str:
         "inLanguage": "pt-BR",
         "datePublished": artigo["publicado"].isoformat(),
         "dateModified": artigo["revisado"].isoformat(),
-        "author": organizacao,
+        "author": {"@type": "Person", "name": "Leandro Borges Pereira",
+                   "url": f"{BASE_URL}/sobre/"},
         "publisher": organizacao,
         "image": [f"{BASE_URL}/og-image.png"],
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
@@ -660,7 +661,7 @@ def pagina_artigo(artigo: dict) -> str:
 <article class="noticia">
 <header>
 <h1>{e(artigo["h1"])}</h1>
-<p class="mut">Publicado em <time datetime="{artigo["publicado"].isoformat()}">{dia(artigo["publicado"])}</time>.
+<p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Publicado em <time datetime="{artigo["publicado"].isoformat()}">{dia(artigo["publicado"])}</time>.
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
 {CORPOS[artigo["slug"]]()}

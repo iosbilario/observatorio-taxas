@@ -553,8 +553,8 @@ def rebuild_sitemap() -> int:
     # O Radar está fora: as páginas existem em docs/radar/, mas não são
     # divulgadas enquanto o coletor não estiver no ar.
     urls = [f"{BASE_URL}/", f"{BASE_URL}/rebobinar.html",
-            f"{BASE_URL}/var.html", f"{BASE_URL}/retransmissora.html",
-            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/quanto-custa-o-credito/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/noticias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/", f"{BASE_URL}/historico/"]
+            f"{BASE_URL}/var.html",
+            f"{BASE_URL}/reajuste/", f"{BASE_URL}/correcao/", f"{BASE_URL}/apoie/", f"{BASE_URL}/sobre/", f"{BASE_URL}/acessibilidade/", f"{BASE_URL}/privacidade/", f"{BASE_URL}/termos/", f"{BASE_URL}/mcp/", f"{BASE_URL}/indicadores/", f"{BASE_URL}/tesouro-direto/", f"{BASE_URL}/resumo-do-mes/", f"{BASE_URL}/focus/", f"{BASE_URL}/dados/", f"{BASE_URL}/comparador/", f"{BASE_URL}/simulador-cdi/", f"{BASE_URL}/quanto-rende-a-poupanca/", f"{BASE_URL}/quanto-rende-o-cdi/", f"{BASE_URL}/em-quanto-tempo-o-dinheiro-dobra/", f"{BASE_URL}/juro-real-hoje/", f"{BASE_URL}/quanto-rende-o-tesouro-selic/", f"{BASE_URL}/qual-a-selic-hoje/", f"{BASE_URL}/qual-o-ipca-acumulado/", f"{BASE_URL}/quanto-vale-o-dolar-hoje/", f"{BASE_URL}/qual-o-salario-minimo-hoje/", f"{BASE_URL}/copom/", f"{BASE_URL}/quanto-custa-o-credito/", f"{BASE_URL}/correcao-monetaria-com-multa-e-juros/", f"{BASE_URL}/guias/", f"{BASE_URL}/noticias/", f"{BASE_URL}/mudancas/", f"{BASE_URL}/divulgacoes/", f"{BASE_URL}/calendario/"]
     # Portas históricas do Rebobinar: uma página por ano e série.
     for padrao in ("quanto-era-a-selic-em-*", "quanto-valia-o-dolar-em-*",
                    "qual-foi-o-ipca-em-*", "quanto-era-o-salario-minimo-em-*"):
@@ -612,6 +612,17 @@ def rebuild_sitemap() -> int:
     return len(unicas)
 
 
+def bloco_noticias_home() -> str:
+    """Últimas notícias na home, acima do catálogo de indicadores."""
+    import build_noticias
+    cards = []
+    for a in build_noticias.ARTIGOS[:3]:
+        cards.append(
+            f'<a class="guia-card" href="noticias/{a["slug"]}/"><span class="rot">Notícias</span>'
+            f'<h3>{a["h1"]}</h3><p>{a["resumo"]}</p></a>')
+    return '<div class="guias-grade">' + "".join(cards) + "</div>"
+
+
 def main() -> None:
     html = INDEX.read_text(encoding="utf-8")
     html = inject(html, "carimbo", bloco_carimbo())
@@ -619,6 +630,7 @@ def main() -> None:
     html = inject(html, "mais", bloco_mais())
     html = inject(html, "divulgacoes", bloco_divulgacoes())
     html = inject(html, "novidades", bloco_novidades())
+    html = inject(html, "noticias-home", bloco_noticias_home())
     html = inject(html, "agenda", bloco_agenda())
     html = inject(html, "var", bloco_var())
     html = inject(html, "rebobinar", bloco_rebobinar())
