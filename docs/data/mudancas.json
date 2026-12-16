@@ -1,6 +1,27 @@
 {
   "coletas": [
     {
+      "base": "6f8e49766a52740cbae511ed7d943f31481cc7f2",
+      "commit": null,
+      "gerado_em": "2026-12-16T13:17:50-03:00",
+      "novas": [
+        {
+          "codigo": 10813,
+          "data": "16/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.7685"
+        },
+        {
+          "codigo": 21619,
+          "data": "16/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.1643000"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "4d338f3b0b91e6d598fc8c9704c3860aab08950a",
       "commit": "ac3283b89e4348acfdf33c7007eef8473be1c922",
       "gerado_em": "2026-12-16T10:17:57-03:00",
@@ -1284,113 +1305,6 @@
           "data": "01/12/2026",
           "depois": "0.1687",
           "nome": "TR - Taxa Referencial (%)"
-        }
-      ],
-      "series_novas": []
-    },
-    {
-      "base": "ebc0726c6527f31506df52bd2a226a5d2aeeb15d",
-      "commit": "7f696af24d7c3843539777e9c2adfceafe12980d",
-      "gerado_em": "2026-12-03T11:05:52-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "02/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 226,
-          "data": "01/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1687"
-        },
-        {
-          "codigo": 226,
-          "data": "01/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1705"
-        },
-        {
-          "codigo": 226,
-          "data": "02/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1688"
-        },
-        {
-          "codigo": 25,
-          "data": "01/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6714"
-        },
-        {
-          "codigo": 25,
-          "data": "02/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "codigo": 195,
-          "data": "01/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6714"
-        },
-        {
-          "codigo": 195,
-          "data": "02/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "codigo": 4389,
-          "data": "01/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 4389,
-          "data": "02/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 4391,
-          "data": "01/12/2026",
-          "nome": "CDI - acumulado no mês (%)",
-          "valor": "0.10"
-        },
-        {
-          "codigo": 10813,
-          "data": "02/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.5906"
-        },
-        {
-          "codigo": 21619,
-          "data": "02/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.0698000"
-        },
-        {
-          "codigo": 13621,
-          "data": "01/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "359063"
-        },
-        {
-          "codigo": 13621,
-          "data": "02/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "357567"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.05",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.10",
-          "nome": "Selic - acumulada no mês (%)"
         }
       ],
       "series_novas": []
