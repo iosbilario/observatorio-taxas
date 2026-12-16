@@ -47,34 +47,43 @@
   else if (estreito.addListener) estreito.addListener(aoMudar);
 })();
 
-/* Aviso de coleta velha. O header carrega, em data-ultima-conferencia,
-   o instante em que a coleta conferiu as fontes pela última vez
-   (conferido_em do docs/data/meta.json, replicado pelo sync_nav.py).
-   É sinal de vida, não última publicação: período quieto sem número
-   novo não dispara o aviso. Se a conferência passar de 12 horas do
-   relógio do visitante, aparece um aviso discreto abaixo do header.
-   A comparação é no navegador de propósito: o aviso precisa aparecer
-   justamente quando a coleta para. Sem JavaScript, nada muda. */
+/* Aviso de coleta velha. O instante da última conferência mora só no
+   docs/data/meta.json (conferido_em, sinal de vida gravado pelo fetch.py
+   no máximo a cada 6 horas); o header carrega apenas o endereço dele em
+   data-meta-url. Replicar o instante no HTML de todas as páginas fazia
+   cada coleta criar versão nova de quase todo o site no histórico Git.
+   Aqui o navegador lê o meta.json e compara com o relógio do visitante:
+   se a conferência passar de 12 horas, aparece um aviso discreto abaixo
+   do header. A comparação é no navegador de propósito: o aviso precisa
+   aparecer justamente quando a coleta para. Sem JavaScript, sem rede ou
+   com o meta.json ilegível, nada muda e nenhum aviso aparece. */
 (function () {
   "use strict";
   var LIMITE_MS = 12 * 60 * 60 * 1000;
-  var site = document.querySelector(".nav-site[data-ultima-conferencia]");
-  if (!site || !site.getAttribute) return;
-  var iso = site.getAttribute("data-ultima-conferencia");
-  var publicado = Date.parse(iso || "");
-  if (!publicado || Date.now() - publicado <= LIMITE_MS) return;
-  var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
-  var quando = new Date(publicado).toLocaleString(en ? "en-US" : "pt-BR",
-    { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  var aviso = document.createElement("div");
-  aviso.className = "alerta-coleta";
-  aviso.setAttribute("role", "status");
-  var p = document.createElement("p");
-  p.textContent = en
-    ? "Heads up: the last recorded check of the sources here was on " + quando +
-      ", more than 12 hours ago. Collection tries to check every hour and only publishes when something changes, so treat the numbers as possibly stale."
-    : "Atenção: a última conferência registrada das fontes aqui foi em " + quando +
-      ", há mais de 12 horas. A coleta tenta conferir de hora em hora e só publica quando algo muda, então trate os números como possivelmente desatualizados.";
-  aviso.appendChild(p);
-  site.parentNode.insertBefore(aviso, site.nextSibling);
+  var site = document.querySelector(".nav-site[data-meta-url]");
+  if (!site || !site.getAttribute || !window.fetch) return;
+  var url = site.getAttribute("data-meta-url");
+  if (!url) return;
+  fetch(url, { cache: "no-store" })
+    .then(function (resp) { return resp.ok ? resp.json() : null; })
+    .then(function (meta) {
+      if (!meta) return;
+      var publicado = Date.parse(meta.conferido_em || meta.gerado_em || "");
+      if (!publicado || Date.now() - publicado <= LIMITE_MS) return;
+      var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+      var quando = new Date(publicado).toLocaleString(en ? "en-US" : "pt-BR",
+        { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      var aviso = document.createElement("div");
+      aviso.className = "alerta-coleta";
+      aviso.setAttribute("role", "status");
+      var p = document.createElement("p");
+      p.textContent = en
+        ? "Heads up: the last recorded check of the sources here was on " + quando +
+          ", more than 12 hours ago. Collection tries to check every hour and only publishes when something changes, so treat the numbers as possibly stale."
+        : "Atenção: a última conferência registrada das fontes aqui foi em " + quando +
+          ", há mais de 12 horas. A coleta tenta conferir de hora em hora e só publica quando algo muda, então trate os números como possivelmente desatualizados.";
+      aviso.appendChild(p);
+      site.parentNode.insertBefore(aviso, site.nextSibling);
+    })
+    .catch(function () { /* sem meta.json legível, sem aviso */ });
 })();

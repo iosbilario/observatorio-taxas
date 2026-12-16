@@ -32,7 +32,6 @@ nenhum — o script insere sozinho, depois do skip link. Depois é só rodar.
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from datetime import date
@@ -119,26 +118,13 @@ def corpo_do_partial(caminho: Path = PARTIAL) -> str:
     return sem_comentario.strip()
 
 
-def ultima_conferencia() -> str:
-    """Quando a coleta conferiu as fontes pela última vez (meta.json).
-
-    É o sinal de vida gravado pelo fetch.py, no máximo a cada 6 horas,
-    e não a última publicação de dados novos: fim de semana quieto não
-    é coleta parada. Vai no header de cada página para o nav.js avisar,
-    no navegador do visitante, se a última conferência passar de 12
-    horas. A comparação é com o relógio de quem visita, não na geração
-    da página, para o aviso aparecer justamente quando a coleta para.
-    Meta antigo, sem conferido_em, cai para o gerado_em."""
-    try:
-        meta = json.loads((DOCS / "data" / "meta.json").read_text(encoding="utf-8"))
-        return meta.get("conferido_em") or meta.get("gerado_em", "")
-    except (OSError, ValueError):
-        return ""
-
-
 def bloco(corpo: str, prefixo: str, ativo: str | None, lang_href: str = "") -> str:
-    html = (corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
-            .replace("{{ULTIMA_CONFERENCIA}}", ultima_conferencia()))
+    # O instante da última conferência NÃO entra no HTML: replicado em
+    # todas as páginas, ele mudava a cada coleta e cada snapshot criava
+    # versão nova de quase todo o site no histórico Git. O header leva só
+    # o endereço do meta.json (data-meta-url, via {{P}}) e o nav.js lê o
+    # conferido_em de lá no navegador para o aviso de coleta velha.
+    html = corpo.replace("{{P}}", prefixo).replace("{{LANG_HREF}}", lang_href)
     if ativo:
         alvo = f'data-nav="{ativo}"'
         if alvo not in html:
