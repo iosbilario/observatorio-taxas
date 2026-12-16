@@ -5,7 +5,7 @@ Lê docs/data/series.json + os history.json e injeta, entre marcadores no
 index.html, blocos ESTÁTICOS (funcionam sem JavaScript):
 
   <!-- carimbo:inicio -->   data, hora da coleta e commit
-  <!-- boletim:inicio -->   as 5 perguntas do dia, com resposta, valor e direcionador
+  <!-- boletim:inicio -->   as perguntas do dia, com resposta, valor e direcionador
   <!-- divulgacoes:inicio --> últimas divulgações e próximas (agenda)
   <!-- novidades:inicio -->   páginas novas em destaque (Focus, resumo, Tesouro,
                               dados em CSV, índices do mês e do ano, perguntas)
@@ -49,7 +49,8 @@ MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "no
 MESC = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
-# As 5 perguntas do dia (ordem = ordem de exibição).
+# As perguntas do dia (ordem = ordem de exibição). Desemprego, salário
+# mínimo e CDI fecham em trio na grade bento (16/12/2026).
 BOLETIM = [
     {"cod": 432, "anchor": "selic", "pergunta": "Qual é a Selic hoje?", "rot": "Meta Selic", "suf": "% a.a.",
      "casas": 2, "link": "indicadores/meta-selic/", "link_txt": "Histórico da Selic"},
@@ -61,6 +62,10 @@ BOLETIM = [
      "casas": 2, "link": "reajuste/igpm-{mes}/", "link_txt": "Calcular o meu reajuste"},
     {"cod": 24369, "anchor": "desemprego", "pergunta": "Qual é a taxa de desemprego?", "rot": "Desemprego",
      "suf": "%", "casas": 1, "link": "indicadores/desemprego/", "link_txt": "Série completa"},
+    {"cod": 1619, "anchor": "salario-minimo", "pergunta": "Quanto está o salário mínimo?", "rot": "Salário mínimo",
+     "pref": "R$ ", "casas": 2, "link": "indicadores/salario-minimo/", "link_txt": "Série completa"},
+    {"cod": 4389, "anchor": "cdi", "pergunta": "Quanto está o CDI?", "rot": "CDI (taxa DI)",
+     "suf": "% a.a.", "casas": 2, "link": "indicadores/cdi/", "link_txt": "Série completa"},
 ]
 
 # Indicadores de nível para eleger a manchete do Rebobinar (z-score do movimento).
@@ -216,11 +221,17 @@ def _frase(b: dict, pts: list[dict]) -> str:
     if b["cod"] == 24369:
         return (f"A desocupação ficou em <b>{v}%</b> no trimestre móvel até {_mes(ref)}, "
                 "segundo a PNAD Contínua do IBGE.")
+    if b["cod"] == 1619:
+        return (f"O salário mínimo está em <b>R$ {v}</b> na competência de {_mes(ref)}, "
+                "pela série 1619 do Banco Central.")
+    if b["cod"] == 4389:
+        return (f"O CDI ficou em <b>{v}% ao ano</b> na taxa de {ref.strftime('%d/%m/%Y')}, "
+                "pela série 4389 do Banco Central. É a referência da renda fixa.")
     return f"<b>{v}</b>"
 
 
 def bloco_boletim() -> str:
-    """As cinco perguntas do dia: pergunta, resposta em uma frase, valor,
+    """As perguntas do dia: pergunta, resposta em uma frase, valor,
     direcionador do mês, data de referência e minigráfico."""
     itens = []
     for b in BOLETIM:
