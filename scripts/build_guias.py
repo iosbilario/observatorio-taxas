@@ -121,7 +121,7 @@ def pagina(slug: str, titulo: str, h1: str, desc: str, corpo: str, perguntas: li
     artigo = {
         "@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
         "url": url, "inLanguage": "pt-BR", "dateModified": atualizado.isoformat(),
-        "author": {"@type": "Organization", "name": "Observatório de Taxas", "url": f"{BASE_URL}/"},
+        "author": {"@type": "Person", "name": "Leandro Borges Pereira", "url": f"{BASE_URL}/sobre/"},
         "publisher": {"@type": "Organization", "name": "Observatório de Taxas", "url": f"{BASE_URL}/"},
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
     }
@@ -132,7 +132,7 @@ def pagina(slug: str, titulo: str, h1: str, desc: str, corpo: str, perguntas: li
 <article class="guia">
 <header>
 <h1>{e(h1)}</h1>
-<p class="mut">Números de exemplo atualizados em <time datetime="{atualizado.isoformat()}">{dia(atualizado)}</time>
+<p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Números de exemplo atualizados em <time datetime="{atualizado.isoformat()}">{dia(atualizado)}</time>
 com as séries do Banco Central.</p>
 </header>
 {corpo}
