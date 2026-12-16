@@ -47,6 +47,9 @@ NOTICIA_CSS = """
 .noticia figure.embed{margin:1rem 0}
 .noticia figure.embed iframe{display:block;width:100%;max-width:100%;height:400px;border:1px solid var(--linha);border-radius:10px;background:#fff}
 .noticia figure.embed figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
+.noticia figure.foto{margin:1rem 0}
+.noticia figure.foto img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--linha);border-radius:10px}
+.noticia figure.foto figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -63,6 +66,21 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 """
 
 ARTIGOS = [
+    {
+        "slug": "ptax-dezembro-2026-dolar-do-contrato",
+        "titulo": "PTAX fecha a R$ 5,7868 e dezembro acumula alta de 4,26%",
+        "h1": "Dólar do contrato sobe 4,26 por cento em dezembro e PTAX fecha a 5,7868 reais",
+        "desc": ("A PTAX de venda fechou a 5,7868 reais em 15 de dezembro, com alta de 0,32 por cento no dia "
+                 "e 4,26 por cento no mês. Veja a conta de dezembro e o gráfico da série do próprio site."),
+        "resumo": ("Dezembro vem subindo quase sem pausa desde os 5,5501 reais de 30 de novembro. "
+                   "É essa taxa que reajusta contrato e fatura em dólar no fechamento."),
+        "publicado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 16),
+        "imagem": "foto-dolar.jpg",
+        "imagem_alt": "Nota de um dólar sobre cédulas de várias moedas",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
     {
         "slug": "nova-cesta-ipca-2027-plano-de-saude-maior-peso",
         "titulo": "Nova cesta do IPCA põe plano de saúde como maior peso",
@@ -134,6 +152,15 @@ def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
     if artigo is not None:
         html = html.replace('<meta property="og:type" content="website"/>',
                             '<meta property="og:type" content="article"/>', 1)
+        if artigo.get("imagem"):
+            imagem_url = f"{url}{artigo['imagem']}"
+            html = html.replace(
+                f'<meta property="og:image" content="{BASE_URL}/og-image.png"/>',
+                f'<meta property="og:image" content="{imagem_url}"/>\n'
+                f'<meta property="og:image:width" content="{artigo["imagem_largura"]}"/>'
+                f'\n<meta property="og:image:height" content="{artigo["imagem_altura"]}"/>'
+                f'\n<meta property="og:image:alt" content="{e(artigo["imagem_alt"])}"/>',
+                1)
         datas = (f'<meta property="article:published_time" content="{artigo["publicado"].isoformat()}"/>\n'
                  f'<meta property="article:modified_time" content="{artigo["revisado"].isoformat()}"/>\n')
         html = html.replace("</head>", datas + "</head>", 1)
@@ -616,7 +643,116 @@ atualizado com o primeiro número da régua nova e a data de revisão.</p>
 """
 
 
+def corpo_ptax_dezembro() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 16 de dezembro de 2026.</b> O último fechamento coletado é o de terça-feira, 15 de
+dezembro. A PTAX de venda fechou a 5,7868 reais, alta de 0,32 por cento sobre os 5,7686 reais de segunda.
+Dezembro acumula alta de 4,26 por cento sobre o fechamento de 30 de novembro, que foi de 5,5501 reais.
+O mês ainda não fechou, e o número que vale para contrato com fechamento mensal é o do último dia útil.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-dolar.jpg" width="1200" height="675" fetchpriority="high"
+alt="Nota de um dólar sobre cédulas de várias moedas"/>
+<figcaption>Nota de um dólar sobre cédulas de outras moedas. Foto de
+<a href="https://www.pexels.com/photo/4025825/">Pratikxox, via Pexels</a>, sob a
+<a href="https://www.pexels.com/license/">licença do Pexels</a>, que permite uso gratuito com crédito.</figcaption>
+</figure>
+
+<p class="resposta">Dezembro está caro para quem paga em dólar. Em onze dias úteis, a taxa que os contratos
+usam como referência saiu de 5,5501 para 5,7868 reais. São 23,67 centavos a mais por dólar, com só duas
+quedas curtas no caminho, a maior delas de 1,51 por cento no dia 9. Quem tem fatura, aluguel ou compromisso atrelado à PTAX
+do fechamento já sente a diferença na conta, mesmo sem comprar um dólar sequer.</p>
+
+<p>A PTAX não é a cotação que pisca na tela da corretora. É a taxa de referência que o Banco Central
+calcula todo dia útil a partir das consultas às instituições do mercado de câmbio, em quatro janelas ao
+longo do dia. É ela que aparece escrita em contrato de importação, fatura de serviço de fora, dívida em
+dólar e cláusula de reajuste cambial. Quando a PTAX sobe, o valor em reais do compromisso sobe junto,
+na data que o contrato manda olhar.</p>
+
+<h2>A conta de dezembro, fechamento a fechamento</h2>
+<p>Os números abaixo são os da nossa coleta da série 1 do SGS do Banco Central, a PTAX de venda. A conta
+do mês é simples. De 5,5501 reais em 30 de novembro para 5,7868 reais em 15 de dezembro, a alta é de
+4,26 por cento.</p>
+<ol>
+<li>30 de novembro, 5,5501 reais. É a base da conta do mês, depois de uma queda forte no fim de novembro.</li>
+<li>4 de dezembro, 5,6934 reais. A primeira semana já tinha acumulado alta de 2,58 por cento.</li>
+<li>8 de dezembro, 5,7726 reais. O maior salto de um dia no mês, 1,80 por cento sobre a véspera.</li>
+<li>15 de dezembro, 5,7868 reais. Máxima de dezembro até aqui, com alta de 0,32 por cento no dia.</li>
+</ol>
+<p>Um compromisso de mil dólares convertido pela PTAX de 30 de novembro custava 5.550,10 reais. Pela
+PTAX de 15 de dezembro, custa 5.786,80 reais. A diferença é de 236,70 reais em duas semanas, sem mudar
+nada no valor em dólar. É esse o tamanho prático dos 4,26 por cento.</p>
+<p>Vale separar duas coisas que se confundem. A alta de dezembro é firme, mas parte de uma base baixa.
+Novembro tinha terminado em queda, depois de bater 5,9708 reais em 23 de novembro, a máxima de 2026 na
+nossa série. Ou seja, o dólar de 15 de dezembro está mais caro que o do fim de novembro, mas ainda abaixo
+do pico de três semanas atrás. No ano, a PTAX acumula alta de 5,17 por cento sobre os 5,5024 reais de
+31 de dezembro de 2025.</p>
+
+<h2>O gráfico, com dados do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 1 do Banco Central, a PTAX de venda, desde novembro de 2026.
+Ele se atualiza sozinho a cada coleta, então os próximos fechamentos de dezembro entram aqui sem ninguém
+precisar trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1&amp;de=2026-11&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Dólar PTAX de venda, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Dólar PTAX de venda, em reais, série 1 do SGS do Banco Central. Gráfico vivo do Observatório
+de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/dolar/">Indicador do dólar</a>.</figcaption>
+</figure>
+<p>No gráfico dá para ver o desenho do mês. A queda do fim de novembro, a subida quase contínua de
+dezembro e o pico de novembro ainda acima do nível atual. Quem só olha a alta do dia perde esse contexto,
+e é o contexto que diz se o fechamento do mês vai ser caro em relação ao mês anterior, que é a comparação
+que importa para contrato.</p>
+
+<h2>O que muda para quem tem compromisso em dólar</h2>
+<ul>
+<li><b>Contrato com PTAX de fechamento mensal.</b> O valor de dezembro só fecha no último dia útil do mês.
+Se a taxa ficar perto do nível de 15 de dezembro, o reajuste sobre novembro fica na casa dos 4 por cento.
+Confira a cláusula, porque há contrato que usa a PTAX do dia do vencimento, a média do mês ou a taxa de
+compra, que é a série 10813 e fecha um pouco abaixo da de venda.</li>
+<li><b>Fatura e serviço de fora.</b> Assinatura, nuvem, software e fornecedor estrangeiro cobrados em dólar
+entram no cartão ou no boleto pela taxa do dia da conversão, que costuma acompanhar a PTAX com margem do
+banco. Dezembro mais caro aparece direto na fatura de janeiro.</li>
+<li><b>Quem recebe em dólar.</b> O outro lado também existe. Freelancer, exportador e quem tem receita em
+dólar converte pelo nível novo e recebe mais reais pelo mesmo valor. A PTAX de fechamento é a referência
+mais comum nesses contratos.</li>
+<li><b>Viagem e compra planejada.</b> A PTAX não é a taxa da casa de câmbio, que tem margem e IOF por cima,
+mas ela é o piso de referência. Com a referência subindo 4,26 por cento no mês, o dólar turismo acompanha
+o movimento.</li>
+</ul>
+<p>Este texto é informativo e não é recomendação de investimento nem previsão de câmbio. Ninguém sabe
+onde a PTAX fecha dezembro, e a conta aqui é só a do que já aconteceu até 15 de dezembro, com fonte e
+data. Para o seu caso, confira qual taxa e qual data estão escritas no contrato.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/dolar/">Indicador do dólar PTAX</a>
+<a class="pill" href="../../indicadores/dolar-compra/">Dólar PTAX de compra</a>
+<a class="pill" href="../../guias/dolar-ptax/">Guia do dólar PTAX</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda, fechamentos diários de novembro e dezembro
+de 2026 consultados na coleta do Observatório em 16 de dezembro de 2026. Alta do dia e do mês calculadas
+sobre esses fechamentos.</li>
+<li>Banco Central do Brasil. <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes">Histórico de cotações e taxas de câmbio</a>, com a definição da PTAX e das consultas diárias às instituições do mercado.</li>
+<li>Foto de <a href="https://www.pexels.com/photo/4025825/">Pratikxox, via Pexels</a>, sob a
+<a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>
+</ul>
+<p class="mut">Quando dezembro fechar, este mesmo texto pode ser atualizado com a PTAX do último dia útil
+do mês, a variação mensal definitiva e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "ptax-dezembro-2026-dolar-do-contrato": corpo_ptax_dezembro,
     "nova-cesta-ipca-2027-plano-de-saude-maior-peso": corpo_cesta_ipca,
     "igp-10-dezembro-2026-atacado-alivia-consumo-nao": corpo_igp10_dezembro,
     "salario-minimo-2027-1743-reais": corpo_salario_minimo_2027,
@@ -651,7 +787,8 @@ def pagina_artigo(artigo: dict) -> str:
         "author": {"@type": "Person", "name": "Leandro Borges Pereira",
                    "url": f"{BASE_URL}/sobre/"},
         "publisher": organizacao,
-        "image": [f"{BASE_URL}/og-image.png"],
+        "image": [f"{url}{artigo['imagem']}" if artigo.get("imagem")
+                  else f"{BASE_URL}/og-image.png"],
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
     }
     jsonld = (jsonld_script(noticia) + "\n"

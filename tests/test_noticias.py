@@ -23,6 +23,7 @@ SLUG_FOCUS = "focus-ipca-2026-5-20-por-cento"
 SLUG_SALARIO = "salario-minimo-2027-1743-reais"
 SLUG_IGP10 = "igp-10-dezembro-2026-atacado-alivia-consumo-nao"
 SLUG_CESTA = "nova-cesta-ipca-2027-plano-de-saude-maior-peso"
+SLUG_PTAX = "ptax-dezembro-2026-dolar-do-contrato"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -38,6 +39,7 @@ class Noticias(unittest.TestCase):
         cls.salario = cls.saida[f"noticias/{SLUG_SALARIO}/index.html"]
         cls.igp10 = cls.saida[f"noticias/{SLUG_IGP10}/index.html"]
         cls.cesta = cls.saida[f"noticias/{SLUG_CESTA}/index.html"]
+        cls.ptax = cls.saida[f"noticias/{SLUG_PTAX}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -47,6 +49,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_SALARIO}/index.html",
             f"noticias/{SLUG_IGP10}/index.html",
             f"noticias/{SLUG_CESTA}/index.html",
+            f"noticias/{SLUG_PTAX}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -114,16 +117,18 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 5)
+        self.assertEqual(len(itens), 6)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[3].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[4].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[4].findtext("link"), URL)
+        self.assertEqual(itens[5].findtext("link"), URL)
         self.assertIn("16 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
@@ -234,6 +239,41 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_CESTA / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.cesta)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+
+    def test_ptax_com_foto_embed_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 16 de dezembro de 2026",
+            "5,7868 reais",
+            "0,32 por cento",
+            "4,26 por cento",
+            "5,5501",
+            "236,70 reais",
+            "5,9708 reais em 23 de novembro",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "Pratikxox, via Pexels",
+            "licença do Pexels",
+        ):
+            self.assertIn(trecho, self.ptax)
+        self.assertIn("../../embed.html?s=1", self.ptax)
+        self.assertIn("frame-src 'self'", self.ptax)
+        self.assertIn('src="foto-dolar.jpg"', self.ptax)
+        self.assertTrue((DOCS / "noticias" / SLUG_PTAX / "foto-dolar.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/foto-dolar.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ptax)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.ptax)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.ptax)
+        self.assertIn(f'"image": ["{foto_url}"]', self.ptax)
+        for href in ("../../indicadores/dolar/", "../../indicadores/dolar-compra/",
+                     "../../guias/dolar-ptax/", "../../reajuste/"):
+            self.assertIn(f'href="{href}"', self.ptax)
+            alvo = (DOCS / "noticias" / SLUG_PTAX / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ptax)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
