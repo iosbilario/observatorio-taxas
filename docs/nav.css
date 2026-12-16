@@ -84,8 +84,15 @@ body.tema-radar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(.75rem, 1.6vw, 1.25rem);
-  padding: 0 clamp(.85rem, 2vw, 1.25rem);
+  /* Conta de largura medida com as fontes reais (16/12/2026): marca
+     ~246px, itens ~604px, controles ~163px e 4 gaps de 12px somam
+     ~1061px, dentro dos 1086px úteis da barra de 1120px já descontados
+     borda e padding. O respiro de 16px à direita é o que mantém o
+     botão de tema inteiro dentro da pílula: antes gap, margens dos
+     controles e padding somavam 46px além do espaço e o botão vazava
+     metade para fora. Sem margem extra nos controles, o gap basta. */
+  gap: 12px;
+  padding: 0 16px;
 }
 
 /* Marca como no protótipo: nome em serifada, sem caixa alta mono. */
@@ -128,7 +135,7 @@ body.tema-radar {
   color: var(--nav-texto);
   border: 0;
   border-radius: var(--radius-pill, 9999px);
-  padding: 8px 10px;
+  padding: 8px 9px;
 }
 
 .nav-itens a:hover {
@@ -168,9 +175,9 @@ body.tema-radar {
    (docs/nav.js) essa linha fica recolhida atrás do botão "Menu".
    O mesmo valor está em docs/nav.js (matchMedia).
    ------------------------------------------------------------------------- */
-/* Desktop: com os itens em texto limpo a conta fecha com folga nos
-   1120px da barra (marca ~247px, itens ~616px, controles ~170px),
-   sem precisar encolher espaçamento nem tracking nesta faixa. */
+/* Desktop: a conta completa, com gaps, margens e padding, está junto
+   do .nav-caixa. Acima do breakpoint a barra tem sempre 1120px, então
+   a mesma conta vale para qualquer largura maior, PT e EN. */
 
 .nav-menu { display: none; }
 
@@ -256,7 +263,7 @@ body.tema-radar {
 
 /* Até 480px: marca menor e quebrável (o nome inteiro continua), controles mais justos. */
 @media (max-width: 480px) {
-  .nav-caixa { column-gap: .45rem; padding: 0 .8rem; }
+  .nav-caixa { column-gap: .45rem; padding: 0 .7rem; }
   /* Serifada menor para "Observatório" caber na coluna sem encostar
      nos controles de 44px em 390px de largura. */
   .nav-marca { font-size: 15px; gap: .45rem; }
@@ -273,6 +280,7 @@ body.tema-radar {
    só no aria-label, sem custo visual. Sem JS, o rótulo continua claro.
    ------------------------------------------------------------------------- */
 .nav-github {
+  box-sizing: border-box;
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -296,8 +304,9 @@ body.tema-radar {
   flex: none;
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
   gap: .15rem;
-  margin-left: .6rem;
+  margin-left: 0;
   padding: .2rem;
   border: 1px solid var(--nav-linha);
   border-radius: var(--radius-pill, 9999px);
@@ -306,6 +315,7 @@ body.tema-radar {
   line-height: 1;
 }
 .nav-idioma a, .nav-idioma-atual {
+  box-sizing: border-box;
   display: inline-grid;
   place-items: center;
   min-width: 2rem;
@@ -339,12 +349,13 @@ html[data-theme] {
 }
 html[data-theme] .nav-site a:focus-visible, html[data-theme] .rodape-site a:focus-visible { outline-color: var(--primary); }
 .nav-site .nav-tema {
+  box-sizing: border-box;
   flex: none;
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: 0 0 0 .6rem;
+  margin: 0;
   padding: 0;
   border: 1px solid var(--nav-linha);
   border-radius: 999px;

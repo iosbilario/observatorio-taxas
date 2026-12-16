@@ -203,5 +203,54 @@ class ConsistenciaEntrePaginas(unittest.TestCase):
         self.assertRegex(en, r'nav\.css\?v=[0-9a-f]{10}"')
 
 
+
+class BotaoTemaInteiro(unittest.TestCase):
+    """Botão de tema cortado na borda direita da pílula (16/12/2026).
+
+    Causa: a conta de largura anterior somava marca, itens e controles,
+    mas esquecia os gaps do flex, as margens de idioma e tema e o
+    padding da caixa. Faltavam 46px e o último controle, o botão de
+    tema, vazava metade para fora da barra.
+    """
+
+    def test_conta_de_largura_fecha_com_respiro_a_direita(self):
+        caixa = re.search(r"\.nav-caixa \{([^}]*)\}", NAV_CSS).group(1)
+        gap = float(re.search(r"gap: ([\d.]+)px", caixa).group(1))
+        padding = float(re.search(r"padding: 0 ([\d.]+)px", caixa).group(1))
+        # Medido com as fontes reais do site: marca 246,3px, itens
+        # 604,1px (texto 476,1 + padding 108 + gaps internos 20) e
+        # controles 162,8px (GitHub 44 + idioma 74,8 + tema 44).
+        necessario = 246.3 + 604.1 + 162.8 + 4 * gap
+        util = 1120 - 2 - 2 * padding  # barra menos borda e padding
+        self.assertLessEqual(necessario, util)
+        self.assertGreaterEqual(util - necessario, 20)  # folga real
+        self.assertGreaterEqual(padding, 14)  # respiro à direita do tema
+
+    def test_controles_sem_margem_extra_nem_estouro_de_caixa(self):
+        # O gap do flex já espaça os controles; margem extra era parte
+        # dos 46px que faltavam. Border-box trava os 44px declarados
+        # mesmo nas páginas sem * { box-sizing: border-box }.
+        idioma = [b for b in re.findall(r"\.nav-idioma \{([^}]*)\}", NAV_CSS)
+                  if "flex: none" in b][0]
+        self.assertIn("margin-left: 0", idioma)
+        self.assertIn("box-sizing: border-box", idioma)
+        tema = [b for b in re.findall(r"\.nav-site \.nav-tema \{([^}]*)\}", NAV_CSS)
+                if "width: 44px" in b][0]
+        self.assertIn("margin: 0;", tema)
+        self.assertIn("box-sizing: border-box", tema)
+        self.assertIn("width: 44px", tema)
+        github = re.findall(r"\.nav-github \{([^}]*)\}", NAV_CSS)[-1]
+        self.assertIn("box-sizing: border-box", github)
+        self.assertIn("margin-left: auto", github)
+
+    def test_compacto_tema_inteiro_na_grade(self):
+        compacto = NAV_CSS.split("@media (max-width: 1239px) {", 1)[1]
+        self.assertIn(
+            "grid-template-columns: minmax(0, 1fr) auto auto auto auto",
+            compacto)
+        self.assertIn(".nav-site .nav-tema { grid-column: 4;", compacto)
+        pequeno = NAV_CSS.split("@media (max-width: 480px) {", 1)[1]
+        self.assertIn("padding: 0 .7rem", pequeno)
+
 if __name__ == "__main__":
     unittest.main()
