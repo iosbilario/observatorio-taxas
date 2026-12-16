@@ -414,11 +414,14 @@ def pagina_home() -> None:
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
     coletado = meta.get("gerado_em_fmt", "")
     corpo = f"""
+<div class="bento-en">
+<div class="bento-hero">
 <h1>Brazil's indicators, today.</h1>
 <p class="lead">Selic, IPCA, the dollar and 24 more official series straight from the
 Central Bank of Brazil, with the source of every number and history since 2015.
 Free, no sign-up, open code.</p>
-<section class="card">
+</div>
+<section class="card bento-numeros">
 <h2>Today's numbers</h2>
 <div style="overflow-x:auto"><table>
 <caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
@@ -427,7 +430,7 @@ Free, no sign-up, open code.</p>
 <p class="mut">All 27 series: <a href="indicadores/">indicators index</a>.
 Collection attempted every hour; each change becomes an auditable Git commit.</p>
 </section>
-<section class="card">
+<section class="card bento-ferramentas">
 <h2>Tools</h2>
 <p><a class="pill" href="reajuste/">Contract adjustment</a>
 <a class="pill" href="correcao/">Monetary correction</a>
@@ -440,6 +443,7 @@ Collection attempted every hour; each change becomes an auditable Git commit.</p
 <p class="mut">Guides, the time machine and embeds are still in Portuguese:
 <a href="{BASE}/">see the full site</a>.</p>
 </section>
+</div>
 """
     ld = {
         "@context": "https://schema.org", "@type": "WebSite",
@@ -452,9 +456,39 @@ Collection attempted every hour; each change becomes an auditable Git commit.</p
                                  "https://www.facebook.com/profile.php?id=61597567529227",
                                  "https://github.com/iosbilario/observatorio-taxas"]},
     }
+    estilo_bento = """<style>
+/* Home EN em bento de vidro Refy, acompanhando a home em português.
+   Mesmas seções e links, só a apresentação muda. */
+html[data-theme] .bento-en{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+html[data-theme] .bento-en .bento-hero,
+html[data-theme] .bento-en .card{
+  background:color-mix(in srgb,var(--surface,#fff) 68%,transparent);
+  border:1px solid color-mix(in srgb,var(--surface,#fff) 72%,var(--line,#e4e4e7));
+  border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(14,14,16,.05);
+  padding:clamp(1.6rem,3.6vw,2.6rem);margin:0;min-width:0}
+html[data-theme="dark"] .bento-en .bento-hero,
+html[data-theme="dark"] .bento-en .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 4px 12px rgba(0,0,0,.25)}
+html[data-theme] .bento-en .bento-hero{grid-column:span 12;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+html[data-theme] .bento-en .bento-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-top:0}
+html[data-theme] .bento-en .bento-numeros{grid-column:span 8}
+html[data-theme] .bento-en .bento-ferramentas{grid-column:span 4}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme] .bento-en .bento-hero,
+  html[data-theme] .bento-en .card{background:var(--surface,#fff)}}
+@media (prefers-reduced-transparency: reduce){
+  html[data-theme] .bento-en .bento-hero,
+  html[data-theme] .bento-en .card{background:var(--surface,#fff);
+    -webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:900px){
+  html[data-theme] .bento-en{gap:14px}
+  html[data-theme] .bento-en .bento-numeros,
+  html[data-theme] .bento-en .bento-ferramentas{grid-column:span 12}}
+</style>
+"""
     escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
                        "Selic, IPCA, USD/BRL, CDI and 23 more official Brazilian series, with the source of every number and history since 2015. Free and open.",
-                       corpo, ld))
+                       corpo, ld, extra_head=estilo_bento))
 
 
 def pagina_dados() -> None:

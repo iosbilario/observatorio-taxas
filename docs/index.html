@@ -405,6 +405,170 @@ footer a{color:var(--ink-2)}
   html{scroll-behavior:auto}
   .titulo .w,.subtitulo{animation:none;transform:none;opacity:1}
 }
+
+/* ============ Home bento em vidro Refy (16/12/2026) ============
+   Mesmas seções, mesmos links e mesmos dados. Só a apresentação muda:
+   grade de 12 colunas com blocos de tamanhos variados, material vidro
+   do Tema Vidro (superfície translúcida, borda clara, brilho interno
+   contido) e tipografia forte nos números. O desfoque fica nos blocos
+   do topo; as seções largas usam vidro sem desfoque para não pesar a
+   rolagem em celular. */
+html[data-theme] .bento-home{
+  --vidro:color-mix(in srgb,var(--surface) 62%,transparent);
+  --vidro-forte:color-mix(in srgb,var(--surface) 80%,transparent);
+  --vidro-borda:color-mix(in srgb,var(--surface) 72%,var(--line));
+  --vidro-brilho:inset 0 1px 0 rgba(255,255,255,.75);
+  --bento-sombra:0 1px 0 rgba(14,14,16,.04),0 4px 12px rgba(14,14,16,.04);
+  --bento-sombra-alta:0 4px 8px rgba(14,14,16,.05),0 16px 36px rgba(14,14,16,.08);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;
+  max-width:1120px;margin:0 auto;
+  padding:clamp(1.2rem,3vw,2rem) clamp(1rem,4vw,2rem) clamp(2.4rem,5vw,3.6rem);
+}
+html[data-theme="dark"] .bento-home{
+  --vidro:color-mix(in srgb,var(--surface) 58%,transparent);
+  --vidro-forte:color-mix(in srgb,var(--surface) 74%,transparent);
+  --vidro-borda:color-mix(in srgb,var(--surface) 55%,var(--line));
+  --vidro-brilho:inset 0 1px 0 rgba(255,255,255,.09);
+}
+/* Lavagens de cor bem leves para o vidro ter o que refratar. */
+html[data-theme] .bento-home::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(52rem 34rem at 12% -6%,color-mix(in srgb,var(--primary) 13%,transparent),transparent 68%),
+    radial-gradient(44rem 30rem at 92% 4%,color-mix(in srgb,#d9b54a 14%,transparent),transparent 70%),
+    radial-gradient(48rem 36rem at 78% 88%,color-mix(in srgb,var(--sobe) 9%,transparent),transparent 72%),
+    radial-gradient(40rem 30rem at 4% 96%,color-mix(in srgb,var(--primary) 8%,transparent),transparent 70%);
+}
+html[data-theme] .bento-home>.principal{grid-column:1/-1;padding:0;gap:18px;
+  grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+html[data-theme] .bento-home .respostas{display:contents}
+html[data-theme] .bento-home .topo,
+html[data-theme] .bento-home .resp,
+html[data-theme] .bento-home .lateral .card,
+html[data-theme] .bento-home>section.bloco{
+  background:var(--vidro);border:1px solid var(--vidro-borda);
+  border-radius:var(--radius-lg);box-shadow:var(--vidro-brilho),var(--bento-sombra);
+  min-width:0}
+html[data-theme] .bento-home .topo,
+html[data-theme] .bento-home .resp{
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5)}
+/* Hero largo e Selic em vidro escuro, como no protótipo aprovado. */
+html[data-theme] .bento-home .topo{grid-column:span 7;background:var(--vidro-forte);
+  padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}
+html[data-theme] .bento-home .titulo{font-size:clamp(2.5rem,5.4vw,3.9rem)}
+html[data-theme] .bento-home .resp{grid-column:span 4;border-bottom:1px solid var(--vidro-borda);
+  padding:1.7rem;display:flex;flex-direction:column;gap:.4rem;
+  transition:box-shadow 180ms cubic-bezier(.2,.8,.2,1)}
+html[data-theme] .bento-home .resp:hover{box-shadow:var(--vidro-brilho),var(--bento-sombra-alta)}
+html[data-theme] .bento-home #selic{grid-column:span 5;color:#c9ccc2;
+  background:linear-gradient(155deg,rgba(14,18,16,.84),rgba(14,18,16,.95));
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),var(--bento-sombra-alta)}
+html[data-theme] .bento-home #selic h2,
+html[data-theme] .bento-home #selic b{color:#f7f4e9}
+html[data-theme] .bento-home #selic .resp-rot,
+html[data-theme] .bento-home #selic .num-ref{color:#b9bcb4}
+html[data-theme] .bento-home #selic .resp-link{color:#d9b54a}
+html[data-theme] .bento-home #selic .spark .l{stroke:#d9b54a;stroke-width:2.4}
+html[data-theme] .bento-home #selic .spark .d{fill:#d9b54a}
+html[data-theme] .bento-home #desemprego{grid-column:span 12}
+html[data-theme] .bento-home .resp-lado{text-align:left;margin-top:auto;padding-top:1rem}
+html[data-theme] .bento-home .resp-val .v{font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.3rem,4.6vw,3.2rem);letter-spacing:-.03em;line-height:.98}
+html[data-theme] .bento-home #selic .resp-val .v{font-size:clamp(3.4rem,7.4vw,5.4rem);color:#f7f4e9}
+html[data-theme] .bento-home #selic .resp-val .suf{color:#d9b54a}
+html[data-theme] .bento-home .spark{height:38px}
+html[data-theme] .bento-home .spark svg{height:38px}
+/* Lateral vira fileira de quatro blocos, sem perder o aside. */
+html[data-theme] .bento-home .lateral{grid-column:1/-1;display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+html[data-theme] .bento-home .lateral .card{grid-column:span 3;padding:1.5rem}
+html[data-theme] .bento-home .lateral li{border-top-color:var(--line-soft)}
+/* Seções como blocos: largas por padrão, pares variados onde cabe. */
+html[data-theme] .bento-home>section.bloco{grid-column:span 12;border-top:0;
+  padding:clamp(1.7rem,3.6vw,2.6rem)}
+html[data-theme] .bento-home>section.bloco>.wrap{padding:0;max-width:none}
+html[data-theme] .bento-home>#noticias-sec{grid-column:span 8;background:var(--vidro-forte)}
+html[data-theme] .bento-home>#guias-sec{grid-column:span 4}
+html[data-theme] .bento-home>#faq-sec{grid-column:span 7}
+html[data-theme] .bento-home>#redacoes{grid-column:span 5}
+html[data-theme] .bento-home>#noticias-sec .guias-grade,
+html[data-theme] .bento-home>#guias-sec .guias-grade{grid-template-columns:minmax(0,1fr)}
+html[data-theme] .bento-home>#redacoes .duas{grid-template-columns:minmax(0,1fr)}
+html[data-theme] .bento-home>div:not(.principal){grid-column:1/-1;min-width:0}
+/* Cartões internos em vidro aninhado, sem superfície chapada nova. */
+html[data-theme] .bento-home a.guia-card,
+html[data-theme] .bento-home a.rj-card,
+html[data-theme] .bento-home .rj-calc,
+html[data-theme] .bento-home .cat-tema,
+html[data-theme] .bento-home .contato-email,
+html[data-theme] .bento-home .frame{
+  background:color-mix(in srgb,var(--surface) 55%,transparent);
+  border-color:var(--vidro-borda);box-shadow:var(--vidro-brilho)}
+html[data-theme] .bento-home .duas .card{
+  background:color-mix(in srgb,var(--surface) 55%,transparent);
+  border-color:var(--vidro-borda);box-shadow:var(--vidro-brilho)}
+/* Sem suporte a desfoque, o vidro vira superfície sólida legível. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme] .bento-home .topo,
+  html[data-theme] .bento-home .resp,
+  html[data-theme] .bento-home .lateral .card,
+  html[data-theme] .bento-home>section.bloco{background:var(--surface)}
+  html[data-theme] .bento-home #selic{background:#0e1210}
+}
+/* Quem pede menos transparência recebe superfície sólida e sem lavagem. */
+@media (prefers-reduced-transparency: reduce){
+  html[data-theme] .bento-home::before{display:none}
+  html[data-theme] .bento-home .topo,
+  html[data-theme] .bento-home .resp,
+  html[data-theme] .bento-home .lateral .card,
+  html[data-theme] .bento-home>section.bloco{
+    background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+  html[data-theme] .bento-home #selic{background:#0e1210}
+  html[data-theme] .bento-home a.guia-card,
+  html[data-theme] .bento-home a.rj-card,
+  html[data-theme] .bento-home .rj-calc,
+  html[data-theme] .bento-home .cat-tema,
+  html[data-theme] .bento-home .contato-email,
+  html[data-theme] .bento-home .frame,
+  html[data-theme] .bento-home .duas .card{background:var(--surface)}
+}
+@media (prefers-reduced-motion: reduce){
+  html[data-theme] .bento-home .resp{transition:none}
+}
+/* Notebook estreito e tablet: hero e Selic empilham, trio se mantém. */
+@media(min-width:901px) and (max-width:1100px){
+  html[data-theme] .bento-home .topo,
+  html[data-theme] .bento-home #selic,
+  html[data-theme] .bento-home>#noticias-sec,
+  html[data-theme] .bento-home>#guias-sec,
+  html[data-theme] .bento-home>#faq-sec,
+  html[data-theme] .bento-home>#redacoes{grid-column:span 12}
+  html[data-theme] .bento-home .lateral .card{grid-column:span 6}
+  html[data-theme] .bento-home>#guias-sec .guias-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Celular em pé e deitado: coluna única com o mesmo respiro. */
+@media(max-width:900px){
+  html[data-theme] .bento-home{gap:14px}
+  html[data-theme] .bento-home .principal{gap:14px}
+  html[data-theme] .bento-home .topo,
+  html[data-theme] .bento-home .resp,
+  html[data-theme] .bento-home #selic,
+  html[data-theme] .bento-home #desemprego,
+  html[data-theme] .bento-home>#noticias-sec,
+  html[data-theme] .bento-home>#guias-sec,
+  html[data-theme] .bento-home>#faq-sec,
+  html[data-theme] .bento-home>#redacoes{grid-column:span 12}
+  html[data-theme] .bento-home .lateral{gap:14px}
+  html[data-theme] .bento-home .lateral .card{grid-column:span 12}
+  html[data-theme] .bento-home .topo{padding:1.9rem 1.5rem}
+  html[data-theme] .bento-home .resp{padding:1.5rem}
+  html[data-theme] .bento-home>section.bloco{padding:1.7rem 1.4rem}
+}
+@media(min-width:601px) and (max-width:900px){
+  html[data-theme] .bento-home .lateral .card{grid-column:span 6}
+}
   </style>
   <link rel="stylesheet" href="nav.css?v=349679ca9c" />
   <link rel="stylesheet" href="tema.css?v=a309f7a652" />
@@ -444,9 +608,8 @@ footer a{color:var(--ink-2)}
   </div>
 </header>
 <!-- nav:end -->
-  <main id="conteudo">
+  <main id="conteudo" class="bento-home">
     <div class="wrap principal">
-      <div>
         <div class="topo">
           <!-- carimbo:inicio -->
 <p class="carimbo-linha"><span id="hoje">Quarta-feira, 16 de dezembro de 2026</span> · dados publicados às 10:17 · commit <a href="https://github.com/iosbilario/observatorio-taxas/commit/071dede9598ef471f6c66cd9de722514ec659d70">071dede</a> · <a href="mudancas/">o que mudou nesta coleta?</a> · fonte SGS/BACEN</p>
@@ -474,7 +637,6 @@ footer a{color:var(--ink-2)}
 <article class="resp" id="desemprego"><div class="resp-texto"><h2>Qual é a taxa de desemprego?</h2><p>A desocupação ficou em <b>5,1%</b> no trimestre móvel até outubro de 2026, segundo a PNAD Contínua do IBGE. <a class="resp-link" href="indicadores/desemprego/">Série completa →</a></p></div><div class="resp-lado"><p class="resp-rot">Desemprego</p><p class="resp-val"><span class="v">5,1</span><span class="suf">%</span></p><p class="num-delta down">▼ -0,1 p.p. no mês</p><p class="num-ref">trimestre móvel até outubro de 2026</p><div class="spark" data-cod="24369" data-casas="1" aria-hidden="true"></div></div></article>
 </div>
 <!-- boletim:fim -->
-      </div>
 
       <aside class="lateral" aria-label="Atalhos">
         <nav class="card" aria-labelledby="lat-calc">

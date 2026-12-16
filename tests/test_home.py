@@ -80,7 +80,7 @@ class PaginaInicial(unittest.TestCase):
 
     def test_links_internos_da_home_existem(self):
         html = home()
-        corpo = html.split('<main id="conteudo">', 1)[1].split("</main>", 1)[0]
+        corpo = re.split(r'<main id="conteudo"[^>]*>', html, maxsplit=1)[1].split("</main>", 1)[0]
         for href in set(re.findall(r'href="([a-z][a-z0-9/._-]*)"', corpo)):
             alvo = DOCS / href
             ok = alvo.is_file() or (alvo / "index.html").is_file()
