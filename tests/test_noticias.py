@@ -22,6 +22,7 @@ SLUG = "lci-lca-imposto-de-renda-5-por-cento"
 SLUG_FOCUS = "focus-ipca-2026-5-20-por-cento"
 SLUG_SALARIO = "salario-minimo-2027-1743-reais"
 SLUG_IGP10 = "igp-10-dezembro-2026-atacado-alivia-consumo-nao"
+SLUG_CESTA = "nova-cesta-ipca-2027-plano-de-saude-maior-peso"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -36,6 +37,7 @@ class Noticias(unittest.TestCase):
         cls.focus = cls.saida[f"noticias/{SLUG_FOCUS}/index.html"]
         cls.salario = cls.saida[f"noticias/{SLUG_SALARIO}/index.html"]
         cls.igp10 = cls.saida[f"noticias/{SLUG_IGP10}/index.html"]
+        cls.cesta = cls.saida[f"noticias/{SLUG_CESTA}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -44,6 +46,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_FOCUS}/index.html",
             f"noticias/{SLUG_SALARIO}/index.html",
             f"noticias/{SLUG_IGP10}/index.html",
+            f"noticias/{SLUG_CESTA}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -111,15 +114,17 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 4)
+        self.assertEqual(len(itens), 5)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[2].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[3].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[3].findtext("link"), URL)
-        self.assertIn("15 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[4].findtext("link"), URL)
+        self.assertIn("16 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
         for trecho in (
@@ -198,6 +203,37 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_IGP10 / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.igp10)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+
+    def test_cesta_ipca_com_embed_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 16 de dezembro de 2026",
+            "5,95 por cento",
+            "3,63 para 5,95",
+            "4,97 por cento",
+            "3,85 para 4,64",
+            "0,595 ponto",
+            "0,232 ponto a mais",
+            "POF 2024-2025",
+            "77.231 domicílios",
+            "desde janeiro de 2020",
+            "não é recomendação financeira",
+            "Fontes consultadas",
+            "agenciadenoticias.ibge.gov.br",
+        ):
+            self.assertIn(trecho, self.cesta)
+        self.assertIn("../../embed.html?s=433", self.cesta)
+        self.assertIn("frame-src 'self'", self.cesta)
+        for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
+                     "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/",
+                     "../focus-ipca-2026-5-20-por-cento/"):
+            self.assertIn(f'href="{href}"', self.cesta)
+            alvo = (DOCS / "noticias" / SLUG_CESTA / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.cesta)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
