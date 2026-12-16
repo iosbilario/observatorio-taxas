@@ -38,10 +38,11 @@ class CabecalhoDesktop(unittest.TestCase):
         # Acima de 1239px o conteúdo do cabeçalho somava mais que o
         # contêiner e o último link vazava sob o botão do GitHub nas
         # páginas internas PT, de itens longos (16/12/2026). Com itens
-        # em texto limpo a 15px a conta fecha com folga nos 1120px da
-        # barra em qualquer largura acima do breakpoint, sem regra
-        # compacta de desktop: marca ~247px, itens ~616px, controles
-        # ~170px. Itens e GitHub não encolhem abaixo do conteúdo.
+        # em texto limpo a 15px a conta completa (gaps, margens e
+        # padding incluídos, ver tests/test_menu_pilula.py) fecha com
+        # folga nos 1120px da barra em qualquer largura acima do
+        # breakpoint, sem regra compacta de desktop. Itens e GitHub
+        # não encolhem abaixo do conteúdo.
         self.assertNotIn("@media (min-width: 1240px)", NAV)
         self.assertIn("gap: 4px;", NAV)
         self.assertIn("font-size: 15px;", NAV)
