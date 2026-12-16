@@ -67,6 +67,21 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "escala-5x2-42-horas-valor-da-hora",
+        "titulo": "Escala 5x2 vale e a hora do salário mínimo sobe para R$ 7,72",
+        "h1": "Escala 5x2 começa com 42 horas e a hora do salário mínimo sobe para 7,72 reais",
+        "desc": ("A jornada máxima caiu de 44 para 42 horas semanais sem redução de salário. "
+                 "Veja a conta do valor da hora no salário mínimo, na hora extra e no adicional noturno."),
+        "resumo": ("Mesmo salário em menos horas muda o preço da hora. No piso de 1.621 reais, ela sai de "
+                   "7,37 para 7,72 reais, e vai a 8,11 reais quando a jornada cair para 40 horas."),
+        "publicado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 16),
+        "imagem": "foto-relogio.jpg",
+        "imagem_alt": "Pessoa segurando um relógio de parede grande na frente do rosto",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "ptax-dezembro-2026-dolar-do-contrato",
         "titulo": "PTAX fecha a R$ 5,7868 e dezembro acumula alta de 4,26%",
         "h1": "Dólar do contrato sobe 4,26 por cento em dezembro e PTAX fecha a 5,7868 reais",
@@ -751,7 +766,164 @@ do mês, a variação mensal definitiva e a data de revisão.</p>
 """
 
 
+def corpo_escala_5x2() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 16 de dezembro de 2026.</b> A primeira etapa da escala 5x2 começou a valer hoje. A jornada
+normal máxima caiu de 44 para 42 horas semanais, com dois dias de repouso semanal remunerado e sem redução de
+salário. A regra vem da Emenda Constitucional 141 de 2026. O STF manteve o cronograma no julgamento encerrado
+em 15 de dezembro, sem acolher o adiamento pedido por confederações patronais. A segunda etapa, de 40 horas
+semanais, está marcada para 16 de dezembro de 2027.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-relogio.jpg" width="1200" height="675" fetchpriority="high"
+alt="Pessoa segurando um relógio de parede grande na frente do rosto"/>
+<figcaption>Pessoa segurando um relógio de parede. Foto de
+<a href="https://www.pexels.com/photo/the-hand-of-time-27726018/">Meshack Emmanuel Kazanshyi, via Pexels</a>,
+sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>, que permite uso gratuito com crédito.</figcaption>
+</figure>
+
+<p class="resposta">O salário do mês não muda, mas o preço da hora muda. Quem ganha o salário mínimo de
+1.621 reais e trabalhava na jornada de 44 horas tinha a hora calculada pelo divisor 220, a 7,37 reais.
+Na jornada de 42 horas, o divisor passa a 210 e a mesma hora vale 7,72 reais. É uma alta de 4,76 por cento
+no valor da hora, sem nenhum real a mais no salário do mês. Quando a jornada cair para 40 horas, em dezembro
+de 2027, o divisor vai a 200 e a hora do mesmo piso vale 8,11 reais.</p>
+
+<p>Essa é a conta que interessa aqui no Observatório. A discussão sobre a escala costuma parar no número de
+dias de folga. Só que a jornada menor com salário preservado mexe numa régua que aparece em todo contracheque,
+que é o salário-hora. É dele que saem a hora extra, o adicional noturno, o desconto de falta e o preço de
+contrato cobrado por hora. Se a régua muda, todas essas contas mudam junto.</p>
+
+<h2>O que mudou, e o que é lei, decreto e decisão</h2>
+<p>Vale separar as peças, porque elas têm donos diferentes.</p>
+<ul>
+<li><b>A emenda.</b> A Emenda Constitucional 141, de 16 de outubro de 2026, alterou o artigo 7º da
+Constituição. A jornada normal passa a ser de até 40 horas semanais, com dois dias de repouso semanal
+remunerado, sem redução salarial. A transição é em duas etapas: 42 horas a partir de 16 de dezembro de 2026
+e 40 horas a partir de 16 de dezembro de 2027.</li>
+<li><b>O decreto e a portaria.</b> O Decreto 13.173, de 19 de novembro de 2026, regulamentou a emenda e fixou
+o divisor do salário-hora: 210 na jornada de 42 horas e 200 na de 40 horas, prevalecendo sempre o divisor
+menor, mais favorável ao empregado, quando houver lei, norma coletiva ou contrato com jornada menor. A
+Portaria MTE 2.041 detalhou a aplicação.</li>
+<li><b>A decisão do STF.</b> Quatro ações diretas, as ADIs 8.041, 8.042, 8.051 e 8.052, questionavam a
+transição e a regulamentação. O relator, ministro Flávio Dino, já tinha mantido o cronograma em liminar de
+12 de novembro. No julgamento de mérito em plenário virtual, encerrado em 15 de dezembro, o tribunal manteve
+o início em 16 de dezembro. Na data de início, o placar divulgado foi de 8 votos a 2 contra o adiamento.</li>
+<li><b>A distribuição em cinco dias.</b> Cinco dias de 8 horas somam 40 horas, não 42. Para fechar a conta
+na transição, a decisão admite, onde não havia acordo ou convenção coletiva firmados até 15 de dezembro de
+2026, distribuir as 42 horas em cinco dias de até 8 horas e 24 minutos, sem adicional de hora extra só pelos
+24 minutos que passam da oitava hora. Essa possibilidade vale até 15 de dezembro de 2027, a véspera da etapa
+de 40 horas.</li>
+</ul>
+<p>Também ficaram prazos de adaptação. Sindicatos e empregadores têm 90 dias, contados de 16 de dezembro,
+para renegociar contrapartidas previstas em acordos e convenções que foram fechados pensando na jornada
+antiga. E o STF deu 180 dias para o Congresso regulamentar os regimes diferenciados de trabalho. O acórdão
+completo ainda será publicado, e é ele que fecha os detalhes de cada ponto.</p>
+
+<h2>A conta do valor da hora, com o salário mínimo da nossa coleta</h2>
+<p>A premissa é simples e está declarada. Salário mensal dividido pelo divisor da jornada. Até ontem, jornada
+de 44 horas e divisor 220. De hoje até 15 de dezembro de 2027, jornada de 42 horas e divisor 210. A partir de
+16 de dezembro de 2027, jornada de 40 horas e divisor 200. O salário mínimo usado é o da série 1619 do Banco
+Central, coletada pelo Observatório: 1.621 reais em 2026.</p>
+<ol>
+<li><b>Jornada de 44 horas.</b> 1.621 dividido por 220 dá 7,3682 reais por hora, que arredondamos para
+7,37 reais.</li>
+<li><b>Jornada de 42 horas, a de agora.</b> 1.621 dividido por 210 dá 7,7190 reais por hora, ou 7,72 reais.
+A alta sobre a hora antiga é de 4,76 por cento, que é exatamente a razão entre os divisores, 220 sobre 210.</li>
+<li><b>Jornada de 40 horas, a de dezembro de 2027.</b> 1.621 dividido por 200 dá 8,1050 reais por hora, ou
+8,11 reais. Sobre a hora de agora, a alta é de 5 por cento. Sobre a hora da jornada de 44, é de 10 por cento.</li>
+</ol>
+<p>Repare que a conta não depende do salário mínimo. Qualquer salário mensal preservado tem a hora reajustada
+pelos mesmos 4,76 por cento agora e 10 por cento no fim da transição, desde que a jornada da pessoa seja a
+jornada máxima de cada etapa. Quem já trabalhava 40 horas ou menos, com divisor menor já aplicado, não tem
+essa mudança de régua. E quem tem divisor menor garantido em norma coletiva continua com o divisor menor,
+porque a regra manda prevalecer o mais favorável.</p>
+
+<h2>Onde a hora mais cara aparece</h2>
+<ul>
+<li><b>Hora extra de 50 por cento.</b> No salário mínimo, a hora extra sai de 11,05 reais na jornada de 44
+horas para 11,58 reais na de 42, e vai a 12,16 reais na de 40. Dez horas extras no mês passam de 110,52 para
+115,79 reais, e depois para 121,58 reais, com o mesmo salário base. Quem faz hora extra com frequência sente
+a mudança já no contracheque de dezembro, que é mês partido: até 15 de dezembro valem as regras antigas, de
+16 em diante as novas.</li>
+<li><b>Adicional noturno.</b> O adicional urbano é de 20 por cento sobre a hora normal. No piso, ele sai de
+1,47 real por hora noturna para 1,54 real agora, e 1,62 real na jornada de 40 horas. A hora noturna completa,
+com o adicional, vai de 8,84 para 9,26 reais, e depois para 9,73 reais. As regras próprias da hora noturna
+reduzida continuam valendo por cima dessa base.</li>
+<li><b>Falta e desconto.</b> A mesma régua vale para o outro lado. Um dia de falta descontado pelo valor do
+dia fica mais caro na jornada menor, porque o dia passa a concentrar mais valor. A conta exata depende de
+como a empresa apura o desconto, mas a direção é essa.</li>
+<li><b>Contrato por hora.</b> Serviço cobrado por hora com referência no salário mínimo ou em piso da
+categoria precisa ser recalculado. Um pacote de 20 horas mensais precificado pela hora do mínimo sai de
+147,36 para 154,38 reais, e vai a 162,10 reais na etapa de 40 horas. Contrato fechado com valor de hora
+antigo e sem cláusula de reajuste fica defasado em relação ao custo de quem executa.</li>
+</ul>
+
+<h2>Jornada e salário são ganhos diferentes</h2>
+<p>Em janeiro entra outra mudança, que não tem nada a ver com a escala. A conta de valorização do salário
+mínimo fechou em 1.743 reais para 2027, alta de 7,53 por cento sobre os 1.621 reais, ainda aguardando o
+decreto que oficializa o piso. Nós abrimos essa conta em outro texto, com o INPC de 4,89 por cento e o ganho
+real de 2,5 por cento.</p>
+<p>Se o decreto confirmar os 1.743 reais, os dois efeitos se somam na hora. O piso novo na jornada de 42 horas
+dá 1.743 dividido por 210, que é 8,30 reais por hora. Comparado com os 7,37 reais de hoje na jornada antiga,
+é uma alta de 12,65 por cento no valor da hora em menos de um mês. Desses, 7,53 por cento vêm do salário
+maior e 4,76 por cento vêm da jornada menor. Separar as duas origens importa para não atribuir à escala o
+que é reajuste de piso, nem ao piso o que é mudança de jornada.</p>
+<p>Também vale separar ganho nominal de ganho acima da inflação. O INPC de 12 meses até novembro foi de
+4,89 por cento, na nossa coleta da série 188. A alta de 4,76 por cento no valor da hora pela jornada, sozinha,
+fica um pouco abaixo dessa inflação. É ganho de tempo e de preço da hora, não é reposição de poder de compra
+do salário do mês, que continua o mesmo até o piso novo entrar.</p>
+
+<h2>A série histórica, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 1619 do Banco Central, o salário mínimo nacional em reais, desde
+2020. Ele se atualiza sozinho a cada coleta. Quando o decreto do piso de 2027 sair e a série registrar o
+valor novo, o degrau aparece aqui sem ninguém precisar trocar a imagem, e a conta da hora de 8,30 reais passa
+a ser a conta vigente.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Salário mínimo nacional, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Salário mínimo nacional em reais, série 1619 do SGS do Banco Central. Gráfico vivo do Observatório
+de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/salario-minimo/">Salário mínimo</a>.</figcaption>
+</figure>
+
+<h2>O que ainda depende de negociação e regulamentação</h2>
+<p>A regra geral está valendo, mas a aplicação tem bordas que ainda serão fechadas. Os regimes diferenciados,
+como turnos ininterruptos de revezamento e a escala 12 por 36, dependem de negociação coletiva e da
+regulamentação que o Congresso tem 180 dias para fazer. As contrapartidas dos acordos vigentes entram na
+janela de renegociação de 90 dias. E o acórdão do STF, quando publicado, é o texto que confirma cada detalhe
+da transição, inclusive a distribuição de 8 horas e 24 minutos.</p>
+<p>Este texto é informativo e não é orientação jurídica ou trabalhista, nem opinião sobre a decisão. Para
+escala, folha de pagamento ou contrato, confira a norma coletiva da sua categoria e a regra do seu caso.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/salario-minimo/">Indicador do salário mínimo</a>
+<a class="pill" href="../../noticias/salario-minimo-2027-1743-reais/">Salário mínimo de 2027, a conta dos 1.743 reais</a>
+<a class="pill" href="../../indicadores/inpc/">Indicador do INPC</a>
+<a class="pill" href="../../qual-o-salario-minimo-hoje/">Qual o salário mínimo hoje</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Supremo Tribunal Federal. <a href="https://noticias.stf.jus.br/postsnoticias/stf-mantem-regra-de-transicao-para-implementacao-da-jornada-5x2/">STF mantém regra de transição para implementação da jornada 5x2</a>, liminar do ministro Flávio Dino nas ADIs 8.041 e 8.042, com a distribuição em cinco dias de até 8 horas e 24 minutos até 15 de dezembro de 2027. Publicado em 12 de novembro de 2026.</li>
+<li>Supremo Tribunal Federal. <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2/">STF requisita informações do governo federal sobre regulamentação da escala 5x2</a>, com o Decreto 13.173 de 2026, a Portaria MTE 2.041 de 2026 e o julgamento conjunto das quatro ações. Publicado em 26 de novembro de 2026.</li>
+<li>Presidência da República. <a href="https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm">Decreto 13.173, de 19 de novembro de 2026</a>, artigo 5º, com o divisor 210 na jornada de 42 horas e o divisor 200 na de 40 horas, prevalecendo o mais favorável ao empregado.</li>
+<li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional de 1.621 reais, e série 188, INPC variação mensal calculado pelo IBGE, com 4,89 por cento em 12 meses até novembro. Valores consultados na coleta do Observatório em 16 de dezembro de 2026. A conta do piso de 2027, de 1.743 reais aguardando decreto, está no texto do salário mínimo linkado acima.</li>
+<li>Foto de <a href="https://www.pexels.com/photo/the-hand-of-time-27726018/">Meshack Emmanuel Kazanshyi, via Pexels</a>, sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>
+</ul>
+<p class="mut">Quando o acórdão do STF for publicado, ou quando o decreto do salário mínimo de 2027 sair, este
+mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "escala-5x2-42-horas-valor-da-hora": corpo_escala_5x2,
     "ptax-dezembro-2026-dolar-do-contrato": corpo_ptax_dezembro,
     "nova-cesta-ipca-2027-plano-de-saude-maior-peso": corpo_cesta_ipca,
     "igp-10-dezembro-2026-atacado-alivia-consumo-nao": corpo_igp10_dezembro,
