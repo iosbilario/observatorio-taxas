@@ -24,8 +24,10 @@ RODAPE = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
 class LarguraUnica(unittest.TestCase):
     def test_maxw_unico_e_cabecalho_alinhado(self):
         self.assertIn("--maxw:1120px", TEMA)
-        # A pílula flutuante usa a mesma largura única, com respiro lateral.
-        self.assertIn("width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)))", NAV)
+        # A pílula flutuante usa a mesma largura única em px, com respiro
+        # lateral. Sem var(--maxw): o painel declara --maxw maior que as
+        # internas e a barra mudava de largura ao sair dele (16/12/2026).
+        self.assertIn("width: min(1120px, calc(100% - 2 * clamp(1rem, 4vw, 2rem)))", NAV)
 
     def test_sem_rolagem_horizontal_da_pagina(self):
         self.assertIn("overflow-x:hidden", TEMA)
@@ -34,14 +36,15 @@ class LarguraUnica(unittest.TestCase):
 class CabecalhoDesktop(unittest.TestCase):
     def test_folga_acima_do_breakpoint(self):
         # Acima de 1239px o conteúdo do cabeçalho somava mais que o
-        # contêiner e o último link encostava no botão do GitHub.
-        # As regras compactas de desktop devolvem a folga. Com o seletor
-        # de idioma PT/EN ao lado do tema, os gaps apertaram um pouco mais.
-        self.assertIn("@media (min-width: 1240px)", NAV)
-        self.assertIn(".nav-caixa { gap: .6rem; }", NAV)
-        # Itens em pílula levam padding próprio, então o gap entre eles
-        # encolheu para a folga continuar a mesma.
-        self.assertIn(".nav-itens { gap: clamp(.15rem, .4vw, .4rem); }", NAV)
+        # contêiner e o último link vazava sob o botão do GitHub nas
+        # páginas internas PT, de itens longos (16/12/2026). Com itens
+        # em texto limpo a 15px a conta fecha com folga nos 1120px da
+        # barra em qualquer largura acima do breakpoint, sem regra
+        # compacta de desktop: marca ~247px, itens ~616px, controles
+        # ~170px. Itens e GitHub não encolhem abaixo do conteúdo.
+        self.assertNotIn("@media (min-width: 1240px)", NAV)
+        self.assertIn("gap: 4px;", NAV)
+        self.assertIn("font-size: 15px;", NAV)
         self.assertIn(".nav-idioma {", NAV)
 
 

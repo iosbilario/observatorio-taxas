@@ -45,7 +45,9 @@ body.tema-radar {
   top: clamp(.5rem, 1.5vw, 1rem);
   z-index: 50;
   box-sizing: border-box;
-  width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
+  /* Largura fixa, sem var(--maxw): o painel declara --maxw maior que as
+     internas e a barra mudava de largura (e de respiro) ao sair dele. */
+  width: min(1120px, calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
   margin: clamp(.5rem, 1.5vw, 1rem) auto 0;
   background: color-mix(in srgb, var(--nav-fundo) 82%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -54,7 +56,12 @@ body.tema-radar {
   border-radius: var(--radius-pill, 9999px);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nav-texto-ativo) 14%, transparent),
     var(--elev-2, 0 2px 4px rgba(14, 14, 16, .04), 0 8px 24px rgba(14, 14, 16, .06));
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Fonte e tamanho em px, iguais em toda página: rem e herança variavam
+     com o CSS de cada tipo de página e o menu parecia mudar de tamanho.
+     Sans como no protótipo aprovado, declarada no tema.css de todas. */
+  font-family: "Source Sans 3", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 /* Sem desfoque, o vidro vira superfície sólida legível. */
@@ -77,7 +84,7 @@ body.tema-radar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: clamp(.75rem, 1.6vw, 1.25rem);
   padding: 0 clamp(.85rem, 2vw, 1.25rem);
 }
 
@@ -88,7 +95,7 @@ body.tema-radar {
   align-items: center;
   gap: .6rem;
   font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 1.05rem;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--nav-texto-ativo);
@@ -102,20 +109,26 @@ body.tema-radar {
 .nav-itens {
   display: flex;
   align-items: center;
-  gap: clamp(.8rem, 1.6vw, 1.25rem);
-  min-width: 0;
+  gap: 4px;
+  /* Sem encolher abaixo do conteúdo: era o que deixava o último item
+     vazar por baixo do botão do GitHub. */
+  flex: none;
 }
 
-/* Itens em pílula, como os controles: fundo suave no hover e no ativo,
-   sem sublinhado. */
+/* Itens como texto limpo, como no protótipo: sem caixa individual,
+   fundo suave só no hover e no ativo. O border: 0 é necessário porque
+   as páginas internas declaram a { border-bottom: ... } para os links
+   do texto, e essa borda vazava para os itens do menu. */
 .nav-itens a {
-  font-size: .74rem;
-  letter-spacing: .06em;
+  flex: none;
+  font-size: 15px;
+  letter-spacing: 0;
   text-decoration: none;
   white-space: nowrap;
   color: var(--nav-texto);
+  border: 0;
   border-radius: var(--radius-pill, 9999px);
-  padding: .55rem .7rem;
+  padding: 8px 10px;
 }
 
 .nav-itens a:hover {
@@ -155,16 +168,9 @@ body.tema-radar {
    (docs/nav.js) essa linha fica recolhida atrás do botão "Menu".
    O mesmo valor está em docs/nav.js (matchMedia).
    ------------------------------------------------------------------------- */
-/* Desktop: o conteúdo do cabeçalho (marca, 6 links, GitHub, tema) somava
-   mais que os 1096px úteis do contêiner de 1160px, e o último link
-   encostava no botão do GitHub em qualquer largura acima do breakpoint,
-   sobrepondo com fontes mais largas. Espaçamentos e tracking menores
-   só nesta faixa devolvem folga sem mudar o desenho. */
-@media (min-width: 1240px) {
-  .nav-caixa { gap: .6rem; }
-  .nav-itens { gap: clamp(.15rem, .4vw, .4rem); }
-  .nav-itens a { letter-spacing: .03em; padding-inline: .6rem; }
-}
+/* Desktop: com os itens em texto limpo a conta fecha com folga nos
+   1120px da barra (marca ~247px, itens ~616px, controles ~170px),
+   sem precisar encolher espaçamento nem tracking nesta faixa. */
 
 .nav-menu { display: none; }
 
@@ -198,7 +204,7 @@ body.tema-radar {
     gap: .2rem 1.2rem;
     padding: 0 0 .75rem;
   }
-  .nav-itens a { padding: .45rem .6rem; }
+  .nav-itens a { padding: 8px 10px; }
 
   .nav-site .nav-menu:not([hidden]) {
     flex: none;
@@ -213,7 +219,7 @@ body.tema-radar {
     background: transparent;
     color: var(--nav-texto-ativo);
     font: inherit;
-    font-size: .74rem;
+    font-size: 13px;
     letter-spacing: .04em;
     cursor: pointer;
   }
@@ -239,7 +245,7 @@ body.tema-radar {
     align-items: center;
     min-height: 44px;
     padding: 0;
-    font-size: .82rem;
+    font-size: 15px;
     white-space: normal;
     border-radius: 0;
     border-bottom: 1px solid var(--nav-linha);
@@ -253,7 +259,7 @@ body.tema-radar {
   .nav-caixa { column-gap: .45rem; padding: 0 .8rem; }
   /* Serifada menor para "Observatório" caber na coluna sem encostar
      nos controles de 44px em 390px de largura. */
-  .nav-marca { font-size: .82rem; gap: .45rem; }
+  .nav-marca { font-size: 15px; gap: .45rem; }
   .nav-marca-logo { width: 22px; height: 22px; border-radius: 7px; }
 }
 @media (max-width: 400px) {
@@ -295,7 +301,7 @@ body.tema-radar {
   padding: .2rem;
   border: 1px solid var(--nav-linha);
   border-radius: var(--radius-pill, 9999px);
-  font-size: .68rem;
+  font-size: 12px;
   letter-spacing: .04em;
   line-height: 1;
 }
@@ -305,6 +311,7 @@ body.tema-radar {
   min-width: 2rem;
   min-height: 2rem;
   padding: 0 .3rem;
+  border: 0;
   border-radius: var(--radius-pill, 9999px);
   text-decoration: none;
   color: var(--nav-texto);
@@ -455,7 +462,7 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
    de dados novos passa de 12 horas. Discreto, no padrão do header. */
 .alerta-coleta {
   box-sizing: border-box;
-  width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
+  width: min(1120px, calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
   margin: .6rem auto 0;
   padding: .55rem .9rem;
   border: 1px solid var(--nav-linha);

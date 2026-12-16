@@ -88,7 +88,7 @@ class Pilula(unittest.TestCase):
         for trecho in (
             "position: sticky",
             "top: clamp(.5rem, 1.5vw, 1rem)",
-            "width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)))",
+            "width: min(1120px, calc(100% - 2 * clamp(1rem, 4vw, 2rem)))",
             "margin: clamp(.5rem, 1.5vw, 1rem) auto 0",
             "background: color-mix(in srgb, var(--nav-fundo) 82%, transparent)",
             "backdrop-filter: blur(18px) saturate(1.6)",
@@ -124,6 +124,83 @@ class Pilula(unittest.TestCase):
             r'\.nav-itens a\[aria-current="page"\] \{[^}]*background: color-mix')
         # Foco visível continua.
         self.assertIn(".nav-site a:focus-visible", NAV_CSS)
+
+
+class ConsistenciaEntrePaginas(unittest.TestCase):
+    """Ajustes de 16/12/2026: GitHub sobre Notícias, caixa pesada nos
+    itens e fonte do menu parecendo mudar ao sair do painel.
+
+    Causas: .nav-itens podia encolher abaixo do conteúdo e o último
+    item vazava sob o GitHub; as páginas internas declaram
+    a { border-bottom: ... } e a borda vazava para os itens; a barra
+    usava var(--maxw), maior no painel que nas internas, e os tamanhos
+    em rem/herança variavam com o CSS de cada tipo de página.
+    """
+
+    def test_itens_texto_limpo_sem_borda_vazada(self):
+        regra = re.search(r"\.nav-itens a \{([^}]*)\}", NAV_CSS).group(1)
+        self.assertIn("border: 0", regra)
+        self.assertIn("font-size: 15px", regra)
+        self.assertIn("letter-spacing: 0", regra)
+        self.assertIn("flex: none", regra)
+
+    def test_sem_sobreposicao_com_controles(self):
+        itens = re.search(r"\.nav-itens \{([^}]*)\}", NAV_CSS).group(1)
+        self.assertIn("flex: none", itens)
+        self.assertNotIn("min-width: 0", itens)
+        github = re.findall(r"\.nav-github \{([^}]*)\}", NAV_CSS)[-1]
+        self.assertIn("flex: none", github)
+        self.assertIn("margin-left: auto", github)
+
+    def test_barra_igual_em_toda_pagina(self):
+        regra = re.search(r"\.nav-site \{([^}]*)\}", NAV_CSS).group(1)
+        regra = re.sub(r"/\*.*?\*/", "", regra, flags=re.S)
+        self.assertNotIn("var(--maxw", regra)
+        self.assertIn('font-family: "Source Sans 3"', regra)
+        self.assertIn("font-size: 16px", regra)
+        marca = re.search(r"\.nav-marca \{([^}]*)\}", NAV_CSS).group(1)
+        self.assertIn("font-size: 19px", marca)
+
+    def test_item_ativo_nao_muda_tamanho(self):
+        # Com qualquer item ativo (Notícias, Indicadores, VAR...), só cor
+        # e fundo mudam: padding e fonte iguais aos demais, sem pílula
+        # pesada empurrando o GitHub.
+        regra = re.search(
+            r'\.nav-itens a\[aria-current="page"\] \{([^}]*)\}', NAV_CSS
+        ).group(1)
+        self.assertNotIn("padding", regra)
+        self.assertNotIn("font-size", regra)
+        self.assertNotIn("border", regra)
+
+    def test_cabecalho_identico_entre_tipos_de_pagina(self):
+        # Mesmo bloco de header (itens e controles) no painel, notícias,
+        # indicador, reajuste, guia, Indicadores, VAR e EN, a menos de
+        # item atual e destino do seletor de idioma.
+        amostras = [
+            "index.html",
+            "noticias/index.html",
+            "indicadores/meta-selic/index.html",
+            "reajuste/index.html",
+            "guias/dolar-ptax/index.html",
+            "indicadores/index.html",
+            "var.html",
+        ]
+        blocos = []
+        for rel in amostras:
+            html = (DOCS / rel).read_text(encoding="utf-8")
+            bloco = re.search(
+                r"<!-- nav:start -->(.*?)<!-- nav:end -->", html, re.S
+            ).group(1)
+            bloco = re.sub(r'((?:href|data-meta-url)=")(?:\.\./)+', r"\1", bloco)
+            bloco = bloco.replace(' aria-current="page"', "")
+            bloco = re.sub(r'href="[^"]*" hreflang="en"', 'href="EN" hreflang="en"', bloco)
+            blocos.append(bloco)
+            self.assertRegex(html, r'nav\.css\?v=[0-9a-f]{10}"', rel)
+        for bloco in blocos[1:]:
+            self.assertEqual(bloco, blocos[0])
+        en = (DOCS / "en/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="nav-site"', en)
+        self.assertRegex(en, r'nav\.css\?v=[0-9a-f]{10}"')
 
 
 if __name__ == "__main__":
