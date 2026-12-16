@@ -72,14 +72,8 @@ html[data-theme="dark"]{
   --obs-destaque:#6aafff;--obs-destaque-texto:#a8cbf7;
   --obs-sobe:#30d158;--obs-cai:#ff6961;
 }
-/* Material vidro: cabeçalho translúcido com desfoque e saturação,
-   como os seletores do tema. Sem suporte a backdrop-filter, o fundo
-   semitransparente continua legível sobre o --bg. */
-html[data-theme] .nav-site{
-  background:color-mix(in srgb,var(--bg) 72%,transparent);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);
-  backdrop-filter:blur(18px) saturate(1.6);
-}
+/* Material vidro da barra em pílula: a regra mora em nav.css, que vale
+   para o site todo, com e sem data-theme. Aqui ficam só os tokens. */
 
 /* =========================================================================
    Revisão responsiva (12/12/2026): uma largura só, tabelas que rolam no

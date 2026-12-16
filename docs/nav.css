@@ -13,7 +13,7 @@
    ========================================================================= */
 
 :root {
-  --altura-nav: 56px;
+  --altura-nav: 60px;
 
   --nav-fundo: var(--cofre, #0E1210);
   --nav-texto: var(--papel-70, rgba(233, 230, 220, .70));   /* 7,9:1 sobre o cofre */
@@ -33,45 +33,72 @@ body.tema-radar {
 
 /* Âncoras não podem aterrissar embaixo do header grudado. Um só lugar
    define a folga, derivada da própria altura do nav. */
-[id] { scroll-margin-top: calc(var(--altura-nav) + 16px); }
+[id] { scroll-margin-top: calc(var(--altura-nav) + 32px); }
 
+/* Barra em pílula de vidro flutuante (16/12/2026), a do protótipo bento
+   Refy: respiro em volta, borda clara, brilho interno contido e desfoque
+   só nela. O fundo fica em 82% para o texto pequeno manter contraste
+   sobre qualquer bloco que role por baixo. Sem suporte a desfoque ou com
+   prefers-reduced-transparency, vira superfície sólida (fim desta seção). */
 .nav-site {
   position: sticky;
-  top: 0;
+  top: clamp(.5rem, 1.5vw, 1rem);
   z-index: 50;
-  background: var(--nav-fundo);
-  border-bottom: 1px solid var(--nav-linha);
+  box-sizing: border-box;
+  width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
+  margin: clamp(.5rem, 1.5vw, 1rem) auto 0;
+  background: color-mix(in srgb, var(--nav-fundo) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--nav-linha);
+  border-radius: var(--radius-pill, 9999px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nav-texto-ativo) 14%, transparent),
+    var(--elev-2, 0 2px 4px rgba(14, 14, 16, .04), 0 8px 24px rgba(14, 14, 16, .06));
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Sem desfoque, o vidro vira superfície sólida legível. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-site { background: var(--nav-fundo); }
+}
+/* Quem pede menos transparência recebe superfície sólida, sem desfoque. */
+@media (prefers-reduced-transparency: reduce) {
+  .nav-site {
+    background: var(--nav-fundo);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .nav-caixa {
   position: relative;
+  box-sizing: border-box;
   height: var(--altura-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  max-width: var(--maxw, 1120px);
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem);
+  padding: 0 clamp(.85rem, 2vw, 1.25rem);
 }
 
+/* Marca como no protótipo: nome em serifada, sem caixa alta mono. */
 .nav-marca {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  font-size: .78rem;
+  gap: .6rem;
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  letter-spacing: -.01em;
   color: var(--nav-texto-ativo);
   text-decoration: none;
   border-bottom: 0;
   white-space: nowrap;
+  border-radius: var(--radius-pill, 9999px);
 }
 
-.nav-marca-logo { flex: none; display: block; }
+.nav-marca-logo { flex: none; display: block; width: 30px; height: 30px; border-radius: 9px; }
 .nav-itens {
   display: flex;
   align-items: center;
@@ -79,24 +106,26 @@ body.tema-radar {
   min-width: 0;
 }
 
+/* Itens em pílula, como os controles: fundo suave no hover e no ativo,
+   sem sublinhado. */
 .nav-itens a {
   font-size: .74rem;
   letter-spacing: .06em;
   text-decoration: none;
   white-space: nowrap;
   color: var(--nav-texto);
-  border-bottom: 1px solid transparent;
-  padding: .7rem 0;
+  border-radius: var(--radius-pill, 9999px);
+  padding: .55rem .7rem;
 }
 
 .nav-itens a:hover {
   color: var(--nav-texto-ativo);
-  border-bottom-color: var(--nav-linha);
+  background: color-mix(in srgb, var(--nav-texto-ativo) 8%, transparent);
 }
 
 .nav-itens a[aria-current="page"] {
   color: var(--nav-texto-ativo);
-  border-bottom-color: currentColor;
+  background: color-mix(in srgb, var(--nav-texto-ativo) 12%, transparent);
 }
 
 /* O único destaque do menu: o Radar é o produto novo. Ponto decorativo,
@@ -133,14 +162,18 @@ body.tema-radar {
    só nesta faixa devolvem folga sem mudar o desenho. */
 @media (min-width: 1240px) {
   .nav-caixa { gap: .6rem; }
-  .nav-marca { letter-spacing: .11em; }
-  .nav-itens { gap: clamp(.55rem, .8vw, .85rem); }
-  .nav-itens a { letter-spacing: .03em; }
+  .nav-itens { gap: clamp(.15rem, .4vw, .4rem); }
+  .nav-itens a { letter-spacing: .03em; padding-inline: .6rem; }
 }
 
 .nav-menu { display: none; }
 
 @media (max-width: 1239px) {
+  /* Barra alta (menu aberto ou sem JS, links na segunda linha) não pode
+     ser pílula: o raio gigante cortaria as pontas. Fechada com JS, uma
+     linha só, volta a ser pílula. */
+  .nav-site { border-radius: 28px; }
+  .nav-site.nav-js:not(.nav-aberto) { border-radius: var(--radius-pill, 9999px); }
   /* Grade, não flex-wrap: com flex-wrap os controles desciam para baixo da
      marca em vez de a marca encolher. Linha 1: marca (coluna flexível, pode
      quebrar o nome em duas linhas) + GitHub + tema + Menu. Linha 2: links. */
@@ -165,7 +198,7 @@ body.tema-radar {
     gap: .2rem 1.2rem;
     padding: 0 0 .75rem;
   }
-  .nav-itens a { padding: .45rem 0; }
+  .nav-itens a { padding: .45rem .6rem; }
 
   .nav-site .nav-menu:not([hidden]) {
     flex: none;
@@ -208,17 +241,20 @@ body.tema-radar {
     padding: 0;
     font-size: .82rem;
     white-space: normal;
+    border-radius: 0;
     border-bottom: 1px solid var(--nav-linha);
   }
   .nav-js.nav-aberto .nav-itens a:last-child { border-bottom: 0; }
-  .nav-js.nav-aberto .nav-itens a[aria-current="page"] { border-bottom-color: var(--nav-linha); box-shadow: inset 3px 0 0 currentColor; padding-left: .7rem; }
+  .nav-js.nav-aberto .nav-itens a[aria-current="page"] { border-bottom-color: var(--nav-linha); background: transparent; box-shadow: inset 3px 0 0 currentColor; padding-left: .7rem; }
 }
 
 /* Até 480px: marca menor e quebrável (o nome inteiro continua), controles mais justos. */
 @media (max-width: 480px) {
-  .nav-caixa { column-gap: .45rem; padding: 0 1rem; }
-  .nav-marca { font-size: .66rem; letter-spacing: .1em; gap: .4rem; }
-  .nav-marca-logo { width: 18px; height: 18px; }
+  .nav-caixa { column-gap: .45rem; padding: 0 .8rem; }
+  /* Serifada menor para "Observatório" caber na coluna sem encostar
+     nos controles de 44px em 390px de largura. */
+  .nav-marca { font-size: .82rem; gap: .45rem; }
+  .nav-marca-logo { width: 22px; height: 22px; border-radius: 7px; }
 }
 @media (max-width: 400px) {
   .nav-menu-rotulo { display: none; }
@@ -277,7 +313,7 @@ body.tema-radar {
 .nav-idioma-atual { color: var(--nav-texto-ativo); font-weight: 700; background: color-mix(in srgb, var(--nav-texto-ativo) 12%, transparent); }
 @media (max-width: 1239px) { .nav-idioma { margin-left: 0; } }
 @media (max-width: 480px) {
-  .nav-idioma a, .nav-idioma-atual { min-width: 1.7rem; padding: 0 .15rem; }
+  .nav-idioma a, .nav-idioma-atual { min-width: 1.55rem; padding: 0 .15rem; }
   .nav-caixa { column-gap: .35rem; }
 }
 
@@ -294,7 +330,6 @@ html[data-theme] {
   --nav-texto-ativo: var(--ink-1);
   --nav-linha: var(--line);
 }
-html[data-theme] .nav-site { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
 html[data-theme] .nav-site a:focus-visible, html[data-theme] .rodape-site a:focus-visible { outline-color: var(--primary); }
 .nav-site .nav-tema {
   flex: none;
@@ -419,7 +454,8 @@ html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
 /* Aviso de coleta velha, inserido pelo nav.js quando a última publicação
    de dados novos passa de 12 horas. Discreto, no padrão do header. */
 .alerta-coleta {
-  max-width: 1120px;
+  box-sizing: border-box;
+  width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
   margin: .6rem auto 0;
   padding: .55rem .9rem;
   border: 1px solid var(--nav-linha);
