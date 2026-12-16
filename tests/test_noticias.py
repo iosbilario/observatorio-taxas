@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import unittest
+from urllib.parse import parse_qs, unquote, urlparse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -321,6 +322,48 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
+
+
+    def test_compartilhar_em_todas_as_noticias(self):
+        for artigo in build_noticias.ARTIGOS:
+            html = self.saida[f"noticias/{artigo['slug']}/index.html"]
+            url = f"https://observatoriodetaxas.tec.br/noticias/{artigo['slug']}/"
+            # Topo e fim do texto.
+            self.assertEqual(html.count('class="compartilhar"'), 2, artigo["slug"])
+            self.assertIn('<script src="../../compartilhar.js" defer></script>', html)
+            hrefs = re.findall(r'href="([^"]+)"[^>]*>(WhatsApp|Facebook|X)</a>', html)
+            por_rede = {}
+            for href, rede in hrefs:
+                por_rede.setdefault(rede, href.replace("&amp;", "&"))
+            self.assertEqual(set(por_rede), {"WhatsApp", "Facebook", "X"})
+            wa = urlparse(por_rede["WhatsApp"])
+            self.assertEqual((wa.netloc, wa.path), ("wa.me", "/"))
+            texto_wa = parse_qs(wa.query)["text"][0]
+            self.assertIn(artigo["titulo"], texto_wa)
+            self.assertIn("utm_source=whatsapp", texto_wa)
+            self.assertIn("utm_campaign=compartilhar-noticia", texto_wa)
+            fb = urlparse(por_rede["Facebook"])
+            self.assertEqual(fb.netloc + fb.path, "www.facebook.com/sharer/sharer.php")
+            alvo_fb = parse_qs(fb.query)["u"][0]
+            self.assertTrue(alvo_fb.startswith(url + "?utm_source=facebook"))
+            x = urlparse(por_rede["X"])
+            self.assertEqual(x.netloc + x.path, "twitter.com/intent/tweet")
+            qs_x = parse_qs(x.query)
+            self.assertEqual(qs_x["text"][0], artigo["titulo"])
+            self.assertTrue(qs_x["url"][0].startswith(url + "?utm_source=x"))
+            # Instagram sem endereço web: botão nativo com fallback no JS.
+            self.assertIn("data-compartilhar-nativo", html)
+            self.assertIn("utm_source=instagram", html)
+            self.assertIn("data-copiar-link", html)
+            self.assertIn("utm_source=copiar-link", html)
+            self.assertIn('aria-live="polite"', html)
+            self.assertNotIn("instagram.com/sharer", html)
+        js = (DOCS / "compartilhar.js").read_text(encoding="utf-8")
+        self.assertIn("navigator.share", js)
+        self.assertIn("navigator.clipboard.writeText", js)
+        self.assertIn("Link copiado. Cole no Instagram", js)
+        self.assertNotIn("http://", js)
+        self.assertNotIn("https://", js)
 
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")

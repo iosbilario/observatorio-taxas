@@ -133,6 +133,14 @@ svg.grafico{width:100%;height:auto;display:block}
 .noticia figure.foto{margin:1rem 0}
 .noticia figure.foto img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--linha);border-radius:10px}
 .noticia figure.foto figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
+
+.noticia .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
+.noticia .compartilhar .rotulo{color:var(--papel-45);font-size:.85rem;margin-right:.2rem}
+.noticia .compartilhar a,.noticia .compartilhar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.1rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel);font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .compartilhar a:hover,.noticia .compartilhar button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .compartilhar a:focus-visible,.noticia .compartilhar button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .compartilhar .confirmacao{color:var(--papel-70);font-size:.85rem}
+@media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -192,6 +200,18 @@ svg.grafico{width:100%;height:auto;display:block}
 <p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Publicado em <time datetime="2026-12-14">14/12/2026</time>.
 Última revisão em <time datetime="2026-12-14">14/12/2026</time>.</p>
 </header>
+
+<nav class="compartilhar" aria-label="Compartilhar esta notícia">
+<span class="rotulo">Compartilhar</span>
+<a href="https://wa.me/?text=Sal%C3%A1rio%20m%C3%ADnimo%20de%202027%20deve%20ser%20R%24%201.743%2C%20falta%20o%20decreto%20https%3A//observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" data-compartilhar-nativo data-url="https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=compartilhar-noticia"
+ data-titulo="Salário mínimo de 2027 deve ser R$ 1.743, falta o decreto">Instagram</button>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fnoticias%2Fsalario-minimo-2027-1743-reais%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">Facebook</a>
+<a href="https://twitter.com/intent/tweet?text=Sal%C3%A1rio%20m%C3%ADnimo%20de%202027%20deve%20ser%20R%24%201.743%2C%20falta%20o%20decreto&amp;url=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fnoticias%2Fsalario-minimo-2027-1743-reais%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">X</a>
+<button type="button" data-copiar-link data-url="https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/?utm_source=copiar-link&amp;utm_medium=social&amp;utm_campaign=compartilhar-noticia">Copiar link</button>
+<span class="confirmacao" role="status" aria-live="polite"></span>
+</nav>
+
 
 <div class="situacao">
 <p><b>Situação em 14 de dezembro de 2026.</b> A conta da regra de valorização fechou em 1.743 reais para o
@@ -289,7 +309,20 @@ contrato, confira o decreto quando ele for publicado e a regra do seu caso.</p>
 <p class="mut">Quando o decreto for publicado, este mesmo texto será atualizado com o valor oficial, o link para
 a publicação e a data de revisão.</p>
 
+
+<nav class="compartilhar" aria-label="Compartilhar esta notícia">
+<span class="rotulo">Compartilhar</span>
+<a href="https://wa.me/?text=Sal%C3%A1rio%20m%C3%ADnimo%20de%202027%20deve%20ser%20R%24%201.743%2C%20falta%20o%20decreto%20https%3A//observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" data-compartilhar-nativo data-url="https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=compartilhar-noticia"
+ data-titulo="Salário mínimo de 2027 deve ser R$ 1.743, falta o decreto">Instagram</button>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fnoticias%2Fsalario-minimo-2027-1743-reais%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">Facebook</a>
+<a href="https://twitter.com/intent/tweet?text=Sal%C3%A1rio%20m%C3%ADnimo%20de%202027%20deve%20ser%20R%24%201.743%2C%20falta%20o%20decreto&amp;url=https%3A%2F%2Fobservatoriodetaxas.tec.br%2Fnoticias%2Fsalario-minimo-2027-1743-reais%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener">X</a>
+<button type="button" data-copiar-link data-url="https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/?utm_source=copiar-link&amp;utm_medium=social&amp;utm_campaign=compartilhar-noticia">Copiar link</button>
+<span class="confirmacao" role="status" aria-live="polite"></span>
+</nav>
+
 <p class="mut"><a href="../">Todas as notícias</a></p>
+<script src="../../compartilhar.js" defer></script>
 </article>
 
 </main>
