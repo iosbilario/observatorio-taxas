@@ -182,3 +182,158 @@ html[data-theme] a.alvo{display:inline-flex;align-items:center;min-height:40px;
 html[data-theme] main table caption{text-align:left;font-weight:600;color:var(--ink-1);
   padding:.55rem .7rem .2rem;caption-side:top}
 html[data-theme] main table th[scope="row"]{text-align:left;font-weight:400}
+
+/* =========================================================================
+   Botões no Tema Vidro do Refy (16/12/2026): primário em pílula azul com
+   gradiente e brilho de vidro, secundário em vidro claro com borda,
+   chips e controles em pílula, como no refy.design. Esta folha carrega
+   por último em todas as páginas com tema, então a camada alinha home,
+   calculadoras, ferramentas, notícias e EN sem tocar nos geradores.
+   A barra em pílula mora em nav.css e não é afetada: tudo aqui é main.
+   Cores só dos tokens Vidro acima, derivadas com color-mix.
+   ========================================================================= */
+html[data-theme="light"]{
+  --obs-botao-1:var(--obs-destaque);
+  --obs-botao-2:var(--obs-destaque-texto);
+  --obs-botao-texto:#ffffff;
+}
+html[data-theme="dark"]{
+  /* No escuro o destaque é azul claro para texto; o fundo do botão
+     escurece a partir dele para o branco manter contraste. */
+  --obs-botao-1:color-mix(in srgb,var(--obs-destaque) 62%,var(--bg));
+  --obs-botao-2:color-mix(in srgb,var(--obs-destaque) 45%,var(--bg));
+  --obs-botao-texto:#ffffff;
+}
+
+/* Primário: enviar formulário, chamada para ação e ação principal da
+   ferramenta. Pílula, gradiente azul e brilho interno contido. */
+html[data-theme] main :is(button[type="submit"],input[type="submit"],
+  input[type="button"],.btn-pri,.conferir,.convite-a,.botao,.btn-atual,
+  #copySnippet){
+  border-radius:var(--button-radius);
+  border:1px solid color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
+  background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
+  color:var(--obs-botao-texto);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 38%,transparent),
+    0 6px 16px -8px color-mix(in srgb,var(--obs-botao-2) 65%,transparent);
+  text-decoration:none;
+  transition:filter .15s,box-shadow .15s;
+}
+html[data-theme] main :is(button[type="submit"],input[type="submit"],
+  input[type="button"],.btn-pri,.conferir,.convite-a,.botao,.btn-atual,
+  #copySnippet):hover{
+  filter:brightness(1.07);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent),
+    0 8px 20px -8px color-mix(in srgb,var(--obs-botao-2) 75%,transparent);
+}
+html[data-theme] main :is(button[type="submit"],input[type="submit"],
+  input[type="button"],.btn-pri,.conferir,.convite-a,.botao,.btn-atual,
+  #copySnippet):active{filter:brightness(.96)}
+
+/* Secundário: vidro claro com borda, como o "Ver no GitHub" do Refy. */
+html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
+  .copiar-demo,.rj-copiar,.acoes button,#btnLink,#btnPng){
+  border-radius:var(--button-radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-1);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 55%,transparent);
+  text-decoration:none;
+  transition:border-color .15s,background .15s;
+}
+html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
+  .copiar-demo,.rj-copiar,.acoes button,#btnLink,#btnPng):hover{
+  border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line));
+  color:var(--ink-1);
+}
+
+/* Chips, segmentos e navegação por mês: pílula de vidro; o estado
+   pressionado ou ativo vira primário, sem mudar de tamanho. */
+html[data-theme] main :is(.pill,.seg,.preset,.chips button,.rj-modes button){
+  border-radius:var(--chip-radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-2);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);
+  text-decoration:none;
+  transition:border-color .15s,color .15s,background .15s;
+}
+html[data-theme] main :is(.pill,.seg,.preset,.chips button,
+  .rj-modes button):hover{
+  border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line));
+  color:var(--ink-1);
+}
+html[data-theme] main :is(.seg,.chips button,.rj-modes button)[aria-pressed="true"],
+html[data-theme] main .rj-modes button.active{
+  border-color:color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
+  background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
+  color:var(--obs-botao-texto);
+  font-weight:600;
+}
+
+/* Cartões clicáveis da Retransmissora e setas do carrossel: vidro com
+   raio de cartão e círculo, respectivamente. Pontos do carrossel e o
+   botão embutido na frase do VAR (.slot) ficam como estão. */
+html[data-theme] main .catalogo button{
+  border-radius:var(--card-radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 85%,transparent),
+    color-mix(in srgb,var(--surface-2) 90%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);
+}
+html[data-theme] main .catalogo button:hover{
+  border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line));
+}
+html[data-theme] main .carro-seta{
+  border-radius:999px;border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 85%,transparent),var(--surface-2));
+  color:var(--ink-1);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 50%,transparent);
+}
+
+/* Controles de formulário: campo de uma linha em pílula, área de texto
+   com raio de cartão, superfície de vidro e foco visível. */
+html[data-theme] main :is(input[type="text"],input[type="email"],
+  input[type="number"],input[type="search"],input[type="date"],
+  input[type="month"],select){
+  border-radius:var(--control-radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 88%,transparent),var(--surface));
+  color:var(--ink-1);
+  padding-inline:1rem;
+}
+html[data-theme] main textarea{
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 88%,transparent),var(--surface));
+  color:var(--ink-1);
+}
+html[data-theme] main :is(button,a.btn,a.botao,a.convite-a,a.btn-atual,
+  a.pill,input,select,textarea):focus-visible{
+  outline:2px solid var(--obs-destaque);outline-offset:2px;
+}
+
+/* Sem transparência: superfície sólida, mesmo desenho. */
+@media (prefers-reduced-transparency:reduce){
+  html[data-theme] main :is(.btn:not(.btn-pri),.copiar:not(#copySnippet),
+    .copiar-demo,.rj-copiar,.acoes button,#btnLink,#btnPng,.pill,.seg,
+    .preset,.chips button,.rj-modes button,.catalogo button,.carro-seta,
+    input[type="text"],input[type="email"],input[type="number"],
+    input[type="search"],input[type="date"],input[type="month"],select,
+    textarea){background:var(--surface);box-shadow:none}
+  html[data-theme] main :is(button[type="submit"],input[type="submit"],
+    input[type="button"],.btn-pri,.conferir,.convite-a,.botao,.btn-atual,
+    #copySnippet){box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] main :is(button,a.btn,a.botao,a.convite-a,a.btn-atual,
+    a.pill){transition:none}
+}

@@ -655,3 +655,30 @@ footer.institucional .selo img { border: 0; max-width: 100%; height: auto; }
   .scanline { display: none; }
   .cursor.piscando { animation: none; }
 }
+
+/* Botões em pílula (16/12/2026): mesma linguagem de forma do Tema Vidro
+   do site, mantendo a paleta própria do Radar. Campo e botão viram
+   pílulas separadas por respiro, inclusive empilhados no celular. */
+.busca-form, .alerta-form { gap: 8px; }
+.busca-form input, .alerta-form input {
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+.botao {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffc463, var(--fosforo));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+  min-height: 44px;
+}
+.botao--fantasma {
+  background: linear-gradient(180deg, var(--fosforo-veu), transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media (max-width: 400px) {
+  .busca-form .botao, .alerta-form .botao { margin-top: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .botao { background: var(--fosforo); box-shadow: none; }
+  .botao--fantasma { background: transparent; box-shadow: none; }
+}
