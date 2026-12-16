@@ -64,6 +64,17 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "nova-cesta-ipca-2027-plano-de-saude-maior-peso",
+        "titulo": "Nova cesta do IPCA põe plano de saúde como maior peso",
+        "h1": "Nova cesta do IPCA põe plano de saúde como maior peso a partir de 2027",
+        "desc": ("O plano de saúde passa de 3,63 para 5,95 por cento do IPCA e vira o maior item da cesta. "
+                 "Veja a conta do que isso faz com o índice que reajusta contrato."),
+        "resumo": ("A gasolina cai para o segundo lugar e o aluguel ganha peso. O mesmo reajuste de plano de "
+                   "saúde passa a empurrar o IPCA bem mais que hoje."),
+        "publicado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 16),
+    },
+    {
         "slug": "igp-10-dezembro-2026-atacado-alivia-consumo-nao",
         "titulo": "IGP-10 sobe 0,65% em dezembro, atacado alivia e consumo não",
         "h1": "IGP-10 sobe 0,65 por cento em dezembro, atacado alivia e consumo não",
@@ -488,7 +499,125 @@ que reajusta contrato e a data de revisão.</p>
 """
 
 
+def corpo_cesta_ipca() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 16 de dezembro de 2026.</b> O IBGE apresentou em 30 de novembro a nova estrutura de
+ponderação do IPCA, feita com a Pesquisa de Orçamentos Familiares 2024-2025. Ela vale a partir do IPCA de
+janeiro de 2027, divulgado em fevereiro. O índice de dezembro de 2026, divulgado em janeiro, ainda usa a
+cesta atual.</p>
+</div>
+
+<p class="resposta">A partir de 2027, o item que mais pesa na inflação oficial deixa de ser a gasolina e passa
+a ser o plano de saúde. O peso dele sobe de 3,63 para 5,95 por cento do IPCA, saindo do quinto para o
+primeiro lugar. A gasolina cai de 5,08 para 4,97 por cento e fica em segundo. O aluguel residencial sobe de
+3,85 para 4,64 por cento e segue em terceiro.</p>
+
+<p>Isso não é só uma troca de ranking. Peso é o tamanho do empurrão que cada preço dá no índice. Quando o
+peso do plano de saúde quase dobra, o mesmo reajuste de mensalidade passa a mover o IPCA bem mais do que move
+hoje. E o IPCA é o índice que reajusta contrato de aluguel, mensalidade, serviço e título atrelado à
+inflação. A régua continua com o mesmo nome, mas a sensibilidade dela muda.</p>
+
+<h2>De onde vêm os pesos novos</h2>
+<p>Os pesos saem da Pesquisa de Orçamentos Familiares, a POF, em que o IBGE pergunta às famílias como o
+dinheiro é gasto. A edição 2024-2025 entrevistou 77.231 domicílios entre novembro de 2024 e dezembro de
+2025. A cesta em uso hoje vem da POF 2017-2018 e vale desde janeiro de 2020. São sete anos de mudança de
+hábito entrando de uma vez na conta.</p>
+<p>A cesta também encolheu e mudou de conteúdo. O IPCA passa de 377 para 353 subitens, com entradas como
+vacinas, acessórios para celular, tablets, energéticos e motocicletas usadas, e saídas como correios, plano
+de telefonia fixa e artigos de armarinho. Cuiabá entra na cobertura, que passa de 16 para 17 áreas. Nos
+grupos, a ordem do topo não muda. Transportes fica com 22,20 por cento, Alimentação e bebidas com 21,55 por
+cento e Habitação com 15,03 por cento.</p>
+<p>Um cuidado na leitura dos números. Os pesos divulgados são os da data de referência da pesquisa, maio de
+2025, e o IBGE atualiza esses valores para dezembro de 2026 antes de eles entrarem no cálculo. Depois disso,
+o peso de cada item ainda anda mês a mês, conforme os preços relativos se movem. Os 5,95 por cento são o
+ponto de partida da estrutura nova, não um número congelado.</p>
+
+<h2>A conta aberta, o mesmo reajuste empurrando mais</h2>
+<p>A contribuição de um item para o IPCA do mês é o peso dele multiplicado pela variação de preço. Com os
+pesos de referência das duas estruturas, a conta de um reajuste hipotético de 10 por cento fica assim.</p>
+<ol>
+<li>Plano de saúde subindo 10 por cento. Com o peso atual de 3,63 por cento, contribui com 0,363 ponto
+percentual para o IPCA. Com o peso novo de 5,95 por cento, contribui com 0,595 ponto. São 0,232 ponto a mais
+pelo mesmo reajuste.</li>
+<li>Aluguel residencial subindo 10 por cento. A contribuição sai de 0,385 para 0,464 ponto percentual, um
+empurrão 0,079 ponto maior.</li>
+<li>Gasolina subindo 10 por cento. A contribuição cai de 0,508 para 0,497 ponto percentual. É o único dos
+três que perde força, e perde pouco.</li>
+</ol>
+<p>Refeição fora de casa e energia elétrica residencial completam os cinco maiores pesos da cesta nova, com
+4,30 e 3,99 por cento, contra 3,77 e 3,95 por cento na estrutura atual. Somados, os cinco itens respondem
+por quase um quarto do índice inteiro.</p>
+<p>Na prática, a inflação oficial fica mais sensível a reajuste de plano de saúde e a aluguel, que são preços
+de serviço, mais persistentes, e um pouco menos sensível à gasolina, que oscila com câmbio e petróleo. Não
+dá para dizer que o IPCA vai ficar maior ou menor por causa da troca, porque isso depende de quais preços
+sobem em cada mês. Dá para dizer que a composição do número muda, e quem lê só o índice cheio vai enxergar
+cada vez mais saúde e moradia dentro dele.</p>
+
+<h2>A série mensal, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 433 do Banco Central, que é a variação mensal do IPCA. Ele se
+atualiza sozinho a cada coleta. Quando o índice de janeiro de 2027 sair, já calculado com a cesta nova, o
+ponto entra aqui sem ninguém precisar trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=433&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA mensal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA, variação mensal em por cento, série 433 do SGS do Banco Central, com o IPCA calculado pelo
+IBGE. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca/">Indicador do IPCA</a>.</figcaption>
+</figure>
+<p>Na nossa coleta, o IPCA de novembro de 2026 subiu 0,36 por cento no mês e acumula 4,82 por cento em
+12 meses, ainda com a cesta antiga. A troca de pesos não reescreve esse histórico. Ela muda a régua daqui
+para a frente, e o acumulado de 12 meses de 2027 vai misturar meses das duas cestas até a virada completa.</p>
+
+<h2>O que muda para quem tem contrato</h2>
+<ul>
+<li><b>Contrato reajustado pelo IPCA.</b> A cláusula não muda e ninguém precisa assinar nada. O que muda é o
+conteúdo do índice aplicado no aniversário. Reajuste de 2027 em diante carrega a cesta nova dentro do
+acumulado.</li>
+<li><b>Aluguel.</b> Quem reajusta pelo IPCA passa a ter um índice em que o próprio aluguel pesa mais. Não é
+circular a ponto de o seu aluguel corrigir a si mesmo, porque o peso é do aluguel médio das famílias
+pesquisadas, mas a ligação entre moradia e inflação medida fica mais forte. Quem reajusta pelo IGP-M não é
+afetado por esta troca, porque o IGP-M é outro índice, da FGV, com outra cesta.</li>
+<li><b>Plano de saúde.</b> O reajuste da mensalidade continua seguindo a regra do contrato e da ANS, não o
+IPCA. O efeito aqui é o contrário. É o plano que passa a empurrar mais a inflação oficial, e essa inflação
+maior volta em outros reajustes atrelados ao IPCA.</li>
+<li><b>INPC.</b> A cesta nova também vale para o INPC a partir de janeiro de 2027, e lá o aluguel segue como
+maior peso, subindo de 5,27 para 6,60 por cento. Quem tem salário ou benefício corrigido pelo INPC sente a
+troca pelo mesmo caminho.</li>
+</ul>
+<p>A conta do seu caso sai na nossa <a href="../../reajuste/">calculadora de reajuste</a>, com as séries
+coletadas do Banco Central. E a notícia do Focus desta semana mostra o outro lado da mesma moeda, a projeção
+de inflação para 2026 acima do teto da meta, ainda medida com a cesta que está saindo.</p>
+<p>Este texto é informativo e não é recomendação financeira nem orientação jurídica. Para reajustar um
+contrato, confira o índice e o período escritos na cláusula.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../guias/reajuste-de-aluguel/">Guia do reajuste de aluguel</a>
+<a class="pill" href="../focus-ipca-2026-5-20-por-cento/">Notícia do Focus e do IPCA de 2026</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>IBGE, Agência de Notícias. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/48806-com-inclusao-de-nova-area-ipca-e-inpc-atualizam-suas-cestas">Com inclusão de nova área, IPCA e INPC atualizam suas cestas</a>, com a apresentação das novas estruturas em 30 de novembro de 2026, a POF 2024-2025 e o calendário de implementação.</li>
+<li>IBGE. <a href="https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&amp;id=2102370">Nota técnica 02/2026, atualização das estruturas de ponderação a partir da POF 2024-2025</a>, com os pesos de referência e a atualização para dezembro de 2026 antes da entrada em vigor.</li>
+<li>UOL Economia. <a href="https://economia.uol.com.br/noticias/redacao/2026/11/30/pesos-ipca-2027.ghtm">Plano de saúde supera gasolina e vira item de maior peso no IPCA</a>, com os cinco maiores pesos nas duas estruturas. Publicado em 30 de novembro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 433, IPCA variação mensal, e série 13522, IPCA acumulado em 12 meses, com o IPCA calculado pelo IBGE. Valores de novembro de 2026 consultados na coleta do Observatório em 16 de dezembro de 2026.</li>
+</ul>
+<p class="mut">Quando o IPCA de janeiro de 2027 sair, já com a cesta nova, este mesmo texto pode ser
+atualizado com o primeiro número da régua nova e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "nova-cesta-ipca-2027-plano-de-saude-maior-peso": corpo_cesta_ipca,
     "igp-10-dezembro-2026-atacado-alivia-consumo-nao": corpo_igp10_dezembro,
     "salario-minimo-2027-1743-reais": corpo_salario_minimo_2027,
     "focus-ipca-2026-5-20-por-cento": corpo_focus_ipca,
