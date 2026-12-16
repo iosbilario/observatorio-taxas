@@ -22,6 +22,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +51,14 @@ NOTICIA_CSS = """
 .noticia figure.foto{margin:1rem 0}
 .noticia figure.foto img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--linha);border-radius:10px}
 .noticia figure.foto figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
+
+.noticia .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
+.noticia .compartilhar .rotulo{color:var(--papel-45);font-size:.85rem;margin-right:.2rem}
+.noticia .compartilhar a,.noticia .compartilhar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.1rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel);font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .compartilhar a:hover,.noticia .compartilhar button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .compartilhar a:focus-visible,.noticia .compartilhar button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .compartilhar .confirmacao{color:var(--papel-70);font-size:.85rem}
+@media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -933,6 +942,39 @@ CORPOS = {
 }
 
 
+def url_compartilhada(url: str, rede: str) -> str:
+    return (f"{url}?utm_source={rede}&utm_medium=social"
+            f"&utm_campaign=compartilhar-noticia")
+
+
+def compartilhar(artigo: dict, url: str) -> str:
+    """Botões de compartilhar da notícia, sem script de terceiros.
+
+    WhatsApp, Facebook e X têm endereço oficial de compartilhamento.
+    Instagram não tem: o botão usa o compartilhamento nativo do aparelho
+    (docs/compartilhar.js) e, sem ele, copia o link com confirmação.
+    """
+    titulo = artigo["titulo"]
+    wa = "https://wa.me/?text=" + quote(f"{titulo} {url_compartilhada(url, 'whatsapp')}")
+    fb = "https://www.facebook.com/sharer/sharer.php?u=" + quote(url_compartilhada(url, "facebook"), safe="")
+    x = ("https://twitter.com/intent/tweet?text=" + quote(titulo)
+         + "&url=" + quote(url_compartilhada(url, "x"), safe=""))
+    insta = url_compartilhada(url, "instagram")
+    copiar = url_compartilhada(url, "copiar-link")
+    return f"""
+<nav class="compartilhar" aria-label="Compartilhar esta notícia">
+<span class="rotulo">Compartilhar</span>
+<a href="{e(wa)}" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" data-compartilhar-nativo data-url="{e(insta)}"
+ data-titulo="{e(titulo)}">Instagram</button>
+<a href="{e(fb)}" target="_blank" rel="noopener">Facebook</a>
+<a href="{e(x)}" target="_blank" rel="noopener">X</a>
+<button type="button" data-copiar-link data-url="{e(copiar)}">Copiar link</button>
+<span class="confirmacao" role="status" aria-live="polite"></span>
+</nav>
+"""
+
+
 def pagina_artigo(artigo: dict) -> str:
     url = f"{URL_HUB}{artigo['slug']}/"
     crumb_html, crumb_ld = migalhas([
@@ -973,8 +1015,11 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Publicado em <time datetime="{artigo["publicado"].isoformat()}">{dia(artigo["publicado"])}</time>.
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
+{compartilhar(artigo, url)}
 {CORPOS[artigo["slug"]]()}
+{compartilhar(artigo, url)}
 <p class="mut"><a href="../">Todas as notícias</a></p>
+<script src="../../compartilhar.js" defer></script>
 </article>
 """ + RODAPE)
 
