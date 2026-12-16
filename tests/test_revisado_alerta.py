@@ -42,19 +42,24 @@ class TestAlertaColetaVelha(unittest.TestCase):
     def test_nav_js_compara_com_limite_de_12_horas(self):
         js = (ROOT / "docs" / "nav.js").read_text(encoding="utf-8")
         self.assertIn("12 * 60 * 60 * 1000", js)
-        self.assertIn("data-ultima-conferencia", js)
+        self.assertIn("data-meta-url", js)
+        self.assertIn("conferido_em", js)
         self.assertIn("alerta-coleta", js)
 
-    def test_partials_carregam_o_instante_da_ultima_conferencia(self):
+    def test_partials_carregam_so_o_endereco_do_meta(self):
+        # O instante da conferência não entra no HTML: replicado em todas
+        # as páginas, ele mudava a cada coleta e inflava o histórico Git.
         for nome in ("nav.html", "nav-en.html"):
             html = (ROOT / "partials" / nome).read_text(encoding="utf-8")
-            self.assertIn('data-ultima-conferencia="{{ULTIMA_CONFERENCIA}}"', html)
+            self.assertIn('data-meta-url="{{P}}data/meta.json"', html)
+            self.assertNotIn("ULTIMA_CONFERENCIA", html)
 
-    def test_paginas_publicadas_tem_o_instante_preenchido(self):
+    def test_paginas_publicadas_sem_carimbo_variavel(self):
         for rel in ("index.html", "indicadores/meta-selic/index.html", "en/index.html"):
             html = (ROOT / "docs" / rel).read_text(encoding="utf-8")
-            self.assertIn("data-ultima-conferencia=\"20", html, rel)
-            self.assertNotIn("{{ULTIMA_CONFERENCIA}}", html, rel)
+            self.assertIn("data-meta-url=", html, rel)
+            self.assertIn("data/meta.json", html, rel)
+            self.assertNotIn("data-ultima-conferencia", html, rel)
 
 
 BRT = timezone(timedelta(hours=-3))
