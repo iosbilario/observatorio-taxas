@@ -24,6 +24,7 @@ SLUG_SALARIO = "salario-minimo-2027-1743-reais"
 SLUG_IGP10 = "igp-10-dezembro-2026-atacado-alivia-consumo-nao"
 SLUG_CESTA = "nova-cesta-ipca-2027-plano-de-saude-maior-peso"
 SLUG_PTAX = "ptax-dezembro-2026-dolar-do-contrato"
+SLUG_ESCALA = "escala-5x2-42-horas-valor-da-hora"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -40,6 +41,7 @@ class Noticias(unittest.TestCase):
         cls.igp10 = cls.saida[f"noticias/{SLUG_IGP10}/index.html"]
         cls.cesta = cls.saida[f"noticias/{SLUG_CESTA}/index.html"]
         cls.ptax = cls.saida[f"noticias/{SLUG_PTAX}/index.html"]
+        cls.escala = cls.saida[f"noticias/{SLUG_ESCALA}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -50,6 +52,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_IGP10}/index.html",
             f"noticias/{SLUG_CESTA}/index.html",
             f"noticias/{SLUG_PTAX}/index.html",
+            f"noticias/{SLUG_ESCALA}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -117,18 +120,20 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 6)
+        self.assertEqual(len(itens), 7)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[4].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[5].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[5].findtext("link"), URL)
+        self.assertEqual(itens[6].findtext("link"), URL)
         self.assertIn("16 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
@@ -274,6 +279,44 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_PTAX / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ptax)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+
+    def test_escala_5x2_com_foto_embed_e_conta_da_hora(self):
+        for trecho in (
+            "Situação em 16 de dezembro de 2026",
+            "Emenda Constitucional 141 de 2026",
+            "42 horas semanais",
+            "8 horas e 24 minutos",
+            "15 de dezembro de 2027",
+            "divisor 210",
+            "7,72 reais",
+            "4,76 por cento",
+            "8,11 reais",
+            "11,58 reais",
+            "1.743 reais",
+            "8,30 reais",
+            "não é orientação jurídica ou trabalhista",
+            "Fontes consultadas",
+            "Meshack Emmanuel Kazanshyi, via Pexels",
+            "licença do Pexels",
+        ):
+            self.assertIn(trecho, self.escala)
+        self.assertIn("../../embed.html?s=1619", self.escala)
+        self.assertIn("frame-src 'self'", self.escala)
+        self.assertIn('src="foto-relogio.jpg"', self.escala)
+        self.assertTrue((DOCS / "noticias" / SLUG_ESCALA / "foto-relogio.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/foto-relogio.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.escala)
+        self.assertIn(f'"image": ["{foto_url}"]', self.escala)
+        for href in ("../../indicadores/salario-minimo/", "../../indicadores/inpc/",
+                     "../../noticias/salario-minimo-2027-1743-reais/", "../../reajuste/"):
+            self.assertIn(f'href="{href}"', self.escala)
+            alvo = (DOCS / "noticias" / SLUG_ESCALA / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.escala)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
