@@ -263,6 +263,11 @@ class Noticias(unittest.TestCase):
         self.assertIn("frame-src 'self'", self.ptax)
         self.assertIn('src="foto-dolar.jpg"', self.ptax)
         self.assertTrue((DOCS / "noticias" / SLUG_PTAX / "foto-dolar.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/foto-dolar.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ptax)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.ptax)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.ptax)
+        self.assertIn(f'"image": ["{foto_url}"]', self.ptax)
         for href in ("../../indicadores/dolar/", "../../indicadores/dolar-compra/",
                      "../../guias/dolar-ptax/", "../../reajuste/"):
             self.assertIn(f'href="{href}"', self.ptax)

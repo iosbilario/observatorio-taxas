@@ -76,6 +76,10 @@ ARTIGOS = [
                    "É essa taxa que reajusta contrato e fatura em dólar no fechamento."),
         "publicado": date(2026, 12, 16),
         "revisado": date(2026, 12, 16),
+        "imagem": "foto-dolar.jpg",
+        "imagem_alt": "Nota de um dólar sobre cédulas de várias moedas",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
     },
     {
         "slug": "nova-cesta-ipca-2027-plano-de-saude-maior-peso",
@@ -148,6 +152,15 @@ def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
     if artigo is not None:
         html = html.replace('<meta property="og:type" content="website"/>',
                             '<meta property="og:type" content="article"/>', 1)
+        if artigo.get("imagem"):
+            imagem_url = f"{url}{artigo['imagem']}"
+            html = html.replace(
+                f'<meta property="og:image" content="{BASE_URL}/og-image.png"/>',
+                f'<meta property="og:image" content="{imagem_url}"/>\n'
+                f'<meta property="og:image:width" content="{artigo["imagem_largura"]}"/>'
+                f'\n<meta property="og:image:height" content="{artigo["imagem_altura"]}"/>'
+                f'\n<meta property="og:image:alt" content="{e(artigo["imagem_alt"])}"/>',
+                1)
         datas = (f'<meta property="article:published_time" content="{artigo["publicado"].isoformat()}"/>\n'
                  f'<meta property="article:modified_time" content="{artigo["revisado"].isoformat()}"/>\n')
         html = html.replace("</head>", datas + "</head>", 1)
@@ -640,7 +653,7 @@ O mês ainda não fechou, e o número que vale para contrato com fechamento mens
 </div>
 
 <figure class="foto">
-<img src="foto-dolar.jpg" width="1200" height="675" loading="lazy"
+<img src="foto-dolar.jpg" width="1200" height="675" fetchpriority="high"
 alt="Nota de um dólar sobre cédulas de várias moedas"/>
 <figcaption>Nota de um dólar sobre cédulas de outras moedas. Foto de
 <a href="https://www.pexels.com/photo/4025825/">Pratikxox, via Pexels</a>, sob a
@@ -774,7 +787,8 @@ def pagina_artigo(artigo: dict) -> str:
         "author": {"@type": "Person", "name": "Leandro Borges Pereira",
                    "url": f"{BASE_URL}/sobre/"},
         "publisher": organizacao,
-        "image": [f"{BASE_URL}/og-image.png"],
+        "image": [f"{url}{artigo['imagem']}" if artigo.get("imagem")
+                  else f"{BASE_URL}/og-image.png"],
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
     }
     jsonld = (jsonld_script(noticia) + "\n"
