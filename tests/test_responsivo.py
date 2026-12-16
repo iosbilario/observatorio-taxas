@@ -24,7 +24,8 @@ RODAPE = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
 class LarguraUnica(unittest.TestCase):
     def test_maxw_unico_e_cabecalho_alinhado(self):
         self.assertIn("--maxw:1120px", TEMA)
-        self.assertIn("max-width: var(--maxw, 1120px)", NAV)
+        # A pílula flutuante usa a mesma largura única, com respiro lateral.
+        self.assertIn("width: min(var(--maxw, 1120px), calc(100% - 2 * clamp(1rem, 4vw, 2rem)))", NAV)
 
     def test_sem_rolagem_horizontal_da_pagina(self):
         self.assertIn("overflow-x:hidden", TEMA)
@@ -38,7 +39,9 @@ class CabecalhoDesktop(unittest.TestCase):
         # de idioma PT/EN ao lado do tema, os gaps apertaram um pouco mais.
         self.assertIn("@media (min-width: 1240px)", NAV)
         self.assertIn(".nav-caixa { gap: .6rem; }", NAV)
-        self.assertIn(".nav-itens { gap: clamp(.55rem, .8vw, .85rem); }", NAV)
+        # Itens em pílula levam padding próprio, então o gap entre eles
+        # encolheu para a folga continuar a mesma.
+        self.assertIn(".nav-itens { gap: clamp(.15rem, .4vw, .4rem); }", NAV)
         self.assertIn(".nav-idioma {", NAV)
 
 
