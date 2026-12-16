@@ -46,10 +46,10 @@
   },
   {
     "codigo": 195,
-    "data_referencia": "14/12/2026",
+    "data_referencia": "15/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4018,
+    "pontos": 4019,
     "ultima_mudanca": "14/12/2026",
     "valor_atual": "0.6698"
   },
@@ -226,12 +226,12 @@
   },
   {
     "codigo": 13621,
-    "data_referencia": "14/12/2026",
+    "data_referencia": "15/12/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-    "pontos": 2997,
-    "ultima_mudanca": "14/12/2026",
-    "valor_atual": "356627"
+    "pontos": 2998,
+    "ultima_mudanca": "15/12/2026",
+    "valor_atual": "356986"
   },
   {
     "codigo": 4513,
