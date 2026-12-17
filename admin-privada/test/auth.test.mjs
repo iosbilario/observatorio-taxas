@@ -46,7 +46,9 @@ test("coleta grava no KV só com credencial válida na fonte", async () => {
     get: async (k) => gravados[k] || null,
     put: async (k, v) => { gravados[k] = v; } } };
   const fetchOriginal = globalThis.fetch;
-  globalThis.fetch = async (url) => new Response("{}", { status: 200 });
+  globalThis.fetch = async (url) => String(url).includes("bing.com")
+      ? Response.json({ d: [{ Url: "https://observatoriodetaxas.tec.br/" }] })
+      : new Response("{}", { status: 200 });
   try {
     const ok = await worker.fetch(new Request("https://admin.exemplo/api/coleta/stats",
       { method: "POST", body: "{\"a\":1}",
@@ -57,6 +59,10 @@ test("coleta grava no KV só com credencial válida na fonte", async () => {
       { method: "POST", body: "{}",
         headers: { "X-Coleta-Fonte": "goatcounter", "X-Coleta-Token": "t" } }), envColeta);
     assert.equal(fonteErrada.status, 401);
+    const bing = await worker.fetch(new Request("https://admin.exemplo/api/coleta/backlinks",
+      { method: "POST", body: "{\"links\":[]}",
+        headers: { "X-Coleta-Fonte": "bing", "X-Coleta-Token": "t" } }), envColeta);
+    assert.equal(bing.status, 200);
     const semToken = await worker.fetch(new Request("https://admin.exemplo/api/coleta/stats",
       { method: "POST", body: "{}" }), envColeta);
     assert.equal(semToken.status, 401);
