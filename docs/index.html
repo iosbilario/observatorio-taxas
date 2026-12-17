@@ -323,6 +323,11 @@ a.guia-card{display:block;text-decoration:none;color:inherit;border:1px solid va
 a.guia-card:hover{border-color:var(--primary)}
 .guia-card h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:.35rem 0 .3rem}
 .guia-card p{margin:0;color:var(--ink-3);font-size:.92rem}
+/* Miniatura discreta da notícia com foto, ao lado do texto. */
+a.guia-card.noticia-com-foto{display:grid;grid-template-columns:88px minmax(0,1fr);gap:1rem;align-items:start}
+.guia-card img.miniatura{display:block;width:88px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px}
+.guia-card .noticia-texto{display:block;min-width:0}
+@media(max-width:560px){a.guia-card.noticia-com-foto{grid-template-columns:72px minmax(0,1fr);gap:.8rem}.guia-card img.miniatura{width:72px}}
 
 /* Reajuste */
 .rj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:0 0 1.2rem}
@@ -728,7 +733,7 @@ html[data-theme] .bento-home .duas .card{
 <a class="btn-link" href="noticias/">Todas as notícias →</a>
 </div>
 <!-- noticias-home:inicio -->
-<div class="guias-grade"><a class="guia-card" href="noticias/escala-5x2-42-horas-valor-da-hora/"><span class="rot">Notícias</span><h3>Escala 5x2 começa com 42 horas e a hora do salário mínimo sobe para 7,72 reais</h3><p>Mesmo salário em menos horas muda o preço da hora. No piso de 1.621 reais, ela sai de 7,37 para 7,72 reais, e vai a 8,11 reais quando a jornada cair para 40 horas.</p></a><a class="guia-card" href="noticias/ptax-dezembro-2026-dolar-do-contrato/"><span class="rot">Notícias</span><h3>Dólar do contrato sobe 4,26 por cento em dezembro e PTAX fecha a 5,7868 reais</h3><p>Dezembro vem subindo quase sem pausa desde os 5,5501 reais de 30 de novembro. É essa taxa que reajusta contrato e fatura em dólar no fechamento.</p></a><a class="guia-card" href="noticias/nova-cesta-ipca-2027-plano-de-saude-maior-peso/"><span class="rot">Notícias</span><h3>Nova cesta do IPCA põe plano de saúde como maior peso a partir de 2027</h3><p>A gasolina cai para o segundo lugar e o aluguel ganha peso. O mesmo reajuste de plano de saúde passa a empurrar o IPCA bem mais que hoje.</p></a></div>
+<div class="guias-grade"><a class="guia-card noticia-com-foto" href="noticias/escala-5x2-42-horas-valor-da-hora/"><img class="miniatura" src="noticias/escala-5x2-42-horas-valor-da-hora/foto-relogio.jpg" width="1200" height="675" alt="Pessoa segurando um relógio de parede grande na frente do rosto" loading="lazy" decoding="async"/><span class="noticia-texto"><span class="rot">Notícias</span><h3>Escala 5x2 começa com 42 horas e a hora do salário mínimo sobe para 7,72 reais</h3><p>Mesmo salário em menos horas muda o preço da hora. No piso de 1.621 reais, ela sai de 7,37 para 7,72 reais, e vai a 8,11 reais quando a jornada cair para 40 horas.</p></span></a><a class="guia-card noticia-com-foto" href="noticias/ptax-dezembro-2026-dolar-do-contrato/"><img class="miniatura" src="noticias/ptax-dezembro-2026-dolar-do-contrato/foto-dolar.jpg" width="1200" height="675" alt="Nota de um dólar sobre cédulas de várias moedas" loading="lazy" decoding="async"/><span class="noticia-texto"><span class="rot">Notícias</span><h3>Dólar do contrato sobe 4,26 por cento em dezembro e PTAX fecha a 5,7868 reais</h3><p>Dezembro vem subindo quase sem pausa desde os 5,5501 reais de 30 de novembro. É essa taxa que reajusta contrato e fatura em dólar no fechamento.</p></span></a><a class="guia-card" href="noticias/nova-cesta-ipca-2027-plano-de-saude-maior-peso/"><span class="rot">Notícias</span><h3>Nova cesta do IPCA põe plano de saúde como maior peso a partir de 2027</h3><p>A gasolina cai para o segundo lugar e o aluguel ganha peso. O mesmo reajuste de plano de saúde passa a empurrar o IPCA bem mais que hoje.</p></a></div>
 <!-- noticias-home:fim -->
 </div>
 </section>

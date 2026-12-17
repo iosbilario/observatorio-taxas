@@ -628,9 +628,14 @@ def bloco_noticias_home() -> str:
     import build_noticias
     cards = []
     for a in build_noticias.ARTIGOS[:3]:
-        cards.append(
-            f'<a class="guia-card" href="noticias/{a["slug"]}/"><span class="rot">Notícias</span>'
-            f'<h3>{a["h1"]}</h3><p>{a["resumo"]}</p></a>')
+        texto = f'<span class="rot">Notícias</span><h3>{a["h1"]}</h3><p>{a["resumo"]}</p>'
+        foto = build_noticias.miniatura(a, f'noticias/{a["slug"]}/')
+        if foto:
+            cards.append(
+                f'<a class="guia-card noticia-com-foto" href="noticias/{a["slug"]}/">{foto}'
+                f'<span class="noticia-texto">{texto}</span></a>')
+        else:
+            cards.append(f'<a class="guia-card" href="noticias/{a["slug"]}/">{texto}</a>')
     return '<div class="guias-grade">' + "".join(cards) + "</div>"
 
 

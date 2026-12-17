@@ -383,6 +383,50 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("http://", js)
         self.assertNotIn("https://", js)
 
+    def test_hub_mostra_miniatura_so_de_quem_tem_foto(self):
+        com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
+        sem_foto = [a for a in build_noticias.ARTIGOS if not a.get("imagem")]
+        self.assertTrue(com_foto)
+        self.assertTrue(sem_foto)
+        self.assertEqual(self.hub.count('class="com-foto"'), len(com_foto))
+        self.assertEqual(self.hub.count('class="miniatura"'), len(com_foto))
+        for a in com_foto:
+            self.assertIn(
+                f'<a class="com-foto" href="{a["slug"]}/">'
+                f'<img class="miniatura" src="{a["slug"]}/{a["imagem"]}"', self.hub)
+            self.assertIn(f'alt="{a["imagem_alt"]}" loading="lazy" decoding="async"/>',
+                          self.hub)
+            self.assertTrue(
+                (DOCS / "noticias" / a["slug"] / a["imagem"]).is_file(), a["slug"])
+        for a in sem_foto:
+            # Sem foto o cartão continua o de sempre, sem buraco reservado.
+            self.assertIn(f'<a href="{a["slug"]}/"><b>', self.hub)
+            self.assertNotIn(f'{a["slug"]}/foto-', self.hub)
+        css = build_noticias.NOTICIA_CSS
+        self.assertIn("grid-template-columns:112px minmax(0,1fr)", css)
+        self.assertIn("aspect-ratio:16/9;object-fit:cover", css)
+        self.assertIn("@media (max-width:560px)", css)
+        self.assertIn("grid-template-columns:80px minmax(0,1fr)", css)
+
+    def test_home_mostra_miniatura_sem_inchar_o_cartao(self):
+        import render_index
+        bloco = render_index.bloco_noticias_home()
+        recentes = build_noticias.ARTIGOS[:3]
+        com_foto = [a for a in recentes if a.get("imagem")]
+        self.assertEqual(bloco.count("noticia-com-foto"), len(com_foto))
+        self.assertEqual(bloco.count('class="miniatura"'), len(com_foto))
+        for a in com_foto:
+            self.assertIn(f'src="noticias/{a["slug"]}/{a["imagem"]}"', bloco)
+            self.assertIn('loading="lazy"', bloco)
+        for a in recentes:
+            if not a.get("imagem"):
+                self.assertIn(
+                    f'<a class="guia-card" href="noticias/{a["slug"]}/">', bloco)
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn("a.guia-card.noticia-com-foto{display:grid;"
+                      "grid-template-columns:88px minmax(0,1fr)", home)
+        self.assertIn("aspect-ratio:16/9;object-fit:cover", home)
+
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r'<a href="\{\{P\}\}[^"]*" data-nav=', nav)), 6)

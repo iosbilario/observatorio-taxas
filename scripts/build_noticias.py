@@ -66,6 +66,12 @@ NOTICIA_CSS = """
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
 .lista-noticias span{display:block;color:var(--papel-70);font-size:.9rem;margin-top:.2rem}
 .lista-noticias time{display:block;color:var(--papel-45);font-size:.82rem;margin-top:.45rem}
+/* Miniatura discreta ao lado do texto, só quando a notícia tem foto.
+   Sem foto o cartão fica como sempre foi, sem buraco reservado. */
+.lista-noticias a.com-foto{display:grid;grid-template-columns:112px minmax(0,1fr);gap:1rem;align-items:start}
+.lista-noticias img.miniatura{display:block;width:112px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--linha);border-radius:10px}
+.lista-noticias .texto{display:block;margin:0;color:inherit;font-size:inherit;min-width:0}
+@media (max-width:560px){.lista-noticias a.com-foto{grid-template-columns:80px minmax(0,1fr);gap:.8rem}.lista-noticias img.miniatura{width:80px}}
 """
 
 RODAPE = """
@@ -167,6 +173,18 @@ ARTIGOS = [
 
 def dia(d: date) -> str:
     return d.strftime("%d/%m/%Y")
+
+
+def miniatura(artigo: dict, prefixo: str) -> str:
+    """Miniatura da foto da notícia para cartões de lista, ou vazio sem foto.
+
+    O crédito continua na página da notícia, junto da foto em tamanho cheio.
+    """
+    if not artigo.get("imagem"):
+        return ""
+    return (f'<img class="miniatura" src="{prefixo}{artigo["imagem"]}" '
+            f'width="{artigo["imagem_largura"]}" height="{artigo["imagem_altura"]}" '
+            f'alt="{e(artigo["imagem_alt"])}" loading="lazy" decoding="async"/>')
 
 
 def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
@@ -1042,12 +1060,17 @@ def hub() -> str:
         ("Observatório de Taxas", f"{BASE_URL}/"),
         ("Notícias", URL_HUB),
     ])
-    itens = "".join(
-        f'<a href="{a["slug"]}/"><b>{e(a["h1"])}</b><span>{e(a["resumo"])}</span>'
-        f'<time datetime="{a["publicado"].isoformat()}">Publicado em {dia(a["publicado"])}'
-        f' e revisado em {dia(a["revisado"])}</time></a>'
-        for a in ARTIGOS
-    )
+    def item(a: dict) -> str:
+        texto = (f'<b>{e(a["h1"])}</b><span>{e(a["resumo"])}</span>'
+                 f'<time datetime="{a["publicado"].isoformat()}">Publicado em {dia(a["publicado"])}'
+                 f' e revisado em {dia(a["revisado"])}</time>')
+        foto = miniatura(a, f'{a["slug"]}/')
+        if not foto:
+            return f'<a href="{a["slug"]}/">{texto}</a>'
+        return (f'<a class="com-foto" href="{a["slug"]}/">{foto}'
+                f'<span class="texto">{texto}</span></a>')
+
+    itens = "".join(item(a) for a in ARTIGOS)
     lista_ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
