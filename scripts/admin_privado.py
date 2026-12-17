@@ -1,18 +1,16 @@
 """admin_privado.py — destino privado dos JSONs da admin (Cloudflare KV).
 
-Transição do caminho B (17/12/2026): a admin sai do GitHub Pages para
-admin.observatoriodetaxas.tec.br, atrás do Cloudflare Access, e os coletores
-deixam de commitar stats/backlinks no repositório público.
+Migração concluída em 17/12/2026: a admin roda em
+admin.observatoriodetaxas.tec.br (Worker + KV + login do GitHub) e os
+coletores gravam só no KV, sem commitar stats/backlinks no repositório
+público. Modo privado é o padrão; ADMIN_MODO_PRIVADO=0 volta ao público
+(só para emergência local).
 
-Sem ADMIN_MODO_PRIVADO=1, nada muda: os coletores gravam data/ e docs/data/
-como sempre. Com o modo ligado, o JSON vai para o KV do Cloudflare e nenhum
-arquivo público é gravado. Se faltar credencial, falha segura: avisa e não
-grava público, para o modo privado nunca vazar por engano de configuração.
-
-Credenciais só por variável de ambiente (secrets do GitHub Actions):
-  CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_KV_NAMESPACE_ID, CLOUDFLARE_API_TOKEN
-O token precisa só de permissão de escrita/leitura no namespace KV da admin.
-Nunca é impresso nem gravado.
+Sem token do Cloudflare e sem editar workflow: o coletor apresenta ao
+Worker a credencial que já tem no step (token do GoatCounter para stats,
+chave do Bing para backlinks) e o Worker valida na fonte antes de gravar
+no KV. O valor nunca é impresso nem gravado. Se a gravação falhar, falha
+segura: avisa e não grava público.
 """
 
 from __future__ import annotations
@@ -23,47 +21,44 @@ import sys
 
 import requests
 
-API = "https://api.cloudflare.com/client/v4"
+BASE = os.environ.get(
+    "ADMIN_COLETA_URL", "https://admin.observatoriodetaxas.tec.br").rstrip("/")
 TIMEOUT = 30
 
 
 def modo_privado() -> bool:
-    return os.environ.get("ADMIN_MODO_PRIVADO", "").strip() == "1"
+    return os.environ.get("ADMIN_MODO_PRIVADO", "1").strip() != "0"
 
 
-def _credenciais() -> tuple[str, str, str] | None:
-    conta = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    ns = os.environ.get("CLOUDFLARE_KV_NAMESPACE_ID", "").strip()
-    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if conta and ns and token:
-        return conta, ns, token
+def _cabecalhos(chave: str) -> dict | None:
+    goat = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
+    bing = os.environ.get("BING_WEBMASTER_API_KEY", "").strip()
+    # Escrita: stats só com GoatCounter, backlinks só com Bing.
+    # Leitura (anterior/cruzamento): qualquer uma das duas serve.
+    if chave == "stats" and goat:
+        return {"X-Coleta-Fonte": "goatcounter", "X-Coleta-Token": goat}
+    if chave == "backlinks" and bing:
+        return {"X-Coleta-Fonte": "bing", "X-Coleta-Token": bing}
+    if goat:
+        return {"X-Coleta-Fonte": "goatcounter", "X-Coleta-Token": goat}
+    if bing:
+        return {"X-Coleta-Fonte": "bing", "X-Coleta-Token": bing}
     return None
 
 
-def _url(chave: str) -> str | None:
-    cred = _credenciais()
-    if not cred:
-        return None
-    conta, ns, _ = cred
-    return f"{API}/accounts/{conta}/storage/kv/namespaces/{ns}/values/{chave}"
-
-
 def gravar(chave: str, payload) -> bool:
-    """PUT do JSON no KV. True se gravou; False com aviso se não deu."""
-    url = _url(chave)
-    if url is None:
-        print("[aviso] ADMIN_MODO_PRIVADO=1 sem credenciais do Cloudflare "
-              "(CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_KV_NAMESPACE_ID, "
-              "CLOUDFLARE_API_TOKEN): nada gravado, nem no KV nem no "
-              "repositório público.", file=sys.stderr)
+    """POST do JSON para o Worker gravar no KV. True se gravou."""
+    cab = _cabecalhos(chave)
+    if cab is None:
+        print("[aviso] sem credencial de coleta para a admin privada: "
+              "nada gravado, nem no KV nem no repositório público.",
+              file=sys.stderr)
         return False
-    _, _, token = _credenciais()
     try:
-        resp = requests.put(
-            url,
+        resp = requests.post(
+            f"{BASE}/api/coleta/{chave}",
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            headers={"Authorization": f"Bearer {token}",
-                     "Content-Type": "application/json"},
+            headers={**cab, "Content-Type": "application/json"},
             timeout=TIMEOUT,
         )
         resp.raise_for_status()
@@ -77,14 +72,13 @@ def gravar(chave: str, payload) -> bool:
 
 
 def ler(chave: str):
-    """GET do JSON do KV, ou None se ausente/ilegível/sem credencial."""
-    url = _url(chave)
-    if url is None:
+    """GET do JSON anterior no KV, ou None se ausente/ilegível."""
+    cab = _cabecalhos(chave)
+    if cab is None:
         return None
-    _, _, token = _credenciais()
     try:
-        resp = requests.get(
-            url, headers={"Authorization": f"Bearer {token}"}, timeout=TIMEOUT)
+        resp = requests.get(f"{BASE}/api/coleta/{chave}", headers=cab,
+                            timeout=TIMEOUT)
         if resp.status_code == 404:
             return None
         resp.raise_for_status()

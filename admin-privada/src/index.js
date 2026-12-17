@@ -61,6 +61,38 @@ function cookie(request, nome) {
 const cookieSeguro = (nome, valor, maxAge) =>
   `${nome}=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 
+
+// Coleta: os coletores do GitHub Actions gravam no KV sem token do
+// Cloudflare e sem editar workflow. Eles apresentam a credencial que já
+// têm (token do GoatCounter ou chave do Bing) e o Worker valida na fonte
+// antes de aceitar. O valor nunca é guardado nem logado.
+async function coletaAutorizada(request, env, chave, metodo) {
+  const fonte = request.headers.get("X-Coleta-Fonte") || "";
+  const token = request.headers.get("X-Coleta-Token") || "";
+  if (!token) return false;
+  try {
+    if (fonte === "goatcounter") {
+      if (metodo === "POST" && chave !== "stats") return false;
+      const codigo = env.GOATCOUNTER_CODE || "observatoriotaxas";
+      const r = await fetch(`https://${codigo}.goatcounter.com/api/v0/stats/total`,
+        { headers: { Authorization: `Bearer ${token}` } });
+      return r.ok;
+    }
+    if (fonte === "bing") {
+      if (metodo === "POST" && chave !== "backlinks") return false;
+      const r = await fetch(
+        "https://ssl.bing.com/webmaster/api.svc/json/GetUserSites?apikey=" +
+        encodeURIComponent(token));
+      if (!r.ok) return false;
+      const corpo = await r.json().catch(() => ({}));
+      const sites = corpo?.d?.Sites || corpo?.d?.sites || [];
+      return Array.isArray(sites) && sites.some((site) =>
+        String(site?.Url || "").includes("observatoriodetaxas.tec.br"));
+    }
+  } catch { return false; }
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -120,6 +152,28 @@ export default {
       const resp = new Response(null, { status: 302, headers: { Location: "/login" } });
       resp.headers.append("Set-Cookie", cookieSeguro(SESSAO, "", 0));
       return comHeaders(resp);
+    }
+    if (url.pathname.startsWith("/api/coleta/")) {
+      const chave = url.pathname.slice("/api/coleta/".length);
+      if (!["stats", "backlinks"].includes(chave) || !env.ADMIN_KV) {
+        return comHeaders(new Response("Não encontrado.", { status: 404 }));
+      }
+      if (!await coletaAutorizada(request, env, chave, request.method)) {
+        return comHeaders(Response.json({ erro: "coleta não autorizada" }, { status: 401 }));
+      }
+      if (request.method === "GET") {
+        const valor = await env.ADMIN_KV.get(chave);
+        if (!valor) return comHeaders(Response.json({ erro: "ainda sem coleta" }, { status: 404 }));
+        return comHeaders(new Response(valor,
+          { headers: { "Content-Type": "application/json; charset=utf-8" } }));
+      }
+      if (request.method === "POST") {
+        const texto = await request.text();
+        JSON.parse(texto);
+        await env.ADMIN_KV.put(chave, texto);
+        return comHeaders(Response.json({ ok: true, chave }));
+      }
+      return comHeaders(new Response("Método não permitido.", { status: 405 }));
     }
     const login = await sessaoValida(env, cookie(request, SESSAO));
     if (!login) {

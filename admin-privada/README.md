@@ -28,11 +28,10 @@ Custo zero nos planos gratuitos de Worker e KV.
    painel o que ele pede antes de salvar qualquer registro.
 6. Sem Access: a barreira é o login do GitHub no próprio Worker, escopo
    mínimo `read:user`, sessão HttpOnly Secure SameSite=Lax de 7 dias.
-7. GitHub, Settings, Secrets and variables, Actions: criar os secrets
-   `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_KV_NAMESPACE_ID` e
-   `CLOUDFLARE_API_TOKEN` (token criado no Cloudflare com permissão só de
-   KV, colado direto no GitHub, nunca em chat) e a variável
-   `ADMIN_MODO_PRIVADO` com valor `1`.
+7. Coletores: nada a configurar. Eles gravam no KV pelo endpoint
+   `/api/coleta/` do Worker, apresentando a credencial que já têm no step
+   (token do GoatCounter para stats, chave do Bing para backlinks), que o
+   Worker valida na fonte antes de aceitar. Sem token do Cloudflare.
 8. Rodar o monitor e o workflow de backlinks uma vez e conferir a admin
    nova logado e deslogado (deslogado tem que cair no login do GitHub e a API responder 401).
 9. Só depois: PR de remoção da admin pública (`docs/admin/`, `docs/admin.js`,

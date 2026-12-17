@@ -21,8 +21,11 @@ pública removida ao final.
    pede zona gerenciada por ele; replicar os registros atuais antes de
    qualquer troca de nameserver no Registro.br, para o site principal não
    cair.
-3. Secrets e variável `ADMIN_MODO_PRIVADO=1` no GitHub Actions. A partir
-   daí os coletores gravam só no KV e param de commitar os JSONs.
+3. Coletores gravam só no KV pelo endpoint `/api/coleta/` do Worker,
+   apresentando a credencial que já têm no step (GoatCounter/Bing), que o
+   Worker valida na fonte. Sem token do Cloudflare, sem secret novo e sem
+   editar workflow (o token do agente e o app do GitHub não têm permissão
+   de workflows). Modo privado é o padrão em `scripts/admin_privado.py`.
 4. Validar a admin nova logado e deslogado, e uma coleta completa.
 5. PR final removendo `docs/admin/`, `docs/admin.js`,
    `docs/data/stats.json`, `docs/data/backlinks.json`, `data/stats.json` e
@@ -38,17 +41,3 @@ pública removida ao final.
 - Sem `ADMIN_MODO_PRIVADO=1`, nada muda. Com o modo ligado e credencial
   faltando, o coletor não grava em lugar nenhum e avisa no log: falha
   segura, nunca volta a publicar por engano.
-
-## Env dos workflows (aplicar pelo GitHub, token sem escopo workflow)
-
-Nos steps de coleta de `monitor.yml` (fetch_stats) e `backlinks.yml`
-(fetch_backlinks), adicionar ao `env:` existente:
-
-```yaml
-          ADMIN_MODO_PRIVADO: ${{ vars.ADMIN_MODO_PRIVADO }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-```
-
-O espelho em `desenvolvimento/backlinks-workflow.yml` já traz o bloco.
