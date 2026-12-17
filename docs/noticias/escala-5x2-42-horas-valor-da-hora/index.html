@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com https://reacoes.observatoriodetaxas.tec.br; frame-src 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Escala 5x2 vale e a hora do salário mínimo sobe para R$ 7,72</title>
 <meta name="description" content="A jornada máxima caiu de 44 para 42 horas semanais sem redução de salário. Veja a conta do valor da hora no salário mínimo, na hora extra e no adicional noturno."/>
@@ -146,6 +146,18 @@ svg.grafico{width:100%;height:auto;display:block}
 .noticia .compartilhar .confirmacao:empty{display:none}
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
+.noticia .reacoes{margin:1.2rem 0 .4rem}
+.noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
+.noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}
+.noticia .reacoes button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;width:auto;min-width:48px;min-height:48px;margin:0;padding:.45rem .7rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel);font:inherit;font-size:1.05rem;line-height:1;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .reacoes button .contagem{font-size:.82rem;color:var(--papel-70)}
+.noticia .reacoes button .contagem:empty{display:none}
+.noticia .reacoes button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .reacoes button.ativa{border-color:var(--carimbo);box-shadow:inset 0 0 0 1px var(--carimbo)}
+.noticia .reacoes button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .reacoes .reacoes-aviso{display:block;margin-top:.45rem;color:var(--papel-70);font-size:.82rem}
+.noticia .reacoes .reacoes-aviso:empty{display:none}
+@media (prefers-reduced-transparency:reduce){.noticia .reacoes button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -380,6 +392,20 @@ escala, folha de pagamento ou contrato, confira a norma coletiva da sua categori
 mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
 
 
+<section class="reacoes" data-reacoes="escala-5x2-42-horas-valor-da-hora"
+ aria-label="Reações a esta notícia">
+<p>Como você reagiu a esta notícia?</p>
+<div class="pilulas">
+<button type="button" data-emoji="📈" aria-pressed="false" aria-label="Reagir com subindo">📈<span class="contagem"></span></button>
+<button type="button" data-emoji="📉" aria-pressed="false" aria-label="Reagir com caindo">📉<span class="contagem"></span></button>
+<button type="button" data-emoji="😮" aria-pressed="false" aria-label="Reagir com surpresa">😮<span class="contagem"></span></button>
+<button type="button" data-emoji="🤔" aria-pressed="false" aria-label="Reagir com pensando">🤔<span class="contagem"></span></button>
+<button type="button" data-emoji="👏" aria-pressed="false" aria-label="Reagir com aplausos">👏<span class="contagem"></span></button>
+</div>
+<span class="reacoes-aviso" role="status" aria-live="polite"></span>
+</section>
+
+
 <nav class="compartilhar" aria-label="Compartilhar esta notícia">
 <a href="https://wa.me/?text=Escala%205x2%20vale%20e%20a%20hora%20do%20sal%C3%A1rio%20m%C3%ADnimo%20sobe%20para%20R%24%207%2C72%20https%3A//observatoriodetaxas.tec.br/noticias/escala-5x2-42-horas-valor-da-hora/%3Futm_source%3Dwhatsapp%26utm_medium%3Dsocial%26utm_campaign%3Dcompartilhar-noticia" target="_blank" rel="noopener"
  aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
@@ -396,6 +422,7 @@ mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
 
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
+<script src="../../reacoes.js" defer></script>
 </article>
 
 </main>

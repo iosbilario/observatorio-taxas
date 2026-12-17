@@ -61,6 +61,18 @@ NOTICIA_CSS = """
 .noticia .compartilhar .confirmacao:empty{display:none}
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
+.noticia .reacoes{margin:1.2rem 0 .4rem}
+.noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
+.noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}
+.noticia .reacoes button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;width:auto;min-width:48px;min-height:48px;margin:0;padding:.45rem .7rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));color:var(--papel);font:inherit;font-size:1.05rem;line-height:1;cursor:pointer;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .reacoes button .contagem{font-size:.82rem;color:var(--papel-70)}
+.noticia .reacoes button .contagem:empty{display:none}
+.noticia .reacoes button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .reacoes button.ativa{border-color:var(--carimbo);box-shadow:inset 0 0 0 1px var(--carimbo)}
+.noticia .reacoes button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .reacoes .reacoes-aviso{display:block;margin-top:.45rem;color:var(--papel-70);font-size:.82rem}
+.noticia .reacoes .reacoes-aviso:empty{display:none}
+@media (prefers-reduced-transparency:reduce){.noticia .reacoes button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
 .lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
@@ -230,6 +242,10 @@ def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
            f'href="{URL_FEED}"/>\n')
     html = html.replace("</head>", rss + "</head>", 1)
     if artigo is not None:
+        html = html.replace(
+            "connect-src 'self' https://observatoriotaxas.goatcounter.com",
+            "connect-src 'self' https://observatoriotaxas.goatcounter.com "
+            "https://reacoes.observatoriodetaxas.tec.br", 1)
         html = html.replace('<meta property="og:type" content="website"/>',
                             '<meta property="og:type" content="article"/>', 1)
         if artigo.get("imagem"):
@@ -1408,6 +1424,38 @@ def compartilhar(artigo: dict, url: str) -> str:
 """
 
 
+REACOES = [
+    ("📈", "subindo"),
+    ("📉", "caindo"),
+    ("😮", "surpresa"),
+    ("🤔", "pensando"),
+    ("👏", "aplausos"),
+]
+
+
+def reacoes(artigo: dict) -> str:
+    """Reações com emoji, sem login e sem dado pessoal.
+
+    A contagem vive num Worker público separado (reacoes/) e a escolha
+    do leitor fica só no navegador dele (docs/reacoes.js).
+    """
+    botoes = "\n".join(
+        f'<button type="button" data-emoji="{emoji}" aria-pressed="false" '
+        f'aria-label="Reagir com {nome}">{emoji}'
+        f'<span class="contagem"></span></button>'
+        for emoji, nome in REACOES)
+    return f"""
+<section class="reacoes" data-reacoes="{e(artigo['slug'])}"
+ aria-label="Reações a esta notícia">
+<p>Como você reagiu a esta notícia?</p>
+<div class="pilulas">
+{botoes}
+</div>
+<span class="reacoes-aviso" role="status" aria-live="polite"></span>
+</section>
+"""
+
+
 def pagina_artigo(artigo: dict) -> str:
     url = f"{URL_HUB}{artigo['slug']}/"
     crumb_html, crumb_ld = migalhas([
@@ -1450,9 +1498,11 @@ def pagina_artigo(artigo: dict) -> str:
 </header>
 {compartilhar(artigo, url)}
 {CORPOS[artigo["slug"]]()}
+{reacoes(artigo)}
 {compartilhar(artigo, url)}
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
+<script src="../../reacoes.js" defer></script>
 </article>
 """ + RODAPE)
 
