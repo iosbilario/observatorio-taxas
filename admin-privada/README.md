@@ -38,6 +38,12 @@ Custo zero nos planos gratuitos de Worker e KV.
    `docs/data/stats.json`, `docs/data/backlinks.json`, `data/stats.json`,
    `data/backlinks.json`) e validação de 404 nos caminhos antigos.
 
+Ranking de notícias engajadas: o card soma as reações com emoji de cada
+notícia, da maior para a menor, com a quebra por emoji. A leitura usa o
+binding `REACOES_KV`, o mesmo namespace do Worker público de reações,
+servida só atrás do login em `/api/noticias-engajadas`. Os títulos vêm do
+feed público de notícias e notícia sem reação entra com zero.
+
 Limite honesto: o histórico do Git continua com os números agregados até a
 migração. Reescrever histórico não vale o estrago por dado agregado sem dado
 pessoal nem credencial.

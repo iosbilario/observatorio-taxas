@@ -68,3 +68,44 @@ test("coleta grava no KV só com credencial válida na fonte", async () => {
     assert.equal(semToken.status, 401);
   } finally { globalThis.fetch = fetchOriginal; }
 });
+
+test("ranking de notícias soma reações, ordena e exige sessão", async () => {
+  const dados = {
+    "reacao:noticia-a:👏": "2", "reacao:noticia-a:📈": "1",
+    "reacao:noticia-b:🤔": "5", "limite:abc": "9",
+  };
+  const envRanking = { ...env, REACOES_KV: {
+    list: async () => ({ keys: Object.keys(dados).map((name) => ({ name })),
+      list_complete: true }),
+    get: async (k) => dados[k] || null } };
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = async () => new Response(
+    "<rss><channel>" +
+    "<item><title>Notícia A &amp; tal</title>" +
+    "<link>https://observatoriodetaxas.tec.br/noticias/noticia-a/</link></item>" +
+    "<item><title>Notícia B</title>" +
+    "<link>https://observatoriodetaxas.tec.br/noticias/noticia-b/</link></item>" +
+    "<item><title>Notícia C sem reação</title>" +
+    "<link>https://observatoriodetaxas.tec.br/noticias/noticia-c/</link></item>" +
+    "</channel></rss>", { status: 200 });
+  try {
+    const semSessao = await worker.fetch(
+      new Request("https://admin.exemplo/api/noticias-engajadas"), envRanking);
+    assert.equal(semSessao.status, 401);
+    const sessao = await criarSessao(env, "iosbilario");
+    const r = await worker.fetch(
+      new Request("https://admin.exemplo/api/noticias-engajadas",
+        { headers: { Cookie: `obs_admin_sessao=${sessao}` } }), envRanking);
+    assert.equal(r.status, 200);
+    const corpo = await r.json();
+    assert.equal(corpo.total_interacoes, 8);
+    assert.deepEqual(corpo.noticias.map((n) => [n.slug, n.total]),
+      [["noticia-b", 5], ["noticia-a", 3], ["noticia-c", 0]]);
+    assert.equal(corpo.noticias[1].titulo, "Notícia A & tal");
+    assert.equal(corpo.noticias[1].contagens["👏"], 2);
+    assert.equal(corpo.noticias[2].url,
+      "https://observatoriodetaxas.tec.br/noticias/noticia-c/");
+  } finally { globalThis.fetch = fetchOriginal; }
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  assert.match(toml, /binding = "REACOES_KV"/);
+});
