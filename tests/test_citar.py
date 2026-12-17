@@ -184,6 +184,9 @@ class Publicado(unittest.TestCase):
         self.assertIn("A versão pedida desta análise não está disponível", html)
         self.assertIn('href="indicadores/ipca/#leitura"', html)
         self.assertNotIn("http-equiv=\"refresh\"", html)
+        self.assertIn("Este ponto caiu fora da série", html)
+        self.assertIn("sem dado", html)
+        self.assertIn('href="indicadores/"', html)
 
     @unittest.skipUnless(NODE, "node não encontrado")
     def test_404_js_aponta_a_visao_atual(self):
