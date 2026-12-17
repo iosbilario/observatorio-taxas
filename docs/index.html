@@ -325,9 +325,9 @@ a.guia-card:hover{border-color:var(--primary)}
 .guia-card p{margin:0;color:var(--ink-3);font-size:.92rem}
 /* Miniatura discreta da notícia com foto, ao lado do texto. */
 a.guia-card.noticia-com-foto{display:grid;grid-template-columns:88px minmax(0,1fr);gap:1rem;align-items:start}
-.guia-card img.miniatura{display:block;width:88px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px}
+.guia-card img.miniatura{display:block;width:88px;height:50px;max-height:50px;align-self:start;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px}
 .guia-card .noticia-texto{display:block;min-width:0}
-@media(max-width:560px){a.guia-card.noticia-com-foto{grid-template-columns:72px minmax(0,1fr);gap:.8rem}.guia-card img.miniatura{width:72px}}
+@media(max-width:560px){a.guia-card.noticia-com-foto{grid-template-columns:96px minmax(0,1fr);gap:.8rem}.guia-card img.miniatura{width:96px;height:54px;max-height:54px}}
 
 /* Reajuste */
 .rj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:0 0 1.2rem}
