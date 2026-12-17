@@ -84,6 +84,22 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "ipc-s-dezembro-2026-conta-de-luz",
+        "titulo": "IPC-S sobe 0,76% e conta de luz puxa a inflação semanal",
+        "h1": "Conta de luz puxa o IPC-S, que sobe 0,76 por cento na segunda quadrissemana de dezembro",
+        "desc": ("O IPC-S acelerou de 0,66 para 0,76 por cento na janela encerrada em 15 de dezembro, "
+                 "com a tarifa de eletricidade residencial a 5,54 por cento. Veja a conta na fatura e "
+                 "a comparação com o IPCA."),
+        "resumo": ("Habitação deu a maior contribuição e a alimentação seguiu com a maior taxa, a 1,94 "
+                   "por cento. Em 12 meses, o IPC-S acumula 4,85 por cento."),
+        "publicado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 16),
+        "imagem": "foto-energia.jpg",
+        "imagem_alt": "Torres de transmissão de energia elétrica ao pôr do sol",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "escala-5x2-42-horas-valor-da-hora",
         "titulo": "Escala 5x2 vale e a hora do salário mínimo sobe para R$ 7,72",
         "h1": "Escala 5x2 começa com 42 horas e a hora do salário mínimo sobe para 7,72 reais",
@@ -951,7 +967,177 @@ mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
 """
 
 
+def corpo_ipc_s_dezembro() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 16 de dezembro de 2026.</b> A FGV IBRE divulgou hoje a segunda quadrissemana de dezembro
+do IPC-S, o Índice de Preços ao Consumidor Semanal, com alta de 0,76 por cento. Não é o fechamento de
+dezembro. A próxima leitura sai em 23 de dezembro, com coleta até 22 de dezembro, e este mesmo texto será
+atualizado nessa data, no mesmo endereço.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-energia.jpg" width="1200" height="675" fetchpriority="high"
+alt="Torres de transmissão de energia elétrica ao pôr do sol"/>
+<figcaption>Torres de transmissão de energia elétrica ao pôr do sol. Foto de
+<a href="https://www.pexels.com/photo/silhouette-of-electric-towers-during-sunset-3829454/">Pok Rie, via Pexels</a>,
+sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>, que permite uso gratuito com crédito.</figcaption>
+</figure>
+
+<p class="resposta">A inflação semanal acelerou pelo lado da conta de luz. O IPC-S subiu 0,76 por cento na
+segunda quadrissemana de dezembro, depois de 0,66 por cento na primeira, e passou a acumular 4,85 por cento
+em 12 meses, contra 4,74 por cento na leitura anterior. Quem puxou foi o grupo Habitação, que saiu de 0,47
+para 1,12 por cento e deu a maior contribuição para o resultado. Dentro dele, a tarifa de eletricidade
+residencial acelerou de 3,23 para 5,54 por cento e foi a maior influência de alta do índice inteiro.</p>
+
+<p>Vale ler o número com o calendário na mão, porque o nome engana. Apesar de se chamar semanal, o IPC-S não
+mede a inflação de sete dias. Cada leitura compara os preços coletados numa janela móvel de cerca de 30 dias
+com os da janela anterior. Nesta divulgação, a FGV comparou os preços de 16 de novembro a 15 de dezembro com
+os de 16 de outubro a 15 de novembro. Os 0,76 por cento são a variação dessa janela de um mês encerrada em
+15 de dezembro, atualizada toda semana. Também não são o fechamento de dezembro, que só aparece quando a
+coleta atravessar o mês inteiro.</p>
+
+<h2>Cinco grupos aceleraram, e a mesa continuou cara</h2>
+<p>A aceleração não ficou só na Habitação. Cinco dos oito grupos pesquisados subiram mais rápido que na
+leitura anterior, o que mostra pressão espalhada, e não um item isolado fazendo o índice inteiro.</p>
+<ul>
+<li><b>Habitação.</b> De 0,47 para 1,12 por cento, a maior aceleração e a maior contribuição para o
+resultado geral.</li>
+<li><b>Educação, Leitura e Recreação.</b> De 0,60 para 0,73 por cento.</li>
+<li><b>Vestuário.</b> De queda de 0,02 por cento para alta de 0,15 por cento.</li>
+<li><b>Transportes.</b> De queda de 0,05 por cento para alta de 0,06 por cento.</li>
+<li><b>Despesas Diversas.</b> De 0,06 para 0,08 por cento.</li>
+</ul>
+<p>Do outro lado, três grupos perderam força. Saúde e Cuidados Pessoais saiu de 0,14 para 0,01 por cento e
+Comunicação de 0,02 para 0,01 por cento. O caso que pede atenção é a Alimentação. Ela desacelerou de 2,25
+para 1,94 por cento, mas continua sendo a maior taxa entre os oito grupos. Desacelerar de um nível muito
+alto não é ficar barato. É continuar subindo forte, um pouco menos forte que na janela anterior.</p>
+<p>Também vale separar taxa de contribuição, porque as duas coisas aparecem misturadas na leitura rápida. A
+Alimentação tem a maior taxa, 1,94 por cento. A Habitação deu a maior contribuição, porque contribuição é a
+taxa multiplicada pelo peso do grupo no orçamento das famílias pesquisadas. Um grupo com taxa menor e peso
+grande pode empurrar o índice mais que um grupo com taxa alta e peso pequeno. Foi o que aconteceu aqui.</p>
+
+<h2>Os itens que mais puxaram para cima</h2>
+<p>Segundo a FGV, as maiores influências de alta foram a tarifa de eletricidade residencial, o tomate, a
+passagem aérea, a cebola e a batata-inglesa. A lista mistura dois comportamentos diferentes.</p>
+<ul>
+<li><b>Tarifa de eletricidade residencial.</b> De 3,23 para 5,54 por cento. Acelerou e virou a maior
+influência do índice.</li>
+<li><b>Tomate.</b> De 42,48 para 30,65 por cento. Desacelerou bastante e mesmo assim segue entre as maiores
+influências, porque uma alta de 30,65 por cento continua sendo uma alta enorme.</li>
+<li><b>Passagem aérea.</b> De 3,75 para 6,30 por cento, em plena temporada de fim de ano.</li>
+<li><b>Cebola.</b> De 19,82 para 19,29 por cento, praticamente no mesmo ritmo alto.</li>
+<li><b>Batata-inglesa.</b> De 5,36 para 9,72 por cento, quase dobrando o ritmo.</li>
+</ul>
+<p>O tomate e a cebola mostram por que influência não é sinônimo de aceleração. Um item pode estar subindo
+menos que antes e continuar puxando o índice para cima, se a taxa dele seguir alta. E o contrário também
+vale. Item que acelera de uma taxa pequena pode aparecer pouco no resultado. Quem lê só a lista de maiores
+altas perde essa diferença.</p>
+
+<h2>A conta na fatura de luz, com as premissas abertas</h2>
+<p>O que uma alta de 5,54 por cento na tarifa faz com a conta de uma casa? A conta ilustrativa abaixo aplica
+esse percentual sobre o valor inteiro da fatura, só para dar a ordem de grandeza.</p>
+<ol>
+<li>Conta de 200 reais. Alta de 11,08 reais, para 211,08 reais.</li>
+<li>Conta de 300 reais. Alta de 16,62 reais, para 316,62 reais.</li>
+<li>Conta de 500 reais. Alta de 27,70 reais, para 527,70 reais.</li>
+</ol>
+<p>As premissas importam mais que os centavos. Essa conta supõe que a fatura inteira acompanha a tarifa, com
+o mesmo consumo em quilowatt-hora, e ignora tudo o que na fatura real não segue a tarifa, como a taxa de
+iluminação pública e outros encargos municipais. Na prática, o efeito sobre o valor final tende a ser um
+pouco menor que o da simulação, porque nem toda a fatura é tarifa de energia.</p>
+<p>E há um cuidado ainda maior. Os 5,54 por cento são a variação do item na janela de coleta da FGV, que
+mistura capitais e distribuidoras com datas próprias de reajuste. Isso não significa que a sua próxima
+fatura vá subir 5,54 por cento, nem que toda conta do país tenha subido isso. Significa que, no retrato das
+sete capitais pesquisadas, o preço da eletricidade residencial ficou 5,54 por cento acima do retrato do mês
+anterior. Para saber o que muda na sua casa, o que vale é o reajuste da sua distribuidora, a bandeira
+tarifária do mês e o seu consumo.</p>
+
+<h2>O gráfico do próprio site, e por que ele é do IPCA</h2>
+<p>O Observatório não coleta o IPC-S entre as suas séries, então não vamos fingir uma série que não temos. O
+gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, com a série 433 do Banco Central, que é a variação mensal do IPCA, desde 2023. Ele
+se atualiza sozinho a cada coleta.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=433&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA mensal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA, variação mensal em por cento, série 433 do SGS do Banco Central, com o IPCA calculado pelo
+IBGE. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca/">Indicador do IPCA</a>.</figcaption>
+</figure>
+<p>A comparação entre os dois índices pede separar período e metodologia, porque os números de 12 meses estão
+colados e isso convida à confusão. O IPC-S acumula 4,85 por cento em 12 meses na janela encerrada em
+15 de dezembro. Na nossa coleta, o IPCA de novembro subiu 0,36 por cento no mês e acumula 4,82 por cento em
+12 meses. São valores quase iguais medindo coisas diferentes. O IPC-S é da FGV, acompanha famílias com renda
+de 1 a 33 salários mínimos em sete capitais, Belo Horizonte, Brasília, Porto Alegre, Recife, Rio de Janeiro,
+Salvador e São Paulo, e anda em janela móvel semanal. O IPCA é do IBGE, é a inflação oficial do país, fecha o
+mês cheio e tem outra cesta e outra cobertura. Os 0,76 por cento da janela do IPC-S e os 0,36 por cento do
+IPCA de novembro não são duas medidas do mesmo mês. Um é o retrato mais recente, o outro é o mês fechado mais
+recente.</p>
+<p>Usados do jeito certo, os dois se completam. O IPC-S funciona como termômetro rápido, porque sai toda
+semana e mostra para onde os preços estão indo antes do fechamento do mês. O IPCA é o número que vale para a
+meta de inflação e para a maioria dos contratos. Quem troca um pelo outro na hora de reajustar um valor está
+usando a régua errada, por mais parecidos que os acumulados pareçam nesta semana.</p>
+
+<h2>A ligação com a nova cesta do IPCA de 2027</h2>
+<p>Tem um ponto de contato direto entre esta notícia e a troca de cesta do IPCA que explicamos nesta semana.
+Na estrutura nova, que vale a partir do IPCA de janeiro de 2027, o peso da energia elétrica residencial quase
+não muda. Sai de 3,95 para 3,99 por cento do índice. Quem vira o maior peso é o plano de saúde, que salta de
+3,63 para 5,95 por cento.</p>
+<p>A conta mostra o tamanho disso. Se a energia elétrica subisse 5,54 por cento dentro do IPCA, a
+contribuição dela seria de 0,219 ponto percentual com o peso atual e de 0,221 ponto com o peso novo. A
+diferença é de 0,002 ponto, praticamente nada. Ou seja, a conta de luz continua pesando no bolso e na
+inflação do mesmo jeito que hoje. O que muda em 2027 é a força do plano de saúde sobre o índice, não a da
+energia. Quem quiser a conta completa da cesta nova pode ler o texto linkado abaixo.</p>
+
+<h2>O que observar nas próximas leituras</h2>
+<p>A próxima divulgação do IPC-S sai em 23 de dezembro, com coleta até 22 de dezembro. Ela mostra se a tarifa
+de eletricidade continua acelerando ou se o salto desta janela foi a entrada de reajustes pontuais no
+retrato. Também vale olhar a Alimentação. Se ela seguir perto de 2 por cento na janela, a pressão sobre a
+compra do mês continua, mesmo com a desaceleração registrada agora. E o IPCA de dezembro, divulgado em
+janeiro, fecha a conta oficial do ano e diz quanto dessa pressão semanal apareceu no mês cheio.</p>
+<p>Para o orçamento da casa, a leitura prática é simples. Energia e comida estão subindo bem acima da
+inflação média neste fim de ano, e são justamente os gastos que ninguém corta de um mês para o outro. Para
+contrato, nada muda por causa do IPC-S. Vale o índice escrito na cláusula, que na maioria dos casos é o IPCA
+ou o IGP-M, e a nossa <a href="../../reajuste/">calculadora de reajuste</a> faz essa conta com as séries
+coletadas.</p>
+<p>Este texto é informativo e não é recomendação financeira nem previsão de inflação. Os números têm data
+porque a próxima leitura, em 23 de dezembro, pode mudar o retrato.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../nova-cesta-ipca-2027-plano-de-saude-maior-peso/">Nova cesta do IPCA de 2027</a>
+<a class="pill" href="../igp-10-dezembro-2026-atacado-alivia-consumo-nao/">IGP-10 de dezembro</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../guias/reajuste-de-aluguel/">Guia do reajuste de aluguel</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>FGV IBRE, Índice de Preços ao Consumidor Semanal, segunda quadrissemana de dezembro de 2026, boletim
+nº 1153, divulgado em 16 de dezembro de 2026, com a coleta de 16 de novembro a 15 de dezembro comparada à de
+16 de outubro a 15 de novembro e a próxima divulgação prevista para 23 de dezembro, com coleta até
+22 de dezembro.</li>
+<li>Times Brasil. <a href="https://timesbrasil.com.br/brasil/economia-brasileira/fgv-ipc-s-sobe-076-na-2a-quadrissemana-dezembro-apos-066-na-1a-previa/">FGV, IPC-S sobe 0,76 por cento na segunda quadrissemana de dezembro</a>, com os oito grupos e as maiores influências da divulgação da FGV IBRE. Publicado em 16 de dezembro de 2026.</li>
+<li>Bolsa em Resumo. <a href="https://bolsaemresumo.com.br/noticias/ipc-s-segunda-quadrissemana-dezembro-2026">IPC-S acelera a 0,76 por cento na segunda quadrissemana de dezembro</a>, com a tabela do boletim nº 1153 da FGV IBRE e a nota da janela de coleta. Consultado em 16 de dezembro de 2026.</li>
+<li>IBGE, Agência de Notícias. <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/48806-com-inclusao-de-nova-area-ipca-e-inpc-atualizam-suas-cestas">Com inclusão de nova área, IPCA e INPC atualizam suas cestas</a>, com os pesos da estrutura que vale a partir de janeiro de 2027. A conta completa está na notícia da cesta nova linkada acima.</li>
+<li>Banco Central do Brasil, SGS série 433, IPCA variação mensal, e série 13522, IPCA acumulado em 12 meses,
+com o IPCA calculado pelo IBGE. Valores de novembro de 2026 consultados na coleta do Observatório em
+16 de dezembro de 2026.</li>
+<li>Foto de <a href="https://www.pexels.com/photo/silhouette-of-electric-towers-during-sunset-3829454/">Pok Rie, via Pexels</a>, sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>
+</ul>
+<p class="mut">Quando a leitura de 23 de dezembro sair, este mesmo texto será atualizado com o número novo, a
+situação datada e a data de revisão, no mesmo endereço.</p>
+"""
+
+
 CORPOS = {
+    "ipc-s-dezembro-2026-conta-de-luz": corpo_ipc_s_dezembro,
     "escala-5x2-42-horas-valor-da-hora": corpo_escala_5x2,
     "ptax-dezembro-2026-dolar-do-contrato": corpo_ptax_dezembro,
     "nova-cesta-ipca-2027-plano-de-saude-maior-peso": corpo_cesta_ipca,
