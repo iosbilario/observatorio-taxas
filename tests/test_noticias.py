@@ -26,6 +26,7 @@ SLUG_IGP10 = "igp-10-dezembro-2026-atacado-alivia-consumo-nao"
 SLUG_CESTA = "nova-cesta-ipca-2027-plano-de-saude-maior-peso"
 SLUG_PTAX = "ptax-dezembro-2026-dolar-do-contrato"
 SLUG_ESCALA = "escala-5x2-42-horas-valor-da-hora"
+SLUG_IPCS = "ipc-s-dezembro-2026-conta-de-luz"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -43,6 +44,7 @@ class Noticias(unittest.TestCase):
         cls.cesta = cls.saida[f"noticias/{SLUG_CESTA}/index.html"]
         cls.ptax = cls.saida[f"noticias/{SLUG_PTAX}/index.html"]
         cls.escala = cls.saida[f"noticias/{SLUG_ESCALA}/index.html"]
+        cls.ipcs = cls.saida[f"noticias/{SLUG_IPCS}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -54,6 +56,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_CESTA}/index.html",
             f"noticias/{SLUG_PTAX}/index.html",
             f"noticias/{SLUG_ESCALA}/index.html",
+            f"noticias/{SLUG_IPCS}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -121,20 +124,22 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 7)
+        self.assertEqual(len(itens), 8)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[5].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[6].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[6].findtext("link"), URL)
+        self.assertEqual(itens[7].findtext("link"), URL)
         self.assertIn("16 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
@@ -323,6 +328,65 @@ class Noticias(unittest.TestCase):
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
 
+
+    def test_ipc_s_com_foto_embed_e_conta_da_luz(self):
+        for trecho in (
+            "Situação em 16 de dezembro de 2026",
+            "Não é o fechamento de",
+            "23 de dezembro, com coleta até 22 de dezembro",
+            "0,76 por cento",
+            "0,66 por cento na primeira",
+            "4,85 por cento",
+            "4,74 por cento na leitura anterior",
+            "16 de novembro a 15 de dezembro",
+            "16 de outubro a 15 de novembro",
+            "não\nmede a inflação de sete dias",
+            "Cinco dos oito grupos",
+            "De 0,47 para 1,12 por cento",
+            "2,25\npara 1,94 por cento",
+            "maior taxa entre os oito grupos",
+            "De 3,23 para 5,54 por cento",
+            "42,48 para 30,65 por cento",
+            "3,75 para 6,30 por cento",
+            "19,82 para 19,29 por cento",
+            "5,36 para 9,72 por cento",
+            "211,08 reais",
+            "316,62 reais",
+            "527,70 reais",
+            "não coleta o IPC-S",
+            "0,36 por cento no mês e acumula 4,82 por cento em",
+            "1 a 33 salários mínimos em sete capitais",
+            "3,95 para 3,99 por cento",
+            "0,219 ponto percentual",
+            "0,221 ponto",
+            "não é recomendação financeira",
+            "Fontes consultadas",
+            "boletim\nnº 1153",
+            "Pok Rie, via Pexels",
+            "licença do Pexels",
+        ):
+            self.assertIn(trecho, self.ipcs)
+        self.assertIn("../../embed.html?s=433&amp;de=2023-01", self.ipcs)
+        self.assertIn("frame-src 'self'", self.ipcs)
+        self.assertIn('src="foto-energia.jpg"', self.ipcs)
+        self.assertTrue((DOCS / "noticias" / SLUG_IPCS / "foto-energia.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/foto-energia.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ipcs)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.ipcs)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.ipcs)
+        self.assertIn(f'"image": ["{foto_url}"]', self.ipcs)
+        for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
+                     "../nova-cesta-ipca-2027-plano-de-saude-maior-peso/",
+                     "../igp-10-dezembro-2026-atacado-alivia-consumo-nao/",
+                     "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/",
+                     "../../guias/reajuste-de-aluguel/"):
+            self.assertIn(f'href="{href}"', self.ipcs)
+            alvo = (DOCS / "noticias" / SLUG_IPCS / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ipcs)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
     def test_compartilhar_em_todas_as_noticias(self):
         for artigo in build_noticias.ARTIGOS:
