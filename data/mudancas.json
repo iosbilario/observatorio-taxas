@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "63d7fb367fded85ac36840fc9d1341c0fc976a3f",
+      "commit": null,
+      "gerado_em": "2026-12-17T00:17:40-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "17/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "04514b0c5623cb8a856c2c2cf8c761b97563eea8",
       "commit": "975280751ee03480b923eb5d5ce291a653c2203f",
       "gerado_em": "2026-12-16T19:17:48-03:00",
@@ -1181,36 +1196,6 @@
         }
       ],
       "revisoes": [
-        {
-          "antes": "0.1705",
-          "codigo": 226,
-          "data": "01/12/2026",
-          "depois": "0.1687",
-          "nome": "TR - Taxa Referencial (%)"
-        }
-      ],
-      "series_novas": []
-    },
-    {
-      "base": "9f1a65bede0c612c6fc5ee94d9aef7465757a376",
-      "commit": "5041ae146e228b68f4d54096aae5cfd1d7eddb22",
-      "gerado_em": "2026-12-05T02:09:16-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "04/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.15",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.20",
-          "nome": "Selic - acumulada no mês (%)"
-        },
         {
           "antes": "0.1705",
           "codigo": 226,
