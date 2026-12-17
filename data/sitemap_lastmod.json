@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "1b993e7156131e94",
+  "hash": "bf488fae69984d46",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -208,7 +208,7 @@
   "lastmod": "2026-12-11"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "e48c341b0b4c5c36",
+  "hash": "0e68635b8b8047aa",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -256,7 +256,7 @@
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/comparador/": {
-  "hash": "984cc4fc5afde545",
+  "hash": "9935acf4d7e67a94",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/correcao/": {
@@ -264,7 +264,7 @@
   "lastmod": "2026-12-12"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "973765370c868130",
+  "hash": "1a6367ce6ca714d5",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -272,7 +272,7 @@
   "lastmod": "2026-12-14"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "b0bac00c49b4c836",
+  "hash": "3fcd553deb064782",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -364,12 +364,12 @@
   "lastmod": "2026-12-15"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/selic-acumulada-no-mes/": {
-  "hash": "70ddcc8514b036fa",
-  "lastmod": "2026-12-16"
+  "hash": "40df1666037bcd8a",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/selic-efetiva/": {
-  "hash": "a55ce084a0c31c6c",
-  "lastmod": "2026-12-16"
+  "hash": "5bead701113a3125",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/taxa-legal/": {
   "hash": "189927b126121d78",
@@ -432,7 +432,7 @@
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "71e0d81ba126fef3",
+  "hash": "34511638467b4e3a",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -1168,12 +1168,12 @@
   "lastmod": "2026-12-15"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/": {
-  "hash": "92e3500108efb590",
-  "lastmod": "2026-12-16"
+  "hash": "929c311eb20e6fc4",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/": {
-  "hash": "1fd9808bb922bd03",
-  "lastmod": "2026-12-16"
+  "hash": "51f0fefe8b8f1f5d",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/indicadores/setembro-2015/": {
   "hash": "ecf725ce966866fd",
@@ -1244,7 +1244,7 @@
   "lastmod": "2026-12-14"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "e78733eccfc1711e",
+  "hash": "1a269585dbc4596f",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
@@ -1292,8 +1292,8 @@
   "lastmod": "2026-12-13"
  },
  "https://observatoriodetaxas.tec.br/qual-a-selic-hoje/": {
-  "hash": "39c32388aac86089",
-  "lastmod": "2026-12-16"
+  "hash": "7d8f704ea0bfb472",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/qual-foi-o-ipca-em-2015/": {
   "hash": "b1611dcf6fcb3684",
@@ -1460,7 +1460,7 @@
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/quanto-rende-o-tesouro-selic/": {
-  "hash": "8117a394b9dc50a7",
+  "hash": "cb295384493130d1",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/quanto-vale-o-dolar-hoje/": {
