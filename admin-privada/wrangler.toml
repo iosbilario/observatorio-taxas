@@ -48,6 +48,7 @@ GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # CLOUDFLARE_ANALYTICS_TOKEN como secret, com permissão só de leitura
 # Zone Analytics Read na zona observatoriodetaxas.tec.br. Sem eles o
 # card da borda aparece como ainda não ligado, sem quebrar a admin.
+CLOUDFLARE_ZONE_ID = "8a14f4952a62b5a79fc03cb9280a212e"
 
 [observability]
 enabled = true
