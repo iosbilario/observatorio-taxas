@@ -228,7 +228,7 @@ class Painel(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "node não encontrado")
     def test_script_monta_o_painel_com_stats_antigo_e_novo(self):
-        js = (DOCS / "admin.js").read_text(encoding="utf-8")
+        js = (DOCS.parent / "admin-privada/public/admin.js").read_text(encoding="utf-8")
         prog = r"""
 const JS = require("fs").readFileSync(process.argv[2], "utf8");
 function nodeFalso(tag) {
@@ -259,7 +259,7 @@ async function roda(stats) {
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
             f.write(prog)
         try:
-            r = subprocess.run(["node", f.name, str(DOCS / "admin.js")], capture_output=True, text=True, timeout=60)
+            r = subprocess.run(["node", f.name, str(DOCS.parent / "admin-privada/public/admin.js")], capture_output=True, text=True, timeout=60)
         finally:
             os.unlink(f.name)
         self.assertEqual(r.returncode, 0, r.stderr)

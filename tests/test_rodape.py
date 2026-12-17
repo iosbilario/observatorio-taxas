@@ -62,7 +62,6 @@ class TestRodape(unittest.TestCase):
             ROOT / "partials" / "rodape-en.html",
             ROOT / "scripts" / "build_en.py",
             ROOT / "data" / "backlinks-conhecidos.json",
-            ROOT / "data" / "backlinks.json",
         )
         for fonte in fontes:
             texto = fonte.read_text(encoding="utf-8")
