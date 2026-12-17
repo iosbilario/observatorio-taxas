@@ -551,26 +551,89 @@ class Noticias(unittest.TestCase):
         self.assertIn("width:112px;height:63px;max-height:63px", css)
         self.assertIn("width:96px;height:54px;max-height:54px", css)
 
-    def test_home_mostra_miniatura_sem_inchar_o_cartao(self):
+    def test_home_destaque_vidro_e_seguintes_com_miniatura(self):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        com_foto = [a for a in recentes if a.get("imagem")]
+        destaque, seguintes = recentes[0], recentes[1:]
+        self.assertTrue(destaque.get("imagem"))
+        self.assertEqual(bloco.count('class="noticia-destaque"'), 1)
+        self.assertIn(
+            f'<a class="noticia-destaque" href="noticias/{destaque["slug"]}/">'
+            f'<img class="noticia-destaque-foto" '
+            f'src="noticias/{destaque["slug"]}/{destaque["imagem"]}"', bloco)
+        self.assertIn(f'alt="{destaque["imagem_alt"]}" loading="lazy" decoding="async"/>',
+                      bloco)
+        self.assertIn('<span class="noticia-destaque-kicker">Notícias</span>', bloco)
+        self.assertIn("<h3>Banco Central projeta IPCA de 5,1% no fim de 2027, "
+                      "acima do teto da meta</h3>", bloco)
+        self.assertIn("13,75% até agosto de 2027", bloco)
+        self.assertIn(f'Foto de {destaque["imagem_credito"]}', bloco)
+        # As seguintes seguem nos cartões atuais, com miniatura discreta.
+        com_foto = [a for a in seguintes if a.get("imagem")]
         self.assertEqual(bloco.count("noticia-com-foto"), len(com_foto))
         self.assertEqual(bloco.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
             self.assertIn(f'src="noticias/{a["slug"]}/{a["imagem"]}"', bloco)
-            self.assertIn('loading="lazy"', bloco)
-        for a in recentes:
-            if not a.get("imagem"):
-                self.assertIn(
-                    f'<a class="guia-card" href="noticias/{a["slug"]}/">', bloco)
         home = (DOCS / "index.html").read_text(encoding="utf-8")
         self.assertIn("a.guia-card.noticia-com-foto{display:grid;"
                       "grid-template-columns:88px minmax(0,1fr)", home)
-        self.assertIn("aspect-ratio:16/9;object-fit:cover", home)
         self.assertIn("width:88px;height:50px;max-height:50px", home)
         self.assertIn("width:96px;height:54px;max-height:54px", home)
+        # Geometria do destaque: foto cobre, vidro com margem e teto de
+        # largura, celular e paisagem com medidas próprias.
+        self.assertIn("a.noticia-destaque{position:relative;display:flex;"
+                      "align-items:flex-end;min-height:26.25rem;overflow:hidden", home)
+        self.assertIn(".noticia-destaque-foto{position:absolute;inset:0", home)
+        self.assertIn("object-fit:cover", home)
+        self.assertIn("width:calc(100% - 2.75rem);max-width:40rem;margin:1.375rem", home)
+        self.assertIn("@media(max-width:560px){a.noticia-destaque{min-height:24rem", home)
+        self.assertIn("width:calc(100% - 1.75rem);margin:.875rem;padding:1.25rem", home)
+        self.assertIn("@media(max-height:500px) and (orientation:landscape)", home)
+        self.assertIn("prefers-reduced-transparency:reduce", home)
+
+    def test_home_destaque_contraste_sobre_foto_clara_e_escura(self):
+        def luminancia(rgb):
+            def canal(c):
+                c /= 255
+                return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+            r, g, b = (canal(c) for c in rgb)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        def contraste(a, b):
+            maior, menor = sorted((luminancia(a), luminancia(b)), reverse=True)
+            return (maior + 0.05) / (menor + 0.05)
+
+        def compor(frente, alfa, fundo):
+            return tuple(frente[i] * alfa + fundo[i] * (1 - alfa) for i in range(3))
+
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn("background:rgba(14,18,16,.78)", home)
+        for foto in ((255, 255, 255), (0, 0, 0)):
+            vidro = compor((14, 18, 16), 0.78, foto)
+            self.assertGreaterEqual(contraste((245, 245, 247), vidro), 4.5)
+            resumo = compor((245, 245, 247), 0.9, vidro)
+            self.assertGreaterEqual(contraste(resumo, vidro), 4.5)
+            self.assertGreaterEqual(contraste((217, 181, 74), vidro), 4.5)
+            credito = compor((245, 245, 247), 0.82, vidro)
+            self.assertGreaterEqual(contraste(credito, vidro), 4.5)
+
+    def test_home_sem_foto_na_mais_recente_volta_ao_formato_atual(self):
+        import render_index
+        originais = build_noticias.ARTIGOS
+        sem_foto = dict(originais[0])
+        for campo in ("imagem", "imagem_alt", "imagem_credito",
+                      "imagem_largura", "imagem_altura"):
+            sem_foto.pop(campo, None)
+        try:
+            build_noticias.ARTIGOS = [sem_foto] + originais[1:]
+            bloco = render_index.bloco_noticias_home()
+        finally:
+            build_noticias.ARTIGOS = originais
+        self.assertNotIn("noticia-destaque", bloco)
+        self.assertTrue(bloco.startswith('<div class="guias-grade">'))
+        self.assertIn(
+            f'<a class="guia-card" href="noticias/{sem_foto["slug"]}/">', bloco)
 
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")

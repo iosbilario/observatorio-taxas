@@ -623,20 +623,53 @@ def rebuild_sitemap() -> int:
     return len(unicas)
 
 
-def bloco_noticias_home() -> str:
-    """Últimas notícias na home, acima do catálogo de indicadores."""
-    import build_noticias
-    cards = []
-    for a in build_noticias.ARTIGOS[:3]:
-        texto = f'<span class="rot">Notícias</span><h3>{a["h1"]}</h3><p>{a["resumo"]}</p>'
-        foto = build_noticias.miniatura(a, f'noticias/{a["slug"]}/')
-        if foto:
-            cards.append(
-                f'<a class="guia-card noticia-com-foto" href="noticias/{a["slug"]}/">{foto}'
+def _cartao_noticia_home(a: dict) -> str:
+    texto = f'<span class="rot">Notícias</span><h3>{a["h1"]}</h3><p>{a["resumo"]}</p>'
+    foto = build_noticias_miniatura(a)
+    if foto:
+        return (f'<a class="guia-card noticia-com-foto" href="noticias/{a["slug"]}/">{foto}'
                 f'<span class="noticia-texto">{texto}</span></a>')
-        else:
-            cards.append(f'<a class="guia-card" href="noticias/{a["slug"]}/">{texto}</a>')
-    return '<div class="guias-grade">' + "".join(cards) + "</div>"
+    return f'<a class="guia-card" href="noticias/{a["slug"]}/">{texto}</a>'
+
+
+def build_noticias_miniatura(a: dict) -> str:
+    import build_noticias
+    return build_noticias.miniatura(a, f'noticias/{a["slug"]}/')
+
+
+def bloco_noticias_home() -> str:
+    """Últimas notícias na home, acima do catálogo de indicadores.
+
+    A mais recente com foto vira o destaque aprovado por Leandro em
+    17/12/2026: cartão de vidro sobre a foto, com kicker, título e resumo.
+    As seguintes seguem nos cartões atuais, com miniatura discreta. Se a
+    mais recente não tiver foto, o bloco inteiro volta ao formato atual.
+    """
+    import build_noticias
+    recentes = build_noticias.ARTIGOS[:3]
+    if not recentes or not recentes[0].get("imagem"):
+        cards = [_cartao_noticia_home(a) for a in recentes]
+        return '<div class="guias-grade">' + "".join(cards) + "</div>"
+
+    a = recentes[0]
+    # No destaque o percentual vai em símbolo, como na chamada aprovada.
+    titulo = re.sub(r"(\d+(?:,\d+)?) por cento", r"\1%", a["h1"])
+    resumo = re.sub(r"(\d+(?:,\d+)?) por cento", r"\1%", a["resumo"])
+    credito = a.get("imagem_credito", "")
+    credito_html = (f'<span class="noticia-destaque-credito">Foto de {esc(credito)}</span>'
+                    if credito else "")
+    destaque = (
+        f'<a class="noticia-destaque" href="noticias/{a["slug"]}/">'
+        f'<img class="noticia-destaque-foto" src="noticias/{a["slug"]}/{a["imagem"]}" '
+        f'width="{a["imagem_largura"]}" height="{a["imagem_altura"]}" '
+        f'alt="{esc(a["imagem_alt"])}" loading="lazy" decoding="async"/>'
+        '<span class="noticia-destaque-vidro">'
+        '<span class="noticia-destaque-kicker">Notícias</span>'
+        f'<h3>{esc(titulo)}</h3><p>{esc(resumo)}</p>{credito_html}'
+        '</span></a>')
+    cards = [_cartao_noticia_home(x) for x in recentes[1:]]
+    return ('<div class="noticias-home">' + destaque +
+            '<div class="guias-grade">' + "".join(cards) + "</div></div>")
 
 
 def main() -> None:
