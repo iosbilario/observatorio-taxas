@@ -196,7 +196,7 @@ class TestReleasePreparada(unittest.TestCase):
                   "organic-discovery/RELEASE-v1.6.0.md", "organic-discovery/RELEASE-v1.7.0.md",
                   "organic-discovery/RELEASE-v1.8.0.md", "organic-discovery/RELEASE-v1.9.0.md",
                   "organic-discovery/RELEASE-v1.10.0.md", "organic-discovery/RELEASE-v1.11.0.md",
-                  "docs/demonstrativo.js", "docs/evolucao.js", "docs/nav.js", "docs/admin.js",
+                  "docs/demonstrativo.js", "docs/evolucao.js", "docs/nav.js", "admin-privada/public/admin.js",
                   "scripts/csp_hashes.py", "tests/test_csp.py", "tests/test_nav_responsivo.py",
                   "docs/historico.js", "scripts/build_calendario.py", "scripts/build_historico.py",
                   "scripts/build_evolucao.py", "scripts/build_mudancas.py", "scripts/build_divulgacoes.py",

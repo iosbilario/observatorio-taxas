@@ -103,11 +103,14 @@ class TestAnalises(unittest.TestCase):
         self.assertEqual(acessos["instagram.com"], 10)
         self.assertEqual(acessos["github.com"], 7)
 
-    def test_admin_privada_usa_mesmo_js(self):
-        # A cópia na admin privada não pode ficar para trás da pública
-        # enquanto as duas existirem.
-        self.assertEqual((ROOT / "docs/admin.js").read_bytes(),
-                         (ROOT / "admin-privada/public/admin.js").read_bytes())
+    def test_sem_json_publico_da_admin(self):
+        for caminho in ("docs/admin.js", "docs/data/stats.json",
+                        "docs/data/backlinks.json", "data/stats.json",
+                        "data/backlinks.json"):
+            self.assertFalse((ROOT / caminho).exists(), caminho)
+        # O /admin/ antigo só redireciona para a admin privada.
+        html = (ROOT / "docs/admin/index.html").read_text(encoding="utf-8")
+        self.assertIn("https://admin.observatoriodetaxas.tec.br/", html)
 
 
 if __name__ == "__main__":

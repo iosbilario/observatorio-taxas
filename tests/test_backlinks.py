@@ -180,20 +180,18 @@ class Coletor(unittest.TestCase):
 
 
 class Painel(unittest.TestCase):
-    def test_secao_na_admin_e_snapshot_commitado(self):
-        js = (DOCS / "admin.js").read_text(encoding="utf-8")
+    def test_secao_na_admin_privada_sem_snapshot_publico(self):
+        js = (ROOT / "admin-privada/public/admin.js").read_text(encoding="utf-8")
         self.assertIn("Quem cita o Observatório", js)
-        self.assertIn("../data/backlinks.json", js)
+        self.assertFalse((ROOT / "data/backlinks.json").exists())
+        self.assertFalse((DOCS / "data/backlinks.json").exists())
+        self.assertFalse((DOCS / "admin.js").exists())
         self.assertIn("nenhuma fonte gratuita enxerga todos os backlinks", js)
         html = (DOCS / "admin" / "index.html").read_text(encoding="utf-8")
         self.assertIn("https://admin.observatoriodetaxas.tec.br/", html)
         self.assertNotIn("backlinks.json", html)
         self.assertIn('<meta name="robots" content="noindex, nofollow"/>', html)
         self.assertNotIn("/admin/", (DOCS / "sitemap.xml").read_text(encoding="utf-8"))
-        dados = json.loads((ROOT / "data" / "backlinks.json").read_text(encoding="utf-8"))
-        espelho = json.loads((DOCS / "data" / "backlinks.json").read_text(encoding="utf-8"))
-        self.assertEqual(dados, espelho)
-        self.assertGreaterEqual(dados["totais"]["dominios"], 1)
         conhecidos = json.loads((ROOT / "data" / "backlinks-conhecidos.json")
                                 .read_text(encoding="utf-8"))
         self.assertTrue(conhecidos["links"])
