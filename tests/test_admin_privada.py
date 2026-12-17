@@ -1,0 +1,112 @@
+"""Admin privada (caminho B): modo privado dos coletores e análises.
+
+    python -m unittest tests.test_admin_privada -v
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import admin_privado  # noqa: E402
+import fetch_backlinks as FB  # noqa: E402
+import fetch_stats as FS  # noqa: E402
+
+CRED = {"ADMIN_MODO_PRIVADO": "1", "CLOUDFLARE_ACCOUNT_ID": "conta",
+        "CLOUDFLARE_KV_NAMESPACE_ID": "ns", "CLOUDFLARE_API_TOKEN": "token-teste"}
+
+
+class Resposta:
+    status_code = 200
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"ok": True}
+
+
+class TestModoPrivado(unittest.TestCase):
+    def test_sem_modo_nao_e_privado(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(admin_privado.modo_privado())
+
+    def test_grava_no_kv_com_credenciais(self):
+        with mock.patch.dict(os.environ, CRED), \
+                mock.patch("admin_privado.requests.put",
+                           return_value=Resposta()) as put:
+            self.assertTrue(admin_privado.gravar("stats", {"a": 1}))
+        url = put.call_args[0][0]
+        self.assertIn("/accounts/conta/storage/kv/namespaces/ns/values/stats", url)
+        self.assertNotIn("token-teste", url)
+
+    def test_sem_credencial_falha_segura(self):
+        with mock.patch.dict(os.environ, {"ADMIN_MODO_PRIVADO": "1"}, clear=True), \
+                mock.patch("admin_privado.requests.put") as put:
+            self.assertFalse(admin_privado.gravar("stats", {"a": 1}))
+            put.assert_not_called()
+
+    def test_backlinks_modo_privado_nao_grava_publico(self):
+        with mock.patch.dict(os.environ, CRED), \
+                mock.patch.object(FB.admin_privado, "gravar", return_value=True) as g, \
+                mock.patch.object(FB, "write_json") as w:
+            FB.grava({"links": []})
+        g.assert_called_once_with("backlinks", {"links": []})
+        w.assert_not_called()
+
+
+class TestAnalises(unittest.TestCase):
+    def test_origens_de_rede_somam(self):
+        casos = {"facebook.com": "Facebook", "Facebook": "Facebook",
+                 "l.facebook.com": "Facebook", "instagram.com": "Instagram",
+                 "Instagram": "Instagram", "linkedin.com": "LinkedIn",
+                 "LinkedIn": "LinkedIn", "github.com": "GitHub"}
+        for nome, esperado in casos.items():
+            self.assertEqual(FS.nome_origem(nome), esperado, nome)
+        soma = FS.soma_origens([{"nome": "facebook.com", "acessos": 13},
+                                {"nome": "Facebook", "acessos": 10}])
+        self.assertEqual(soma, [{"nome": "Facebook", "acessos": 23}])
+
+    def test_campanha_por_rede(self):
+        itens = [
+            {"name": "noticias-rpm", "source": "linkedin.com",
+             "medium": "social", "count": 5},
+            {"name": "noticias-rpm", "source": "LinkedIn",
+             "medium": "social", "count": 2},
+            {"name": "noticias-rpm", "source": "facebook.com",
+             "medium": "social", "count": 3},
+            {"name": "bio", "count": 4},
+        ]
+        self.assertEqual(FS.campanhas_detalhe(itens), [
+            {"campanha": "noticias-rpm", "origem": "LinkedIn",
+             "meio": "social", "acessos": 7},
+            {"campanha": "bio", "origem": "", "meio": "", "acessos": 4},
+            {"campanha": "noticias-rpm", "origem": "Facebook",
+             "meio": "social", "acessos": 3},
+        ])
+
+    def test_citacao_casa_com_origem_da_rede(self):
+        stats = {"origens_30d": {"externas": [
+            {"nome": "Facebook", "acessos": 23},
+            {"nome": "instagram.com", "acessos": 10},
+            {"nome": "GitHub", "acessos": 7},
+        ]}}
+        acessos = FB.acessos_por_dominio(stats)
+        self.assertEqual(acessos["facebook.com"], 23)
+        self.assertEqual(acessos["instagram.com"], 10)
+        self.assertEqual(acessos["github.com"], 7)
+
+    def test_admin_privada_usa_mesmo_js(self):
+        # A cópia na admin privada não pode ficar para trás da pública
+        # enquanto as duas existirem.
+        self.assertEqual((ROOT / "docs/admin.js").read_bytes(),
+                         (ROOT / "admin-privada/public/admin.js").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

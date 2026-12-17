@@ -44,6 +44,8 @@ from pathlib import Path
 import requests
 import yaml
 
+import admin_privado
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.yml"
 DATA_DIR = ROOT / "data"
@@ -217,7 +219,14 @@ def tipo_origem(nome: str) -> str:
 # Mesma origem com grafias diferentes (www., caminho, maiúsculas) vira uma só
 # linha. Os nomes que o GoatCounter já agrupa ("Google", "Yahoo") ficam como estão.
 ALIAS_ORIGEM = {"bing.com": "Bing", "google.com": "Google", "chatgpt.com": "chatgpt.com",
-                "duckduckgo.com": "DuckDuckGo", "yahoo.com": "Yahoo", "search.yahoo.com": "Yahoo"}
+                "duckduckgo.com": "DuckDuckGo", "yahoo.com": "Yahoo", "search.yahoo.com": "Yahoo",
+                # Mesma rede, grafias diferentes: domínio e nome agrupado somam.
+                "facebook.com": "Facebook", "m.facebook.com": "Facebook",
+                "l.facebook.com": "Facebook", "lm.facebook.com": "Facebook",
+                "instagram.com": "Instagram", "linkedin.com": "LinkedIn",
+                "lnkd.in": "LinkedIn", "x.com": "X", "twitter.com": "X",
+                "t.co": "X", "youtube.com": "YouTube", "youtu.be": "YouTube",
+                "github.com": "GitHub"}
 
 
 def nome_origem(nome: str) -> str:
@@ -233,7 +242,9 @@ def nome_origem(nome: str) -> str:
     if h.startswith("www."):
         h = h[4:]
     if "." not in h:            # nome agrupado pelo GoatCounter (Google, Yahoo...)
-        return ALIAS_ORIGEM.get(h, n)
+        return ALIAS_ORIGEM.get(h, {"facebook": "Facebook", "instagram": "Instagram",
+                                    "linkedin": "LinkedIn", "twitter": "X",
+                                    "youtube": "YouTube", "github": "GitHub"}.get(h, n))
     return ALIAS_ORIGEM.get(h, h)
 
 
@@ -244,6 +255,28 @@ def soma_origens(itens: list[dict]) -> list[dict]:
         k = nome_origem(i["nome"])
         soma[k] = soma.get(k, 0) + i["acessos"]
     return [{"nome": k, "acessos": v} for k, v in sorted(soma.items(), key=lambda x: (-x[1], x[0]))]
+
+
+def campanhas_detalhe(itens: list[dict]) -> list[dict]:
+    """Campanha por rede: combinação campanha + origem + meio, somada.
+
+    A API de campaigns pode devolver só name/count; quando devolver também
+    origem/meio (source/medium ou utm_source/utm_medium), a combinação fica
+    guardada para a admin comparar LinkedIn, Facebook e Instagram por
+    notícia. Sem esses campos, origem e meio vão vazios, sem inventar rede.
+    """
+    soma: dict[tuple[str, str, str], int] = {}
+    for i in itens or []:
+        campanha = str(i.get("name") or i.get("campaign") or "").strip() or "Desconhecido"
+        origem = str(i.get("source") or i.get("utm_source") or i.get("ref") or "").strip()
+        meio = str(i.get("medium") or i.get("utm_medium") or "").strip()
+        if origem:
+            origem = nome_origem(origem) or origem
+        k = (campanha, origem, meio)
+        soma[k] = soma.get(k, 0) + int(i.get("count") or 0)
+    ordenado = sorted(soma.items(), key=lambda x: (-x[1], x[0]))
+    return [{"campanha": c, "origem": o, "meio": m, "acessos": v}
+            for (c, o, m), v in ordenado[:30]]
 
 
 def resume_origens(itens: list[dict], completo: bool, visitantes: int) -> dict:
@@ -492,7 +525,10 @@ def stats_recente(agora: datetime) -> bool:
     stats.json com a hora nova e viraria um commit, mesmo sem série nova.
     """
     try:
-        anterior = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
+        if admin_privado.modo_privado():
+            anterior = admin_privado.ler("stats") or {}
+        else:
+            anterior = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
         gerado = datetime.fromisoformat(str(anterior.get("gerado_em", "")))
     except (OSError, ValueError):
         return False
@@ -538,7 +574,11 @@ def main() -> None:
     _, vis_30d_ant, _ = gc.total(ini_60d, ini_30d)
     hits_tudo = gc.hits(ini_tudo, fim)
     hits_30d = gc.hits(ini_30d, fim)
-    detalhes = {chave: gc.detalhe(pagina, ini_30d, fim) for chave, pagina in DETALHES.items() if chave != "origens"}
+    detalhes = {chave: gc.detalhe(pagina, ini_30d, fim) for chave, pagina in DETALHES.items()
+                if chave not in ("origens", "campanhas")}
+    camp_cru, _camp_completo = gc.detalhe_cru("campaigns", ini_30d, fim, LIMITE_DETALHE)
+    detalhes["campanhas"] = soma_detalhe("campaigns", camp_cru) if camp_cru is not None else None
+    camp_detalhe = campanhas_detalhe(camp_cru) if camp_cru is not None else None
     refs, refs_completo = gc.detalhe_cru("toprefs", ini_30d, fim, LIMITE_ORIGENS)
     refs = refs or []
     origens = [{"nome": (s.get("name") or "").strip(), "acessos": int(s.get("count") or 0)} for s in refs]
@@ -587,6 +627,7 @@ def main() -> None:
         "ultima_hora": ultima_hora,
         "media_por_hora_do_dia": media_hora,
         "detalhes_30d": detalhes,
+        "campanhas_detalhe_30d": camp_detalhe,
         "origens_30d": resume_origens(origens, bool(refs_completo), vis_30d) if refs_completo is not None else None,
         "funis": {
             "desde": ini_funil_dt.astimezone(BRT).strftime("%Y-%m-%d"),
@@ -600,7 +641,10 @@ def main() -> None:
     # fica o valor da coleta anterior, e o JSON diz quais foram reaproveitados.
     anterior = {}
     try:
-        anterior = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
+        if admin_privado.modo_privado():
+            anterior = admin_privado.ler("stats") or {}
+        else:
+            anterior = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001 — sem arquivo anterior, nada a reaproveitar
         pass
     reaproveitados = []
@@ -609,7 +653,7 @@ def main() -> None:
             antigo = (anterior.get("detalhes_30d") or {}).get(k)
             stats["detalhes_30d"][k] = antigo if antigo is not None else []
             reaproveitados.append(k)
-    for k in ("origens_30d", "funis"):
+    for k in ("origens_30d", "funis", "campanhas_detalhe_30d"):
         if stats[k] is None:
             stats[k] = anterior.get(k)
             reaproveitados.append(k)
@@ -617,8 +661,11 @@ def main() -> None:
     if reaproveitados:
         print(f"[aviso] blocos mantidos da coleta anterior: {', '.join(reaproveitados)}", file=sys.stderr)
 
-    write_json(DATA_DIR / "stats.json", stats)
-    write_json(DOCS_DATA_DIR / "stats.json", stats)
+    if admin_privado.modo_privado():
+        admin_privado.gravar("stats", stats)
+    else:
+        write_json(DATA_DIR / "stats.json", stats)
+        write_json(DOCS_DATA_DIR / "stats.json", stats)
     print(f"stats.json gravado: {pv_tudo} acessos all-time, {vis_tudo} visitantes, "
           f"{len(top)} páginas no Top, série de {len(serie_diaria)} dia(s).")
 
