@@ -1,8 +1,23 @@
 {
   "coleta_bing_truncada": false,
-  "gerado_em": "2026-12-15T05:47:26-03:00",
-  "gerado_em_fmt": "15/12/2026 às 05:47",
+  "gerado_em": "2026-12-16T21:46:05-03:00",
+  "gerado_em_fmt": "16/12/2026 às 21:46",
   "links": [
+    {
+      "acessos_30d": 0,
+      "ancora": "",
+      "ativo": true,
+      "destino": "https://observatoriodetaxas.tec.br/",
+      "dominio": "instagram.com",
+      "fonte": "registro conhecido",
+      "fontes": [
+        "registro conhecido"
+      ],
+      "origem": "https://www.instagram.com/observatorio.de.taxas/",
+      "primeira_vez_visto": "2026-12-16",
+      "tipo": "perfil no Instagram, link da bio",
+      "ultima_vez_visto": "2026-12-16"
+    },
     {
       "acessos_30d": 0,
       "ancora": "Observatório de Taxas",
@@ -106,21 +121,6 @@
       "origem": "https://www.linkedin.com/company/observatorio-de-taxas/",
       "primeira_vez_visto": "2026-12-12",
       "tipo": "página no LinkedIn",
-      "ultima_vez_visto": "2026-12-12"
-    },
-    {
-      "acessos_30d": 0,
-      "ancora": "",
-      "ativo": true,
-      "destino": "https://observatoriodetaxas.tec.br/",
-      "dominio": "instagram.com",
-      "fonte": "registro conhecido",
-      "fontes": [
-        "registro conhecido"
-      ],
-      "origem": "https://www.instagram.com/observatoriodetaxas/",
-      "primeira_vez_visto": "2026-12-12",
-      "tipo": "perfil no Instagram, link da bio",
       "ultima_vez_visto": "2026-12-12"
     },
     {

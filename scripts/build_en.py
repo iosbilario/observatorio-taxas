@@ -451,7 +451,7 @@ Collection attempted every hour; each change becomes an auditable Git commit.</p
         "name": "Observatório de Taxas", "inLanguage": "en",
         "description": "Official Brazilian economic indicators with source and history since 2015.",
         "publisher": {"@type": "Organization", "name": "LBP Tecnologia",
-                      "sameAs": ["https://www.instagram.com/observatoriodetaxas/",
+                      "sameAs": ["https://www.instagram.com/observatorio.de.taxas/",
                                  "https://www.linkedin.com/company/observatorio-de-taxas/",
                                  "https://www.facebook.com/profile.php?id=61597567529227",
                                  "https://github.com/iosbilario/observatorio-taxas"]},
