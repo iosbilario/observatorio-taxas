@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "2365d43034f8e6ac",
+  "hash": "8d8ff83f6d0e5524",
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1248,8 +1248,8 @@
   "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "fc106b47cba93313",
-  "lastmod": "2026-12-16"
+  "hash": "46104f598542779c",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/noticias/escala-5x2-42-horas-valor-da-hora/": {
   "hash": "41b66c84fcb210aa",
@@ -1278,6 +1278,10 @@
  "https://observatoriodetaxas.tec.br/noticias/ptax-dezembro-2026-dolar-do-contrato/": {
   "hash": "ae8db8fcf2bd07bb",
   "lastmod": "2026-12-16"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/rpm-dezembro-2026-ipca-acima-do-teto-em-2027/": {
+  "hash": "d0ab38c9f27ac6ed",
+  "lastmod": "2026-12-17"
  },
  "https://observatoriodetaxas.tec.br/noticias/salario-minimo-2027-1743-reais/": {
   "hash": "6a634f3895116bd4",

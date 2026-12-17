@@ -84,6 +84,22 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
+        "titulo": "RPM vê IPCA de 5,1% no fim de 2027, acima do teto da meta",
+        "h1": "Banco Central projeta IPCA de 5,1 por cento no fim de 2027, acima do teto da meta",
+        "desc": ("O Relatório de Política Monetária de dezembro elevou a projeção do IPCA do fim de 2027 "
+                 "de 3,9 para 5,1 por cento e cortou o PIB de 2027 de 1,4 para 0,7 por cento. Veja a conta "
+                 "para contratos e o gráfico do IPCA de 12 meses."),
+        "resumo": ("A Selic do cenário fica em 13,75 por cento até agosto de 2027. Mesmo assim, a inflação "
+                   "projetada só volta ao intervalo da meta no primeiro trimestre de 2028."),
+        "publicado": date(2026, 12, 17),
+        "revisado": date(2026, 12, 17),
+        "imagem": "foto-brasilia.jpg",
+        "imagem_alt": "Congresso Nacional em Brasília sob céu azul com nuvens",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "ipc-s-dezembro-2026-conta-de-luz",
         "titulo": "IPC-S sobe 0,76% e conta de luz puxa a inflação semanal",
         "h1": "Conta de luz puxa o IPC-S, que sobe 0,76 por cento na segunda quadrissemana de dezembro",
@@ -1136,7 +1152,206 @@ situação datada e a data de revisão, no mesmo endereço.</p>
 """
 
 
+def corpo_rpm_dezembro() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 17 de dezembro de 2026.</b> O Banco Central divulgou o Relatório de Política Monetária
+de dezembro de 2026, com corte de informações da reunião do Copom de 8 e 9 de dezembro. O IPCA cheio de
+novembro ficou fora desse corte, e o relatório trabalhou com o IPCA-15 de novembro, de 4,64 por cento em
+12 meses. Projeção não é resultado. Quando o próximo relatório sair, este mesmo texto será atualizado no
+mesmo endereço, com a situação datada e a data de revisão novas.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-brasilia.jpg" width="1200" height="675" fetchpriority="high"
+alt="Congresso Nacional em Brasília sob céu azul com nuvens"/>
+<figcaption>Congresso Nacional em Brasília, em foto ilustrativa. Não é a sede do Banco Central. Foto de
+<a href="https://www.pexels.com/photo/30179016/">João Pavese, via Pexels</a>,
+sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>, que permite uso gratuito com crédito.</figcaption>
+</figure>
+
+<p class="resposta">O Banco Central piorou bastante o retrato de 2027. No cenário de referência do
+Relatório de Política Monetária de dezembro, o IPCA de 12 meses termina 2027 em 5,1 por cento, bem acima
+dos 3,9 por cento projetados em setembro e acima do teto de 4,5 por cento da meta. A revisão foi de
+1,2 ponto percentual em um trimestre. Ao mesmo tempo, a projeção de crescimento do PIB de 2027 caiu pela
+metade, de 1,4 para 0,7 por cento. É inflação mais alta com economia crescendo menos, e com juro alto por
+mais tempo no caminho.</p>
+
+<p>Vale separar três coisas que costumam virar uma só na leitura rápida. O número medido é o IPCA que já
+saiu. Na nossa coleta, o IPCA de novembro subiu 0,36 por cento no mês e acumula 4,82 por cento em
+12 meses, depois de 4,22 por cento em agosto, 4,58 por cento em setembro e 4,63 por cento em outubro. São
+três meses seguidos acima do teto de 4,5 por cento. O número projetado pelo Banco Central é o 5,1 por
+cento do fim de 2027. E o número do mercado, na mediana do Focus incorporada ao relatório, é IPCA de
+5,18 por cento em 2026 e de 5,32 por cento em 2027. Medido, projeção do Banco Central e projeção do
+mercado são réguas diferentes, com datas diferentes.</p>
+
+<h2>A trajetória da inflação no cenário do Banco Central</h2>
+<p>A meta de inflação é de 3 por cento, com intervalo de tolerância de 1,5 a 4,5 por cento. No cenário de
+referência, o IPCA de 12 meses fecha o quarto trimestre de 2026 em 5,5 por cento, acima dos 5,2 por cento
+projetados em setembro. Em 2027, a trajetória trimestral fica em 5,8 por cento no primeiro trimestre,
+5,6 por cento no segundo, 5,7 por cento no terceiro e 5,1 por cento no quarto. Ou seja, o ano inteiro de
+2027 passa acima do teto nesse cenário.</p>
+<p>A volta ao intervalo só aparece no primeiro trimestre de 2028, com 4,1 por cento. No segundo trimestre
+de 2028, que é o horizonte relevante da política monetária neste relatório, a projeção é de 3,6 por
+cento, contra 3,1 por cento no relatório de setembro. Depois vêm 3,4 por cento no quarto trimestre de
+2028 e 3,2 por cento no segundo trimestre de 2029. Esse último número continua acima do centro da meta,
+que é 3 por cento. Então o relatório não mostra retorno ao centro dentro do horizonte publicado. Mostra
+uma descida lenta, ainda acima do centro no fim do caminho.</p>
+<p>Por dentro do índice, a piora também é espalhada. Os preços livres de 2027 foram de 4,1 para 5,2 por
+cento, e os preços administrados de 3,5 para 4,9 por cento. Para 2026, o cenário traz preços livres de
+5,7 por cento e administrados de 4,8 por cento. Não é um item sozinho empurrando a projeção. É o conjunto
+subindo.</p>
+
+<h2>A chance de ficar acima do teto, com a ressalva do próprio Banco Central</h2>
+<p>O relatório também publica a probabilidade de a inflação de 12 meses ficar acima do teto. Para dezembro
+de 2026, ela é de 100 por cento. Para dezembro de 2027, subiu para 67 por cento, contra 33 por cento em
+setembro. Para junho de 2028, é de 26 por cento, e para dezembro de 2028, de 21 por cento.</p>
+<p>Tem uma ressalva importante, feita pelo próprio Banco Central. Essa probabilidade não é a probabilidade
+de descumprimento da meta contínua. O descumprimento exige a inflação fora do intervalo por seis meses
+seguidos. Um mês acima do teto, sozinho, não fecha essa conta. Quem lê os 67 por cento como chance de
+descumprimento está lendo um número que o relatório não publicou.</p>
+
+<h2>Selic parada até agosto de 2027 no cenário, sem virar promessa</h2>
+<p>A Selic usada nas projeções não é uma promessa do Banco Central. Ela é a mediana das expectativas do
+Focus incorporada ao cenário. Nesse caminho, a Selic fica em 13,75 por cento até agosto de 2027 e termina
+2027 em 13,00 por cento. Em setembro, o cenário terminava 2027 em 12,00 por cento e já trazia quedas a
+partir de janeiro de 2027. Agora o começo da queda empurrou para bem mais tarde. O cenário ainda traz
+11,00 por cento no fim de 2028 e 10,50 por cento no fim de 2029.</p>
+<p>Na nossa coleta, a meta Selic está em 13,75 por cento ao ano e a Selic efetiva anualizada em 13,65 por
+cento ao ano. São duas séries vizinhas e diferentes. A primeira é a meta decidida pelo Copom. A segunda é
+a taxa efetiva das operações. O relatório usa a trajetória esperada pelo mercado como premissa, e premissa
+muda quando o mercado muda de ideia ou quando o Copom decide diferente.</p>
+<p>Com esse caminho, o juro real ex-ante no fim do horizonte fica em 6,3 por cento, acima da taxa neutra
+real estimada em 5,00 por cento. Traduzindo sem economês, o juro continua apertando a economia no cenário
+inteiro, porque fica acima do nível que o Banco Central considera neutro. É parte do motivo de o
+crescimento projetado cair tanto.</p>
+
+<h2>O PIB de 2027 caiu pela metade</h2>
+<p>A projeção do PIB de 2026 foi de 1,8 para 1,7 por cento. A de 2027 foi de 1,4 para 0,7 por cento. Por
+setor, em 2027, a agropecuária saiu de 0,5 para 0,0 por cento, a indústria de 1,3 para 0,9 por cento e os
+serviços de 1,5 para 0,8 por cento. Pelo lado da demanda, o consumo das famílias foi de 1,4 para 0,7 por
+cento e a formação bruta de capital fixo, que é o investimento, de 1,5 para 0,5 por cento.</p>
+<p>Segundo o relatório, o corte reflete menor carregamento estatístico, condições financeiras restritivas,
+desempenho pior de agropecuária e extrativa, efeitos do El Niño e a adaptação à redução da jornada com o
+fim da escala 6x1. Esse último ponto conversa direto com a notícia da escala 5x2 que publicamos nesta
+semana. A mudança de jornada entra no relatório como custo de adaptação das empresas, com efeito incerto
+sobre preços. Não é um número fechado. É uma incerteza que o Banco Central colocou na conta.</p>
+<p>O hiato do produto, que mede a folga da economia, estava positivo em 0,4 por cento no terceiro
+trimestre de 2026 e em 0,1 por cento no quarto. Depois fica negativo e chega a menos 0,6 por cento no
+segundo trimestre de 2028. Economia com folga e inflação acima do teto ao mesmo tempo é o retrato que
+explica o juro alto por mais tempo.</p>
+
+<h2>Por que a projeção subiu tanto</h2>
+<p>O relatório atribui a revisão a alguns fatores que empurraram a inflação para cima. Entram a depreciação
+real do câmbio, as expectativas mais altas, o efeito incerto da redução da jornada e uma devolução menor
+dos efeitos do El Niño. Do outro lado, petróleo e commodities mais baratos e a Selic mais alta no cenário
+ajudaram a segurar parte da alta. Sem esses freios, a revisão teria sido maior.</p>
+<p>As premissas mostram o tamanho da mudança de cenário. O câmbio inicial usado nas projeções é de
+5,70 reais por dólar, contra 5,15 reais em setembro. O petróleo Brent fica perto de 99 dólares no quarto
+trimestre de 2026 e cai para perto de 82 dólares no terceiro trimestre de 2027. E o crédito acompanha o
+aperto. O crescimento nominal do saldo de crédito em 2027 foi revisado de 8,8 para 7,1 por cento.</p>
+<p>Os riscos, na avaliação do Banco Central, estão mais elevados que o usual, com assimetria para cima.
+Do lado da alta, entram desancoragem das expectativas, resiliência dos serviços, políticas externa e
+interna com efeito no câmbio e estímulos à demanda. Do lado da baixa, entram desaceleração doméstica
+maior, piora global e do comércio e queda de commodities. Assimetria altista quer dizer que, se a
+projeção errar, o Banco Central vê mais chance de errar para cima do que para baixo.</p>
+
+<h2>A conta aberta para contrato reajustado por IPCA</h2>
+<p>O que um IPCA de 5,1 por cento no fim de 2027 significaria para um contrato reajustado pelo índice? A
+conta abaixo é ilustrativa e usa os 5,1 por cento como premissa explícita. Ela não diz que o reajuste vai
+ser esse, porque contrato reajusta pelo IPCA acumulado no período escrito na cláusula, e esse acumulado
+ainda vai acontecer.</p>
+<ol>
+<li>Aluguel de 2.000 reais. Com 5,1 por cento, sobe 102 reais e vai a 2.102 reais.</li>
+<li>Se o acumulado fosse o teto da meta, 4,5 por cento, o mesmo aluguel iria a 2.090 reais. A diferença
+entre os dois cenários é de 12 reais por mês.</li>
+<li>Se o acumulado fosse o centro da meta, 3 por cento, iria a 2.060 reais. A diferença para o cenário do
+relatório é de 42 reais por mês, ou 504 reais em um ano de aluguel reajustado.</li>
+</ol>
+<p>As premissas importam mais que os centavos. Essa conta supõe reajuste integral pelo índice, sem teto
+contratual, sem negociação e sem desconto. Na prática, muita gente renegocia, e o valor final depende do
+contrato e da conversa. O ponto da conta é outro. A diferença entre inflação no centro da meta e inflação
+acima do teto parece pequena em ponto percentual, mas vira dinheiro todo mês em aluguel, mensalidade e
+contrato de serviço. A nossa <a href="../../reajuste/">calculadora de reajuste</a> faz essa conta com o
+IPCA já medido, que é o que vale para reajuste de verdade.</p>
+<p>Para o crédito, a leitura é parecida. Saldo de crédito crescendo 7,1 por cento em termos nominais, com
+inflação projetada de 5,1 por cento, é crescimento real de cerca de 1,9 por cento. É crédito andando
+devagar em termos reais, com juro real alto no caminho. Para quem guarda dinheiro, o cenário de Selic alta
+por mais tempo mantém o rendimento nominal de aplicações ligadas ao CDI elevado por mais tempo, e a
+poupança continua na regra de 0,5 por cento ao mês mais TR enquanto a Selic estiver acima de 8,5 por
+cento. Isso é descrição do cenário, não recomendação de investimento. Rendimento passado e projeção de
+cenário não garantem rendimento futuro, e a escolha depende de prazo, risco e imposto de cada pessoa.</p>
+
+<h2>O gráfico do próprio site, com o IPCA de 12 meses</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, com a série 13522 do Banco Central, que é o IPCA acumulado em 12 meses calculado
+pelo IBGE, desde 2023. Ele se atualiza sozinho a cada coleta e mostra o número medido, não a projeção. A
+linha do teto de 4,5 por cento é a referência para ler os últimos meses, com agosto em 4,22 por cento,
+setembro em 4,58 por cento, outubro em 4,63 por cento e novembro em 4,82 por cento.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13522&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA acumulado em 12 meses, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA acumulado em 12 meses, em por cento, série 13522 do SGS do Banco Central, com o IPCA
+calculado pelo IBGE. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa
+da série fica em <a href="../../indicadores/ipca-12-meses/">Indicador do IPCA de 12 meses</a>.</figcaption>
+</figure>
+<p>Esse gráfico também ajuda a não confundir esta notícia com a do Focus que publicamos nesta semana. A
+notícia do Focus responde o que o mercado espera. Esta responde o que o Banco Central projeta no cenário
+dele, usando a expectativa do mercado como premissa para a Selic. As duas conversam, mas não são a mesma
+pergunta. E a nova cesta do IPCA, que vale a partir de 2027 com o plano de saúde como maior peso, muda a
+composição do índice que vai ser medido nesse caminho. A projeção é sobre um índice cuja cesta também
+está mudando.</p>
+
+<h2>O que observar daqui para a frente</h2>
+<p>Três coisas decidem se esse cenário se confirma. A primeira é o IPCA medido dos próximos meses, porque
+ele entra no acumulado de 12 meses e mexe com a probabilidade de ficar acima do teto. A segunda é o Focus,
+porque a Selic do cenário é a mediana dele, e mediana nova muda a premissa. A terceira é o Copom, porque
+decisão de juro diferente do caminho do mercado muda a projeção inteira no relatório seguinte.</p>
+<p>Para o bolso, a leitura prática é simples. Contrato reajustado por IPCA tende a reajustar acima do teto
+da meta se o cenário se confirmar, crédito continua caro em termos reais e o crescimento projetado de
+2027 é fraco. Nada disso é certeza. É o cenário de referência de dezembro, com riscos mais altos que o
+usual e assimetria para cima, nas palavras do próprio Banco Central.</p>
+<p>Este texto é informativo e não é recomendação de investimento nem previsão nossa de inflação. Os
+números têm data porque projeção muda, e o próximo Relatório de Política Monetária atualiza este mesmo
+texto, no mesmo endereço.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a>
+<a class="pill" href="../../copom/">Copom</a>
+<a class="pill" href="../../focus/">Focus</a>
+<a class="pill" href="../focus-ipca-2026-5-20-por-cento/">Focus projeta IPCA de 5,20 por cento</a>
+<a class="pill" href="../escala-5x2-42-horas-valor-da-hora/">Escala 5x2 e o valor da hora</a>
+<a class="pill" href="../nova-cesta-ipca-2027-plano-de-saude-maior-peso/">Nova cesta do IPCA de 2027</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/reajuste-de-aluguel/">Guia do reajuste de aluguel</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil, Relatório de Política Monetária, volume 2, número 4, dezembro de 2026, com
+corte da reunião do Copom de 8 e 9 de dezembro de 2026. <a href="https://www.bcb.gov.br/content/ri/relatorioinflacao/202612/rpm202612p.pdf">Texto completo em PDF no site do Banco Central</a>.</li>
+<li>Banco Central do Brasil, Relatório de Política Monetária de setembro de 2026, usado para comparar as
+projeções revisadas. <a href="https://bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609p.pdf">Texto completo em PDF no site do Banco Central</a>.</li>
+<li>Banco Central do Brasil, SGS série 433, IPCA variação mensal, série 13522, IPCA acumulado em 12 meses,
+série 432, meta Selic, e série 1178, Selic anualizada, com o IPCA calculado pelo IBGE. Valores consultados
+na coleta do Observatório em 17 de dezembro de 2026.</li>
+<li>Banco Central do Brasil, Boletim Focus, estatística de 11 de dezembro de 2026, na coleta do
+Observatório, com mediana de IPCA de 5,20 por cento para 2026 e de 5,32 por cento para 2027, Selic de
+13,00 por cento no fim de 2027 e PIB de 0,70 por cento em 2027.</li>
+<li>Foto de <a href="https://www.pexels.com/photo/30179016/">João Pavese, via Pexels</a>, sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>
+</ul>
+<p class="mut">Quando o próximo Relatório de Política Monetária sair, este mesmo texto será atualizado com
+as projeções novas, a situação datada e a data de revisão, no mesmo endereço.</p>
+"""
+
+
 CORPOS = {
+    "rpm-dezembro-2026-ipca-acima-do-teto-em-2027": corpo_rpm_dezembro,
     "ipc-s-dezembro-2026-conta-de-luz": corpo_ipc_s_dezembro,
     "escala-5x2-42-horas-valor-da-hora": corpo_escala_5x2,
     "ptax-dezembro-2026-dolar-do-contrato": corpo_ptax_dezembro,
