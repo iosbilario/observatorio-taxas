@@ -115,7 +115,10 @@
     var acessos = {};
     (origens || []).forEach(function (o) { acessos[String(o.nome || "").toLowerCase()] = o.acessos; });
     var links = (b.links || []).slice().sort(function (a, z) {
-      return String(z.ultima_vez_visto).localeCompare(String(a.ultima_vez_visto)) ||
+      // Citação que traz visita primeiro; inativo depois dos ativos.
+      return ((a.ativo === false) - (z.ativo === false)) ||
+             ((z.acessos_30d || 0) - (a.acessos_30d || 0)) ||
+             String(z.ultima_vez_visto).localeCompare(String(a.ultima_vez_visto)) ||
              String(a.dominio).localeCompare(String(z.dominio));
     });
     var regiao = el("div", null, "tabela-rolagem");
@@ -123,7 +126,7 @@
     regiao.setAttribute("aria-label", "Tabela de backlinks, domínios que citam o Observatório");
     regiao.setAttribute("tabindex", "0");
     var tb = el("table", null, "backlinks");
-    tb.appendChild(el("caption", "Citações conhecidas, da vista mais recentemente para a mais antiga. Acessos são os visitantes vindos daquele domínio nos últimos 30 dias, pelo GoatCounter."));
+    tb.appendChild(el("caption", "Citações conhecidas, primeiro as que trouxeram visita nos últimos 30 dias. Acessos são os visitantes vindos daquele domínio nos últimos 30 dias, pelo GoatCounter."));
     var th = el("thead"), tr = el("tr");
     ["Domínio", "Página de origem", "Página de destino", "Texto âncora", "Fonte", "Primeira vez", "Última vez", "Acessos em 30 dias"]
       .forEach(function (x) { var h = el("th", x); h.scope = "col"; tr.appendChild(h); });
@@ -277,6 +280,14 @@
       else semDados(c);
       d2.appendChild(c);
     });
+    var campDet = (s.campanhas_detalhe_30d || []).filter(function (x) { return x.origem; });
+    if (campDet.length) {
+      var cc = card("Campanhas por rede", "Combinação de utm_campaign, utm_source e utm_medium nos últimos 30 dias.");
+      cc.appendChild(listaBarras(campDet.map(function (x) {
+        return { nome: x.campanha + " · " + x.origem + (x.meio ? " · " + x.meio : ""), acessos: x.acessos };
+      }), den30));
+      d2.appendChild(cc);
+    }
     app.appendChild(d2);
 
     // Backlinks: quem cita, com a fonte de cada registro e os acessos do domínio.
@@ -303,8 +314,9 @@
     return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
-  Promise.all([lerJson("../data/stats.json"),
-               lerJson("../data/backlinks.json").catch(function () { return null; })])
+  var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) || { stats: "../data/stats.json", backlinks: "../data/backlinks.json" };
+  Promise.all([lerJson(fontes.stats),
+               lerJson(fontes.backlinks).catch(function () { return null; })])
     .then(function (par) {
       var s = par[0], b = par[1];
       var tem = s && s.totais && ((s.totais.all_time || {}).visitantes || (s.serie_diaria || []).length);

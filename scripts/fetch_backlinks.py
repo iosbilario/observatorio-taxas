@@ -53,6 +53,8 @@ from urllib.parse import urlparse
 
 import requests
 
+import admin_privado
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 DOCS_DATA_DIR = ROOT / "docs" / "data"  # espelho servido pelo GitHub Pages
@@ -302,22 +304,46 @@ def funde(listas: list[list[dict]], anterior: dict | None, hoje: str,
                   reverse=True)
 
 
+# Origem do GoatCounter (nome agrupado ou domínio) -> domínio da citação.
+# Sem isto, "Facebook" nunca casava com facebook.com e toda citação de rede
+# social mostrava zero acesso.
+ALIAS_DOMINIO = {"facebook": "facebook.com", "instagram": "instagram.com",
+                 "linkedin": "linkedin.com", "github": "github.com",
+                 "youtube": "youtube.com", "twitter": "x.com", "x": "x.com",
+                 "l.facebook.com": "facebook.com", "m.facebook.com": "facebook.com",
+                 "lm.facebook.com": "facebook.com", "lnkd.in": "linkedin.com",
+                 "twitter.com": "x.com", "t.co": "x.com", "youtu.be": "youtube.com"}
+
+
+def dominio_canonico(nome: str) -> str:
+    n = (nome or "").strip().lower()
+    if not n:
+        return ""
+    d = dominio_de("https://" + n) or n
+    return ALIAS_DOMINIO.get(d, ALIAS_DOMINIO.get(n, d))
+
+
 def acessos_por_dominio(stats: dict | None) -> dict[str, int]:
     """Origens externas dos últimos 30 dias, do snapshot do GoatCounter."""
-    saida = {}
+    saida: dict[str, int] = {}
     externas = ((stats or {}).get("origens_30d") or {}).get("externas") or []
     for item in externas:
-        nome = (item.get("nome") or "").strip().lower()
-        if nome:
-            saida[dominio_de("https://" + nome) or nome] = int(item.get("acessos") or 0)
+        d = dominio_canonico(item.get("nome") or "")
+        if d:
+            saida[d] = saida.get(d, 0) + int(item.get("acessos") or 0)
     return saida
 
 
 def monta_snapshot(links: list[dict], hoje: date, ultima_coleta_bing: str | None,
                    truncado: bool) -> dict:
-    acessos = acessos_por_dominio(ler_json(STATS_PATH))
+    stats = admin_privado.ler("stats") if admin_privado.modo_privado() else ler_json(STATS_PATH)
+    acessos = acessos_por_dominio(stats)
     for link in links:
-        link["acessos_30d"] = acessos.get(link["dominio"], 0)
+        link["acessos_30d"] = acessos.get(dominio_canonico(link["dominio"]), 0)
+    # Citação que traz visita primeiro; inativo depois dos ativos.
+    links = sorted(links, key=lambda l: (not l.get("ativo", True),
+                                         -int(l.get("acessos_30d") or 0),
+                                         l["dominio"], l["origem"]))
     ativos = [l for l in links if l.get("ativo", True)]
     corte = (hoje - timedelta(days=30)).isoformat()
     agora = datetime.now(BRT)
@@ -337,6 +363,9 @@ def monta_snapshot(links: list[dict], hoje: date, ultima_coleta_bing: str | None
 
 
 def grava(snapshot: dict) -> None:
+    if admin_privado.modo_privado():
+        admin_privado.gravar("backlinks", snapshot)
+        return
     write_json(DATA_DIR / "backlinks.json", snapshot)
     write_json(DOCS_DATA_DIR / "backlinks.json", snapshot)
 
@@ -348,7 +377,8 @@ def main(argv: list[str] | None = None) -> None:
     argv = argv or []
     hoje = datetime.now(BRT).date()
     hoje_iso = hoje.isoformat()
-    anterior = ler_json(DATA_DIR / "backlinks.json")
+    anterior = (admin_privado.ler("backlinks") if admin_privado.modo_privado()
+                else ler_json(DATA_DIR / "backlinks.json"))
     chave = os.environ.get("BING_WEBMASTER_API_KEY", "").strip()
 
     if not chave or "--sem-bing" in argv:

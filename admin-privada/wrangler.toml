@@ -1,0 +1,27 @@
+# Admin privada do Observatório de Taxas.
+# Deploy: npx wrangler deploy (dentro de admin-privada/).
+# Antes: criar o namespace KV e trocar o id abaixo pelo real.
+name = "observatorio-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+workers_dev = false
+
+# Rota do subdomínio. O DNS fica no Registro.br: criar CNAME "admin"
+# apontando para o alvo que o Cloudflare indicar ao adicionar a rota
+# (ou delegar só este subdomínio). Ver README.md.
+routes = [
+  { pattern = "admin.observatoriodetaxas.tec.br", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "ADMIN_KV"
+id = "TROCAR_PELO_ID_DO_NAMESPACE_KV"
+
+[vars]
+# Reforço além do Access: e-mails liberados, separados por vírgula.
+# Preencher no painel do Cloudflare ou aqui antes do deploy.
+ALLOWED_EMAILS = ""
