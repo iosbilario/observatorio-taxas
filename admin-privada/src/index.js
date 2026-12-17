@@ -94,6 +94,69 @@ async function coletaAutorizada(request, env, chave, metodo) {
   return false;
 }
 
+// Ranking de notícias engajadas: soma as reações com emoji gravadas pelo
+// Worker público de reações no mesmo KV, lido aqui só atrás do login.
+// Títulos vêm do feed público de notícias; notícia sem reação entra com
+// zero, para o ranking mostrar também o que ainda não engajou.
+const EMOJIS = ["📈", "📉", "😮", "🤔", "👏"];
+const SITE = "https://observatoriodetaxas.tec.br";
+function desescaparXml(s) {
+  return String(s || "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").trim();
+}
+export async function rankingNoticias(env, buscar = fetch) {
+  const porSlug = new Map();
+  const garantir = (slug) => {
+    if (!porSlug.has(slug)) {
+      const contagens = {};
+      for (const e of EMOJIS) contagens[e] = 0;
+      porSlug.set(slug, { slug, titulo: null, url: `${SITE}/noticias/${slug}/`,
+        total: 0, contagens, ordem: porSlug.size });
+    }
+    return porSlug.get(slug);
+  };
+  try {
+    const feed = await buscar(`${SITE}/noticias/feed.xml`);
+    if (feed.ok) {
+      const xml = await feed.text();
+      for (const item of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const titulo = desescaparXml((item[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
+        const link = desescaparXml((item[1].match(/<link>([\s\S]*?)<\/link>/) || [])[1]);
+        const slug = (link.match(/\/noticias\/([a-z0-9-]+)\/?$/) || [])[1];
+        if (!slug) continue;
+        const n = garantir(slug);
+        n.titulo = titulo || n.titulo;
+        n.url = link;
+      }
+    }
+  } catch { /* sem feed, o ranking segue só com o que tem reação */ }
+  if (env.REACOES_KV) {
+    let cursor;
+    do {
+      const pagina = await env.REACOES_KV.list({ prefix: "reacao:", cursor });
+      for (const { name } of pagina.keys) {
+        const partes = name.split(":");
+        const emoji = partes[partes.length - 1];
+        const slug = partes.slice(1, -1).join(":");
+        if (!slug || !EMOJIS.includes(emoji)) continue;
+        const valor = Math.max(0,
+          parseInt((await env.REACOES_KV.get(name)) || "0", 10) || 0);
+        const n = garantir(slug);
+        n.contagens[emoji] = valor;
+        n.total += valor;
+      }
+      cursor = pagina.list_complete ? null : pagina.cursor;
+    } while (cursor);
+  }
+  const noticias = [...porSlug.values()]
+    .sort((a, b) => b.total - a.total || a.ordem - b.ordem)
+    .map(({ ordem, ...n }) => ({ ...n, titulo: n.titulo || n.slug.replace(/-/g, " ") }));
+  return { noticias,
+    total_interacoes: noticias.reduce((s, n) => s + n.total, 0),
+    gerado_em: new Date().toISOString() };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -193,6 +256,9 @@ export default {
       return comHeaders(new Response(valor, {
         headers: { "Content-Type": "application/json; charset=utf-8" },
       }));
+    }
+    if (url.pathname === "/api/noticias-engajadas") {
+      return comHeaders(Response.json(await rankingNoticias(env)));
     }
     if (url.pathname.startsWith("/api/")) {
       return comHeaders(new Response("Não encontrado.", { status: 404 }));

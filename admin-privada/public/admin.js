@@ -156,7 +156,47 @@
     return c;
   }
 
-  function render(s, b) {
+  // Ranking de notícias engajadas: interações são as reações com emoji
+  // somadas, da maior para a menor, com a quebra por emoji.
+  function cardRanking(r) {
+    var c = card("Notícias mais engajadas",
+      "Interações são as reações com emoji ao fim de cada notícia, somadas. " +
+      "Notícia sem reação entra com zero, para dar para ver o que ainda não engajou.");
+    var itens = (r && r.noticias) || [];
+    if (!itens.length) {
+      c.appendChild(el("p", "Ainda sem notícias no ranking.", "vazio"));
+      return c;
+    }
+    c.appendChild(el("p", fmt(r.total_interacoes) +
+      (r.total_interacoes === 1 ? " interação no total, em " : " interações no total, em ") +
+      itens.length + (itens.length === 1 ? " notícia." : " notícias."), "mut"));
+    var mx = Math.max.apply(null, itens.map(function (n) { return n.total; }).concat([1]));
+    var ol = el("ol", null, "ranking");
+    itens.forEach(function (n) {
+      var li = el("li");
+      var a = el("a", n.titulo, "titulo");
+      a.href = n.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      var tot = el("span", null, "total");
+      tot.appendChild(document.createTextNode(fmt(n.total)));
+      tot.appendChild(el("small", n.total === 1 ? "interação" : "interações"));
+      li.appendChild(tot);
+      var quebra = el("span", null, "quebra");
+      Object.keys(n.contagens || {}).forEach(function (emoji) {
+        var q = n.contagens[emoji] || 0;
+        quebra.appendChild(el("span", emoji + " " + fmt(q), q ? null : "zero"));
+      });
+      li.appendChild(quebra);
+      var tr = el("span", null, "trilho"), barra = el("i");
+      barra.style.width = (100 * n.total / mx).toFixed(1) + "%";
+      tr.appendChild(barra); li.appendChild(tr);
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+    return c;
+  }
+
+  function render(s, b, r) {
     app.textContent = "";
     var t = s.totais || {}, m30 = t.ultimos_30d || {}, ant = t["30d_anteriores"] || {}, tudo = t.all_time || {};
     var velhos = s.blocos_da_coleta_anterior || [];
@@ -179,6 +219,9 @@
       uh ? "visitantes das " + uh.hora.slice(11, 13) + "h às " + uh.hora.slice(11, 13) + "h59 de " + diaMes(uh.hora) : "a partir da próxima coleta"));
     k.appendChild(kpi("Visitantes desde o início", fmt(tudo.visitantes), fmt(tudo.acessos) + " visitas a páginas"));
     app.appendChild(k);
+
+    // Ranking de notícias engajadas pelas reações com emoji.
+    app.appendChild(cardRanking(r));
 
     // Últimas 48 horas
     var c48 = card("Últimas 48 horas", "Visitantes por hora até a última hora cheia antes da coleta. Não é \u201conline agora\u201d: o GoatCounter agrupa por hora e a coleta roda a cada 6 horas.");
@@ -314,14 +357,16 @@
     return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
-  var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) || { stats: "/api/stats", backlinks: "/api/backlinks" };
+  var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) ||
+    { stats: "/api/stats", backlinks: "/api/backlinks", ranking: "/api/noticias-engajadas" };
   Promise.all([lerJson(fontes.stats),
-               lerJson(fontes.backlinks).catch(function () { return null; })])
+               lerJson(fontes.backlinks).catch(function () { return null; }),
+               lerJson(fontes.ranking).catch(function () { return null; })])
     .then(function (par) {
-      var s = par[0], b = par[1];
+      var s = par[0], b = par[1], r = par[2];
       var tem = s && s.totais && ((s.totais.all_time || {}).visitantes || (s.serie_diaria || []).length);
       if (!tem) { app.textContent = ""; app.appendChild(el("p", "Ainda coletando: volte depois da primeira execução do robô.", "vazio")); return; }
-      render(s, b);
+      render(s, b, r);
     })
     .catch(function () { app.textContent = ""; app.appendChild(el("p", "Não foi possível ler os dados agora.", "vazio")); });
 })();

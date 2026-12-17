@@ -79,8 +79,22 @@ table.backlinks td.num{text-align:right;font-family:ui-monospace,monospace;font-
 table.backlinks td.url{overflow-wrap:anywhere;max-width:300px}
 table.backlinks td .dom{color:var(--papel);font-weight:600;overflow-wrap:anywhere}
 table.backlinks tr.inativo td{opacity:.55}
+/* ---- Ranking de notícias engajadas ---- */
+ol.ranking{list-style:none;counter-reset:posicao;padding:0;margin:.2rem 0 0}
+ol.ranking li{counter-increment:posicao;display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.15rem .8rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--linha)}
+ol.ranking li::before{content:counter(posicao);font-family:Georgia,serif;font-weight:600;font-size:1.15rem;color:var(--carimbo);text-align:center}
+ol.ranking .titulo{color:var(--papel);border-bottom-color:transparent;overflow-wrap:anywhere}
+ol.ranking .titulo:hover{color:var(--carimbo);border-bottom-color:var(--carimbo)}
+ol.ranking .total{font-family:ui-monospace,monospace;font-size:.9rem;color:var(--papel);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+ol.ranking .total small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--papel-45)}
+ol.ranking .quebra{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.85rem;color:var(--papel-70);font-variant-numeric:tabular-nums}
+ol.ranking .quebra .zero{opacity:.45}
+ol.ranking .trilho{grid-column:2/-1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--papel) 8%,transparent)}
+ol.ranking .trilho i{display:block;height:100%;border-radius:2px;background:var(--carimbo)}
+@media(max-width:520px){ol.ranking li{grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.15rem .55rem}ol.ranking .total{font-size:.82rem}}
+@media(prefers-color-scheme:light){:root{--cofre:#F4F1E8;--papel:#171D1A;--carimbo:#8A6D1F;--alta:#177245;--queda:#B3372F;--campo:#FFFFFF;color-scheme:light}}
 </style>
-<script>window.ADMIN_DADOS={stats:"/api/stats",backlinks:"/api/backlinks"};</script>
+<script>window.ADMIN_DADOS={stats:"/api/stats",backlinks:"/api/backlinks",ranking:"/api/noticias-engajadas"};</script>
 <script src="/admin.js" defer></script>
 </head>
 <body>

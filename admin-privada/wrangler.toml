@@ -24,6 +24,12 @@ run_worker_first = true
 binding = "ADMIN_KV"
 id = "57607b6a0bfa4b5d82e83380aa33d549"
 
+# Mesmo KV do Worker público de reações, só para leitura do ranking de
+# notícias engajadas atrás do login. Nada novo fica público por isto.
+[[kv_namespaces]]
+binding = "REACOES_KV"
+id = "e0e6cbbf49784025b1e18d2534f4484d"
+
 [vars]
 # Login pelo GitHub, liberado só para este usuário. Sem Access, sem cartão.
 ALLOWED_GITHUB_LOGIN = "iosbilario"
