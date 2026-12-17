@@ -51,6 +51,35 @@ class TestRodape(unittest.TestCase):
             caminho = DOCS / alvo
             self.assertTrue(caminho.is_file() or (caminho / "index.html").is_file(), alvo)
 
+    def test_instagram_aponta_para_a_conta_atual_em_todo_o_site(self):
+        # A conta @observatoriodetaxas foi desabilitada em 16/12/2026 e a
+        # atual é @observatorio.de.taxas. Rodapés, sameAs das homes e o
+        # registro de backlinks não podem voltar a apontar para a antiga.
+        antiga = "https://www.instagram.com/observatoriodetaxas/"
+        atual = "https://www.instagram.com/observatorio.de.taxas/"
+        fontes = (
+            ROOT / "partials" / "rodape.html",
+            ROOT / "partials" / "rodape-en.html",
+            ROOT / "scripts" / "build_en.py",
+            ROOT / "data" / "backlinks-conhecidos.json",
+            ROOT / "data" / "backlinks.json",
+        )
+        for fonte in fontes:
+            texto = fonte.read_text(encoding="utf-8")
+            self.assertNotIn(antiga, texto, str(fonte))
+            self.assertIn(atual, texto, str(fonte))
+
+        total_atual = 0
+        for caminho in DOCS.rglob("*"):
+            if not caminho.is_file():
+                continue
+            texto = caminho.read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn(antiga, texto, str(caminho.relative_to(DOCS)))
+            total_atual += texto.count(atual)
+        self.assertGreater(total_atual, 500)
+        for home in (DOCS / "index.html", DOCS / "en" / "index.html"):
+            self.assertGreaterEqual(home.read_text(encoding="utf-8").count(atual), 2)
+
     def test_procedencia_continua_no_rodape_das_paginas_de_indice(self):
         html = (DOCS / "reajuste" / "ipca-julho-2026" / "index.html").read_text(encoding="utf-8")
         footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
