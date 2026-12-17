@@ -123,7 +123,10 @@ test("borda sem token responde indisponível e exige sessão", async () => {
 });
 
 test("borda soma pedidos, cache, erros e hosts", async () => {
-  const buscar = async () => Response.json({ data: { viewer: { zones: [{
+  let consultaEnviada = "";
+  const buscar = async (url, opcoes) => {
+    consultaEnviada = JSON.parse(opcoes.body).query;
+    return Response.json({ data: { viewer: { zones: [{
     httpRequestsAdaptiveGroups: [
       { count: 10, sum: { visits: 4, edgeResponseBytes: 100 },
         dimensions: { clientRequestHTTPHost: "observatoriodetaxas.tec.br",
@@ -131,7 +134,7 @@ test("borda soma pedidos, cache, erros e hosts", async () => {
       { count: 5, sum: { visits: 1, edgeResponseBytes: 50 },
         dimensions: { clientRequestHTTPHost: "admin.observatoriodetaxas.tec.br",
           cacheStatus: "miss", edgeResponseStatus: 502 } },
-    ] }] } } });
+    ] }] } } }); };
   const borda = await estatisticaBorda(
     { CLOUDFLARE_ANALYTICS_TOKEN: "t", CLOUDFLARE_ZONE_ID: "z" },
     buscar, new Date("2026-12-17T23:00:00Z"));
@@ -142,6 +145,9 @@ test("borda soma pedidos, cache, erros e hosts", async () => {
   assert.equal(borda.percentual_cache, 66.7);
   assert.equal(borda.erros_5xx, 5);
   assert.equal(borda.hosts[0].host, "observatoriodetaxas.tec.br");
+  assert.ok(!consultaEnviada.includes("\n"), "consulta GraphQL em uma linha");
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  assert.match(toml, /keep_vars = true/);
 });
 
 test("admin reaproveita stats por 60 segundos e coleta limpa o cache", async () => {

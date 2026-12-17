@@ -169,7 +169,11 @@ async function comCacheAdmin(chave, produzir) {
   const guardado = cacheAdmin.get(chave);
   if (guardado && guardado.expira > agora) return guardado.valor;
   const valor = await produzir();
-  if (valor != null) cacheAdmin.set(chave, { valor, expira: agora + CACHE_ADMIN_MS });
+  // Indisponível não entra no cache: senão um token recém-cadastrado
+  // ou uma falha passageira da API segura o card por 60 segundos.
+  if (valor != null && valor.disponivel !== false) {
+    cacheAdmin.set(chave, { valor, expira: agora + CACHE_ADMIN_MS });
+  }
   return valor;
 }
 export function limparCacheAdmin(chave) {
@@ -182,31 +186,30 @@ export function limparCacheAdmin(chave) {
 // (Zone Analytics Read) como secret do Worker e do id da zona como
 // variável. Sem eles, responde indisponível em vez de quebrar a admin.
 export async function estatisticaBorda(env, buscar = fetch, agora = new Date()) {
-  if (!env.CLOUDFLARE_ANALYTICS_TOKEN || !env.CLOUDFLARE_ZONE_ID) {
+  const token = String(env.CLOUDFLARE_ANALYTICS_TOKEN || "").trim();
+  const zona = String(env.CLOUDFLARE_ZONE_ID || "").trim();
+  if (!token || !zona) {
     return { disponivel: false,
       motivo: "Falta cadastrar o token de leitura da Cloudflare e o id da zona no Worker da admin." };
   }
   const fim = agora.toISOString();
   const inicio = new Date(agora.getTime() - 24 * 3600 * 1000).toISOString();
-  const consulta = `query ($zoneTag: string, $inicio: Time, $fim: Time) {
-    viewer { zones(filter: { zoneTag: $zoneTag }) {
-      httpRequestsAdaptiveGroups(limit: 1000,
-        filter: { datetime_geq: $inicio, datetime_lt: $fim }) {
-        count
-        sum { visits edgeResponseBytes }
-        dimensions { clientRequestHTTPHost cacheStatus edgeResponseStatus }
-      } } } }`;
+  // A API GraphQL da Cloudflare exige a consulta em uma linha só
+  // quando as variáveis vão no objeto variables.
+  const consulta = "query ($zoneTag: string, $inicio: Time, $fim: Time) { viewer { zones(filter: { zoneTag: $zoneTag }) { httpRequestsAdaptiveGroups(limit: 1000, filter: { datetime_geq: $inicio, datetime_lt: $fim }) { count sum { visits edgeResponseBytes } dimensions { clientRequestHTTPHost cacheStatus edgeResponseStatus } } } } }";
   try {
     const r = await buscar("https://api.cloudflare.com/client/v4/graphql", {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.CLOUDFLARE_ANALYTICS_TOKEN}`,
+      headers: { Authorization: `Bearer ${token}`,
         "Content-Type": "application/json" },
       body: JSON.stringify({ query: consulta, variables: {
-        zoneTag: env.CLOUDFLARE_ZONE_ID, inicio, fim } }),
+        zoneTag: zona, inicio, fim } }),
     });
     const corpo = await r.json().catch(() => ({}));
     const grupos = corpo?.data?.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups;
     if (!r.ok || !Array.isArray(grupos)) {
+      console.error("borda cloudflare falhou", r.status,
+        JSON.stringify(corpo?.errors || []).slice(0, 500));
       return { disponivel: false,
         motivo: "A Cloudflare não devolveu a estatística da borda agora." };
     }
