@@ -5,6 +5,11 @@ name = "observatorio-admin"
 main = "src/index.js"
 compatibility_date = "2026-12-17"
 workers_dev = false
+# Variáveis cadastradas no painel (CLOUDFLARE_ZONE_ID) sobrevivem ao
+# deploy a partir do repositório, em vez de serem apagadas por não
+# estarem neste arquivo. O id da zona também deve ficar gravado em
+# [vars] abaixo assim que lido do painel.
+keep_vars = true
 
 # Rota do subdomínio. O DNS fica no Registro.br: criar CNAME "admin"
 # apontando para o alvo que o Cloudflare indicar ao adicionar a rota
@@ -38,8 +43,9 @@ GOATCOUNTER_CODE = "observatoriotaxas"
 GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # Segredos só via wrangler secret put, nunca aqui:
 # GITHUB_CLIENT_SECRET e SESSION_SECRET.
-# Estatística da borda: CLOUDFLARE_ZONE_ID entra como variável no painel
-# e CLOUDFLARE_ANALYTICS_TOKEN como secret, com permissão só de leitura
+# Estatística da borda: CLOUDFLARE_ZONE_ID fica como variável (painel,
+# preservada pelo keep_vars, e gravada aqui quando lida do painel) e
+# CLOUDFLARE_ANALYTICS_TOKEN como secret, com permissão só de leitura
 # Zone Analytics Read na zona observatoriodetaxas.tec.br. Sem eles o
 # card da borda aparece como ainda não ligado, sem quebrar a admin.
 
