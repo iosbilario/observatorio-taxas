@@ -4,9 +4,9 @@ fetch_stats.py — Coletor de estatísticas de acesso (GoatCounter).
 Fecha o ciclo do observatório também para o VOLUME DE ACESSO, no mesmo espírito
 zero-custo do resto do projeto: o beacon do GoatCounter (injetado nas páginas por
 build_pages.py / build_correcao.py e no docs/index.html) registra os acessos; este
-robô puxa os números agregados da API pública do GoatCounter e os grava em
-`data/stats.json` (espelhado em `docs/data/stats.json`, que é o que o GitHub Pages
-serve). O painel `docs/admin/index.html` só lê esse JSON — nada roda no servidor.
+robô puxa os números agregados da API pública do GoatCounter e os grava no KV
+privado da admin (admin.observatoriodetaxas.tec.br), via scripts/admin_privado.py.
+Nada de estatística de acesso fica no repositório público desde 17/12/2026.
 
 Fontes de configuração:
   - `goatcounter_code` em config.yml  -> monta a URL da API.
