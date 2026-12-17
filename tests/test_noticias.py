@@ -71,7 +71,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{URL}"/>', self.artigo)
         self.assertIn('<meta property="og:type" content="article"/>', self.artigo)
         self.assertIn('<meta property="article:published_time" content="2026-12-14"/>', self.artigo)
-        self.assertIn('<meta property="article:modified_time" content="2026-12-14"/>', self.artigo)
+        self.assertIn('<meta property="article:modified_time" content="2026-12-17"/>', self.artigo)
         self.assertIn('href="https://observatoriodetaxas.tec.br/noticias/feed.xml"', self.artigo)
         self.assertEqual(self.artigo.count("<h1>"), 1)
 
@@ -81,19 +81,19 @@ class Noticias(unittest.TestCase):
         self.assertIn("NewsArticle", tipos)
         noticia = next(json.loads(b) for b in blocos if json.loads(b)["@type"] == "NewsArticle")
         self.assertEqual(noticia["datePublished"], "2026-12-14")
-        self.assertEqual(noticia["dateModified"], "2026-12-14")
+        self.assertEqual(noticia["dateModified"], "2026-12-17")
         self.assertEqual(noticia["url"], URL)
 
     def test_situacao_conta_fontes_e_aviso(self):
         for trecho in (
-            "Situação em 14 de dezembro de 2026",
-            "aguarda sanção",
-            "Ainda não é lei",
+            "Situação em 17 de dezembro de 2026",
+            "sancionada sem vetos",
+            "Lei nº 15.588",
             "emitidos e",
             "integralizados até 31 de dezembro de 2026 continuam isentos",
             "85,5 por cento do CDI",
             "94,7 por cento do CDI",
-            "não fecha essa lista antes da publicação oficial",
+            "CRI, CRA e LIG",
             "não é recomendação de investimento",
             "Fontes consultadas",
             "lucascanuto.adv.br",
