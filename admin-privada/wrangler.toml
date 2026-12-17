@@ -38,6 +38,10 @@ GOATCOUNTER_CODE = "observatoriotaxas"
 GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # Segredos só via wrangler secret put, nunca aqui:
 # GITHUB_CLIENT_SECRET e SESSION_SECRET.
+# Estatística da borda: CLOUDFLARE_ZONE_ID entra como variável no painel
+# e CLOUDFLARE_ANALYTICS_TOKEN como secret, com permissão só de leitura
+# Zone Analytics Read na zona observatoriodetaxas.tec.br. Sem eles o
+# card da borda aparece como ainda não ligado, sem quebrar a admin.
 
 [observability]
 enabled = true

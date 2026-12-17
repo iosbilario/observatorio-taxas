@@ -196,7 +196,36 @@
     return c;
   }
 
-  function render(s, b, r) {
+  // Borda da Cloudflare cruzada com o GoatCounter: a borda conta todo
+  // pedido, inclusive robô e arquivo; o GoatCounter conta visita.
+  function cardBorda(borda, s) {
+    var c = card("Borda da Cloudflare, últimas 24 horas",
+      "Pedidos que chegaram à Cloudflare, contados no servidor. É outra régua que a do GoatCounter, que conta visita a página: aqui entram robô, arquivo, imagem e erro.");
+    if (!borda || !borda.disponivel) {
+      c.appendChild(el("p", (borda && borda.motivo) ||
+        "Estatística da borda ainda não ligada.", "vazio"));
+      return c;
+    }
+    var k = el("div", null, "kpis");
+    k.appendChild(kpi("Pedidos na borda", fmt(borda.pedidos), "últimas 24 horas"));
+    k.appendChild(kpi("Visitas na borda", fmt(borda.visitas), "régua da Cloudflare"));
+    k.appendChild(kpi("Servidos do cache", fmt(borda.pedidos_em_cache),
+      pct(borda.percentual_cache || 0) + " dos pedidos"));
+    k.appendChild(kpi("Erros 5xx", fmt(borda.erros_5xx), "respostas de erro do servidor"));
+    c.appendChild(k);
+    var uh = s && s.ultima_hora;
+    if (uh) c.appendChild(el("p", "Para cruzar: na última hora registrada pelo GoatCounter foram " +
+      fmt(uh.acessos) + " visitantes em páginas. Se a borda mostra muito mais pedidos que visitas, a diferença costuma ser robô, arquivo e pedido de dado.", "mut"));
+    if ((borda.hosts || []).length) {
+      c.appendChild(el("h3", "Pedidos por endereço"));
+      c.appendChild(listaBarras(borda.hosts.map(function (h) {
+        return { nome: h.host, acessos: h.pedidos };
+      }), borda.pedidos));
+    }
+    return c;
+  }
+
+  function render(s, b, r, borda) {
     app.textContent = "";
     var t = s.totais || {}, m30 = t.ultimos_30d || {}, ant = t["30d_anteriores"] || {}, tudo = t.all_time || {};
     var velhos = s.blocos_da_coleta_anterior || [];
@@ -222,6 +251,9 @@
 
     // Ranking de notícias engajadas pelas reações com emoji.
     app.appendChild(cardRanking(r));
+
+    // Estatística da borda da Cloudflare, cruzada com o GoatCounter.
+    app.appendChild(cardBorda(borda, s));
 
     // Últimas 48 horas
     var c48 = card("Últimas 48 horas", "Visitantes por hora até a última hora cheia antes da coleta. Não é \u201conline agora\u201d: o GoatCounter agrupa por hora e a coleta roda a cada 6 horas.");
@@ -358,15 +390,16 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
   var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) ||
-    { stats: "/api/stats", backlinks: "/api/backlinks", ranking: "/api/noticias-engajadas" };
+    { stats: "/api/stats", backlinks: "/api/backlinks", ranking: "/api/noticias-engajadas", borda: "/api/borda" };
   Promise.all([lerJson(fontes.stats),
                lerJson(fontes.backlinks).catch(function () { return null; }),
-               lerJson(fontes.ranking).catch(function () { return null; })])
+               lerJson(fontes.ranking).catch(function () { return null; }),
+               lerJson(fontes.borda).catch(function () { return null; })])
     .then(function (par) {
-      var s = par[0], b = par[1], r = par[2];
+      var s = par[0], b = par[1], r = par[2], borda = par[3];
       var tem = s && s.totais && ((s.totais.all_time || {}).visitantes || (s.serie_diaria || []).length);
       if (!tem) { app.textContent = ""; app.appendChild(el("p", "Ainda coletando: volte depois da primeira execução do robô.", "vazio")); return; }
-      render(s, b, r);
+      render(s, b, r, borda);
     })
     .catch(function () { app.textContent = ""; app.appendChild(el("p", "Não foi possível ler os dados agora.", "vazio")); });
 })();

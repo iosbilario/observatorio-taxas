@@ -157,6 +157,84 @@ export async function rankingNoticias(env, buscar = fetch) {
     gerado_em: new Date().toISOString() };
 }
 
+// Cache curto só dentro deste Worker e só depois do login: stats,
+// backlinks, ranking e borda mudam devagar, então 60 segundos evitam
+// reler KV e APIs a cada recarregada sem servir dado velho por muito
+// tempo. Nada disto vai para cache compartilhado: a resposta continua
+// no-store para o navegador e para qualquer intermediário.
+const CACHE_ADMIN_MS = 60_000;
+const cacheAdmin = new Map();
+async function comCacheAdmin(chave, produzir) {
+  const agora = Date.now();
+  const guardado = cacheAdmin.get(chave);
+  if (guardado && guardado.expira > agora) return guardado.valor;
+  const valor = await produzir();
+  if (valor != null) cacheAdmin.set(chave, { valor, expira: agora + CACHE_ADMIN_MS });
+  return valor;
+}
+export function limparCacheAdmin(chave) {
+  if (chave) cacheAdmin.delete(chave); else cacheAdmin.clear();
+}
+
+// Estatística da borda da Cloudflare, cruzada na tela com o GoatCounter:
+// a borda conta todo pedido que chega, inclusive robô, arquivo e erro;
+// o GoatCounter conta visita a página. Precisa de token só de leitura
+// (Zone Analytics Read) como secret do Worker e do id da zona como
+// variável. Sem eles, responde indisponível em vez de quebrar a admin.
+export async function estatisticaBorda(env, buscar = fetch, agora = new Date()) {
+  if (!env.CLOUDFLARE_ANALYTICS_TOKEN || !env.CLOUDFLARE_ZONE_ID) {
+    return { disponivel: false,
+      motivo: "Falta cadastrar o token de leitura da Cloudflare e o id da zona no Worker da admin." };
+  }
+  const fim = agora.toISOString();
+  const inicio = new Date(agora.getTime() - 24 * 3600 * 1000).toISOString();
+  const consulta = `query ($zoneTag: string, $inicio: Time, $fim: Time) {
+    viewer { zones(filter: { zoneTag: $zoneTag }) {
+      httpRequestsAdaptiveGroups(limit: 1000,
+        filter: { datetime_geq: $inicio, datetime_lt: $fim }) {
+        count
+        sum { visits edgeResponseBytes }
+        dimensions { clientRequestHTTPHost cacheStatus edgeResponseStatus }
+      } } } }`;
+  try {
+    const r = await buscar("https://api.cloudflare.com/client/v4/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.CLOUDFLARE_ANALYTICS_TOKEN}`,
+        "Content-Type": "application/json" },
+      body: JSON.stringify({ query: consulta, variables: {
+        zoneTag: env.CLOUDFLARE_ZONE_ID, inicio, fim } }),
+    });
+    const corpo = await r.json().catch(() => ({}));
+    const grupos = corpo?.data?.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups;
+    if (!r.ok || !Array.isArray(grupos)) {
+      return { disponivel: false,
+        motivo: "A Cloudflare não devolveu a estatística da borda agora." };
+    }
+    let pedidos = 0, visitas = 0, bytes = 0, emCache = 0, erros5xx = 0;
+    const porHost = new Map();
+    for (const g of grupos) {
+      const n = Number(g.count || 0);
+      pedidos += n;
+      visitas += Number(g.sum?.visits || 0);
+      bytes += Number(g.sum?.edgeResponseBytes || 0);
+      if (String(g.dimensions?.cacheStatus || "").toLowerCase() === "hit") emCache += n;
+      if (Number(g.dimensions?.edgeResponseStatus || 0) >= 500) erros5xx += n;
+      const host = g.dimensions?.clientRequestHTTPHost || "(sem host)";
+      porHost.set(host, (porHost.get(host) || 0) + n);
+    }
+    return { disponivel: true, janela_horas: 24, pedidos, visitas, bytes,
+      pedidos_em_cache: emCache,
+      percentual_cache: pedidos ? Math.round(1000 * emCache / pedidos) / 10 : 0,
+      erros_5xx: erros5xx,
+      hosts: [...porHost.entries()].map(([host, n]) => ({ host, pedidos: n }))
+        .sort((a, b) => b.pedidos - a.pedidos),
+      gerado_em: fim };
+  } catch {
+    return { disponivel: false,
+      motivo: "A Cloudflare não devolveu a estatística da borda agora." };
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -235,6 +313,7 @@ export default {
         const texto = await request.text();
         JSON.parse(texto);
         await env.ADMIN_KV.put(chave, texto);
+        limparCacheAdmin(chave);
         return comHeaders(Response.json({ ok: true, chave }));
       }
       return comHeaders(new Response("Método não permitido.", { status: 405 }));
@@ -248,7 +327,8 @@ export default {
     }
     if (url.pathname === "/api/stats" || url.pathname === "/api/backlinks") {
       const chave = url.pathname.slice("/api/".length);
-      const valor = env.ADMIN_KV ? await env.ADMIN_KV.get(chave) : null;
+      const valor = env.ADMIN_KV
+        ? await comCacheAdmin(chave, () => env.ADMIN_KV.get(chave)) : null;
       if (!valor) {
         return comHeaders(Response.json(
           { erro: "ainda sem coleta privada" }, { status: 404 }));
@@ -258,7 +338,12 @@ export default {
       }));
     }
     if (url.pathname === "/api/noticias-engajadas") {
-      return comHeaders(Response.json(await rankingNoticias(env)));
+      return comHeaders(Response.json(
+        await comCacheAdmin("noticias-engajadas", () => rankingNoticias(env))));
+    }
+    if (url.pathname === "/api/borda") {
+      return comHeaders(Response.json(
+        await comCacheAdmin("borda", () => estatisticaBorda(env))));
     }
     if (url.pathname.startsWith("/api/")) {
       return comHeaders(new Response("Não encontrado.", { status: 404 }));
