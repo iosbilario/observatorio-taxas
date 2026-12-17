@@ -1631,3 +1631,7 @@
     ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6698 para 0,6697.
 [2026-12-17 12:17:28 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6698 -> 0.6697
     ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6698 para 0,6697.
+[2026-12-17 16:17:21 +0000] Câmbio USD/BRL - compra: 5.7685 -> 5.7250
+    ↳ Câmbio USD/BRL - compra: caiu de 5,7685 para 5,725.
+[2026-12-17 16:17:21 +0000] Reservas internacionais - conceito caixa (US$ milhões): 356986 -> 356278
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 356986 para 356278.
