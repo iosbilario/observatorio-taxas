@@ -96,7 +96,7 @@ class Coletor(unittest.TestCase):
             return boa(url, params, timeout)
 
         with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste"}), \
+                mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste", "ADMIN_MODO_PRIVADO": "0"}), \
                 mock.patch.object(FS, "DATA_DIR", Path(tmp) / "data"), \
                 mock.patch.object(FS, "DOCS_DATA_DIR", Path(tmp) / "docs"), \
                 mock.patch.object(FS, "load_code", return_value="exemplo"), \
@@ -167,7 +167,7 @@ class Coletor(unittest.TestCase):
         hoje = datetime.now(timezone.utc).astimezone(BRT).date()
         dias = [(hoje - timedelta(days=i)).isoformat() for i in range(30, -1, -1)]
         with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste"}), \
+                mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste", "ADMIN_MODO_PRIVADO": "0"}), \
                 mock.patch.object(FS, "DATA_DIR", Path(tmp) / "data"), \
                 mock.patch.object(FS, "DOCS_DATA_DIR", Path(tmp) / "docs"), \
                 mock.patch.object(FS, "load_code", return_value="exemplo"), \
