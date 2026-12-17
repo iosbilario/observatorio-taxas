@@ -19,9 +19,12 @@ binding = "ASSETS"
 
 [[kv_namespaces]]
 binding = "ADMIN_KV"
-id = "TROCAR_PELO_ID_DO_NAMESPACE_KV"
+id = "57607b6a0bfa4b5d82e83380aa33d549"
 
 [vars]
-# Reforço além do Access: e-mails liberados, separados por vírgula.
-# Preencher no painel do Cloudflare ou aqui antes do deploy.
-ALLOWED_EMAILS = ""
+# Login pelo GitHub, liberado só para este usuário. Sem Access, sem cartão.
+ALLOWED_GITHUB_LOGIN = "iosbilario"
+# Client ID do GitHub OAuth App (não é segredo). Preencher antes do deploy.
+GITHUB_CLIENT_ID = ""
+# Segredos só via wrangler secret put, nunca aqui:
+# GITHUB_CLIENT_SECRET e SESSION_SECRET.

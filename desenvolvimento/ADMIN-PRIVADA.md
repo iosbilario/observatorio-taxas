@@ -1,7 +1,7 @@
 # Migração da admin para fora do GitHub Pages
 
 Decisão de Leandro em 17/12/2026, caminho B da auditoria: admin em
-`admin.observatoriodetaxas.tec.br`, Cloudflare Worker + KV + Access só para
+`admin.observatoriodetaxas.tec.br`, Cloudflare Worker + KV + login do GitHub só para
 o e-mail dele, coletores entregando em armazenamento privado e página
 pública removida ao final.
 
@@ -16,7 +16,7 @@ pública removida ao final.
 
 1. Código pronto e mergeado com a admin pública ainda no ar: pasta
    `admin-privada/`, modo privado nos coletores desligado por padrão.
-2. Leandro cria a conta Cloudflare, o KV, o deploy e o Access, seguindo
+2. Leandro cria a conta Cloudflare, o KV, o OAuth App do GitHub e o deploy, seguindo
    `admin-privada/README.md`. Atenção ao DNS: custom domain no Cloudflare
    pede zona gerenciada por ele; replicar os registros atuais antes de
    qualquer troca de nameserver no Registro.br, para o site principal não
