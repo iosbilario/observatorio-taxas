@@ -91,8 +91,18 @@ export default {
           redirect_uri: `${url.origin}/auth/callback`,
         }),
       });
-      const token = (await troca.json()).access_token;
-      if (!token) return comHeaders(new Response("Login falhou.", { status: 403 }));
+      const dadosToken = await troca.json().catch(() => ({}));
+      const token = dadosToken.access_token;
+      if (!token) {
+        // Diagnóstico sem segredo: código de erro do GitHub vai para o log
+        // do Worker e para a tela, para distinguir secret errado de
+        // redirect_uri divergente sem expor valor nenhum.
+        console.error("oauth token falhou", dadosToken.error || troca.status,
+          "client_id_presente", Boolean(env.GITHUB_CLIENT_ID),
+          "client_secret_presente", Boolean(env.GITHUB_CLIENT_SECRET));
+        return comHeaders(new Response(
+          `Login falhou (${dadosToken.error || "sem token"}).`, { status: 403 }));
+      }
       const eu = await fetch("https://api.github.com/user", {
         headers: { Authorization: `Bearer ${token}`, "User-Agent": "observatorio-admin" },
       });

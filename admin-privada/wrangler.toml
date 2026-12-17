@@ -31,3 +31,6 @@ ALLOWED_GITHUB_LOGIN = "iosbilario"
 GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # Segredos só via wrangler secret put, nunca aqui:
 # GITHUB_CLIENT_SECRET e SESSION_SECRET.
+
+[observability]
+enabled = true
