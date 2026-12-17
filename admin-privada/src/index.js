@@ -85,7 +85,8 @@ async function coletaAutorizada(request, env, chave, metodo) {
         encodeURIComponent(token));
       if (!r.ok) return false;
       const corpo = await r.json().catch(() => ({}));
-      const sites = corpo?.d?.Sites || corpo?.d?.sites || [];
+      const sites = Array.isArray(corpo?.d) ? corpo.d
+        : corpo?.d?.Sites || corpo?.d?.sites || [];
       return Array.isArray(sites) && sites.some((site) =>
         String(site?.Url || "").includes("observatoriodetaxas.tec.br"));
     }
