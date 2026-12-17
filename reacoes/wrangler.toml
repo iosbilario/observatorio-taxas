@@ -1,7 +1,7 @@
 # Reações com emoji nas notícias. Worker público separado da admin.
 # Deploy: npx wrangler deploy (dentro de reacoes/).
-# Antes: criar o namespace KV gratuito observatorio-reacoes e trocar o
-# id abaixo pelo real. Sem segredo nenhum aqui.
+# Namespace KV gratuito observatorio-reacoes, id real abaixo.
+# Sem segredo nenhum aqui.
 name = "observatorio-reacoes"
 main = "src/index.js"
 compatibility_date = "2026-12-17"
@@ -13,4 +13,4 @@ routes = [
 
 [[kv_namespaces]]
 binding = "REACOES_KV"
-id = "PREENCHER_ID_DO_KV"
+id = "e0e6cbbf49784025b1e18d2534f4484d"
