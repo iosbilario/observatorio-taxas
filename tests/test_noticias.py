@@ -27,6 +27,7 @@ SLUG_CESTA = "nova-cesta-ipca-2027-plano-de-saude-maior-peso"
 SLUG_PTAX = "ptax-dezembro-2026-dolar-do-contrato"
 SLUG_ESCALA = "escala-5x2-42-horas-valor-da-hora"
 SLUG_IPCS = "ipc-s-dezembro-2026-conta-de-luz"
+SLUG_RPM = "rpm-dezembro-2026-ipca-acima-do-teto-em-2027"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -45,6 +46,7 @@ class Noticias(unittest.TestCase):
         cls.ptax = cls.saida[f"noticias/{SLUG_PTAX}/index.html"]
         cls.escala = cls.saida[f"noticias/{SLUG_ESCALA}/index.html"]
         cls.ipcs = cls.saida[f"noticias/{SLUG_IPCS}/index.html"]
+        cls.rpm = cls.saida[f"noticias/{SLUG_RPM}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -57,6 +59,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_PTAX}/index.html",
             f"noticias/{SLUG_ESCALA}/index.html",
             f"noticias/{SLUG_IPCS}/index.html",
+            f"noticias/{SLUG_RPM}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -124,23 +127,25 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 8)
+        self.assertEqual(len(itens), 9)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[6].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[7].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[7].findtext("link"), URL)
-        self.assertIn("16 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[8].findtext("link"), URL)
+        self.assertIn("17 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
         for trecho in (
@@ -384,6 +389,77 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_IPCS / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ipcs)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+    def test_rpm_com_foto_embed_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 17 de dezembro de 2026",
+            "Copom de 8 e 9 de dezembro",
+            "IPCA-15 de novembro, de 4,64 por cento",
+            "5,1 por cento",
+            "3,9 por cento projetados em setembro",
+            "1,2 ponto percentual",
+            "1,4 para 0,7 por cento",
+            "4,82 por cento em",
+            "três meses seguidos acima do teto",
+            "5,18 por cento em 2026 e de 5,32 por cento em 2027",
+            "5,5 por cento",
+            "5,8 por cento no primeiro trimestre",
+            "primeiro trimestre de 2028, com 4,1 por cento",
+            "3,6 por",
+            "3,2 por cento no segundo trimestre de 2029",
+            "acima do centro da meta",
+            "4,1 para 5,2 por",
+            "3,5 para 4,9 por cento",
+            "67 por cento, contra 33 por cento em",
+            "não é a probabilidade",
+            "seis meses",
+            "13,75 por cento até agosto de 2027",
+            "13,00 por cento",
+            "não é uma promessa do Banco Central",
+            "6,3 por cento",
+            "5,00 por cento",
+            "0,5 para 0,0 por cento",
+            "1,5 para 0,5 por cento",
+            "El Niño",
+            "menos 0,6 por cento",
+            "5,70 reais por dólar, contra 5,15 reais em setembro",
+            "8,8 para 7,1 por cento",
+            "assimetria para cima",
+            "2.102 reais",
+            "2.090 reais",
+            "504 reais em um ano",
+            "cerca de 1,9 por cento",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "rpm202612p.pdf",
+            "rpm202609p.pdf",
+            "João Pavese, via Pexels",
+            "licença do Pexels",
+            "Não é a sede do Banco Central",
+        ):
+            self.assertIn(trecho, self.rpm)
+        self.assertIn("../../embed.html?s=13522&amp;de=2023-01", self.rpm)
+        self.assertIn("frame-src 'self'", self.rpm)
+        self.assertIn('src="foto-brasilia.jpg"', self.rpm)
+        self.assertTrue((DOCS / "noticias" / SLUG_RPM / "foto-brasilia.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/foto-brasilia.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.rpm)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.rpm)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.rpm)
+        self.assertIn(f'"image": ["{foto_url}"]', self.rpm)
+        for href in ("../../indicadores/ipca-12-meses/", "../../indicadores/ipca/",
+                     "../../indicadores/meta-selic/", "../../copom/", "../../focus/",
+                     "../focus-ipca-2026-5-20-por-cento/",
+                     "../escala-5x2-42-horas-valor-da-hora/",
+                     "../nova-cesta-ipca-2027-plano-de-saude-maior-peso/",
+                     "../../reajuste/", "../../guias/reajuste-de-aluguel/"):
+            self.assertIn(f'href="{href}"', self.rpm)
+            alvo = (DOCS / "noticias" / SLUG_RPM / href).resolve()
+            self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.rpm)
         texto = re.sub(r"<[^>]+>", " ", corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")

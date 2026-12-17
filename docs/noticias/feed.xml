@@ -5,8 +5,15 @@
     <link>https://observatoriodetaxas.tec.br/noticias/</link>
     <description>Mudanças de regra, decisões e divulgações explicadas com fonte aberta e conta aberta.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 -0300</lastBuildDate>
     <atom:link href="https://observatoriodetaxas.tec.br/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Banco Central projeta IPCA de 5,1 por cento no fim de 2027, acima do teto da meta</title>
+      <link>https://observatoriodetaxas.tec.br/noticias/rpm-dezembro-2026-ipca-acima-do-teto-em-2027/</link>
+      <guid isPermaLink="true">https://observatoriodetaxas.tec.br/noticias/rpm-dezembro-2026-ipca-acima-do-teto-em-2027/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 -0300</pubDate>
+      <description>A Selic do cenário fica em 13,75 por cento até agosto de 2027. Mesmo assim, a inflação projetada só volta ao intervalo da meta no primeiro trimestre de 2028.</description>
+    </item>
     <item>
       <title>Conta de luz puxa o IPC-S, que sobe 0,76 por cento na segunda quadrissemana de dezembro</title>
       <link>https://observatoriodetaxas.tec.br/noticias/ipc-s-dezembro-2026-conta-de-luz/</link>
