@@ -16,6 +16,9 @@ routes = [
 [assets]
 directory = "./public"
 binding = "ASSETS"
+# Sem isto, os assets estáticos respondem antes do Worker e a raiz
+# abre deslogada. O Worker autentica primeiro e só então serve assets.
+run_worker_first = true
 
 [[kv_namespaces]]
 binding = "ADMIN_KV"
@@ -25,6 +28,6 @@ id = "57607b6a0bfa4b5d82e83380aa33d549"
 # Login pelo GitHub, liberado só para este usuário. Sem Access, sem cartão.
 ALLOWED_GITHUB_LOGIN = "iosbilario"
 # Client ID do GitHub OAuth App (não é segredo). Preencher antes do deploy.
-GITHUB_CLIENT_ID = ""
+GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # Segredos só via wrangler secret put, nunca aqui:
 # GITHUB_CLIENT_SECRET e SESSION_SECRET.
