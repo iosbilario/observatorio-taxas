@@ -38,7 +38,7 @@ O pacote arquivado no Zenodo contém só o código (ver
 cada versão estão no histórico Git do repositório:
 
 ```bash
-git checkout v1.16.0                    # código e data/ exatamente como na tag (ou v1.11.0, v1.10.0, v1.9.0)
+git checkout v1.17.0                    # código e data/ exatamente como na tag (ou v1.11.0, v1.10.0, v1.9.0)
 python scripts/build_pages.py           # páginas de reajuste
 python scripts/build_correcao.py        # páginas de correção
 python scripts/build_indicadores.py     # /indicadores/ (a partir da v1.8.0)
