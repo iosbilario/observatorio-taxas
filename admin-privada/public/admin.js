@@ -1,7 +1,7 @@
-/* admin.js — Observatório de Acessos (/admin/).
+/* admin.js — Observatório de Acessos (admin privada).
 
-   Lê /data/stats.json, gravado por scripts/fetch_stats.py a cada coleta, e
-   /data/backlinks.json, gravado por scripts/fetch_backlinks.py uma vez por
+   Lê /api/stats, gravado no KV por scripts/fetch_stats.py a cada coleta, e
+   /api/backlinks, gravado no KV por scripts/fetch_backlinks.py uma vez por
    semana, e desenha tudo com SVG e CSS do próprio site: sem biblioteca
    externa, cores pelas variáveis do tema (claro e escuro). Campos que um
    stats.json antigo ainda não tem aparecem como "a partir da próxima coleta". */
@@ -314,7 +314,7 @@
     return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
-  var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) || { stats: "../data/stats.json", backlinks: "../data/backlinks.json" };
+  var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) || { stats: "/api/stats", backlinks: "/api/backlinks" };
   Promise.all([lerJson(fontes.stats),
                lerJson(fontes.backlinks).catch(function () { return null; })])
     .then(function (par) {
@@ -323,5 +323,5 @@
       if (!tem) { app.textContent = ""; app.appendChild(el("p", "Ainda coletando: volte depois da primeira execução do robô.", "vazio")); return; }
       render(s, b);
     })
-    .catch(function () { app.textContent = ""; app.appendChild(el("p", "Não foi possível ler stats.json agora.", "vazio")); });
+    .catch(function () { app.textContent = ""; app.appendChild(el("p", "Não foi possível ler os dados agora.", "vazio")); });
 })();

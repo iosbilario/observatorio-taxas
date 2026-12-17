@@ -31,11 +31,11 @@ para `git diff` limpo):
 | `data/<codigo>_history.json` | Série temporal acumulada: lista de `{data, valor}` por data de referência do SGS, ordenada. Fundida por data (sem duplicar) a cada coleta. |
 | `data/series.json` | Manifesto (`codigo`, `nome`, `grupo`, `valor_atual`, `data_referencia`, `ultima_mudanca`, `pontos`) consumido pelas páginas. |
 | `data/meta.json` | Instante da última coleta com mudança (`gerado_em_fmt`, ex.: `15/06/2026 às 15:06`), em horário de Brasília. Gravado só quando há mudança de dados, para o job ser idempotente. |
-| `data/stats.json` | Estatísticas de acesso do GoatCounter (`scripts/fetch_stats.py`, só com o secret `GOATCOUNTER_TOKEN`). |
+| KV privado da admin | Estatísticas de acesso e backlinks (`scripts/fetch_stats.py` e `scripts/fetch_backlinks.py` gravam via Worker, nada no repositório público desde 17/12/2026). |
 | `data/sitemap_lastmod.json` | Impressão digital do conteúdo de cada URL e data da última mudança (mantido por `scripts/render_index.py`). |
 | `CHANGELOG.md` | Uma linha por mudança detectada: `[timestamp] <nome>: <antigo> -> <novo>`, seguida de uma frase-resumo em PT-BR. |
 
-Os arquivos que o site lê (`series.json`, `meta.json`, `stats.json` e cada
+Os arquivos que o site lê (`series.json`, `meta.json` e cada
 `<codigo>_history.json`) são espelhados em `docs/data/`, porque o GitHub Pages
 servindo `/docs` só publica o que está dentro de `docs/`. O armazenamento
 canônico continua sendo `data/` na raiz.

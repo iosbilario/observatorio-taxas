@@ -1,8 +1,9 @@
 """
 fetch_backlinks.py — Coletor de backlinks (quem cita o Observatório).
 
-Monta `data/backlinks.json` (espelhado em `docs/data/backlinks.json`, que é o
-que o GitHub Pages serve) a partir de três fontes gratuitas:
+Monta o snapshot de backlinks e grava no KV privado da admin
+(admin.observatoriodetaxas.tec.br), via scripts/admin_privado.py, a partir de
+três fontes gratuitas:
 
   1. Bing Webmaster Tools (API JSON): GetLinkCounts lista as páginas do site
      com links de entrada; GetUrlLinks lista, para cada uma, a página de
