@@ -218,10 +218,13 @@ class Painel(unittest.TestCase):
         self.assertNotRegex(self.html, r"<script>(?!</script>)")    # nenhum script inline
         self.assertNotIn("/admin/", (DOCS / "sitemap.xml").read_text(encoding="utf-8"))
 
-    def test_segue_o_padrao_do_site(self):
-        for trecho in ('data-theme="light"', 'class="nav-site"', 'class="rodape-site"', 'id="conteudo"',
-                       "tema.css?v=", "tema.js?v=", "admin.js?v="):
-            self.assertIn(trecho, self.html)
+    def test_redireciona_para_admin_privada_sem_dado(self):
+        destino = "https://admin.observatoriodetaxas.tec.br/"
+        self.assertIn(f'<meta http-equiv="refresh" content="0; url={destino}"/>', self.html)
+        self.assertIn(f'<link rel="canonical" href="{destino}"/>', self.html)
+        self.assertIn(f'<a href="{destino}">', self.html)
+        for trecho in ("admin.js", "stats.json", "backlinks.json"):
+            self.assertNotIn(trecho, self.html)
 
     @unittest.skipUnless(shutil.which("node"), "node não encontrado")
     def test_script_monta_o_painel_com_stats_antigo_e_novo(self):
