@@ -11,10 +11,32 @@
   <title>Página não encontrada | Observatório de Taxas</title>
   <meta name="theme-color" content="#ffffff" />
   <style>
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-    .wrap{max-width:760px;margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+    body{margin:0;font-family:'Source Sans 3',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+    .wrap{max-width:1120px;margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
     .aviso{border-left:3px solid #D9B54A;padding:.4rem 0 .4rem .9rem}
-    li{margin:.35rem 0}
+    .e404{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.2rem,4vw,3rem);align-items:center;padding:clamp(1rem,4vw,2.5rem) 0}
+    .e404-kicker{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .6rem}
+    .e404-num{font-family:'IBM Plex Serif',Georgia,serif;font-size:clamp(5.5rem,18vw,11rem);line-height:.9;font-weight:600;color:var(--ink-1);margin:0;letter-spacing:-.03em}
+    .e404-num .falta{color:transparent;-webkit-text-stroke:2.5px #D9B54A}
+    .e404 h1{font-family:'IBM Plex Serif',Georgia,serif;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;color:var(--ink-1);margin:.8rem 0 .6rem;text-wrap:balance}
+    .e404-lede{font-size:1.08rem;max-width:52ch;margin:0 0 1.4rem}
+    .e404-acoes{display:flex;flex-wrap:wrap;gap:.6rem}
+    .e404-acoes a{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.25rem;border-radius:9999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink-1);text-decoration:none;font-weight:600}
+    .e404-acoes a:first-child{background:linear-gradient(180deg,#2b7fe0,#1b6fd8);border-color:transparent;color:#fff}
+    .e404-acoes a:hover{border-color:#D9B54A}
+    .e404-acoes a:focus-visible{outline:3px solid #D9B54A;outline-offset:2px}
+    .e404-grafico{background:color-mix(in srgb,var(--surface) 68%,transparent);border:1px solid var(--line);border-radius:28px;padding:clamp(1rem,3vw,1.6rem);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgb(0 0 0/.10)}
+    .e404-grafico figcaption{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--ink-3);margin-top:.7rem}
+    .e404-grafico svg{width:100%;height:auto;display:block}
+    .e404-serie{fill:none;stroke:#D9B54A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .e404-eixo{stroke:var(--line);stroke-width:1.5}
+    .e404-grade{stroke:var(--line-soft);stroke-width:1}
+    .e404-ponto{fill:var(--surface);stroke:#D9B54A;stroke-width:3}
+    .e404-x{stroke:var(--obs-cai);stroke-width:4;stroke-linecap:round}
+    .e404-rotulo{fill:var(--ink-3);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+    .e404-destaque{fill:var(--ink-1);font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:700}
+    @media(max-width:760px){.e404{grid-template-columns:minmax(0,1fr)}.e404-num{font-size:clamp(5rem,28vw,8rem)}}
+    @media(prefers-reduced-transparency:reduce){.e404-grafico,.e404-acoes a{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
   </style>
   <link rel="stylesheet" href="nav.css?v=3e29ebd231" />
   <link rel="stylesheet" href="refy/tokens.css?v=ee92076019" />
@@ -57,21 +79,51 @@
 <!-- nav:end -->
 <div class="wrap">
 <main id="conteudo">
-<h1>Página não encontrada</h1>
-<div class="aviso" id="versao-indisponivel" hidden role="status">
-  <p><b>A versão pedida desta análise não está disponível neste endereço</b> (<span data-periodo></span>). O site
-  não troca uma análise citada por outra versão sem avisar.</p>
-  <p><a data-atual href="divulgacoes/">Ver as divulgações disponíveis</a></p>
-</div>
-<p>O endereço não existe ou mudou. Se você abriu uma análise citada, as versões publicadas estão em
-<a href="divulgacoes/">Divulgações</a>. Para a visão atual de cada indicador:</p>
-<ul>
-  <li><a href="indicadores/ipca/#leitura">Leitura atual do IPCA</a></li>
-  <li><a href="indicadores/cdi/#leitura">Leitura atual do CDI</a></li>
-  <li><a href="indicadores/dolar/#leitura">Leitura atual do dólar PTAX</a></li>
-  <li><a href="indicadores/">Todos os indicadores</a></li>
-  <li><a href="index.html">Página inicial</a></li>
-</ul>
+<section class="e404" aria-labelledby="e404-titulo">
+  <div>
+    <p class="e404-kicker">Erro 404 · dado faltante</p>
+    <p class="e404-num" aria-hidden="true">4<span class="falta">0</span>4</p>
+    <h1 id="e404-titulo">Este ponto caiu fora da série</h1>
+    <p class="e404-lede">Procuramos no histórico inteiro e este endereço não aparece em nenhuma coleta. Sem inventar número: o que existe de verdade está logo aqui embaixo.</p>
+    <div class="aviso" id="versao-indisponivel" hidden role="status">
+      <p><b>A versão pedida desta análise não está disponível neste endereço</b> (<span data-periodo></span>). O site
+      não troca uma análise citada por outra versão sem avisar.</p>
+      <p><a data-atual href="divulgacoes/">Ver as divulgações disponíveis</a></p>
+    </div>
+    <nav class="e404-acoes" aria-label="Caminhos que existem">
+      <a href="index.html">Voltar ao painel</a>
+      <a href="indicadores/ipca/#leitura">Leitura atual do IPCA</a>
+      <a href="indicadores/cdi/#leitura">Leitura atual do CDI</a>
+      <a href="indicadores/dolar/#leitura">Leitura atual do dólar PTAX</a>
+      <a href="indicadores/">Todos os indicadores</a>
+      <a href="divulgacoes/">Divulgações</a>
+    </nav>
+  </div>
+  <figure class="e404-grafico">
+    <svg viewBox="0 0 560 340" role="img" aria-label="Gráfico de linha em que um ponto está faltando, marcado com um X">
+      <line class="e404-grade" x1="48" y1="70" x2="520" y2="70"/>
+      <line class="e404-grade" x1="48" y1="140" x2="520" y2="140"/>
+      <line class="e404-grade" x1="48" y1="210" x2="520" y2="210"/>
+      <line class="e404-eixo" x1="48" y1="290" x2="520" y2="290"/>
+      <line class="e404-eixo" x1="48" y1="30" x2="48" y2="290"/>
+      <polyline class="e404-serie" points="70,240 140,205 210,222 280,160"/>
+      <polyline class="e404-serie" stroke-dasharray="2 12" points="280,160 350,120"/>
+      <polyline class="e404-serie" points="420,150 490,92"/>
+      <circle class="e404-ponto" cx="70" cy="240" r="7"/>
+      <circle class="e404-ponto" cx="140" cy="205" r="7"/>
+      <circle class="e404-ponto" cx="210" cy="222" r="7"/>
+      <circle class="e404-ponto" cx="280" cy="160" r="7"/>
+      <circle class="e404-ponto" cx="420" cy="150" r="7"/>
+      <circle class="e404-ponto" cx="490" cy="92" r="7"/>
+      <path class="e404-x" d="M336 106 L364 134 M364 106 L336 134"/>
+      <text class="e404-destaque" x="318" y="88">sem dado</text>
+      <text class="e404-rotulo" x="60" y="318">ontem</text>
+      <text class="e404-rotulo" x="318" y="318">você</text>
+      <text class="e404-rotulo" x="462" y="318">amanhã</text>
+    </svg>
+    <figcaption>Série ilustrativa. O ponto que falta é esta página, não um indicador.</figcaption>
+  </figure>
+</section>
 </main>
 <footer><!-- rodape:start -->
 <!-- Rodapé replicado de partials/rodape.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
