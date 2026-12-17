@@ -4,6 +4,9 @@
 Rodapé: `partials/rodape.html`, inserido no fim do <footer> de cada página
 (marcadores `rodape:start` e `rodape:end`). O texto de procedência da página
 fica acima dele. O header ganha também `estrelas.js` (contador do GitHub).
+A versão linkada no rodapé ({{VERSAO}}) vem do CITATION.cff, a fonte única
+que o PR companheiro de cada release já atualiza: bumpou lá, o próximo
+sync_nav (pipeline do PR ou coleta de hora em hora) troca o rodapé inteiro.
 
 O bloco canônico é `partials/nav.html`, na raiz do repositório — fora de
 docs/ de propósito, porque docs/ é o que o GitHub Pages serve.
@@ -211,8 +214,20 @@ def garante_marcadores_rodape(html: str, rel: str) -> str:
     return html[:pos] + f"{RODAPE_INICIO}\n{RODAPE_FIM}\n" + html[pos:]
 
 
-def bloco_rodape(corpo: str, prefixo: str, ano: int) -> str:
-    html = corpo.replace("{{P}}", prefixo).replace("{{ANO}}", str(ano))
+def versao_release() -> str:
+    """Versão atual, do CITATION.cff (fonte única, atualizada no PR
+    companheiro de cada release). Sem ela o rodapé mentiria, então falha."""
+    texto = (RAIZ / "CITATION.cff").read_text(encoding="utf-8")
+    m = re.search(r'^version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?\s*$', texto, re.M)
+    if not m:
+        raise SystemExit("CITATION.cff sem version válida para o rodapé")
+    return m.group(1)
+
+
+def bloco_rodape(corpo: str, prefixo: str, ano: int,
+                 versao: str | None = None) -> str:
+    html = (corpo.replace("{{P}}", prefixo).replace("{{ANO}}", str(ano))
+            .replace("{{VERSAO}}", versao or versao_release()))
     return f"{RODAPE_INICIO}\n{NOTA_RODAPE}\n{html}\n{RODAPE_FIM}"
 
 

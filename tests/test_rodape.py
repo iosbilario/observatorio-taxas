@@ -90,6 +90,27 @@ class TestRodape(unittest.TestCase):
         self.assertIn("{{ANO}}", corpo)
         self.assertIn("© 2031 Observatório", sync_nav.bloco_rodape(corpo, "", 2031))
 
+    def test_versao_do_rodape_vem_do_citation_e_linka_a_release(self):
+        # Fonte única: o PR companheiro de release atualiza o CITATION.cff e
+        # o sync_nav troca {{VERSAO}} no site todo. Nada de versão escrita à
+        # mão no partial, senão ela envelhece na release seguinte.
+        versao = sync_nav.versao_release()
+        self.assertRegex(versao, r"^\d+\.\d+\.\d+$")
+        link = (f'href="https://github.com/iosbilario/observatorio-taxas'
+                f'/releases/tag/v{versao}"')
+        for partial in (sync_nav.PARTIAL_RODAPE, sync_nav.PARTIAL_RODAPE_EN):
+            corpo = sync_nav.corpo_do_partial(partial)
+            self.assertIn("releases/tag/v{{VERSAO}}\"", corpo)
+            self.assertIn(">v{{VERSAO}}</a>", corpo)
+            self.assertNotIn(versao, corpo, "versão hardcoded no partial")
+        # Trocar a fonte troca o rodapé, sem tocar no partial.
+        corpo = sync_nav.corpo_do_partial(sync_nav.PARTIAL_RODAPE)
+        self.assertIn("releases/tag/v9.9.9\"",
+                      sync_nav.bloco_rodape(corpo, "", 2031, "9.9.9"))
+        for rel, html in paginas():
+            self.assertIn(link, html, rel)
+            self.assertNotIn("{{VERSAO}}", html, rel)
+
     def test_rodape_fora_da_impressao_digital_do_sitemap(self):
         import render_index
         html = (DOCS / "sobre" / "index.html").read_text(encoding="utf-8")
