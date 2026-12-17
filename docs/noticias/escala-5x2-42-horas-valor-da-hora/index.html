@@ -154,9 +154,9 @@ svg.grafico{width:100%;height:auto;display:block}
 /* Miniatura discreta ao lado do texto, só quando a notícia tem foto.
    Sem foto o cartão fica como sempre foi, sem buraco reservado. */
 .lista-noticias a.com-foto{display:grid;grid-template-columns:112px minmax(0,1fr);gap:1rem;align-items:start}
-.lista-noticias img.miniatura{display:block;width:112px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--linha);border-radius:10px}
+.lista-noticias img.miniatura{display:block;width:112px;height:63px;max-height:63px;align-self:start;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--linha);border-radius:10px}
 .lista-noticias .texto{display:block;margin:0;color:inherit;font-size:inherit;min-width:0}
-@media (max-width:560px){.lista-noticias a.com-foto{grid-template-columns:80px minmax(0,1fr);gap:.8rem}.lista-noticias img.miniatura{width:80px}}
+@media (max-width:560px){.lista-noticias a.com-foto{grid-template-columns:96px minmax(0,1fr);gap:.8rem}.lista-noticias img.miniatura{width:96px;height:54px;max-height:54px}}
 </style>
 
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

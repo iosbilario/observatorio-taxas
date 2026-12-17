@@ -406,7 +406,10 @@ class Noticias(unittest.TestCase):
         self.assertIn("grid-template-columns:112px minmax(0,1fr)", css)
         self.assertIn("aspect-ratio:16/9;object-fit:cover", css)
         self.assertIn("@media (max-width:560px)", css)
-        self.assertIn("grid-template-columns:80px minmax(0,1fr)", css)
+        self.assertIn("grid-template-columns:96px minmax(0,1fr)", css)
+        # Altura travada: sem ela a miniatura esticava na altura do cartão.
+        self.assertIn("width:112px;height:63px;max-height:63px", css)
+        self.assertIn("width:96px;height:54px;max-height:54px", css)
 
     def test_home_mostra_miniatura_sem_inchar_o_cartao(self):
         import render_index
@@ -426,6 +429,8 @@ class Noticias(unittest.TestCase):
         self.assertIn("a.guia-card.noticia-com-foto{display:grid;"
                       "grid-template-columns:88px minmax(0,1fr)", home)
         self.assertIn("aspect-ratio:16/9;object-fit:cover", home)
+        self.assertIn("width:88px;height:50px;max-height:50px", home)
+        self.assertIn("width:96px;height:54px;max-height:54px", home)
 
     def test_menu_troca_embeds_por_noticias_e_rodape_mantem_embeds(self):
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
