@@ -1,0 +1,96 @@
+// Reações com emoji nas notícias do Observatório de Taxas.
+// Worker público separado, sem login e sem dado pessoal: guarda só a
+// contagem por notícia e emoji num KV. O estado de quem reagiu fica no
+// navegador do leitor (localStorage), nunca aqui.
+const EMOJIS = ["📈", "📉", "😮", "🤔", "👏"];
+const ORIGENS = new Set([
+  "https://observatoriodetaxas.tec.br",
+  "https://www.observatoriodetaxas.tec.br",
+]);
+const SLUG_OK = /^[a-z0-9][a-z0-9-]{2,120}$/;
+
+function cors(origem) {
+  return {
+    "Access-Control-Allow-Origin": origem,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-Reacao",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function json(dados, status, origem) {
+  return new Response(JSON.stringify(dados), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8",
+               "Cache-Control": "no-store", ...cors(origem) },
+  });
+}
+
+async function contagens(env, slug) {
+  const saida = {};
+  for (const emoji of EMOJIS) {
+    const valor = await env.REACOES_KV.get(`reacao:${slug}:${emoji}`);
+    saida[emoji] = Math.max(0, parseInt(valor || "0", 10) || 0);
+  }
+  return saida;
+}
+
+// Proteção contra abuso sem guardar IP: guarda só o hash do endereço
+// com validade de um minuto, contando pedidos. O IP em si nunca é
+// gravado nem devolvido.
+async function dentroDoLimite(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") || "sem-ip";
+  const bytes = new TextEncoder().encode(`reacoes:${ip}`);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  const chave = "limite:" + [...new Uint8Array(hash)]
+    .map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  const atual = parseInt((await env.REACOES_KV.get(chave)) || "0", 10) || 0;
+  if (atual >= 20) return false;
+  await env.REACOES_KV.put(chave, String(atual + 1), { expirationTtl: 60 });
+  return true;
+}
+
+export default {
+  async fetch(request, env) {
+    const origem = request.headers.get("Origin") || "";
+    if (!ORIGENS.has(origem)) {
+      return json({ erro: "origem não permitida" }, 403, "null");
+    }
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors(origem) });
+    }
+    const url = new URL(request.url);
+    if (url.pathname !== "/") return json({ erro: "não encontrado" }, 404, origem);
+
+    if (request.method === "GET") {
+      const slug = url.searchParams.get("slug") || "";
+      if (!SLUG_OK.test(slug)) return json({ erro: "slug inválido" }, 400, origem);
+      return json({ slug, contagens: await contagens(env, slug) }, 200, origem);
+    }
+
+    if (request.method === "POST") {
+      if (request.headers.get("X-Reacao") !== "1") {
+        return json({ erro: "pedido inválido" }, 400, origem);
+      }
+      let corpo;
+      try { corpo = await request.json(); } catch { corpo = null; }
+      const slug = corpo && corpo.slug;
+      const emoji = corpo && corpo.emoji;
+      const delta = corpo && corpo.delta;
+      if (!SLUG_OK.test(slug || "") || !EMOJIS.includes(emoji)
+          || (delta !== 1 && delta !== -1)) {
+        return json({ erro: "reação inválida" }, 400, origem);
+      }
+      if (!(await dentroDoLimite(request, env))) {
+        return json({ erro: "muitas reações, tente daqui a pouco" }, 429, origem);
+      }
+      const chave = `reacao:${slug}:${emoji}`;
+      const atual = Math.max(0, parseInt((await env.REACOES_KV.get(chave)) || "0", 10) || 0);
+      await env.REACOES_KV.put(chave, String(Math.max(0, atual + delta)));
+      return json({ slug, contagens: await contagens(env, slug) }, 200, origem);
+    }
+
+    return json({ erro: "método não permitido" }, 405, origem);
+  },
+};

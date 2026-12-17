@@ -523,6 +523,21 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("http://", js)
         self.assertNotIn("https://", js)
 
+    def test_reacoes_em_todas_as_noticias(self):
+        for artigo in build_noticias.ARTIGOS:
+            html = self.saida[f"noticias/{artigo['slug']}/index.html"]
+            self.assertEqual(html.count('class="reacoes"'), 1, artigo["slug"])
+            self.assertIn(f'data-reacoes="{artigo["slug"]}"', html)
+            for emoji, _nome in build_noticias.REACOES:
+                self.assertIn(f'data-emoji="{emoji}"', html)
+            self.assertIn('<script src="../../reacoes.js" defer></script>', html)
+            self.assertIn("https://reacoes.observatoriodetaxas.tec.br", html)
+        self.assertIn("min-width:48px;min-height:48px",
+                      build_noticias.NOTICIA_CSS)
+        js = (DOCS / "reacoes.js").read_text(encoding="utf-8")
+        self.assertIn("localStorage", js)
+        self.assertNotIn("document.cookie", js)
+
     def test_hub_mostra_miniatura_so_de_quem_tem_foto(self):
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
         sem_foto = [a for a in build_noticias.ARTIGOS if not a.get("imagem")]
