@@ -207,14 +207,14 @@ ARTIGOS = [
     },
     {
         "slug": "lci-lca-imposto-de-renda-5-por-cento",
-        "titulo": "LCI e LCA novas vão pagar Imposto de Renda de 5%?",
+        "titulo": "LCI e LCA novas vão pagar Imposto de Renda de 5%",
         "h1": "LCI e LCA novas vão pagar Imposto de Renda de 5 por cento",
         "desc": ("O Congresso aprovou Imposto de Renda de 5% sobre o rendimento de LCI e LCA novas. "
-                 "Veja o que continua isento, a conta do rendimento líquido e o que ainda falta para virar lei."),
+                 "Veja o que continua isento e a conta do rendimento líquido."),
         "resumo": ("Quem já tem o título continua isento pelo texto aprovado. A cobrança nova alcança títulos "
-                   "emitidos a partir de 2027 e ainda depende de sanção e publicação."),
+                   "emitidos a partir de 2027. A Lei 15.588 foi sancionada sem vetos."),
         "publicado": date(2026, 12, 14),
-        "revisado": date(2026, 12, 14),
+        "revisado": date(2026, 12, 17),
     },
 ]
 
@@ -266,16 +266,16 @@ def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
 def corpo_lci_lca() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 14 de dezembro de 2026.</b> O Congresso concluiu a votação e o texto aguarda sanção
-presidencial. Ainda não é lei.</p>
+<p><b>Situação em 17 de dezembro de 2026.</b> A Lei nº 15.588 foi sancionada sem vetos em 15 de dezembro
+e publicada no Diário Oficial da União em 16 de dezembro. A cobrança vale para títulos emitidos e
+integralizados a partir de 1º de janeiro de 2027.</p>
 </div>
 
-<p class="resposta">Quem já tem LCI ou LCA não passa a pagar imposto sobre o título que já possui, pelo texto
-aprovado no Congresso. A cobrança nova alcança títulos emitidos a partir de 2027. Os títulos emitidos e
+<p class="resposta">Quem já tem LCI ou LCA não passa a pagar imposto sobre o título que já possui, pela lei sancionada. A cobrança nova alcança títulos emitidos a partir de 2027. Os títulos emitidos e
 integralizados até 31 de dezembro de 2026 continuam isentos, mesmo se forem vendidos depois para outro
 investidor.</p>
 
-<p>A alíquota prevista é de 5 por cento sobre o rendimento da pessoa física, com retenção na fonte. Isso quer
+<p>A alíquota é de 5 por cento sobre o rendimento da pessoa física, com retenção na fonte. Isso quer
 dizer que o imposto sai antes de o rendimento cair na conta. Não é 5 por cento sobre o valor aplicado. Se o
 rendimento for de 100 reais, o imposto é de 5 reais e sobram 95 reais, sem contar taxas ou outras condições do
 título.</p>
@@ -283,7 +283,7 @@ título.</p>
 <h2>O que foi aprovado</h2>
 <p>O Projeto de Lei 6.155 de 2026 foi aprovado pela Câmara em 9 de dezembro. O Senado aprovou o texto com
 mudanças em 10 de dezembro, por 47 votos a 25. Na madrugada de 11 de dezembro, a Câmara concluiu a votação e o
-projeto seguiu para sanção presidencial.</p>
+projeto seguiu para sanção presidencial. O presidente em exercício, Geraldo Alckmin, sancionou o texto sem vetos em 15 de dezembro, e a Lei nº 15.588 foi publicada no Diário Oficial da União em 16 de dezembro.</p>
 <p>O ponto que mais importa para quem investe é a data de emissão. Título antigo continua na regra antiga.
 Título novo entra na regra nova. Renovar uma aplicação vencida em 2027 não é manter o título antigo. É comprar
 um título novo, e esse título novo pode nascer já com a cobrança de 5 por cento.</p>
@@ -301,21 +301,18 @@ comparação com CDB, <a href="../../tesouro-direto/">Tesouro Direto</a>, fundos
 <a href="../../quanto-rende-a-poupanca/">poupança</a> precisa usar o valor que sobra depois do imposto e
 considerar prazo e liquidez.</p>
 
-<h2>O que ainda pode mudar</h2>
-<p>O texto ainda precisa de sanção e publicação. O presidente pode sancionar, vetar trechos ou deixar o prazo
-correr conforme a regra constitucional. Para o Imposto de Renda novo valer em 2027, a lei precisa ser publicada
-ainda em 2026. Se a publicação ficar para 2027, a cobrança tende a ficar para 2028 por causa da anterioridade
-anual.</p>
-<p>Também falta a redação final publicada para confirmar a lista completa de títulos alcançados. As fontes
-consultadas concordam sobre LCI e LCA. Elas divergem em parte da lista de títulos vizinhos, como CRI, CRA, LIG,
-RCA e RCI. Por isso este texto não fecha essa lista antes da publicação oficial.</p>
+<h2>Quais títulos entram</h2>
+<p>A lei alcança os rendimentos de pessoa física em LCI, LCA, CRI, CRA e LIG emitidos e integralizados a
+partir de 1º de janeiro de 2027, com Imposto de Renda de 5 por cento retido na fonte. Como a publicação saiu
+ainda em 2026, a cobrança começa em 2027.</p>
+<p>Os títulos emitidos e integralizados até 31 de dezembro de 2026 continuam isentos, inclusive se forem
+vendidos depois no mercado secundário.</p>
 
 <h2>O que conferir antes de decidir</h2>
 <p>Confira a data de emissão e a data de integralização do título. Confira se a aplicação é nova ou se é um
 título antigo comprado de outro investidor. Confira a taxa bruta, o prazo de carência, a liquidez e o emissor.
 Depois faça a conta pelo rendimento líquido.</p>
-<p>Este texto é informativo e não é recomendação de investimento. A regra final depende da sanção, da publicação
-da lei e de eventual regulamentação.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Eventual regulamentação pode detalhar a aplicação.</p>
 
 <h2>Para continuar a conta</h2>
 <p>
@@ -329,13 +326,13 @@ da lei e de eventual regulamentação.</p>
 
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
+<li>Palácio do Planalto. <a href="https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias">Governo sanciona PL que avança no equilíbrio fiscal</a>. Publicado em 16 de dezembro de 2026.</li>
 <li>Lucas Canuto Advocacia. <a href="https://www.lucascanuto.adv.br/publicacoes/lci-lca-imposto-de-renda-5-pacote-fiscal-2027/">LCI e LCA vão pagar 5 por cento de IR. O que foi aprovado</a>. Publicado em 10 de dezembro de 2026 e atualizado em 11 de dezembro de 2026.</li>
 <li>Bittar Antunes. <a href="https://www.bittarantunes.com/post/congresso-aprova-ir-5-lci-cri-lig-2027-sancao">IR de 5 por cento sobre novas LCI e CRI. Congresso aprova e vai à sanção</a>. Consultado em 14 de dezembro de 2026.</li>
 <li>Modus Consultoria. <a href="https://www.modusconsultoria.com.br/blog/ajuste-fiscal-vai-a-sancao-lci-lca-fii-fiagro/">Ajuste fiscal vai à sanção. LCI e LCA novas pagam IR em 2027, e fundos imobiliários também entraram na conta</a>. Consultado em 14 de dezembro de 2026.</li>
 <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal</a>, artigo 150, inciso III, alíneas b e c, sobre anterioridade tributária.</li>
 </ul>
-<p class="mut">Quando sair a sanção ou o veto, este mesmo texto será atualizado com a nova situação e o link
-para a publicação oficial.</p>
+<p class="mut">Texto atualizado em 17 de dezembro de 2026 com a sanção sem vetos e a publicação oficial.</p>
 """
 
 
