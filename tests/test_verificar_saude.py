@@ -1,0 +1,51 @@
+"""Testes do verificador gratuito de saúde, sem rede."""
+import json
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import verificar_saude as vs  # noqa: E402
+
+AGORA = datetime(2026, 12, 17, 23, 0, tzinfo=timezone.utc)
+
+
+def buscar_ok(url, origem=None):
+    if url.endswith("/data/meta.json"):
+        return 200, json.dumps(
+            {"conferido_em": "2026-12-17T22:17:00+00:00"}).encode()
+    if url.startswith(vs.ADMIN + "/api/"):
+        return 401, b"{}"
+    if url.startswith(vs.ADMIN):
+        return 302, b""
+    return 200, b"ok"
+
+
+class VerificarSaude(unittest.TestCase):
+    def test_tudo_saudavel(self):
+        self.assertEqual(vs.verificar(AGORA, buscar_ok), [])
+
+    def test_coleta_parada_aparece(self):
+        def buscar_velho(url, origem=None):
+            if url.endswith("/data/meta.json"):
+                return 200, json.dumps(
+                    {"conferido_em": "2026-12-16T20:00:00+00:00"}).encode()
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_velho)
+        self.assertTrue(any("coleta parada" in p for p in problemas))
+
+    def test_site_fora_e_admin_aberta_aparecem(self):
+        def buscar_ruim(url, origem=None):
+            if url == vs.SITE + "/":
+                return 503, b""
+            if url.startswith(vs.ADMIN + "/api/"):
+                return 200, b"{}"
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_ruim)
+        self.assertTrue(any("site principal" in p for p in problemas))
+        self.assertTrue(any("API da admin" in p for p in problemas))
+
+
+if __name__ == "__main__":
+    unittest.main()

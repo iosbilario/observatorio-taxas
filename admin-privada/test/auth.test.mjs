@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import worker, { criarSessao, sessaoValida } from "../src/index.js";
+import worker, { criarSessao, sessaoValida, estatisticaBorda, limparCacheAdmin } from "../src/index.js";
 import { readFileSync } from "node:fs";
 const env = { SESSION_SECRET: "segredo-de-teste", ALLOWED_GITHUB_LOGIN: "iosbilario",
   ASSETS: { fetch: async () => new Response("pagina") },
@@ -108,4 +108,54 @@ test("ranking de notícias soma reações, ordena e exige sessão", async () => 
   } finally { globalThis.fetch = fetchOriginal; }
   const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
   assert.match(toml, /binding = "REACOES_KV"/);
+});
+
+test("borda sem token responde indisponível e exige sessão", async () => {
+  limparCacheAdmin();
+  const semSessao = await worker.fetch(
+    new Request("https://admin.exemplo/api/borda"), env);
+  assert.equal(semSessao.status, 401);
+  const sessao = await criarSessao(env, "iosbilario");
+  const r = await worker.fetch(new Request("https://admin.exemplo/api/borda",
+    { headers: { Cookie: `obs_admin_sessao=${sessao}` } }), env);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).disponivel, false);
+});
+
+test("borda soma pedidos, cache, erros e hosts", async () => {
+  const buscar = async () => Response.json({ data: { viewer: { zones: [{
+    httpRequestsAdaptiveGroups: [
+      { count: 10, sum: { visits: 4, edgeResponseBytes: 100 },
+        dimensions: { clientRequestHTTPHost: "observatoriodetaxas.tec.br",
+          cacheStatus: "hit", edgeResponseStatus: 200 } },
+      { count: 5, sum: { visits: 1, edgeResponseBytes: 50 },
+        dimensions: { clientRequestHTTPHost: "admin.observatoriodetaxas.tec.br",
+          cacheStatus: "miss", edgeResponseStatus: 502 } },
+    ] }] } } });
+  const borda = await estatisticaBorda(
+    { CLOUDFLARE_ANALYTICS_TOKEN: "t", CLOUDFLARE_ZONE_ID: "z" },
+    buscar, new Date("2026-12-17T23:00:00Z"));
+  assert.equal(borda.disponivel, true);
+  assert.equal(borda.pedidos, 15);
+  assert.equal(borda.visitas, 5);
+  assert.equal(borda.pedidos_em_cache, 10);
+  assert.equal(borda.percentual_cache, 66.7);
+  assert.equal(borda.erros_5xx, 5);
+  assert.equal(borda.hosts[0].host, "observatoriodetaxas.tec.br");
+});
+
+test("admin reaproveita stats por 60 segundos e coleta limpa o cache", async () => {
+  limparCacheAdmin();
+  let leituras = 0;
+  const envCache = { ...env, ADMIN_KV: {
+    get: async () => { leituras += 1; return '{"ok":true}'; },
+    put: async () => {} } };
+  const sessao = await criarSessao(env, "iosbilario");
+  const cab = { Cookie: `obs_admin_sessao=${sessao}` };
+  await worker.fetch(new Request("https://admin.exemplo/api/stats", { headers: cab }), envCache);
+  await worker.fetch(new Request("https://admin.exemplo/api/stats", { headers: cab }), envCache);
+  assert.equal(leituras, 1);
+  limparCacheAdmin("stats");
+  await worker.fetch(new Request("https://admin.exemplo/api/stats", { headers: cab }), envCache);
+  assert.equal(leituras, 2);
 });

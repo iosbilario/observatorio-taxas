@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Verificação gratuita de saúde do Observatório.
+
+Confere, sem credencial nenhuma, se o site principal responde, se a
+admin privada continua fechada para quem não logou, se as reações
+respondem e se a coleta não parou, pelo carimbo conferido_em do
+meta.json público. Sai com código 1 quando algo está fora do esperado,
+para o agendador que chamar isto poder avisar. Não grava nada.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+
+SITE = "https://observatoriodetaxas.tec.br"
+ADMIN = "https://admin.observatoriodetaxas.tec.br"
+REACOES = "https://reacoes.observatoriodetaxas.tec.br"
+# A coleta tenta de hora em hora e o carimbo de conferência anda no
+# máximo a cada 6 horas. Passou de 13 horas sem conferência, parou.
+LIMITE_COLETA_HORAS = 13
+
+
+def buscar(url: str, origem: str | None = None) -> tuple[int, bytes]:
+    cabecalhos = {"User-Agent": "observatorio-verificar-saude"}
+    if origem:
+        cabecalhos["Origin"] = origem
+    pedido = urllib.request.Request(url, headers=cabecalhos)
+
+    class SemRedirecionar(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):  # noqa: D102
+            return None
+
+    abridor = urllib.request.build_opener(SemRedirecionar)
+    try:
+        with abridor.open(pedido, timeout=20) as resposta:
+            # Só o começo basta: meta.json é pequeno e página não precisa
+            # ser baixada inteira para provar que respondeu.
+            return resposta.status, resposta.read(65536)
+    except urllib.error.HTTPError as erro:
+        return erro.code, erro.read(65536)
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return 0, b""
+
+
+def idade_coleta_horas(meta: dict, agora: datetime) -> float | None:
+    carimbo = meta.get("conferido_em") or meta.get("gerado_em")
+    if not carimbo:
+        return None
+    try:
+        instante = datetime.fromisoformat(str(carimbo).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if instante.tzinfo is None:
+        instante = instante.replace(tzinfo=timezone.utc)
+    return (agora - instante).total_seconds() / 3600
+
+
+def verificar(agora: datetime | None = None, buscar_fn=buscar) -> list[str]:
+    agora = agora or datetime.now(timezone.utc)
+    problemas: list[str] = []
+
+    status, _ = buscar_fn(f"{SITE}/")
+    if status != 200:
+        problemas.append(f"site principal respondeu {status}, esperado 200")
+
+    status, corpo = buscar_fn(f"{SITE}/data/meta.json")
+    if status != 200:
+        problemas.append(f"meta.json respondeu {status}, esperado 200")
+    else:
+        try:
+            idade = idade_coleta_horas(json.loads(corpo), agora)
+        except (ValueError, TypeError):
+            idade = None
+        if idade is None:
+            problemas.append("meta.json sem carimbo de conferência legível")
+        elif idade > LIMITE_COLETA_HORAS:
+            problemas.append(
+                f"coleta parada: última conferência há {idade:.1f} horas, "
+                f"limite de {LIMITE_COLETA_HORAS} horas")
+
+    status, _ = buscar_fn(f"{ADMIN}/")
+    if status not in (301, 302, 303, 307, 308):
+        problemas.append(
+            f"admin deslogada respondeu {status}, esperado redirecionar para o login")
+
+    status, _ = buscar_fn(f"{ADMIN}/api/stats")
+    if status != 401:
+        problemas.append(f"API da admin deslogada respondeu {status}, esperado 401")
+
+    status, _ = buscar_fn(f"{REACOES}/?slug=rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
+                          origem=SITE)
+    if status != 200:
+        problemas.append(f"reações responderam {status}, esperado 200")
+
+    return problemas
+
+
+def main() -> int:
+    problemas = verificar()
+    if problemas:
+        for problema in problemas:
+            print(f"PROBLEMA: {problema}", file=sys.stderr)
+        return 1
+    print("Observatório saudável: site, coleta, admin fechada e reações respondendo.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

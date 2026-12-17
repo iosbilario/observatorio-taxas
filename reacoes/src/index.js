@@ -19,12 +19,45 @@ function cors(origem) {
   };
 }
 
-function json(dados, status, origem) {
+function json(dados, status, origem, cacheSegundos = 0) {
   return new Response(JSON.stringify(dados), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8",
-               "Cache-Control": "no-store", ...cors(origem) },
+               "Cache-Control": cacheSegundos
+                 ? `public, max-age=${cacheSegundos}, s-maxage=${cacheSegundos}`
+                 : "no-store", ...cors(origem) },
   });
+}
+
+// Cache curto da contagem pública: 30 segundos na borda, por notícia e
+// por origem permitida, para a resposta nunca sair com CORS de outra
+// origem. Reagir apaga a entrada deste centro de dados na hora; nos
+// outros, o teto do atraso é o próprio TTL.
+const CACHE_CONTAGEM_SEGUNDOS = 30;
+function chaveCacheContagem(slug, origem) {
+  return new Request(
+    `https://reacoes.observatoriodetaxas.tec.br/cache/${slug}?origem=${encodeURIComponent(origem)}`);
+}
+async function contagemEmCache(slug, origem) {
+  try {
+    if (typeof caches === "undefined") return null;
+    return await caches.default.match(chaveCacheContagem(slug, origem));
+  } catch { return null; }
+}
+async function guardarContagemEmCache(slug, origem, resposta, ctx) {
+  try {
+    if (typeof caches === "undefined") return;
+    const guardar = caches.default.put(
+      chaveCacheContagem(slug, origem), resposta.clone());
+    if (ctx?.waitUntil) ctx.waitUntil(guardar); else await guardar;
+  } catch { /* cache é otimização, nunca pode derrubar a contagem */ }
+}
+async function apagarContagemEmCache(slug) {
+  try {
+    if (typeof caches === "undefined") return;
+    await Promise.all([...ORIGENS].map((origem) =>
+      caches.default.delete(chaveCacheContagem(slug, origem))));
+  } catch { /* o TTL curto cobre a falha */ }
 }
 
 async function contagens(env, slug) {
@@ -52,7 +85,7 @@ async function dentroDoLimite(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origem = request.headers.get("Origin") || "";
     if (!ORIGENS.has(origem)) {
       return json({ erro: "origem não permitida" }, 403, "null");
@@ -66,7 +99,12 @@ export default {
     if (request.method === "GET") {
       const slug = url.searchParams.get("slug") || "";
       if (!SLUG_OK.test(slug)) return json({ erro: "slug inválido" }, 400, origem);
-      return json({ slug, contagens: await contagens(env, slug) }, 200, origem);
+      const emCache = await contagemEmCache(slug, origem);
+      if (emCache) return emCache;
+      const resposta = json({ slug, contagens: await contagens(env, slug) },
+        200, origem, CACHE_CONTAGEM_SEGUNDOS);
+      await guardarContagemEmCache(slug, origem, resposta, ctx);
+      return resposta;
     }
 
     if (request.method === "POST") {
@@ -88,6 +126,7 @@ export default {
       const chave = `reacao:${slug}:${emoji}`;
       const atual = Math.max(0, parseInt((await env.REACOES_KV.get(chave)) || "0", 10) || 0);
       await env.REACOES_KV.put(chave, String(Math.max(0, atual + delta)));
+      await apagarContagemEmCache(slug);
       return json({ slug, contagens: await contagens(env, slug) }, 200, origem);
     }
 
