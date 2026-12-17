@@ -17,8 +17,7 @@ import admin_privado  # noqa: E402
 import fetch_backlinks as FB  # noqa: E402
 import fetch_stats as FS  # noqa: E402
 
-CRED = {"ADMIN_MODO_PRIVADO": "1", "CLOUDFLARE_ACCOUNT_ID": "conta",
-        "CLOUDFLARE_KV_NAMESPACE_ID": "ns", "CLOUDFLARE_API_TOKEN": "token-teste"}
+CRED = {"GOATCOUNTER_TOKEN": "token-teste", "BING_WEBMASTER_API_KEY": "chave-teste"}
 
 
 class Resposta:
@@ -32,24 +31,27 @@ class Resposta:
 
 
 class TestModoPrivado(unittest.TestCase):
-    def test_sem_modo_nao_e_privado(self):
+    def test_privado_e_o_padrao(self):
         with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(admin_privado.modo_privado())
+        with mock.patch.dict(os.environ, {"ADMIN_MODO_PRIVADO": "0"}, clear=True):
             self.assertFalse(admin_privado.modo_privado())
 
-    def test_grava_no_kv_com_credenciais(self):
-        with mock.patch.dict(os.environ, CRED), \
-                mock.patch("admin_privado.requests.put",
-                           return_value=Resposta()) as put:
+    def test_grava_no_worker_com_credencial_da_fonte(self):
+        with mock.patch.dict(os.environ, CRED, clear=True), \
+                mock.patch("admin_privado.requests.post",
+                           return_value=Resposta()) as post:
             self.assertTrue(admin_privado.gravar("stats", {"a": 1}))
-        url = put.call_args[0][0]
-        self.assertIn("/accounts/conta/storage/kv/namespaces/ns/values/stats", url)
+        url = post.call_args[0][0]
+        self.assertTrue(url.endswith("/api/coleta/stats"))
         self.assertNotIn("token-teste", url)
+        self.assertEqual(post.call_args[1]["headers"]["X-Coleta-Fonte"], "goatcounter")
 
     def test_sem_credencial_falha_segura(self):
-        with mock.patch.dict(os.environ, {"ADMIN_MODO_PRIVADO": "1"}, clear=True), \
-                mock.patch("admin_privado.requests.put") as put:
+        with mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch("admin_privado.requests.post") as post:
             self.assertFalse(admin_privado.gravar("stats", {"a": 1}))
-            put.assert_not_called()
+            post.assert_not_called()
 
     def test_backlinks_modo_privado_nao_grava_publico(self):
         with mock.patch.dict(os.environ, CRED), \

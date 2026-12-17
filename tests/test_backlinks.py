@@ -86,7 +86,7 @@ class Coletor(unittest.TestCase):
         if anterior is not None:
             (base / "data" / "backlinks.json").write_text(
                 json.dumps(anterior), encoding="utf-8")
-        env = {"BING_WEBMASTER_API_KEY": chave} if chave else {}
+        env = {"ADMIN_MODO_PRIVADO": "0", **({"BING_WEBMASTER_API_KEY": chave} if chave else {})}
         with mock.patch.dict(os.environ, env, clear=False), \
                 mock.patch.object(FB, "DATA_DIR", base / "data"), \
                 mock.patch.object(FB, "DOCS_DATA_DIR", base / "docs" / "data"), \

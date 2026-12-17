@@ -39,3 +39,26 @@ test("assets não respondem antes da autenticação", async () => {
   const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
   assert.match(toml, /run_worker_first\s*=\s*true/);
 });
+
+test("coleta grava no KV só com credencial válida na fonte", async () => {
+  const gravados = {};
+  const envColeta = { ...env, ADMIN_KV: {
+    get: async (k) => gravados[k] || null,
+    put: async (k, v) => { gravados[k] = v; } } };
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = async (url) => new Response("{}", { status: 200 });
+  try {
+    const ok = await worker.fetch(new Request("https://admin.exemplo/api/coleta/stats",
+      { method: "POST", body: "{\"a\":1}",
+        headers: { "X-Coleta-Fonte": "goatcounter", "X-Coleta-Token": "t" } }), envColeta);
+    assert.equal(ok.status, 200);
+    assert.equal(gravados.stats, "{\"a\":1}");
+    const fonteErrada = await worker.fetch(new Request("https://admin.exemplo/api/coleta/backlinks",
+      { method: "POST", body: "{}",
+        headers: { "X-Coleta-Fonte": "goatcounter", "X-Coleta-Token": "t" } }), envColeta);
+    assert.equal(fonteErrada.status, 401);
+    const semToken = await worker.fetch(new Request("https://admin.exemplo/api/coleta/stats",
+      { method: "POST", body: "{}" }), envColeta);
+    assert.equal(semToken.status, 401);
+  } finally { globalThis.fetch = fetchOriginal; }
+});

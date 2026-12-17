@@ -27,6 +27,7 @@ id = "57607b6a0bfa4b5d82e83380aa33d549"
 [vars]
 # Login pelo GitHub, liberado só para este usuário. Sem Access, sem cartão.
 ALLOWED_GITHUB_LOGIN = "iosbilario"
+GOATCOUNTER_CODE = "observatoriotaxas"
 # Client ID do GitHub OAuth App (não é segredo). Preencher antes do deploy.
 GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"
 # Segredos só via wrangler secret put, nunca aqui:
