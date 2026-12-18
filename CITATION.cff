@@ -58,7 +58,7 @@ identifiers:
 repository-code: "https://github.com/iosbilario/observatorio-taxas"
 url: "https://observatoriodetaxas.tec.br/"
 license: MIT
-version: "1.18.0"
+version: "1.19.0"
 date-released: "2026-12-17"
 keywords:
   - indicadores econômicos
