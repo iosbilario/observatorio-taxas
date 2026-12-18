@@ -97,6 +97,42 @@
    "versoes": 2
   },
   {
+   "codigo": 4449,
+   "nome": "IPCA de preços administrados",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 11428,
+   "nome": "IPCA de itens livres",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 10844,
+   "nome": "IPCA de serviços",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 21379,
+   "nome": "Índice de difusão do IPCA",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 4466,
+   "nome": "Núcleo do IPCA (médias aparadas)",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 13521,
+   "nome": "Meta de inflação (centro)",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
    "codigo": 1,
    "nome": "Dólar",
    "primeira": "2026-06-15T12:55:43-03:00",
@@ -119,6 +155,18 @@
    "nome": "IBC-Br (prévia do PIB)",
    "primeira": "2026-06-15T15:06:04-03:00",
    "versoes": 10
+  },
+  {
+   "codigo": 24364,
+   "nome": "IBC-Br com ajuste sazonal (prévia do PIB)",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 28763,
+   "nome": "Empregos formais (estoque do CAGED)",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
   },
   {
    "codigo": 24369,
@@ -151,6 +199,66 @@
    "versoes": 2
   },
   {
+   "codigo": 29037,
+   "nome": "Endividamento das famílias",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 29034,
+   "nome": "Comprometimento de renda das famílias",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20783,
+   "nome": "Spread médio do crédito",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20740,
+   "nome": "Juros do crédito livre (pessoa física)",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20772,
+   "nome": "Juros do financiamento imobiliário",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20612,
+   "nome": "Saldo do financiamento imobiliário",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20579,
+   "nome": "Saldo do crédito consignado",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20587,
+   "nome": "Saldo do cartão rotativo",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 20573,
+   "nome": "Saldo do cheque especial",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 21128,
+   "nome": "Inadimplência do cartão parcelado",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
@@ -161,6 +269,24 @@
    "nome": "Dívida líquida do setor público",
    "primeira": "2026-11-13T13:34:20-03:00",
    "versoes": 4
+  },
+  {
+   "codigo": 13762,
+   "nome": "Dívida bruta do governo geral",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 5793,
+   "nome": "Resultado primário do setor público",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
+  },
+  {
+   "codigo": 5727,
+   "nome": "Resultado nominal do setor público",
+   "primeira": "2026-12-18T17:04:48-03:00",
+   "versoes": 1
   }
  ]
 }
