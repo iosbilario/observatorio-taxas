@@ -421,6 +421,22 @@ def series_config() -> list[dict]:
     return yaml.safe_load((ROOT / "config.yml").read_text(encoding="utf-8"))["series"]
 
 
+def validar_fontes() -> None:
+    """config.yml, o catálogo do MCP e PAGINAS precisam listar as mesmas séries.
+
+    As páginas de navegação (hub PT e EN, home, dados abertos) derivam dessas
+    fontes. Se uma série nova entrar numa delas e faltar noutra, ela ganha
+    página própria mas some de um índice, como quase aconteceu em 18/12/2026.
+    Aqui o build quebra na hora, nomeando os códigos divergentes.
+    """
+    cfg = {item["codigo"] for item in series_config()}
+    for nome, fonte in (("servidor_mcp/catalogo.py", set(cat.SERIES)), ("PAGINAS", set(PAGINAS))):
+        if fonte != cfg:
+            raise SystemExit(
+                f"listas de séries divergentes: config.yml tem {sorted(cfg)}; {nome} tem {sorted(fonte)}; "
+                f"faltam em {nome}: {sorted(cfg - fonte)}; sobram em {nome}: {sorted(fonte - cfg)}")
+
+
 def mensal(codigo: int) -> bool:
     return cat.SERIES[codigo]["periodicidade"].startswith("mensal")
 
@@ -496,7 +512,25 @@ CSS_CONVITE = ('<style>.convite{margin:.2rem 0 1.2rem}.convite-a{display:inline-
                '.convite-a:hover{border:0;filter:brightness(1.08)}</style>\n')
 
 
-def head(title: str, desc: str, canonical: str, jsonld: str, crumb: str) -> str:
+HUB_CSS = """<style>
+.tabela-indicadores{table-layout:fixed;width:100%;min-width:720px}
+.tabela-indicadores .c-ind{width:auto}
+.tabela-indicadores .c-val{width:22%}
+.tabela-indicadores .c-ref{width:16%}
+.tabela-indicadores .c-prod{width:10%}
+.tabela-indicadores .c-sgs{width:8%}
+.tabela-indicadores th.num{text-align:right}
+.tabela-indicadores tr.grupo-linha th{font-family:"Fraunces",Georgia,serif;font-size:1.02rem;font-weight:600;
+color:var(--papel);background:var(--campo);border-top:2px solid var(--carimbo);padding-top:.65rem;padding-bottom:.65rem}
+.tabela-indicadores tr.grupo-linha .grupo-n{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:400;
+letter-spacing:.08em;text-transform:uppercase;color:var(--papel-45);margin-left:.5rem;white-space:nowrap}
+.hub-temas{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 .4rem}
+@media(max-width:520px){.tabela-indicadores{min-width:680px}}
+</style>
+"""
+
+
+def head(title: str, desc: str, canonical: str, jsonld: str, crumb: str, extra: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -519,7 +553,7 @@ def head(title: str, desc: str, canonical: str, jsonld: str, crumb: str) -> str:
 <meta property="og:image" content="{BASE_URL}/og-image.png"/>
 {jsonld}
 <style>{CSS}{EXTRA_CSS}</style>
-{goatcounter_beacon()}
+{extra}{goatcounter_beacon()}
 </head>
 <body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <!-- nav:start -->
@@ -1038,8 +1072,9 @@ def hub(linhas: list[dict]) -> str:
     ultimo_ipca = load_history(433)[-1]["dt"]
     title = "Indicadores econômicos do Brasil hoje | Observatório de Taxas"
     desc = (f"Os {len(linhas)} indicadores acompanhados pelo Observatório de Taxas, com valor atual, data de referência "
-            "e produtor: juros, inflação, câmbio, atividade, crédito, setor externo e fiscal. Dados oficiais do SGS do "
-            "Banco Central, conferidos em tentativas de hora em hora.")
+            "e produtor: juros, inflação, câmbio, atividade, crédito, setor externo e fiscal. Dados oficiais, a maioria "
+            "via SGS do Banco Central e o estoque de empregos formais via Novo CAGED (MTE), conferidos em tentativas de "
+            "hora em hora.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Indicadores", HUB_URL)])
     lista = {
         "@context": "https://schema.org", "@type": "ItemList", "name": "Indicadores econômicos do Brasil",
@@ -1055,25 +1090,45 @@ def hub(linhas: list[dict]) -> str:
     }
     jsonld = (jsonld_script(lista) + "\n" + jsonld_script(catalogo) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
-    blocos, grupo_atual = [], None
+    # Uma tabela só para os grupos todos, com as larguras de coluna definidas
+    # uma vez no colgroup: Valor, Referência, Produtor e SGS alinham do
+    # primeiro ao último grupo. Antes cada grupo era uma tabela separada e as
+    # colunas nasciam tortas de um grupo para o outro (apontado em 18/12/2026).
+    # Os grupos viram linhas de cabeçalho dentro da mesma tabela, e o índice
+    # de temas acima leva a cada uma.
+    contagem: dict[str, int] = {}
+    for l in linhas:
+        contagem[l["grupo"]] = contagem.get(l["grupo"], 0) + 1
+
+    def gid(grupo: str) -> str:
+        return "g-" + "".join(c if c.isalnum() else "-" for c in grupo.lower())
+
+    temas = "".join(
+        f'<a class="pill" href="#{gid(g)}">{e(g)} · {n}</a>' for g, n in contagem.items())
+    blocos = [f'<nav class="hub-temas" aria-label="Temas dos indicadores">{temas}</nav>',
+              '<div class="rolagem"><table class="tabela-hub tabela-indicadores">'
+              '<colgroup><col class="c-ind"><col class="c-val"><col class="c-ref">'
+              '<col class="c-prod"><col class="c-sgs"></colgroup>'
+              '<thead><tr><th scope="col">Indicador</th><th scope="col" class="num">Valor</th>'
+              '<th scope="col">Referência</th><th scope="col">Produtor</th>'
+              '<th scope="col">SGS</th></tr></thead><tbody>']
+    grupo_atual = None
     for l in linhas:
         if l["grupo"] != grupo_atual:
-            if grupo_atual is not None:
-                blocos.append("</tbody></table></div>")
             grupo_atual = l["grupo"]
-            gid = "g-" + "".join(c if c.isalnum() else "-" for c in grupo_atual.lower())
-            blocos.append(f'<h2 class="grupo" id="{gid}">{e(grupo_atual)}</h2>'
-                          '<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Indicador</th>'
-                          '<th scope="col">Valor</th><th scope="col">Referência</th><th scope="col">Produtor</th>'
-                          '<th scope="col">SGS</th></tr></thead><tbody>')
+            n = contagem[grupo_atual]
+            blocos.append(f'<tr class="grupo-linha"><th colspan="5" id="{gid(grupo_atual)}" '
+                          f'scope="colgroup">{e(grupo_atual)} '
+                          f'<span class="grupo-n">{n} {"série" if n == 1 else "séries"}</span></th></tr>')
         blocos.append(f'<tr><td><a href="{l["url"]}">{e(l["curto"])}</a></td><td class="num">{e(l["valor"])}</td>'
                       f'<td>{e(l["ref"])}</td><td>{e(l["produtor"])}</td><td>{l["codigo"]}</td></tr>')
     blocos.append("</tbody></table></div>")
     corpo = f"""<article>
 <h1>Indicadores econômicos do Brasil hoje</h1>
 <p class="lead">Os {len(linhas)} indicadores acompanhados pelo Observatório de Taxas, com o último valor publicado,
-a data de referência e quem produz cada número. Todos vêm da API pública do SGS do Banco Central do Brasil e são
-conferidos em tentativas de hora em hora.</p>
+a data de referência e quem produz cada número. A maioria vem da API pública do SGS do Banco Central do Brasil, e o
+estoque de empregos formais vem do Novo CAGED, do Ministério do Trabalho e Emprego. Todas são conferidas em
+tentativas de hora em hora.</p>
 <p class="mut">Cada indicador tem uma página com o que ele mede, os últimos 12 meses, gráfico, ficha técnica e a
 série completa em JSON. Os números fechados de cada mês e de cada ano ficam lado a lado nas páginas de
 <a href="{HUB_URL}{MESES[ultimo_ipca.month - 1]}-{ultimo_ipca.year}/">índices de {MESES[ultimo_ipca.month - 1]} de {ultimo_ipca.year}</a>
@@ -1086,12 +1141,13 @@ cada grupo. Para baixar tudo em CSV pronto para o Excel ou em JSON, veja
 e assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
 {"".join(blocos)}
 </article>"""
-    return head(title, desc, HUB_URL, jsonld, crumb_html) + corpo + rodape(
+    return head(title, desc, HUB_URL, jsonld, crumb_html, extra=HUB_CSS) + corpo + rodape(
         "IPCA, IPCA-15, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
-        "as demais séries pelo Banco Central do Brasil")
+        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil")
 
 
 def main() -> None:
+    validar_fontes()
     linhas = []
     gerados = 0
     for item in series_config():

@@ -456,24 +456,50 @@ Source: SGS series {codigo} from the Central Bank of Brazil.</p>
     escreve(rel, pagina(rel, titulo, descricao, corpo, dataset_ld(codigo, f"{BASE}/en/{rel}")))
 
 
+GRUPOS_EN = {"Juros": "Interest rates", "Inflação": "Inflation", "Câmbio": "Exchange rates",
+             "Atividade & Emprego": "Activity & employment", "Crédito": "Credit",
+             "Setor externo e fiscal": "External sector & public finances"}
+
+
 def pagina_indice_indicadores() -> None:
     rel = "indicadores/"
-    linhas = "".join(linha_serie(c) for c in SERIES_EN)
+    # Mesma estrutura do hub PT: uma tabela só, na ordem e nos grupos do
+    # config.yml, com linhas de cabeçalho por grupo e larguras de coluna
+    # definidas uma vez. Antes o EN era uma lista corrida sem grupos.
+    import build_indicadores as _bi
+    partes, grupo_atual = [], None
+    for item in _bi.series_config():
+        if item["grupo"] != grupo_atual:
+            grupo_atual = item["grupo"]
+            nome_en = GRUPOS_EN.get(grupo_atual, grupo_atual)
+            partes.append(f'<tr class="grupo-linha"><th colspan="4" scope="colgroup">{esc(nome_en)}</th></tr>')
+        partes.append(linha_serie(item["codigo"]))
+    linhas = "".join(partes)
+    estilo = """<style>
+.tabela-indicadores-en{table-layout:fixed;width:100%;min-width:680px}
+.tabela-indicadores-en .c-ind{width:auto}
+.tabela-indicadores-en .c-val{width:24%}
+.tabela-indicadores-en .c-ref{width:18%}
+.tabela-indicadores-en .c-sgs{width:12%}
+.tabela-indicadores-en tr.grupo-linha th{font-family:"Fraunces",Georgia,serif;font-size:1.02rem;font-weight:600;
+color:var(--papel);background:var(--campo);border-top:2px solid var(--carimbo);padding-top:.65rem;padding-bottom:.65rem}
+</style>"""
     corpo = f"""
 <p class="crumb"><a href="../index.html">Dashboard</a> / Indicators</p>
 <h1>Brazilian economic indicators</h1>
-<p class="lead">Official series from the Central Bank of Brazil, IBGE, FGV IBRE and B3,
-each with its source, reference date and history since 2015.</p>
+<p class="lead">Official series from the Central Bank of Brazil, IBGE, FGV IBRE, B3 and the
+Ministry of Labour and Employment (Novo CAGED), each with its source, reference date and
+history since 2015.</p>
 <section class="card">
-<div style="overflow-x:auto"><table>
-<caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
+<div style="overflow-x:auto"><table class="tabela-indicadores-en">
+<caption>Latest value of each indicator, with reference date and source</caption><colgroup><col class="c-ind"><col class="c-val"><col class="c-ref"><col class="c-sgs"></colgroup><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 </section>
 """
     escreve(rel, pagina(rel, "Brazilian economic indicators | Observatório de Taxas",
-                        "Selic, IPCA, CDI, USD/BRL and 23 more official Brazilian series with source, reference date and history since 2015.",
-                        corpo))
+                        f"Selic, IPCA, CDI, USD/BRL and {len(SERIES_EN) - 4} more official Brazilian series with source, reference date and history since 2015.",
+                        corpo, extra_head=estilo))
 
 
 def pagina_home() -> None:
@@ -485,7 +511,7 @@ def pagina_home() -> None:
 <div class="bento-en">
 <div class="bento-hero">
 <h1>Brazil's indicators, today.</h1>
-<p class="lead">Selic, IPCA, the dollar and 24 more official series straight from the
+<p class="lead">Selic, IPCA, the dollar and {len(SERIES_EN) - 3} more official series straight from the
 Central Bank of Brazil, with the source of every number and history since 2015.
 Free, no sign-up, open code.</p>
 </div>
@@ -555,7 +581,7 @@ html[data-theme] .bento-en .bento-ferramentas{grid-column:span 4}
 </style>
 """
     escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
-                       "Selic, IPCA, USD/BRL, CDI and 23 more official Brazilian series, with the source of every number and history since 2015. Free and open.",
+                       f"Selic, IPCA, USD/BRL, CDI and {len(SERIES_EN) - 4} more official Brazilian series, with the source of every number and history since 2015. Free and open.",
                        corpo, ld, extra_head=estilo_bento))
 
 
@@ -589,7 +615,7 @@ their producers' terms and are not relicensed. Full terms in
 </section>
 """
     escreve(rel, pagina(rel, "Open data: Brazilian series in CSV and JSON | Observatório de Taxas",
-                        "Download Selic, IPCA, CDI, USD/BRL and 23 more official Brazilian series in CSV and JSON, with producer, license and history since 2015.",
+                        f"Download Selic, IPCA, CDI, USD/BRL and {len(SERIES_EN) - 4} more official Brazilian series in CSV and JSON, with producer, license and history since 2015.",
                         corpo))
 
 
@@ -884,6 +910,15 @@ simulator with custom amounts and dates is in Portuguese:
 
 
 def main() -> None:
+    # SERIES_EN é a tradução manual dos nomes; se uma série do config.yml não
+    # tiver tradução, ela some do índice EN em silêncio. Quebrar aqui, como o
+    # PT faz com PAGINAS, nomeando os códigos que faltam ou sobram.
+    import build_indicadores as _bi
+    _cfg = {item["codigo"] for item in _bi.series_config()}
+    if set(SERIES_EN) != _cfg:
+        raise SystemExit(
+            f"SERIES_EN diverge de config.yml: faltam {sorted(_cfg - set(SERIES_EN))}; "
+            f"sobram {sorted(set(SERIES_EN) - _cfg)}")
     pagina_home()
     pagina_indice_indicadores()
     for codigo in SERIES_EN:
