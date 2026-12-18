@@ -9,8 +9,10 @@ para o agendador que chamar isto poder avisar. Não grava nada.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -21,6 +23,17 @@ REACOES = "https://reacoes.observatoriodetaxas.tec.br"
 # A coleta tenta de hora em hora e o carimbo de conferência anda no
 # máximo a cada 6 horas. Passou de 13 horas sem conferência, parou.
 LIMITE_COLETA_HORAS = 13
+
+
+def ler_comeco(resposta) -> bytes:
+    # Só o começo basta: meta.json é pequeno e página não precisa ser
+    # baixada inteira para provar que respondeu. Resposta grande em
+    # pedaços pode fechar no meio da leitura parcial, e o que já veio
+    # serve, porque o status já foi conferido por quem chamou.
+    try:
+        return resposta.read(65536)
+    except http.client.IncompleteRead as erro:
+        return erro.partial or b""
 
 
 def buscar(url: str, origem: str | None = None) -> tuple[int, bytes]:
@@ -34,15 +47,19 @@ def buscar(url: str, origem: str | None = None) -> tuple[int, bytes]:
             return None
 
     abridor = urllib.request.build_opener(SemRedirecionar)
-    try:
-        with abridor.open(pedido, timeout=20) as resposta:
-            # Só o começo basta: meta.json é pequeno e página não precisa
-            # ser baixada inteira para provar que respondeu.
-            return resposta.status, resposta.read(65536)
-    except urllib.error.HTTPError as erro:
-        return erro.code, erro.read(65536)
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return 0, b""
+    # Falha de rede isolada não é queda: tenta de novo antes de acusar,
+    # para o alerta de hora em hora não disparar por um soluço.
+    for tentativa in range(3):
+        try:
+            with abridor.open(pedido, timeout=20) as resposta:
+                return resposta.status, ler_comeco(resposta)
+        except urllib.error.HTTPError as erro:
+            return erro.code, ler_comeco(erro)
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.HTTPException):
+            if tentativa < 2:
+                time.sleep(1)
+    return 0, b""
 
 
 def idade_coleta_horas(meta: dict, agora: datetime) -> float | None:
