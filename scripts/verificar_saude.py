@@ -79,38 +79,69 @@ def verificar(agora: datetime | None = None, buscar_fn=buscar) -> list[str]:
     agora = agora or datetime.now(timezone.utc)
     problemas: list[str] = []
 
-    status, _ = buscar_fn(f"{SITE}/")
-    if status != 200:
-        problemas.append(f"site principal respondeu {status}, esperado 200")
+    # Resposta fora do esperado também pode ser soluço da borda: em
+    # 17/12 e em 18/12 a API da admin respondeu 301 uma vez, em vez do
+    # 401 de sempre, e voltou ao normal na chamada seguinte, e uma
+    # leitura cortada do meta.json já derrubou o carimbo uma vez.
+    # Cada checagem repete até 3 vezes e só vira problema se falhar
+    # em todas, para o alerta de hora em hora não disparar à toa.
+    def checar(avaliar) -> str | None:
+        problema = avaliar()
+        for _ in range(2):
+            if problema is None:
+                break
+            time.sleep(1)
+            problema = avaliar()
+        return problema
 
-    status, corpo = buscar_fn(f"{SITE}/data/meta.json")
-    if status != 200:
-        problemas.append(f"meta.json respondeu {status}, esperado 200")
-    else:
+    def site_principal() -> str | None:
+        status, _ = buscar_fn(f"{SITE}/")
+        if status != 200:
+            return f"site principal respondeu {status}, esperado 200"
+        return None
+
+    def meta() -> str | None:
+        status, corpo = buscar_fn(f"{SITE}/data/meta.json")
+        if status != 200:
+            return f"meta.json respondeu {status}, esperado 200"
         try:
             idade = idade_coleta_horas(json.loads(corpo), agora)
         except (ValueError, TypeError):
             idade = None
         if idade is None:
-            problemas.append("meta.json sem carimbo de conferência legível")
-        elif idade > LIMITE_COLETA_HORAS:
-            problemas.append(
+            return "meta.json sem carimbo de conferência legível"
+        if idade > LIMITE_COLETA_HORAS:
+            return (
                 f"coleta parada: última conferência há {idade:.1f} horas, "
                 f"limite de {LIMITE_COLETA_HORAS} horas")
+        return None
 
-    status, _ = buscar_fn(f"{ADMIN}/")
-    if status not in (301, 302, 303, 307, 308):
-        problemas.append(
-            f"admin deslogada respondeu {status}, esperado redirecionar para o login")
+    def admin_raiz() -> str | None:
+        status, _ = buscar_fn(f"{ADMIN}/")
+        if status not in (301, 302, 303, 307, 308):
+            return (
+                f"admin deslogada respondeu {status}, "
+                "esperado redirecionar para o login")
+        return None
 
-    status, _ = buscar_fn(f"{ADMIN}/api/stats")
-    if status != 401:
-        problemas.append(f"API da admin deslogada respondeu {status}, esperado 401")
+    def admin_api() -> str | None:
+        status, _ = buscar_fn(f"{ADMIN}/api/stats")
+        if status != 401:
+            return f"API da admin deslogada respondeu {status}, esperado 401"
+        return None
 
-    status, _ = buscar_fn(f"{REACOES}/?slug=rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
-                          origem=SITE)
-    if status != 200:
-        problemas.append(f"reações responderam {status}, esperado 200")
+    def reacoes() -> str | None:
+        status, _ = buscar_fn(
+            f"{REACOES}/?slug=rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
+            origem=SITE)
+        if status != 200:
+            return f"reações responderam {status}, esperado 200"
+        return None
+
+    for avaliar in (site_principal, meta, admin_raiz, admin_api, reacoes):
+        problema = checar(avaliar)
+        if problema is not None:
+            problemas.append(problema)
 
     return problemas
 

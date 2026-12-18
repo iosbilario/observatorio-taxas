@@ -33,6 +33,38 @@ class VerificarSaude(unittest.TestCase):
     def test_tudo_saudavel(self):
         self.assertEqual(vs.verificar(AGORA, buscar_ok), [])
 
+    def test_301_transitorio_da_admin_nao_vira_problema(self):
+        chamadas = {"api": 0}
+
+        def buscar_intermittente(url, origem=None):
+            if url.startswith(vs.ADMIN + "/api/"):
+                chamadas["api"] += 1
+                if chamadas["api"] == 1:
+                    return 301, b""
+            return buscar_ok(url, origem)
+        self.assertEqual(vs.verificar(AGORA, buscar_intermittente), [])
+        self.assertEqual(chamadas["api"], 2)
+
+    def test_meta_cortado_na_primeira_leitura_se_recupera(self):
+        chamadas = {"meta": 0}
+
+        def buscar_cortado(url, origem=None):
+            if url.endswith("/data/meta.json"):
+                chamadas["meta"] += 1
+                if chamadas["meta"] == 1:
+                    return 200, b'{"conferido_em": "2026-12-17T22:'
+            return buscar_ok(url, origem)
+        self.assertEqual(vs.verificar(AGORA, buscar_cortado), [])
+        self.assertEqual(chamadas["meta"], 2)
+
+    def test_301_persistente_da_admin_continua_problema(self):
+        def buscar_sempre_301(url, origem=None):
+            if url.startswith(vs.ADMIN + "/api/"):
+                return 301, b""
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_sempre_301)
+        self.assertTrue(any("API da admin" in p for p in problemas))
+
     def test_coleta_parada_aparece(self):
         def buscar_velho(url, origem=None):
             if url.endswith("/data/meta.json"):
