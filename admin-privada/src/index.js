@@ -10,7 +10,11 @@ const HEADERS = {
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
-  "Cache-Control": "no-store",
+  // Página e APIs da admin nunca reaproveitam cache do navegador:
+  // dado privado e recém-ligado (borda) não pode voltar velho.
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  "Pragma": "no-cache",
+  "Expires": "0",
   "X-Robots-Tag": "noindex, nofollow",
 };
 const SESSAO = "obs_admin_sessao";
@@ -20,6 +24,10 @@ const DURACAO = 7 * 24 * 3600;
 function comHeaders(resp) {
   const r = new Response(resp.body, resp);
   for (const [k, v] of Object.entries(HEADERS)) r.headers.set(k, v);
+  // Sem validadores, o navegador não revalida nem reaproveita cópia
+  // antiga da página, do script ou de uma resposta de API.
+  r.headers.delete("ETag");
+  r.headers.delete("Last-Modified");
   return r;
 }
 const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)))
