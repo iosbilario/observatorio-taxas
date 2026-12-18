@@ -654,6 +654,7 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/agosto-2026/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/cdi/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/comprometimento-de-renda/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/desemprego/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dezembro-2015/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dezembro-2016/</loc><lastmod>2026-12-12</lastmod></url>
@@ -666,9 +667,12 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dezembro-2023/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dezembro-2024/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dezembro-2025/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/divida-bruta/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/divida-liquida/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dolar/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/dolar-compra/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/empregos-formais/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/endividamento-das-familias/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/euro/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/fevereiro-2015/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/fevereiro-2016/</loc><lastmod>2026-12-12</lastmod></url>
@@ -683,22 +687,28 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/fevereiro-2025/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/fevereiro-2026/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ibc-br/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ibc-br-ajustado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/igp-di/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/igp-m/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/inadimplencia/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/inadimplencia-cartao-parcelado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/inpc/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-12-meses/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-15/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-aracaju/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-belem/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-belo-horizonte/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-brasilia/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-campo-grande/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-curitiba/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-difusao/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-fortaleza/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-goiania/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-grande-vitoria/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-livres/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-nucleo-medias-aparadas/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-por-grupo/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-por-regiao/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-porto-alegre/</loc><lastmod>2026-12-12</lastmod></url>
@@ -708,6 +718,7 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-salvador/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-sao-luis/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-sao-paulo/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/ipca-servicos/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/janeiro-2015/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/janeiro-2016/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/janeiro-2017/</loc><lastmod>2026-12-12</lastmod></url>
@@ -744,7 +755,9 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/junho-2024/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/junho-2025/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/junho-2026/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/juros-credito-pf/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/juros-financiamento-imobiliario/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/maio-2015/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/maio-2016/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/maio-2017/</loc><lastmod>2026-12-12</lastmod></url>
@@ -769,6 +782,7 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/mar%C3%A7o-2024/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/mar%C3%A7o-2025/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/mar%C3%A7o-2026/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/meta-de-inflacao/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/meta-selic/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/novembro-2015/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/novembro-2016/</loc><lastmod>2026-12-12</lastmod></url>
@@ -797,8 +811,14 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/poupanca/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/poupanca-regra-antiga/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/resultado-nominal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/resultado-primario/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/salario-minimo/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-cartao-rotativo/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-cheque-especial/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-consignado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/saldo-financiamento-imobiliario/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/setembro-2015/</loc><lastmod>2026-12-12</lastmod></url>
@@ -813,6 +833,7 @@
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/setembro-2024/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/setembro-2025/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/setembro-2026/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/indicadores/spread-do-credito/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/taxa-legal/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/tjlp/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/indicadores/tr/</loc><lastmod>2026-12-18</lastmod></url>
@@ -886,29 +907,50 @@
   <url><loc>https://observatoriodetaxas.tec.br/en/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/cdi/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/comprometimento-de-renda/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/desemprego/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/divida-bruta/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/divida-liquida/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/dolar/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/dolar-compra/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/empregos-formais/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/endividamento-das-familias/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/euro/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ibc-br/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ibc-br-ajustado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/igp-di/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/igp-m/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/inadimplencia/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/inadimplencia-cartao-parcelado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/inpc/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-12-meses/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-15/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-administrados/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-difusao/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-livres/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-nucleo-medias-aparadas/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/ipca-servicos/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/juros-credito-pf/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/juros-do-credito/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/juros-financiamento-imobiliario/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/meta-de-inflacao/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/meta-selic/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/poupanca/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/poupanca-regra-antiga/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/reservas-internacionais/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/resultado-nominal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/resultado-primario/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/salario-minimo/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/saldo-cartao-rotativo/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/saldo-cheque-especial/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/saldo-consignado/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/saldo-de-credito/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/saldo-financiamento-imobiliario/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/selic-acumulada-no-mes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/selic-efetiva/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/spread-do-credito/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/taxa-legal/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/tjlp/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://observatoriodetaxas.tec.br/en/indicadores/tr/</loc><lastmod>2026-12-18</lastmod></url>

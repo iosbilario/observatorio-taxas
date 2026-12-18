@@ -48,13 +48,13 @@
 
 Observatório de Taxas (Rates Observatory) publishes Brazilian economic
 indicators (Selic, IPCA, INPC, IGP-M, CDI, exchange rates, credit,
-unemployment and more, 27 series) with the full history behind every number.
+unemployment and more, 48 series) with the full history behind every number.
 A robot tries to collect the series every hour and records each change as a commit
 in this repository. The site is static, free and needs no account, with light
 and dark modes built with [Refy Design](https://refy.design/). The core of
 the site also exists in English, at
 [observatoriodetaxas.tec.br/en](https://observatoriodetaxas.tec.br/en/?utm_source=github&utm_campaign=readme):
-home page, all 27 series, calculators, MCP and open data, generated from the
+home page, all 48 series, calculators, MCP and open data, generated from the
 same data. The sitemap holds 852 URLs.
 
 ## Meet the Observatory
@@ -108,7 +108,7 @@ The Observatory keeps that path:
 | What changed in this collection? | New observations and changed values in the latest collection, separating open periods from closed ones | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Historical version | The series as the Observatory recorded it up to a date, compared with the current one, with a shareable link | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Generates the code to embed a chart that updates itself | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
-| Open data | All 27 series in JSON and in CSV formatted for Brazilian Excel, with producer, license and latest value of each | [/en/dados/](https://observatoriodetaxas.tec.br/en/dados/?utm_source=github&utm_campaign=readme) |
+| Open data | All 48 series in JSON and in CSV formatted for Brazilian Excel, with producer, license and latest value of each | [/en/dados/](https://observatoriodetaxas.tec.br/en/dados/?utm_source=github&utm_campaign=readme) |
 | MCP server | Query indicators, series and calculations from inside ChatGPT, Claude and other MCP clients | [/en/mcp/](https://observatoriodetaxas.tec.br/en/mcp/?utm_source=github&utm_campaign=readme) |
 
 ## MCP server (ChatGPT and Claude)
@@ -198,6 +198,16 @@ To learn more: [refy.design](https://refy.design/) ·
 [code on GitHub](https://github.com/viniciuscoimbra/refy-design) (leave a ⭐) ·
 [theme per file](https://refy.design/docs) ·
 [story of an app built with Refy](https://lbptecnologia.com.br/blog/refy-design-meuconfere/) (in Portuguese).
+
+## Curation credits
+
+The December 2026 expansion, which took the Observatory from 27 to 48
+series, started from the catalog curation of
+[mcp-brasil-macro](https://github.com/schavarski-thais/mcp-brasil-macro)
+by [Thaís Schavarski](https://github.com/schavarski-thais), published
+under the MIT license. Every code was checked against the SGS before
+being added, and the data remains that of the official sources, each
+under its own license (see [LICENSE-DADOS.md](LICENSE-DADOS.md)).
 
 ## Architecture
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_en.py — Núcleo em inglês do site, sob docs/en/.
 
-Gera as páginas EN do núcleo (home, indicadores e as 27 séries, calculadoras
+Gera as páginas EN do núcleo (home, indicadores e as 48 séries, calculadoras
 principais, MCP, dados abertos, Focus e Tesouro Direto) a partir dos mesmos
 arquivos de dados e do mesmo catálogo das páginas PT. Nenhuma conta é
 duplicada: valores vêm de data/*.json e das funções compartilhadas; aqui
@@ -70,6 +70,27 @@ SERIES_EN: dict[int, dict] = {
     4513: dict(name="Public-sector net debt", desc="Consolidated net debt of the public sector, covering federal, state and municipal governments, the central bank and state-owned companies, as a share of GDP."),
     29543: dict(name="Legal interest rate (monthly)", desc="Statutory default interest rate for civil obligations when no other rate applies, equal to the Selic minus the previous month's IPCA-15, floored at zero."),
     1619: dict(name="National minimum wage", desc="Monthly national minimum wage in force, set by federal decree and distributed by the central bank through the SGS."),
+    4449: dict(name="IPCA administered prices (monthly)", desc="Monthly change in administered prices within the IPCA, calculated by the central bank from IBGE data: regulated prices such as electricity tariffs, fuel, health plans and public transport."),
+    11428: dict(name="IPCA market-set prices (monthly)", desc="Monthly change in market-set (non-administered) prices within the IPCA, calculated by the central bank from IBGE data."),
+    10844: dict(name="IPCA services (monthly)", desc="Monthly change in services within the IPCA, calculated by the central bank from IBGE data, covering items such as rent, school fees and airfare."),
+    21379: dict(name="IPCA diffusion index", desc="Share of IPCA subitems that became more expensive in the month, calculated by the central bank: it measures how widespread inflation is, not how large it is."),
+    4466: dict(name="IPCA core inflation, trimmed mean (monthly)", desc="Core IPCA inflation using the smoothed trimmed mean, calculated by the central bank to strip out the most extreme price changes and reveal the underlying trend."),
+    13521: dict(name="Inflation target (center)", desc="Center of the annual inflation target set by the National Monetary Council, one point per year, the benchmark against which 12-month IPCA is compared."),
+    24364: dict(name="IBC-Br economic activity index (seasonally adjusted)", desc="Monthly index tracking Brazilian economic activity, seasonally adjusted version highlighted by the central bank, often read as a preview of GDP."),
+    28763: dict(name="Formal employment stock (CAGED)", desc="Total stock of formal employment contracts at month-end, from the Labor Ministry's Novo CAGED registry, distributed by the central bank."),
+    29037: dict(name="Household indebtedness", desc="Household debt to the financial system as a share of income accumulated over the previous 12 months, including mortgage credit."),
+    29034: dict(name="Household debt-service burden", desc="Seasonally adjusted share of monthly household income absorbed by debt service (interest and amortization) owed to the financial system."),
+    20783: dict(name="Average credit spread", desc="Average spread on credit operations, in percentage points: the difference between the rate charged to borrowers and the rate banks pay to fund the loans."),
+    20740: dict(name="Average free-market credit rate, households", desc="Volume-weighted average interest rate on new free-market credit operations taken by households in the month."),
+    20772: dict(name="Average mortgage rate, market rates", desc="Volume-weighted average interest rate on new market-rate mortgage loans to households."),
+    20612: dict(name="Mortgage credit balance, households", desc="Month-end outstanding balance of household mortgage credit with earmarked funds."),
+    20579: dict(name="Payroll loan balance", desc="Month-end outstanding balance of household payroll-deducted loans (consignado), including INSS retirees, public servants and private-sector workers."),
+    20587: dict(name="Revolving credit-card balance", desc="Month-end outstanding balance of households' revolving credit-card debt, the unpaid part of the bill that rolled over."),
+    20573: dict(name="Overdraft balance", desc="Month-end outstanding balance of overdraft credit used by households."),
+    21128: dict(name="Installment credit-card delinquency", desc="Share of households' installment credit-card portfolio with at least one installment more than 90 days overdue."),
+    13762: dict(name="General government gross debt", desc="Gross debt of the general government (federal, state and municipal) as a share of GDP, under the methodology used since 2008."),
+    5793: dict(name="Public-sector primary result (12 months)", desc="Consolidated public-sector primary result accumulated over 12 months as a share of GDP, in the central bank's NFSP statistics. Note the sign convention: a positive value is a financing need, that is, a primary deficit."),
+    5727: dict(name="Public-sector nominal result (12 months)", desc="Consolidated public-sector nominal result accumulated over 12 months as a share of GDP, including debt interest, in the central bank's NFSP statistics. A positive value is a nominal deficit."),
 }
 
 PRODUTOR_EN = {
@@ -79,6 +100,7 @@ PRODUTOR_EN = {
     "FGV IBRE": "FGV IBRE",
     "B3 S.A. — Brasil, Bolsa, Balcão": "B3 (Brazilian stock exchange)",
     "Instituto Brasileiro de Economia da Fundação Getulio Vargas": "FGV IBRE",
+    "Ministério do Trabalho e Emprego (Novo CAGED)": "Ministry of Labor and Employment (Novo CAGED)",
 }
 
 UNIDADE_EN = {
@@ -87,6 +109,9 @@ UNIDADE_EN = {
     "número-índice": "index number", "% da força de trabalho": "% of the labor force",
     "R$ milhões": "BRL millions", "US$ milhões": "USD millions", "% do PIB": "% of GDP",
     "% da carteira": "% of the portfolio", "R$ por mês": "BRL per month",
+    "% dos subitens": "% of subitems", "p.p.": "p.p.", "vínculos formais": "formal jobs",
+    "% da renda acumulada em 12 meses": "% of income accumulated over 12 months",
+    "% da renda": "% of household income",
 }
 
 
@@ -314,6 +339,49 @@ NEXT_EN: dict[int, list[tuple[str, str, str]]] = {
             ("Selic target rate", "/en/indicadores/meta-selic/", "The rate the legal rate derives from.")],
     1619: [("Monetary correction", "/en/correcao/", "Bring an old amount to today by an index."),
            ("Open data", "/en/dados/", "Every series in CSV and JSON.")],
+    4449: [("IPCA, official inflation", "/en/indicadores/ipca/", "The full index, of which administered prices are one part."),
+           ("IPCA market-set prices", "/en/indicadores/ipca-livres/", "The other side of the split, market prices."),
+           ("Contract readjustment", "/en/reajuste/", "How much a contract rises by IPCA or IGP-M.")],
+    11428: [("IPCA, official inflation", "/en/indicadores/ipca/", "The full index, of which market-set prices are one part."),
+            ("IPCA administered prices", "/en/indicadores/ipca-administrados/", "The other side of the split, regulated prices.")],
+    10844: [("IPCA, official inflation", "/en/indicadores/ipca/", "The full index, of which services are one part."),
+            ("IPCA administered prices", "/en/indicadores/ipca-administrados/", "The regulated part of inflation, for comparison.")],
+    21379: [("IPCA, official inflation", "/en/indicadores/ipca/", "The size of the rise, to read alongside its spread."),
+            ("IPCA in 12 months", "/en/indicadores/ipca-12-meses/", "Inflation compared with the target.")],
+    4466: [("IPCA, official inflation", "/en/indicadores/ipca/", "The full index, with nothing trimmed."),
+           ("IPCA diffusion index", "/en/indicadores/ipca-difusao/", "How widespread inflation is.")],
+    13521: [("IPCA in 12 months", "/en/indicadores/ipca-12-meses/", "The figure compared against this target."),
+            ("Focus bulletin", "/en/focus/", "Market projections for inflation.")],
+    24364: [("IBC-Br without seasonal adjustment", "/en/indicadores/ibc-br/", "The same GDP preview, unadjusted."),
+            ("Unemployment rate", "/en/indicadores/desemprego/", "The labor-market side of activity.")],
+    28763: [("Unemployment rate", "/en/indicadores/desemprego/", "The formal-jobs stock next to unemployment."),
+            ("National minimum wage", "/en/indicadores/salario-minimo/", "The floor for formal workers.")],
+    29037: [("Household debt-service burden", "/en/indicadores/comprometimento-de-renda/", "How much of the salary is already committed."),
+            ("Credit delinquency rate", "/en/indicadores/inadimplencia/", "The share of the portfolio overdue.")],
+    29034: [("Household indebtedness", "/en/indicadores/endividamento-das-familias/", "The size of the debt relative to income."),
+            ("Average credit interest rate", "/en/indicadores/juros-do-credito/", "What credit costs on average.")],
+    20783: [("Average credit interest rate", "/en/indicadores/juros-do-credito/", "The final rate, of which the spread is one part."),
+            ("Household free-market credit rate", "/en/indicadores/juros-credito-pf/", "The average rate households pay at the counter.")],
+    20740: [("Average credit spread", "/en/indicadores/spread-do-credito/", "The part of the rate that is not funding cost."),
+            ("Installment credit-card delinquency", "/en/indicadores/inadimplencia-cartao-parcelado/", "Delinquency in consumer credit.")],
+    20772: [("Mortgage credit balance", "/en/indicadores/saldo-financiamento-imobiliario/", "The size of the portfolio paying rates like this."),
+            ("Tesouro Direto", "/en/tesouro-direto/", "Government bond rates and prices.")],
+    20612: [("Average mortgage rate", "/en/indicadores/juros-financiamento-imobiliario/", "What joining this portfolio costs today."),
+            ("Household indebtedness", "/en/indicadores/endividamento-das-familias/", "Total household debt, where mortgages weigh most.")],
+    20579: [("Household debt-service burden", "/en/indicadores/comprometimento-de-renda/", "Payroll loans are deducted before the salary lands."),
+            ("Household indebtedness", "/en/indicadores/endividamento-das-familias/", "The size of the debt relative to income.")],
+    20587: [("Installment credit-card delinquency", "/en/indicadores/inadimplencia-cartao-parcelado/", "Delinquency in the other part of the card."),
+            ("Household debt-service burden", "/en/indicadores/comprometimento-de-renda/", "How much of the salary is already committed.")],
+    20573: [("Household free-market credit rate", "/en/indicadores/juros-credito-pf/", "The average rate where overdraft weighs in."),
+            ("Household debt-service burden", "/en/indicadores/comprometimento-de-renda/", "How much of the salary is already committed.")],
+    21128: [("Credit delinquency rate", "/en/indicadores/inadimplencia/", "Delinquency across the whole portfolio, for comparison."),
+            ("Revolving credit-card balance", "/en/indicadores/saldo-cartao-rotativo/", "The most expensive part of card debt.")],
+    13762: [("Public-sector net debt", "/en/indicadores/divida-liquida/", "The same debt net of government assets."),
+            ("Tesouro Direto", "/en/tesouro-direto/", "Rates and prices of the bonds that fund the debt.")],
+    5793: [("Public-sector nominal result", "/en/indicadores/resultado-nominal/", "The result with debt interest included."),
+           ("General government gross debt", "/en/indicadores/divida-bruta/", "The stock that the result pushes up or down.")],
+    5727: [("Public-sector primary result", "/en/indicadores/resultado-primario/", "The result before interest, to separate the two."),
+           ("General government gross debt", "/en/indicadores/divida-bruta/", "The stock that the result pushes up or down.")],
 }
 
 
@@ -427,7 +495,7 @@ Free, no sign-up, open code.</p>
 <caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
-<p class="mut">All 27 series: <a href="indicadores/">indicators index</a>.
+<p class="mut">All 48 series: <a href="indicadores/">indicators index</a>.
 Collection attempted every hour; each change becomes an auditable Git commit.</p>
 </section>
 <section class="card bento-ferramentas">

@@ -106,6 +106,31 @@ series:
   - codigo: 7478
     nome: "IPCA-15 - variação mensal (%)"
     grupo: "Inflação"
+  # --- Aberturas do IPCA calculadas pelo BCB (lote de 18/12/2026, códigos
+  # conferidos na entidade Series do OData do SGS; curadoria inicial a partir
+  # do catálogo MIT do mcp-brasil-macro, de Thaís Schavarski) ---
+  - codigo: 4449
+    # Nome oficial no SGS: "IPCA - Administrados" (conta de luz, combustíveis,
+    # plano de saúde, transporte público e outros preços regulados).
+    nome: "IPCA - preços administrados - variação mensal (%)"
+    grupo: "Inflação"
+  - codigo: 11428
+    nome: "IPCA - itens livres - variação mensal (%)"
+    grupo: "Inflação"
+  - codigo: 10844
+    nome: "IPCA - serviços - variação mensal (%)"
+    grupo: "Inflação"
+  - codigo: 21379
+    nome: "IPCA - índice de difusão (% dos subitens)"
+    grupo: "Inflação"
+  - codigo: 4466
+    nome: "IPCA - núcleo médias aparadas com suavização - variação mensal (%)"
+    grupo: "Inflação"
+  - codigo: 13521
+    # Série ANUAL (um ponto por ano, em 01/01): centro da meta de inflação
+    # definido pelo CMN para aquele ano.
+    nome: "Meta para a inflação - centro (% a.a.)"
+    grupo: "Inflação"
   # --- Câmbio ---
   - codigo: 1
     nome: "Câmbio USD/BRL - venda"
@@ -119,6 +144,13 @@ series:
   # --- Atividade & Emprego ---
   - codigo: 24363
     nome: "IBC-Br - índice (proxy do PIB)"
+    grupo: "Atividade & Emprego"
+  - codigo: 24364
+    nome: "IBC-Br - índice com ajuste sazonal (proxy do PIB)"
+    grupo: "Atividade & Emprego"
+  - codigo: 28763
+    # Estoque de vínculos formais do Novo CAGED (MTE), distribuído pelo SGS.
+    nome: "Estoque de empregos formais - Novo CAGED (vínculos)"
     grupo: "Atividade & Emprego"
   - codigo: 24369
     nome: "Taxa de desocupação - PNAD (%)"
@@ -136,10 +168,53 @@ series:
   - codigo: 21082
     nome: "Inadimplência da carteira de crédito - total (%)"
     grupo: "Crédito"
+  # --- Crédito: famílias, custo e modalidades PF (lote de 18/12/2026) ---
+  - codigo: 29037
+    nome: "Endividamento das famílias em relação à renda acumulada em 12 meses (%)"
+    grupo: "Crédito"
+  - codigo: 29034
+    nome: "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)"
+    grupo: "Crédito"
+  - codigo: 20783
+    nome: "Spread médio das operações de crédito - total (p.p.)"
+    grupo: "Crédito"
+  - codigo: 20740
+    nome: "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)"
+    grupo: "Crédito"
+  - codigo: 20772
+    nome: "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)"
+    grupo: "Crédito"
+  - codigo: 20612
+    nome: "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)"
+    grupo: "Crédito"
+  - codigo: 20579
+    nome: "Saldo do crédito pessoal consignado - total (R$ milhões)"
+    grupo: "Crédito"
+  - codigo: 20587
+    nome: "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)"
+    grupo: "Crédito"
+  - codigo: 20573
+    nome: "Saldo do cheque especial - pessoas físicas (R$ milhões)"
+    grupo: "Crédito"
+  - codigo: 21128
+    nome: "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)"
+    grupo: "Crédito"
   # --- Setor externo e fiscal ---
   - codigo: 13621
     nome: "Reservas internacionais - conceito caixa (US$ milhões)"
     grupo: "Setor externo e fiscal"
   - codigo: 4513
     nome: "Dívida líquida do setor público (% do PIB)"
+    grupo: "Setor externo e fiscal"
+  - codigo: 13762
+    nome: "Dívida bruta do governo geral (% do PIB)"
+    grupo: "Setor externo e fiscal"
+  - codigo: 5793
+    # NFSP: na convenção do BCB, valor POSITIVO é necessidade de financiamento,
+    # ou seja, DÉFICIT primário; valor negativo é superávit. Ver a ficha da série.
+    nome: "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)"
+    grupo: "Setor externo e fiscal"
+  - codigo: 5727
+    # Mesma convenção da NFSP: positivo é déficit nominal.
+    nome: "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)"
     grupo: "Setor externo e fiscal"

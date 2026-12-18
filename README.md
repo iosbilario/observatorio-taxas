@@ -47,13 +47,13 @@
 </p>
 
 O Observatório de Taxas publica indicadores econômicos do Brasil (Selic,
-IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 27 séries) com o histórico completo de
+IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 48 séries) com o histórico completo de
 cada número. Um robô tenta coletar as séries de hora em hora e grava cada mudança como
 um commit neste repositório. O site é estático, gratuito e sem cadastro, com
 modo claro e escuro feitos com o [Refy Design](https://refy.design/).
 O núcleo do site também existe em inglês, em
 [observatoriodetaxas.tec.br/en](https://observatoriodetaxas.tec.br/en/?utm_source=github&utm_campaign=readme):
-home, as 27 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
+home, as 48 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
 dados. São 852 URLs no sitemap.
 
 ## Conheça o Observatório
@@ -106,7 +106,7 @@ O Observatório guarda esse caminho:
 | O que mudou nesta coleta? | Observações novas e valores alterados na última coleta, separando período em andamento de período encerrado | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Versão histórica | A série como o Observatório a registrou até uma data, comparada com a atual, com link para compartilhar | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Gera o código para incorporar um gráfico que se atualiza sozinho | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
-| Dados abertos | As 27 séries em JSON e CSV no formato do Excel brasileiro, com produtor, licença e último dado de cada uma | [/dados/](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme) |
+| Dados abertos | As 48 séries em JSON e CSV no formato do Excel brasileiro, com produtor, licença e último dado de cada uma | [/dados/](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme) |
 | Servidor MCP | Consulta indicadores, séries e cálculos de dentro do ChatGPT, do Claude e de outros clientes MCP | [/mcp/](https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme) |
 
 ## Servidor MCP (ChatGPT e Claude)
@@ -196,6 +196,16 @@ Para conhecer: [refy.design](https://refy.design/) ·
 [código no GitHub](https://github.com/viniciuscoimbra/refy-design) (deixe uma ⭐) ·
 [tema por arquivo](https://refy.design/docs) ·
 [relato de um app feito com o Refy](https://lbptecnologia.com.br/blog/refy-design-meuconfere/).
+
+## Créditos de curadoria
+
+A ampliação de dezembro de 2026, que levou o Observatório de 27 para 48
+séries, partiu da curadoria do catálogo do
+[mcp-brasil-macro](https://github.com/schavarski-thais/mcp-brasil-macro),
+de [Thaís Schavarski](https://github.com/schavarski-thais), publicado sob a
+licença MIT. Os códigos foram conferidos um a um no SGS antes de entrar, e
+os dados continuam sendo os das fontes oficiais, cada um com a sua licença
+(ver [LICENSE-DADOS.md](LICENSE-DADOS.md)).
 
 ## Arquitetura
 
