@@ -127,7 +127,7 @@ produtores, cite o produtor indicado em cada linha e confira os termos dele ante
 </article>"""
     return bi.head(title, desc, DADOS_URL, jsonld, crumb_html) + corpo + bi.rodape(
         "IPCA, IPCA-15, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
-        "as demais séries pelo Banco Central do Brasil")
+        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil")
 
 
 def main() -> None:

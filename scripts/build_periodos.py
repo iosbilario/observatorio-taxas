@@ -131,7 +131,7 @@ O acumulado de 12 meses dos índices de inflação é a composição das 12 vari
 </article>"""
     return bi.head(title, desc, url, jsonld, crumb_html) + corpo + bi.rodape(
         "IPCA, IPCA-15, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
-        "as demais séries pelo Banco Central do Brasil")
+        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil")
 
 
 def pagina_ano(ano: int, hist: dict[int, list[dict]], meses: list[tuple[int, int]]) -> str:
@@ -189,7 +189,7 @@ calculadoras do site fazem a conta. Os níveis, como a meta Selic e a dívida, s
 </article>"""
     return bi.head(title, desc, url, jsonld, crumb_html) + corpo + bi.rodape(
         "IPCA, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
-        "as demais séries pelo Banco Central do Brasil")
+        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil")
 
 
 def main() -> None:
