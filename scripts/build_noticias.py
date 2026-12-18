@@ -96,6 +96,23 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "paf-2027-divida-federal-11-5-trilhoes",
+        "titulo": "PAF 2027: dívida federal pode chegar a R$ 11,5 trilhões",
+        "h1": "Dívida federal pode chegar a 11,5 trilhões de reais em 2027, projeta o Tesouro no PAF",
+        "desc": ("O Plano Anual de Financiamento de 2027 projeta a dívida pública federal entre 10,9 e "
+                 "11,5 trilhões de reais e quer reduzir o peso dos papéis ligados à Selic. Veja a conta "
+                 "do que a Selic custa na dívida e o gráfico da própria coleta."),
+        "resumo": ("Mais da metade da dívida rende pela Selic. O plano quer baixar essa fatia de "
+                   "51,3 por cento para algo entre 47 e 51 por cento no fim de 2027."),
+        "publicado": date(2026, 12, 18),
+        "revisado": date(2026, 12, 18),
+        "imagem": "foto-esplanada.jpg",
+        "imagem_credito": "Geraldo Magela, Agência Senado",
+        "imagem_alt": "Vista aérea da Esplanada dos Ministérios em Brasília, com os blocos dos ministérios e o Congresso Nacional",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
         "titulo": "RPM vê IPCA de 5,1% no fim de 2027, acima do teto da meta",
         "h1": "Banco Central projeta IPCA de 5,1 por cento no fim de 2027, acima do teto da meta",
@@ -1383,7 +1400,176 @@ as projeções novas, a situação datada e a data de revisão, no mesmo endere�
 """
 
 
+def corpo_paf_2027() -> str:
+    return """
+<div class="situacao">
+<p><b>Situação em 18 de dezembro de 2026.</b> O Tesouro Nacional divulgou hoje o Plano Anual de
+Financiamento (PAF) da dívida pública para 2027, com os documentos publicados às 14h30 e entrevista
+coletiva às 15 horas, com o secretário do Tesouro Nacional, Daniel Cardoso Leal. O PAF é um plano, com
+metas e projeções para o ano que vem. Ele não é o resultado de 2026, que só sai no fim de janeiro de
+2027, no Relatório Mensal da Dívida. Quando o fechamento de 2026 e os relatórios mensais de 2027
+saírem, este mesmo texto será atualizado no mesmo endereço, com a situação datada e a data de revisão
+novas.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-esplanada.jpg" width="1200" height="675" fetchpriority="high"
+alt="Vista aérea da Esplanada dos Ministérios em Brasília, com os blocos dos ministérios e o Congresso Nacional"/>
+<figcaption>Esplanada dos Ministérios em Brasília, onde fica o Ministério da Fazenda, em foto
+ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(36876058955).jpg">Geraldo Magela, da Agência Senado, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. A imagem foi recortada para o formato da página.</figcaption>
+</figure>
+
+<p class="resposta">A dívida pública federal deve fechar 2027 entre 10,9 e 11,5 trilhões de reais,
+segundo o PAF divulgado hoje pelo Tesouro Nacional. A projeção para o fim de 2026 é de 9,896 trilhões
+de reais. A conta da alta é direta: 10,9 trilhões sobre 9,896 trilhões dá 10,1 por cento a mais, e
+11,5 trilhões sobre o mesmo ponto de partida dá 16,2 por cento a mais. O dado medido mais recente é
+menor que os dois, porque é de outubro: 9,5 trilhões de reais, em nível recorde. Plano, projeção e
+número medido são três coisas diferentes, e este texto separa as três o tempo todo.</p>
+
+<h2>Os números do plano para 2027</h2>
+<p>A necessidade líquida de financiamento do governo federal em 2027 é de 2,171 trilhões de reais. A
+maior parte vem de vencimentos de títulos emitidos em anos anteriores. Os vencimentos da dívida
+interna em mercado somam 2,047 trilhões de reais. Os da dívida externa somam 27,6 bilhões de reais, e
+os encargos da carteira do Banco Central, que não podem ser refinanciados, somam 131,3 bilhões de reais.
+Necessidade de financiamento não é sinônimo de emissão nova no mesmo valor, porque o Tesouro
+também usa a reserva de liquidez para pagar compromisso.</p>
+<p>Essa reserva, o colchão da dívida, é de 1,217 trilhão de reais e cobre 6,6 meses de vencimentos,
+na conta do próprio Tesouro. As estimativas do plano usam como referência a posição da dívida em
+16 de dezembro de 2026. Então a projeção de 9,896 trilhões para o fim de 2026 ainda não é o ano
+fechado. É uma estimativa feita a duas semanas do fim do ano, e o número oficial sai no fim de
+janeiro.</p>
+<p>Outra mudança é o calendário do próprio plano. O PAF costumava sair no fim de janeiro do ano de
+referência. Desta vez saiu em dezembro do ano anterior, e o Tesouro disse que a antecipação veio
+para ficar. Para quem acompanha a dívida, isso adianta em um mês a leitura oficial do ano seguinte.</p>
+
+<h2>A meta central é dever menos à Selic</h2>
+<p>A composição que o Tesouro quer para o fim de 2027 mostra a intenção do plano. Os papéis ligados à
+Selic, os juros flutuantes, devem ficar entre 47 e 51 por cento do estoque. A projeção para o fim de
+2026 é de 51,3 por cento, e o dado medido de outubro é de 51,9 por cento. Ou seja, a meta é reduzir
+essa fatia, mesmo que aos poucos. Os prefixados devem ficar entre 22 e 26 por cento, os corrigidos
+pela inflação também entre 22 e 26 por cento, e os ligados ao câmbio entre 3 e 7 por cento, contra
+3,8 por cento projetados para o fim de 2026.</p>
+<p>No longo prazo, a carteira de referência do Tesouro é de 35 por cento em prefixados, 35 por cento
+em papéis de inflação, 23 por cento em Selic e 7 por cento em câmbio, com prazo médio de cinco anos.
+Comparando com a projeção de 2026, a distância maior está justamente na Selic: de 51,3 por cento para
+uma referência de 23 por cento. O próprio plano reconhece que chegar lá depende das contas públicas
+e das condições de mercado. Meta de composição não é promessa de composição, e o histórico do PAF é
+de faixas largas justamente porque o Tesouro emite o que o mercado aceita comprar em cada leilão.</p>
+
+<h2>Por que o peso da Selic importa, na conta aberta</h2>
+<p>Quando mais da metade da dívida rende pela Selic, cada decisão do Copom mexe direto no custo da
+dívida. A conta abaixo usa só números do plano e da nossa coleta, com as premissas escritas.</p>
+<ol>
+<li>Dos 2,047 trilhões de reais que vencem em 2027 na dívida interna em mercado, 56,7 por cento são
+papéis atrelados à Selic. A multiplicação é 2,047 vezes 0,567, que dá cerca de 1,161 trilhão de reais
+vencendo em papéis que rendem pela taxa básica.</li>
+<li>No estoque projetado para o fim de 2026, a fatia da Selic é de 51,3 por cento de 9,896 trilhões,
+que dá cerca de 5,077 trilhões de reais atrelados à taxa. Cada ponto percentual de Selic mantido por
+um ano inteiro sobre esse bloco custa, ou economiza, algo perto de 50,8 bilhões de reais em juros. A
+premissa é o estoque parado por um ano, sem emissão nova e sem vencimento, então é uma régua de
+grandeza, não uma previsão de gasto.</li>
+<li>Para o leitor, a mesma taxa aparece do outro lado. A Selic de 13,75 por cento ao ano é a que
+remunera o Tesouro Selic. Dez mil reais aplicados nela rendem cerca de 1.375 reais brutos em um ano,
+antes de Imposto de Renda e da taxa de custódia, e supondo a taxa parada no ano inteiro, o que é uma
+premissa e não uma promessa. O juro que é rendimento de um lado da mesa é custo do outro, e é por
+isso que o Tesouro quer reduzir o peso dela na dívida enquanto ela está alta.</li>
+</ol>
+<p>Na nossa coleta, a meta Selic está em 13,75 por cento ao ano, decidida pelo Copom, e a Selic
+efetiva anualizada está em 13,65 por cento ao ano. São duas séries vizinhas e diferentes. A primeira
+é a meta. A segunda é a taxa efetiva das operações. O plano do Tesouro fala da primeira quando fala
+de custo, porque é ela que indexa os papéis.</p>
+
+<h2>Prazos: menos dívida vencendo logo</h2>
+<p>A parcela da dívida que vence em 12 meses deve fechar 2027 entre 15 e 19 por cento do estoque. A
+projeção para o fim de 2026 é de 20,1 por cento, e o dado de outubro é de 20,3 por cento. Menos
+dívida vencendo logo quer dizer menos refinanciamento concentrado em ano de juro alto. O prazo médio
+da dívida deve ficar entre 3,7 e 4,1 anos, contra 3,9 anos projetados para o fim de 2026. A
+referência de longo prazo é de cinco anos, então o plano mantém o prazo perto do atual e empurra o
+alongamento para depois.</p>
+<p>Na oferta de títulos, o Tesouro deixa de ofertar a LTN de 72 meses e concentra os prefixados em 6,
+12, 24, 36 e 48 meses. As NTN-B, os papéis de inflação, serão ofertadas em nove prazos, de 3 a
+35 anos. Para quem compra Tesouro Direto, a mudança aparece na prateleira ao longo de 2027, nos
+prazos disponíveis de cada título. As taxas de cada leilão continuam sendo definidas pelo mercado em
+cada oferta. O PAF fixa a estratégia e os prazos, não a taxa que o investidor recebe.</p>
+
+<h2>O gráfico do próprio site, com a meta Selic</h2>
+<p>O Observatório não coleta o estoque da dívida pública federal, que é um número mensal do Tesouro
+Nacional, publicado no Relatório Mensal da Dívida. O que a gente coleta é a variável que o plano
+inteiro tenta administrar: a Selic. O gráfico abaixo é um embed da
+<a href="../../retransmissora.html">Retransmissora</a>, com a série 432 do Banco Central, que é a
+meta Selic definida pelo Copom, desde 2023. Ele se atualiza sozinho a cada coleta.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=432&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Meta Selic definida pelo Copom, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Meta Selic definida pelo Copom, em por cento ao ano, série 432 do SGS do Banco Central.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/meta-selic/">Indicador da meta Selic</a>.</figcaption>
+</figure>
+<p>Uma régua vizinha ajuda a dimensionar a dívida sem misturar conceitos. Na nossa coleta, a dívida
+bruta do governo geral estava em 83,28 por cento do PIB em outubro de 2026, na série 13762 do Banco
+Central. É outro número, de outro conceito: governo geral, que inclui estados e municípios, medido
+contra o PIB. O estoque do PAF é só da dívida federal, em reais. Quem comparar os dois como se
+fossem o mesmo indicador vai errar a leitura. A página da
+<a href="../../indicadores/divida-bruta/">dívida bruta</a> explica a diferença com a série aberta.</p>
+
+<h2>O que observar daqui para a frente</h2>
+<p>Três marcos dizem se o plano está andando. O primeiro é o fechamento de 2026, no fim de janeiro,
+que confirma ou corrige os 9,896 trilhões projetados. O segundo é a rolagem do primeiro trimestre de
+2027, com vencimentos grandes de papéis da Selic concentrados em março e setembro, que testa quanto
+desses papéis o Tesouro consegue trocar por prefixados e papéis de inflação. O terceiro é o caminho
+da Selic decidido pelo Copom, porque é ele que define o custo do bloco que o plano quer encolher.</p>
+<p>Para o bolso, a leitura prática é a seguinte. Enquanto a Selic ficar alta, o Tesouro Selic segue
+rendendo bem para quem empresta ao governo, e o mesmo juro encarece a dívida que todos pagam via
+orçamento. Se a Selic cair ao longo de 2027, o custo do bloco atrelado a ela cai junto, na proporção
+da conta aberta acima. Nada disso é certeza. É o plano de dezembro para o ano seguinte, e plano de
+financiamento se revisa, como o PAF de 2026 foi revisado em agosto.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Os números têm data porque
+projeção muda, e os relatórios mensais da dívida atualizam este mesmo texto, no mesmo endereço.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a>
+<a class="pill" href="../../indicadores/divida-bruta/">Dívida bruta do governo geral</a>
+<a class="pill" href="../../tesouro-direto/">Tesouro Direto</a>
+<a class="pill" href="../rpm-dezembro-2026-ipca-acima-do-teto-em-2027/">RPM projeta IPCA acima do teto em 2027</a>
+<a class="pill" href="../../focus/">Focus</a>
+<a class="pill" href="../../copom/">Copom</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Tesouro Nacional, Plano Anual de Financiamento (PAF) da Dívida Pública Federal de 2027, documentos
+e apresentação divulgados em 18 de dezembro de 2026. Aviso oficial da divulgação, com a coletiva do
+secretário Daniel Cardoso Leal, no
+<a href="https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/avisos-de-pauta/2026/dezembro/tesouro-nacional-divulga-plano-anual-de-financiamento-paf-da-divida-publica">site do Ministério da Fazenda no gov.br</a>.</li>
+<li>Agência Brasil, reportagem de Wellton Máximo sobre o PAF 2027, com o estoque entre 10,9 e
+11,5 trilhões de reais, a necessidade líquida de financiamento de 2,171 trilhões e a composição por
+indexador, publicada em 18 de dezembro de 2026 e republicada por veículos regionais.</li>
+<li>Reuters, "Tesouro prevê que dívida pública federal crescerá a até R$ 11,5 tri em 2027", com o
+estoque de 9,5 trilhões em outubro e os 56,7 por cento de papéis da Selic nos vencimentos de 2027.
+<a href="https://www.reuters.com/pt/economia/WQFVB7A265KL5CGF7RR2FPSTHY-2026-12-18/">Texto no site da Reuters</a>.</li>
+<li>UOL Economia, "Tesouro prevê dívida em até R$ 11,5 tri e quer reduzir peso da Selic", com a
+reserva de liquidez de 1,217 trilhão, os vencimentos por tipo e as mudanças na oferta de títulos.
+<a href="https://economia.uol.com.br/noticias/redacao/2026/12/18/tesouro-preve-divida-em-ate-r-115-tri-e-quer-reduzir-peso-da-selic.ghtm">Texto no site do UOL</a>.</li>
+<li>Banco Central do Brasil, SGS série 432, meta Selic, série 1178, Selic anualizada, e série 13762,
+dívida bruta do governo geral em por cento do PIB. Valores consultados na coleta do Observatório em
+18 de dezembro de 2026.</li>
+<li>Foto de <a href="https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(36876058955).jpg">Geraldo Magela, da Agência Senado, via Wikimedia Commons</a>, sob a
+<a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>.</li>
+</ul>
+<p class="mut">Quando o Relatório Mensal da Dívida trouxer o fechamento de 2026 e os primeiros meses
+de 2027, este mesmo texto será atualizado com os números medidos, a situação datada e a data de
+revisão, no mesmo endereço.</p>
+"""
+
+
 CORPOS = {
+    "paf-2027-divida-federal-11-5-trilhoes": corpo_paf_2027,
     "rpm-dezembro-2026-ipca-acima-do-teto-em-2027": corpo_rpm_dezembro,
     "ipc-s-dezembro-2026-conta-de-luz": corpo_ipc_s_dezembro,
     "escala-5x2-42-horas-valor-da-hora": corpo_escala_5x2,
