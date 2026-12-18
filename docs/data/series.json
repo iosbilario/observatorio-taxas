@@ -144,6 +144,60 @@
     "valor_atual": "0.22"
   },
   {
+    "codigo": 4449,
+    "data_referencia": "01/11/2026",
+    "grupo": "Inflação",
+    "nome": "IPCA - preços administrados - variação mensal (%)",
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.06"
+  },
+  {
+    "codigo": 11428,
+    "data_referencia": "01/11/2026",
+    "grupo": "Inflação",
+    "nome": "IPCA - itens livres - variação mensal (%)",
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.47"
+  },
+  {
+    "codigo": 10844,
+    "data_referencia": "01/11/2026",
+    "grupo": "Inflação",
+    "nome": "IPCA - serviços - variação mensal (%)",
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.37"
+  },
+  {
+    "codigo": 21379,
+    "data_referencia": "01/11/2026",
+    "grupo": "Inflação",
+    "nome": "IPCA - índice de difusão (% dos subitens)",
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "58.36"
+  },
+  {
+    "codigo": 4466,
+    "data_referencia": "01/11/2026",
+    "grupo": "Inflação",
+    "nome": "IPCA - núcleo médias aparadas com suavização - variação mensal (%)",
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.24"
+  },
+  {
+    "codigo": 13521,
+    "data_referencia": "01/01/2026",
+    "grupo": "Inflação",
+    "nome": "Meta para a inflação - centro (% a.a.)",
+    "pontos": 12,
+    "ultima_mudanca": "01/01/2024",
+    "valor_atual": "3.00"
+  },
+  {
     "codigo": 1,
     "data_referencia": "18/12/2026",
     "grupo": "Câmbio",
@@ -178,6 +232,24 @@
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
     "valor_atual": "109.21477"
+  },
+  {
+    "codigo": 24364,
+    "data_referencia": "01/10/2026",
+    "grupo": "Atividade & Emprego",
+    "nome": "IBC-Br - índice com ajuste sazonal (proxy do PIB)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "109.94936"
+  },
+  {
+    "codigo": 28763,
+    "data_referencia": "01/10/2026",
+    "grupo": "Atividade & Emprego",
+    "nome": "Estoque de empregos formais - Novo CAGED (vínculos)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "48374598.00"
   },
   {
     "codigo": 24369,
@@ -225,6 +297,96 @@
     "valor_atual": "5.10"
   },
   {
+    "codigo": 29037,
+    "data_referencia": "01/09/2026",
+    "grupo": "Crédito",
+    "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)",
+    "pontos": 141,
+    "ultima_mudanca": "01/09/2026",
+    "valor_atual": "50.02"
+  },
+  {
+    "codigo": 29034,
+    "data_referencia": "01/09/2026",
+    "grupo": "Crédito",
+    "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)",
+    "pontos": 141,
+    "ultima_mudanca": "01/09/2026",
+    "valor_atual": "29.02"
+  },
+  {
+    "codigo": 20783,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Spread médio das operações de crédito - total (p.p.)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "22.15"
+  },
+  {
+    "codigo": 20740,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "62.57"
+  },
+  {
+    "codigo": 20772,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "14.05"
+  },
+  {
+    "codigo": 20612,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "1459455"
+  },
+  {
+    "codigo": 20579,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "803989"
+  },
+  {
+    "codigo": 20587,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "97511"
+  },
+  {
+    "codigo": 20573,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "46469"
+  },
+  {
+    "codigo": 21128,
+    "data_referencia": "01/10/2026",
+    "grupo": "Crédito",
+    "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "11.78"
+  },
+  {
     "codigo": 13621,
     "data_referencia": "17/12/2026",
     "grupo": "Setor externo e fiscal",
@@ -241,5 +403,32 @@
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
     "valor_atual": "69.34"
+  },
+  {
+    "codigo": 13762,
+    "data_referencia": "01/10/2026",
+    "grupo": "Setor externo e fiscal",
+    "nome": "Dívida bruta do governo geral (% do PIB)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "83.28"
+  },
+  {
+    "codigo": 5793,
+    "data_referencia": "01/10/2026",
+    "grupo": "Setor externo e fiscal",
+    "nome": "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "0.40"
+  },
+  {
+    "codigo": 5727,
+    "data_referencia": "01/10/2026",
+    "grupo": "Setor externo e fiscal",
+    "nome": "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)",
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "9.38"
   }
 ]

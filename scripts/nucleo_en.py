@@ -8,7 +8,7 @@ espelhando o caminho PT: indicadores/ipca/ <-> en/indicadores/ipca/.
 
 from __future__ import annotations
 
-# Páginas do núcleo além das 27 séries (slugs vêm de build_indicadores.PAGINAS).
+# Páginas do núcleo além das 48 séries (slugs vêm de build_indicadores.PAGINAS).
 PAGINAS_NUCLEO = [
     "",                    # home
     "indicadores/",        # índice de indicadores

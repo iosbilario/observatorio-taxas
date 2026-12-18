@@ -28,6 +28,15 @@ CSS e JavaScript das páginas em docs/) está sob a licença MIT (arquivo
 | 4513 | Dívida líquida do setor público (% do PIB) |
 | 29543 | Taxa Legal (Lei 14.905/2024) |
 | 1619 | Salário mínimo |
+| 4449, 11428, 10844, 21379, 4466 | Aberturas do IPCA calculadas pelo BCB: preços administrados, itens livres, serviços, índice de difusão e núcleo de médias aparadas com suavização |
+| 13521 | Meta para a inflação (centro, série anual) |
+| 24364 | IBC-Br com ajuste sazonal |
+| 29037, 29034 | Crédito das famílias: endividamento em relação à renda e comprometimento de renda com o serviço da dívida |
+| 20783, 20740, 20772 | Crédito: spread médio, taxa média de juros do crédito livre de pessoas físicas e taxa média do financiamento imobiliário com taxas de mercado |
+| 20612, 20579, 20587, 20573 | Crédito: saldos do financiamento imobiliário, do consignado, do cartão rotativo e do cheque especial de pessoas físicas |
+| 21128 | Crédito: inadimplência do cartão de crédito parcelado de pessoas físicas |
+| 13762 | Dívida bruta do governo geral (% do PIB) |
+| 5793, 5727 | NFSP: resultado primário e resultado nominal do setor público consolidado, acumulados em 12 meses (% do PIB) |
 
 O Banco Central publica essas séries no
 [Portal de Dados Abertos do BCB](https://dadosabertos.bcb.gov.br/) sob a
@@ -39,7 +48,12 @@ localizadas na busca do portal; são produzidas pelo BCB e o Observatório as
 trata nos mesmos termos, com atribuição. Em 13/11/2026, a mesma consulta
 confirmou `odc-odbl` nas séries 195, 20539, 20714, 21082, 13621 e 4513. A TJLP
 (256) é fixada pelo CMN e publicada pelo BCB; não foi localizada no portal e
-segue os mesmos termos, com atribuição.
+segue os mesmos termos, com atribuição. As séries do lote de 18/12/2026
+(4449, 11428, 10844, 21379, 4466, 13521, 24364, 29037, 29034, 20783, 20740,
+20772, 20612, 20579, 20587, 20573, 21128, 13762, 5793 e 5727) foram
+conferidas como ativas no SGS na data da inclusão, com nome oficial e
+periodicidade, e são produzidas pelo BCB; o Observatório as trata nos
+mesmos termos ODbL, com atribuição, como as demais séries do Banco Central.
 
 A cópia dessas séries em `data/` e `docs/data/` é redistribuída nos mesmos
 termos: **ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil (SGS)"**.
@@ -57,6 +71,7 @@ licença.
 | 190 | IGP-DI | FGV IBRE |
 | 7478 | IPCA-15 | IBGE |
 | 4389, 4391 | CDI (anualizado e acumulado no mês) | B3 |
+| 28763 | Estoque de empregos formais (Novo CAGED) | MTE |
 
 Essas séries **não** aparecem com licença no Portal de Dados Abertos do BCB
 (busca pelos códigos em 11/11/2026 sem resultado). O Observatório **não as

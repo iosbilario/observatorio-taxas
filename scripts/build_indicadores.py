@@ -215,6 +215,152 @@ PAGINAS: dict[int, dict] = {
                uso="É o piso da remuneração do trabalho formal e a referência de benefícios como aposentadorias "
                    "do INSS, BPC e seguro-desemprego, além de reajustes e contratos atrelados ao mínimo.",
                outros=["salário mínimo hoje", "valor do salário mínimo", "piso nacional"]),
+    # --- Lote de 18/12/2026 (códigos conferidos no SGS; curadoria inicial do
+    # catálogo MIT do mcp-brasil-macro, de Thaís Schavarski) ---
+    4449: dict(slug="ipca-administrados", curto="IPCA de preços administrados", casas=2, suf="%",
+               o_que="Variação mensal dos preços administrados dentro do IPCA, calculada pelo Banco Central a "
+                     "partir dos dados do IBGE. São os preços regulados ou definidos por contrato, como tarifa "
+                     "de energia elétrica, combustíveis, plano de saúde e transporte público.",
+               uso="Explica a parte da inflação que não responde direto à Selic, porque depende de reajuste "
+                   "regulado e de contrato. É a série por trás de notícias de conta de luz, gasolina e plano "
+                   "de saúde.",
+               outros=["preços monitorados", "preços regulados", "inflação administrada"]),
+    11428: dict(slug="ipca-livres", curto="IPCA de itens livres", casas=2, suf="%",
+                o_que="Variação mensal dos itens livres dentro do IPCA, calculada pelo Banco Central a partir "
+                      "dos dados do IBGE. São os preços formados no mercado, sem regulação direta, como "
+                      "alimentos, vestuário e serviços em geral.",
+                uso="Mostra a inflação que responde ao ritmo da economia e à política de juros, sem o ruído "
+                    "dos reajustes regulados.",
+                outros=["preços livres", "inflação de livres"]),
+    10844: dict(slug="ipca-servicos", curto="IPCA de serviços", casas=2, suf="%",
+                o_que="Variação mensal dos serviços dentro do IPCA, calculada pelo Banco Central a partir dos "
+                      "dados do IBGE. Inclui itens como aluguel, mensalidade escolar, salão, streaming e "
+                      "passagem aérea.",
+                uso="É a inflação que o Copom mais cita nas atas, porque serviço costuma cair devagar e segura "
+                    "o IPCA mesmo quando os bens desaceleram. Aluguel e mensalidades moram aqui.",
+                outros=["inflação de serviços", "serviços do IPCA"]),
+    21379: dict(slug="ipca-difusao", curto="Índice de difusão do IPCA", casas=2, suf="%",
+                o_que="Percentual dos subitens do IPCA que ficaram mais caros em cada mês, calculado pelo "
+                      "Banco Central. Mede o quanto a inflação está espalhada pela cesta, e não o tamanho "
+                      "da alta.",
+                uso="Difusão alta com IPCA baixo mostra alta espalhada em item pequeno; difusão baixa com "
+                    "IPCA alto mostra poucos itens puxando o índice. Ajuda a separar susto de tendência.",
+                outros=["difusão da inflação", "inflação espalhada"]),
+    4466: dict(slug="ipca-nucleo-medias-aparadas", curto="Núcleo do IPCA (médias aparadas)", casas=2, suf="%",
+               o_que="Núcleo de inflação do IPCA pela média aparada com suavização, calculado pelo Banco "
+                     "Central. A conta tira os itens com as maiores e as menores variações do mês para "
+                     "enxergar a tendência por baixo do ruído.",
+               uso="É um dos núcleos que o Copom acompanha para decidir a Selic sem reagir a choque pontual "
+                   "de um item só.",
+               outros=["núcleo de inflação", "inflação subjacente", "médias aparadas"]),
+    13521: dict(slug="meta-de-inflacao", curto="Meta de inflação (centro)", casas=2, suf="% a.a.",
+                o_que="Centro da meta de inflação de cada ano, definido pelo Conselho Monetário Nacional. "
+                      "A série é anual, com um ponto em janeiro de cada ano. Desde 2025 a meta é contínua, "
+                      "apurada mês a mês sobre o IPCA acumulado em 12 meses.",
+                uso="É a régua contra a qual o IPCA em 12 meses é comparado. Com centro de 3%, o intervalo "
+                    "de tolerância vai de 1,5% a 4,5%.",
+                outros=["meta de inflação", "centro da meta", "alvo de inflação"]),
+    24364: dict(slug="ibc-br-ajustado", curto="IBC-Br com ajuste sazonal (prévia do PIB)", casas=2,
+                o_que="Índice de Atividade Econômica do Banco Central com ajuste sazonal, número-índice "
+                      "mensal que acompanha a atividade da economia já descontados os efeitos típicos de "
+                      "cada época do ano.",
+                uso="É a versão que o Banco Central destaca nas divulgações, porque o ajuste permite "
+                    "comparar um mês com o anterior. Segue sendo uma prévia, o PIB oficial é o do IBGE, "
+                    "trimestral.",
+                outros=["IBC-Br ajustado", "prévia do PIB ajustada"]),
+    28763: dict(slug="empregos-formais", curto="Empregos formais (estoque do CAGED)", casas=0, suf=" vínculos",
+                o_que="Estoque de vínculos de emprego formal no fim de cada mês, do Novo CAGED do Ministério "
+                      "do Trabalho e Emprego, distribuído pelo Banco Central. É o total de empregos com "
+                      "carteira assinada ativos no país.",
+                uso="Mostra o tamanho do emprego formal. A diferença de um mês para o outro é o saldo de "
+                    "vagas que sai nas notícias de emprego.",
+                outros=["estoque do CAGED", "empregos com carteira assinada", "vagas formais"]),
+    29037: dict(slug="endividamento-das-familias", curto="Endividamento das famílias", casas=2, suf="%",
+                o_que="Quanto as famílias devem ao sistema financeiro em relação à renda que acumularam nos "
+                      "últimos 12 meses, em %. Inclui o financiamento imobiliário.",
+                uso="É o termômetro do aperto das famílias. Quando a dívida cresce mais rápido que a renda, "
+                    "sobra menos para consumo e o risco de atraso aumenta.",
+                outros=["dívida das famílias", "endividamento familiar"]),
+    29034: dict(slug="comprometimento-de-renda", curto="Comprometimento de renda das famílias", casas=2, suf="%",
+                o_que="Parcela da renda mensal das famílias que vai para o serviço da dívida com o sistema "
+                      "financeiro, isto é, juros e amortizações do mês, em %, com ajuste sazonal.",
+                uso="Mostra quanto do salário já nasce comprometido com prestação. É o número que liga o "
+                    "crédito ao orçamento de casa.",
+                outros=["serviço da dívida das famílias", "renda comprometida"]),
+    20783: dict(slug="spread-do-credito", curto="Spread médio do crédito", casas=2, suf=" p.p.",
+                o_que="Spread médio das operações de crédito, em pontos percentuais. É a diferença entre a "
+                      "taxa que o banco cobra de quem toma o empréstimo e a taxa que ele paga para captar "
+                      "o dinheiro.",
+                uso="Explica por que o juro do empréstimo cai menos que a Selic. No spread moram o risco de "
+                    "calote, os custos do banco e o lucro da operação.",
+                outros=["spread bancário", "spread médio"]),
+    20740: dict(slug="juros-credito-pf", curto="Juros do crédito livre (pessoa física)", casas=2, suf="% a.a.",
+                o_que="Taxa média de juros das novas operações de crédito com recursos livres contratadas "
+                      "por pessoas físicas no mês, ponderada pelo valor, em % ao ano. Recursos livres são "
+                      "os de taxa negociada no balcão, sem regra de direcionamento.",
+                uso="É o custo médio do crédito que a pessoa física toma fora das linhas direcionadas, como "
+                    "crédito pessoal, cartão e cheque especial.",
+                outros=["juros pessoa física", "taxa média PF"]),
+    20772: dict(slug="juros-financiamento-imobiliario", curto="Juros do financiamento imobiliário", casas=2, suf="% a.a.",
+                o_que="Taxa média de juros das novas operações de financiamento imobiliário com taxas de "
+                      "mercado para pessoas físicas, ponderada pelo valor, em % ao ano.",
+                uso="É a referência de quanto custa financiar um imóvel fora das faixas subsidiadas. Mexe "
+                    "direto na prestação de quem está comprando a casa.",
+                outros=["juros do imobiliário", "taxa do financiamento imobiliário"]),
+    20612: dict(slug="saldo-financiamento-imobiliario", curto="Saldo do financiamento imobiliário", casas=0, pref="R$ ", suf=" milhões",
+                o_que="Saldo, no fim de cada mês, dos financiamentos imobiliários de pessoas físicas com "
+                      "recursos direcionados, em R$ milhões.",
+                uso="Mede o tamanho da dívida das famílias com a casa própria, a maior dívida individual "
+                    "que a maioria das pessoas assume.",
+                outros=["carteira imobiliária PF", "crédito imobiliário"]),
+    20579: dict(slug="saldo-consignado", curto="Saldo do crédito consignado", casas=0, pref="R$ ", suf=" milhões",
+                o_que="Saldo, no fim de cada mês, do crédito pessoal consignado de pessoas físicas, com "
+                      "recursos livres, em R$ milhões. Inclui consignado de aposentados e pensionistas do "
+                      "INSS, de servidores e de trabalhadores do setor privado.",
+                uso="O consignado é descontado direto do salário ou do benefício, por isso tem o juro mais "
+                    "baixo do crédito pessoal e o maior alcance entre aposentados.",
+                outros=["carteira do consignado", "empréstimo consignado"]),
+    20587: dict(slug="saldo-cartao-rotativo", curto="Saldo do cartão rotativo", casas=0, pref="R$ ", suf=" milhões",
+                o_que="Saldo, no fim de cada mês, do crédito rotativo do cartão de crédito de pessoas "
+                      "físicas, em R$ milhões. É a parte da fatura que não foi paga e entrou no rotativo.",
+                uso="O rotativo tem um dos juros mais altos do país. O tamanho dele mostra quanta gente "
+                    "está rolando a fatura do cartão.",
+                outros=["rotativo do cartão", "dívida do rotativo"]),
+    20573: dict(slug="saldo-cheque-especial", curto="Saldo do cheque especial", casas=0, pref="R$ ", suf=" milhões",
+                o_que="Saldo, no fim de cada mês, do cheque especial usado por pessoas físicas, em "
+                      "R$ milhões.",
+                uso="O cheque especial é crédito caro e de emergência. O saldo dele funciona como sinal de "
+                    "aperto no fim do mês.",
+                outros=["carteira do cheque especial", "uso do cheque especial"]),
+    21128: dict(slug="inadimplencia-cartao-parcelado", curto="Inadimplência do cartão parcelado", casas=2, suf="%",
+                o_que="Percentual da carteira de cartão de crédito parcelado de pessoas físicas com pelo "
+                      "menos uma parcela em atraso há mais de 90 dias.",
+                uso="O parcelado do cartão é onde a compra grande vira prestação. A inadimplência dele "
+                    "mostra o atraso justamente no crédito do consumo do dia a dia.",
+                outros=["inadimplência do cartão", "atraso no cartão parcelado"]),
+    13762: dict(slug="divida-bruta", curto="Dívida bruta do governo geral", casas=2, suf="% do PIB",
+                o_que="Dívida bruta do governo geral (União, estados e municípios) em % do PIB, na "
+                      "metodologia usada a partir de 2008. É o total devido, sem descontar os ativos do "
+                      "governo.",
+                uso="É a dívida que sai nas manchetes e na comparação com outros países. Crescendo, ela "
+                    "pressiona os juros que o Tesouro paga e, por tabela, os juros de todo mundo.",
+                outros=["DBGG", "dívida bruta", "dívida do governo"]),
+    5793: dict(slug="resultado-primario", curto="Resultado primário do setor público", casas=2, suf="% do PIB",
+               o_que="Resultado primário do setor público consolidado acumulado em 12 meses, em % do PIB, "
+                     "na estatística NFSP do Banco Central. Atenção à convenção do Banco Central nesta "
+                     "série, valor positivo é necessidade de financiamento, ou seja, déficit primário, e "
+                     "valor negativo é superávit.",
+               uso="Mostra se o governo arrecada mais do que gasta antes dos juros da dívida. É o número "
+                   "que o arcabouço fiscal persegue e que o mercado cobra mês a mês.",
+               outros=["primário consolidado", "NFSP primário", "déficit primário"]),
+    5727: dict(slug="resultado-nominal", curto="Resultado nominal do setor público", casas=2, suf="% do PIB",
+               o_que="Resultado nominal do setor público consolidado acumulado em 12 meses, em % do PIB, "
+                     "na estatística NFSP do Banco Central. Inclui os juros da dívida. Vale a mesma "
+                     "convenção da série primária, valor positivo é déficit nominal e valor negativo é "
+                     "superávit.",
+               uso="É o buraco completo das contas públicas, com juros. A diferença entre o nominal e o "
+                   "primário é o peso dos juros da dívida no orçamento.",
+               outros=["nominal consolidado", "NFSP nominal", "déficit nominal"]),
 }
 
 EXTRA_CSS = """
@@ -644,6 +790,69 @@ PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
     1619: [("Qual o salário mínimo hoje", "/qual-o-salario-minimo-hoje/", "Valor vigente, por dia e por hora, e a tabela histórica."),
            ("Quanto era o salário mínimo em 2015", "/quanto-era-o-salario-minimo-em-2015/", "O ano inteiro e a comparação com hoje."),
            ("Correção monetária", "/correcao/", "Um valor antigo trazido para hoje pelo índice.")],
+    4449: [("IPCA, a inflação oficial", "/indicadores/ipca/", "A inflação cheia, da qual os administrados são uma parte."),
+           ("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "Mês, ano e 12 meses, com a tabela."),
+           ("IPCA de itens livres", "/indicadores/ipca-livres/", "O outro lado da abertura, os preços de mercado.")],
+    11428: [("IPCA, a inflação oficial", "/indicadores/ipca/", "A inflação cheia, da qual os livres são uma parte."),
+            ("IPCA de preços administrados", "/indicadores/ipca-administrados/", "O outro lado da abertura, os preços regulados."),
+            ("Copom", "/copom/", "A decisão de juros que mira esta parte da inflação.")],
+    10844: [("IPCA, a inflação oficial", "/indicadores/ipca/", "A inflação cheia, da qual os serviços são uma parte."),
+            ("Copom", "/copom/", "Por que o Copom cita a inflação de serviços nas atas."),
+            ("IPCA de preços administrados", "/indicadores/ipca-administrados/", "A parte regulada da inflação, para comparar.")],
+    21379: [("IPCA, a inflação oficial", "/indicadores/ipca/", "O tamanho da alta, para ler junto com o espalhamento."),
+            ("IPCA acumulado em 12 meses", "/indicadores/ipca-12-meses/", "A inflação comparada com a meta."),
+            ("Núcleo do IPCA", "/indicadores/ipca-nucleo-medias-aparadas/", "A tendência por baixo do ruído do mês.")],
+    4466: [("IPCA, a inflação oficial", "/indicadores/ipca/", "O índice cheio, sem aparar nada."),
+           ("Copom", "/copom/", "A decisão de juros que acompanha os núcleos."),
+           ("Índice de difusão do IPCA", "/indicadores/ipca-difusao/", "O quanto a inflação está espalhada.")],
+    13521: [("IPCA acumulado em 12 meses", "/indicadores/ipca-12-meses/", "O número que é comparado com esta meta."),
+            ("Copom", "/copom/", "A decisão de juros que persegue a meta."),
+            ("Boletim Focus", "/focus/", "O que o mercado espera da inflação.")],
+    24364: [("IBC-Br sem ajuste sazonal", "/indicadores/ibc-br/", "A mesma prévia do PIB, sem o ajuste."),
+            ("Taxa de desemprego", "/indicadores/desemprego/", "O outro lado da atividade, o mercado de trabalho."),
+            ("Boletim Focus", "/focus/", "A projeção do mercado para o PIB.")],
+    28763: [("Taxa de desemprego", "/indicadores/desemprego/", "O estoque de vagas formais ao lado da desocupação."),
+            ("Salário mínimo", "/indicadores/salario-minimo/", "O piso de quem tem carteira assinada."),
+            ("Calendário de divulgações", "/calendario/", "Quando sai o próximo CAGED.")],
+    29037: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida."),
+            ("Comprometimento de renda das famílias", "/indicadores/comprometimento-de-renda/", "Quanto do salário já nasce comprometido."),
+            ("Inadimplência do crédito", "/indicadores/inadimplencia/", "A parcela da carteira em atraso.")],
+    29034: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida."),
+            ("Endividamento das famílias", "/indicadores/endividamento-das-familias/", "O tamanho da dívida em relação à renda."),
+            ("Juros médios do crédito", "/indicadores/juros-do-credito/", "Quanto custa tomar crédito, em média.")],
+    20783: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "Onde o spread aparece na conta de uma dívida."),
+            ("Juros médios do crédito", "/indicadores/juros-do-credito/", "A taxa final, da qual o spread é uma parte."),
+            ("Juros do crédito livre (pessoa física)", "/indicadores/juros-credito-pf/", "A taxa média de quem toma no balcão.")],
+    20740: [("Quanto custa o crédito", "/quanto-custa-o-credito/", "A conta de rolar uma dívida a uma taxa como esta."),
+            ("Spread médio do crédito", "/indicadores/spread-do-credito/", "A parte da taxa que não é custo de captação."),
+            ("Inadimplência do cartão parcelado", "/indicadores/inadimplencia-cartao-parcelado/", "O atraso no crédito do consumo.")],
+    20772: [("Saldo do financiamento imobiliário", "/indicadores/saldo-financiamento-imobiliario/", "O tamanho da carteira que paga taxas como esta."),
+            ("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média de todo o crédito, para comparar."),
+            ("Tesouro Direto", "/tesouro-direto/", "A alternativa de aplicar em vez de financiar.")],
+    20612: [("Juros do financiamento imobiliário", "/indicadores/juros-financiamento-imobiliario/", "Quanto custa entrar nesta carteira hoje."),
+            ("Endividamento das famílias", "/indicadores/endividamento-das-familias/", "A dívida total das famílias, onde o imobiliário pesa."),
+            ("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida.")],
+    20579: [("Comprometimento de renda das famílias", "/indicadores/comprometimento-de-renda/", "O consignado é descontado antes de o salário cair."),
+            ("Endividamento das famílias", "/indicadores/endividamento-das-familias/", "O tamanho da dívida em relação à renda."),
+            ("Juros do crédito livre (pessoa física)", "/indicadores/juros-credito-pf/", "A taxa média do crédito livre da pessoa física.")],
+    20587: [("Inadimplência do cartão parcelado", "/indicadores/inadimplencia-cartao-parcelado/", "O atraso no outro pedaço do cartão."),
+            ("Comprometimento de renda das famílias", "/indicadores/comprometimento-de-renda/", "Quanto do salário já nasce comprometido."),
+            ("Quanto custa o crédito", "/quanto-custa-o-credito/", "A conta de rolar uma dívida no rotativo.")],
+    20573: [("Juros do crédito livre (pessoa física)", "/indicadores/juros-credito-pf/", "A taxa média onde o cheque especial pesa."),
+            ("Comprometimento de renda das famílias", "/indicadores/comprometimento-de-renda/", "Quanto do salário já nasce comprometido."),
+            ("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida.")],
+    21128: [("Inadimplência do crédito", "/indicadores/inadimplencia/", "O atraso de toda a carteira, para comparar."),
+            ("Saldo do cartão rotativo", "/indicadores/saldo-cartao-rotativo/", "O pedaço mais caro da dívida do cartão."),
+            ("Quanto custa o crédito", "/quanto-custa-o-credito/", "A taxa média e a conta de uma dívida.")],
+    13762: [("Dívida líquida do setor público", "/indicadores/divida-liquida/", "A mesma dívida descontando os ativos do governo."),
+            ("Resultado primário do setor público", "/indicadores/resultado-primario/", "O esforço que faz a dívida subir ou cair."),
+            ("Tesouro Direto", "/tesouro-direto/", "Taxas e preços dos títulos que financiam a dívida.")],
+    5793: [("Resultado nominal do setor público", "/indicadores/resultado-nominal/", "O resultado com os juros da dívida incluídos."),
+           ("Dívida bruta do governo geral", "/indicadores/divida-bruta/", "O estoque que o resultado empurra."),
+           ("Boletim Focus", "/focus/", "A projeção do mercado para o primário e a dívida.")],
+    5727: [("Resultado primário do setor público", "/indicadores/resultado-primario/", "O resultado antes dos juros, para separar os dois."),
+           ("Dívida bruta do governo geral", "/indicadores/divida-bruta/", "O estoque que o resultado empurra."),
+           ("Copom", "/copom/", "A decisão de juros que pesa na conta de juros da dívida.")],
 }
 
 

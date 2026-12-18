@@ -31,6 +31,8 @@ IBGE = {"sigla": "IBGE", "nome": "Instituto Brasileiro de Geografia e Estatísti
 B3 = {"sigla": "B3", "nome": "B3 S.A. — Brasil, Bolsa, Balcão", "url": "https://www.b3.com.br/"}
 FGV = {"sigla": "FGV IBRE", "nome": "Instituto Brasileiro de Economia da Fundação Getulio Vargas",
        "url": "https://portalibre.fgv.br/igp"}
+MTE = {"sigla": "MTE", "nome": "Ministério do Trabalho e Emprego (Novo CAGED)",
+       "url": "https://www.gov.br/trabalho-e-emprego/"}
 DISTRIBUIDOR = {"nome": "SGS — Sistema Gerenciador de Séries Temporais do Banco Central do Brasil",
                 "url": SGS_PORTAL}
 
@@ -112,6 +114,60 @@ SERIES: dict[int, dict] = {
     1619: dict(nome="Salário mínimo nacional", unidade="R$ por mês", periodicidade="mensal",
                natureza="estoque", produtor=BCB,
                apelidos=["salario-minimo", "minimo", "piso-nacional"]),
+    # --- Lote de 18/12/2026: códigos conferidos na entidade Series do OData
+    # do SGS (nome oficial, situação ativa e periodicidade). Curadoria inicial
+    # a partir do catálogo MIT do mcp-brasil-macro (Thaís Schavarski).
+    # Aberturas do IPCA calculadas pelo próprio BCB sobre os microdados do
+    # IBGE: produtor BCB, licença ODbL como as demais séries do Banco Central.
+    4449: dict(nome="IPCA — preços administrados (variação mensal)", unidade="% no mês", periodicidade="mensal",
+               natureza="variacao_mensal", produtor=BCB, apelidos=["ipca-administrados", "precos-administrados", "monitorados"]),
+    11428: dict(nome="IPCA — itens livres (variação mensal)", unidade="% no mês", periodicidade="mensal",
+                natureza="variacao_mensal", produtor=BCB, apelidos=["ipca-livres", "precos-livres"]),
+    10844: dict(nome="IPCA — serviços (variação mensal)", unidade="% no mês", periodicidade="mensal",
+                natureza="variacao_mensal", produtor=BCB, apelidos=["ipca-servicos", "inflacao-de-servicos"]),
+    21379: dict(nome="IPCA — índice de difusão", unidade="% dos subitens", periodicidade="mensal",
+                natureza="taxa_nivel", produtor=BCB, apelidos=["difusao", "indice-de-difusao"]),
+    4466: dict(nome="IPCA — núcleo médias aparadas com suavização (variação mensal)", unidade="% no mês",
+               periodicidade="mensal", natureza="variacao_mensal", produtor=BCB,
+               apelidos=["nucleo-ipca", "medias-aparadas"]),
+    13521: dict(nome="Meta para a inflação — centro", unidade="% a.a.", periodicidade="anual",
+                natureza="taxa_anual", produtor=BCB, apelidos=["meta-de-inflacao", "meta-inflacao"]),
+    24364: dict(nome="IBC-Br — índice de atividade econômica (com ajuste sazonal)", unidade="número-índice",
+                periodicidade="mensal", natureza="indice", produtor=BCB, apelidos=["ibc-br-ajustado"]),
+    28763: dict(nome="Estoque de empregos formais — Novo CAGED", unidade="vínculos formais", periodicidade="mensal",
+                natureza="estoque", produtor=MTE, apelidos=["caged", "empregos-formais", "emprego-formal"]),
+    29037: dict(nome="Endividamento das famílias em relação à renda acumulada em 12 meses", unidade="% da renda acumulada em 12 meses",
+                periodicidade="mensal", natureza="taxa_nivel", produtor=BCB,
+                apelidos=["endividamento-das-familias", "divida-das-familias"]),
+    29034: dict(nome="Comprometimento de renda das famílias com o serviço da dívida (com ajuste sazonal)",
+                unidade="% da renda", periodicidade="mensal", natureza="taxa_nivel", produtor=BCB,
+                apelidos=["comprometimento-de-renda", "servico-da-divida"]),
+    20783: dict(nome="Spread médio das operações de crédito — total", unidade="p.p.", periodicidade="mensal",
+                natureza="taxa_nivel", produtor=BCB, apelidos=["spread", "spread-bancario"]),
+    20740: dict(nome="Taxa média de juros do crédito com recursos livres — pessoas físicas", unidade="% a.a.",
+                periodicidade="mensal", natureza="taxa_anual", produtor=BCB, apelidos=["juros-pf", "juros-credito-livre-pf"]),
+    20772: dict(nome="Taxa média de juros do financiamento imobiliário com taxas de mercado — pessoas físicas",
+                unidade="% a.a.", periodicidade="mensal", natureza="taxa_anual", produtor=BCB,
+                apelidos=["juros-imobiliario", "juros-financiamento-imobiliario"]),
+    20612: dict(nome="Saldo do financiamento imobiliário — pessoas físicas", unidade="R$ milhões", periodicidade="mensal",
+                natureza="estoque", produtor=BCB, apelidos=["saldo-imobiliario", "credito-imobiliario"]),
+    20579: dict(nome="Saldo do crédito pessoal consignado — total", unidade="R$ milhões", periodicidade="mensal",
+                natureza="estoque", produtor=BCB, apelidos=["consignado", "saldo-consignado"]),
+    20587: dict(nome="Saldo do cartão de crédito rotativo — pessoas físicas", unidade="R$ milhões", periodicidade="mensal",
+                natureza="estoque", produtor=BCB, apelidos=["rotativo", "saldo-rotativo"]),
+    20573: dict(nome="Saldo do cheque especial — pessoas físicas", unidade="R$ milhões", periodicidade="mensal",
+                natureza="estoque", produtor=BCB, apelidos=["cheque-especial", "saldo-cheque-especial"]),
+    21128: dict(nome="Inadimplência do cartão de crédito parcelado — pessoas físicas", unidade="% da carteira",
+                periodicidade="mensal", natureza="taxa_nivel", produtor=BCB,
+                apelidos=["inadimplencia-cartao-parcelado"]),
+    13762: dict(nome="Dívida bruta do governo geral", unidade="% do PIB", periodicidade="mensal",
+                natureza="taxa_nivel", produtor=BCB, apelidos=["divida-bruta", "dbgg"]),
+    5793: dict(nome="Resultado primário do setor público consolidado — acumulado em 12 meses (NFSP)",
+               unidade="% do PIB", periodicidade="mensal", natureza="taxa_nivel", produtor=BCB,
+               apelidos=["resultado-primario", "nfsp-primario"]),
+    5727: dict(nome="Resultado nominal do setor público consolidado — acumulado em 12 meses (NFSP)",
+               unidade="% do PIB", periodicidade="mensal", natureza="taxa_nivel", produtor=BCB,
+               apelidos=["resultado-nominal", "nfsp-nominal"]),
 }
 
 
