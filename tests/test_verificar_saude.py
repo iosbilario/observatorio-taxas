@@ -1,4 +1,5 @@
 """Testes do verificador gratuito de saúde, sem rede."""
+import http.client
 import json
 import sys
 import unittest
@@ -23,6 +24,12 @@ def buscar_ok(url, origem=None):
 
 
 class VerificarSaude(unittest.TestCase):
+    def test_leitura_parcial_aproveita_o_que_veio(self):
+        class RespostaCortada:
+            def read(self, _quantidade):
+                raise http.client.IncompleteRead(b"comeco", 1000)
+        self.assertEqual(vs.ler_comeco(RespostaCortada()), b"comeco")
+
     def test_tudo_saudavel(self):
         self.assertEqual(vs.verificar(AGORA, buscar_ok), [])
 
