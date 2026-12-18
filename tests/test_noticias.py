@@ -28,6 +28,7 @@ SLUG_PTAX = "ptax-dezembro-2026-dolar-do-contrato"
 SLUG_ESCALA = "escala-5x2-42-horas-valor-da-hora"
 SLUG_IPCS = "ipc-s-dezembro-2026-conta-de-luz"
 SLUG_RPM = "rpm-dezembro-2026-ipca-acima-do-teto-em-2027"
+SLUG_PAF = "paf-2027-divida-federal-11-5-trilhoes"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -47,6 +48,7 @@ class Noticias(unittest.TestCase):
         cls.escala = cls.saida[f"noticias/{SLUG_ESCALA}/index.html"]
         cls.ipcs = cls.saida[f"noticias/{SLUG_IPCS}/index.html"]
         cls.rpm = cls.saida[f"noticias/{SLUG_RPM}/index.html"]
+        cls.paf = cls.saida[f"noticias/{SLUG_PAF}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -60,6 +62,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_ESCALA}/index.html",
             f"noticias/{SLUG_IPCS}/index.html",
             f"noticias/{SLUG_RPM}/index.html",
+            f"noticias/{SLUG_PAF}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -127,25 +130,27 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 9)
+        self.assertEqual(len(itens), 10)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[7].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[8].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[8].findtext("link"), URL)
-        self.assertIn("17 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[9].findtext("link"), URL)
+        self.assertIn("18 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_focus_com_embed_da_serie_historica(self):
         for trecho in (
@@ -468,6 +473,76 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
+    def test_paf_com_foto_embed_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 18 de dezembro de 2026",
+            "Plano Anual de Financiamento (PAF)",
+            "Daniel Cardoso Leal",
+            "não é o resultado de 2026",
+            "10,9 e 11,5 trilhões de reais",
+            "9,896 trilhões",
+            "10,1 por cento a mais",
+            "16,2 por cento a mais",
+            "9,5 trilhões de reais, em nível recorde",
+            "2,171 trilhões de reais",
+            "2,047 trilhões de reais",
+            "27,6 bilhões de reais",
+            "131,3 bilhões de reais",
+            "1,217 trilhão de reais e cobre 6,6 meses",
+            "47 e 51 por cento do estoque",
+            "51,3 por cento",
+            "51,9 por cento",
+            "35 por cento em prefixados, 35 por cento",
+            "23 por cento em Selic e 7 por cento em câmbio",
+            "56,7 por cento são",
+            "1,161 trilhão de reais",
+            "5,077 trilhões de reais atrelados à taxa",
+            "50,8 bilhões de reais em juros",
+            "1.375 reais brutos em um ano",
+            "13,75 por cento ao ano, decidida pelo Copom",
+            "13,65 por cento ao ano",
+            "entre 15 e 19 por cento do estoque",
+            "20,1 por cento",
+            "3,7 e 4,1 anos",
+            "LTN de 72 meses",
+            "nove prazos, de 3 a",
+            "não coleta o estoque da dívida pública federal",
+            "83,28 por cento do PIB em outubro de 2026",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "gov.br",
+            "reuters.com",
+            "economia.uol.com.br",
+            "série 13762",
+            "Geraldo Magela, da Agência Senado, via Wikimedia Commons",
+            "Creative Commons Atribuição 2.0",
+            "A imagem foi recortada para o formato da página",
+        ):
+            self.assertIn(trecho, self.paf)
+        self.assertIn("../../embed.html?s=432&amp;de=2023-01", self.paf)
+        self.assertIn("frame-src 'self'", self.paf)
+        self.assertIn('src="foto-esplanada.jpg"', self.paf)
+        self.assertTrue((DOCS / "noticias" / SLUG_PAF / "foto-esplanada.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/foto-esplanada.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.paf)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.paf)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.paf)
+        self.assertIn(f'"image": ["{foto_url}"]', self.paf)
+        for href in ("../../indicadores/meta-selic/", "../../indicadores/divida-bruta/",
+                     "../../tesouro-direto/",
+                     "../rpm-dezembro-2026-ipca-acima-do-teto-em-2027/",
+                     "../../focus/", "../../copom/", "../../retransmissora.html"):
+            self.assertIn(f'href="{href}"', self.paf)
+            alvo = (DOCS / "noticias" / SLUG_PAF / href).resolve()
+            if href.endswith(".html"):
+                self.assertTrue(alvo.is_file(), href)
+            else:
+                self.assertTrue((alvo / "index.html").is_file(), href)
+        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.paf)
+        texto = re.sub(r"<[^>]+>", " ", corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
     def test_compartilhar_em_todas_as_noticias(self):
         for artigo in build_noticias.ARTIGOS:
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
@@ -584,9 +659,9 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'alt="{destaque["imagem_alt"]}" loading="lazy" decoding="async"/>',
                       bloco)
         self.assertIn('<span class="noticia-destaque-kicker">Notícias</span>', bloco)
-        self.assertIn("<h3>Banco Central projeta IPCA de 5,1% no fim de 2027, "
-                      "acima do teto da meta</h3>", bloco)
-        self.assertIn("13,75% até agosto de 2027", bloco)
+        self.assertIn("<h3>Dívida federal pode chegar a 11,5 trilhões de reais em 2027, "
+                      "projeta o Tesouro no PAF</h3>", bloco)
+        self.assertIn("51,3% para algo entre 47 e 51% no fim de 2027", bloco)
         self.assertIn(f'Foto de {destaque["imagem_credito"]}', bloco)
         # As seguintes seguem nos cartões atuais, com miniatura discreta.
         com_foto = [a for a in seguintes if a.get("imagem")]
