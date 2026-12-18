@@ -165,3 +165,24 @@ test("admin reaproveita stats por 60 segundos e coleta limpa o cache", async () 
   await worker.fetch(new Request("https://admin.exemplo/api/stats", { headers: cab }), envCache);
   assert.equal(leituras, 2);
 });
+
+test("página e APIs nunca reaproveitam cache do navegador", async () => {
+  const sessao = await criarSessao(env, "iosbilario");
+  const cab = { Cookie: `obs_admin_sessao=${sessao}` };
+  for (const caminho of ["/", "/admin.js", "/api/stats", "/api/borda"]) {
+    const r = await worker.fetch(
+      new Request(`https://admin.exemplo${caminho}`, { headers: cab }), env);
+    assert.match(r.headers.get("cache-control") || "",
+      /no-store.*no-cache.*must-revalidate.*max-age=0/, caminho);
+    assert.equal(r.headers.get("pragma"), "no-cache", caminho);
+    assert.equal(r.headers.get("expires"), "0", caminho);
+    assert.equal(r.headers.get("etag"), null, caminho);
+    assert.equal(r.headers.get("last-modified"), null, caminho);
+  }
+  const js = readFileSync(new URL("../public/admin.js", import.meta.url), "utf8");
+  assert.match(js, /cache: "no-store"/);
+  assert.match(js, /Date\.now\(\)/);
+  const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /borda:"\/api\/borda"/);
+  assert.match(html, /admin\.js\?v=/);
+});

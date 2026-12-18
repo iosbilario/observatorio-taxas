@@ -386,7 +386,14 @@
   }
 
   function lerJson(url) {
-    return fetch(url, { cache: "no-store" })
+    // Sem reaproveitar cache do navegador: o parâmetro único impede
+    // uma resposta antiga guardada (por exemplo, borda indisponível
+    // de antes do token) de voltar numa recarregada comum.
+    var separador = url.indexOf("?") === -1 ? "?" : "&";
+    return fetch(url + separador + "_=" + Date.now(), {
+      cache: "no-store",
+      headers: { "Cache-Control": "no-cache", "Pragma": "no-cache" }
+    })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
   var fontes = (typeof window !== "undefined" && window.ADMIN_DADOS) ||
