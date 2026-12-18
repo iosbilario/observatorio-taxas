@@ -5,8 +5,15 @@
     <link>https://observatoriodetaxas.tec.br/noticias/</link>
     <description>Mudanças de regra, decisões e divulgações explicadas com fonte aberta e conta aberta.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 -0300</lastBuildDate>
     <atom:link href="https://observatoriodetaxas.tec.br/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Dívida federal pode chegar a 11,5 trilhões de reais em 2027, projeta o Tesouro no PAF</title>
+      <link>https://observatoriodetaxas.tec.br/noticias/paf-2027-divida-federal-11-5-trilhoes/</link>
+      <guid isPermaLink="true">https://observatoriodetaxas.tec.br/noticias/paf-2027-divida-federal-11-5-trilhoes/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Mais da metade da dívida rende pela Selic. O plano quer baixar essa fatia de 51,3 por cento para algo entre 47 e 51 por cento no fim de 2027.</description>
+    </item>
     <item>
       <title>Banco Central projeta IPCA de 5,1 por cento no fim de 2027, acima do teto da meta</title>
       <link>https://observatoriodetaxas.tec.br/noticias/rpm-dezembro-2026-ipca-acima-do-teto-em-2027/</link>
