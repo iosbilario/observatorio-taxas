@@ -147,14 +147,14 @@ ARTIGOS = [
     },
     {
         "slug": "ptax-dezembro-2026-dolar-do-contrato",
-        "titulo": "PTAX fecha a R$ 5,7868 e dezembro acumula alta de 4,26%",
-        "h1": "Dólar do contrato sobe 4,26 por cento em dezembro e PTAX fecha a 5,7868 reais",
-        "desc": ("A PTAX de venda fechou a 5,7868 reais em 15 de dezembro, com alta de 0,32 por cento no dia "
-                 "e 4,26 por cento no mês. Veja a conta de dezembro e o gráfico da série do próprio site."),
-        "resumo": ("Dezembro vem subindo quase sem pausa desde os 5,5501 reais de 30 de novembro. "
-                   "É essa taxa que reajusta contrato e fatura em dólar no fechamento."),
+        "titulo": "Dólar cai 1,72% no comercial e PTAX fecha a R$ 5,7256",
+        "h1": "Dólar comercial cai 1,72 por cento e PTAX fecha a 5,7256 reais",
+        "desc": ("O dólar comercial fechou a 5,6771 reais em 17 de dezembro, queda de 1,72 por cento. "
+                 "A PTAX, média da manhã, fechou a 5,7256 reais. Veja por que as duas réguas diferem."),
+        "resumo": ("A queda da tarde não entrou inteira na PTAX, que é média das consultas da manhã. "
+                   "No mês, a taxa do contrato ainda acumula alta de 3,16 por cento."),
         "publicado": date(2026, 12, 16),
-        "revisado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 17),
         "imagem": "foto-dolar.jpg",
         "imagem_credito": "Pratikxox, via Pexels",
         "imagem_alt": "Nota de um dólar sobre cédulas de várias moedas",
@@ -739,10 +739,10 @@ atualizado com o primeiro número da régua nova e a data de revisão.</p>
 def corpo_ptax_dezembro() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 16 de dezembro de 2026.</b> O último fechamento coletado é o de terça-feira, 15 de
-dezembro. A PTAX de venda fechou a 5,7868 reais, alta de 0,32 por cento sobre os 5,7686 reais de segunda.
-Dezembro acumula alta de 4,26 por cento sobre o fechamento de 30 de novembro, que foi de 5,5501 reais.
-O mês ainda não fechou, e o número que vale para contrato com fechamento mensal é o do último dia útil.</p>
+<p><b>Situação em 17 de dezembro de 2026, depois do fechamento.</b> O dólar comercial fechou a 5,6771
+reais, queda de 1,72 por cento no dia. A PTAX de venda fechou a 5,7256 reais, queda de 0,75 por cento
+sobre os 5,7691 reais de quarta. As duas caíram, mas não são a mesma régua, e é aí que muita manchete
+confunde o leitor.</p>
 </div>
 
 <figure class="foto">
@@ -753,35 +753,48 @@ alt="Nota de um dólar sobre cédulas de várias moedas"/>
 <a href="https://www.pexels.com/license/">licença do Pexels</a>, que permite uso gratuito com crédito.</figcaption>
 </figure>
 
-<p class="resposta">Dezembro está caro para quem paga em dólar. Em onze dias úteis, a taxa que os contratos
-usam como referência saiu de 5,5501 para 5,7868 reais. São 23,67 centavos a mais por dólar, com só duas
-quedas curtas no caminho, a maior delas de 1,51 por cento no dia 9. Quem tem fatura, aluguel ou compromisso atrelado à PTAX
-do fechamento já sente a diferença na conta, mesmo sem comprar um dólar sequer.</p>
+<p class="resposta">O dólar caiu forte na quinta, mas o contrato não viu a queda inteira. O comercial,
+que é o preço negociado no mercado até o fim da tarde, fechou a 5,6771 reais. A PTAX, que é a média das
+consultas do Banco Central ao longo da manhã e sai no começo da tarde, fechou a 5,7256 reais. São 4,85
+centavos de diferença por dólar entre a manchete e a taxa escrita em contrato.</p>
 
 <p>A PTAX não é a cotação que pisca na tela da corretora. É a taxa de referência que o Banco Central
-calcula todo dia útil a partir das consultas às instituições do mercado de câmbio, em quatro janelas ao
-longo do dia. É ela que aparece escrita em contrato de importação, fatura de serviço de fora, dívida em
-dólar e cláusula de reajuste cambial. Quando a PTAX sobe, o valor em reais do compromisso sobe junto,
-na data que o contrato manda olhar.</p>
+calcula todo dia útil a partir das consultas às instituições do mercado de câmbio, em quatro janelas entre
+o fim da manhã e o começo da tarde. Quando o mercado cai depois disso, como caiu nesta quinta, o
+fechamento comercial registra a queda cheia e a PTAX registra só a parte que já tinha acontecido de
+manhã. É ela que aparece escrita em contrato de importação, fatura de serviço de fora, dívida em dólar e
+cláusula de reajuste cambial.</p>
 
-<h2>A conta de dezembro, fechamento a fechamento</h2>
-<p>Os números abaixo são os da nossa coleta da série 1 do SGS do Banco Central, a PTAX de venda. A conta
-do mês é simples. De 5,5501 reais em 30 de novembro para 5,7868 reais em 15 de dezembro, a alta é de
-4,26 por cento.</p>
+<h2>Comercial e PTAX, sem misturar as réguas</h2>
+<ul>
+<li><b>Dólar comercial, 5,6771 reais, queda de 1,72 por cento.</b> É o fechamento do mercado à vista no
+fim da tarde de 17 de dezembro. Serve para ler o humor do dia e o preço de quem opera na hora, com a
+margem de cada instituição por cima.</li>
+<li><b>PTAX de venda, 5,7256 reais, queda de 0,75 por cento.</b> É a média oficial da manhã, publicada
+pelo Banco Central no começo da tarde. Serve para contrato, fatura e reajuste que citam a PTAX pela data.</li>
+<li><b>A diferença, 4,85 centavos.</b> Num compromisso de mil dólares, são 48,50 reais entre converter
+pelo fechamento comercial e converter pela PTAX do mesmo dia. Quem lê só a manchete da queda de 1,72 por
+cento e espera esse desconto no contrato vai encontrar uma conta menor.</li>
+</ul>
+
+<h2>A conta de dezembro continua positiva</h2>
+<p>Os números abaixo são os da nossa coleta da série 1 do SGS do Banco Central, a PTAX de venda. A queda
+de quinta aliviou o mês, mas não apagou a alta. De 5,5501 reais em 30 de novembro para 5,7256 reais em
+17 de dezembro, dezembro ainda acumula alta de 3,16 por cento.</p>
 <ol>
 <li>30 de novembro, 5,5501 reais. É a base da conta do mês, depois de uma queda forte no fim de novembro.</li>
-<li>4 de dezembro, 5,6934 reais. A primeira semana já tinha acumulado alta de 2,58 por cento.</li>
-<li>8 de dezembro, 5,7726 reais. O maior salto de um dia no mês, 1,80 por cento sobre a véspera.</li>
-<li>15 de dezembro, 5,7868 reais. Máxima de dezembro até aqui, com alta de 0,32 por cento no dia.</li>
+<li>15 de dezembro, 5,7868 reais. Foi a máxima de dezembro até aqui.</li>
+<li>16 de dezembro, 5,7691 reais. Primeira queda depois da máxima, de 0,31 por cento.</li>
+<li>17 de dezembro, 5,7256 reais. Queda de 0,75 por cento no dia na PTAX, contra 1,72 por cento no
+comercial, porque a tarde ficou fora da média oficial.</li>
 </ol>
-<p>Um compromisso de mil dólares convertido pela PTAX de 30 de novembro custava 5.550,10 reais. Pela
-PTAX de 15 de dezembro, custa 5.786,80 reais. A diferença é de 236,70 reais em duas semanas, sem mudar
-nada no valor em dólar. É esse o tamanho prático dos 4,26 por cento.</p>
-<p>Vale separar duas coisas que se confundem. A alta de dezembro é firme, mas parte de uma base baixa.
-Novembro tinha terminado em queda, depois de bater 5,9708 reais em 23 de novembro, a máxima de 2026 na
-nossa série. Ou seja, o dólar de 15 de dezembro está mais caro que o do fim de novembro, mas ainda abaixo
-do pico de três semanas atrás. No ano, a PTAX acumula alta de 5,17 por cento sobre os 5,5024 reais de
-31 de dezembro de 2025.</p>
+<p>Um compromisso de mil dólares convertido pela PTAX de quarta custava 5.769,10 reais. Pela PTAX de
+quinta, custa 5.725,60 reais. A economia é de 43,50 reais. Contra o fim de novembro, porém, o mesmo
+compromisso ainda está 175,50 reais mais caro, porque saiu de 5.550,10 reais. É esse o tamanho prático
+dos 3,16 por cento do mês.</p>
+<p>Vale separar o dia do contexto. Novembro tinha batido 5,9708 reais em 23 de novembro, a máxima de 2026
+na nossa série. O dólar de 17 de dezembro está abaixo desse pico e, no ano, a PTAX acumula alta de 4,06
+por cento sobre os 5,5024 reais de 31 de dezembro de 2025.</p>
 
 <h2>O gráfico, com dados do próprio site</h2>
 <p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
@@ -796,15 +809,15 @@ title="Dólar PTAX de venda, série histórica do Observatório de Taxas"></ifra
 de Taxas, atualizado a cada coleta. A página completa da série fica em
 <a href="../../indicadores/dolar/">Indicador do dólar</a>.</figcaption>
 </figure>
-<p>No gráfico dá para ver o desenho do mês. A queda do fim de novembro, a subida quase contínua de
-dezembro e o pico de novembro ainda acima do nível atual. Quem só olha a alta do dia perde esse contexto,
-e é o contexto que diz se o fechamento do mês vai ser caro em relação ao mês anterior, que é a comparação
-que importa para contrato.</p>
+<p>No gráfico dá para ver o desenho do mês. A queda do fim de novembro, a subida de dezembro até o dia
+15 e o alívio dos dois dias seguintes. Quem só olha a queda do dia perde esse contexto, e é o contexto
+que diz se o fechamento do mês vai ser caro em relação ao mês anterior, que é a comparação que importa
+para contrato.</p>
 
 <h2>O que muda para quem tem compromisso em dólar</h2>
 <ul>
 <li><b>Contrato com PTAX de fechamento mensal.</b> O valor de dezembro só fecha no último dia útil do mês.
-Se a taxa ficar perto do nível de 15 de dezembro, o reajuste sobre novembro fica na casa dos 4 por cento.
+Se a taxa ficar perto do nível de 17 de dezembro, o reajuste sobre novembro fica na casa dos 3 por cento.
 Confira a cláusula, porque há contrato que usa a PTAX do dia do vencimento, a média do mês ou a taxa de
 compra, que é a série 10813 e fecha um pouco abaixo da de venda.</li>
 <li><b>Fatura e serviço de fora.</b> Assinatura, nuvem, software e fornecedor estrangeiro cobrados em dólar
@@ -814,11 +827,11 @@ banco. Dezembro mais caro aparece direto na fatura de janeiro.</li>
 dólar converte pelo nível novo e recebe mais reais pelo mesmo valor. A PTAX de fechamento é a referência
 mais comum nesses contratos.</li>
 <li><b>Viagem e compra planejada.</b> A PTAX não é a taxa da casa de câmbio, que tem margem e IOF por cima,
-mas ela é o piso de referência. Com a referência subindo 4,26 por cento no mês, o dólar turismo acompanha
-o movimento.</li>
+mas ela é o piso de referência. Com a referência ainda subindo 3,16 por cento no mês, o dólar turismo
+segue mais caro que no fim de novembro, mesmo depois da queda de quinta.</li>
 </ul>
 <p>Este texto é informativo e não é recomendação de investimento nem previsão de câmbio. Ninguém sabe
-onde a PTAX fecha dezembro, e a conta aqui é só a do que já aconteceu até 15 de dezembro, com fonte e
+onde a PTAX fecha dezembro, e a conta aqui é só a do que já aconteceu até 17 de dezembro, com fonte e
 data. Para o seu caso, confira qual taxa e qual data estão escritas no contrato.</p>
 
 <h2>Para continuar a conta</h2>
@@ -833,8 +846,11 @@ data. Para o seu caso, confira qual taxa e qual data estão escritas no contrato
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
 <li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda, fechamentos diários de novembro e dezembro
-de 2026 consultados na coleta do Observatório em 16 de dezembro de 2026. Alta do dia e do mês calculadas
-sobre esses fechamentos.</li>
+de 2026 consultados na coleta do Observatório em 17 de dezembro de 2026. Queda do dia e alta do mês
+calculadas sobre esses fechamentos.</li>
+<li>Fechamento do dólar comercial de 17 de dezembro de 2026, 5,6771 reais e queda de 1,72 por cento,
+conferido em mais de uma cobertura do fechamento do mercado no mesmo dia. O comercial não é série
+coletada pelo Observatório, e por isso o gráfico abaixo mostra a PTAX, que é a série da casa.</li>
 <li>Banco Central do Brasil. <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes">Histórico de cotações e taxas de câmbio</a>, com a definição da PTAX e das consultas diárias às instituições do mercado.</li>
 <li>Foto de <a href="https://www.pexels.com/photo/4025825/">Pratikxox, via Pexels</a>, sob a
 <a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>

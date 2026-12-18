@@ -262,12 +262,16 @@ class Noticias(unittest.TestCase):
 
     def test_ptax_com_foto_embed_e_conta_aberta(self):
         for trecho in (
-            "Situação em 16 de dezembro de 2026",
-            "5,7868 reais",
-            "0,32 por cento",
-            "4,26 por cento",
+            "Situação em 17 de dezembro de 2026, depois do fechamento",
+            "5,6771",
+            "1,72 por cento",
+            "5,7256 reais",
+            "0,75 por cento",
+            "3,16 por cento",
             "5,5501",
-            "236,70 reais",
+            "43,50 reais",
+            "175,50 reais",
+            "48,50 reais",
             "5,9708 reais em 23 de novembro",
             "não é recomendação de investimento",
             "Fontes consultadas",
