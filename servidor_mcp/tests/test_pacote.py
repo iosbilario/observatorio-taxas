@@ -110,7 +110,7 @@ class TestMateriaisPublicos(unittest.TestCase):
         self.assertIn('id="mcp-t"', h)
         self.assertIn("não são gravados", h)
         for rotulo in ("Dados recebidos:", "Finalidade:", "Registros técnicos:", "Quem recebe:", "Seu controle:"):
-            self.assertIn(f"<b>{rotulo}</b>", h, rotulo)
+            self.assertIn(f"<strong>{rotulo}</strong>", h, rotulo)
         self.assertIn("por 7 dias", h)
 
     def test_readme_tem_checklists(self):

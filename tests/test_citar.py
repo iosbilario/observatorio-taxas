@@ -91,7 +91,7 @@ class CitacaoReproduzivel(unittest.TestCase):
 
         # A citação antiga: mesmo número, mesma versão, mesma regra, mesmo CSV e mesma imagem.
         pag0b = self.ler(r0["url"])
-        self.assertIn(f"Acumulado em 12 meses</span><b>{D.v(ac_original)}</b>", pag0b)
+        self.assertIn(f"Acumulado em 12 meses</span><strong>{D.v(ac_original)}</strong>", pag0b)
         self.assertIn("leitura-mensal-v1", pag0b)
         self.assertIn(SHA_A[:7], pag0b)
         self.assertIn("Esta leitura foi revisada depois", pag0b)

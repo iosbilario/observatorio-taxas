@@ -124,7 +124,7 @@ class TestEmbedCorrecao(unittest.TestCase):
         self.assertIn(
             '<a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/"',
             self.html)
-        self.assertIn("dados: <b>Observatório de Taxas</b>", self.html)
+        self.assertIn("dados: <strong>Observatório de Taxas</strong>", self.html)
 
     def test_contraste_dos_dois_temas_na_regua_da_auditoria(self):
         # WCAG 1.4.3 (texto >= 4,5:1) e 1.4.11 (borda que identifica o

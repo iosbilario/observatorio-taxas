@@ -57,7 +57,7 @@ label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Ple
 button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
 button:hover{filter:brightness(1.06)}
 button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
-.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res strong{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
 .mut{color:var(--papel-45);font-size:.84rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
@@ -69,7 +69,7 @@ footer a{color:var(--papel-70)}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
-.lead b{color:var(--carimbo)}
+.lead strong{color:var(--carimbo)}
 .resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
 .resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
 .resposta-rapida .lead{margin:0}
@@ -79,7 +79,7 @@ main{overflow-wrap:anywhere}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
 .kpi{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
 .kpi span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45)}
-.kpi b{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi strong{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
 dl.ficha{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:.4rem 1rem;margin:0}
 dl.ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.2rem}
 dl.ficha dd{margin:0}
@@ -104,13 +104,15 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .ctrl legend{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding:0 .3rem}
 .ctrl fieldset label{display:inline-flex;align-items:center;gap:.4rem;margin:.3rem .9rem .1rem 0;text-transform:none;letter-spacing:0;font-family:"Archivo",sans-serif;font-size:.92rem;color:var(--papel)}
 .ctrl input[type=checkbox],.ctrl input[type=radio]{width:auto;accent-color:var(--carimbo)}
+.ctrl .enviar{grid-column:1/-1;margin:0}
+.ctrl .enviar button{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
 .acoes button{width:auto;margin:0;background:transparent;color:var(--papel);border:1px solid var(--linha);font-size:.82rem}
 .resultado{font-size:1.06rem}
-.resultado b{color:var(--carimbo);font-family:"IBM Plex Mono",monospace}
+.resultado strong{color:var(--carimbo);font-family:"IBM Plex Mono",monospace}
 .aviso{color:var(--papel-45);font-size:.84rem}
 .erro{color:var(--queda)}
 .num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
@@ -123,7 +125,7 @@ svg.grafico{width:100%;height:auto;display:block}
 .alta{color:var(--alta)}.queda{color:var(--queda)}
 
 .noticia p{color:var(--papel-70);line-height:1.65;margin:0 0 .9rem}
-.noticia p b,.noticia li b{color:var(--papel)}
+.noticia p strong,.noticia li strong{color:var(--papel)}
 .noticia h2{margin-top:1.6rem}
 .noticia ol,.noticia ul{color:var(--papel-70);line-height:1.6;padding-left:1.3rem;margin:0 0 1rem}
 .noticia li{margin:.3rem 0}
@@ -185,7 +187,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 @media (prefers-reduced-transparency:reduce){.noticia .reacoes button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
-.lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
+.lista-noticias strong{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
 .lista-noticias span{display:block;color:var(--papel-70);font-size:.9rem;margin-top:.2rem}
 .lista-noticias time{display:block;color:var(--papel-45);font-size:.82rem;margin-top:.45rem}
 /* Miniatura discreta ao lado do texto, só quando a notícia tem foto.
@@ -233,7 +235,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
     <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
       <svg class="nav-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
-    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../../en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></span>
+    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../../en/index.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
   </div>
 </header>
@@ -258,7 +260,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">11 min 48 s</span>
 <div class="ouvir-velocidade">
-<button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração">1×</button>
+<button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração: 1×">1×</button>
 <div class="velocidade-menu" role="listbox" aria-label="Velocidade da narração" hidden>
 <button type="button" role="option" data-ouvir-taxa="0.5" aria-selected="false">0,5×</button>
 <button type="button" role="option" data-ouvir-taxa="0.75" aria-selected="false">0,75×</button>
@@ -287,7 +289,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 
 
 <div class="situacao">
-<p><b>Situação em 16 de dezembro de 2026.</b> A primeira etapa da escala 5x2 começou a valer hoje. A jornada
+<p><strong>Situação em 16 de dezembro de 2026.</strong> A primeira etapa da escala 5x2 começou a valer hoje. A jornada
 normal máxima caiu de 44 para 42 horas semanais, com dois dias de repouso semanal remunerado e sem redução de
 salário. A regra vem da Emenda Constitucional 141 de 2026. O STF manteve o cronograma no julgamento encerrado
 em 15 de dezembro, sem acolher o adiamento pedido por confederações patronais. A segunda etapa, de 40 horas
@@ -316,19 +318,19 @@ contrato cobrado por hora. Se a régua muda, todas essas contas mudam junto.</p>
 <h2>O que mudou, e o que é lei, decreto e decisão</h2>
 <p>Vale separar as peças, porque elas têm donos diferentes.</p>
 <ul>
-<li><b>A emenda.</b> A Emenda Constitucional 141, de 16 de outubro de 2026, alterou o artigo 7º da
+<li><strong>A emenda.</strong> A Emenda Constitucional 141, de 16 de outubro de 2026, alterou o artigo 7º da
 Constituição. A jornada normal passa a ser de até 40 horas semanais, com dois dias de repouso semanal
 remunerado, sem redução salarial. A transição é em duas etapas: 42 horas a partir de 16 de dezembro de 2026
 e 40 horas a partir de 16 de dezembro de 2027.</li>
-<li><b>O decreto e a portaria.</b> O Decreto 13.173, de 19 de novembro de 2026, regulamentou a emenda e fixou
+<li><strong>O decreto e a portaria.</strong> O Decreto 13.173, de 19 de novembro de 2026, regulamentou a emenda e fixou
 o divisor do salário-hora: 210 na jornada de 42 horas e 200 na de 40 horas, prevalecendo sempre o divisor
 menor, mais favorável ao empregado, quando houver lei, norma coletiva ou contrato com jornada menor. A
 Portaria MTE 2.041 detalhou a aplicação.</li>
-<li><b>A decisão do STF.</b> Quatro ações diretas, as ADIs 8.041, 8.042, 8.051 e 8.052, questionavam a
+<li><strong>A decisão do STF.</strong> Quatro ações diretas, as ADIs 8.041, 8.042, 8.051 e 8.052, questionavam a
 transição e a regulamentação. O relator, ministro Flávio Dino, já tinha mantido o cronograma em liminar de
 12 de novembro. No julgamento de mérito em plenário virtual, encerrado em 15 de dezembro, o tribunal manteve
 o início em 16 de dezembro. Na data de início, o placar divulgado foi de 8 votos a 2 contra o adiamento.</li>
-<li><b>A distribuição em cinco dias.</b> Cinco dias de 8 horas somam 40 horas, não 42. Para fechar a conta
+<li><strong>A distribuição em cinco dias.</strong> Cinco dias de 8 horas somam 40 horas, não 42. Para fechar a conta
 na transição, a decisão admite, onde não havia acordo ou convenção coletiva firmados até 15 de dezembro de
 2026, distribuir as 42 horas em cinco dias de até 8 horas e 24 minutos, sem adicional de hora extra só pelos
 24 minutos que passam da oitava hora. Essa possibilidade vale até 15 de dezembro de 2027, a véspera da etapa
@@ -345,11 +347,11 @@ de 44 horas e divisor 220. De hoje até 15 de dezembro de 2027, jornada de 42 ho
 16 de dezembro de 2027, jornada de 40 horas e divisor 200. O salário mínimo usado é o da série 1619 do Banco
 Central, coletada pelo Observatório: 1.621 reais em 2026.</p>
 <ol>
-<li><b>Jornada de 44 horas.</b> 1.621 dividido por 220 dá 7,3682 reais por hora, que arredondamos para
+<li><strong>Jornada de 44 horas.</strong> 1.621 dividido por 220 dá 7,3682 reais por hora, que arredondamos para
 7,37 reais.</li>
-<li><b>Jornada de 42 horas, a de agora.</b> 1.621 dividido por 210 dá 7,7190 reais por hora, ou 7,72 reais.
+<li><strong>Jornada de 42 horas, a de agora.</strong> 1.621 dividido por 210 dá 7,7190 reais por hora, ou 7,72 reais.
 A alta sobre a hora antiga é de 4,76 por cento, que é exatamente a razão entre os divisores, 220 sobre 210.</li>
-<li><b>Jornada de 40 horas, a de dezembro de 2027.</b> 1.621 dividido por 200 dá 8,1050 reais por hora, ou
+<li><strong>Jornada de 40 horas, a de dezembro de 2027.</strong> 1.621 dividido por 200 dá 8,1050 reais por hora, ou
 8,11 reais. Sobre a hora de agora, a alta é de 5 por cento. Sobre a hora da jornada de 44, é de 10 por cento.</li>
 </ol>
 <p>Repare que a conta não depende do salário mínimo. Qualquer salário mensal preservado tem a hora reajustada
@@ -360,19 +362,19 @@ porque a regra manda prevalecer o mais favorável.</p>
 
 <h2>Onde a hora mais cara aparece</h2>
 <ul>
-<li><b>Hora extra de 50 por cento.</b> No salário mínimo, a hora extra sai de 11,05 reais na jornada de 44
+<li><strong>Hora extra de 50 por cento.</strong> No salário mínimo, a hora extra sai de 11,05 reais na jornada de 44
 horas para 11,58 reais na de 42, e vai a 12,16 reais na de 40. Dez horas extras no mês passam de 110,52 para
 115,79 reais, e depois para 121,58 reais, com o mesmo salário base. Quem faz hora extra com frequência sente
 a mudança já no contracheque de dezembro, que é mês partido: até 15 de dezembro valem as regras antigas, de
 16 em diante as novas.</li>
-<li><b>Adicional noturno.</b> O adicional urbano é de 20 por cento sobre a hora normal. No piso, ele sai de
+<li><strong>Adicional noturno.</strong> O adicional urbano é de 20 por cento sobre a hora normal. No piso, ele sai de
 1,47 real por hora noturna para 1,54 real agora, e 1,62 real na jornada de 40 horas. A hora noturna completa,
 com o adicional, vai de 8,84 para 9,26 reais, e depois para 9,73 reais. As regras próprias da hora noturna
 reduzida continuam valendo por cima dessa base.</li>
-<li><b>Falta e desconto.</b> A mesma régua vale para o outro lado. Um dia de falta descontado pelo valor do
+<li><strong>Falta e desconto.</strong> A mesma régua vale para o outro lado. Um dia de falta descontado pelo valor do
 dia fica mais caro na jornada menor, porque o dia passa a concentrar mais valor. A conta exata depende de
 como a empresa apura o desconto, mas a direção é essa.</li>
-<li><b>Contrato por hora.</b> Serviço cobrado por hora com referência no salário mínimo ou em piso da
+<li><strong>Contrato por hora.</strong> Serviço cobrado por hora com referência no salário mínimo ou em piso da
 categoria precisa ser recalculado. Um pacote de 20 horas mensais precificado pela hora do mínimo sai de
 147,36 para 154,38 reais, e vai a 162,10 reais na etapa de 40 horas. Contrato fechado com valor de hora
 antigo e sem cláusula de reajuste fica defasado em relação ao custo de quem executa.</li>
@@ -417,15 +419,15 @@ da transição, inclusive a distribuição de 8 horas e 24 minutos.</p>
 <p>Este texto é informativo e não é orientação jurídica ou trabalhista, nem opinião sobre a decisão. Para
 escala, folha de pagamento ou contrato, confira a norma coletiva da sua categoria e a regra do seu caso.</p>
 
-<h2>Para continuar a conta</h2>
-<p>
+<h2 id="continuar-conta">Para continuar a conta</h2>
+<nav aria-labelledby="continuar-conta"><p>
 <a class="pill" href="../../indicadores/salario-minimo/">Indicador do salário mínimo</a>
 <a class="pill" href="../../noticias/salario-minimo-2027-1743-reais/">Salário mínimo de 2027, a conta dos 1.743 reais</a>
 <a class="pill" href="../../indicadores/inpc/">Indicador do INPC</a>
 <a class="pill" href="../../qual-o-salario-minimo-hoje/">Qual o salário mínimo hoje</a>
 <a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
 <a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
-</p>
+</p></nav>
 
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
@@ -470,7 +472,7 @@ mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-<script src="../../ouvir.js?v=3" defer></script>
+<script src="../../ouvir.js?v=4" defer></script>
 </article>
 
 </main>
@@ -561,7 +563,7 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>. Conteúdo informativo, sem caráter de recomendação financeira.</p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="Versão 1.22.0, notas da release no GitHub">v1.22.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="v1.22.0, notas da release no GitHub">v1.22.0</a></p>
   </div>
 </div>
 <!-- rodape:end -->

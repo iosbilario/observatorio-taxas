@@ -256,7 +256,7 @@ class TestCsvEUrl(unittest.TestCase):
                  "valor=9999999999999&percentual=-5", "valor=1000;drop&percentual=110%22")
         for q in ruins:
             self.assertEqual(js("C.lerParamsSimulador(new URLSearchParams(q))", q=q), {}, q)
-        p = js("C.lerParamsComparador(new URLSearchParams(q))", q="de=2025-13&ate=2025-01&i=bitcoin,<b>&ver=html&meses=7")
+        p = js("C.lerParamsComparador(new URLSearchParams(q))", q="de=2025-13&ate=2025-01&i=bitcoin,<strong>&ver=html&meses=7")
         self.assertEqual(p, {})
 
     def test_periodo_rapido_termina_no_dia_seguinte_ao_ultimo_dado(self):

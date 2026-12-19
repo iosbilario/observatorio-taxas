@@ -157,7 +157,7 @@
     return function mostra(d) {
       var r = calcula(d.valor, d.fator);
       var dif = r.diferenca;
-      res.innerHTML = "Novo valor: <b>" + brl(r.novo) + "</b> (" + (dif < 0 ? "redução" : "aumento") + " de " + brl(dif) + ")" +
+      res.innerHTML = "Novo valor: <strong>" + brl(r.novo) + "</strong> (" + (dif < 0 ? "redução" : "aumento") + " de " + brl(dif) + ")" +
         "<br><span class=\"mut\">Fator " + fatorTxt(d.fator) + " · acumulado " + pctTxt((d.fator - 1) * 100) + "</span>";
       var txt = texto(d);
       botao.hidden = false; caixa.hidden = true; status.textContent = "";
@@ -199,13 +199,13 @@
         if (r.ok) {
           fator = r.fator; sha = pedido;
           var igual = Math.abs(r.fator - fatorPagina) < 1e-12;
-          conf.innerHTML = "<b>Conferência de um demonstrativo.</b> Dados do commit " + pedido.slice(0, 7) +
-            ": fator <b>" + fatorTxt(r.fator) + "</b> (" + pctTxt((r.fator - 1) * 100) + ")." +
+          conf.innerHTML = "<strong>Conferência de um demonstrativo.</strong> Dados do commit " + pedido.slice(0, 7) +
+            ": fator <strong>" + fatorTxt(r.fator) + "</strong> (" + pctTxt((r.fator - 1) * 100) + ")." +
             (igual ? " É o mesmo fator desta página." :
               " Os dados foram revisados depois: o fator atual desta página é " + fatorTxt(fatorPagina) + ".") +
             " Digite o valor original para conferir o resultado.";
         } else {
-          conf.innerHTML = "<b>Não foi possível carregar a versão dos dados do demonstrativo (commit " + pedido.slice(0, 7) + ").</b> " +
+          conf.innerHTML = "<strong>Não foi possível carregar a versão dos dados do demonstrativo (commit " + pedido.slice(0, 7) + ").</strong> " +
             (r.motivo === "competencia_indisponivel" ? "Essa versão não tem os 12 meses até " + mesTxt(ds.ref) + ". " : "") +
             "O cálculo abaixo usa o fator atual desta página, " + fatorTxt(fatorPagina) + ".";
           sha = atual;

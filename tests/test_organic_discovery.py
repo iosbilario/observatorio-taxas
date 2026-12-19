@@ -350,9 +350,9 @@ class TestDadosEFormulas(unittest.TestCase):
                 # agora o escreve com 10 casas (build_pages.CASAS_FATOR).
                 f = float(v["fator_js"])
                 self.assertEqual(fmt(f, 6), v["fator"], chave)
-                self.assertIn(f"<b>{build_pages.fator_txt(f)}</b>", html, chave)
+                self.assertIn(f"<strong>{build_pages.fator_txt(f)}</strong>", html, chave)
             else:
-                self.assertRegex(html, r"<b>" + re.escape(v["fator"]) + r"\d{4}</b>", chave)
+                self.assertRegex(html, r"<strong>" + re.escape(v["fator"]) + r"\d{4}</strong>", chave)
 
     def test_correcao_mostra_ultimos_12_meses(self):
         """O destaque de correcao/<índice> é o acumulado das 12 variações mais
@@ -362,7 +362,7 @@ class TestDadosEFormulas(unittest.TestCase):
             ac = build_pages.acumulado(hist[-12:])
             html = (DOCS / "correcao" / key / "index.html").read_text(encoding="utf-8")
             self.assertRegex(html, r'<p class="big[^"]*">' + re.escape(f"{fmt(ac)}%") + "</p>", key)
-            self.assertIn(f"<b>{build_pages.fator_txt(1 + ac / 100)}</b>", html, key)
+            self.assertIn(f"<strong>{build_pages.fator_txt(1 + ac / 100)}</strong>", html, key)
 
     def test_dados_centrais_no_html_inicial_de_todas_as_paginas_de_mes(self):
         """Indicador, competência, variação do mês, acumulado, fator, produtor

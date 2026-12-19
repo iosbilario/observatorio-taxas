@@ -217,7 +217,7 @@ def paginas_historicas() -> dict[str, str]:
             f"{fmt_num(minimo, 2)}% e máxima de {fmt_num(maximo, 2)}% no ano. Tabela mês a mês da "
             "série 432 do SGS, com a fonte do Banco Central.",
             f"Quanto era a Selic em {ano}?",
-            f"A meta Selic fechou {quando} em <b>{fmt_num(fecho['valor'], 2)}% ao ano</b> "
+            f"A meta Selic fechou {quando} em <strong>{fmt_num(fecho['valor'], 2)}% ao ano</strong> "
             f"(série 432 do SGS). No ano, a mínima foi {fmt_num(minimo, 2)}% ao ano e a máxima, "
             f"{fmt_num(maximo, 2)}% ao ano. Hoje a meta está em {fmt_num(hoje['valor'], 2)}% ao ano.",
             f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">A Selic em {ano}, mês a mês</h2>
@@ -268,7 +268,7 @@ resposta de hoje, veja <a href="{BASE_URL}/qual-a-selic-hoje/">qual a Selic hoje
             f"R$ {fmt_num(p_min['valor'], 4)} e máxima de R$ {fmt_num(p_max['valor'], 4)} no ano. "
             "Tabela mês a mês da série 1 do SGS, taxa oficial do Banco Central.",
             f"Quanto valia o dólar em {ano}?",
-            f"O dólar PTAX de venda fechou {quando} em <b>R$ {fmt_num(fecho['valor'], 4)}</b> "
+            f"O dólar PTAX de venda fechou {quando} em <strong>R$ {fmt_num(fecho['valor'], 4)}</strong> "
             f"(série 1 do SGS). No ano, a mínima foi R$ {fmt_num(p_min['valor'], 4)} em "
             f"{p_min['dt'].strftime('%d/%m/%Y')} e a máxima, R$ {fmt_num(p_max['valor'], 4)} em "
             f"{p_max['dt'].strftime('%d/%m/%Y')}.{variacao} O último fechamento é "
@@ -310,7 +310,7 @@ de hoje, veja <a href="{BASE_URL}/quanto-vale-o-dolar-hoje/">quanto vale o dóla
             f"{bi.MESES[p_max['dt'].month - 1]}, {fmt_num(p_max['valor'], 2)}%. Tabela mês a mês da "
             "série 433 do SGS, com dados do IBGE.",
             f"Qual foi o IPCA em {ano}?",
-            f"O IPCA acumulado {quando} foi <b>{fmt_num(acumulado, 2)}%</b> (série 433 do SGS, "
+            f"O IPCA acumulado {quando} foi <strong>{fmt_num(acumulado, 2)}%</strong> (série 433 do SGS, "
             f"produzida pelo IBGE). O maior mês do período foi {bi.MESES[p_max['dt'].month - 1]}, "
             f"com {fmt_num(p_max['valor'], 2)}%.",
             f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">O IPCA em {ano}, mês a mês</h2>
@@ -355,7 +355,7 @@ de hoje em <a href="{BASE_URL}/qual-o-ipca-acumulado/">qual o IPCA acumulado</a>
             f"O salário mínimo em {ano} foi {faixa} por mês, pela série 1619 do SGS. Tabela mês a "
             "mês, reajuste sobre o ano anterior e comparação com o valor de hoje.",
             f"Quanto era o salário mínimo em {ano}?",
-            f"O salário mínimo em {ano} foi <b>{faixa}</b> por mês (série 1619 do SGS)."
+            f"O salário mínimo em {ano} foi <strong>{faixa}</strong> por mês (série 1619 do SGS)."
             f"{reajuste} Hoje o valor vigente é {reais(hoje['valor'])}.",
             f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">O salário mínimo em {ano}, mês a mês</h2>
 {_tabela_ano(f"Salário mínimo em {ano}", linhas)}
@@ -391,9 +391,9 @@ def paginas(t: dict) -> dict[str, str]:
         f"{fmt_num(t['poup_ano'], 2)}% ao ano se a taxa se repetir. Veja quanto rendem R$ 1.000, R$ 10.000 e "
         "R$ 100.000 em 1, 6, 12 e 24 meses, com a conta aberta e a fonte.",
         "Quanto rende a poupança hoje?",
-        f"A poupança rende <b>{fmt_num(t['poup_mes'], 4)}% no mês</b> no período iniciado em {poup_ref} "
+        f"A poupança rende <strong>{fmt_num(t['poup_mes'], 4)}% no mês</strong> no período iniciado em {poup_ref} "
         f"(depósitos a partir de 04/05/2012, série 195 do SGS). Repetida por 12 meses, essa taxa dá "
-        f"<b>{fmt_num(t['poup_ano'], 2)}% ao ano</b>: R$ 1.000 viram {reais(r1000_12)} em 12 meses.",
+        f"<strong>{fmt_num(t['poup_ano'], 2)}% ao ano</strong>: R$ 1.000 viram {reais(r1000_12)} em 12 meses.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Quanto rende, por valor e prazo</h2>
 {tabela_rendimento(t['poup_ano'])}
 <p class="mut">Simulação com a taxa do período atual repetida em todos os meses. A poupança credita o
@@ -426,8 +426,8 @@ meta em 8,5% ou menos, rende 70% da Selic mais a TR. A meta hoje é {fmt_num(t['
         "rendem R$ 1.000, R$ 10.000 e R$ 100.000 a 100% do CDI em 1, 6, 12 e 24 meses, antes do Imposto de "
         "Renda, com a conta aberta e a fonte.",
         "Quanto rende 100% do CDI hoje?",
-        f"O CDI está em <b>{fmt_num(t['cdi'], 2)}% ao ano</b> (taxa DI de {cdi_ref}, série 4389 do SGS). "
-        f"A 100% do CDI, R$ 1.000 viram <b>{reais(r1000_cdi)}</b> em 12 meses, antes do Imposto de Renda.",
+        f"O CDI está em <strong>{fmt_num(t['cdi'], 2)}% ao ano</strong> (taxa DI de {cdi_ref}, série 4389 do SGS). "
+        f"A 100% do CDI, R$ 1.000 viram <strong>{reais(r1000_cdi)}</strong> em 12 meses, antes do Imposto de Renda.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Quanto rende, por valor e prazo</h2>
 {tabela_rendimento(t['cdi'])}
 <p class="mut">Simulação com o CDI de hoje mantido constante e sem Imposto de Renda. CDBs e fundos de renda
@@ -479,9 +479,9 @@ já com o IR.</p>
         "de compra, descontada a inflação.",
         "Em quanto tempo o dinheiro dobra?",
         f"A 100% do CDI, com a taxa de hoje de {fmt_num(t['cdi'], 2)}% ao ano, o dinheiro dobra em "
-        f"<b>{fmt_num(anos_para_dobrar(t['cdi']), 2)} anos</b> pela conta exata, antes do Imposto de Renda. "
+        f"<strong>{fmt_num(anos_para_dobrar(t['cdi']), 2)} anos</strong> pela conta exata, antes do Imposto de Renda. "
         f"Na poupança, {fmt_num(t['poup_ano'], 2)}% ao ano, são "
-        f"<b>{fmt_num(anos_para_dobrar(t['poup_ano']), 2)} anos</b>.",
+        f"<strong>{fmt_num(anos_para_dobrar(t['poup_ano']), 2)} anos</strong>.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Prazo para dobrar, por taxa</h2>
 <div class="rolagem"><table class="tabela-hub"><caption>Prazo para dobrar, por taxa</caption><thead><tr><th scope="col">Taxa</th><th scope="col">Ao ano</th>
 <th scope="col">Conta exata</th><th scope="col">Regra de 72</th></tr></thead>
@@ -519,7 +519,7 @@ IPCA do IBGE (série 13522, {ipca_ref}).</p></section>""",
         f"12 meses até {ipca_ref}, o juro real é de {fmt_num(juro_real_selic, 2)}% ao ano pela fórmula de "
         "Fisher. Veja também o CDI e a poupança descontados da inflação, com a conta aberta.",
         "Juro real hoje: quanto sobra acima da inflação?",
-        f"O juro real de hoje é de <b>{fmt_num(juro_real_selic, 2)}% ao ano</b>: a meta Selic de "
+        f"O juro real de hoje é de <strong>{fmt_num(juro_real_selic, 2)}% ao ano</strong>: a meta Selic de "
         f"{fmt_num(t['selic'], 2)}% ao ano descontada do IPCA de {fmt_num(t['ipca12'], 2)}% em 12 meses "
         f"até {ipca_ref}, pela fórmula de Fisher.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Taxa nominal e juro real</h2>
@@ -565,10 +565,10 @@ IPCA do IBGE (série 13522, {ipca_ref}).</p></section>""",
         f"de cada vencimento na data-base {tes['data_base']}, a conta de rendimento e o efeito de imposto e "
         "custódia, sem recomendação de compra.",
         "Quanto rende o Tesouro Selic hoje?",
-        f"O Tesouro Selic rende a <b>Selic efetiva, {fmt_num(efetiva['valor'], 2)}% ao ano</b> em "
+        f"O Tesouro Selic rende a <strong>Selic efetiva, {fmt_num(efetiva['valor'], 2)}% ao ano</strong> em "
         f"{efetiva['dt'].strftime('%d/%m/%Y')} (série 1178 do SGS), mais a taxa do vencimento escolhido. "
         f"No vencimento mais curto, {curto['vencimento']}, a taxa de compra é Selic + "
-        f"{fmt_num(curto['taxa_compra'], 2)}% ao ano, o que dá cerca de <b>{fmt_num(taxa_ts, 2)}% ao ano</b>: "
+        f"{fmt_num(curto['taxa_compra'], 2)}% ao ano, o que dá cerca de <strong>{fmt_num(taxa_ts, 2)}% ao ano</strong>: "
         f"R$ 1.000 viram {reais(r1000_ts)} em 12 meses, antes de imposto e custódia.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Taxas e preços por vencimento</h2>
 <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de taxas e preços do Tesouro Selic"><table class="tabela-hub">
@@ -628,14 +628,14 @@ Selic efetiva do Banco Central, série 1178 do SGS, na página da
         f"efetiva em {fmt_num(efetiva['valor'], 2)}% ao ano em {efetiva['dt'].strftime('%d/%m/%Y')}. Veja a "
         "última decisão do Copom, a próxima reunião e as decisões recentes, com a fonte.",
         "Qual a Selic hoje?",
-        f"A meta Selic está em <b>{fmt_num(t['selic'], 2)}% ao ano</b> desde {desde.strftime('%d/%m/%Y')} "
+        f"A meta Selic está em <strong>{fmt_num(t['selic'], 2)}% ao ano</strong> desde {desde.strftime('%d/%m/%Y')} "
         f"(série 432 do SGS). A Selic efetiva, a taxa apurada nas operações de um dia, está em "
-        f"<b>{fmt_num(efetiva['valor'], 2)}% ao ano</b> em {efetiva['dt'].strftime('%d/%m/%Y')} "
+        f"<strong>{fmt_num(efetiva['valor'], 2)}% ao ano</strong> em {efetiva['dt'].strftime('%d/%m/%Y')} "
         f"(série 1178 do SGS).",
         f"""<section class="card" aria-labelledby="dec-t"><h2 id="dec-t">Última decisão e próxima reunião</h2>
 <p>{bi.e(ult_dec['titulo']) if ult_dec else 'Sem decisão registrada na fonte.'}
 {f"Comunicado de {dia_txt(ult_dec['data'])}." if ult_dec else ''} A próxima reunião do Copom é em
-<b>{prox_txt}</b>. Datas, expectativa do mercado e histórico estão na página do
+<strong>{prox_txt}</strong>. Datas, expectativa do mercado e histórico estão na página do
 <a href="{BASE_URL}/copom/">Copom</a>.</p>
 <div class="rolagem" tabindex="0" role="region" aria-label="Tabela das decisões recentes do Copom"><table class="tabela-hub">
 <caption>Decisões recentes do Copom, comunicados oficiais do Banco Central</caption>
@@ -673,9 +673,9 @@ Para o que a taxa rende acima da inflação, veja o <a href="{BASE_URL}/juro-rea
         f"aqui é {fmt_num(ac_ano, 2)}% e o de 12 meses é {fmt_num(t['ipca12'], 2)}%. Veja a tabela dos "
         "últimos 12 meses e como o acumulado é calculado, com a fonte do IBGE.",
         "Qual o IPCA acumulado?",
-        f"O IPCA acumula <b>{fmt_num(t['ipca12'], 2)}% em 12 meses</b> até {mes_ref} (série 13522 do SGS, "
+        f"O IPCA acumula <strong>{fmt_num(t['ipca12'], 2)}% em 12 meses</strong> até {mes_ref} (série 13522 do SGS, "
         f"produzida pelo IBGE). No mês de {mes_ref} a variação foi {fmt_num(ult_ipca['valor'], 2)}%, e o "
-        f"acumulado de {ult_ipca['dt'].year} até aqui é <b>{fmt_num(ac_ano, 2)}%</b>.",
+        f"acumulado de {ult_ipca['dt'].year} até aqui é <strong>{fmt_num(ac_ano, 2)}%</strong>.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Os últimos 12 meses</h2>
 <div class="rolagem" tabindex="0" role="region" aria-label="Tabela do IPCA dos últimos 12 meses"><table class="tabela-hub">
 <caption>IPCA mensal dos últimos 12 meses divulgados, IBGE</caption>
@@ -716,14 +716,14 @@ percentuais direto subestima o acumulado quando os meses são positivos.</p>
         f"{venda['dt'].strftime('%d/%m/%Y')}, e o de compra em R$ {fmt_num(compra['valor'], 4)}. É a taxa "
         "oficial do Banco Central, não a cotação comercial de casa de câmbio. Veja os últimos fechamentos.",
         "Quanto vale o dólar hoje?",
-        f"O dólar PTAX de venda fechou em <b>R$ {fmt_num(venda['valor'], 4)}</b> em "
+        f"O dólar PTAX de venda fechou em <strong>R$ {fmt_num(venda['valor'], 4)}</strong> em "
         f"{venda['dt'].strftime('%d/%m/%Y')} (série 1 do SGS), e o de compra em "
-        f"<b>R$ {fmt_num(compra['valor'], 4)}</b> (série 10813 do SGS). É a taxa oficial do Banco Central "
+        f"<strong>R$ {fmt_num(compra['valor'], 4)}</strong> (série 10813 do SGS). É a taxa oficial do Banco Central "
         f"para o dia, calculada das operações do mercado, não a cotação que uma casa de câmbio cobra no balcão.",
         f"""<section class="card" aria-labelledby="conv-t"><h2 id="conv-t">Conversão pela PTAX de venda</h2>
-<p>US$ 100 valem <b>{reais(100 * venda['valor'])}</b> e US$ 1.000 valem <b>{reais(1000 * venda['valor'])}</b>
+<p>US$ 100 valem <strong>{reais(100 * venda['valor'])}</strong> e US$ 1.000 valem <strong>{reais(1000 * venda['valor'])}</strong>
 pela PTAX de venda de {venda['dt'].strftime('%d/%m/%Y')}. No caminho contrário, R$ 1.000 compram
-<b>US$ {fmt_num(1000 / venda['valor'], 2)}</b> por essa taxa. A diferença entre compra e venda da PTAX é de
+<strong>US$ {fmt_num(1000 / venda['valor'], 2)}</strong> por essa taxa. A diferença entre compra e venda da PTAX é de
 R$ {fmt_num(spread, 4)}, bem menor que o spread de balcão, que embute o lucro de quem vende a moeda.</p>
 <div class="rolagem" tabindex="0" role="region" aria-label="Tabela dos últimos fechamentos do dólar PTAX"><table class="tabela-hub">
 <caption>Últimos fechamentos do dólar PTAX de venda, Banco Central</caption>
@@ -772,7 +772,7 @@ R$ {fmt_num(spread, 4)}, bem menor que o spread de balcão, que embute o lucro d
         f"{bi.MESES[sal_desde.month - 1]} de {sal_desde.year}. Veja o valor por dia e por hora e a tabela "
         "histórica dos últimos anos, da série 1619 do SGS.",
         "Qual o salário mínimo hoje?",
-        f"O salário mínimo vigente é <b>{reais(sal['valor'])}</b>, desde "
+        f"O salário mínimo vigente é <strong>{reais(sal['valor'])}</strong>, desde "
         f"{bi.MESES[sal_desde.month - 1]} de {sal_desde.year} (série 1619 do SGS). Por dia são "
         f"{reais(sal['valor'] / 30)} e por hora {reais(sal['valor'] / 220)}, nas contas usuais de 30 dias "
         f"e 220 horas mensais.",
@@ -814,9 +814,9 @@ final com o final do ano anterior. Histórico completo desde 2015 na página do
     if f_atual and f_seguinte:
         focus_txt = (f"<p>No Boletim Focus com estatística de {dia_txt(focus['data_estatistica'])}, a mediana "
                      f"das projeções para a Selic no fim de {ano_atual} é "
-                     f"<b>{fmt_num(f_atual['Mediana'], 2)}% ao ano</b>, com {f_atual['numeroRespondentes']} "
+                     f"<strong>{fmt_num(f_atual['Mediana'], 2)}% ao ano</strong>, com {f_atual['numeroRespondentes']} "
                      f"respondentes, e para o fim de {int(ano_atual) + 1} é "
-                     f"<b>{fmt_num(f_seguinte['Mediana'], 2)}% ao ano</b>, com "
+                     f"<strong>{fmt_num(f_seguinte['Mediana'], 2)}% ao ano</strong>, com "
                      f"{f_seguinte['numeroRespondentes']} respondentes. É projeção do mercado consultado pelo "
                      f"Banco Central, não promessa do Copom. A tabela completa está no "
                      f"<a href=\"{BASE_URL}/focus/\">Boletim Focus</a>.</p>")
@@ -828,12 +828,12 @@ final com o final do ano anterior. Histórico completo desde 2015 na página do
         "decisões recentes, "
         "com o calendário oficial do Banco Central.",
         "Copom: próxima reunião e última decisão",
-        f"A próxima reunião do Copom é em <b>{prox_txt}</b>, pelo calendário oficial do Banco Central. "
+        f"A próxima reunião do Copom é em <strong>{prox_txt}</strong>, pelo calendário oficial do Banco Central. "
         f"{bi.e(ult_dec['titulo']) if ult_dec else ''} A meta Selic está em "
-        f"<b>{fmt_num(t['selic'], 2)}% ao ano</b> desde {desde.strftime('%d/%m/%Y')}.",
+        f"<strong>{fmt_num(t['selic'], 2)}% ao ano</strong> desde {desde.strftime('%d/%m/%Y')}.",
         f"""<section class="card" aria-labelledby="prox-t"><h2 id="prox-t">Próxima reunião</h2>
 <p>O Copom se reúne em dois dias, e a decisão sai no comunicado do segundo dia. A próxima reunião é em
-<b>{prox_txt}</b>{f", a {prox['ordem']}ª de {prox['ano']}" if prox else ''}.</p>
+<strong>{prox_txt}</strong>{f", a {prox['ordem']}ª de {prox['ano']}" if prox else ''}.</p>
 {proximas_txt}
 <p>Calendário conferido nas notas oficiais do Banco Central
 {f"em {dia_txt(cop['calendario']['conferido_em'])}" if cop['calendario'].get('conferido_em') else ''}, com
@@ -886,9 +886,9 @@ Boletim Focus.</p></section>""",
         f"em {ref_juros}, série 20714 do SGS. Veja quanto uma dívida cresce a essa taxa em 1, 3, 6 e 12 "
         "meses, e o que a média não mostra sobre cartão e empréstimo pessoal.",
         "Quanto custa o crédito hoje?",
-        f"A taxa média de juros das novas operações de crédito foi <b>{fmt_num(juros['valor'], 2)}% ao "
-        f"ano</b> em {ref_juros} (série 20714 do SGS), o equivalente a cerca de "
-        f"<b>{fmt_num(taxa_mes, 2)}% ao mês</b>. É a média ponderada de tudo que foi contratado no mês, "
+        f"A taxa média de juros das novas operações de crédito foi <strong>{fmt_num(juros['valor'], 2)}% ao "
+        f"ano</strong> em {ref_juros} (série 20714 do SGS), o equivalente a cerca de "
+        f"<strong>{fmt_num(taxa_mes, 2)}% ao mês</strong>. É a média ponderada de tudo que foi contratado no mês, "
         f"não uma oferta: a taxa do seu contrato pode ficar muito acima ou muito abaixo dela.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Quanto uma dívida cresce a esta taxa</h2>
 <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de crescimento de uma dívida à taxa média do crédito"><table class="tabela-hub">

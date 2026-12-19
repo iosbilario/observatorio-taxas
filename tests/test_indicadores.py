@@ -45,7 +45,7 @@ class TestVitrine(unittest.TestCase):
             pts, _ = bi.completos(cod, bi.load_history(cod))
             esperado = bi.valor(cod, pts[-1]["valor"])
             lead = re.search(r'<p class="lead">(.*?)</p>', ler(cod), re.S).group(1)
-            self.assertIn(f"<b>{esperado}</b>", lead, cod)
+            self.assertIn(f"<strong>{esperado}</strong>", lead, cod)
             self.assertIn(bi.data_ref(cod, pts[-1]["dt"]), lead, cod)
             self.assertIn(cat.SERIES[cod]["produtor"]["nome"], lead, cod)
             self.assertIn(f"série {cod}", lead, cod)
@@ -64,7 +64,7 @@ class TestVitrine(unittest.TestCase):
     def test_valor_bate_com_o_json_publicado(self):
         for cod in (432, 1, 13621, 20539):
             bruto = json.loads((ROOT / "data" / f"{cod}_history.json").read_text(encoding="utf-8"))
-            self.assertIn(f"<b>{bi.valor(cod, float(bruto[-1]['valor']))}</b>", ler(cod), cod)
+            self.assertIn(f"<strong>{bi.valor(cod, float(bruto[-1]['valor']))}</strong>", ler(cod), cod)
 
     def test_acumulado_12_meses_do_ipca_bate_com_a_serie_13522(self):
         html = ler(433)
@@ -72,14 +72,14 @@ class TestVitrine(unittest.TestCase):
         pts = bi.load_history(433)
         if pts[-1]["dt"].strftime("01/%m/%Y") == ipca12["data"]:
             ac = float(ipca12["valor"])
-            self.assertIn(f"<b>{bi.fmt_num(ac, 2)}%</b>", html)
+            self.assertIn(f"<strong>{bi.fmt_num(ac, 2)}%</strong>", html)
 
     def test_mes_corrente_parcial_fica_fora_dos_numeros_principais(self):
         pts = bi.load_history(4391)
         fechados, parcial = bi.completos(4391, pts)
         if parcial:
             self.assertIn("ainda está em andamento", ler(4391))
-            self.assertIn(f"<b>{bi.valor(4391, fechados[-1]['valor'])}</b>", ler(4391))
+            self.assertIn(f"<strong>{bi.valor(4391, fechados[-1]['valor'])}</strong>", ler(4391))
 
     def test_jsonld_dataset_faq_e_breadcrumb(self):
         for s in CFG:

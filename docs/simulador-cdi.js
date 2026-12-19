@@ -125,6 +125,7 @@
       var m = $("memoria"); m.textContent = "";
       $("mem-resumo").textContent = r.linhas.length + " dias úteis. Primeiros e últimos 10 abaixo; o CSV traz todos.";
       var t = el("table"), th = el("thead"), tr = el("tr");
+      t.appendChild(el("caption", "Memória de cálculo da simulação, dia útil a dia útil"));
       ["Data", "Taxa DI (% a.a.)", "% do CDI", "Fator do dia", "Saldo anterior", "Rendimento", "Saldo"].forEach(function (c) { var h = el("th", c); h.setAttribute("scope", "col"); tr.appendChild(h); });
       th.appendChild(tr); t.appendChild(th);
       var tb = el("tbody"), ls = r.linhas, mostrar = ls.length <= 20 ? ls : ls.slice(0, 10).concat([null]).concat(ls.slice(-10));

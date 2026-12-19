@@ -118,7 +118,7 @@ label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Ple
 button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
 button:hover{filter:brightness(1.06)}
 button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
-.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res strong{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
 .mut{color:var(--papel-45);font-size:.84rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
@@ -273,7 +273,7 @@ function calc(){
   var fInt=BigInt(Math.round(fator*1e10)), esc=BigInt(1e10);
   var novo=Number((BigInt(Math.round(v*100))*fInt+esc/BigInt(2))/esc)/100, ac=(fator-1)*100;
   var f6=(Number(fInt)/1e10).toLocaleString(__LOCALE__,{minimumFractionDigits:10,maximumFractionDigits:10});
-  res.innerHTML=__TXT_RESULTADO__+novo.toLocaleString(__LOCALE__,{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
+  res.innerHTML=__TXT_RESULTADO__+novo.toLocaleString(__LOCALE__,{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong>'
     +'<br><span class="mut">'+SERIES[key].nome+__TXT_ACUMULADO__+ac.toLocaleString(__LOCALE__,{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
     +__TXT_FATOR__+f6+__TXT_DE__+pts[i0].label+__TXT_ATE__+pts[i1].label+'</span>';
 }
@@ -291,13 +291,13 @@ CALC_TXT = {
     "pt": dict(locale="pt-BR", valor="Informe um valor entre R$ 0,01 e ",
                valor2=", como 1.000,00 ou 1000.",
                mes="O mês final deve ser posterior ao inicial.",
-               resultado="Valor corrigido: <b>R$ ",
+               resultado="Valor corrigido: <strong>R$ ",
                acumulado=" acumulado no período: ",
                fator=" · fator ", de=" · de ", ate=" a "),
     "en": dict(locale="en-US", valor="Enter an amount between BRL 0.01 and ",
                valor2=", such as 1,000.00 or 1000.",
                mes="The final month must be after the initial month.",
-               resultado="Adjusted amount: <b>BRL ",
+               resultado="Adjusted amount: <strong>BRL ",
                acumulado=" accumulated over the period: ",
                fator=" · factor ", de=" · from ", ate=" to "),
 }
@@ -406,7 +406,7 @@ EMBED_CSS = """
   button:hover { filter: brightness(1.06); }
   button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
   .res { margin: 12px 0 0; font-size: 15px; min-height: 1.45em; }
-  .res b { color: var(--destaque); font-size: 19px; }
+  .res strong { color: var(--destaque); font-size: 19px; }
   .res .mut { color: var(--mut); font-size: 12.5px; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
   .fonte { font-size: 10px; color: var(--mut); }
@@ -417,7 +417,7 @@ EMBED_CSS = """
     white-space: nowrap; opacity: .9;
   }
   .plaq:hover { opacity: 1; }
-  .plaq b { font-weight: 700; }
+  .plaq strong { font-weight: 700; }
   .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
   .nojs a { color: inherit; }
 """
@@ -495,7 +495,7 @@ def build_embed(series_all: dict) -> str:
   <p class="res" id="res" aria-live="polite"></p>
   <div class="foot">
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
-    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
+    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
   </div>
 
   <noscript>
@@ -565,7 +565,7 @@ def build_index_page(key: str, info: dict, pts: list[dict]) -> tuple[str, str]:
 <div class="card">
 <p class="mut">{nome} acumulado nos 12 meses até {ref_fim}</p>
 <p class="big">{fmt_num(ac)}%</p>
-<p>Fator: <b>{fator_txt(fator)}</b> · Exemplo: R$ 1.000,00 → <b>R$ {fmt_num(exemplo)}</b></p>
+<p>Fator: <strong>{fator_txt(fator)}</strong> · Exemplo: R$ 1.000,00 → <strong>R$ {fmt_num(exemplo)}</strong></p>
 <p class="mut">Índice tipicamente usado em {info['uso']}. Memória de cálculo mês a mês na página do
 <a href="{BASE_URL}/reajuste/{slug_reaj}/">{nome} de {ref_fim}</a>.</p>
 </div>

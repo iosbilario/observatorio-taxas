@@ -35,14 +35,14 @@ URL_HUB = f"{BASE_URL}/guias/"
 
 GUIA_CSS = """
 .guia p{color:var(--papel-70);line-height:1.65;margin:0 0 .9rem}
-.guia p b{color:var(--papel)}
+.guia p strong{color:var(--papel)}
 .guia h2{margin-top:1.6rem}
 .guia ol,.guia ul{color:var(--papel-70);line-height:1.6;padding-left:1.3rem;margin:0 0 1rem}
 .guia li{margin:.3rem 0}
 .guia .nota{font-size:.86rem;color:var(--papel-45)}
 .lista-guias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-guias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
-.lista-guias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
+.lista-guias strong{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
 .lista-guias span{display:block;color:var(--papel-70);font-size:.9rem;margin-top:.2rem}
 """
 
@@ -150,8 +150,8 @@ def guia_aluguel(ix: dict) -> tuple:
     ref = mes_ano(g["ref"])
     corpo = f"""
 <p class="resposta">Para reajustar um aluguel, multiplique o valor atual por (1 + acumulado do índice em 12 meses
-÷ 100). Com o IGP-M acumulado até {ref}, de <b>{pct(g['ac'])}</b>, um aluguel de R$ 2.000,00 passa a
-<b>{reais(novo_g)}</b>.</p>
+÷ 100). Com o IGP-M acumulado até {ref}, de <strong>{pct(g['ac'])}</strong>, um aluguel de R$ 2.000,00 passa a
+<strong>{reais(novo_g)}</strong>.</p>
 
 <h2>1. Ache o índice e a data no contrato</h2>
 <p>O índice de reajuste é escolhido pelas partes e fica escrito no contrato. O IGP-M foi por muitos anos o mais
@@ -217,7 +217,7 @@ def guia_indices(ix: dict) -> tuple:
     corpo = f"""
 <p class="resposta">IPCA e INPC medem a inflação ao consumidor e são do IBGE. IGP-M e IGP-DI são da FGV IBRE e
 misturam preços ao produtor, ao consumidor e da construção. Hoje o maior acumulado em 12 meses é o do
-<b>{maior}</b> e o menor é o do <b>{menor}</b>.</p>
+<strong>{maior}</strong> e o menor é o do <strong>{menor}</strong>.</p>
 
 <table><caption>Último mês disponível de cada índice e acumulado em 12 meses</caption>
 <thead><tr><th scope="col">Índice</th><th scope="col">Produtor</th><th scope="col">Mês</th><th scope="col">No mês</th><th scope="col">12 meses</th></tr></thead>
@@ -241,10 +241,10 @@ coleta do dia 21 do mês anterior ao dia 20 do mês de referência, e o IGP-DI c
 
 <h2>Qual usar</h2>
 <ul>
-<li><b>Contrato:</b> o índice que estiver escrito nele. Trocar de índice exige acordo entre as partes.</li>
-<li><b>Comparar com a inflação do dia a dia:</b> IPCA.</li>
-<li><b>Salários e benefícios:</b> o INPC é a referência mais comum.</li>
-<li><b>Custos de empresa ligados a matéria-prima:</b> os IGPs captam melhor o atacado.</li>
+<li><strong>Contrato:</strong> o índice que estiver escrito nele. Trocar de índice exige acordo entre as partes.</li>
+<li><strong>Comparar com a inflação do dia a dia:</strong> IPCA.</li>
+<li><strong>Salários e benefícios:</strong> o INPC é a referência mais comum.</li>
+<li><strong>Custos de empresa ligados a matéria-prima:</strong> os IGPs captam melhor o atacado.</li>
 </ul>
 <p>Para ver os quatro lado a lado num período qualquer, use a <a href="../../correcao/">correção monetária</a> ou
 as páginas de <a href="../../reajuste/">reajuste</a>.</p>
@@ -278,7 +278,7 @@ def guia_acumulado(ix: dict) -> tuple:
                       f"{fator_txt(fator)}</li>")
     soma = sum(p["valor"] for p in tres)
     corpo = f"""
-<p class="resposta">O acumulado de vários meses é a <b>multiplicação</b> dos fatores de cada mês, menos 1. Não é a
+<p class="resposta">O acumulado de vários meses é a <strong>multiplicação</strong> dos fatores de cada mês, menos 1. Não é a
 soma das taxas. Em 12 meses: acumulado = (1 + t₁ ÷ 100) × (1 + t₂ ÷ 100) × … × (1 + t₁₂ ÷ 100) − 1.</p>
 
 <h2>Exemplo com o IPCA</h2>
@@ -330,7 +330,7 @@ def guia_ptax(px: dict) -> tuple:
     var_ano = (px["venda"] / px["inicio_ano"]["valor"] - 1) * 100
     corpo = f"""
 <p class="resposta">A PTAX é a taxa de câmbio de referência calculada pelo Banco Central. Em {dia(px['dt'])}, o
-dólar PTAX ficou em <b>R$ {fmt_num(px['venda'], 4)}</b> na venda e <b>R$ {fmt_num(px['compra'], 4)}</b> na
+dólar PTAX ficou em <strong>R$ {fmt_num(px['venda'], 4)}</strong> na venda e <strong>R$ {fmt_num(px['compra'], 4)}</strong> na
 compra.</p>
 
 <h2>Como ela é calculada</h2>
@@ -389,22 +389,22 @@ def guia_selic(ms: dict, sm: dict) -> tuple:
              if ms["anterior"] is not None else "")
     corpo = f"""
 <p class="resposta">A Meta Selic é a taxa básica de juros definida pelo Copom. Hoje ela está em
-<b>{pct(ms['valor'])} ao ano</b>. {mudou}</p>
+<strong>{pct(ms['valor'])} ao ano</strong>. {mudou}</p>
 
 <h2>Três números com o nome Selic</h2>
 <ul>
-<li><b>Meta Selic:</b> a taxa anual que o Copom, comitê do Banco Central, decide em oito reuniões por ano. É a que
+<li><strong>Meta Selic:</strong> a taxa anual que o Copom, comitê do Banco Central, decide em oito reuniões por ano. É a que
 sai no noticiário. Série 432 do SGS.</li>
-<li><b>Selic efetiva:</b> a taxa média dos empréstimos de um dia entre bancos com títulos públicos como garantia.
+<li><strong>Selic efetiva:</strong> a taxa média dos empréstimos de um dia entre bancos com títulos públicos como garantia.
 Anda muito perto da meta, um pouco abaixo. Série 1178.</li>
-<li><b>Selic acumulada no mês:</b> a Selic efetiva composta ao longo do mês. É a usada para corrigir valores,
+<li><strong>Selic acumulada no mês:</strong> a Selic efetiva composta ao longo do mês. É a usada para corrigir valores,
 como débitos e restituições de tributos federais. Série 4390.</li>
 </ul>
 
 <h2>Qual usar</h2>
 <p>Para saber o nível dos juros, use a Meta Selic. Para calcular quanto um valor rendeu ou deve ser corrigido, use
 a Selic acumulada no mês: nos 12 meses de {mes_ano(sm['ini'])} a {mes_ano(sm['ref'])}, ela acumulou
-<b>{pct(sm['ac'])}</b>, com os meses compostos. Aplicar a Meta Selic anual sobre um período dá um resultado diferente,
+<strong>{pct(sm['ac'])}</strong>, com os meses compostos. Aplicar a Meta Selic anual sobre um período dá um resultado diferente,
 porque a meta muda ao longo do tempo e não é a taxa efetivamente praticada.</p>
 
 <h2>Selic e poupança</h2>
@@ -495,7 +495,7 @@ def hub(guias: list[tuple], atualizado: date) -> str:
     titulo = "Guias do Observatório de Taxas: reajuste, inflação, Selic e dólar"
     desc = ("Guias práticos para usar os indicadores do Banco Central: reajuste de aluguel, diferenças entre IPCA e "
             "IGP-M, cálculo do acumulado, dólar PTAX, Selic e correção monetária.")
-    itens = "".join(f'<a href="{slug}/"><b>{e(h1)}</b><span>{e(desc_g)}</span></a>'
+    itens = "".join(f'<a href="{slug}/"><strong>{e(h1)}</strong><span>{e(desc_g)}</span></a>'
                     for slug, _, h1, desc_g, _, _ in guias)
     lista_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Guias",
                 "itemListElement": [{"@type": "ListItem", "position": n, "url": f"{URL_HUB}{g[0]}/", "name": g[2]}

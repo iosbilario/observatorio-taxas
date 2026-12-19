@@ -59,7 +59,7 @@ FAMILIAS = {
 CSS = """
 .cal-lista{list-style:none;margin:0;padding:0}
 .cal-lista li{border-bottom:1px solid var(--linha);padding:.7rem 0}
-.cal-lista b{font-family:"Fraunces",Georgia,serif}
+.cal-lista strong{font-family:"Fraunces",Georgia,serif}
 span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
  border:1px solid var(--linha);border-radius:999px;padding:1px 8px;margin-left:.4rem;white-space:nowrap}
 """
@@ -192,7 +192,7 @@ def resumo_evento(ev: dict) -> str:
     est = ESTADO_TXT[ev["estado"]]
     if ev["familia"] == "copom" and ev["decisao"]:
         est = "decisão comunicada"
-    return f'<b>{e(ev["titulo"])}</b> · {e(dia_txt(ev["data_prevista"]))} <span class="estado">{e(est)}</span>'
+    return f'<strong>{e(ev["titulo"])}</strong> · {e(dia_txt(ev["data_prevista"]))} <span class="estado">{e(est)}</span>'
 
 
 def pagina_evento(ev: dict, cob: dict, hoje: date) -> str:

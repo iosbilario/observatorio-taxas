@@ -431,14 +431,14 @@ def pagina(reg: dict, todos: list[dict]) -> str:
     aviso = ""
     if mais_novas:
         ult = max(mais_novas, key=lambda p: p["revisao"])
-        aviso = (f'<p class="aviso"><b>Esta leitura foi revisada depois.</b> Ela fica publicada como estava, com os dados '
+        aviso = (f'<p class="aviso"><strong>Esta leitura foi revisada depois.</strong> Ela fica publicada como estava, com os dados '
                  f'da versão {reg["versao_dados"]["curto"]}. <a href="{ult["url"]}">Ver a revisão {ult["revisao"]}</a>.</p>')
     sha = reg["versao_dados"]["sha"]
     ident = reg.get("identificado")
     ident_txt = (f'{e(quando(ident["gerado_em"]))}, na coleta automática do SGS' if ident else
                  "não registrado: esta é a primeira leitura do arquivo de divulgações, criado depois de o "
                  "dado chegar ao Observatório" if reg.get("carga_inicial") else "não registrado")
-    kpis = "".join(f'<div class="kpi"><span>{e(r)}</span><b>{e(x)}</b></div>' for r, x in kpis_de(lt))
+    kpis = "".join(f'<div class="kpi"><span>{e(r)}</span><strong>{e(x)}</strong></div>' for r, x in kpis_de(lt))
     nota = f'<p class="mut">{e(lt["nota"])}</p>' if lt.get("nota") else ""
     fontes = " · ".join(f'<a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.{c}/dados?formato=json">série {c}</a>'
                         for c in s["series"])

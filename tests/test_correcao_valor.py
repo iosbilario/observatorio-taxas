@@ -81,7 +81,7 @@ class TestValorDaCorrecao(unittest.TestCase):
             fator = None
             for entrada, esperado in CASOS.items():
                 with self.subTest(pagina=pag.parent.name, entrada=entrada):
-                    m = re.search(r"Valor corrigido: <b>R\$ ([\d.,]+)</b>.*?fator ([\d,]+)", res[entrada])
+                    m = re.search(r"Valor corrigido: <strong>R\$ ([\d.,]+)</strong>.*?fator ([\d,]+)", res[entrada])
                     self.assertIsNotNone(m, res[entrada])
                     f = float(m.group(2).replace(",", "."))
                     fator = fator or f

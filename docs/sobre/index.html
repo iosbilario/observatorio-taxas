@@ -55,10 +55,10 @@ footer a{color:var(--papel-70)}
 .recibo::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:var(--cupom);-webkit-mask:conic-gradient(from -45deg at 50% 0,#000 90deg,transparent 0) 0 0/13px 100%;mask:conic-gradient(from -45deg at 50% 0,#000 90deg,transparent 0) 0 0/13px 100%}
 .recibo .selo{margin:0 0 .5rem;text-align:center;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cupom-ouro);font-weight:600}
 .recibo h2{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;margin:0 0 .9rem;font-weight:600}
-.recibo dl{margin:0}
-.recibo dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;padding:.12rem 0}
+.recibo dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem}
+.recibo dl dt,.recibo dl dd{padding:.12rem 0}
 .recibo dt{color:var(--cupom-mut)}
-.recibo dd{margin:0 0 0 auto;text-align:right;font-weight:600}
+.recibo dd{margin:0;text-align:right;font-weight:600}
 .recibo dd.n{white-space:nowrap}
 .recibo hr{border:0;border-top:1px dashed var(--cupom-linha);margin:.75rem 0}
 .recibo .total dt{color:var(--cupom-tx);align-self:end}
@@ -127,7 +127,7 @@ footer a{color:var(--papel-70)}
     <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
       <svg class="nav-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
-    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></span>
+    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../en/index.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
   </div>
 </header>
@@ -146,16 +146,16 @@ footer a{color:var(--papel-70)}
 <p class="selo">Exemplo histórico · dados de 25/11/2026</p>
 <h2 id="recibo-t">Reajuste de um aluguel</h2>
 <dl>
-<div><dt>Valor original</dt><dd class="n">R$ 2.000,00</dd></div>
-<div><dt>Índice</dt><dd>IGP-M</dd></div>
-<div><dt>Período</dt><dd>novembro de 2025 a outubro de 2026</dd></div>
-<div><dt>Acumulado exibido</dt><dd class="n">5,25%</dd></div>
-<div><dt>Fator usado</dt><dd class="n">1,0524648668</dd></div>
+<dt>Valor original</dt><dd class="n">R$ 2.000,00</dd>
+<dt>Índice</dt><dd>IGP-M</dd>
+<dt>Período</dt><dd>novembro de 2025 a outubro de 2026</dd>
+<dt>Acumulado exibido</dt><dd class="n">5,25%</dd>
+<dt>Fator usado</dt><dd class="n">1,0524648668</dd>
 </dl>
 <hr/>
-<dl><div class="total"><dt>Valor reajustado</dt><dd class="n">R$ 2.104,93</dd></div></dl>
+<dl class="total"><dt>Valor reajustado</dt><dd class="n">R$ 2.104,93</dd></dl>
 <hr/>
-<p class="versao"><span>Versão dos dados</span><a href="https://github.com/iosbilario/observatorio-taxas/commit/3e6cee9c17494370e58a3d8716e31cae9d5f08ac" aria-label="Versão dos dados 3e6cee9, ver no GitHub">3e6cee9</a></p>
+<p class="versao"><span>Versão dos dados</span><a href="https://github.com/iosbilario/observatorio-taxas/commit/3e6cee9c17494370e58a3d8716e31cae9d5f08ac" aria-label="3e6cee9, versão dos dados, ver no GitHub">3e6cee9</a></p>
 </div>
 <details class="sete">
 <summary>Por que deu R$ 2.104,93 se 5,25% daria R$ 2.105,00?</summary>
@@ -177,9 +177,9 @@ footer a{color:var(--papel-70)}
 <h2 id="fontes-t">De onde veio esse número?</h2>
 <p>O mesmo aluguel passou por três mãos antes de chegar ao recibo.</p>
 <ol class="passos">
-<li><b>A FGV IBRE produz o IGP-M.</b> Todo mês o instituto mede a variação dos preços e <a href="https://portalibre.fgv.br/igp">publica o índice</a>.</li>
-<li><b>O Banco Central distribui a série.</b> O IGP-M mensal está no SGS, o sistema de séries do Banco Central, como <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?formato=json">série 189</a>. O Observatório tenta consultar o SGS de hora em hora. Essa é a frequência de consulta do Observatório, não a de publicação: o IGP-M sai uma vez por mês.</li>
-<li><b>O Observatório faz a conta e guarda a versão.</b> Ele multiplica as doze variações mensais, de novembro de 2025 a outubro de 2026, e chega ao fator 1,0524648668. Os valores do SGS não são alterados.</li>
+<li><strong>A FGV IBRE produz o IGP-M.</strong> Todo mês o instituto mede a variação dos preços e <a href="https://portalibre.fgv.br/igp">publica o índice</a>.</li>
+<li><strong>O Banco Central distribui a série.</strong> O IGP-M mensal está no SGS, o sistema de séries do Banco Central, como <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?formato=json">série 189</a>. O Observatório tenta consultar o SGS de hora em hora. Essa é a frequência de consulta do Observatório, não a de publicação: o IGP-M sai uma vez por mês.</li>
+<li><strong>O Observatório faz a conta e guarda a versão.</strong> Ele multiplica as doze variações mensais, de novembro de 2025 a outubro de 2026, e chega ao fator 1,0524648668. Os valores do SGS não são alterados.</li>
 </ol>
 <p>Guardar a versão significa manter uma cópia datada dos dados tal como estavam naquele dia, sem sobrescrever a anterior. Se a FGV revisar um mês ou o Banco Central corrigir a série, a cópia antiga continua lá. Cada cópia tem um código curto de identificação, que no Git, o sistema que guarda o histórico do projeto, se chama <em>commit</em>. O recibo acima usa o commit <a class="mono" href="https://github.com/iosbilario/observatorio-taxas/commit/3e6cee9c17494370e58a3d8716e31cae9d5f08ac">3e6cee9</a>, gravado em 25/11/2026. Nele está o arquivo da <a href="https://github.com/iosbilario/observatorio-taxas/blob/3e6cee9c17494370e58a3d8716e31cae9d5f08ac/data/189_history.json">série 189 naquele dia</a>.</p>
 <p>Por isso o link de conferência continua dando R$ 2.104,93 depois das próximas coletas: ele refaz a conta com aquela versão, não com a mais recente. A ficha do indicador mostra o valor atual e a <a href="https://observatoriodetaxas.tec.br/indicadores/igp-m/">fonte de cada série</a>. Os outros índices seguem o mesmo caminho: IPCA, INPC e taxa de desocupação vêm do IBGE; IGP-M e IGP-DI, da FGV IBRE; Selic, TR, poupança, câmbio e IBC-Br, do Banco Central. Todos são obtidos no SGS.</p>
@@ -206,7 +206,7 @@ footer a{color:var(--papel-70)}
 
 <section aria-labelledby="contato-t">
 <h2 id="contato-t">Encontrou uma divergência?</h2>
-<p>Mande três coisas: <b>a URL da página</b>, <b>o valor que você encontrou</b> e <b>a fonte com que comparou</b> (por exemplo, a publicação da FGV ou a série no SGS). Com isso dá para refazer a conta na mesma versão dos dados e responder.</p>
+<p>Mande três coisas: <strong>a URL da página</strong>, <strong>o valor que você encontrou</strong> e <strong>a fonte com que comparou</strong> (por exemplo, a publicação da FGV ou a série no SGS). Com isso dá para refazer a conta na mesma versão dos dados e responder.</p>
 <p>Escreva para <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a> ou abra uma <a href="https://github.com/iosbilario/observatorio-taxas/issues">issue no GitHub</a>.</p>
 </section>
 </div>
@@ -298,7 +298,7 @@ footer a{color:var(--papel-70)}
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>. Conteúdo informativo, sem caráter de recomendação financeira.</p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="Versão 1.22.0, notas da release no GitHub">v1.22.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="v1.22.0, notas da release no GitHub">v1.22.0</a></p>
   </div>
 </div>
 <!-- rodape:end -->

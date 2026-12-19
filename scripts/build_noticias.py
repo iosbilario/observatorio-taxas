@@ -18,6 +18,7 @@ menu e o rodapé entram por sync_nav.py.
 
 from __future__ import annotations
 
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -38,7 +39,7 @@ URL_FEED = f"{URL_HUB}feed.xml"
 
 NOTICIA_CSS = """
 .noticia p{color:var(--papel-70);line-height:1.65;margin:0 0 .9rem}
-.noticia p b,.noticia li b{color:var(--papel)}
+.noticia p strong,.noticia li strong{color:var(--papel)}
 .noticia h2{margin-top:1.6rem}
 .noticia ol,.noticia ul{color:var(--papel-70);line-height:1.6;padding-left:1.3rem;margin:0 0 1rem}
 .noticia li{margin:.3rem 0}
@@ -100,7 +101,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 @media (prefers-reduced-transparency:reduce){.noticia .reacoes button{background:var(--surface,#fff);box-shadow:none}}
 .lista-noticias a{display:block;border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;border-bottom:1px solid var(--linha)}
 .lista-noticias a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent)}
-.lista-noticias b{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
+.lista-noticias strong{display:block;color:var(--papel);font-family:"Fraunces",Georgia,serif;font-size:1.05rem}
 .lista-noticias span{display:block;color:var(--papel-70);font-size:.9rem;margin-top:.2rem}
 .lista-noticias time{display:block;color:var(--papel-45);font-size:.82rem;margin-top:.45rem}
 /* Miniatura discreta ao lado do texto, só quando a notícia tem foto.
@@ -329,7 +330,7 @@ def cabecalho(titulo: str, desc: str, url: str, jsonld: str, crumb_html: str,
 def corpo_lci_lca() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 17 de dezembro de 2026.</b> A Lei nº 15.588 foi sancionada sem vetos em 15 de dezembro
+<p><strong>Situação em 17 de dezembro de 2026.</strong> A Lei nº 15.588 foi sancionada sem vetos em 15 de dezembro
 e publicada no Diário Oficial da União em 16 de dezembro. A cobrança vale para títulos emitidos e
 integralizados a partir de 1º de janeiro de 2027.</p>
 </div>
@@ -402,7 +403,7 @@ Depois faça a conta pelo rendimento líquido.</p>
 def corpo_focus_ipca() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 14 de dezembro de 2026.</b> O Boletim Focus divulgado nesta segunda-feira traz a mediana das
+<p><strong>Situação em 14 de dezembro de 2026.</strong> O Boletim Focus divulgado nesta segunda-feira traz a mediana das
 projeções para o IPCA de 2026 em 5,20 por cento, com estatística de 11 de dezembro. É a quarta alta seguida da
 projeção e o número fica acima do teto da meta de inflação, que é de 4,50 por cento.</p>
 </div>
@@ -491,7 +492,7 @@ situação e a data de revisão.</p>
 def corpo_salario_minimo_2027() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 18 de dezembro de 2026.</b> A conta da regra de valorização fechou em 1.743 reais para o
+<p><strong>Situação em 18 de dezembro de 2026.</strong> A conta da regra de valorização fechou em 1.743 reais para o
 salário mínimo de 2027, e o Ministério do Planejamento e Orçamento confirmou esse valor em 11 de dezembro.
 Na noite de 17 de dezembro, o Congresso aprovou o Orçamento de 2027 com o mínimo atualizado de 1.743 reais,
 e o texto seguiu para sanção presidencial. Ainda falta o decreto presidencial que oficializa o piso, esperado
@@ -546,17 +547,17 @@ maior porque a inflação do INPC veio mais alta e o ganho real encostou no teto
 <p>O salário mínimo é a régua de vários pagamentos. Quando ele sobe 122 reais, tudo que foi fixado como
 múltiplo ou fração dele sobe na mesma proporção, sem precisar de nova decisão.</p>
 <ul>
-<li><b>Piso do INSS.</b> Aposentadoria, pensão e auxílio que substituem o salário não podem ficar abaixo do
+<li><strong>Piso do INSS.</strong> Aposentadoria, pensão e auxílio que substituem o salário não podem ficar abaixo do
 mínimo. Quem recebe o piso passa de 1.621 para 1.743 reais. Quem recebe acima do piso tem reajuste só pela
 inflação, sem o ganho real.</li>
-<li><b>BPC.</b> O Benefício de Prestação Continuada paga exatamente um salário mínimo, então vai a 1.743 reais.
+<li><strong>BPC.</strong> O Benefício de Prestação Continuada paga exatamente um salário mínimo, então vai a 1.743 reais.
 O limite de renda por pessoa da família, que é um quarto do mínimo, sobe de 405,25 para 435,75 reais.</li>
-<li><b>Seguro-desemprego e abono salarial.</b> A parcela mínima do seguro-desemprego não pode ficar abaixo do
+<li><strong>Seguro-desemprego e abono salarial.</strong> A parcela mínima do seguro-desemprego não pode ficar abaixo do
 mínimo, e o abono do PIS e do Pasep paga até um salário mínimo, conforme os meses trabalhados no ano-base.</li>
-<li><b>Contrato em múltiplos do mínimo.</b> Um aluguel, uma pensão ou um serviço fixado em dois salários
+<li><strong>Contrato em múltiplos do mínimo.</strong> Um aluguel, uma pensão ou um serviço fixado em dois salários
 mínimos passa de 3.242 para 3.486 reais. Uma pensão de 30 por cento do mínimo passa de 486,30 para 522,90
 reais. A conta é só multiplicar pelo piso novo.</li>
-<li><b>Contribuição do MEI.</b> O INSS do microempreendedor individual é 5 por cento do mínimo. Sai de 81,05
+<li><strong>Contribuição do MEI.</strong> O INSS do microempreendedor individual é 5 por cento do mínimo. Sai de 81,05
 para 87,15 reais por mês, sem contar os valores fixos de ICMS e ISS de cada atividade.</li>
 </ul>
 <p>Para quem corrige contrato por índice, vale separar as duas coisas. Reajuste por INPC ou IPCA segue a
@@ -599,7 +600,7 @@ a publicação e a data de revisão.</p>
 def corpo_igp10_dezembro() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 15 de dezembro de 2026.</b> A FGV divulgou hoje o IGP-10 de dezembro, com alta de 0,65 por
+<p><strong>Situação em 15 de dezembro de 2026.</strong> A FGV divulgou hoje o IGP-10 de dezembro, com alta de 0,65 por
 cento no mês e 6,27 por cento no acumulado de 2026. O índice geral desacelerou em relação aos 0,76 por cento
 de novembro, mas a composição pede cuidado na leitura, porque o alívio veio do atacado e o consumo acelerou.</p>
 </div>
@@ -651,15 +652,15 @@ aliviou em dezembro no IGP-10, e é ele que costuma virar o sinal primeiro, para
 menor escala o IGP-DI. O IGP-10 serve como leitura antecipada da família, porque fecha a coleta no dia 10 e
 costuma antecipar o clima do IGP-M do mês, sem garantir o número dele.</p>
 <ul>
-<li><b>Aluguel pelo IGP-M.</b> Vale o acumulado de 12 meses do índice do contrato no aniversário, não o
+<li><strong>Aluguel pelo IGP-M.</strong> Vale o acumulado de 12 meses do índice do contrato no aniversário, não o
 IGP-10 de dezembro. Com o IGP-M acumulado até novembro em 6,26 por cento na nossa coleta, um aluguel de
 2.000 reais iria a 2.125,20 reais.</li>
-<li><b>Aluguel pelo IPCA.</b> Com o IPCA de 12 meses em 4,82 por cento até novembro, o mesmo aluguel de
+<li><strong>Aluguel pelo IPCA.</strong> Com o IPCA de 12 meses em 4,82 por cento até novembro, o mesmo aluguel de
 2.000 reais iria a 2.096,40 reais. São 28,80 reais por mês de diferença entre os dois índices neste momento,
 e a diferença muda todo mês.</li>
-<li><b>Contrato de empresa ligado a insumo.</b> Para quem compra matéria-prima, o alívio do IPA-10 é a parte
+<li><strong>Contrato de empresa ligado a insumo.</strong> Para quem compra matéria-prima, o alívio do IPA-10 é a parte
 relevante da notícia, porque o atacado é justamente o pedaço que os IGPs captam e o IPCA não vê.</li>
-<li><b>Orçamento da casa.</b> Para a compra do mês, o número que importa aqui é o outro, alimentação a
+<li><strong>Orçamento da casa.</strong> Para a compra do mês, o número que importa aqui é o outro, alimentação a
 2,01 por cento dentro do IPC-10. Desaceleração do índice geral não significa alívio na mesa em dezembro.</li>
 </ul>
 <p>A conta do seu caso sai na nossa <a href="../../reajuste/">calculadora de reajuste</a>, com as séries
@@ -693,7 +694,7 @@ que reajusta contrato e a data de revisão.</p>
 def corpo_cesta_ipca() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 16 de dezembro de 2026.</b> O IBGE apresentou em 30 de novembro a nova estrutura de
+<p><strong>Situação em 16 de dezembro de 2026.</strong> O IBGE apresentou em 30 de novembro a nova estrutura de
 ponderação do IPCA, feita com a Pesquisa de Orçamentos Familiares 2024-2025. Ela vale a partir do IPCA de
 janeiro de 2027, divulgado em fevereiro. O índice de dezembro de 2026, divulgado em janeiro, ainda usa a
 cesta atual.</p>
@@ -764,17 +765,17 @@ para a frente, e o acumulado de 12 meses de 2027 vai misturar meses das duas ces
 
 <h2>O que muda para quem tem contrato</h2>
 <ul>
-<li><b>Contrato reajustado pelo IPCA.</b> A cláusula não muda e ninguém precisa assinar nada. O que muda é o
+<li><strong>Contrato reajustado pelo IPCA.</strong> A cláusula não muda e ninguém precisa assinar nada. O que muda é o
 conteúdo do índice aplicado no aniversário. Reajuste de 2027 em diante carrega a cesta nova dentro do
 acumulado.</li>
-<li><b>Aluguel.</b> Quem reajusta pelo IPCA passa a ter um índice em que o próprio aluguel pesa mais. Não é
+<li><strong>Aluguel.</strong> Quem reajusta pelo IPCA passa a ter um índice em que o próprio aluguel pesa mais. Não é
 circular a ponto de o seu aluguel corrigir a si mesmo, porque o peso é do aluguel médio das famílias
 pesquisadas, mas a ligação entre moradia e inflação medida fica mais forte. Quem reajusta pelo IGP-M não é
 afetado por esta troca, porque o IGP-M é outro índice, da FGV, com outra cesta.</li>
-<li><b>Plano de saúde.</b> O reajuste da mensalidade continua seguindo a regra do contrato e da ANS, não o
+<li><strong>Plano de saúde.</strong> O reajuste da mensalidade continua seguindo a regra do contrato e da ANS, não o
 IPCA. O efeito aqui é o contrário. É o plano que passa a empurrar mais a inflação oficial, e essa inflação
 maior volta em outros reajustes atrelados ao IPCA.</li>
-<li><b>INPC.</b> A cesta nova também vale para o INPC a partir de janeiro de 2027, e lá o aluguel segue como
+<li><strong>INPC.</strong> A cesta nova também vale para o INPC a partir de janeiro de 2027, e lá o aluguel segue como
 maior peso, subindo de 5,27 para 6,60 por cento. Quem tem salário ou benefício corrigido pelo INPC sente a
 troca pelo mesmo caminho.</li>
 </ul>
@@ -810,7 +811,7 @@ atualizado com o primeiro número da régua nova e a data de revisão.</p>
 def corpo_ptax_dezembro() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 17 de dezembro de 2026, depois do fechamento.</b> O dólar comercial fechou a 5,6771
+<p><strong>Situação em 17 de dezembro de 2026, depois do fechamento.</strong> O dólar comercial fechou a 5,6771
 reais, queda de 1,72 por cento no dia. A PTAX de venda fechou a 5,7256 reais, queda de 0,75 por cento
 sobre os 5,7691 reais de quarta. As duas caíram, mas não são a mesma régua, e é aí que muita manchete
 confunde o leitor.</p>
@@ -838,12 +839,12 @@ cláusula de reajuste cambial.</p>
 
 <h2>Comercial e PTAX, sem misturar as réguas</h2>
 <ul>
-<li><b>Dólar comercial, 5,6771 reais, queda de 1,72 por cento.</b> É o fechamento do mercado à vista no
+<li><strong>Dólar comercial, 5,6771 reais, queda de 1,72 por cento.</strong> É o fechamento do mercado à vista no
 fim da tarde de 17 de dezembro. Serve para ler o humor do dia e o preço de quem opera na hora, com a
 margem de cada instituição por cima.</li>
-<li><b>PTAX de venda, 5,7256 reais, queda de 0,75 por cento.</b> É a média oficial da manhã, publicada
+<li><strong>PTAX de venda, 5,7256 reais, queda de 0,75 por cento.</strong> É a média oficial da manhã, publicada
 pelo Banco Central no começo da tarde. Serve para contrato, fatura e reajuste que citam a PTAX pela data.</li>
-<li><b>A diferença, 4,85 centavos.</b> Num compromisso de mil dólares, são 48,50 reais entre converter
+<li><strong>A diferença, 4,85 centavos.</strong> Num compromisso de mil dólares, são 48,50 reais entre converter
 pelo fechamento comercial e converter pela PTAX do mesmo dia. Quem lê só a manchete da queda de 1,72 por
 cento e espera esse desconto no contrato vai encontrar uma conta menor.</li>
 </ul>
@@ -887,17 +888,17 @@ para contrato.</p>
 
 <h2>O que muda para quem tem compromisso em dólar</h2>
 <ul>
-<li><b>Contrato com PTAX de fechamento mensal.</b> O valor de dezembro só fecha no último dia útil do mês.
+<li><strong>Contrato com PTAX de fechamento mensal.</strong> O valor de dezembro só fecha no último dia útil do mês.
 Se a taxa ficar perto do nível de 17 de dezembro, o reajuste sobre novembro fica na casa dos 3 por cento.
 Confira a cláusula, porque há contrato que usa a PTAX do dia do vencimento, a média do mês ou a taxa de
 compra, que é a série 10813 e fecha um pouco abaixo da de venda.</li>
-<li><b>Fatura e serviço de fora.</b> Assinatura, nuvem, software e fornecedor estrangeiro cobrados em dólar
+<li><strong>Fatura e serviço de fora.</strong> Assinatura, nuvem, software e fornecedor estrangeiro cobrados em dólar
 entram no cartão ou no boleto pela taxa do dia da conversão, que costuma acompanhar a PTAX com margem do
 banco. Dezembro mais caro aparece direto na fatura de janeiro.</li>
-<li><b>Quem recebe em dólar.</b> O outro lado também existe. Freelancer, exportador e quem tem receita em
+<li><strong>Quem recebe em dólar.</strong> O outro lado também existe. Freelancer, exportador e quem tem receita em
 dólar converte pelo nível novo e recebe mais reais pelo mesmo valor. A PTAX de fechamento é a referência
 mais comum nesses contratos.</li>
-<li><b>Viagem e compra planejada.</b> A PTAX não é a taxa da casa de câmbio, que tem margem e IOF por cima,
+<li><strong>Viagem e compra planejada.</strong> A PTAX não é a taxa da casa de câmbio, que tem margem e IOF por cima,
 mas ela é o piso de referência. Com a referência ainda subindo 3,16 por cento no mês, o dólar turismo
 segue mais caro que no fim de novembro, mesmo depois da queda de quinta.</li>
 </ul>
@@ -934,7 +935,7 @@ do mês, a variação mensal definitiva e a data de revisão.</p>
 def corpo_escala_5x2() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 16 de dezembro de 2026.</b> A primeira etapa da escala 5x2 começou a valer hoje. A jornada
+<p><strong>Situação em 16 de dezembro de 2026.</strong> A primeira etapa da escala 5x2 começou a valer hoje. A jornada
 normal máxima caiu de 44 para 42 horas semanais, com dois dias de repouso semanal remunerado e sem redução de
 salário. A regra vem da Emenda Constitucional 141 de 2026. O STF manteve o cronograma no julgamento encerrado
 em 15 de dezembro, sem acolher o adiamento pedido por confederações patronais. A segunda etapa, de 40 horas
@@ -963,19 +964,19 @@ contrato cobrado por hora. Se a régua muda, todas essas contas mudam junto.</p>
 <h2>O que mudou, e o que é lei, decreto e decisão</h2>
 <p>Vale separar as peças, porque elas têm donos diferentes.</p>
 <ul>
-<li><b>A emenda.</b> A Emenda Constitucional 141, de 16 de outubro de 2026, alterou o artigo 7º da
+<li><strong>A emenda.</strong> A Emenda Constitucional 141, de 16 de outubro de 2026, alterou o artigo 7º da
 Constituição. A jornada normal passa a ser de até 40 horas semanais, com dois dias de repouso semanal
 remunerado, sem redução salarial. A transição é em duas etapas: 42 horas a partir de 16 de dezembro de 2026
 e 40 horas a partir de 16 de dezembro de 2027.</li>
-<li><b>O decreto e a portaria.</b> O Decreto 13.173, de 19 de novembro de 2026, regulamentou a emenda e fixou
+<li><strong>O decreto e a portaria.</strong> O Decreto 13.173, de 19 de novembro de 2026, regulamentou a emenda e fixou
 o divisor do salário-hora: 210 na jornada de 42 horas e 200 na de 40 horas, prevalecendo sempre o divisor
 menor, mais favorável ao empregado, quando houver lei, norma coletiva ou contrato com jornada menor. A
 Portaria MTE 2.041 detalhou a aplicação.</li>
-<li><b>A decisão do STF.</b> Quatro ações diretas, as ADIs 8.041, 8.042, 8.051 e 8.052, questionavam a
+<li><strong>A decisão do STF.</strong> Quatro ações diretas, as ADIs 8.041, 8.042, 8.051 e 8.052, questionavam a
 transição e a regulamentação. O relator, ministro Flávio Dino, já tinha mantido o cronograma em liminar de
 12 de novembro. No julgamento de mérito em plenário virtual, encerrado em 15 de dezembro, o tribunal manteve
 o início em 16 de dezembro. Na data de início, o placar divulgado foi de 8 votos a 2 contra o adiamento.</li>
-<li><b>A distribuição em cinco dias.</b> Cinco dias de 8 horas somam 40 horas, não 42. Para fechar a conta
+<li><strong>A distribuição em cinco dias.</strong> Cinco dias de 8 horas somam 40 horas, não 42. Para fechar a conta
 na transição, a decisão admite, onde não havia acordo ou convenção coletiva firmados até 15 de dezembro de
 2026, distribuir as 42 horas em cinco dias de até 8 horas e 24 minutos, sem adicional de hora extra só pelos
 24 minutos que passam da oitava hora. Essa possibilidade vale até 15 de dezembro de 2027, a véspera da etapa
@@ -992,11 +993,11 @@ de 44 horas e divisor 220. De hoje até 15 de dezembro de 2027, jornada de 42 ho
 16 de dezembro de 2027, jornada de 40 horas e divisor 200. O salário mínimo usado é o da série 1619 do Banco
 Central, coletada pelo Observatório: 1.621 reais em 2026.</p>
 <ol>
-<li><b>Jornada de 44 horas.</b> 1.621 dividido por 220 dá 7,3682 reais por hora, que arredondamos para
+<li><strong>Jornada de 44 horas.</strong> 1.621 dividido por 220 dá 7,3682 reais por hora, que arredondamos para
 7,37 reais.</li>
-<li><b>Jornada de 42 horas, a de agora.</b> 1.621 dividido por 210 dá 7,7190 reais por hora, ou 7,72 reais.
+<li><strong>Jornada de 42 horas, a de agora.</strong> 1.621 dividido por 210 dá 7,7190 reais por hora, ou 7,72 reais.
 A alta sobre a hora antiga é de 4,76 por cento, que é exatamente a razão entre os divisores, 220 sobre 210.</li>
-<li><b>Jornada de 40 horas, a de dezembro de 2027.</b> 1.621 dividido por 200 dá 8,1050 reais por hora, ou
+<li><strong>Jornada de 40 horas, a de dezembro de 2027.</strong> 1.621 dividido por 200 dá 8,1050 reais por hora, ou
 8,11 reais. Sobre a hora de agora, a alta é de 5 por cento. Sobre a hora da jornada de 44, é de 10 por cento.</li>
 </ol>
 <p>Repare que a conta não depende do salário mínimo. Qualquer salário mensal preservado tem a hora reajustada
@@ -1007,19 +1008,19 @@ porque a regra manda prevalecer o mais favorável.</p>
 
 <h2>Onde a hora mais cara aparece</h2>
 <ul>
-<li><b>Hora extra de 50 por cento.</b> No salário mínimo, a hora extra sai de 11,05 reais na jornada de 44
+<li><strong>Hora extra de 50 por cento.</strong> No salário mínimo, a hora extra sai de 11,05 reais na jornada de 44
 horas para 11,58 reais na de 42, e vai a 12,16 reais na de 40. Dez horas extras no mês passam de 110,52 para
 115,79 reais, e depois para 121,58 reais, com o mesmo salário base. Quem faz hora extra com frequência sente
 a mudança já no contracheque de dezembro, que é mês partido: até 15 de dezembro valem as regras antigas, de
 16 em diante as novas.</li>
-<li><b>Adicional noturno.</b> O adicional urbano é de 20 por cento sobre a hora normal. No piso, ele sai de
+<li><strong>Adicional noturno.</strong> O adicional urbano é de 20 por cento sobre a hora normal. No piso, ele sai de
 1,47 real por hora noturna para 1,54 real agora, e 1,62 real na jornada de 40 horas. A hora noturna completa,
 com o adicional, vai de 8,84 para 9,26 reais, e depois para 9,73 reais. As regras próprias da hora noturna
 reduzida continuam valendo por cima dessa base.</li>
-<li><b>Falta e desconto.</b> A mesma régua vale para o outro lado. Um dia de falta descontado pelo valor do
+<li><strong>Falta e desconto.</strong> A mesma régua vale para o outro lado. Um dia de falta descontado pelo valor do
 dia fica mais caro na jornada menor, porque o dia passa a concentrar mais valor. A conta exata depende de
 como a empresa apura o desconto, mas a direção é essa.</li>
-<li><b>Contrato por hora.</b> Serviço cobrado por hora com referência no salário mínimo ou em piso da
+<li><strong>Contrato por hora.</strong> Serviço cobrado por hora com referência no salário mínimo ou em piso da
 categoria precisa ser recalculado. Um pacote de 20 horas mensais precificado pela hora do mínimo sai de
 147,36 para 154,38 reais, e vai a 162,10 reais na etapa de 40 horas. Contrato fechado com valor de hora
 antigo e sem cláusula de reajuste fica defasado em relação ao custo de quem executa.</li>
@@ -1090,7 +1091,7 @@ mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
 def corpo_ipc_s_dezembro() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 16 de dezembro de 2026.</b> A FGV IBRE divulgou hoje a segunda quadrissemana de dezembro
+<p><strong>Situação em 16 de dezembro de 2026.</strong> A FGV IBRE divulgou hoje a segunda quadrissemana de dezembro
 do IPC-S, o Índice de Preços ao Consumidor Semanal, com alta de 0,76 por cento. Não é o fechamento de
 dezembro. A próxima leitura sai em 23 de dezembro, com coleta até 22 de dezembro, e este mesmo texto será
 atualizado nessa data, no mesmo endereço.</p>
@@ -1121,12 +1122,12 @@ coleta atravessar o mês inteiro.</p>
 <p>A aceleração não ficou só na Habitação. Cinco dos oito grupos pesquisados subiram mais rápido que na
 leitura anterior, o que mostra pressão espalhada, e não um item isolado fazendo o índice inteiro.</p>
 <ul>
-<li><b>Habitação.</b> De 0,47 para 1,12 por cento, a maior aceleração e a maior contribuição para o
+<li><strong>Habitação.</strong> De 0,47 para 1,12 por cento, a maior aceleração e a maior contribuição para o
 resultado geral.</li>
-<li><b>Educação, Leitura e Recreação.</b> De 0,60 para 0,73 por cento.</li>
-<li><b>Vestuário.</b> De queda de 0,02 por cento para alta de 0,15 por cento.</li>
-<li><b>Transportes.</b> De queda de 0,05 por cento para alta de 0,06 por cento.</li>
-<li><b>Despesas Diversas.</b> De 0,06 para 0,08 por cento.</li>
+<li><strong>Educação, Leitura e Recreação.</strong> De 0,60 para 0,73 por cento.</li>
+<li><strong>Vestuário.</strong> De queda de 0,02 por cento para alta de 0,15 por cento.</li>
+<li><strong>Transportes.</strong> De queda de 0,05 por cento para alta de 0,06 por cento.</li>
+<li><strong>Despesas Diversas.</strong> De 0,06 para 0,08 por cento.</li>
 </ul>
 <p>Do outro lado, três grupos perderam força. Saúde e Cuidados Pessoais saiu de 0,14 para 0,01 por cento e
 Comunicação de 0,02 para 0,01 por cento. O caso que pede atenção é a Alimentação. Ela desacelerou de 2,25
@@ -1141,13 +1142,13 @@ grande pode empurrar o índice mais que um grupo com taxa alta e peso pequeno. F
 <p>Segundo a FGV, as maiores influências de alta foram a tarifa de eletricidade residencial, o tomate, a
 passagem aérea, a cebola e a batata-inglesa. A lista mistura dois comportamentos diferentes.</p>
 <ul>
-<li><b>Tarifa de eletricidade residencial.</b> De 3,23 para 5,54 por cento. Acelerou e virou a maior
+<li><strong>Tarifa de eletricidade residencial.</strong> De 3,23 para 5,54 por cento. Acelerou e virou a maior
 influência do índice.</li>
-<li><b>Tomate.</b> De 42,48 para 30,65 por cento. Desacelerou bastante e mesmo assim segue entre as maiores
+<li><strong>Tomate.</strong> De 42,48 para 30,65 por cento. Desacelerou bastante e mesmo assim segue entre as maiores
 influências, porque uma alta de 30,65 por cento continua sendo uma alta enorme.</li>
-<li><b>Passagem aérea.</b> De 3,75 para 6,30 por cento, em plena temporada de fim de ano.</li>
-<li><b>Cebola.</b> De 19,82 para 19,29 por cento, praticamente no mesmo ritmo alto.</li>
-<li><b>Batata-inglesa.</b> De 5,36 para 9,72 por cento, quase dobrando o ritmo.</li>
+<li><strong>Passagem aérea.</strong> De 3,75 para 6,30 por cento, em plena temporada de fim de ano.</li>
+<li><strong>Cebola.</strong> De 19,82 para 19,29 por cento, praticamente no mesmo ritmo alto.</li>
+<li><strong>Batata-inglesa.</strong> De 5,36 para 9,72 por cento, quase dobrando o ritmo.</li>
 </ul>
 <p>O tomate e a cebola mostram por que influência não é sinônimo de aceleração. Um item pode estar subindo
 menos que antes e continuar puxando o índice para cima, se a taxa dele seguir alta. E o contrário também
@@ -1259,7 +1260,7 @@ situação datada e a data de revisão, no mesmo endereço.</p>
 def corpo_rpm_dezembro() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 17 de dezembro de 2026.</b> O Banco Central divulgou o Relatório de Política Monetária
+<p><strong>Situação em 17 de dezembro de 2026.</strong> O Banco Central divulgou o Relatório de Política Monetária
 de dezembro de 2026, com corte de informações da reunião do Copom de 8 e 9 de dezembro. O IPCA cheio de
 novembro ficou fora desse corte, e o relatório trabalhou com o IPCA-15 de novembro, de 4,64 por cento em
 12 meses. Projeção não é resultado. Quando o próximo relatório sair, este mesmo texto será atualizado no
@@ -1457,7 +1458,7 @@ as projeções novas, a situação datada e a data de revisão, no mesmo endere�
 def corpo_paf_2027() -> str:
     return """
 <div class="situacao">
-<p><b>Situação em 18 de dezembro de 2026.</b> O Tesouro Nacional divulgou hoje o Plano Anual de
+<p><strong>Situação em 18 de dezembro de 2026.</strong> O Tesouro Nacional divulgou hoje o Plano Anual de
 Financiamento (PAF) da dívida pública para 2027, com os documentos publicados às 14h30 e entrevista
 coletiva às 15 horas, com o secretário do Tesouro Nacional, Daniel Cardoso Leal. O PAF é um plano, com
 metas e projeções para o ano que vem. Ele não é o resultado de 2026, que só sai no fim de janeiro de
@@ -1768,7 +1769,7 @@ def ouvir(artigo: dict) -> str:
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">{e(duracao)}</span>
 <div class="ouvir-velocidade">
-<button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração">1×</button>
+<button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração: 1×">1×</button>
 <div class="velocidade-menu" role="listbox" aria-label="Velocidade da narração" hidden>
 {opcoes}
 </div>
@@ -1807,6 +1808,25 @@ def reacoes(artigo: dict) -> str:
 <span class="reacoes-aviso" role="status" aria-live="polite"></span>
 </section>
 """
+
+
+def _nav_continuar(corpo: str) -> str:
+    """Envolve os links de "Para continuar a conta" num <nav> nomeado.
+
+    O bloco é uma lista de links de navegação (pílulas para as séries e as
+    ferramentas citadas na notícia). Fora de um elemento de navegação, a
+    medição do AccessMonitor de 19/12/2026 apontou "links adjacentes fora
+    de nav" (nível A) na notícia do RPM. O <nav> ganha o nome do próprio
+    título da seção por aria-labelledby, e o padrão vale para toda notícia
+    que tenha o bloco, não só para a medida.
+    """
+    padrao = re.compile(
+        r'(<h2)(>Para continuar a conta</h2>)\s*<p>(\s*(?:<a class="pill"[^>]*>.*?</a>\s*)+)</p>',
+        re.S)
+    def troca(m: re.Match) -> str:
+        return (f'{m.group(1)} id="continuar-conta"{m.group(2)}\n'
+                f'<nav aria-labelledby="continuar-conta"><p>{m.group(3)}</p></nav>')
+    return padrao.sub(troca, corpo)
 
 
 def pagina_artigo(artigo: dict) -> str:
@@ -1857,13 +1877,13 @@ def pagina_artigo(artigo: dict) -> str:
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
 {ouvir(artigo)}{compartilhar(artigo, url, "início")}
-{CORPOS[artigo["slug"]]()}
+{_nav_continuar(CORPOS[artigo["slug"]]())}
 {reacoes(artigo)}
 {compartilhar(artigo, url, "fim")}
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-{f'<script src="../../ouvir.js?v=3" defer></script>' if artigo.get("audio") else ""}
+{f'<script src="../../ouvir.js?v=4" defer></script>' if artigo.get("audio") else ""}
 </article>
 """ + RODAPE)
 
@@ -1877,7 +1897,7 @@ def hub() -> str:
         ("Notícias", URL_HUB),
     ])
     def item(a: dict) -> str:
-        texto = (f'<b>{e(a["h1"])}</b><span>{e(a["resumo"])}</span>'
+        texto = (f'<strong>{e(a["h1"])}</strong><span>{e(a["resumo"])}</span>'
                  f'<time datetime="{a["publicado"].isoformat()}">Publicado em {dia(a["publicado"])}'
                  f' e revisado em {dia(a["revisado"])}</time>')
         foto = miniatura(a, f'{a["slug"]}/')

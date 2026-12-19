@@ -206,7 +206,7 @@ def _cab(t: dict) -> str:
     r = t["referencia"]
     return (f'<span class="cat-tema-nome">{e(t["titulo"])}</span>'
             f'<span class="cat-tema-n">{t["n"]} {"série" if t["n"] == 1 else "séries"}</span>'
-            f'<span class="cat-tema-ref">{e(t["rotulo_ref"])} · <b>{e(r["valor"] or "—")}</b></span>')
+            f'<span class="cat-tema-ref">{e(t["rotulo_ref"])} · <strong>{e(r["valor"] or "—")}</strong></span>')
 
 
 def _linha_html(li: dict) -> str:

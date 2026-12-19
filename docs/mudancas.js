@@ -23,7 +23,7 @@
       var run = j.workflow_runs && j.workflow_runs[0];
       if (!run) return;
       var ini = new Date(run.run_started_at || run.created_at), fim = new Date(run.updated_at);
-      var txt = "<b>Última verificação:</b> " + fmt(fim) + ", pela coleta automática no GitHub Actions. ";
+      var txt = "<strong>Última verificação:</strong> " + fmt(fim) + ", pela coleta automática no GitHub Actions. ";
       if (publicado) {
         var pub = new Date(publicado);
         txt += pub >= ini && pub <= fim

@@ -118,7 +118,7 @@ label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Ple
 button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
 button:hover{filter:brightness(1.06)}
 button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
-.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res strong{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
 .mut{color:var(--papel-45);font-size:.84rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
@@ -149,7 +149,7 @@ details.meses summary:hover{color:var(--papel)}
 @media(max-width:640px){.ir-form{grid-template-columns:1fr}.ir-form button{width:100%}}
 /* --- resposta direta, ficha técnica, FAQ visível e meses vizinhos --- */
 .resposta{font-size:1.05rem;color:var(--papel);margin:.2rem 0 1rem}
-.resposta b{font-variant-numeric:tabular-nums}
+.resposta strong{font-variant-numeric:tabular-nums}
 dl.ficha{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.35rem 1rem;margin:0;font-size:.9rem}
 dl.ficha dt{color:var(--papel-45);font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding-top:.2rem}
 dl.ficha dd{margin:0;color:var(--papel-70)}
@@ -677,15 +677,15 @@ def build_month_page(key: str, info: dict, janela: list[dict], todas_paginas: di
 <header>
 <h1>{nome} de {ref_txt}: acumulado em 12 meses e reajuste</h1>
 <p class="resposta">O {nome} de <time datetime="{mes_iso(ref)}">{ref_txt}</time> variou
-<b>{fmt_num(mensal)}%</b> no mês. Nos 12 meses de <time datetime="{mes_iso(ini)}">{ini_txt}</time>
-a <time datetime="{mes_iso(ref)}">{ref_txt}</time>, acumulou <b>{fmt_num(ac)}%</b>, o que corresponde
-ao fator de reajuste <b>{fator_txt(fator)}</b>.</p>
+<strong>{fmt_num(mensal)}%</strong> no mês. Nos 12 meses de <time datetime="{mes_iso(ini)}">{ini_txt}</time>
+a <time datetime="{mes_iso(ref)}">{ref_txt}</time>, acumulou <strong>{fmt_num(ac)}%</strong>, o que corresponde
+ao fator de reajuste <strong>{fator_txt(fator)}</strong>.</p>
 {vizinhos}
 </header>
 <div class="card">
 <p class="mut">{nome} acumulado 12 meses (até {ref_txt})</p>
 <p class="big{neg}">{fmt_num(ac)}%</p>
-<p>Fator de reajuste: <b>{fator_txt(fator)}</b> · Exemplo: aluguel de R$ 2.000,00 → <b>R$ {fmt_num(exemplo)}</b></p>
+<p>Fator de reajuste: <strong>{fator_txt(fator)}</strong> · Exemplo: aluguel de R$ 2.000,00 → <strong>R$ {fmt_num(exemplo)}</strong></p>
 {aviso_neg}
 <p class="mut">Índice tipicamente usado em {info['uso']}.</p>
 </div>
@@ -823,7 +823,7 @@ o acumulado de 12 meses, o fator e a calculadora daquela referência.</p>
     ])
     ld = jsonld_script({"@context": "https://schema.org", **crumb_ld})
     produtores = "".join(
-        f'<li><b>{info["nome"]}</b> ({FONTES[info["codigo"]]["nome_completo"]}): produzido '
+        f'<li><strong>{info["nome"]}</strong> ({FONTES[info["codigo"]]["nome_completo"]}): produzido '
         f'{FONTES[info["codigo"]]["produtor"]["pelo"].split()[0]} '
         f'<a href="{FONTES[info["codigo"]]["produtor_url"]}">{FONTES[info["codigo"]]["produtor"]["sigla"]}</a>, '
         f'série {info["codigo"]} do SGS.</li>'

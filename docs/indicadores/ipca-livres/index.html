@@ -60,7 +60,7 @@ label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Ple
 button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
 button:hover{filter:brightness(1.06)}
 button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
-.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res b{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res strong{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
 .mut{color:var(--papel-45);font-size:.84rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
@@ -72,7 +72,7 @@ footer a{color:var(--papel-70)}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 
 .lead{font-size:1.12rem;color:var(--papel)}
-.lead b{color:var(--carimbo)}
+.lead strong{color:var(--carimbo)}
 .resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
 .resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
 .resposta-rapida .lead{margin:0}
@@ -82,7 +82,7 @@ main{overflow-wrap:anywhere}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
 .kpi{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
 .kpi span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45)}
-.kpi b{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi strong{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
 dl.ficha{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:.4rem 1rem;margin:0}
 dl.ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.2rem}
 dl.ficha dd{margin:0}
@@ -136,7 +136,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
     <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
       <svg class="nav-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
-    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../../en/indicadores/ipca-livres/" hreflang="en" lang="en" aria-label="English version">EN</a></span>
+    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../../en/indicadores/ipca-livres/" hreflang="en" lang="en" aria-label="EN, English version">EN</a></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
   </div>
 </header>
@@ -148,9 +148,9 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <h1>IPCA de itens livres hoje</h1>
 <section class="resposta-rapida" aria-label="Resposta rápida">
 <span class="rotulo">Resposta rápida</span>
-<p class="lead">IPCA — itens livres (variação mensal): <b>0,47%</b>, referência novembro de 2026. Fonte: Banco Central do Brasil (BCB), série 11428 do SGS do Banco Central.</p>
+<p class="lead">IPCA — itens livres (variação mensal): <strong>0,47%</strong>, referência novembro de 2026. Fonte: Banco Central do Brasil (BCB), série 11428 do SGS do Banco Central.</p>
 </section>
-<div class="kpis"><div class="kpi"><span>Valor atual</span><b>0,47%</b></div><div class="kpi"><span>Referência</span><b>novembro de 2026</b></div><div class="kpi"><span>Acumulado em 12 meses</span><b>5,20%</b></div><div class="kpi"><span>Acumulado em 2026</span><b>4,65%</b></div></div>
+<div class="kpis"><div class="kpi"><span>Valor atual</span><strong>0,47%</strong></div><div class="kpi"><span>Referência</span><strong>novembro de 2026</strong></div><div class="kpi"><span>Acumulado em 12 meses</span><strong>5,20%</strong></div><div class="kpi"><span>Acumulado em 2026</span><strong>4,65%</strong></div></div>
 <p>Nos 12 meses até novembro de 2026, a variação acumulada foi de 5,20% (produto de 1 + variação mensal ÷ 100, menos 1). Em 2026, até novembro, o acumulado é de 4,65%.</p>
 <section class="card proximos" aria-labelledby="prox-t"><h2 id="prox-t">O que fazer com este número</h2><ul><li><a href="https://observatoriodetaxas.tec.br/indicadores/ipca/">IPCA, a inflação oficial</a><p>A inflação cheia, da qual os livres são uma parte.</p></li><li><a href="https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/">IPCA de preços administrados</a><p>O outro lado da abertura, os preços regulados.</p></li><li><a href="https://observatoriodetaxas.tec.br/copom/">Copom</a><p>A decisão de juros que mira esta parte da inflação.</p></li></ul></section>
 
@@ -273,7 +273,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>. Conteúdo informativo, sem caráter de recomendação financeira.</p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="Versão 1.22.0, notas da release no GitHub">v1.22.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados via SGS do Banco Central · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.22.0" aria-label="v1.22.0, notas da release no GitHub">v1.22.0</a></p>
   </div>
 </div>
 <!-- rodape:end -->

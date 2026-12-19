@@ -365,7 +365,7 @@ PAGINAS: dict[int, dict] = {
 
 EXTRA_CSS = """
 .lead{font-size:1.12rem;color:var(--papel)}
-.lead b{color:var(--carimbo)}
+.lead strong{color:var(--carimbo)}
 .resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
 .resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
 .resposta-rapida .lead{margin:0}
@@ -375,7 +375,7 @@ main{overflow-wrap:anywhere}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
 .kpi{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
 .kpi span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45)}
-.kpi b{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi strong{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
 dl.ficha{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:.4rem 1rem;margin:0}
 dl.ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.2rem}
 dl.ficha dd{margin:0}
@@ -657,7 +657,7 @@ def bloco_leitura(codigo: int, pts: list[dict]) -> str:
     lt = D.leitura_de(chave, hist, hoje=D.hoje_da_versao(versao) if versao.get("data") else None)
     pubs = D.ler(D.ARQUIVO, {}).get("publicacoes", [])
     reg = D.registro_da_leitura(pubs, chave, lt)
-    kpis = "".join(f'<div class="kpi"><span>{e(r)}</span><b>{e(x)}</b></div>' for r, x in D.kpis_de(lt))
+    kpis = "".join(f'<div class="kpi"><span>{e(r)}</span><strong>{e(x)}</strong></div>' for r, x in D.kpis_de(lt))
     if reg:
         perm = (f'<p>Divulgação permanente desta leitura: <a href="{reg["url"]}">{e(D.titulo(reg))}</a> '
                 f'(versão dos dados {reg["versao_dados"]["curto"]}).</p>')
@@ -912,7 +912,7 @@ def nota_revisao(codigo: int) -> str:
         return ""
     quando = datetime.fromisoformat(r["gerado_em"]).strftime("%d/%m/%Y")
     ref = referencia(codigo, parse_date(r["data"]))
-    return (f'<p class="revisado"><b>Revisado em {quando}:</b> o valor de {e(ref)} '
+    return (f'<p class="revisado"><strong>Revisado em {quando}:</strong> o valor de {e(ref)} '
             f'passou de {e(valor(codigo, r["antes"]))} para {e(valor(codigo, r["depois"]))}, '
             f'na fonte. <a href="{BASE_URL}/mudancas/">O que mudou em cada coleta</a>.</p>\n')
 
@@ -932,7 +932,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
                                                          f" ({ref_txt})", " | Observatório de Taxas", ""])
     desc = (f"{m['nome']}: {v_txt} na referência de {ref_txt}, segundo o {prod['nome']} (série SGS {codigo}). "
             f"O que é, histórico desde {pts[0]['dt'].year}, últimos 12 meses, gráfico e dados abertos em JSON.")
-    resposta = (f"{m['nome']}: <b>{v_txt}</b>, referência {ref_txt}. Fonte: {prod['nome']} ({prod['sigla']}), "
+    resposta = (f"{m['nome']}: <strong>{v_txt}</strong>, referência {ref_txt}. Fonte: {prod['nome']} ({prod['sigla']}), "
                 f"série {codigo} do SGS do Banco Central.")
     resposta_txt = (f"{m['nome']}: {v_txt}, referência {ref_txt}. Fonte: {prod['nome']} ({prod['sigla']}), "
                     f"série {codigo} do SGS do Banco Central.")
@@ -988,7 +988,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     jsonld = (jsonld_script(dataset) + "\n" + faq_ld(url, title, crumb_ld, perguntas) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
 
-    kpi_html = "".join(f'<div class="kpi"><span>{e(r)}</span><b>{e(v)}</b></div>' for r, v in kpis)
+    kpi_html = "".join(f'<div class="kpi"><span>{e(r)}</span><strong>{e(v)}</strong></div>' for r, v in kpis)
     lic = ("ODbL 1.0, com atribuição ao Banco Central do Brasil" if prod is cat.BCB
            else f"termos do produtor ({prod['sigla']}); o Observatório não relicencia a série")
     relacionados = [f'<a class="pill" href="{BASE_URL}/embed.html?s={codigo}">Gráfico para incorporar</a>',
