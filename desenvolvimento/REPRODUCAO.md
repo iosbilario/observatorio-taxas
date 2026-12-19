@@ -88,10 +88,19 @@ versionada junto da página:
 O player aparece no topo do artigo, logo depois do título e dos
 metadados, com `<audio controls preload="none">`: nada baixa antes do
 play. A duração aparece ao lado do player e no JSON-LD da notícia
-(`AudioObject`). O cartão traz também um seletor de velocidade
-(0,75x, 1x, 1,25x, 1,5x e 2x, padrão 1x) que o `docs/ouvir.js` liga ao
-`playbackRate` do áudio; em tela estreita ele quebra para a linha de
-baixo do cartão, sem estourar a largura.
+(`AudioObject`). O cartão traz também as pílulas de velocidade
+(0,75x, 1x, 1,25x, 1,5x e 2x, padrão 1x), no padrão dos chips das
+ferramentas do site (vidro, raio total, ativa cheia no dourado), que o
+`docs/ouvir.js` liga ao `playbackRate` do áudio. A taxa escolhida é
+reaplicada a cada começo de reprodução (eventos `play`, `playing` e
+`loadedmetadata`) e vira o `defaultPlaybackRate` do elemento: sem
+isso o Safari do iPhone, que cria o motor de mídia na hora do play e
+começa em 1x, descarta a velocidade escolhida antes do play. Foi o
+defeito da primeira versão do controle, um `<select>` nativo que só
+aplicava a taxa no `change` e ainda destoava do cartão. Em tela
+estreita as pílulas quebram para a linha de baixo do cartão, sem
+estourar a largura. A bancada `tests/ouvir_harness.js`, chamada por
+`tests/test_noticias.py`, trava esse comportamento.
 
 ### Contador de reproduções
 
