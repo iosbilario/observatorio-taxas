@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+
+<!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
+     produto desta página, como no embed.html do gráfico. O CSP abaixo só
+     tranca o resto (self + inline próprio, que o csp_hashes.py troca por
+     hashes no pipeline). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-pHUFp63lhRj9QuBzkR748/PntSEFHHqx4tDWYIEHXbk=' 'sha256-Vx6h2Q+j7nUa0VZnrFgAvU9xs1RIQrp8eoRLOZTSH7o='; connect-src 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Calculadora de correção monetária — Observatório de Taxas</title>
+<style>
+  :root {
+    --bg: #0E1210; --tx: #E9E6DC; --mut: rgba(233,230,220,.55);
+    --campo: #131416; --linha: #62636A;
+    --foco: #D9B54A; --destaque: #D9B54A;
+    --plaq-bg: rgba(233,230,220,.08);
+  }
+  body.claro {
+    --bg: #FFFFFF; --tx: #1A1A1A; --mut: rgba(26,26,26,.66); /* 5,6:1 (WCAG AA) */
+    --campo: #FFFFFF; --linha: #8E8E94;
+    --foco: #8A6D1F; --destaque: #8A6D1F;
+    --plaq-bg: rgba(26,26,26,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--tx);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 12px 14px 10px; -webkit-font-smoothing: antialiased; line-height: 1.45;
+  }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+  .titulo { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; line-height: 1.3; }
+  label {
+    display: block; margin: 10px 0 4px; font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--mut);
+  }
+  input, select {
+    background: var(--campo); border: 1px solid var(--linha); border-radius: 8px;
+    color: var(--tx); padding: .55rem .6rem; font: inherit; font-size: 15px; width: 100%;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+  button {
+    background: #D9B54A; color: #0E1210; border: 0; border-radius: 8px;
+    padding: .7rem 1rem; font: inherit; font-size: 15px; font-weight: 700;
+    cursor: pointer; margin-top: 14px; width: 100%; transition: filter .15s;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .res { margin: 12px 0 0; font-size: 15px; min-height: 1.45em; }
+  .res b { color: var(--destaque); font-size: 19px; }
+  .res .mut { color: var(--mut); font-size: 12.5px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+  .fonte { font-size: 10px; color: var(--mut); }
+  /* A plaquinha: assinatura do produto, sempre visível (como no embed do gráfico). */
+  .plaq {
+    font-size: 10px; font-weight: 600; letter-spacing: .02em; text-decoration: none; color: var(--tx);
+    background: var(--plaq-bg); border: 1px solid var(--linha); border-radius: 999px; padding: 3px 9px;
+    white-space: nowrap; opacity: .9;
+  }
+  .plaq:hover { opacity: 1; }
+  .plaq b { font-weight: 700; }
+  .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
+  .nojs a { color: inherit; }
+</style>
+</head>
+<body>
+  <p class="titulo">Calculadora de correção monetária</p>
+  <form id="calc-form">
+    <label for="indice">Índice</label>
+    <select id="indice"><option value="ipca">IPCA</option><option value="igpm" selected>IGP-M</option><option value="inpc">INPC</option><option value="igpdi">IGP-DI</option></select>
+    <label for="valor">Valor a corrigir (R$)</label>
+    <input id="valor" type="text" inputmode="decimal" placeholder="1.000,00" />
+    <div class="grid">
+      <div><label for="de">Do mês</label><select id="de"></select></div>
+      <div><label for="ate">Até o mês</label><select id="ate"></select></div>
+    </div>
+    <button type="submit">Corrigir valor</button>
+  </form>
+  <p class="res" id="res" aria-live="polite"></p>
+  <div class="foot">
+    <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
+    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
+  </div>
+
+  <noscript>
+    <div class="nojs">
+      Calculadora de correção monetária do Observatório de Taxas.<br />
+      Ative o JavaScript ou use em
+      <a href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">observatoriodetaxas.tec.br/correcao</a>.
+    </div>
+  </noscript>
+
+<script>
+"use strict";
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var FONTES = {"ipca": "IBGE", "igpm": "FGV IBRE", "inpc": "IBGE", "igpdi": "FGV IBRE"};
+  if (qs.get("tema") === "claro") document.body.classList.add("claro");
+  function fonte(key) {
+    var el = document.getElementById("fonte");
+    if (el && FONTES[key]) el.textContent = "Fonte: " + FONTES[key] + ", via SGS/Banco Central do Brasil";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("indice");
+    if (!sel) return;
+    var quer = qs.get("indice");
+    if (quer && FONTES[quer]) sel.value = quer;
+    fonte(sel.value);
+    sel.addEventListener("change", function () { fonte(sel.value); });
+  });
+})();
+</script>
+
+
+<script src="demonstrativo.js"></script>
+<script>
+const SERIES = {"ipca": {"nome": "IPCA", "pts": [{"label": "Janeiro de 2015", "v": 1.24}, {"label": "Fevereiro de 2015", "v": 1.22}, {"label": "Março de 2015", "v": 1.32}, {"label": "Abril de 2015", "v": 0.71}, {"label": "Maio de 2015", "v": 0.74}, {"label": "Junho de 2015", "v": 0.79}, {"label": "Julho de 2015", "v": 0.62}, {"label": "Agosto de 2015", "v": 0.22}, {"label": "Setembro de 2015", "v": 0.54}, {"label": "Outubro de 2015", "v": 0.82}, {"label": "Novembro de 2015", "v": 1.01}, {"label": "Dezembro de 2015", "v": 0.96}, {"label": "Janeiro de 2016", "v": 1.27}, {"label": "Fevereiro de 2016", "v": 0.9}, {"label": "Março de 2016", "v": 0.43}, {"label": "Abril de 2016", "v": 0.61}, {"label": "Maio de 2016", "v": 0.78}, {"label": "Junho de 2016", "v": 0.35}, {"label": "Julho de 2016", "v": 0.52}, {"label": "Agosto de 2016", "v": 0.44}, {"label": "Setembro de 2016", "v": 0.08}, {"label": "Outubro de 2016", "v": 0.26}, {"label": "Novembro de 2016", "v": 0.18}, {"label": "Dezembro de 2016", "v": 0.3}, {"label": "Janeiro de 2017", "v": 0.38}, {"label": "Fevereiro de 2017", "v": 0.33}, {"label": "Março de 2017", "v": 0.25}, {"label": "Abril de 2017", "v": 0.14}, {"label": "Maio de 2017", "v": 0.31}, {"label": "Junho de 2017", "v": -0.23}, {"label": "Julho de 2017", "v": 0.24}, {"label": "Agosto de 2017", "v": 0.19}, {"label": "Setembro de 2017", "v": 0.16}, {"label": "Outubro de 2017", "v": 0.42}, {"label": "Novembro de 2017", "v": 0.28}, {"label": "Dezembro de 2017", "v": 0.44}, {"label": "Janeiro de 2018", "v": 0.29}, {"label": "Fevereiro de 2018", "v": 0.32}, {"label": "Março de 2018", "v": 0.09}, {"label": "Abril de 2018", "v": 0.22}, {"label": "Maio de 2018", "v": 0.4}, {"label": "Junho de 2018", "v": 1.26}, {"label": "Julho de 2018", "v": 0.33}, {"label": "Agosto de 2018", "v": -0.09}, {"label": "Setembro de 2018", "v": 0.48}, {"label": "Outubro de 2018", "v": 0.45}, {"label": "Novembro de 2018", "v": -0.21}, {"label": "Dezembro de 2018", "v": 0.15}, {"label": "Janeiro de 2019", "v": 0.32}, {"label": "Fevereiro de 2019", "v": 0.43}, {"label": "Março de 2019", "v": 0.75}, {"label": "Abril de 2019", "v": 0.57}, {"label": "Maio de 2019", "v": 0.13}, {"label": "Junho de 2019", "v": 0.01}, {"label": "Julho de 2019", "v": 0.19}, {"label": "Agosto de 2019", "v": 0.11}, {"label": "Setembro de 2019", "v": -0.04}, {"label": "Outubro de 2019", "v": 0.1}, {"label": "Novembro de 2019", "v": 0.51}, {"label": "Dezembro de 2019", "v": 1.15}, {"label": "Janeiro de 2020", "v": 0.21}, {"label": "Fevereiro de 2020", "v": 0.25}, {"label": "Março de 2020", "v": 0.07}, {"label": "Abril de 2020", "v": -0.31}, {"label": "Maio de 2020", "v": -0.38}, {"label": "Junho de 2020", "v": 0.26}, {"label": "Julho de 2020", "v": 0.36}, {"label": "Agosto de 2020", "v": 0.24}, {"label": "Setembro de 2020", "v": 0.64}, {"label": "Outubro de 2020", "v": 0.86}, {"label": "Novembro de 2020", "v": 0.89}, {"label": "Dezembro de 2020", "v": 1.35}, {"label": "Janeiro de 2021", "v": 0.25}, {"label": "Fevereiro de 2021", "v": 0.86}, {"label": "Março de 2021", "v": 0.93}, {"label": "Abril de 2021", "v": 0.31}, {"label": "Maio de 2021", "v": 0.83}, {"label": "Junho de 2021", "v": 0.53}, {"label": "Julho de 2021", "v": 0.96}, {"label": "Agosto de 2021", "v": 0.87}, {"label": "Setembro de 2021", "v": 1.16}, {"label": "Outubro de 2021", "v": 1.25}, {"label": "Novembro de 2021", "v": 0.95}, {"label": "Dezembro de 2021", "v": 0.73}, {"label": "Janeiro de 2022", "v": 0.54}, {"label": "Fevereiro de 2022", "v": 1.01}, {"label": "Março de 2022", "v": 1.62}, {"label": "Abril de 2022", "v": 1.06}, {"label": "Maio de 2022", "v": 0.47}, {"label": "Junho de 2022", "v": 0.67}, {"label": "Julho de 2022", "v": -0.68}, {"label": "Agosto de 2022", "v": -0.36}, {"label": "Setembro de 2022", "v": -0.29}, {"label": "Outubro de 2022", "v": 0.59}, {"label": "Novembro de 2022", "v": 0.41}, {"label": "Dezembro de 2022", "v": 0.62}, {"label": "Janeiro de 2023", "v": 0.53}, {"label": "Fevereiro de 2023", "v": 0.84}, {"label": "Março de 2023", "v": 0.71}, {"label": "Abril de 2023", "v": 0.61}, {"label": "Maio de 2023", "v": 0.23}, {"label": "Junho de 2023", "v": -0.08}, {"label": "Julho de 2023", "v": 0.12}, {"label": "Agosto de 2023", "v": 0.23}, {"label": "Setembro de 2023", "v": 0.26}, {"label": "Outubro de 2023", "v": 0.24}, {"label": "Novembro de 2023", "v": 0.28}, {"label": "Dezembro de 2023", "v": 0.56}, {"label": "Janeiro de 2024", "v": 0.42}, {"label": "Fevereiro de 2024", "v": 0.83}, {"label": "Março de 2024", "v": 0.16}, {"label": "Abril de 2024", "v": 0.38}, {"label": "Maio de 2024", "v": 0.46}, {"label": "Junho de 2024", "v": 0.21}, {"label": "Julho de 2024", "v": 0.38}, {"label": "Agosto de 2024", "v": -0.02}, {"label": "Setembro de 2024", "v": 0.44}, {"label": "Outubro de 2024", "v": 0.56}, {"label": "Novembro de 2024", "v": 0.39}, {"label": "Dezembro de 2024", "v": 0.52}, {"label": "Janeiro de 2025", "v": 0.16}, {"label": "Fevereiro de 2025", "v": 1.31}, {"label": "Março de 2025", "v": 0.56}, {"label": "Abril de 2025", "v": 0.43}, {"label": "Maio de 2025", "v": 0.26}, {"label": "Junho de 2025", "v": 0.24}, {"label": "Julho de 2025", "v": 0.26}, {"label": "Agosto de 2025", "v": -0.11}, {"label": "Setembro de 2025", "v": 0.48}, {"label": "Outubro de 2025", "v": 0.09}, {"label": "Novembro de 2025", "v": 0.18}, {"label": "Dezembro de 2025", "v": 0.33}, {"label": "Janeiro de 2026", "v": 0.33}, {"label": "Fevereiro de 2026", "v": 0.7}, {"label": "Março de 2026", "v": 0.88}, {"label": "Abril de 2026", "v": 0.67}, {"label": "Maio de 2026", "v": 0.58}, {"label": "Junho de 2026", "v": 0.16}, {"label": "Julho de 2026", "v": 0.07}, {"label": "Agosto de 2026", "v": -0.32}, {"label": "Setembro de 2026", "v": 0.82}, {"label": "Outubro de 2026", "v": 0.14}, {"label": "Novembro de 2026", "v": 0.36}]}, "igpm": {"nome": "IGP-M", "pts": [{"label": "Janeiro de 2015", "v": 0.76}, {"label": "Fevereiro de 2015", "v": 0.27}, {"label": "Março de 2015", "v": 0.98}, {"label": "Abril de 2015", "v": 1.17}, {"label": "Maio de 2015", "v": 0.41}, {"label": "Junho de 2015", "v": 0.67}, {"label": "Julho de 2015", "v": 0.69}, {"label": "Agosto de 2015", "v": 0.28}, {"label": "Setembro de 2015", "v": 0.95}, {"label": "Outubro de 2015", "v": 1.89}, {"label": "Novembro de 2015", "v": 1.52}, {"label": "Dezembro de 2015", "v": 0.49}, {"label": "Janeiro de 2016", "v": 1.14}, {"label": "Fevereiro de 2016", "v": 1.29}, {"label": "Março de 2016", "v": 0.51}, {"label": "Abril de 2016", "v": 0.33}, {"label": "Maio de 2016", "v": 0.82}, {"label": "Junho de 2016", "v": 1.69}, {"label": "Julho de 2016", "v": 0.18}, {"label": "Agosto de 2016", "v": 0.15}, {"label": "Setembro de 2016", "v": 0.2}, {"label": "Outubro de 2016", "v": 0.16}, {"label": "Novembro de 2016", "v": -0.03}, {"label": "Dezembro de 2016", "v": 0.54}, {"label": "Janeiro de 2017", "v": 0.64}, {"label": "Fevereiro de 2017", "v": 0.08}, {"label": "Março de 2017", "v": 0.01}, {"label": "Abril de 2017", "v": -1.1}, {"label": "Maio de 2017", "v": -0.93}, {"label": "Junho de 2017", "v": -0.67}, {"label": "Julho de 2017", "v": -0.72}, {"label": "Agosto de 2017", "v": 0.1}, {"label": "Setembro de 2017", "v": 0.47}, {"label": "Outubro de 2017", "v": 0.2}, {"label": "Novembro de 2017", "v": 0.52}, {"label": "Dezembro de 2017", "v": 0.89}, {"label": "Janeiro de 2018", "v": 0.76}, {"label": "Fevereiro de 2018", "v": 0.07}, {"label": "Março de 2018", "v": 0.64}, {"label": "Abril de 2018", "v": 0.57}, {"label": "Maio de 2018", "v": 1.38}, {"label": "Junho de 2018", "v": 1.87}, {"label": "Julho de 2018", "v": 0.51}, {"label": "Agosto de 2018", "v": 0.7}, {"label": "Setembro de 2018", "v": 1.52}, {"label": "Outubro de 2018", "v": 0.89}, {"label": "Novembro de 2018", "v": -0.49}, {"label": "Dezembro de 2018", "v": -1.08}, {"label": "Janeiro de 2019", "v": 0.01}, {"label": "Fevereiro de 2019", "v": 0.88}, {"label": "Março de 2019", "v": 1.26}, {"label": "Abril de 2019", "v": 0.92}, {"label": "Maio de 2019", "v": 0.45}, {"label": "Junho de 2019", "v": 0.8}, {"label": "Julho de 2019", "v": 0.4}, {"label": "Agosto de 2019", "v": -0.67}, {"label": "Setembro de 2019", "v": -0.01}, {"label": "Outubro de 2019", "v": 0.68}, {"label": "Novembro de 2019", "v": 0.3}, {"label": "Dezembro de 2019", "v": 2.09}, {"label": "Janeiro de 2020", "v": 0.48}, {"label": "Fevereiro de 2020", "v": -0.04}, {"label": "Março de 2020", "v": 1.24}, {"label": "Abril de 2020", "v": 0.8}, {"label": "Maio de 2020", "v": 0.28}, {"label": "Junho de 2020", "v": 1.56}, {"label": "Julho de 2020", "v": 2.23}, {"label": "Agosto de 2020", "v": 2.74}, {"label": "Setembro de 2020", "v": 4.34}, {"label": "Outubro de 2020", "v": 3.23}, {"label": "Novembro de 2020", "v": 3.28}, {"label": "Dezembro de 2020", "v": 0.96}, {"label": "Janeiro de 2021", "v": 2.58}, {"label": "Fevereiro de 2021", "v": 2.53}, {"label": "Março de 2021", "v": 2.94}, {"label": "Abril de 2021", "v": 1.51}, {"label": "Maio de 2021", "v": 4.1}, {"label": "Junho de 2021", "v": 0.6}, {"label": "Julho de 2021", "v": 0.78}, {"label": "Agosto de 2021", "v": 0.66}, {"label": "Setembro de 2021", "v": -0.64}, {"label": "Outubro de 2021", "v": 0.64}, {"label": "Novembro de 2021", "v": 0.02}, {"label": "Dezembro de 2021", "v": 0.87}, {"label": "Janeiro de 2022", "v": 1.82}, {"label": "Fevereiro de 2022", "v": 1.83}, {"label": "Março de 2022", "v": 1.74}, {"label": "Abril de 2022", "v": 1.41}, {"label": "Maio de 2022", "v": 0.52}, {"label": "Junho de 2022", "v": 0.59}, {"label": "Julho de 2022", "v": 0.21}, {"label": "Agosto de 2022", "v": -0.7}, {"label": "Setembro de 2022", "v": -0.95}, {"label": "Outubro de 2022", "v": -0.97}, {"label": "Novembro de 2022", "v": -0.56}, {"label": "Dezembro de 2022", "v": 0.45}, {"label": "Janeiro de 2023", "v": 0.21}, {"label": "Fevereiro de 2023", "v": -0.06}, {"label": "Março de 2023", "v": 0.05}, {"label": "Abril de 2023", "v": -0.95}, {"label": "Maio de 2023", "v": -1.84}, {"label": "Junho de 2023", "v": -1.93}, {"label": "Julho de 2023", "v": -0.72}, {"label": "Agosto de 2023", "v": -0.14}, {"label": "Setembro de 2023", "v": 0.37}, {"label": "Outubro de 2023", "v": 0.5}, {"label": "Novembro de 2023", "v": 0.59}, {"label": "Dezembro de 2023", "v": 0.74}, {"label": "Janeiro de 2024", "v": 0.07}, {"label": "Fevereiro de 2024", "v": -0.52}, {"label": "Março de 2024", "v": -0.47}, {"label": "Abril de 2024", "v": 0.31}, {"label": "Maio de 2024", "v": 0.89}, {"label": "Junho de 2024", "v": 0.81}, {"label": "Julho de 2024", "v": 0.61}, {"label": "Agosto de 2024", "v": 0.29}, {"label": "Setembro de 2024", "v": 0.62}, {"label": "Outubro de 2024", "v": 1.52}, {"label": "Novembro de 2024", "v": 1.3}, {"label": "Dezembro de 2024", "v": 0.94}, {"label": "Janeiro de 2025", "v": 0.27}, {"label": "Fevereiro de 2025", "v": 1.06}, {"label": "Março de 2025", "v": -0.34}, {"label": "Abril de 2025", "v": 0.24}, {"label": "Maio de 2025", "v": -0.49}, {"label": "Junho de 2025", "v": -1.67}, {"label": "Julho de 2025", "v": -0.77}, {"label": "Agosto de 2025", "v": 0.36}, {"label": "Setembro de 2025", "v": 0.42}, {"label": "Outubro de 2025", "v": -0.36}, {"label": "Novembro de 2025", "v": 0.27}, {"label": "Dezembro de 2025", "v": -0.01}, {"label": "Janeiro de 2026", "v": 0.41}, {"label": "Fevereiro de 2026", "v": -0.73}, {"label": "Março de 2026", "v": 0.52}, {"label": "Abril de 2026", "v": 2.73}, {"label": "Maio de 2026", "v": 0.84}, {"label": "Junho de 2026", "v": -0.5}, {"label": "Julho de 2026", "v": -1.16}, {"label": "Agosto de 2026", "v": -0.22}, {"label": "Setembro de 2026", "v": 1.57}, {"label": "Outubro de 2026", "v": 1.47}, {"label": "Novembro de 2026", "v": 1.24}]}, "inpc": {"nome": "INPC", "pts": [{"label": "Janeiro de 2015", "v": 1.48}, {"label": "Fevereiro de 2015", "v": 1.16}, {"label": "Março de 2015", "v": 1.51}, {"label": "Abril de 2015", "v": 0.71}, {"label": "Maio de 2015", "v": 0.99}, {"label": "Junho de 2015", "v": 0.77}, {"label": "Julho de 2015", "v": 0.58}, {"label": "Agosto de 2015", "v": 0.25}, {"label": "Setembro de 2015", "v": 0.51}, {"label": "Outubro de 2015", "v": 0.77}, {"label": "Novembro de 2015", "v": 1.11}, {"label": "Dezembro de 2015", "v": 0.9}, {"label": "Janeiro de 2016", "v": 1.51}, {"label": "Fevereiro de 2016", "v": 0.95}, {"label": "Março de 2016", "v": 0.44}, {"label": "Abril de 2016", "v": 0.64}, {"label": "Maio de 2016", "v": 0.98}, {"label": "Junho de 2016", "v": 0.47}, {"label": "Julho de 2016", "v": 0.64}, {"label": "Agosto de 2016", "v": 0.31}, {"label": "Setembro de 2016", "v": 0.08}, {"label": "Outubro de 2016", "v": 0.17}, {"label": "Novembro de 2016", "v": 0.07}, {"label": "Dezembro de 2016", "v": 0.14}, {"label": "Janeiro de 2017", "v": 0.42}, {"label": "Fevereiro de 2017", "v": 0.24}, {"label": "Março de 2017", "v": 0.32}, {"label": "Abril de 2017", "v": 0.08}, {"label": "Maio de 2017", "v": 0.36}, {"label": "Junho de 2017", "v": -0.3}, {"label": "Julho de 2017", "v": 0.17}, {"label": "Agosto de 2017", "v": -0.03}, {"label": "Setembro de 2017", "v": -0.02}, {"label": "Outubro de 2017", "v": 0.37}, {"label": "Novembro de 2017", "v": 0.18}, {"label": "Dezembro de 2017", "v": 0.26}, {"label": "Janeiro de 2018", "v": 0.23}, {"label": "Fevereiro de 2018", "v": 0.18}, {"label": "Março de 2018", "v": 0.07}, {"label": "Abril de 2018", "v": 0.21}, {"label": "Maio de 2018", "v": 0.43}, {"label": "Junho de 2018", "v": 1.43}, {"label": "Julho de 2018", "v": 0.25}, {"label": "Agosto de 2018", "v": 0.0}, {"label": "Setembro de 2018", "v": 0.3}, {"label": "Outubro de 2018", "v": 0.4}, {"label": "Novembro de 2018", "v": -0.25}, {"label": "Dezembro de 2018", "v": 0.14}, {"label": "Janeiro de 2019", "v": 0.36}, {"label": "Fevereiro de 2019", "v": 0.54}, {"label": "Março de 2019", "v": 0.77}, {"label": "Abril de 2019", "v": 0.6}, {"label": "Maio de 2019", "v": 0.15}, {"label": "Junho de 2019", "v": 0.01}, {"label": "Julho de 2019", "v": 0.1}, {"label": "Agosto de 2019", "v": 0.12}, {"label": "Setembro de 2019", "v": -0.05}, {"label": "Outubro de 2019", "v": 0.04}, {"label": "Novembro de 2019", "v": 0.54}, {"label": "Dezembro de 2019", "v": 1.22}, {"label": "Janeiro de 2020", "v": 0.19}, {"label": "Fevereiro de 2020", "v": 0.17}, {"label": "Março de 2020", "v": 0.18}, {"label": "Abril de 2020", "v": -0.23}, {"label": "Maio de 2020", "v": -0.25}, {"label": "Junho de 2020", "v": 0.3}, {"label": "Julho de 2020", "v": 0.44}, {"label": "Agosto de 2020", "v": 0.36}, {"label": "Setembro de 2020", "v": 0.87}, {"label": "Outubro de 2020", "v": 0.89}, {"label": "Novembro de 2020", "v": 0.95}, {"label": "Dezembro de 2020", "v": 1.46}, {"label": "Janeiro de 2021", "v": 0.27}, {"label": "Fevereiro de 2021", "v": 0.82}, {"label": "Março de 2021", "v": 0.86}, {"label": "Abril de 2021", "v": 0.38}, {"label": "Maio de 2021", "v": 0.96}, {"label": "Junho de 2021", "v": 0.6}, {"label": "Julho de 2021", "v": 1.02}, {"label": "Agosto de 2021", "v": 0.88}, {"label": "Setembro de 2021", "v": 1.2}, {"label": "Outubro de 2021", "v": 1.16}, {"label": "Novembro de 2021", "v": 0.84}, {"label": "Dezembro de 2021", "v": 0.73}, {"label": "Janeiro de 2022", "v": 0.67}, {"label": "Fevereiro de 2022", "v": 1.0}, {"label": "Março de 2022", "v": 1.71}, {"label": "Abril de 2022", "v": 1.04}, {"label": "Maio de 2022", "v": 0.45}, {"label": "Junho de 2022", "v": 0.62}, {"label": "Julho de 2022", "v": -0.6}, {"label": "Agosto de 2022", "v": -0.31}, {"label": "Setembro de 2022", "v": -0.32}, {"label": "Outubro de 2022", "v": 0.47}, {"label": "Novembro de 2022", "v": 0.38}, {"label": "Dezembro de 2022", "v": 0.69}, {"label": "Janeiro de 2023", "v": 0.46}, {"label": "Fevereiro de 2023", "v": 0.77}, {"label": "Março de 2023", "v": 0.64}, {"label": "Abril de 2023", "v": 0.53}, {"label": "Maio de 2023", "v": 0.36}, {"label": "Junho de 2023", "v": -0.1}, {"label": "Julho de 2023", "v": -0.09}, {"label": "Agosto de 2023", "v": 0.2}, {"label": "Setembro de 2023", "v": 0.11}, {"label": "Outubro de 2023", "v": 0.12}, {"label": "Novembro de 2023", "v": 0.1}, {"label": "Dezembro de 2023", "v": 0.55}, {"label": "Janeiro de 2024", "v": 0.57}, {"label": "Fevereiro de 2024", "v": 0.81}, {"label": "Março de 2024", "v": 0.19}, {"label": "Abril de 2024", "v": 0.37}, {"label": "Maio de 2024", "v": 0.46}, {"label": "Junho de 2024", "v": 0.25}, {"label": "Julho de 2024", "v": 0.26}, {"label": "Agosto de 2024", "v": -0.14}, {"label": "Setembro de 2024", "v": 0.48}, {"label": "Outubro de 2024", "v": 0.61}, {"label": "Novembro de 2024", "v": 0.33}, {"label": "Dezembro de 2024", "v": 0.48}, {"label": "Janeiro de 2025", "v": 0.0}, {"label": "Fevereiro de 2025", "v": 1.48}, {"label": "Março de 2025", "v": 0.51}, {"label": "Abril de 2025", "v": 0.48}, {"label": "Maio de 2025", "v": 0.35}, {"label": "Junho de 2025", "v": 0.23}, {"label": "Julho de 2025", "v": 0.21}, {"label": "Agosto de 2025", "v": -0.21}, {"label": "Setembro de 2025", "v": 0.52}, {"label": "Outubro de 2025", "v": 0.03}, {"label": "Novembro de 2025", "v": 0.03}, {"label": "Dezembro de 2025", "v": 0.21}, {"label": "Janeiro de 2026", "v": 0.39}, {"label": "Fevereiro de 2026", "v": 0.56}, {"label": "Março de 2026", "v": 0.91}, {"label": "Abril de 2026", "v": 0.81}, {"label": "Maio de 2026", "v": 0.65}, {"label": "Junho de 2026", "v": 0.14}, {"label": "Julho de 2026", "v": -0.01}, {"label": "Agosto de 2026", "v": -0.32}, {"label": "Setembro de 2026", "v": 0.82}, {"label": "Outubro de 2026", "v": 0.22}, {"label": "Novembro de 2026", "v": 0.41}]}, "igpdi": {"nome": "IGP-DI", "pts": [{"label": "Janeiro de 2015", "v": 0.67}, {"label": "Fevereiro de 2015", "v": 0.53}, {"label": "Março de 2015", "v": 1.21}, {"label": "Abril de 2015", "v": 0.92}, {"label": "Maio de 2015", "v": 0.4}, {"label": "Junho de 2015", "v": 0.68}, {"label": "Julho de 2015", "v": 0.58}, {"label": "Agosto de 2015", "v": 0.4}, {"label": "Setembro de 2015", "v": 1.42}, {"label": "Outubro de 2015", "v": 1.76}, {"label": "Novembro de 2015", "v": 1.19}, {"label": "Dezembro de 2015", "v": 0.44}, {"label": "Janeiro de 2016", "v": 1.53}, {"label": "Fevereiro de 2016", "v": 0.79}, {"label": "Março de 2016", "v": 0.43}, {"label": "Abril de 2016", "v": 0.36}, {"label": "Maio de 2016", "v": 1.13}, {"label": "Junho de 2016", "v": 1.63}, {"label": "Julho de 2016", "v": -0.39}, {"label": "Agosto de 2016", "v": 0.43}, {"label": "Setembro de 2016", "v": 0.03}, {"label": "Outubro de 2016", "v": 0.13}, {"label": "Novembro de 2016", "v": 0.05}, {"label": "Dezembro de 2016", "v": 0.83}, {"label": "Janeiro de 2017", "v": 0.43}, {"label": "Fevereiro de 2017", "v": 0.06}, {"label": "Março de 2017", "v": -0.38}, {"label": "Abril de 2017", "v": -1.24}, {"label": "Maio de 2017", "v": -0.51}, {"label": "Junho de 2017", "v": -0.96}, {"label": "Julho de 2017", "v": -0.3}, {"label": "Agosto de 2017", "v": 0.24}, {"label": "Setembro de 2017", "v": 0.62}, {"label": "Outubro de 2017", "v": 0.1}, {"label": "Novembro de 2017", "v": 0.8}, {"label": "Dezembro de 2017", "v": 0.74}, {"label": "Janeiro de 2018", "v": 0.58}, {"label": "Fevereiro de 2018", "v": 0.15}, {"label": "Março de 2018", "v": 0.56}, {"label": "Abril de 2018", "v": 0.93}, {"label": "Maio de 2018", "v": 1.64}, {"label": "Junho de 2018", "v": 1.48}, {"label": "Julho de 2018", "v": 0.44}, {"label": "Agosto de 2018", "v": 0.68}, {"label": "Setembro de 2018", "v": 1.79}, {"label": "Outubro de 2018", "v": 0.26}, {"label": "Novembro de 2018", "v": -1.14}, {"label": "Dezembro de 2018", "v": -0.45}, {"label": "Janeiro de 2019", "v": 0.07}, {"label": "Fevereiro de 2019", "v": 1.25}, {"label": "Março de 2019", "v": 1.07}, {"label": "Abril de 2019", "v": 0.9}, {"label": "Maio de 2019", "v": 0.4}, {"label": "Junho de 2019", "v": 0.63}, {"label": "Julho de 2019", "v": -0.01}, {"label": "Agosto de 2019", "v": -0.51}, {"label": "Setembro de 2019", "v": 0.5}, {"label": "Outubro de 2019", "v": 0.55}, {"label": "Novembro de 2019", "v": 0.85}, {"label": "Dezembro de 2019", "v": 1.74}, {"label": "Janeiro de 2020", "v": 0.09}, {"label": "Fevereiro de 2020", "v": 0.01}, {"label": "Março de 2020", "v": 1.64}, {"label": "Abril de 2020", "v": 0.05}, {"label": "Maio de 2020", "v": 1.07}, {"label": "Junho de 2020", "v": 1.6}, {"label": "Julho de 2020", "v": 2.34}, {"label": "Agosto de 2020", "v": 3.87}, {"label": "Setembro de 2020", "v": 3.3}, {"label": "Outubro de 2020", "v": 3.68}, {"label": "Novembro de 2020", "v": 2.64}, {"label": "Dezembro de 2020", "v": 0.76}, {"label": "Janeiro de 2021", "v": 2.91}, {"label": "Fevereiro de 2021", "v": 2.71}, {"label": "Março de 2021", "v": 2.17}, {"label": "Abril de 2021", "v": 2.22}, {"label": "Maio de 2021", "v": 3.4}, {"label": "Junho de 2021", "v": 0.11}, {"label": "Julho de 2021", "v": 1.45}, {"label": "Agosto de 2021", "v": -0.14}, {"label": "Setembro de 2021", "v": -0.55}, {"label": "Outubro de 2021", "v": 1.6}, {"label": "Novembro de 2021", "v": -0.58}, {"label": "Dezembro de 2021", "v": 1.25}, {"label": "Janeiro de 2022", "v": 2.01}, {"label": "Fevereiro de 2022", "v": 1.5}, {"label": "Março de 2022", "v": 2.37}, {"label": "Abril de 2022", "v": 0.41}, {"label": "Maio de 2022", "v": 0.69}, {"label": "Junho de 2022", "v": 0.62}, {"label": "Julho de 2022", "v": -0.38}, {"label": "Agosto de 2022", "v": -0.55}, {"label": "Setembro de 2022", "v": -1.22}, {"label": "Outubro de 2022", "v": -0.62}, {"label": "Novembro de 2022", "v": -0.18}, {"label": "Dezembro de 2022", "v": 0.31}, {"label": "Janeiro de 2023", "v": 0.06}, {"label": "Fevereiro de 2023", "v": 0.04}, {"label": "Março de 2023", "v": -0.34}, {"label": "Abril de 2023", "v": -1.01}, {"label": "Maio de 2023", "v": -2.33}, {"label": "Junho de 2023", "v": -1.45}, {"label": "Julho de 2023", "v": -0.4}, {"label": "Agosto de 2023", "v": 0.05}, {"label": "Setembro de 2023", "v": 0.45}, {"label": "Outubro de 2023", "v": 0.51}, {"label": "Novembro de 2023", "v": 0.5}, {"label": "Dezembro de 2023", "v": 0.64}, {"label": "Janeiro de 2024", "v": -0.27}, {"label": "Fevereiro de 2024", "v": -0.41}, {"label": "Março de 2024", "v": -0.3}, {"label": "Abril de 2024", "v": 0.72}, {"label": "Maio de 2024", "v": 0.87}, {"label": "Junho de 2024", "v": 0.5}, {"label": "Julho de 2024", "v": 0.83}, {"label": "Agosto de 2024", "v": 0.12}, {"label": "Setembro de 2024", "v": 1.03}, {"label": "Outubro de 2024", "v": 1.54}, {"label": "Novembro de 2024", "v": 1.18}, {"label": "Dezembro de 2024", "v": 0.87}, {"label": "Janeiro de 2025", "v": 0.11}, {"label": "Fevereiro de 2025", "v": 1.0}, {"label": "Março de 2025", "v": -0.5}, {"label": "Abril de 2025", "v": 0.3}, {"label": "Maio de 2025", "v": -0.85}, {"label": "Junho de 2025", "v": -1.8}, {"label": "Julho de 2025", "v": -0.07}, {"label": "Agosto de 2025", "v": 0.2}, {"label": "Setembro de 2025", "v": 0.36}, {"label": "Outubro de 2025", "v": -0.03}, {"label": "Novembro de 2025", "v": 0.01}, {"label": "Dezembro de 2025", "v": 0.1}, {"label": "Janeiro de 2026", "v": 0.2}, {"label": "Fevereiro de 2026", "v": -0.84}, {"label": "Março de 2026", "v": 1.14}, {"label": "Abril de 2026", "v": 2.41}, {"label": "Maio de 2026", "v": 0.87}, {"label": "Junho de 2026", "v": -0.79}, {"label": "Julho de 2026", "v": -0.86}, {"label": "Agosto de 2026", "v": 0.06}, {"label": "Setembro de 2026", "v": 1.5}, {"label": "Outubro de 2026", "v": 1.15}, {"label": "Novembro de 2026", "v": 1.7}]}};
+const DEFAULT_KEY = "igpm";
+function opt(sel,i,txt){var o=document.createElement('option');o.value=i;o.textContent=txt;sel.appendChild(o);}
+function fillMeses(){
+  var key = idxKey();
+  var pts = SERIES[key].pts;
+  var de = document.getElementById('de'), ate = document.getElementById('ate');
+  var deVal = de.value, ateVal = ate.value;
+  de.innerHTML=''; ate.innerHTML='';
+  for(var i=0;i<pts.length;i++){opt(de,i,pts[i].label);opt(ate,i,pts[i].label);}
+  // padrões: de = 12 meses antes do fim; ate = último mês disponível
+  var last = pts.length-1, start = Math.max(0,last-12);
+  de.value = (deVal!==''&&deVal<pts.length)?deVal:start;
+  ate.value = (ateVal!==''&&ateVal<pts.length)?ateVal:last;
+}
+function idxKey(){
+  var s=document.getElementById('indice');
+  return s?s.value:DEFAULT_KEY;
+}
+function calc(){
+  var key=idxKey(), pts=SERIES[key].pts;
+  var i0=parseInt(document.getElementById('de').value,10);
+  var i1=parseInt(document.getElementById('ate').value,10);
+  // Mesmo leitor estrito das páginas de reajuste (docs/demonstrativo.js):
+  // 1.000.000,00, 1000000 e 1000.50 são lidos certo; texto sobrando é recusado.
+  var v=ObsDemo.parseValor(document.getElementById('valor').value);
+  var res=document.getElementById('res');
+  if(v===null){res.textContent="Informe um valor entre R$ 0,01 e "+ObsDemo.brl(ObsDemo.VALOR_MAX)+", como 1.000,00 ou 1000.";return;}
+  if(i1<=i0){res.textContent="O m\u00eas final deve ser posterior ao inicial.";return;}
+  var fator=1.0;
+  for(var k=i0+1;k<=i1;k++){fator*=1+pts[k].v/100;}
+  // Mesma regra de docs/demonstrativo.js: fator com 10 casas e a conta feita
+  // com o fator exibido, em centavos inteiros, meio centavo para cima.
+  var fInt=BigInt(Math.round(fator*1e10)), esc=BigInt(1e10);
+  var novo=Number((BigInt(Math.round(v*100))*fInt+esc/BigInt(2))/esc)/100, ac=(fator-1)*100;
+  var f6=(Number(fInt)/1e10).toLocaleString("pt-BR",{minimumFractionDigits:10,maximumFractionDigits:10});
+  res.innerHTML="Valor corrigido: <b>R$ "+novo.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
+    +'<br><span class="mut">'+SERIES[key].nome+" acumulado no per\u00edodo: "+ac.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
+    +" \u00b7 fator "+f6+" \u00b7 de "+pts[i0].label+" a "+pts[i1].label+'</span>';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  fillMeses();
+  document.getElementById('calc-form').addEventListener('submit',function(ev){ev.preventDefault();calc();});
+  var is=document.getElementById('indice');
+  if(is){is.addEventListener('change',fillMeses);}
+});
+</script>
+
+</body>
+</html>

@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-IGNORADAS = {"embed.html", "admin/index.html"}
+IGNORADAS = {"embed.html", "embed-correcao.html", "admin/index.html"}
 
 
 class Icones(unittest.TestCase):

@@ -20,7 +20,7 @@ DOCS = ROOT / "docs"
 def paginas_com_tema():
     for p in sorted(DOCS.rglob("*.html")):
         rel = p.relative_to(DOCS).as_posix()
-        if rel in ("embed.html", "admin/index.html") or rel.startswith("radar/"):  # admin é só redirecionamento
+        if rel in ("embed.html", "embed-correcao.html", "admin/index.html") or rel.startswith("radar/"):  # admin é só redirecionamento
             continue
         yield rel, p.read_text(encoding="utf-8")
 

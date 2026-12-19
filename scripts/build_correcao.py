@@ -9,6 +9,10 @@ DUAS datas quaisquer (não apenas a janela fixa de 12 meses da reajuste), por
   - hub docs/correcao/index.html (escolhe índice + mês inicial + mês final);
   - uma página por índice (docs/correcao/<indice>/) com a calculadora já
     pré-filtrada, explicação de uso e FAQ (JSON-LD) para SEO;
+  - docs/embed-correcao.html: a versão incorporável da calculadora, página
+    enxuta (sem menu, sem rodapé e SEM a trava anti-frame das demais), para
+    parceiros embutirem por iframe, no padrão do docs/embed.html do gráfico
+    (parâmetros ?indice= e ?tema=, CSP própria, marca e fonte dos dados);
   - fator de correção, percentual acumulado e memória do período;
   - links cruzados com as páginas de reajuste;
   - perguntas e respostas visíveis (mesmo texto do FAQPage) e BreadcrumbList.
@@ -341,6 +345,173 @@ def calc_card(default_key: str, com_seletor: bool) -> str:
 </div>"""
 
 
+# ---------------------------------------------------------------------------
+# Embed da calculadora (docs/embed-correcao.html)
+#
+# As páginas de /correcao/ são páginas completas do site: têm menu, rodapé e
+# a trava anti-frame do head(). Um parceiro não consegue embuti-las — e a
+# 99Contratos pediu justamente a calculadora dentro da plataforma dela
+# (19/12/2026). Esta página é o produto de incorporação da calculadora, no
+# mesmo padrão do embed do gráfico (docs/embed.html): enxuta, sem chrome do
+# site, sem trava anti-frame, CSP própria sem frame-ancestors, fontes de
+# sistema (a tipografia da marca vive no site, não no iframe de terceiros).
+#
+# Parâmetros: ?indice=ipca|igpm|inpc|igpdi (padrão igpm, o caso dos
+# comunicados de reajuste de aluguel) e ?tema=claro|escuro (padrão escuro,
+# como no embed do gráfico). O cálculo é o MESMO da calculadora do site:
+# reaproveita calc_js()/CALC_JS com as quatro séries embutidas.
+# ---------------------------------------------------------------------------
+
+# Contraste conferido por teste (tests/test_embed_correcao.py), na régua da
+# auditoria de acessibilidade de 19/12/2026: texto >= 4,5:1 (WCAG 1.4.3) e
+# borda que identifica campo >= 3:1 contra fundo e campo (WCAG 1.4.11, o
+# mesmo G2 corrigido no site: #62636A no escuro e #8E8E94 no claro).
+EMBED_CSS = """
+  :root {
+    --bg: #0E1210; --tx: #E9E6DC; --mut: rgba(233,230,220,.55);
+    --campo: #131416; --linha: #62636A;
+    --foco: #D9B54A; --destaque: #D9B54A;
+    --plaq-bg: rgba(233,230,220,.08);
+  }
+  body.claro {
+    --bg: #FFFFFF; --tx: #1A1A1A; --mut: rgba(26,26,26,.66); /* 5,6:1 (WCAG AA) */
+    --campo: #FFFFFF; --linha: #8E8E94;
+    --foco: #8A6D1F; --destaque: #8A6D1F;
+    --plaq-bg: rgba(26,26,26,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--tx);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 12px 14px 10px; -webkit-font-smoothing: antialiased; line-height: 1.45;
+  }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+  .titulo { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; line-height: 1.3; }
+  label {
+    display: block; margin: 10px 0 4px; font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--mut);
+  }
+  input, select {
+    background: var(--campo); border: 1px solid var(--linha); border-radius: 8px;
+    color: var(--tx); padding: .55rem .6rem; font: inherit; font-size: 15px; width: 100%;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+  button {
+    background: #D9B54A; color: #0E1210; border: 0; border-radius: 8px;
+    padding: .7rem 1rem; font: inherit; font-size: 15px; font-weight: 700;
+    cursor: pointer; margin-top: 14px; width: 100%; transition: filter .15s;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .res { margin: 12px 0 0; font-size: 15px; min-height: 1.45em; }
+  .res b { color: var(--destaque); font-size: 19px; }
+  .res .mut { color: var(--mut); font-size: 12.5px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+  .fonte { font-size: 10px; color: var(--mut); }
+  /* A plaquinha: assinatura do produto, sempre visível (como no embed do gráfico). */
+  .plaq {
+    font-size: 10px; font-weight: 600; letter-spacing: .02em; text-decoration: none; color: var(--tx);
+    background: var(--plaq-bg); border: 1px solid var(--linha); border-radius: 999px; padding: 3px 9px;
+    white-space: nowrap; opacity: .9;
+  }
+  .plaq:hover { opacity: 1; }
+  .plaq b { font-weight: 700; }
+  .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
+  .nojs a { color: inherit; }
+"""
+
+# Parâmetros da URL (?tema= e ?indice=) e a linha de fonte por índice.
+# Registrado ANTES do script da calculadora para o DOMContentLoaded dele já
+# encontrar o índice escolhido selecionado (a ordem de registro decide a
+# ordem de execução dos ouvintes do mesmo evento).
+EMBED_JS_PARAM = """
+<script>
+"use strict";
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var FONTES = __FONTES_JSON__;
+  if (qs.get("tema") === "claro") document.body.classList.add("claro");
+  function fonte(key) {
+    var el = document.getElementById("fonte");
+    if (el && FONTES[key]) el.textContent = "Fonte: " + FONTES[key] + ", via SGS/Banco Central do Brasil";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("indice");
+    if (!sel) return;
+    var quer = qs.get("indice");
+    if (quer && FONTES[quer]) sel.value = quer;
+    fonte(sel.value);
+    sel.addEventListener("change", function () { fonte(sel.value); });
+  });
+})();
+</script>
+"""
+
+
+def build_embed(series_all: dict) -> str:
+    """docs/embed-correcao.html: a calculadora enxuta para iframe de parceiro."""
+    chaves = [k for k in INDICES if k in series_all]
+    fontes = {k: FONTES[INDICES[k]["codigo"]]["produtor"]["sigla"] for k in chaves}
+    opts = "".join(
+        f'<option value="{k}"{" selected" if k == "igpm" else ""}>{INDICES[k]["nome"]}</option>'
+        for k in chaves
+    )
+    js = calc_js(json.dumps(
+        {k: {"nome": series_all[k]["nome"], "pts": series_all[k]["pts"]} for k in chaves},
+        ensure_ascii=False), "igpm", "")
+    params = EMBED_JS_PARAM.replace("__FONTES_JSON__", json.dumps(fontes, ensure_ascii=False))
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+
+<!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
+     produto desta página, como no embed.html do gráfico. O CSP abaixo só
+     tranca o resto (self + inline próprio, que o csp_hashes.py troca por
+     hashes no pipeline). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Calculadora de correção monetária — Observatório de Taxas</title>
+<style>{EMBED_CSS}</style>
+</head>
+<body>
+  <p class="titulo">Calculadora de correção monetária</p>
+  <form id="calc-form">
+    <label for="indice">Índice</label>
+    <select id="indice">{opts}</select>
+    <label for="valor">Valor a corrigir (R$)</label>
+    <input id="valor" type="text" inputmode="decimal" placeholder="1.000,00" />
+    <div class="grid">
+      <div><label for="de">Do mês</label><select id="de"></select></div>
+      <div><label for="ate">Até o mês</label><select id="ate"></select></div>
+    </div>
+    <button type="submit">Corrigir valor</button>
+  </form>
+  <p class="res" id="res" aria-live="polite"></p>
+  <div class="foot">
+    <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
+    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
+  </div>
+
+  <noscript>
+    <div class="nojs">
+      Calculadora de correção monetária do Observatório de Taxas.<br />
+      Ative o JavaScript ou use em
+      <a href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">observatoriodetaxas.tec.br/correcao</a>.
+    </div>
+  </noscript>
+{params}
+{js}
+</body>
+</html>
+"""
+
+
 def build_index_page(key: str, info: dict, pts: list[dict]) -> tuple[str, str]:
     slug = key
     url = f"{BASE_URL}/correcao/{slug}/"
@@ -492,8 +663,9 @@ def main() -> None:
         paths.append(rel)
 
     (OUT_DIR / "index.html").write_text(build_hub(series_all), encoding="utf-8")
+    (DOCS_DIR / "embed-correcao.html").write_text(build_embed(series_all), encoding="utf-8")
     # O sitemap é escrito só por render_index.py (roda depois, no workflow).
-    print(f"Geradas {len(paths)} páginas de correção + hub.")
+    print(f"Geradas {len(paths)} páginas de correção + hub + embed.")
 
 
 if __name__ == "__main__":

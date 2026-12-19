@@ -43,7 +43,7 @@ class CspEstrita(unittest.TestCase):
         import sys
         sys.path.insert(0, str(ROOT / "scripts"))
         from csp_hashes import hashes_inline, reescreve_csp
-        for rel in ("index.html", "embed.html", "reajuste/igpm-julho-2026/index.html",
+        for rel in ("index.html", "embed.html", "embed-correcao.html", "reajuste/igpm-julho-2026/index.html",
                     "correcao/ipca/index.html", "var.html", "admin/index.html"):
             p = DOCS / rel
             if not p.is_file():

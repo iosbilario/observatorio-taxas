@@ -75,6 +75,8 @@ SCRIPT_NAV = "nav.js"   # menu compacto do header (botão Menu), mesma origem
 IGNORADAS = {
     "embed.html":
         "payload de iframe; o header vazaria para o site de terceiros",
+    "embed-correcao.html":
+        "payload de iframe; o header vazaria para o site de terceiros",
     "admin/index.html":
         "redirecionamento para a admin privada; sem nav nem rodapé",
 }
