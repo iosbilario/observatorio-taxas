@@ -1796,8 +1796,13 @@ def reacoes(artigo: dict) -> str:
     A contagem vive num Worker público separado (reacoes/) e a escolha
     do leitor fica só no navegador dele (docs/reacoes.js).
     """
+    # O data-nome guarda o nome da reação para o reacoes.js remontar o
+    # aria-label com a contagem quando ela aparece na tela (ver pintar()
+    # lá): o texto visível do botão é o emoji mais a contagem, e o nome
+    # acessível precisa conter esse texto (WCAG 2.5.3).
     botoes = "\n".join(
-        f'<button type="button" data-emoji="{emoji}" aria-pressed="false" '
+        f'<button type="button" data-emoji="{emoji}" data-nome="{nome}" '
+        f'aria-pressed="false" '
         f'aria-label="Reagir com {nome}">{emoji}'
         f'<span class="contagem"></span></button>'
         for emoji, nome in REACOES)

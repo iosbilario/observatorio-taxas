@@ -817,8 +817,12 @@ class Noticias(unittest.TestCase):
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
             self.assertEqual(html.count('class="reacoes"'), 1, artigo["slug"])
             self.assertIn(f'data-reacoes="{artigo["slug"]}"', html)
-            for emoji, _nome in build_noticias.REACOES:
+            for emoji, nome in build_noticias.REACOES:
                 self.assertIn(f'data-emoji="{emoji}"', html)
+                # O data-nome é a fonte do nome da reação para o
+                # reacoes.js remontar o aria-label com a contagem.
+                self.assertIn(f'data-nome="{nome}"', html)
+                self.assertIn(f'aria-label="Reagir com {nome}"', html)
             self.assertIn('<script src="../../reacoes.js" defer></script>', html)
             self.assertIn("https://reacoes.observatoriodetaxas.tec.br", html)
         self.assertIn("min-width:48px;min-height:48px",
@@ -826,6 +830,29 @@ class Noticias(unittest.TestCase):
         js = (DOCS / "reacoes.js").read_text(encoding="utf-8")
         self.assertIn("localStorage", js)
         self.assertNotIn("document.cookie", js)
+        # O nome acessível acompanha a contagem pintada na tela
+        # (WCAG 2.5.3; remedição do AccessMonitor de 19/12/2026).
+        self.assertIn('getAttribute("data-nome")', js)
+        self.assertIn('" reação"', js)
+        self.assertIn('" reações"', js)
+        self.assertIn('setAttribute("aria-label", nome)', js)
+
+    @unittest.skipUnless(shutil.which("node"),
+                         "node não disponível para a bancada das reações")
+    def test_reacoes_nome_acessivel_acompanha_a_contagem(self):
+        # Bancada executável (tests/reacoes_harness.js): monta a
+        # seção de reações, carrega o docs/reacoes.js de verdade com
+        # contagens de mentira e confere os nomes depois da pintura:
+        # "Reagir com surpresa, 1 reação" com a contagem na tela, o
+        # nome puro sem contagem, e a ida e volta de reagir e retirar.
+        # No script anterior à correção, o nome ficava sem o número e
+        # a bancada falhava nos cenários de nome.
+        bancada = ROOT / "tests" / "reacoes_harness.js"
+        resultado = subprocess.run(
+            ["node", str(bancada), str(DOCS / "reacoes.js")],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(resultado.returncode, 0,
+                         resultado.stdout + resultado.stderr)
 
     def test_hub_mostra_miniatura_so_de_quem_tem_foto(self):
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
