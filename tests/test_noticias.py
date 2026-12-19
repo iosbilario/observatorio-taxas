@@ -553,18 +553,46 @@ class Noticias(unittest.TestCase):
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.paf)
         self.assertIn(f'data-ouvir="{SLUG_PAF}"', self.paf)
         self.assertIn("11 min 37 s", self.paf)
+        # Foto redonda do autor à esquerda do título, asset local do
+        # repositório (a foto pública do GitHub dele), sem hotlink.
+        self.assertIn(
+            '<img class="ouvir-foto" src="../foto-autor.jpg" '
+            'alt="Foto de Leandro Borges Pereira" width="44" '
+            'height="44" loading="lazy">', self.paf)
+        foto = DOCS / "noticias" / "foto-autor.jpg"
+        self.assertTrue(foto.is_file())
+        with foto.open("rb") as fh:
+            self.assertEqual(fh.read(2), b"\xff\xd8")  # JPEG de verdade
+        self.assertLess(foto.stat().st_size, 30_000)
         self.assertIn("data-ouvir-taxa", self.paf)
         self.assertNotIn("<select", self.paf)
         self.assertNotIn("data-ouvir-velocidade", self.paf)
-        for valor, rotulo in (("0.75", "0,75x"), ("1", "1x"),
-                              ("1.25", "1,25x"), ("1.5", "1,5x"),
-                              ("2", "2x")):
+        # Pílula única com a taxa atual, no canto da linha do player.
+        self.assertIn(
+            '<button type="button" class="velocidade-botao" '
+            'data-ouvir-botao aria-haspopup="listbox" '
+            'aria-expanded="false" '
+            'aria-label="Velocidade da narração">1×</button>', self.paf)
+        self.assertIn(
+            '<div class="velocidade-menu" role="listbox" '
+            'aria-label="Velocidade da narração" hidden>', self.paf)
+        for valor, rotulo in (("0.5", "0,5×"), ("0.75", "0,75×"),
+                              ("1", "1×"), ("1.25", "1,25×"),
+                              ("1.5", "1,5×"), ("1.75", "1,75×"),
+                              ("2", "2×")):
             self.assertIn(f'data-ouvir-taxa="{valor}"', self.paf)
             self.assertIn(f'>{rotulo}</button>', self.paf)
         self.assertIn(
-            '<button type="button" data-ouvir-taxa="1" class="ativa" '
-            'aria-pressed="true">1x</button>', self.paf)
-        self.assertIn('<script src="../../ouvir.js?v=2" defer></script>',
+            '<button type="button" role="option" data-ouvir-taxa="1" '
+            'aria-selected="true">1×</button>', self.paf)
+        # Guarda contra o layout antigo (PR #188): a fileira de pílulas
+        # empilhadas em largura total não pode voltar ao cartão.
+        inicio = self.paf.index('class="ouvir"')
+        secao = self.paf[inicio:self.paf.index("</section>", inicio)]
+        self.assertNotIn('class="pilulas"', secao)
+        self.assertNotIn("velocidade-rotulo", secao)
+        self.assertNotIn("aria-pressed", secao)
+        self.assertIn('<script src="../../ouvir.js?v=3" defer></script>',
                       self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
@@ -588,11 +616,13 @@ class Noticias(unittest.TestCase):
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
             if artigo.get("audio"):
                 self.assertIn('class="ouvir"', html, artigo["slug"])
+                self.assertIn('class="ouvir-foto"', html, artigo["slug"])
                 self.assertIn("data-ouvir-taxa", html, artigo["slug"])
+                self.assertIn('class="velocidade-menu"', html, artigo["slug"])
                 self.assertNotIn("data-ouvir-velocidade", html,
                                  artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
-                self.assertIn('<script src="../../ouvir.js?v=2" defer></script>',
+                self.assertIn('<script src="../../ouvir.js?v=3" defer></script>',
                               html, artigo["slug"])
                 self.assertTrue(
                     (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
@@ -612,12 +642,26 @@ class Noticias(unittest.TestCase):
         self.assertIn("keepalive: true", js)
         self.assertIn(".catch(", js)
 
-    def test_ouvir_js_liga_pilulas_de_velocidade_ao_playback_rate(self):
+    def test_ouvir_js_liga_menu_de_velocidade_ao_playback_rate(self):
         js = (DOCS / "ouvir.js").read_text(encoding="utf-8")
-        self.assertIn("button[data-ouvir-taxa]", js)
+        self.assertIn('querySelector(".velocidade-botao")', js)
+        self.assertIn('querySelector(".velocidade-menu")', js)
+        self.assertIn('menu.querySelectorAll("button[data-ouvir-taxa]")', js)
         self.assertIn('addEventListener("click"', js)
         self.assertIn("audio.playbackRate = taxa", js)
         self.assertNotIn("data-ouvir-velocidade", js)
+        # Abrir e fechar o menu: a pílula alterna (aria-expanded), tocar
+        # fora do cartão fecha e Escape fecha.
+        self.assertIn("menu.hidden = false", js)
+        self.assertIn("menu.hidden = true", js)
+        self.assertIn('botao.setAttribute("aria-expanded", "true")', js)
+        self.assertIn('botao.setAttribute("aria-expanded", "false")', js)
+        self.assertIn('document.addEventListener("click"', js)
+        self.assertIn("cartao.contains(evento.target)", js)
+        self.assertIn('evento.key === "Escape"', js)
+        # Escolher troca a seleção, o rótulo da pílula e aplica a taxa.
+        self.assertIn('outra.setAttribute("aria-selected"', js)
+        self.assertIn("botao.textContent = opcao.textContent", js)
         # A taxa é reaplicada quando a reprodução começa: sem isso o
         # Safari do iPhone, que cria o motor de mídia na hora do play e
         # começa em 1x, descarta a velocidade escolhida antes do play.
@@ -625,14 +669,43 @@ class Noticias(unittest.TestCase):
         self.assertIn('addEventListener("loadedmetadata", aplicarTaxa)', js)
         self.assertIn("audio.defaultPlaybackRate = taxa", js)
 
+    def test_ouvir_velocidade_css_compacto_e_dourado(self):
+        css = build_noticias.NOTICIA_CSS
+        # A pílula declara width:auto e margin:0: sem isso a regra
+        # genérica de button da base das páginas (width:100% e
+        # margin-top:14px) vaza para o controle e empilha os botões em
+        # largura total, como no print reprovado depois do PR #188.
+        self.assertIn(
+            ".noticia .ouvir .velocidade-botao{width:auto;margin:0;", css)
+        self.assertIn(
+            ".noticia .ouvir .velocidade-menu{position:absolute;", css)
+        self.assertIn(
+            ".noticia .ouvir .velocidade-menu[hidden]{display:none}", css)
+        # Destaque em dourado próprio do componente: o --carimbo das
+        # páginas é reapontado pelo tema Vidro (docs/tema.css) para o
+        # azul de destaque, então var(--carimbo) pintaria de azul.
+        self.assertIn("--ouvir-ouro:#D9B54A", css)
+        self.assertIn(
+            'button[aria-selected="true"]{background:'
+            'color-mix(in srgb,var(--ouvir-ouro) 22%,transparent)', css)
+        # A fileira de pílulas antiga não pode voltar.
+        self.assertNotIn(".ouvir-velocidade .pilulas{", css)
+        self.assertNotIn(".velocidade-rotulo{", css)
+        # Foto do autor: caixa fixa e redonda, sem esticar.
+        self.assertIn(
+            ".noticia .ouvir .ouvir-foto{width:44px;height:44px;", css)
+        self.assertIn("border-radius:50%;object-fit:cover", css)
+
     @unittest.skipUnless(shutil.which("node"),
                          "node não disponível para a bancada do player")
     def test_ouvir_js_velocidade_sobrevive_ao_comeco_da_reproducao(self):
         # Bancada executável (tests/ouvir_harness.js): monta o cartão
-        # com as pílulas, carrega o docs/ouvir.js de verdade, toca nas
-        # pílulas de 1,5x e 2x e simula o começo da reprodução como no
-        # Safari do iPhone (o motor de mídia volta a 1x no play). A taxa
-        # escolhida tem que continuar valendo no elemento de áudio.
+        # com a pílula e o menu suspenso, carrega o docs/ouvir.js de
+        # verdade, abre o menu, escolhe 1,5× e 2×, confere abrir e
+        # fechar (pílula, toque fora e Escape) e simula o começo da
+        # reprodução como no Safari do iPhone (o motor de mídia volta
+        # a 1x no play). A taxa escolhida tem que continuar valendo no
+        # elemento de áudio.
         # No código do PR #187 (select que só aplicava no change) este
         # cenário falhava: a velocidade voltava a 1x no play.
         bancada = ROOT / "tests" / "ouvir_harness.js"

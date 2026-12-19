@@ -62,17 +62,27 @@ NOTICIA_CSS = """
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
 .noticia .ouvir{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;border:1px solid var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.9rem 0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .ouvir .ouvir-foto{width:44px;height:44px;max-height:44px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:1px solid var(--linha)}
 .noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
 .noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
 .noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
-.noticia .ouvir .ouvir-velocidade{display:inline-flex;align-items:center;gap:.35rem .5rem;color:var(--papel-70);font-size:.85rem}
-.noticia .ouvir .ouvir-velocidade .velocidade-rotulo{white-space:nowrap}
-.noticia .ouvir .ouvir-velocidade .pilulas{display:inline-flex;flex-wrap:wrap;gap:6px}
-.noticia .ouvir .ouvir-velocidade button{font:inherit;font-size:.8rem;line-height:1;color:var(--papel-70);min-height:36px;padding:.42rem .7rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);cursor:pointer}
-.noticia .ouvir .ouvir-velocidade button:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha));color:var(--papel)}
-.noticia .ouvir .ouvir-velocidade button.ativa,.noticia .ouvir .ouvir-velocidade button[aria-pressed="true"]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo);font-weight:600;box-shadow:none}
-.noticia .ouvir .ouvir-velocidade button:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
-@media (prefers-reduced-transparency:reduce){.noticia .ouvir .ouvir-velocidade button{background:var(--surface,#fff);box-shadow:none}.noticia .ouvir .ouvir-velocidade button.ativa,.noticia .ouvir .ouvir-velocidade button[aria-pressed="true"]{background:var(--carimbo)}}
+.noticia .ouvir{--ouvir-ouro:#D9B54A}
+html[data-theme="light"] .noticia .ouvir{--ouvir-ouro:#8a5a00}
+html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063}
+.noticia .ouvir .ouvir-velocidade{position:relative;margin-left:auto}
+.noticia .ouvir .velocidade-botao{width:auto;margin:0;font:inherit;font-size:.8rem;line-height:1;color:var(--papel-70);min-height:36px;padding:.42rem .65rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);cursor:pointer;white-space:nowrap}
+.noticia .ouvir .velocidade-botao::after{content:"▾";margin-left:.35rem;font-size:.62rem;color:var(--papel-45)}
+.noticia .ouvir .velocidade-botao:hover{border-color:color-mix(in srgb,var(--ouvir-ouro) 55%,var(--linha));color:var(--papel)}
+.noticia .ouvir .velocidade-botao.diferente{border-color:color-mix(in srgb,var(--ouvir-ouro) 60%,var(--linha));color:var(--papel);font-weight:600}
+.noticia .ouvir .velocidade-botao:focus-visible{outline:2px solid var(--ouvir-ouro);outline-offset:2px}
+.noticia .ouvir .velocidade-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:8.25rem;padding:.3rem;border:1px solid var(--linha);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 96%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 97%,transparent));box-shadow:0 14px 34px -12px rgb(0 0 0/.38),inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .ouvir .velocidade-menu[hidden]{display:none}
+.noticia .ouvir .velocidade-menu button{display:flex;align-items:center;width:100%;margin:0;min-height:34px;padding:.38rem .55rem;border:0;border-radius:8px;background:transparent;color:var(--papel-70);font:inherit;font-size:.85rem;line-height:1.15;cursor:pointer;text-align:left}
+.noticia .ouvir .velocidade-menu button:hover{background:color-mix(in srgb,var(--papel) 7%,transparent);color:var(--papel)}
+.noticia .ouvir .velocidade-menu button[aria-selected="true"]{background:color-mix(in srgb,var(--ouvir-ouro) 22%,transparent);color:var(--papel);font-weight:600}
+.noticia .ouvir .velocidade-menu button[aria-selected="true"]::after{content:"✓";margin-left:auto;padding-left:.6rem;color:var(--ouvir-ouro);font-weight:700}
+.noticia .ouvir .velocidade-menu button:focus-visible{outline:2px solid var(--ouvir-ouro);outline-offset:-2px}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir .velocidade-botao,.noticia .ouvir .velocidade-menu{background:var(--surface,#fff);box-shadow:none}}
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
@@ -1686,6 +1696,17 @@ def duracao_iso(segundos: int) -> str:
     return saida
 
 
+TAXAS_OUVIR = [
+    ("0.5", "0,5×"),
+    ("0.75", "0,75×"),
+    ("1", "1×"),
+    ("1.25", "1,25×"),
+    ("1.5", "1,5×"),
+    ("1.75", "1,75×"),
+    ("2", "2×"),
+]
+
+
 def ouvir(artigo: dict) -> str:
     """Player 'Ouvir esta notícia', só quando a notícia tem narração.
 
@@ -1694,29 +1715,43 @@ def ouvir(artigo: dict) -> str:
     contador de reproduções vive em docs/ouvir.js, que só entra na página
     de quem tem áudio, e conta o primeiro play de cada carregamento no
     mesmo Worker público das reações, sem bloquear a reprodução. O mesmo
-    script liga as pílulas de velocidade do cartão ao playbackRate do
-    áudio (0,75x a 2x, padrão 1x) e reaplica a taxa a cada começo de
-    reprodução, porque o Safari do iPhone descarta a taxa gravada antes
-    do play. As pílulas seguem o padrão dos chips das ferramentas do
-    site: vidro, raio total e a ativa cheia no dourado (--carimbo).
+    script cuida da velocidade: uma pílula única no canto direito da
+    linha do player mostra a taxa atual (padrão 1×) e abre um menu
+    suspenso compacto com as taxas de TAXAS_OUVIR. À esquerda do
+    título vai a foto redonda do autor (docs/noticias/foto-autor.jpg,
+    a foto pública do GitHub dele guardada no repositório, sem
+    hotlink), como no player do UOL. Escolher uma opção do menu
+    fecha o menu, troca o rótulo da pílula e aplica o playbackRate,
+    reaplicado a cada começo de reprodução, porque o Safari do iPhone
+    descarta a taxa gravada antes do play. Pílula e menu são de vidro,
+    nos tokens do cartão, e a opção atual ganha destaque em dourado
+    suave (--ouvir-ouro, token próprio do componente: o --carimbo das
+    páginas é reapontado pelo tema Vidro para o azul de destaque, então
+    var(--carimbo) pintaria o destaque de azul, como aconteceu com a
+    fileira de pílulas do PR #188). Os botões do controle declaram
+    width:auto e margin:0 porque a regra genérica de button da base das
+    páginas (width:100%, margin-top:14px) vazava para a fileira antiga
+    e empilhava as pílulas em largura total.
     """
     if not artigo.get("audio"):
         return ""
     duracao = duracao_texto(artigo.get("audio_segundos") or 0)
+    opcoes = "\n".join(
+        f'<button type="button" role="option" data-ouvir-taxa="{valor}" '
+        f'aria-selected="{"true" if valor == "1" else "false"}">{rotulo}</button>'
+        for valor, rotulo in TAXAS_OUVIR
+    )
     return f"""
 <section class="ouvir" aria-label="Ouvir esta notícia">
+<img class="ouvir-foto" src="../foto-autor.jpg" alt="Foto de Leandro Borges Pereira" width="44" height="44" loading="lazy">
 <span class="ouvir-rotulo">Ouvir esta notícia</span>
 <audio controls preload="none" src="{e(artigo['audio'])}" data-ouvir="{e(artigo['slug'])}"
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">{e(duracao)}</span>
 <div class="ouvir-velocidade">
-<span class="velocidade-rotulo">Velocidade</span>
-<div class="pilulas" role="group" aria-label="Velocidade da narração">
-<button type="button" data-ouvir-taxa="0.75" aria-pressed="false">0,75x</button>
-<button type="button" data-ouvir-taxa="1" class="ativa" aria-pressed="true">1x</button>
-<button type="button" data-ouvir-taxa="1.25" aria-pressed="false">1,25x</button>
-<button type="button" data-ouvir-taxa="1.5" aria-pressed="false">1,5x</button>
-<button type="button" data-ouvir-taxa="2" aria-pressed="false">2x</button>
+<button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração">1×</button>
+<div class="velocidade-menu" role="listbox" aria-label="Velocidade da narração" hidden>
+{opcoes}
 </div>
 </div>
 </section>
@@ -1809,7 +1844,7 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-{f'<script src="../../ouvir.js?v=2" defer></script>' if artigo.get("audio") else ""}
+{f'<script src="../../ouvir.js?v=3" defer></script>' if artigo.get("audio") else ""}
 </article>
 """ + RODAPE)
 

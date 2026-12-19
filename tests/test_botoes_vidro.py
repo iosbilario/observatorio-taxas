@@ -82,7 +82,12 @@ class BotoesVidro(unittest.TestCase):
         # nesta lista de exceções deliberadas.
         excecoes = {"nav-menu", "nav-tema", "nav-marca", "nav-github",
                     "carro-pontos", "slot", "slot${sub ? ", "opt",
-                    "blip", "active"}
+                    "blip", "active",
+                    # Pílula de velocidade do player "Ouvir esta
+                    # notícia": vidro próprio do cartão, no CSS do
+                    # gerador de notícias, fora da camada por ser um
+                    # controle único de componente.
+                    "velocidade-botao"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",
