@@ -151,9 +151,11 @@ svg.grafico{width:100%;height:auto;display:block}
 .noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
 .noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
 .noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
-.noticia .ouvir{--ouvir-ouro:#D9B54A}
-html[data-theme="light"] .noticia .ouvir{--ouvir-ouro:#8a5a00}
-html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063}
+.noticia .ouvir{--ouvir-ouro:#D9B54A;--ouvir-azul:#0058B8}
+html[data-theme="light"] .noticia .ouvir{--ouvir-ouro:#8a5a00;--ouvir-azul:#0058B8}
+html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8ff}
+.noticia .ouvir .ouvir-icone{width:19px;height:19px;flex:0 0 auto;fill:var(--ouvir-azul)}
+.noticia .ouvir .ouvir-oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0;white-space:nowrap}
 .noticia .ouvir .ouvir-velocidade{position:relative;margin-left:auto}
 .noticia .ouvir .velocidade-botao{width:auto;margin:0;font:inherit;font-size:.8rem;line-height:1;color:var(--papel-70);min-height:36px;padding:.42rem .65rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);cursor:pointer;white-space:nowrap}
 .noticia .ouvir .velocidade-botao::after{content:"▾";margin-left:.35rem;font-size:.62rem;color:var(--papel-45)}
@@ -250,6 +252,8 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063}
 <section class="ouvir" aria-label="Ouvir esta notícia">
 <img class="ouvir-foto" src="../foto-autor.jpg" alt="Foto de Leandro Borges Pereira" width="44" height="44" loading="lazy">
 <span class="ouvir-rotulo">Ouvir esta notícia</span>
+<svg class="ouvir-icone" width="19" height="19" viewBox="0 0 24 24" title="Recurso de acessibilidade" aria-hidden="true" focusable="false"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+<span class="ouvir-oculto">Recurso de acessibilidade, narração por voz sintetizada</span>
 <audio controls preload="none" src="audio.mp3" data-ouvir="escala-5x2-42-horas-valor-da-hora"
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">11 min 48 s</span>
