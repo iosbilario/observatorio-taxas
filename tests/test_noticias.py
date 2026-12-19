@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 from urllib.parse import parse_qs, unquote, urlparse
@@ -551,14 +553,19 @@ class Noticias(unittest.TestCase):
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.paf)
         self.assertIn(f'data-ouvir="{SLUG_PAF}"', self.paf)
         self.assertIn("11 min 37 s", self.paf)
-        self.assertIn("data-ouvir-velocidade", self.paf)
+        self.assertIn("data-ouvir-taxa", self.paf)
+        self.assertNotIn("<select", self.paf)
+        self.assertNotIn("data-ouvir-velocidade", self.paf)
         for valor, rotulo in (("0.75", "0,75x"), ("1", "1x"),
                               ("1.25", "1,25x"), ("1.5", "1,5x"),
                               ("2", "2x")):
-            self.assertIn(f'<option value="{valor}"', self.paf)
-            self.assertIn(f'>{rotulo}</option>', self.paf)
-        self.assertIn('<option value="1" selected>1x</option>', self.paf)
-        self.assertIn('<script src="../../ouvir.js" defer></script>', self.paf)
+            self.assertIn(f'data-ouvir-taxa="{valor}"', self.paf)
+            self.assertIn(f'>{rotulo}</button>', self.paf)
+        self.assertIn(
+            '<button type="button" data-ouvir-taxa="1" class="ativa" '
+            'aria-pressed="true">1x</button>', self.paf)
+        self.assertIn('<script src="../../ouvir.js?v=2" defer></script>',
+                      self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
         self.assertIn(
@@ -581,9 +588,11 @@ class Noticias(unittest.TestCase):
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
             if artigo.get("audio"):
                 self.assertIn('class="ouvir"', html, artigo["slug"])
-                self.assertIn("data-ouvir-velocidade", html, artigo["slug"])
+                self.assertIn("data-ouvir-taxa", html, artigo["slug"])
+                self.assertNotIn("data-ouvir-velocidade", html,
+                                 artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
-                self.assertIn('<script src="../../ouvir.js" defer></script>',
+                self.assertIn('<script src="../../ouvir.js?v=2" defer></script>',
                               html, artigo["slug"])
                 self.assertTrue(
                     (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
@@ -603,11 +612,35 @@ class Noticias(unittest.TestCase):
         self.assertIn("keepalive: true", js)
         self.assertIn(".catch(", js)
 
-    def test_ouvir_js_liga_seletor_de_velocidade_ao_playback_rate(self):
+    def test_ouvir_js_liga_pilulas_de_velocidade_ao_playback_rate(self):
         js = (DOCS / "ouvir.js").read_text(encoding="utf-8")
-        self.assertIn("select[data-ouvir-velocidade]", js)
-        self.assertIn('addEventListener("change"', js)
+        self.assertIn("button[data-ouvir-taxa]", js)
+        self.assertIn('addEventListener("click"', js)
         self.assertIn("audio.playbackRate = taxa", js)
+        self.assertNotIn("data-ouvir-velocidade", js)
+        # A taxa é reaplicada quando a reprodução começa: sem isso o
+        # Safari do iPhone, que cria o motor de mídia na hora do play e
+        # começa em 1x, descarta a velocidade escolhida antes do play.
+        self.assertIn('addEventListener("playing", aplicarTaxa)', js)
+        self.assertIn('addEventListener("loadedmetadata", aplicarTaxa)', js)
+        self.assertIn("audio.defaultPlaybackRate = taxa", js)
+
+    @unittest.skipUnless(shutil.which("node"),
+                         "node não disponível para a bancada do player")
+    def test_ouvir_js_velocidade_sobrevive_ao_comeco_da_reproducao(self):
+        # Bancada executável (tests/ouvir_harness.js): monta o cartão
+        # com as pílulas, carrega o docs/ouvir.js de verdade, toca nas
+        # pílulas de 1,5x e 2x e simula o começo da reprodução como no
+        # Safari do iPhone (o motor de mídia volta a 1x no play). A taxa
+        # escolhida tem que continuar valendo no elemento de áudio.
+        # No código do PR #187 (select que só aplicava no change) este
+        # cenário falhava: a velocidade voltava a 1x no play.
+        bancada = ROOT / "tests" / "ouvir_harness.js"
+        resultado = subprocess.run(
+            ["node", str(bancada), str(DOCS / "ouvir.js")],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(resultado.returncode, 0,
+                         resultado.stdout + resultado.stderr)
 
     def test_compartilhar_em_todas_as_noticias(self):
         for artigo in build_noticias.ARTIGOS:

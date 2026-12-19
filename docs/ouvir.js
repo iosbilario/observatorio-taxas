@@ -3,14 +3,30 @@
 // login e sem dado pessoal: o servidor guarda só o total por notícia, no
 // mesmo Worker público das reações. É fogo e esquece: se o serviço
 // estiver fora, a reprodução segue normal e nada na página depende dele.
-// O seletor de velocidade do cartão só muda o playbackRate do áudio.
+// A velocidade é um grupo de pílulas (0,75x a 2x, padrão 1x): tocar numa
+// pílula grava a taxa escolhida e aplica no áudio. A taxa é reaplicada
+// a cada começo de reprodução (play, playing e loadedmetadata) e vira
+// também o defaultPlaybackRate do elemento. Isso é necessário porque o
+// Safari do iPhone cria o motor de mídia na hora do play e começa em
+// 1x, descartando o playbackRate gravado com o áudio ainda não
+// carregado (preload="none"). Foi o que o Leandro viu em produção com o
+// controle antigo, um <select> que só aplicava a taxa no change: ele
+// trocava a velocidade e a narração seguia em 1x.
 (function () {
   "use strict";
   var API = "https://reacoes.observatoriodetaxas.tec.br/audio";
   document.querySelectorAll("audio[data-ouvir]").forEach(function (audio) {
     var slug = audio.getAttribute("data-ouvir");
     var contado = false;
+    var taxa = 1;
+    function aplicarTaxa() {
+      audio.defaultPlaybackRate = taxa;
+      if (audio.playbackRate !== taxa) {
+        audio.playbackRate = taxa;
+      }
+    }
     audio.addEventListener("play", function () {
+      aplicarTaxa();
       if (contado) return;
       contado = true;
       try {
@@ -22,17 +38,23 @@
         }).catch(function () { /* contador fora não atrapalha ouvir */ });
       } catch (e) { /* idem */ }
     });
+    audio.addEventListener("playing", aplicarTaxa);
+    audio.addEventListener("loadedmetadata", aplicarTaxa);
     var cartao = audio.closest(".ouvir");
-    var seletor = cartao
-      ? cartao.querySelector("select[data-ouvir-velocidade]")
-      : null;
-    if (seletor) {
-      seletor.addEventListener("change", function () {
-        var taxa = parseFloat(seletor.value);
-        if (isFinite(taxa) && taxa > 0) {
-          audio.playbackRate = taxa;
-        }
+    if (!cartao) return;
+    var botoes = cartao.querySelectorAll("button[data-ouvir-taxa]");
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        var nova = parseFloat(botao.getAttribute("data-ouvir-taxa"));
+        if (!isFinite(nova) || nova <= 0) return;
+        taxa = nova;
+        botoes.forEach(function (outro) {
+          var ativa = outro === botao;
+          outro.classList.toggle("ativa", ativa);
+          outro.setAttribute("aria-pressed", ativa ? "true" : "false");
+        });
+        aplicarTaxa();
       });
-    }
+    });
   });
 })();
