@@ -25,10 +25,24 @@ from servidor_mcp import servidor  # noqa: E402
 
 H = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
 
+META_MODERNA = {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                "io.modelcontextprotocol/clientInfo": {"name": "teste", "version": "1"},
+                "io.modelcontextprotocol/clientCapabilities": {}}
+
 
 def rpc(c, method, params=None, id_=1):
     r = c.post("/mcp", headers=H, json={"jsonrpc": "2.0", "id": id_, "method": method, "params": params or {}})
     return r
+
+
+def rpc_moderno(c, method, params=None, nome=None, id_=1):
+    """Requisição na revisão 2026-07-28 (envelope em _meta + cabeçalhos)."""
+    p = dict(params or {})
+    p["_meta"] = META_MODERNA
+    h = {**H, "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": method}
+    if nome is not None:
+        h["Mcp-Name"] = nome
+    return c.post("/mcp", headers=h, json={"jsonrpc": "2.0", "id": id_, "method": method, "params": p})
 
 
 class TestProtocolo(unittest.TestCase):
@@ -110,6 +124,76 @@ class TestProtocolo(unittest.TestCase):
         r = self.c.post("/mcp", headers=H, content=b'{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"x":"'
                         + b"a" * 70_000 + b'"}}')
         self.assertGreaterEqual(r.status_code, 400)
+
+
+class TestSkills(unittest.TestCase):
+    """Extensão Skills (SEP-2640) na revisão 2026-07-28, sem quebrar as antigas."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ctx = TestClient(servidor.criar_app())
+        cls.c = cls.ctx.__enter__()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.ctx.__exit__(None, None, None)
+
+    def test_discover_declara_extensao_skills(self):
+        from servidor_mcp import skill
+        res = rpc_moderno(self.c, "server/discover").json()["result"]
+        self.assertIn("2026-07-28", res["supportedVersions"])
+        caps = res["capabilities"]
+        self.assertIn("resources", caps)
+        self.assertEqual(caps["extensions"]["io.modelcontextprotocol/skills"], {})
+        self.assertEqual(res["resultType"], "complete")
+        self.assertEqual(skill.resultado_lista()["skills"][0]["uri"], skill.URI)
+
+    def test_skills_list_manifesto_confere_com_os_bytes(self):
+        import hashlib
+        from servidor_mcp import skill
+        res = rpc_moderno(self.c, "skills/list").json()["result"]
+        self.assertEqual(res["resultType"], "complete")
+        self.assertIn("ttlMs", res)
+        self.assertIn(res["cacheScope"], ("public", "private"))
+        self.assertEqual(len(res["skills"]), 1)
+        e = res["skills"][0]
+        self.assertEqual(e["uri"], "skill://consultar-observatorio/SKILL.md")
+        self.assertEqual(e["frontmatter"], skill.FRONTMATTER)
+        self.assertEqual(len(e["resources"]), 1)
+        r = e["resources"][0]
+        self.assertEqual(r["uri"], e["uri"])
+        self.assertEqual(r["size"], len(skill.TEXTO.encode("utf-8")))
+        self.assertEqual(r["digest"], "sha256:" + hashlib.sha256(skill.TEXTO.encode("utf-8")).hexdigest())
+
+    def test_skills_get_e_uri_desconhecida(self):
+        from servidor_mcp import skill
+        res = rpc_moderno(self.c, "skills/get", {"uri": skill.URI}).json()["result"]
+        self.assertEqual(res["skill"]["uri"], skill.URI)
+        self.assertEqual(res["skill"], skill.entrada())
+        erro = rpc_moderno(self.c, "skills/get", {"uri": "skill://nada/SKILL.md"}).json()["error"]
+        self.assertEqual(erro["code"], -32602)
+
+    def test_resources_read_devolve_o_skill_md(self):
+        from servidor_mcp import skill
+        res = rpc_moderno(self.c, "resources/read", {"uri": skill.URI}, nome=skill.URI).json()["result"]
+        item = res["contents"][0]
+        self.assertEqual(item["uri"], skill.URI)
+        self.assertEqual(item["mimeType"], "text/markdown")
+        self.assertEqual(item["text"], skill.TEXTO)
+        # E pela era antiga também: o resource existe fora da extensão.
+        res = rpc(self.c, "resources/read", {"uri": skill.URI}).json()["result"]
+        self.assertEqual(res["contents"][0]["text"], skill.TEXTO)
+        lista = rpc(self.c, "resources/list").json()["result"]["resources"]
+        self.assertIn(skill.URI, {r["uri"] for r in lista})
+
+    def test_era_moderna_mantem_as_4_ferramentas(self):
+        tools = rpc_moderno(self.c, "tools/list").json()["result"]["tools"]
+        self.assertEqual({t["name"] for t in tools},
+                         {"get_latest_indicator", "get_indicator_history", "calculate_adjustment", "compare_indicators"})
+        res = rpc_moderno(self.c, "tools/call", {"name": "get_latest_indicator", "arguments": {"indicador": "selic"}},
+                          nome="get_latest_indicator").json()["result"]
+        self.assertFalse(res["isError"])
+        self.assertEqual(json.loads(res["content"][0]["text"])["codigo_sgs"], 432)
 
 
 class TestLimiteDeTaxa(unittest.TestCase):

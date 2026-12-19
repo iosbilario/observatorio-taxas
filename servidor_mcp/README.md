@@ -28,6 +28,7 @@ SGS/BCB ──(robô de hora em hora, monitor.yml)──> data/*.json ──> Gi
 | Arquivo | Papel |
 | --- | --- |
 | `servidor.py` | MCP (SDK oficial `mcp` 2.3.0), rotas `/mcp` e `/health`, limite de taxa, limites de tamanho |
+| `skill.py` | A skill `consultar-observatorio`, gerada de `catalogo.py` e servida pela extensão Skills (SEP-2640) |
 | `ferramentas.py` | As 4 ferramentas como funções puras, validação e erros estruturados |
 | `catalogo.py` | Produtor, distribuidor, unidade, periodicidade, natureza e licença de cada série |
 | `dados.py` | Leitura dos JSON publicados com timeout, limite de bytes e cache |
@@ -56,6 +57,30 @@ Datas: `AAAA-MM-DD` ou `AAAA-MM`. Indicadores: código SGS ou apelido (`selic`,
 variações dos meses **posteriores** ao mês inicial até o mês final. Um
 reajuste de 12 meses até julho de 2026 é `data_inicial=2025-07`,
 `data_final=2026-07`. Só índices de variação mensal são aceitos.
+
+## Skill via MCP (extensão Skills, SEP-2640)
+
+O servidor também entrega uma skill, `consultar-observatorio`, o manual de
+uso das 4 ferramentas: fluxo padrão, mapa de séries, convenções de leitura
+(PTAX x dólar comercial, meta x Selic efetiva, sinal da NFSP), séries
+suspensas, regra do cálculo e citação obrigatória da fonte.
+
+- Declaração: `io.modelcontextprotocol/skills` e a capability `resources`
+  na resposta de `server/discover`, na revisão **2026-07-28** do protocolo.
+  O `initialize` das revisões antigas continua respondido, então clientes
+  sem a extensão (o conector do ChatGPT, por exemplo) usam as ferramentas
+  como antes.
+- Métodos: `skills/list` e `skills/get` (manifesto com digest SHA-256 e
+  tamanho) e `resources/read` para os bytes do `SKILL.md`.
+- O texto é **gerado de `catalogo.py`** a cada subida do servidor (mapa de
+  séries e lista de suspensas), e `tests/test_skill.py` falha se a skill
+  citar código ou apelido fora do catálogo.
+- Quem carrega: Claude Code (2.1.331+, ou 2.1.347+ para conector vindo do
+  claude.ai) e os chats do Claude com o conector. No diretório do Claude, a
+  Anthropic escaneia cada versão nova da skill antes de liberar, e a
+  exibição pode levar até um dia depois da mudança de revisão.
+- A skill é só texto de orientação: `allowed-tools`, `hooks` e afins são
+  ignorados nessa via. Ela não aprova ferramenta nem restringe nada.
 
 **Erros:** `isError: true` com JSON `{erro, mensagem, ...}`. Códigos:
 `indicador_desconhecido`, `indicador_suspenso`, `data_invalida`,
