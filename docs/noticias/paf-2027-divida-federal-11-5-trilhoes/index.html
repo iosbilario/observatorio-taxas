@@ -150,6 +150,11 @@ svg.grafico{width:100%;height:auto;display:block}
 .noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
 .noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
 .noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
+.noticia .ouvir .ouvir-velocidade{display:inline-flex;align-items:center;gap:.35rem;color:var(--papel-70);font-size:.85rem;white-space:nowrap}
+.noticia .ouvir .ouvir-velocidade select{font:inherit;font-size:.85rem;color:var(--papel);min-height:36px;padding:.25rem .45rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);cursor:pointer}
+.noticia .ouvir .ouvir-velocidade select:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .ouvir .ouvir-velocidade select:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir .ouvir-velocidade select{background:var(--surface,#fff);box-shadow:none}}
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
@@ -234,6 +239,15 @@ svg.grafico{width:100%;height:auto;display:block}
 <audio controls preload="none" src="audio.mp3" data-ouvir="paf-2027-divida-federal-11-5-trilhoes"
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">11 min 37 s</span>
+<label class="ouvir-velocidade">Velocidade
+<select data-ouvir-velocidade aria-label="Velocidade da narração">
+<option value="0.75">0,75x</option>
+<option value="1" selected>1x</option>
+<option value="1.25">1,25x</option>
+<option value="1.5">1,5x</option>
+<option value="2">2x</option>
+</select>
+</label>
 </section>
 
 <nav class="compartilhar" aria-label="Compartilhar esta notícia">

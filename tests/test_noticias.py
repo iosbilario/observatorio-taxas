@@ -551,6 +551,13 @@ class Noticias(unittest.TestCase):
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.paf)
         self.assertIn(f'data-ouvir="{SLUG_PAF}"', self.paf)
         self.assertIn("11 min 37 s", self.paf)
+        self.assertIn("data-ouvir-velocidade", self.paf)
+        for valor, rotulo in (("0.75", "0,75x"), ("1", "1x"),
+                              ("1.25", "1,25x"), ("1.5", "1,5x"),
+                              ("2", "2x")):
+            self.assertIn(f'<option value="{valor}"', self.paf)
+            self.assertIn(f'>{rotulo}</option>', self.paf)
+        self.assertIn('<option value="1" selected>1x</option>', self.paf)
         self.assertIn('<script src="../../ouvir.js" defer></script>', self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
@@ -574,6 +581,7 @@ class Noticias(unittest.TestCase):
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
             if artigo.get("audio"):
                 self.assertIn('class="ouvir"', html, artigo["slug"])
+                self.assertIn("data-ouvir-velocidade", html, artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
                 self.assertIn('<script src="../../ouvir.js" defer></script>',
                               html, artigo["slug"])
@@ -594,6 +602,12 @@ class Noticias(unittest.TestCase):
         self.assertIn('addEventListener("play"', js)
         self.assertIn("keepalive: true", js)
         self.assertIn(".catch(", js)
+
+    def test_ouvir_js_liga_seletor_de_velocidade_ao_playback_rate(self):
+        js = (DOCS / "ouvir.js").read_text(encoding="utf-8")
+        self.assertIn("select[data-ouvir-velocidade]", js)
+        self.assertIn('addEventListener("change"', js)
+        self.assertIn("audio.playbackRate = taxa", js)
 
     def test_compartilhar_em_todas_as_noticias(self):
         for artigo in build_noticias.ARTIGOS:

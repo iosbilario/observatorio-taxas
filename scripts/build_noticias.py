@@ -65,6 +65,11 @@ NOTICIA_CSS = """
 .noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
 .noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
 .noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
+.noticia .ouvir .ouvir-velocidade{display:inline-flex;align-items:center;gap:.35rem;color:var(--papel-70);font-size:.85rem;white-space:nowrap}
+.noticia .ouvir .ouvir-velocidade select{font:inherit;font-size:.85rem;color:var(--papel);min-height:36px;padding:.25rem .45rem;border-radius:9999px;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);cursor:pointer}
+.noticia .ouvir .ouvir-velocidade select:hover{border-color:color-mix(in srgb,var(--carimbo) 55%,var(--linha))}
+.noticia .ouvir .ouvir-velocidade select:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir .ouvir-velocidade select{background:var(--surface,#fff);box-shadow:none}}
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
@@ -135,6 +140,8 @@ ARTIGOS = [
         "imagem_alt": "Congresso Nacional em Brasília sob céu azul com nuvens",
         "imagem_largura": 1200,
         "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 913,
     },
     {
         "slug": "ipc-s-dezembro-2026-conta-de-luz",
@@ -152,6 +159,8 @@ ARTIGOS = [
         "imagem_alt": "Torres de transmissão de energia elétrica ao pôr do sol",
         "imagem_largura": 1200,
         "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 698,
     },
     {
         "slug": "escala-5x2-42-horas-valor-da-hora",
@@ -168,6 +177,8 @@ ARTIGOS = [
         "imagem_alt": "Pessoa segurando um relógio de parede grande na frente do rosto",
         "imagem_largura": 1200,
         "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 708,
     },
     {
         "slug": "ptax-dezembro-2026-dolar-do-contrato",
@@ -184,6 +195,8 @@ ARTIGOS = [
         "imagem_alt": "Nota de um dólar sobre cédulas de várias moedas",
         "imagem_largura": 1200,
         "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 426,
     },
     {
         "slug": "nova-cesta-ipca-2027-plano-de-saude-maior-peso",
@@ -195,6 +208,8 @@ ARTIGOS = [
                    "saúde passa a empurrar o IPCA bem mais que hoje."),
         "publicado": date(2026, 12, 16),
         "revisado": date(2026, 12, 16),
+        "audio": "audio.mp3",
+        "audio_segundos": 477,
     },
     {
         "slug": "igp-10-dezembro-2026-atacado-alivia-consumo-nao",
@@ -206,6 +221,8 @@ ARTIGOS = [
                    "acelerou de 0,33 para 0,66 por cento no mês."),
         "publicado": date(2026, 12, 15),
         "revisado": date(2026, 12, 15),
+        "audio": "audio.mp3",
+        "audio_segundos": 363,
     },
     {
         "slug": "salario-minimo-2027-1743-reais",
@@ -218,6 +235,8 @@ ARTIGOS = [
                    "valer a partir de 1º de janeiro de 2027."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 18),
+        "audio": "audio.mp3",
+        "audio_segundos": 479,
     },
     {
         "slug": "focus-ipca-2026-5-20-por-cento",
@@ -229,6 +248,8 @@ ARTIGOS = [
                    "e o teto da meta é 4,50 por cento."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 14),
+        "audio": "audio.mp3",
+        "audio_segundos": 282,
     },
     {
         "slug": "lci-lca-imposto-de-renda-5-por-cento",
@@ -240,6 +261,8 @@ ARTIGOS = [
                    "emitidos a partir de 2027. A Lei 15.588 foi sancionada sem vetos."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 17),
+        "audio": "audio.mp3",
+        "audio_segundos": 253,
     },
 ]
 
@@ -1667,7 +1690,9 @@ def ouvir(artigo: dict) -> str:
     a página sem áudio não mostra nada: sem buraco e sem peso extra. O
     contador de reproduções vive em docs/ouvir.js, que só entra na página
     de quem tem áudio, e conta o primeiro play de cada carregamento no
-    mesmo Worker público das reações, sem bloquear a reprodução.
+    mesmo Worker público das reações, sem bloquear a reprodução. O mesmo
+    script liga o seletor de velocidade do cartão ao playbackRate do
+    áudio (0,75x a 2x, padrão 1x).
     """
     if not artigo.get("audio"):
         return ""
@@ -1678,6 +1703,15 @@ def ouvir(artigo: dict) -> str:
 <audio controls preload="none" src="{e(artigo['audio'])}" data-ouvir="{e(artigo['slug'])}"
  aria-label="Narração desta notícia"></audio>
 <span class="ouvir-duracao">{e(duracao)}</span>
+<label class="ouvir-velocidade">Velocidade
+<select data-ouvir-velocidade aria-label="Velocidade da narração">
+<option value="0.75">0,75x</option>
+<option value="1" selected>1x</option>
+<option value="1.25">1,25x</option>
+<option value="1.5">1,5x</option>
+<option value="2">2x</option>
+</select>
+</label>
 </section>
 """
 
