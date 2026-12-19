@@ -40,6 +40,7 @@ h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-
 .mut{color:var(--papel-45);font-size:.84rem}
 ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
 .card p{color:var(--papel-70);margin:0 0 .6rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
 footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
 footer a{color:var(--papel-70)}
@@ -112,9 +113,16 @@ footer a{color:var(--papel-70)}
 <li><b>Alvos pequenos em tabela densa.</b> Os links principais já têm alvo confortável, mas tabela com muita linha ainda tem link menor que o ideal em alguns lugares.</li>
 </ul>
 </section>
+<section class="card" aria-labelledby="ouvir-t">
+<h2 id="ouvir-t">Notícias também para ouvir</h2>
+<p>Toda notícia do Observatório traz, no topo do texto, o player <b>Ouvir esta notícia</b>, com a narração completa do artigo e controle de velocidade, de 0,5× a 2×, para ouvir no seu ritmo. É a mesma notícia, em voz: quem prefere ouvir a ler não fica com um resumo, fica com o texto inteiro.</p>
+<p><a href="../noticias/">Ver as notícias</a></p>
+</section>
 <section class="card" aria-labelledby="relatar-t">
 <h2 id="relatar-t">Achou uma barreira? Conta para a gente</h2>
 <p>Se alguma página, calculadora ou arquivo não funcionou para você, escreva para <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a> contando a página e o que aconteceu. Se der, diga também o aparelho e a tecnologia que você usa, porque isso ajuda a reproduzir o problema. Barreira relatada entra na fila de correção como defeito, não como sugestão.</p>
+<p class="acoes"><a class="botao" href="https://github.com/iosbilario/observatorio-taxas/issues/new?title=Barreira%20de%20acessibilidade%3A%20&amp;body=P%C3%A1gina%3A%20%0AO%20que%20aconteceu%3A%20%0AAparelho%20e%20tecnologia%20que%20uso%3A%20" target="_blank" rel="noopener noreferrer">Abrir uma issue no GitHub</a>
+<a class="btn" href="mailto:leandro.data.eng+observatorio@gmail.com?subject=Barreira%20de%20acessibilidade%20no%20Observat%C3%B3rio%20de%20Taxas">Enviar e-mail</a></p>
 </section>
 </article>
 </main>

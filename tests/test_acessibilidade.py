@@ -54,6 +54,29 @@ class TestAcessibilidade(unittest.TestCase):
         self.assertIn("<caption>Conta do exemplo, parcela por parcela</caption>", multa)
         self.assertGreaterEqual(multa.count('<th scope="row">'), 15)
 
+    def test_relatar_com_issue_email_e_noticias_faladas(self):
+        pagina = ler("acessibilidade/index.html")
+        # As duas vias de contato da seção de relato, visíveis e
+        # tocáveis: issue no GitHub (sem template no repo, título
+        # sugerido no parâmetro) e e-mail com assunto preenchido.
+        self.assertIn(
+            'href="https://github.com/iosbilario/observatorio-taxas'
+            '/issues/new?title=Barreira%20de%20acessibilidade%3A%20',
+            pagina)
+        self.assertIn(">Abrir uma issue no GitHub</a>", pagina)
+        self.assertIn(
+            'href="mailto:leandro.data.eng+observatorio@gmail.com'
+            '?subject=Barreira%20de%20acessibilidade%20no%20'
+            'Observat%C3%B3rio%20de%20Taxas"', pagina)
+        self.assertIn(">Enviar e-mail</a>", pagina)
+        self.assertIn('class="acoes"', pagina)
+        # Destaque para a versão falada das notícias, com link.
+        self.assertIn('<h2 id="ouvir-t">Notícias também para ouvir</h2>',
+                      pagina)
+        self.assertIn("Ouvir esta notícia", pagina)
+        self.assertIn("narração completa", pagina)
+        self.assertIn('href="../noticias/"', pagina)
+
     def test_declaracao_de_acessibilidade(self):
         pagina = ler("acessibilidade/index.html")
         self.assertIn("<h1>Acessibilidade</h1>", pagina)
