@@ -30,15 +30,19 @@ import threading
 import time
 from typing import Annotated, Any
 
+from mcp.server.extension import Extension, MethodBinding, ResourceBinding
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.resources import TextResource
 from mcp.server.transport_security import TransportSecuritySettings
-from mcp.types import ToolAnnotations
+from mcp.shared.exceptions import MCPError
+from mcp.types import RequestParams, ToolAnnotations
 from pydantic import Field
 from starlette.responses import JSONResponse, PlainTextResponse
 
 from . import __version__
 from . import ferramentas as f
+from . import skill
 from .dados import Dados
 
 log = logging.getLogger("observatorio.mcp")
@@ -53,8 +57,49 @@ INSTRUCOES = (
     "licença, unidade, data de referência e data da coleta. Os dados são conferidos em tentativas de hora em hora."
 )
 
+# ------------------------------------------------------- skill via MCP
+# Extensão Skills (SEP-2640): declara io.modelcontextprotocol/skills na
+# descoberta (revisão 2026-07-28) e serve a skill consultar-observatorio.
+# O initialize das revisões antigas continua respondido pelo SDK, então
+# clientes que não conhecem a extensão (o conector do ChatGPT, por exemplo)
+# seguem usando as 4 ferramentas como antes. O SKILL.md também entra como
+# resource, e é o resources/read do SDK que entrega os bytes dele.
+class _SkillsListParams(RequestParams):
+    cursor: str | None = None
+
+
+class _SkillsGetParams(RequestParams):
+    uri: str
+
+
+async def _skills_list(_ctx, _params):
+    return skill.resultado_lista()
+
+
+async def _skills_get(_ctx, params):
+    resultado = skill.resultado_get(params.uri)
+    if resultado is None:
+        raise MCPError(code=-32602, message=f"Unknown skill URI: {params.uri}")
+    return resultado
+
+
+class ExtensaoSkills(Extension):
+    identifier = "io.modelcontextprotocol/skills"
+
+    def resources(self):
+        return [ResourceBinding(TextResource(
+            uri=skill.URI, name=skill.NOME, title="Consultar o Observatório de Taxas",
+            description=skill.DESCRICAO, mime_type="text/markdown", text=skill.TEXTO))]
+
+    def methods(self):
+        versoes = frozenset({"2026-07-28"})
+        return [MethodBinding("skills/list", _SkillsListParams, _skills_list, protocol_versions=versoes),
+                MethodBinding("skills/get", _SkillsGetParams, _skills_get, protocol_versions=versoes)]
+
+
 mcp = MCPServer(name="observatorio-taxas", title="Observatório de Taxas", instructions=INSTRUCOES,
-                website_url="https://observatoriodetaxas.tec.br/mcp/", version=__version__)
+                website_url="https://observatoriodetaxas.tec.br/mcp/", version=__version__,
+                extensions=[ExtensaoSkills()])
 
 LEITURA = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
