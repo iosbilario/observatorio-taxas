@@ -206,9 +206,14 @@ class TestAuditoria20261219(unittest.TestCase):
     def test_pagina_de_acessibilidade_sem_a_limitacao_corrigida(self):
         pagina = ler("acessibilidade/index.html")
         corpo = pagina.split("<article>")[1].split("</article>")[0]
-        # O embed deixou de ser limitação; o leitor de tela real continua.
+        # O embed deixou de ser limitação em 19/12/2026, e o teste com
+        # leitor de tela real foi feito no mesmo dia: saiu da lista de
+        # limitações e virou registro na seção de auditoria.
         self.assertNotIn("Gráfico incorporado em outro site", corpo)
-        self.assertIn("Teste com leitor de tela", corpo)
+        limites = corpo.split('id="limites-t"')[1].split("</section>")[0]
+        self.assertNotIn("leitor de tela", limites)
+        self.assertIn("VoiceOver", corpo)
+        self.assertIn("Nenhuma divergência", corpo)
         self.assertIn("19 de dezembro de 2026", corpo)
 
 
