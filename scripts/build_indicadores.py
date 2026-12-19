@@ -1107,6 +1107,7 @@ def hub(linhas: list[dict]) -> str:
         f'<a class="pill" href="#{gid(g)}">{e(g)} · {n}</a>' for g, n in contagem.items())
     blocos = [f'<nav class="hub-temas" aria-label="Temas dos indicadores">{temas}</nav>',
               '<div class="rolagem"><table class="tabela-hub tabela-indicadores">'
+              '<caption>Os indicadores acompanhados, com o último valor de cada um</caption>'
               '<colgroup><col class="c-ind"><col class="c-val"><col class="c-ref">'
               '<col class="c-prod"><col class="c-sgs"></colgroup>'
               '<thead><tr><th scope="col">Indicador</th><th scope="col" class="num">Valor</th>'

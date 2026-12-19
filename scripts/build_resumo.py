@@ -135,7 +135,7 @@ def pagina(ano: int, mes: int, itens: list[tuple[str, str, str]]) -> str:
 <h1>Resumo do mês: fechamento de {nome_mes}</h1>
 <p class="lead">Os números do fechamento de {nome_mes}, com a fonte de cada um. Abaixo tem o texto pronto
 para copiar e a imagem para compartilhar, do jeito que saem daqui, com a fonte junto.</p>
-<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Indicador</th>
+<div class="rolagem"><table class="tabela-hub"><caption>Resumo do fechamento de {nome_mes}</caption><thead><tr><th scope="col">Indicador</th>
 <th scope="col">Valor</th><th scope="col">Fonte</th></tr></thead><tbody>{linhas}</tbody></table></div>
 <section class="card" aria-labelledby="texto-t"><h2 id="texto-t">Texto pronto para copiar</h2>
 <textarea readonly rows="13" aria-label="Texto do fechamento de {nome_mes} pronto para copiar">{bi.e(texto)}</textarea>

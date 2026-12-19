@@ -63,7 +63,7 @@ abaixo mostra desde quando cada série tem versões preservadas.</p></noscript><
 <section class="card" aria-labelledby="cob-t"><h2 id="cob-t">Desde quando dá para consultar</h2>
 <p>A primeira versão preservada é o primeiro commit do repositório com o arquivo da série. Dados antigos carregados de
 uma vez nessa data (por exemplo, a série desde 2015) não mostram como o site estava antes dela.</p>
-<div class="tabela-rolagem" role="region" aria-labelledby="cob-t" tabindex="0"><table><thead><tr>
+<div class="tabela-rolagem" role="region" aria-labelledby="cob-t" tabindex="0"><table><caption>Desde quando dá para consultar cada série</caption><thead><tr>
 <th scope="col">Série</th><th scope="col">Primeira versão registrada</th><th scope="col">Versões</th></tr></thead>
 <tbody>{linhas}</tbody></table></div>
 <p class="mut">"Registrado pelo Observatório" é a data do commit dos dados na main. O repositório não guarda a hora em

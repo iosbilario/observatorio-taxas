@@ -79,7 +79,9 @@ def tabela_rendimento(taxa_ano: float) -> str:
             f'<td class="num">{reais(valor * (1 + taxa_ano / 100) ** (meses / 12))}</td>'
             for meses, _ in PRAZOS)
         linhas.append(f'<tr><td class="num">{reais(valor)}</td>{celulas}</tr>')
-    return ('<div class="rolagem"><table class="tabela-hub"><thead><tr>'
+    return ('<div class="rolagem"><table class="tabela-hub">'
+            f'<caption>Valor final de cada valor aplicado, à taxa de {fmt_num(taxa_ano, 2)}% ao ano, por prazo</caption>'
+            '<thead><tr>'
             f'<th scope="col">Valor aplicado</th>{cab}</tr></thead>'
             f'<tbody>{"".join(linhas)}</tbody></table></div>')
 
@@ -481,7 +483,7 @@ já com o IR.</p>
         f"Na poupança, {fmt_num(t['poup_ano'], 2)}% ao ano, são "
         f"<b>{fmt_num(anos_para_dobrar(t['poup_ano']), 2)} anos</b>.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Prazo para dobrar, por taxa</h2>
-<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Taxa</th><th scope="col">Ao ano</th>
+<div class="rolagem"><table class="tabela-hub"><caption>Prazo para dobrar, por taxa</caption><thead><tr><th scope="col">Taxa</th><th scope="col">Ao ano</th>
 <th scope="col">Conta exata</th><th scope="col">Regra de 72</th></tr></thead>
 <tbody>{"".join(linhas)}</tbody></table></div>
 <p class="mut">Simulação com as taxas de hoje mantidas constantes. As linhas em poder de compra descontam o
@@ -521,7 +523,7 @@ IPCA do IBGE (série 13522, {ipca_ref}).</p></section>""",
         f"{fmt_num(t['selic'], 2)}% ao ano descontada do IPCA de {fmt_num(t['ipca12'], 2)}% em 12 meses "
         f"até {ipca_ref}, pela fórmula de Fisher.",
         f"""<section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Taxa nominal e juro real</h2>
-<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Taxa</th>
+<div class="rolagem"><table class="tabela-hub"><caption>Taxa nominal e juro real</caption><thead><tr><th scope="col">Taxa</th>
 <th scope="col">Nominal</th><th scope="col">Acima do IPCA de 12 meses</th></tr></thead>
 <tbody>{"".join(linhas)}</tbody></table></div>
 <p class="mut">Antes de Imposto de Renda. A poupança é isenta para pessoa física; CDBs e fundos pagam IR

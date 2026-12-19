@@ -118,7 +118,8 @@ def pagina(dados: dict) -> str:
                 blocos.append("</tbody></table></div>")
             familia_atual = t["titulo"]
             blocos.append(f'<h2 class="grupo">{bi.e(familia_atual)}</h2>'
-                          '<div class="rolagem"><table class="tabela-hub"><thead><tr>'
+                          '<div class="rolagem"><table class="tabela-hub">'
+                          f'<caption>{bi.e(familia_atual)} no dia-base {bi.e(dia)}</caption><thead><tr>'
                           '<th scope="col">Vencimento</th><th scope="col">Taxa de compra</th>'
                           '<th scope="col">Preço de compra</th><th scope="col">Taxa de venda</th>'
                           '<th scope="col">Preço de venda</th></tr></thead><tbody>')

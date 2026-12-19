@@ -78,8 +78,8 @@ def linha(cod: int, valor_txt: str, ref_txt: str) -> str:
             f'<td>{bi.e(m["produtor"]["sigla"])} · SGS {cod}</td></tr>')
 
 
-def tabela(linhas: list[str]) -> str:
-    return ('<div class="rolagem"><table class="tabela-hub"><thead><tr><th scope="col">Indicador</th>'
+def tabela(linhas: list[str], legenda: str) -> str:
+    return (f'<div class="rolagem"><table class="tabela-hub"><caption>{legenda}</caption><thead><tr><th scope="col">Indicador</th>'
             '<th scope="col">Valor</th><th scope="col">Referência</th><th scope="col">Fonte</th></tr></thead>'
             f'<tbody>{"".join(linhas)}</tbody></table></div>')
 
@@ -126,7 +126,7 @@ def pagina_mes(ano: int, mes: int, hist: dict[int, list[dict]],
 Cada linha traz a referência exata e quem produz o número, com link para a página do indicador.</p>
 <p class="mut">Nas séries diárias, o valor é o último do mês. Nas mensais, é o da referência do mês.
 O acumulado de 12 meses dos índices de inflação é a composição das 12 variações mensais até {nome_mes}.</p>
-{tabela(linhas)}
+{tabela(linhas, f"Índices de {nome_mes}")}
 <p>{"".join(nav)}</p>
 </article>"""
     return bi.head(title, desc, url, jsonld, crumb_html) + corpo + bi.rodape(
@@ -183,7 +183,7 @@ def pagina_ano(ano: int, hist: dict[int, list[dict]], meses: list[tuple[int, int
 Cada linha traz o período exato e quem produz o número, com link para a página do indicador.</p>
 <p class="mut">Os acumulados são a composição das variações mensais do período, do mesmo jeito que as
 calculadoras do site fazem a conta. Os níveis, como a meta Selic e a dívida, são os do fim do período.</p>
-{tabela(linhas)}
+{tabela(linhas, f"Índices do ano de {ano}")}
 <h2 class="grupo">Mês a mês em {ano}</h2>
 <p>{nav_meses}</p>
 </article>"""

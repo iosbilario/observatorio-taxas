@@ -1,0 +1,55 @@
+// Bancada executável do embed do gráfico (docs/embed.html).
+//
+// Uso: node tests/embed_harness.js <caminho-do-embed.html>
+//
+// Carrega o <script> inline do embed de verdade num DOM mínimo, com um
+// history.json de mentira de 24 pontos, e confere o achado G1 da
+// auditoria de acessibilidade de 19/12/2026: além do resumo do
+// aria-label do SVG, o embed monta a tabela completa dos pontos dentro
+// do <details> "Ver os dados em tabela", com caption que nomeia a série
+// e o período, cabeçalhos com scope e os valores formatados como no
+// gráfico. Sem a tabela, quem usa leitor de tela num site terceiro
+// recebia um número só, não a série.
+"use strict";
+const fs = require("fs");
+const html = fs.readFileSync(process.argv[2], "utf8");
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+
+function el(id) {
+  return {
+    id, textContent: "", innerHTML: "", className: "", hidden: id === "dados",
+    style: {}, clientWidth: 600, clientHeight: 300,
+    addEventListener() {}, setAttribute() {},
+    getBoundingClientRect() { return { left: 0 }; },
+  };
+}
+const els = {};
+global.document = {
+  body: { className: "", classList: { toggle() {} } },
+  getElementById(id) { return els[id] || (els[id] = el(id)); },
+};
+global.window = { addEventListener() {} };
+global.location = { search: "?s=432" };
+const hist = [];
+for (let i = 0; i < 24; i++) {
+  const mes = (i % 12) + 1, ano = 2025 + Math.floor(i / 12);
+  hist.push({ data: `01/${String(mes).padStart(2, "0")}/${ano}`, valor: (13 + i * 0.05).toFixed(2).replace(".", ",") });
+}
+global.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(hist) });
+
+eval(script);
+setTimeout(() => {
+  const tabela = els["dados-rolagem"].innerHTML;
+  const checks = [
+    ["details visível após render", els["dados"].hidden === false],
+    ["caption com nome e período", tabela.includes("<caption>Dados de Meta Selic: 01/01/2025 a 01/12/2026</caption>")],
+    ["cabeçalhos com scope", tabela.includes('<th scope="col">Data</th>') && tabela.includes('<th scope="col" class="num">Valor</th>')],
+    ["24 linhas de dados", (tabela.match(/<tr><td>/g) || []).length === 24],
+    ["primeiro valor formatado", tabela.includes("<td>01/01/2025</td>") && tabela.includes("13,00% a.a.")],
+    ["último valor formatado", tabela.includes("14,15% a.a.")],
+    ["gráfico desenhado com o aria-label de resumo", els["wrap"].innerHTML.includes('aria-label="Gráfico de Meta Selic')],
+  ];
+  let ok = true;
+  for (const [nome, pass] of checks) { console.log((pass ? "OK  " : "FALHA ") + nome); ok = ok && pass; }
+  process.exit(ok ? 0 : 1);
+}, 50);
