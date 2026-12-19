@@ -29,7 +29,7 @@ PUB = "4229313749435489"
 LINHA = f"google.com, pub-{PUB}, DIRECT, f08c47fec0942fa0"
 COM_ESPACO = ["index.html", "reajuste/index.html", "reajuste/igpm-julho-2026/index.html",
               "correcao/index.html", "correcao/ipca/index.html"]
-SEM_ANUNCIO = ["embed.html", "rebobinar.html", "var.html", "retransmissora.html",
+SEM_ANUNCIO = ["embed.html", "embed-correcao.html", "rebobinar.html", "var.html", "retransmissora.html",
                "apoie/index.html", "privacidade/index.html", "sobre/index.html", "admin/index.html"]
 
 

@@ -252,7 +252,7 @@ class Publicado(unittest.TestCase):
         n = 0
         for p in DOCS.rglob("*.html"):
             rel = p.relative_to(DOCS).as_posix()
-            if rel in ("embed.html", "admin/index.html"):
+            if rel in ("embed.html", "embed-correcao.html", "admin/index.html"):
                 continue
             html = p.read_text(encoding="utf-8")
             head = html.split("</head>", 1)[0]
