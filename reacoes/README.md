@@ -15,3 +15,12 @@ guarda só qual emoji ele escolheu, em `localStorage`.
 
 Enquanto o Worker não estiver no ar, as pílulas aparecem na notícia e
 a escolha fica guardada no navegador, sem quebrar a leitura.
+
+## Reproduções da narração
+
+O mesmo Worker conta os plays da narração "Ouvir esta notícia" na
+rota `POST /audio` (corpo `{"slug": "..."}` e cabeçalho `X-Ouvir: 1`),
+gravando `audio:<slug>` no mesmo KV. É o site quem chama, uma vez por
+carregamento de página, em fire-and-forget: o play nunca espera a
+contagem. A leitura dos totais é só na admin privada, no ranking de
+notícias engajadas; nada é exibido publicamente.

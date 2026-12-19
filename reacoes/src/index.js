@@ -13,7 +13,7 @@ function cors(origem) {
   return {
     "Access-Control-Allow-Origin": origem,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Reacao",
+    "Access-Control-Allow-Headers": "Content-Type, X-Reacao, X-Ouvir",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -94,6 +94,35 @@ export default {
       return new Response(null, { status: 204, headers: cors(origem) });
     }
     const url = new URL(request.url);
+
+    // Reproduções da narração "Ouvir esta notícia": o site conta o
+    // primeiro play de cada carregamento aqui, na chave audio:{slug}
+    // do mesmo KV. Nada aparece publicamente; a leitura é só na admin
+    // privada, junto do ranking de reações. Sem dado pessoal, com o
+    // mesmo limite de abuso das reações.
+    if (url.pathname === "/audio") {
+      if (request.method !== "POST") {
+        return json({ erro: "método não permitido" }, 405, origem);
+      }
+      if (request.headers.get("X-Ouvir") !== "1") {
+        return json({ erro: "pedido inválido" }, 400, origem);
+      }
+      let corpoAudio;
+      try { corpoAudio = await request.json(); } catch { corpoAudio = null; }
+      const slugAudio = corpoAudio && corpoAudio.slug;
+      if (!SLUG_OK.test(slugAudio || "")) {
+        return json({ erro: "slug inválido" }, 400, origem);
+      }
+      if (!(await dentroDoLimite(request, env))) {
+        return json({ erro: "muitas reproduções, tente daqui a pouco" }, 429, origem);
+      }
+      const chaveAudio = `audio:${slugAudio}`;
+      const atualAudio = Math.max(0,
+        parseInt((await env.REACOES_KV.get(chaveAudio)) || "0", 10) || 0);
+      await env.REACOES_KV.put(chaveAudio, String(atualAudio + 1));
+      return json({ slug: slugAudio, reproducoes: atualAudio + 1 }, 200, origem);
+    }
+
     if (url.pathname !== "/") return json({ erro: "não encontrado" }, 404, origem);
 
     if (request.method === "GET") {

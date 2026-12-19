@@ -61,6 +61,11 @@ NOTICIA_CSS = """
 .noticia .compartilhar .confirmacao:empty{display:none}
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
+.noticia .ouvir{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;border:1px solid var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.9rem 0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
+.noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
+.noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
 .noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -111,6 +116,8 @@ ARTIGOS = [
         "imagem_alt": "Vista aérea da Esplanada dos Ministérios em Brasília, com os blocos dos ministérios e o Congresso Nacional",
         "imagem_largura": 1200,
         "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 697,
     },
     {
         "slug": "rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
@@ -1632,6 +1639,49 @@ def compartilhar(artigo: dict, url: str) -> str:
 """
 
 
+def duracao_texto(segundos: int) -> str:
+    """Duração do áudio como o leitor vê: 754 vira '12 min 34 s'."""
+    minutos, resto = divmod(int(segundos), 60)
+    if minutos and resto:
+        return f"{minutos} min {resto} s"
+    if minutos:
+        return f"{minutos} min"
+    return f"{resto} s"
+
+
+def duracao_iso(segundos: int) -> str:
+    """Duração no formato ISO 8601 do JSON-LD: 754 vira 'PT12M34S'."""
+    minutos, resto = divmod(int(segundos), 60)
+    saida = "PT"
+    if minutos:
+        saida += f"{minutos}M"
+    if resto or not minutos:
+        saida += f"{resto}S"
+    return saida
+
+
+def ouvir(artigo: dict) -> str:
+    """Player 'Ouvir esta notícia', só quando a notícia tem narração.
+
+    O áudio mora na pasta da própria notícia (campo "audio" do artigo) e
+    a página sem áudio não mostra nada: sem buraco e sem peso extra. O
+    contador de reproduções vive em docs/ouvir.js, que só entra na página
+    de quem tem áudio, e conta o primeiro play de cada carregamento no
+    mesmo Worker público das reações, sem bloquear a reprodução.
+    """
+    if not artigo.get("audio"):
+        return ""
+    duracao = duracao_texto(artigo.get("audio_segundos") or 0)
+    return f"""
+<section class="ouvir" aria-label="Ouvir esta notícia">
+<span class="ouvir-rotulo">Ouvir esta notícia</span>
+<audio controls preload="none" src="{e(artigo['audio'])}" data-ouvir="{e(artigo['slug'])}"
+ aria-label="Narração desta notícia"></audio>
+<span class="ouvir-duracao">{e(duracao)}</span>
+</section>
+"""
+
+
 REACOES = [
     ("📈", "subindo"),
     ("📉", "caindo"),
@@ -1694,6 +1744,13 @@ def pagina_artigo(artigo: dict) -> str:
                   else f"{BASE_URL}/og-image.png"],
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
     }
+    if artigo.get("audio"):
+        noticia["audio"] = {
+            "@type": "AudioObject",
+            "contentUrl": f"{url}{artigo['audio']}",
+            "duration": duracao_iso(artigo.get("audio_segundos") or 0),
+            "inLanguage": "pt-BR",
+        }
     jsonld = (jsonld_script(noticia) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
     return (cabecalho(artigo["titulo"], artigo["desc"], url, jsonld, crumb_html, artigo)
@@ -1704,13 +1761,14 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Publicado em <time datetime="{artigo["publicado"].isoformat()}">{dia(artigo["publicado"])}</time>.
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
-{compartilhar(artigo, url)}
+{ouvir(artigo)}{compartilhar(artigo, url)}
 {CORPOS[artigo["slug"]]()}
 {reacoes(artigo)}
 {compartilhar(artigo, url)}
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
+{f'<script src="../../ouvir.js" defer></script>' if artigo.get("audio") else ""}
 </article>
 """ + RODAPE)
 
