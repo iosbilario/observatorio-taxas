@@ -103,7 +103,7 @@ class LeituraMensal(unittest.TestCase):
         reg = self._registro(v)
         html = D.pagina(reg, [reg])
         self.assertIn("<td>—</td>", html)
-        self.assertNotRegex(html, r"Acumulado em 12 meses</span><b>\d")
+        self.assertNotRegex(html, r"Acumulado em 12 meses</span><strong>\d")
 
     def test_B_falta_so_o_mes_que_saiu(self):
         v = treze()
@@ -168,9 +168,9 @@ class ArquivoEFeed(unittest.TestCase):
     def test_C_escape_de_xml(self):
         arq = {"formato": 1, "publicacoes": []}
         D.registrar(arq, {433: serie(treze())}, {}, versao(SHA1, "2026-02-10T12:00:00Z"))
-        arq["publicacoes"][0]["leitura"]["titulo"] = 'IPCA <b>&</b> "teste"'
+        arq["publicacoes"][0]["leitura"]["titulo"] = 'IPCA <strong>&</strong> "teste"'
         rss = ET.fromstring(D.feed(arq["publicacoes"]))
-        self.assertEqual(rss.findtext("channel/item/title"), 'IPCA <b>&</b> "teste"')
+        self.assertEqual(rss.findtext("channel/item/title"), 'IPCA <strong>&</strong> "teste"')
 
     def test_D_inicial_duas_revisoes_e_carga_historica(self):
         # Carga histórica: 10 anos de dados entram de uma vez num arquivo vazio.

@@ -589,7 +589,7 @@ class Noticias(unittest.TestCase):
             '<button type="button" class="velocidade-botao" '
             'data-ouvir-botao aria-haspopup="listbox" '
             'aria-expanded="false" '
-            'aria-label="Velocidade da narração">1×</button>', self.paf)
+            'aria-label="Velocidade da narração: 1×">1×</button>', self.paf)
         self.assertIn(
             '<div class="velocidade-menu" role="listbox" '
             'aria-label="Velocidade da narração" hidden>', self.paf)
@@ -609,7 +609,7 @@ class Noticias(unittest.TestCase):
         self.assertNotIn('class="pilulas"', secao)
         self.assertNotIn("velocidade-rotulo", secao)
         self.assertNotIn("aria-pressed", secao)
-        self.assertIn('<script src="../../ouvir.js?v=3" defer></script>',
+        self.assertIn('<script src="../../ouvir.js?v=4" defer></script>',
                       self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
@@ -641,7 +641,7 @@ class Noticias(unittest.TestCase):
                 self.assertNotIn("data-ouvir-velocidade", html,
                                  artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
-                self.assertIn('<script src="../../ouvir.js?v=3" defer></script>',
+                self.assertIn('<script src="../../ouvir.js?v=4" defer></script>',
                               html, artigo["slug"])
                 self.assertTrue(
                     (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
@@ -841,7 +841,7 @@ class Noticias(unittest.TestCase):
                 (DOCS / "noticias" / a["slug"] / a["imagem"]).is_file(), a["slug"])
         for a in sem_foto:
             # Sem foto o cartão continua o de sempre, sem buraco reservado.
-            self.assertIn(f'<a href="{a["slug"]}/"><b>', self.hub)
+            self.assertIn(f'<a href="{a["slug"]}/"><strong>', self.hub)
             self.assertNotIn(f'{a["slug"]}/foto-', self.hub)
         css = build_noticias.NOTICIA_CSS
         self.assertIn("grid-template-columns:112px minmax(0,1fr)", css)

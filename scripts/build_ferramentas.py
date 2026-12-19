@@ -54,13 +54,15 @@ FERR_CSS = """
 .ctrl legend{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding:0 .3rem}
 .ctrl fieldset label{display:inline-flex;align-items:center;gap:.4rem;margin:.3rem .9rem .1rem 0;text-transform:none;letter-spacing:0;font-family:"Archivo",sans-serif;font-size:.92rem;color:var(--papel)}
 .ctrl input[type=checkbox],.ctrl input[type=radio]{width:auto;accent-color:var(--carimbo)}
+.ctrl .enviar{grid-column:1/-1;margin:0}
+.ctrl .enviar button{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
 .acoes button{width:auto;margin:0;background:transparent;color:var(--papel);border:1px solid var(--linha);font-size:.82rem}
 .resultado{font-size:1.06rem}
-.resultado b{color:var(--carimbo);font-family:"IBM Plex Mono",monospace}
+.resultado strong{color:var(--carimbo);font-family:"IBM Plex Mono",monospace}
 .aviso{color:var(--papel-45);font-size:.84rem}
 .erro{color:var(--queda)}
 .num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
@@ -291,8 +293,8 @@ def pagina_comparador(c: dict) -> str:
             "Dados oficiais, gráfico, tabela e metodologia.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Comparador", URL_COMP)])
     p, d = c["pct"], c["diaria"]
-    frase = (f"De {mes_txt(c['de'])} a {mes_txt(c['ate'])} (12 meses), o CDI acumulou <b>{pct(p['cdi'])}</b>, "
-             f"a Selic acumulou <b>{pct(p['selic'])}</b> e o IPCA acumulou <b>{pct(p['ipca'])}</b>.")
+    frase = (f"De {mes_txt(c['de'])} a {mes_txt(c['ate'])} (12 meses), o CDI acumulou <strong>{pct(p['cdi'])}</strong>, "
+             f"a Selic acumulou <strong>{pct(p['selic'])}</strong> e o IPCA acumulou <strong>{pct(p['ipca'])}</strong>.")
     perguntas = [
         ("CDI rende mais que o IPCA?",
          f"Depende do período. De {mes_txt(c['de'])} a {mes_txt(c['ate'])}, o CDI acumulou {pct(p['cdi'])} e o IPCA, "
@@ -345,6 +347,7 @@ transparente e histórico verificável.</p>
 <fieldset><legend>Mostrar</legend>
 <label><input type="radio" name="ver" value="pct" checked/> % acumulado</label>
 <label><input type="radio" name="ver" value="reais"/> R$ 1.000 corrigidos</label></fieldset>
+<p class="enviar"><button type="submit">Comparar</button></p>
 </form>
 <div class="chips" role="group" aria-label="Períodos rápidos">
 <button type="button" data-meses="12" aria-pressed="true">12 meses</button><button type="button" data-meses="24" aria-pressed="false">24 meses</button>
@@ -378,9 +381,9 @@ calculado com taxas diárias ou com números-índice. O mês corrente, ainda inc
 inclusive: <span class="num">fator = Π (1 + taxa do mês ÷ 100)</span> e <span class="num">variação = (fator − 1) × 100</span>.
 A composição vale porque as três séries têm a mesma natureza: taxa ou variação que vale para o próprio mês.</p>
 <ul>
-<li><b>Selic</b>: Selic acumulada no mês (SGS 4390), não a meta Selic, que é uma taxa anual de política monetária.</li>
-<li><b>CDI</b>: CDI acumulado no mês (SGS 4391), não a taxa DI anualizada apresentada como se fosse mensal.</li>
-<li><b>IPCA</b>: variação mensal (SGS 433). O IPCA de 12 meses (SGS 13522) serve só de conferência.</li>
+<li><strong>Selic</strong>: Selic acumulada no mês (SGS 4390), não a meta Selic, que é uma taxa anual de política monetária.</li>
+<li><strong>CDI</strong>: CDI acumulado no mês (SGS 4391), não a taxa DI anualizada apresentada como se fosse mensal.</li>
+<li><strong>IPCA</strong>: variação mensal (SGS 433). O IPCA de 12 meses (SGS 13522) serve só de conferência.</li>
 </ul>
 <p>Em “R$ 1.000 corrigidos”, cada linha mostra R$ 1.000 multiplicados pelo fator do indicador. Para o IPCA, o
 número representa quanto custaria, no fim do período, o que custava R$ 1.000 no início; não é rendimento.</p>
@@ -450,14 +453,15 @@ def pagina_simulador(s: dict) -> str:
 <fieldset><legend>Resultado</legend>
 <label><input type="radio" name="modo" value="liquido" checked/> Líquido (CDB, pessoa física)</label>
 <label><input type="radio" name="modo" value="bruto"/> Bruto (sem impostos)</label></fieldset>
+<p class="enviar"><button type="submit">Simular</button></p>
 </form>
 <div class="acoes"><button type="button" id="copiar">Copiar link desta simulação</button><button type="button" id="csv">Baixar memória de cálculo (CSV)</button></div>
 <noscript><p class="aviso">A simulação precisa de JavaScript. Sem ele, a página mostra o exemplo dos últimos 12 meses, abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
 <div id="resultado" aria-live="polite">
-<p class="resultado">R$ 1.000,00 a 100% do CDI, de {periodo}: <b>{reais(c100['bruto'])}</b> brutos e
-<b>{reais(c100['liquido'])}</b> líquidos num CDB (IR de {fmt_num(s['aliquota_ir'], 1)}% sobre o rendimento).</p>
+<p class="resultado">R$ 1.000,00 a 100% do CDI, de {periodo}: <strong>{reais(c100['bruto'])}</strong> brutos e
+<strong>{reais(c100['liquido'])}</strong> líquidos num CDB (IR de {fmt_num(s['aliquota_ir'], 1)}% sobre o rendimento).</p>
 <div class="rolagem"><table><caption>Resultado da simulação por percentual do CDI</caption><thead><tr><th scope="col">Percentual</th><th scope="col">Valor bruto</th><th scope="col">Rendimento bruto</th>
 <th scope="col">IR + IOF (CDB)</th><th scope="col">Valor líquido</th></tr></thead><tbody>{cen}</tbody></table></div>
 </div>
@@ -476,14 +480,14 @@ A tabela completa aparece aqui com JavaScript e pode ser baixada em CSV.</p>
 <p class="num">fator do dia = 1 + (percentual ÷ 100) × ((1 + DI ÷ 100)^(1/252) − 1)</p>
 <p>O saldo é o valor inicial multiplicado pelos fatores de todos os dias. O percentual é aplicado à taxa de cada dia
 antes da composição; dias sem taxa publicada (fins de semana e feriados) não rendem e não são estimados.</p>
-<p><b>Tributos do CDB (pessoa física)</b>, regras conferidas em {REGRAS_CONFERIDAS}: IR sobre o rendimento pela tabela
+<p><strong>Tributos do CDB (pessoa física)</strong>, regras conferidas em {REGRAS_CONFERIDAS}: IR sobre o rendimento pela tabela
 regressiva da Lei 11.033/2004, art. 1º (22,5% até 180 dias corridos, 20% de 181 a 360, 17,5% de 361 a 720, 15% acima
 de 720); IOF sobre o rendimento em resgates com menos de 30 dias, pela tabela do Decreto 6.306/2007 (96% no 1º dia
 até 3% no 29º). O IR incide sobre o rendimento menos o IOF. Cada tributo é arredondado para centavos.</p>
-<p><b>Inflação e poder de compra</b>: IPCA (SGS 433) das competências do mês da aplicação ao mês anterior ao do resgate.
+<p><strong>Inflação e poder de compra</strong>: IPCA (SGS 433) das competências do mês da aplicação ao mês anterior ao do resgate.
 É uma aproximação: aplicações no meio do mês contam o mês inteiro. Sem IPCA publicado para algum desses meses, a
 taxa real não é exibida.</p>
-<p><b>Arredondamento</b>: o cálculo usa todas as casas e arredonda só o que é exibido. Extratos bancários podem diferir
+<p><strong>Arredondamento</strong>: o cálculo usa todas as casas e arredonda só o que é exibido. Extratos bancários podem diferir
 em centavos, porque as instituições truncam fatores diários conforme regras próprias.</p>
 </section>
 {faq_html(perguntas)}

@@ -9,7 +9,7 @@
      produto desta página, como no embed.html do gráfico. O CSP abaixo só
      tranca o resto (self + inline próprio, que o csp_hashes.py troca por
      hashes no pipeline). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-pHUFp63lhRj9QuBzkR748/PntSEFHHqx4tDWYIEHXbk=' 'sha256-Vx6h2Q+j7nUa0VZnrFgAvU9xs1RIQrp8eoRLOZTSH7o='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-pHUFp63lhRj9QuBzkR748/PntSEFHHqx4tDWYIEHXbk=' 'sha256-XL7KdL5mh9E3XQ2Ki20BQUUwsd/MvipNQrkvll/MU5c='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Calculadora de correção monetária — Observatório de Taxas</title>
@@ -53,7 +53,7 @@
   button:hover { filter: brightness(1.06); }
   button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
   .res { margin: 12px 0 0; font-size: 15px; min-height: 1.45em; }
-  .res b { color: var(--destaque); font-size: 19px; }
+  .res strong { color: var(--destaque); font-size: 19px; }
   .res .mut { color: var(--mut); font-size: 12.5px; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
   .fonte { font-size: 10px; color: var(--mut); }
@@ -64,7 +64,7 @@
     white-space: nowrap; opacity: .9;
   }
   .plaq:hover { opacity: 1; }
-  .plaq b { font-weight: 700; }
+  .plaq strong { font-weight: 700; }
   .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
   .nojs a { color: inherit; }
 </style>
@@ -85,7 +85,7 @@
   <p class="res" id="res" aria-live="polite"></p>
   <div class="foot">
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
-    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
+    <a class="plaq" href="https://observatoriodetaxas.tec.br/correcao/" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
   </div>
 
   <noscript>
@@ -156,7 +156,7 @@ function calc(){
   var fInt=BigInt(Math.round(fator*1e10)), esc=BigInt(1e10);
   var novo=Number((BigInt(Math.round(v*100))*fInt+esc/BigInt(2))/esc)/100, ac=(fator-1)*100;
   var f6=(Number(fInt)/1e10).toLocaleString("pt-BR",{minimumFractionDigits:10,maximumFractionDigits:10});
-  res.innerHTML="Valor corrigido: <b>R$ "+novo.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>'
+  res.innerHTML="Valor corrigido: <strong>R$ "+novo.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong>'
     +'<br><span class="mut">'+SERIES[key].nome+" acumulado no per\u00edodo: "+ac.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'%'
     +" \u00b7 fator "+f6+" \u00b7 de "+pts[i0].label+" a "+pts[i1].label+'</span>';
 }

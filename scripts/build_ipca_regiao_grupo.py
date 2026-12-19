@@ -388,7 +388,7 @@ def dataset_ld(url: str, nome: str, descricao: str, dados: dict, valor: float,
 
 
 def kpis_html(pares: list[tuple[str, str]]) -> str:
-    itens = "".join(f'<div class="kpi"><span>{bi.e(r)}</span><b>{bi.e(v)}</b></div>'
+    itens = "".join(f'<div class="kpi"><span>{bi.e(r)}</span><strong>{bi.e(v)}</strong></div>'
                     for r, v in pares)
     return f'<div class="kpis">{itens}</div>'
 
@@ -498,7 +498,7 @@ def pagina_regiao(dados: dict) -> str:
 <h1>IPCA por região</h1>
 <section class="resposta-rapida" aria-label="Resposta rápida">
 <span class="rotulo">Resposta rápida</span>
-<p class="lead">Em {comp_txt}, o IPCA nacional foi de <b>{pct(br_mes)}</b> no mês e {pct(br_12)} em 12 meses.
+<p class="lead">Em {comp_txt}, o IPCA nacional foi de <strong>{pct(br_mes)}</strong> no mês e {pct(br_12)} em 12 meses.
 Entre as {n} áreas de coleta do IBGE, a maior variação do mês foi em {nome_area(maior['area'])},
 {pct(maior['valor'])}, e a menor em {nome_area(menor['area'])}, {pct(menor['valor'])}.
 Fonte: IBGE, SIDRA tabela 7060, coletado em {data_br(dados['coletado_em'])}.</p>
@@ -614,7 +614,7 @@ def pagina_grupo(dados: dict) -> str:
 <h1>IPCA por grupo de despesas</h1>
 <section class="resposta-rapida" aria-label="Resposta rápida">
 <span class="rotulo">Resposta rápida</span>
-<p class="lead">Em {comp_txt}, o IPCA nacional foi de <b>{pct(br_mes)}</b> no mês e {pct(br_12)} em 12 meses.
+<p class="lead">Em {comp_txt}, o IPCA nacional foi de <strong>{pct(br_mes)}</strong> no mês e {pct(br_12)} em 12 meses.
 O grupo que mais contribuiu foi {maior_contrib['nome'].lower()}, com {pp(maior_contrib['contribuicao'], 3)}.
 Fonte: IBGE, SIDRA tabela 7060, coletado em {data_br(dados['coletado_em'])}.</p>
 </section>
@@ -734,7 +734,7 @@ def pagina_area(dados: dict, area: dict) -> str:
 <h1>IPCA {prep} {bi.e(area['cidade'])} hoje</h1>
 <section class="resposta-rapida" aria-label="Resposta rápida">
 <span class="rotulo">Resposta rápida</span>
-<p class="lead">O IPCA {prep} {bi.e(area['cidade'])} ({area['uf']}) foi de <b>{pct(mes)}</b> em {comp_txt} e
+<p class="lead">O IPCA {prep} {bi.e(area['cidade'])} ({area['uf']}) foi de <strong>{pct(mes)}</strong> em {comp_txt} e
 {pct(mes12)} em 12 meses, contra {pct(br_mes)} e {pct(br_12)} no Brasil. A área de coleta é {artigo_area(area)} {tipo_area(area)}, uma das {n}
 áreas de coleta do IBGE. Fonte: IBGE, SIDRA tabela 7060, coletado em {data_br(dados['coletado_em'])}.</p>
 </section>

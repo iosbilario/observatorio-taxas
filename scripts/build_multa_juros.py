@@ -97,7 +97,7 @@ ao mês sobre o valor corrigido.</p>
 <tr><th scope="row">Multa de {fmt(multa_pct)}%</th><td>R$ {fmt(r['multa'])}</td></tr>
 <tr><th scope="row">Juros de {fmt(juros_pct)}% ao mês por {dias} dias</th><td>R$ {fmt(r['juros'])}</td></tr>
 </table>
-<p class="res">Total a pagar: <b>R$ {fmt(r['total'])}</b></p>
+<p class="res">Total a pagar: <strong>R$ {fmt(r['total'])}</strong></p>
 </div>"""
 
 
@@ -142,7 +142,7 @@ function calc(){
     +'<tr><th scope="row">Multa de '+pct(multa,2)+' sobre o corrigido</th><td>'+brl(multaV)+'</td></tr>'
     +'<tr><th scope="row">Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base+'</th><td>'+brl(jurosV)+'</td></tr>'
     +'</table>'
-    +'<p class="res">Total a pagar: <b>'+brl(total)+'</b></p>'
+    +'<p class="res">Total a pagar: <strong>'+brl(total)+'</strong></p>'
     +'<p class="mut">Fator de correção '+fator.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})
     +(meses.length?' aplicado sobre os meses '+meses.join(', '):' (mesmo mês do vencimento, sem variação aplicada)')
     +'. Fonte do índice: '+serie.fonte+'.</p>';

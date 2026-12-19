@@ -212,11 +212,11 @@ def pagina(rel: str, titulo: str, descricao: str, corpo: str, ld: dict | None = 
 <!-- nav:end -->
 <main class="wrap" id="conteudo">
 {corpo}
+</main>
 <footer>
 <!-- rodape:start -->
 <!-- rodape:end -->
 </footer>
-</main>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -274,7 +274,7 @@ def nota_revisao_en(codigo: int) -> str:
         return ""
     quando = data_en(datetime.fromisoformat(r["gerado_em"]).strftime("%d/%m/%Y"))
     ref = data_en(r["data"])
-    return (f'<p class="mut"><b>Revised on {esc(quando)}:</b> the value for {esc(ref)} '
+    return (f'<p class="mut"><strong>Revised on {esc(quando)}:</strong> the value for {esc(ref)} '
             f'changed from {esc(valor_fmt(codigo, r["antes"]))} to '
             f'{esc(valor_fmt(codigo, r["depois"]))} at the source. '
             f'<a href="{BASE}/mudancas/">What changed in each collection</a> (in Portuguese).</p>')
@@ -427,7 +427,7 @@ def pagina_indicador(codigo: int) -> None:
 <p class="lead">{esc(desc)}</p>
 <section class="card" aria-label="Latest value">
 <p class="big">{esc(valor_fmt(codigo, valor))}</p>
-<p>Reference date: <b>{esc(data_en(a['data']))}</b> · Producer: {esc(produtor_en(codigo))} ·
+<p>Reference date: <strong>{esc(data_en(a['data']))}</strong> · Producer: {esc(produtor_en(codigo))} ·
 Source: SGS series {codigo} from the Central Bank of Brazil.</p>
 {nota_revisao_en(codigo)}<p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
@@ -712,7 +712,7 @@ to look up Brazilian indicators, read historical series and run adjustment
 calculations with the same formula as the website.</p>
 <section class="card">
 <h2>Address and status</h2>
-<p>Status: <b>available</b>. Server address:</p>
+<p>Status: <strong>available</strong>. Server address:</p>
 <p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
 <p>Transport: Streamable HTTP, no login and no access key.</p>
 <p>Data is the same the website publishes, collected from the Central Bank of
@@ -727,7 +727,7 @@ which test the endpoint independently. Both listings were claimed by the maintai
 <h2>How to connect</h2>
 <h3>ChatGPT</h3>
 <p>Install the <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">official
-plugin</a> from the ChatGPT directory, then type <b>@</b> in a conversation and
+plugin</a> from the ChatGPT directory, then type <strong>@</strong> in a conversation and
 choose Observatório de Taxas. Or add it manually as a custom MCP server with the
 address above and no authentication.</p>
 <h3>Claude</h3>
@@ -743,10 +743,10 @@ only reads public data.</p>
 <section class="card">
 <h2>Tools</h2>
 <ul>
-<li><b>get_latest_indicator</b>: latest published value of an indicator, with unit, reference date, collection date, producer, SGS code and links.</li>
-<li><b>get_indicator_history</b>: series between two dates, up to 500 points per call, with pagination.</li>
-<li><b>calculate_adjustment</b>: adjusts an amount by a monthly index between two months, with formula and calculation breakdown.</li>
-<li><b>compare_indicators</b>: compares two indicators, aligning point by point only series of the same nature, unit and frequency.</li>
+<li><strong>get_latest_indicator</strong>: latest published value of an indicator, with unit, reference date, collection date, producer, SGS code and links.</li>
+<li><strong>get_indicator_history</strong>: series between two dates, up to 500 points per call, with pagination.</li>
+<li><strong>calculate_adjustment</strong>: adjusts an amount by a monthly index between two months, with formula and calculation breakdown.</li>
+<li><strong>compare_indicators</strong>: compares two indicators, aligning point by point only series of the same nature, unit and frequency.</li>
 </ul>
 </section>
 """

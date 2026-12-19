@@ -80,6 +80,8 @@
             outra === opcao ? "true" : "false");
         });
         botao.textContent = opcao.textContent;
+        botao.setAttribute("aria-label",
+          "Velocidade da narração: " + opcao.textContent);
         botao.classList.toggle("diferente", nova !== 1);
         aplicarTaxa();
         fecharMenu();

@@ -132,7 +132,7 @@ class TestNumerosAssados(unittest.TestCase):
                 if c["de"] <= f"{a}-{m}" <= c["ate"]:
                     f *= 1 + Decimal(o["valor"]) / 100
             self.assertAlmostEqual(c["pct"][k], float((f - 1) * 100), places=10)
-            self.assertIn(f"acumulou <b>{fmt_num(c['pct'][k], 2)}%</b>", ler("comparador/index.html"))
+            self.assertIn(f"acumulou <strong>{fmt_num(c['pct'][k], 2)}%</strong>", ler("comparador/index.html"))
 
     def test_comparador_exclui_mes_corrente_parcial(self):
         c = bf.comparador_padrao()
@@ -153,7 +153,7 @@ class TestNumerosAssados(unittest.TestCase):
             rend = saldo - 1000
             ir = (rend * Decimal(str(s["aliquota_ir"])) / 100).quantize(Decimal("0.01"))
             self.assertAlmostEqual(cen["ir"], float(ir), places=2)
-        self.assertIn(f"<b>R$ {fmt_num(s['cenarios'][1]['bruto'], 2)}</b> brutos", ler("simulador-cdi/index.html"))
+        self.assertIn(f"<strong>R$ {fmt_num(s['cenarios'][1]['bruto'], 2)}</strong> brutos", ler("simulador-cdi/index.html"))
 
 
 class TestAdSense(unittest.TestCase):

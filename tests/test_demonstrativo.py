@@ -160,8 +160,8 @@ class TestPaginas(unittest.TestCase):
         for sub, valor in (("reajuste", 2000), ("correcao", 1000)):
             for p in sorted((DOCS / sub).glob("*/index.html")):
                 html = p.read_text(encoding="utf-8")
-                fatores = set(re.findall(r"fator(?: de reajuste)?:? (?:<b>)?(\d+,\d+)", html))
-                exemplos = set(re.findall(r"(?:passa[m]? a|→ <b>) ?R\$ ([\d.]+,\d\d)", html))
+                fatores = set(re.findall(r"fator(?: de reajuste)?:? (?:<strong>)?(\d+,\d+)", html))
+                exemplos = set(re.findall(r"(?:passa[m]? a|→ <strong>) ?R\$ ([\d.]+,\d\d)", html))
                 if not fatores:
                     continue
                 m = re.search(r'data-fator="([0-9.]+)"', html)

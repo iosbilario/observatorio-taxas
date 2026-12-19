@@ -105,10 +105,10 @@ def secao_revisoes(c: dict) -> str:
     if not rev:
         return ('<h2 id="rev-t">Valores alterados</h2>\n<p>Nenhum valor já publicado mudou nesta coleta.</p>')
     tipos = [classificar("revisao", r["codigo"], r["data"], c["gerado_em"]) for r in rev]
-    linhas = [[e(r["nome"]), e(referencia(r["codigo"], r["data"])), f"<b>{e(rotulo_tipo(t))}</b>",
+    linhas = [[e(r["nome"]), e(referencia(r["codigo"], r["data"])), f"<strong>{e(rotulo_tipo(t))}</strong>",
                e(valor(r["antes"])), e(valor(r["depois"])), e(quando(c["gerado_em"]).replace(" (horário de Brasília)", "")),
                f'<a href="{link_diff(c, r["codigo"])}">ver no GitHub</a>'] for r, t in zip(rev, tipos)]
-    legenda = "".join(f"<li><b>{e(rotulo_tipo(t))}.</b> {e(explicacao_tipo(t))}</li>"
+    legenda = "".join(f"<li><strong>{e(rotulo_tipo(t))}.</strong> {e(explicacao_tipo(t))}</li>"
                       for t in dict.fromkeys(tipos))
     return (f'<h2 id="rev-t">Valores alterados ({len(rev)})</h2>\n'
             '<p>Datas que já estavam no histórico e voltaram do Banco Central com outro valor.</p>\n'
@@ -142,7 +142,7 @@ def verificacao(gerado_em: str | None) -> str:
     """Última verificação, separada da última mudança. Preenchida no navegador
     por mudancas.js (API pública do GitHub Actions); sem JS, a frase fixa."""
     return (f'<p data-verificacao data-publicado="{e(gerado_em or "")}" data-repo="{REPO}">'
-            "<b>Última verificação:</b> a coleta tenta consultar o Banco Central de hora em hora. Quando nenhum "
+            "<strong>Última verificação:</strong> a coleta tenta consultar o Banco Central de hora em hora. Quando nenhum "
             "dado muda, ela só renova o sinal de vida da última conferência, no máximo a cada 6 horas.</p>")
 
 
@@ -152,7 +152,7 @@ def corpo(dados: dict, versao: dict) -> str:
         sha = versao.get("sha")
         atual = (f' Os dados no ar são os do commit <a href="{REPO_URL}/commit/{sha}">{e(sha[:7])}</a>.'
                  if sha else "")
-        return (f'<div class="estado"><p><b>Primeira publicação desta página.</b> Ainda não há uma coleta anterior '
+        return (f'<div class="estado"><p><strong>Primeira publicação desta página.</strong> Ainda não há uma coleta anterior '
                 f"registrada para comparar, então não dá para dizer o que é novo e o que foi revisado.{atual}</p>"
                 "<p>A partir da próxima coleta que trouxer dados novos, esta página lista as observações novas e as "
                 "revisões, com o valor anterior e o novo.</p>"
@@ -168,7 +168,7 @@ def corpo(dados: dict, versao: dict) -> str:
                 "para as séries que já existiam.</p>")
     n_rev, n_obs = len(c.get("revisoes", [])), len(c.get("novas", []))
     resumo = f"{n_obs} observação(ões) nova(s) e {n_rev} valor(es) alterado(s)."
-    html = (f'<div class="estado"><p><b>Última mudança publicada:</b> {e(quando(c["gerado_em"]))}{sobre}{comp}.</p>'
+    html = (f'<div class="estado"><p><strong>Última mudança publicada:</strong> {e(quando(c["gerado_em"]))}{sobre}{comp}.</p>'
             f"<p>{resumo}</p>{sem_base}" + verificacao(c["gerado_em"]) + "</div>\n"
             + secao_revisoes(c) + "\n" + secao_novas(c) + "\n" + secao_series_novas(c))
     if len(coletas) > 1:

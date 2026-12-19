@@ -174,7 +174,7 @@ class TestCalculos(unittest.TestCase):
             for chave in ("ipca", "igpm", "inpc", "igpdi"):
                 html = (DOCS / "correcao" / chave / "index.html").read_text(encoding="utf-8")
                 ref = re.search(r"acumulado nos 12 meses até ([a-zç]+) de (\d{4})", html)
-                fator_txt = re.search(r"Fator: <b>([0-9,]+)</b>", html).group(1)
+                fator_txt = re.search(r"Fator: <strong>([0-9,]+)</strong>", html).group(1)
                 meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
                          "setembro", "outubro", "novembro", "dezembro"]
                 m, a = meses.index(ref.group(1)) + 1, int(ref.group(2))

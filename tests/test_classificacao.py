@@ -36,7 +36,7 @@ class Classificar(unittest.TestCase):
     def test_A_cdi_de_novembro_e_atualizacao_de_periodo_em_andamento(self):
         self.assertEqual(T.classificar("revisao", 4391, "01/11/2026", COLETA["gerado_em"]), "andamento")
         html = M.pagina({"coletas": [COLETA]}, {})
-        self.assertIn("<b>Atualização de período em andamento</b></td><td>0,76</td><td>0,82</td>"
+        self.assertIn("<strong>Atualização de período em andamento</strong></td><td>0,76</td><td>0,82</td>"
                       "<td>26/11/2026 às 11:27</td>", html)
         self.assertNotRegex(html.lower(), r"corre[çc][ãa]o|erro do produtor|revis[ãa]o metodol")
 

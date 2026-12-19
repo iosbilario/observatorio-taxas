@@ -201,33 +201,33 @@ def _frase(b: dict, pts: list[dict]) -> str:
     v = fmt_num(cur, b["casas"])
     if b["cod"] == 432:
         desde, antes = vigencia_meta(pts)
-        txt = f"A Meta Selic definida pelo Copom é de <b>{v}% ao ano</b>, em vigor desde {desde.strftime('%d/%m/%Y')}"
+        txt = f"A Meta Selic definida pelo Copom é de <strong>{v}% ao ano</strong>, em vigor desde {desde.strftime('%d/%m/%Y')}"
         if antes is not None:
             txt += f", quando passou de {fmt_num(antes, 2)}% para {v}%"
         return txt + f". Última observação na série 432 do Banco Central: {ref.strftime('%d/%m/%Y')}."
     if b["cod"] == 13522:
-        return (f"O IPCA acumulou <b>{v}%</b> nos 12 meses até {_mes(ref)}, pela série 13522 do Banco Central. "
+        return (f"O IPCA acumulou <strong>{v}%</strong> nos 12 meses até {_mes(ref)}, pela série 13522 do Banco Central. "
                 "O índice é do IBGE.")
     if b["cod"] == 1:
-        return (f"O dólar PTAX de venda ficou em <b>R$ {v}</b> na cotação de {ref.strftime('%d/%m/%Y')}. "
+        return (f"O dólar PTAX de venda ficou em <strong>R$ {v}</strong> na cotação de {ref.strftime('%d/%m/%Y')}. "
                 "É a taxa de referência do Banco Central, calculada todo dia útil.")
     if b["cod"] == 189:
         fator = 1.0
         for p in pts[-12:]:
             fator *= 1 + p["v"] / 100
         ac = (fator - 1) * 100
-        return (f"O IGP-M variou <b>{v}%</b> em {_mes(ref)} e acumula {fmt_num(ac, 2)}% em 12 meses. "
+        return (f"O IGP-M variou <strong>{v}%</strong> em {_mes(ref)} e acumula {fmt_num(ac, 2)}% em 12 meses. "
                 f"Um aluguel de R$ 2.000,00 reajustado por ele vai a R$ {fmt_num(aplica_fator(2000, fator), 2)}.")
     if b["cod"] == 24369:
-        return (f"A desocupação ficou em <b>{v}%</b> no trimestre móvel até {_mes(ref)}, "
+        return (f"A desocupação ficou em <strong>{v}%</strong> no trimestre móvel até {_mes(ref)}, "
                 "segundo a PNAD Contínua do IBGE.")
     if b["cod"] == 1619:
-        return (f"O salário mínimo está em <b>R$ {v}</b> na competência de {_mes(ref)}, "
+        return (f"O salário mínimo está em <strong>R$ {v}</strong> na competência de {_mes(ref)}, "
                 "pela série 1619 do Banco Central.")
     if b["cod"] == 4389:
-        return (f"O CDI ficou em <b>{v}% ao ano</b> na taxa de {ref.strftime('%d/%m/%Y')}, "
+        return (f"O CDI ficou em <strong>{v}% ao ano</strong> na taxa de {ref.strftime('%d/%m/%Y')}, "
                 "pela série 4389 do Banco Central. É a referência da renda fixa.")
-    return f"<b>{v}</b>"
+    return f"<strong>{v}</strong>"
 
 
 def bloco_boletim() -> str:
@@ -312,8 +312,8 @@ def bloco_var() -> str:
         '<div class="recibo-mini">'
         '<p class="rc-h">RECIBO · VAR DA ECONOMIA</p>'
         f'<p class="rc-claim">{esc(claim)}</p>'
-        f'<div class="rc-row"><span>{esc(rot(a1))} a {esc(rot(a2))} · {esc(dur(obs_a))}</span><b>{fmt_num(ac_a)}%</b></div>'
-        f'<div class="rc-row"><span>{esc(rot(b1))} a {esc(rot(b2))} · {esc(dur(obs_b))}</span><b>{fmt_num(ac_b)}%</b></div>'
+        f'<div class="rc-row"><span>{esc(rot(a1))} a {esc(rot(a2))} · {esc(dur(obs_a))}</span><strong>{fmt_num(ac_a)}%</strong></div>'
+        f'<div class="rc-row"><span>{esc(rot(b1))} a {esc(rot(b2))} · {esc(dur(obs_b))}</span><strong>{fmt_num(ac_b)}%</strong></div>'
         f'<p class="rc-vered {vcls}">{vered}</p>'
         + (f'<p class="rc-h">dados do commit {esc(v["curto"])}</p>' if v else "")
         + '</div>'

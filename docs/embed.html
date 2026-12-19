@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-j3BwZ36ifUpSXEFG96WHUhR2TZkJcVKpC/mDRLj3pPQ='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dq0lUqt5hDa34afhzOf0KMXCtaMhRq+cw6FyhxUK8n0='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -101,7 +101,7 @@
   </div>
   <div class="foot">
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
-    <a class="plaq" id="plaq" href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
+    <a class="plaq" id="plaq" href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
   </div>
   <details class="dados" id="dados" hidden>
     <summary>Ver os dados em tabela</summary>
@@ -242,7 +242,7 @@
       var cur = $("cur"), dot = $("curdot"), tip = $("tip");
       cur.setAttribute("x1", px); cur.setAttribute("x2", px); cur.style.opacity = ".6";
       dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.style.opacity = "1";
-      tip.innerHTML = '<b>' + esc(fmt(pontos[i].v)) + '</b> <span class="d">' + esc(dataBonita(pontos[i].d)) + '</span>';
+      tip.innerHTML = '<strong>' + esc(fmt(pontos[i].v)) + '</strong> <span class="d">' + esc(dataBonita(pontos[i].d)) + '</span>';
       tip.style.left = px + "px"; tip.style.top = py + "px"; tip.style.opacity = "1";
     }
     function sai() { var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }

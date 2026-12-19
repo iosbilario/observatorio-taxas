@@ -143,7 +143,7 @@ function confere(nome, ok) { checks.push([nome, !!ok]); }
   const esperado = 1000 * fatorEsperado(433, 130, 142);
   const obtido = valorDoResultado(els.res.innerHTML);
   confere("A: resultado anuncia a correção pelo IPCA",
-    els.res.innerHTML.startsWith("Valor corrigido: <b>R$ ") && els.res.innerHTML.includes("IPCA acumulado no período: "));
+    els.res.innerHTML.startsWith("Valor corrigido: <strong>R$ ") && els.res.innerHTML.includes("IPCA acumulado no período: "));
   confere("A: valor confere com a série do IPCA (tolerância de 2 centavos)",
     obtido !== null && Math.abs(obtido - esperado) < 0.02);
   els.valor.value = "abc";

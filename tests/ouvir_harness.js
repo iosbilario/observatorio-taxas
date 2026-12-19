@@ -132,7 +132,7 @@ function montarCartao() {
     "data-ouvir-botao": "",
     "aria-haspopup": "listbox",
     "aria-expanded": "false",
-    "aria-label": "Velocidade da narração",
+    "aria-label": "Velocidade da narração: 1×",
   });
   botao.textContent = "1×";
   const menu = new El("div", {

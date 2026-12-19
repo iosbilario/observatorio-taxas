@@ -179,7 +179,7 @@ class Pagina(unittest.TestCase):
         nov = html.index("<h2 id=\"novas-t\">Observações novas (1)")
         self.assertLess(rev, nov)
         self.assertIn("<td>IPCA - variação mensal (%)</td><td>competência setembro de 2026</td>"
-                      "<td><b>Alteração em período encerrado</b></td><td>0,48</td><td>0,5</td>"
+                      "<td><strong>Alteração em período encerrado</strong></td><td>0,48</td><td>0,5</td>"
                       "<td>25/11/2026 às 13:26</td>", html)
         self.assertIn("<td>Câmbio USD/BRL - venda</td><td>cotação de 25/11/2026</td><td>—</td><td>5,8825</td>", html)
         ancora = hashlib.sha256(b"data/433_history.json").hexdigest()
@@ -196,7 +196,7 @@ class Pagina(unittest.TestCase):
 
     def test_ultima_verificacao_separada_da_ultima_mudanca(self):
         html = bm.pagina({"coletas": [self.COLETA]}, {})
-        self.assertIn("<b>Última mudança publicada:</b>", html)
+        self.assertIn("<strong>Última mudança publicada:</strong>", html)
         self.assertIn('data-verificacao data-publicado="2026-11-25T13:26:01-03:00"', html)
         self.assertIn("só renova o sinal de vida da última conferência", html)
         self.assertIn("connect-src 'self' https://api.github.com", html)

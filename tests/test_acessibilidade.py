@@ -212,5 +212,171 @@ class TestAuditoria20261219(unittest.TestCase):
         self.assertIn("19 de dezembro de 2026", corpo)
 
 
+def _norm_nome(s: str) -> str:
+    """Normaliza para comparar nome acessível e texto visível (WCAG 2.5.3):
+    sem acento, minúsculas, só letras e dígitos separados por espaço."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def _luminancia(hexcor: str) -> float:
+    hexcor = hexcor.lstrip("#")
+    r, g, b = (int(hexcor[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+    def lin(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def _contraste(fg: str, bg: str) -> float:
+    l1, l2 = _luminancia(fg), _luminancia(bg)
+    if l1 < l2:
+        l1, l2 = l2, l1
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+class TestAccessMonitor20261219(unittest.TestCase):
+    """Correções da medição do AccessMonitor de 19/12/2026 (20 páginas):
+    nome acessível com o texto visível, elementos obsoletos, foco, contraste
+    dos selos da home e da 404, botão de submeter, caption em tempo de
+    execução, links em nav, contentinfo e dl."""
+
+    def test_nome_acessivel_contem_o_texto_visivel_no_site_todo(self):
+        from html.parser import HTMLParser
+
+        class Varredura(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.pilha = []
+                self.falhas = []
+                self.ocultos = 0
+
+            def handle_starttag(self, tag, attrs):
+                d = dict(attrs)
+                oculto = (self.ocultos > 0 or d.get("aria-hidden") == "true"
+                          or "hidden" in d)
+                if oculto:
+                    self.ocultos += 1
+                self.pilha.append([tag, d, [], oculto])
+
+            def handle_data(self, data):
+                for el in self.pilha:
+                    el[2].append(data)
+
+            def handle_endtag(self, tag):
+                idx = None
+                for i in range(len(self.pilha) - 1, -1, -1):
+                    if self.pilha[i][0] == tag:
+                        idx = i
+                        break
+                if idx is None:
+                    return
+                el = self.pilha[idx]
+                del self.pilha[idx:]
+                if el[3]:
+                    self.ocultos -= 1
+                t, d, partes, oculto = el
+                if t in ("a", "button") and not oculto:
+                    rotulo = d.get("aria-label")
+                    if rotulo is not None:
+                        vis = _norm_nome("".join(partes))
+                        if vis and vis not in _norm_nome(rotulo):
+                            self.falhas.append(
+                                (t, "".join(partes).strip()[:40], rotulo[:70]))
+
+        falhas = []
+        for pagina in sorted(DOCS.rglob("*.html")):
+            v = Varredura()
+            v.feed(pagina.read_text(encoding="utf-8"))
+            for f in v.falhas:
+                falhas.append((str(pagina.relative_to(DOCS)),) + f)
+        self.assertEqual(falhas, [])
+
+    def test_sem_elemento_obsoleto_b_no_site(self):
+        # A tag obsoleta é escrita por partes para a asserção não se
+        # confundir com o <strong> que a substituiu no site todo.
+        abre = "<" + "b>"
+        fecha = "<" + "/b>"
+        for alvo in sorted(DOCS.rglob("*.html")) + sorted(DOCS.glob("*.js")):
+            texto = alvo.read_text(encoding="utf-8")
+            self.assertNotIn(abre, texto, str(alvo))
+            self.assertNotIn(fecha, texto, str(alvo))
+
+    def test_nenhum_script_remove_o_foco(self):
+        # A medição apontou "JavaScript que remove o foco" em páginas com o
+        # embed; não há blur nem onfocus em nenhum script ou página do site.
+        for alvo in sorted(DOCS.glob("*.js")) + sorted(DOCS.rglob("*.html")):
+            texto = alvo.read_text(encoding="utf-8")
+            self.assertNotIn(".blur(", texto, str(alvo))
+            self.assertNotIn("onfocus", texto, str(alvo))
+
+    def test_selos_de_variacao_da_home_acima_de_4_5(self):
+        home = ler("index.html")
+        claro = re.search(r'html:root\[data-theme\]\{(.*?)\}', home, re.S).group(1)
+        escuro = re.search(
+            r'html:root\[data-theme="dark"\]\{(.*?)\}', home, re.S).group(1)
+        sobe_c = re.search(r"--sobe:(#[0-9a-fA-F]+)", claro).group(1)
+        cai_c = re.search(r"--cai:(#[0-9a-fA-F]+)", claro).group(1)
+        sobe_e = re.search(r"--sobe:(#[0-9a-fA-F]+)", escuro).group(1)
+        cai_e = re.search(r"--cai:(#[0-9a-fA-F]+)", escuro).group(1)
+        # Fundo claro: a superfície branca dos cartões; escuro: o fundo do site.
+        self.assertGreaterEqual(_contraste(sobe_c, "#ffffff"), 4.5)
+        self.assertGreaterEqual(_contraste(cai_c, "#ffffff"), 4.5)
+        self.assertGreaterEqual(_contraste(sobe_e, "#0e1210"), 4.5)
+        self.assertGreaterEqual(_contraste(cai_e, "#0e1210"), 4.5)
+        # A cor nunca é o único código: seta e sinal acompanham o número.
+        self.assertIn("▲", home)
+        self.assertIn("▼", home)
+        self.assertIn("■", home)
+
+    def test_404_botao_principal_acima_de_4_5(self):
+        pagina = ler("404.html")
+        m = re.search(
+            r"\.e404-acoes a:first-child\{background:linear-gradient\(180deg,"
+            r"(#[0-9a-fA-F]+),(#[0-9a-fA-F]+)\)", pagina)
+        self.assertIsNotNone(m)
+        for parada in m.groups():
+            self.assertGreaterEqual(_contraste("#ffffff", parada), 4.5)
+
+    def test_formularios_com_botao_de_submeter(self):
+        sim = ler("simulador-cdi/index.html")
+        form_sim = sim.split('<form id="form-sim"')[1].split("</form>")[0]
+        self.assertIn('<button type="submit">Simular</button>', form_sim)
+        comp = ler("comparador/index.html")
+        form_comp = comp.split('<form id="form-comp"')[1].split("</form>")[0]
+        self.assertIn('<button type="submit">Comparar</button>', form_comp)
+
+    def test_simulador_da_nome_a_tabela_gerada_em_execucao(self):
+        js = ler("simulador-cdi.js")
+        self.assertIn('el("caption", "Memória de cálculo da simulação', js)
+
+    def test_noticia_links_de_continuar_dentro_de_nav(self):
+        for slug in ("rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
+                     "paf-2027-divida-federal-11-5-trilhoes",
+                     "lci-lca-imposto-de-renda-5-por-cento"):
+            pagina = ler(f"noticias/{slug}/index.html")
+            self.assertIn('<h2 id="continuar-conta">Para continuar a conta</h2>',
+                          pagina)
+            bloco = pagina.split('<nav aria-labelledby="continuar-conta">')[1]
+            bloco = bloco.split("</nav>")[0]
+            self.assertIn('class="pill"', bloco)
+
+    def test_en_rodape_fora_do_main(self):
+        for rel in ("en/index.html", "en/indicadores/cdi/index.html"):
+            pagina = ler(rel)
+            self.assertLess(pagina.index("</main>"), pagina.index("<footer>"))
+
+    def test_sobre_dt_dd_filhos_diretos_do_dl(self):
+        sobre = ler("sobre/index.html")
+        self.assertNotIn("<dl>\n<div>", sobre)
+        self.assertNotIn("<dl><div", sobre)
+        self.assertIn('<dl class="total">', sobre)
+        # O layout de duas colunas do recibo virou grade do próprio dl.
+        self.assertIn(".recibo dl{margin:0;display:grid", sobre)
+
+
 if __name__ == "__main__":
     unittest.main()
