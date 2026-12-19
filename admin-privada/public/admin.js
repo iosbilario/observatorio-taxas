@@ -161,7 +161,9 @@
   function cardRanking(r) {
     var c = card("Notícias mais engajadas",
       "Interações são as reações com emoji ao fim de cada notícia, somadas. " +
-      "Notícia sem reação entra com zero, para dar para ver o que ainda não engajou.");
+      "Notícia sem reação entra com zero, para dar para ver o que ainda não engajou. " +
+      "Reproduções são os plays da narração \"Ouvir esta notícia\", contados no " +
+      "primeiro play de cada carregamento de página.");
     var itens = (r && r.noticias) || [];
     if (!itens.length) {
       c.appendChild(el("p", "Ainda sem notícias no ranking.", "vazio"));
@@ -170,6 +172,11 @@
     c.appendChild(el("p", fmt(r.total_interacoes) +
       (r.total_interacoes === 1 ? " interação no total, em " : " interações no total, em ") +
       itens.length + (itens.length === 1 ? " notícia." : " notícias."), "mut"));
+    if (typeof r.total_reproducoes === "number") {
+      c.appendChild(el("p", fmt(r.total_reproducoes) +
+        (r.total_reproducoes === 1 ? " reprodução" : " reproduções") +
+        " da narração no total.", "mut"));
+    }
     var mx = Math.max.apply(null, itens.map(function (n) { return n.total; }).concat([1]));
     var ol = el("ol", null, "ranking");
     itens.forEach(function (n) {
@@ -187,6 +194,12 @@
         quebra.appendChild(el("span", emoji + " " + fmt(q), q ? null : "zero"));
       });
       li.appendChild(quebra);
+      var plays = el("span", null, "quebra");
+      var rp = n.reproducoes || 0;
+      plays.appendChild(el("span",
+        "▶ " + fmt(rp) + (rp === 1 ? " reprodução" : " reproduções"),
+        rp ? null : "zero"));
+      li.appendChild(plays);
       var tr = el("span", null, "trilho"), barra = el("i");
       barra.style.width = (100 * n.total / mx).toFixed(1) + "%";
       tr.appendChild(barra); li.appendChild(tr);

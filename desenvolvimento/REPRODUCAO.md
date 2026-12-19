@@ -60,6 +60,49 @@ git status --short                      # só docs/index.html muda (hash do comm
 
 Não rode `fetch.py` nem `backfill.py` nesse caso: eles buscariam dados novos.
 
+## Narração das notícias ("Ouvir esta notícia")
+
+Notícia nova nasce com a narração em áudio, gerada na publicação e
+versionada junto da página:
+
+1. Adapte o texto do artigo para fala num roteiro de uma voz só:
+   números, valores e siglas por extenso, do jeito que se lê em voz alta
+   (por exemplo, "10,9 trilhões de reais" vira "dez vírgula nove
+   trilhões de reais" e "PAF" vira "P A F"), sem mudar nenhum fato nem
+   número. Legenda de foto, legenda do gráfico e a lista de fontes não
+   entram na narração; o fechamento avisa que as fontes estão na página.
+2. Gere o MP3 com a voz fixa do narrador das notícias (a mesma voz
+   masculina do podcast, pt-BR) e confira a duração em segundos.
+   Recodifique para mono a 48 kbps, que é o arquivo que vai ao ar:
+   `ffmpeg -i narracao.mp3 -ac 1 -ar 44100 -b:a 48k audio.mp3`.
+3. Salve o arquivo como `audio.mp3` na pasta da notícia em
+   `docs/noticias/<slug>/` e preencha no artigo, em
+   `scripts/build_noticias.py`, os campos `audio` (nome do arquivo) e
+   `audio_segundos` (duração medida). Regenere com
+   `python scripts/build_noticias.py` e o restante do pipeline.
+4. Sem os campos `audio` e `audio_segundos`, a notícia sai sem player,
+   sem o script do contador e sem buraco na página. Notícia antiga só
+   ganha narração quando o áudio dela for gerado e os campos forem
+   preenchidos, no mesmo esquema.
+
+O player aparece no topo do artigo, logo depois do título e dos
+metadados, com `<audio controls preload="none">`: nada baixa antes do
+play. A duração aparece ao lado do player e no JSON-LD da notícia
+(`AudioObject`).
+
+### Contador de reproduções
+
+O primeiro play de cada carregamento de página é contado por
+`docs/ouvir.js` (que só entra nas páginas com áudio) num pedido
+fire-and-forget ao Worker público das reações, na rota
+`POST https://reacoes.observatoriodetaxas.tec.br/audio`, que soma a
+chave `audio:<slug>` no mesmo KV das reações. Se o contador estiver
+fora, a reprodução segue normal: nada na página espera por ele. O
+total por notícia aparece só na admin privada
+(`admin.observatoriodetaxas.tec.br`), no cartão "Notícias mais
+engajadas", junto das reações, atrás do login. Nada de contagem
+aparece publicamente na página da notícia.
+
 - **Data de referência dos dados:** `data/meta.json` (`gerado_em`) registra a
   última coleta com mudança; cada `data/<codigo>_history.json` traz a data de
   referência de cada ponto (dia 1 do mês, para os índices mensais).

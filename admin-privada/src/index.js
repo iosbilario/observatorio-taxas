@@ -120,7 +120,7 @@ export async function rankingNoticias(env, buscar = fetch) {
       const contagens = {};
       for (const e of EMOJIS) contagens[e] = 0;
       porSlug.set(slug, { slug, titulo: null, url: `${SITE}/noticias/${slug}/`,
-        total: 0, contagens, ordem: porSlug.size });
+        total: 0, contagens, reproducoes: 0, ordem: porSlug.size });
     }
     return porSlug.get(slug);
   };
@@ -156,12 +156,29 @@ export async function rankingNoticias(env, buscar = fetch) {
       }
       cursor = pagina.list_complete ? null : pagina.cursor;
     } while (cursor);
+    // Reproduções da narração "Ouvir esta notícia": o mesmo Worker
+    // público grava audio:{slug} no mesmo KV a cada primeiro play por
+    // carregamento de página. Aqui é só leitura, atrás do login.
+    let cursorAudio;
+    do {
+      const paginaAudio = await env.REACOES_KV.list({ prefix: "audio:", cursor: cursorAudio });
+      for (const { name } of paginaAudio.keys) {
+        if (!name.startsWith("audio:")) continue;
+        const slug = name.slice("audio:".length);
+        if (!slug) continue;
+        const valor = Math.max(0,
+          parseInt((await env.REACOES_KV.get(name)) || "0", 10) || 0);
+        garantir(slug).reproducoes = valor;
+      }
+      cursorAudio = paginaAudio.list_complete ? null : paginaAudio.cursor;
+    } while (cursorAudio);
   }
   const noticias = [...porSlug.values()]
     .sort((a, b) => b.total - a.total || a.ordem - b.ordem)
     .map(({ ordem, ...n }) => ({ ...n, titulo: n.titulo || n.slug.replace(/-/g, " ") }));
   return { noticias,
     total_interacoes: noticias.reduce((s, n) => s + n.total, 0),
+    total_reproducoes: noticias.reduce((s, n) => s + (n.reproducoes || 0), 0),
     gerado_em: new Date().toISOString() };
 }
 

@@ -545,6 +545,56 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
+    def test_ouvir_no_paf_com_player_duracao_e_arquivo(self):
+        self.assertIn('class="ouvir"', self.paf)
+        self.assertIn("Ouvir esta notícia", self.paf)
+        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.paf)
+        self.assertIn(f'data-ouvir="{SLUG_PAF}"', self.paf)
+        self.assertIn("11 min 37 s", self.paf)
+        self.assertIn('<script src="../../ouvir.js" defer></script>', self.paf)
+        self.assertIn('"@type": "AudioObject"', self.paf)
+        self.assertIn('"duration": "PT11M37S"', self.paf)
+        self.assertIn(
+            f'"contentUrl": "https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/audio.mp3"',
+            self.paf)
+        # No topo do artigo: depois do cabeçalho e antes do texto.
+        self.assertLess(self.paf.index('class="ouvir"'),
+                        self.paf.index('class="situacao"'))
+        arquivo = DOCS / "noticias" / SLUG_PAF / "audio.mp3"
+        self.assertTrue(arquivo.is_file())
+        # MP3 de verdade (cabeçalho ID3 ou sincronismo de quadro) e com
+        # tamanho de narração, não um arquivo vazio ou placeholder.
+        with arquivo.open("rb") as fh:
+            inicio = fh.read(3)
+        self.assertTrue(inicio == b"ID3" or inicio[:2] == b"\xff\xfb")
+        self.assertGreater(arquivo.stat().st_size, 1_000_000)
+
+    def test_ouvir_so_aparece_em_quem_tem_audio(self):
+        for artigo in build_noticias.ARTIGOS:
+            html = self.saida[f"noticias/{artigo['slug']}/index.html"]
+            if artigo.get("audio"):
+                self.assertIn('class="ouvir"', html, artigo["slug"])
+                self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
+                self.assertIn('<script src="../../ouvir.js" defer></script>',
+                              html, artigo["slug"])
+                self.assertTrue(
+                    (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
+                    artigo["slug"])
+                self.assertGreater(artigo.get("audio_segundos") or 0, 0,
+                                   artigo["slug"])
+            else:
+                self.assertNotIn('class="ouvir"', html, artigo["slug"])
+                self.assertNotIn("ouvir.js", html, artigo["slug"])
+                self.assertNotIn("AudioObject", html, artigo["slug"])
+
+    def test_ouvir_js_conta_primeiro_play_sem_bloquear(self):
+        js = (DOCS / "ouvir.js").read_text(encoding="utf-8")
+        self.assertIn("https://reacoes.observatoriodetaxas.tec.br/audio", js)
+        self.assertIn('"X-Ouvir": "1"', js)
+        self.assertIn('addEventListener("play"', js)
+        self.assertIn("keepalive: true", js)
+        self.assertIn(".catch(", js)
+
     def test_compartilhar_em_todas_as_noticias(self):
         for artigo in build_noticias.ARTIGOS:
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]

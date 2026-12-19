@@ -73,6 +73,7 @@ test("ranking de notícias soma reações, ordena e exige sessão", async () => 
   const dados = {
     "reacao:noticia-a:👏": "2", "reacao:noticia-a:📈": "1",
     "reacao:noticia-b:🤔": "5", "limite:abc": "9",
+    "audio:noticia-a": "7", "audio:noticia-c": "3",
   };
   const envRanking = { ...env, REACOES_KV: {
     list: async () => ({ keys: Object.keys(dados).map((name) => ({ name })),
@@ -103,6 +104,10 @@ test("ranking de notícias soma reações, ordena e exige sessão", async () => 
       [["noticia-b", 5], ["noticia-a", 3], ["noticia-c", 0]]);
     assert.equal(corpo.noticias[1].titulo, "Notícia A & tal");
     assert.equal(corpo.noticias[1].contagens["👏"], 2);
+    assert.equal(corpo.total_reproducoes, 10);
+    assert.equal(corpo.noticias[1].reproducoes, 7);
+    assert.equal(corpo.noticias[0].reproducoes, 0);
+    assert.equal(corpo.noticias[2].reproducoes, 3);
     assert.equal(corpo.noticias[2].url,
       "https://observatoriodetaxas.tec.br/noticias/noticia-c/");
   } finally { globalThis.fetch = fetchOriginal; }

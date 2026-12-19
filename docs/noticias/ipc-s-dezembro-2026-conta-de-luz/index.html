@@ -146,6 +146,11 @@ svg.grafico{width:100%;height:auto;display:block}
 .noticia .compartilhar .confirmacao:empty{display:none}
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
+.noticia .ouvir{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;border:1px solid var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.9rem 0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
+.noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
+.noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
 .noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -436,6 +441,7 @@ situação datada e a data de revisão, no mesmo endereço.</p>
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
+
 </article>
 
 </main>
