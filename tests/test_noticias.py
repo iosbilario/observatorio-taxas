@@ -782,8 +782,11 @@ class Noticias(unittest.TestCase):
             self.assertIn("utm_source=copiar-link", html)
             self.assertIn('aria-live="polite"', html)
             self.assertNotIn("instagram.com/sharer", html)
-            # Linha compacta: ícone e nome curto, sem o rótulo comprido.
-            for rotulo in ("<span>WhatsApp</span>", "<span>Insta</span>",
+            # Linha compacta: ícone e nome da rede, sem o rótulo comprido.
+            # O nome vai inteiro ("Instagram", não "Insta") porque o nome
+            # acessível precisa conter o texto visível palavra por palavra
+            # (WCAG 2.5.3; remedição do AccessMonitor de 19/12/2026).
+            for rotulo in ("<span>WhatsApp</span>", "<span>Instagram</span>",
                            "<span>Facebook</span>", "<span>X</span>",
                            "<span>Copiar</span>"):
                 self.assertEqual(html.count(rotulo), 2, rotulo)

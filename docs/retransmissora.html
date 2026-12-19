@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-adyoSE92EiAiSllsNFUBy71wbUkhVcSoW32LSCOTx+M='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-V2cXKJ+6WFNKoMqKrNzrnOGmE6+TgLMkGTCegC5LyAo='; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -197,8 +197,8 @@
             <button class="seg" type="button" data-p="custom" aria-pressed="false">Personalizado</button>
           </div>
           <div class="dois" id="customRow" style="margin-top:.6rem; display:none">
-            <div><label for="de">De</label><input type="month" id="de" /></div>
-            <div><label for="ate">Até</label><input type="month" id="ate" /></div>
+            <div><label for="de">De</label><input type="month" id="de" disabled /></div>
+            <div><label for="ate">Até</label><input type="month" id="ate" disabled /></div>
           </div>
         </div>
         <div class="row2">
@@ -450,6 +450,10 @@
         st.periodo = b.dataset.p;
         Array.prototype.forEach.call(this.querySelectorAll(".seg"), function (x) { x.setAttribute("aria-pressed", x === b); });
         $("customRow").style.display = st.periodo === "custom" ? "grid" : "none";
+        // Campo oculto também fica desabilitado: sem isso, parte dos
+        // avaliadores conta o input escondido como focável e aponta
+        // "JavaScript que remove o foco" (remedição de 19/12/2026).
+        $("de").disabled = $("ate").disabled = st.periodo !== "custom";
         atualiza();
       });
       $("de").addEventListener("change", function () { if (st.periodo === "custom") atualiza(); });

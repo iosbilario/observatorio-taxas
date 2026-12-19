@@ -46,6 +46,9 @@ NOTICIA_CSS = """
 .noticia .situacao{border:1px solid var(--linha);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
 .noticia .situacao p{margin:0}
 .noticia .fontes li{overflow-wrap:anywhere}
+.noticia .continuar-lista{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0 0 1rem}
+.noticia .continuar-lista li{margin:0}
+.noticia .continuar-lista .pill{margin:0}
 .noticia figure.embed{margin:1rem 0}
 .noticia figure.embed iframe{display:block;width:100%;max-width:100%;height:400px;border:1px solid var(--linha);border-radius:10px;background:#fff}
 .noticia figure.embed figcaption{color:var(--papel-45);font-size:.85rem;line-height:1.5;margin-top:.45rem}
@@ -1671,7 +1674,7 @@ def compartilhar(artigo: dict, url: str, posicao: str = "início") -> str:
 <a href="{e(wa)}" target="_blank" rel="noopener"
  aria-label="Compartilhar no WhatsApp">{icone.format('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/>')}<span>WhatsApp</span></a>
 <button type="button" data-compartilhar-nativo data-url="{e(insta)}"
- data-titulo="{e(titulo)}" aria-label="Compartilhar no Instagram">{icone.format('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>')}<span>Insta</span></button>
+ data-titulo="{e(titulo)}" aria-label="Compartilhar no Instagram">{icone.format('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>')}<span>Instagram</span></button>
 <a href="{e(fb)}" target="_blank" rel="noopener"
  aria-label="Compartilhar no Facebook">{icone.format('<path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8c0-.5.4-.8.9-.8H15z"/>')}<span>Facebook</span></a>
 <a href="{e(x)}" target="_blank" rel="noopener"
@@ -1819,13 +1822,23 @@ def _nav_continuar(corpo: str) -> str:
     de nav" (nível A) na notícia do RPM. O <nav> ganha o nome do próprio
     título da seção por aria-labelledby, e o padrão vale para toda notícia
     que tenha o bloco, não só para a medida.
+
+    Na remedição depois do PR #195, a notícia do RPM seguiu com 1 caso:
+    dentro do <nav>, as pílulas continuavam irmãs adjacentes dentro de um
+    <p>, sem agrupamento em lista. A lista (<ul> de <li>) é o agrupamento
+    canônico de links de navegação e fecha o padrão nas duas leituras da
+    regra (nav e lista), então o bloco sai como lista dentro do <nav>.
     """
     padrao = re.compile(
         r'(<h2)(>Para continuar a conta</h2>)\s*<p>(\s*(?:<a class="pill"[^>]*>.*?</a>\s*)+)</p>',
         re.S)
     def troca(m: re.Match) -> str:
+        itens = "\n".join(
+            f"<li>{a}</li>"
+            for a in re.findall(r'<a class="pill"[^>]*>.*?</a>', m.group(3), re.S))
         return (f'{m.group(1)} id="continuar-conta"{m.group(2)}\n'
-                f'<nav aria-labelledby="continuar-conta"><p>{m.group(3)}</p></nav>')
+                f'<nav aria-labelledby="continuar-conta">'
+                f'<ul class="continuar-lista">\n{itens}\n</ul></nav>')
     return padrao.sub(troca, corpo)
 
 

@@ -116,7 +116,7 @@
       st.indicadores.forEach(function (k, i) {
         if (i) p.appendChild(document.createTextNode(i === st.indicadores.length - 1 ? " e " : ", "));
         p.appendChild(document.createTextNode((k === "ipca" ? "o IPCA" : k === "cdi" ? "o CDI" : "a Selic") + " acumulou "));
-        p.appendChild(el("b", C.br(res.resultado[k].pct, 2) + "%"));
+        p.appendChild(el("strong", C.br(res.resultado[k].pct, 2) + "%"));
         if (st.ver === "reais") p.appendChild(document.createTextNode(" (R$ 1.000 → R$ " + C.br(1000 * res.resultado[k].fator, 2) + ")"));
       });
       p.appendChild(document.createTextNode("."));
