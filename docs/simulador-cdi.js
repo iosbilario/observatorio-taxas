@@ -87,7 +87,7 @@
       var liquido = final - st.valor;
       var p = el("p", null, "resultado");
       p.appendChild(document.createTextNode(reais(st.valor) + " a " + C.br(st.percentual, st.percentual % 1 ? 2 : 0) + "% do CDI, de " + dbr(r.inicio) + " a " + dbr(r.fim) + ": "));
-      p.appendChild(el("b", reais(final)));
+      p.appendChild(el("strong", reais(final)));
       p.appendChild(document.createTextNode(tr ? " líquidos num CDB." : " brutos."));
       box.appendChild(p);
       var dl = el("dl", null, "ficha");

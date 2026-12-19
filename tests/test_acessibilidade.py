@@ -378,5 +378,144 @@ class TestAccessMonitor20261219(unittest.TestCase):
         self.assertIn(".recibo dl{margin:0;display:grid", sobre)
 
 
+class TestAccessMonitorRestos20261219(unittest.TestCase):
+    """Restos da remedição do AccessMonitor de 19/12/2026, depois do
+    PR #195: os padrões que os contratos daquele PR não enxergavam.
+    Medição e remedição em observatorio-linkedin/acessibilidade/."""
+
+    def test_instagram_sem_abreviacao_no_rotulo_visivel(self):
+        # O botão de compartilhar no Instagram mostrava "Insta" com
+        # aria-label "Compartilhar no Instagram". A varredura do PR #195
+        # usa contenção de substring ("insta" está dentro de "instagram")
+        # e não via o problema; a regra 2.5.3 comparada por palavra via.
+        # O rótulo visível virou o nome inteiro da rede.
+        fonte = (ROOT / "scripts" / "build_noticias.py").read_text(encoding="utf-8")
+        self.assertIn("<span>Instagram</span>", fonte)
+        self.assertNotIn("<span>Insta</span>", fonte)
+        for pagina in sorted((DOCS / "noticias").glob("*/index.html")):
+            texto = pagina.read_text(encoding="utf-8")
+            self.assertNotIn("<span>Insta</span>", texto, str(pagina))
+            if 'aria-label="Compartilhar no Instagram"' in texto:
+                self.assertIn("<span>Instagram</span>", texto, str(pagina))
+
+    def test_nome_acessivel_contem_o_texto_visivel_por_palavra(self):
+        # Versão por palavra da varredura do PR #195, só nas notícias:
+        # cada palavra do texto visível de um link ou botão com aria-label
+        # precisa ser uma palavra inteira do nome acessível.
+        from html.parser import HTMLParser
+
+        class Varredura(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.pilha = []
+                self.falhas = []
+                self.ocultos = 0
+
+            def handle_starttag(self, tag, attrs):
+                d = dict(attrs)
+                oculto = (self.ocultos > 0 or d.get("aria-hidden") == "true"
+                          or "hidden" in d)
+                if oculto:
+                    self.ocultos += 1
+                self.pilha.append([tag, d, [], oculto])
+
+            def handle_data(self, data):
+                for el in self.pilha:
+                    el[2].append(data)
+
+            def handle_endtag(self, tag):
+                idx = None
+                for i in range(len(self.pilha) - 1, -1, -1):
+                    if self.pilha[i][0] == tag:
+                        idx = i
+                        break
+                if idx is None:
+                    return
+                el = self.pilha[idx]
+                del self.pilha[idx:]
+                if el[3]:
+                    self.ocultos -= 1
+                t, d, partes, oculto = el
+                if t in ("a", "button") and not oculto:
+                    rotulo = d.get("aria-label")
+                    if rotulo is not None:
+                        vis = _norm_nome("".join(partes)).split()
+                        nome = set(_norm_nome(rotulo).split())
+                        faltando = [p for p in vis if p not in nome]
+                        if faltando:
+                            self.falhas.append(
+                                (t, "".join(partes).strip()[:40], rotulo[:70]))
+
+        falhas = []
+        for pagina in sorted((DOCS / "noticias").rglob("*.html")):
+            v = Varredura()
+            v.feed(pagina.read_text(encoding="utf-8"))
+            for f in v.falhas:
+                falhas.append((str(pagina.relative_to(DOCS)),) + f)
+        self.assertEqual(falhas, [])
+
+    def test_continuar_eh_lista_dentro_do_nav(self):
+        # O PR #195 envolveu as pílulas em <nav>, mas elas seguiram irmãs
+        # adjacentes dentro de um <p> e a remedição manteve 1 caso na
+        # notícia do RPM. O agrupamento vira lista dentro do nav.
+        for slug in ("rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
+                     "paf-2027-divida-federal-11-5-trilhoes",
+                     "lci-lca-imposto-de-renda-5-por-cento",
+                     "ipc-s-dezembro-2026-conta-de-luz"):
+            pagina = ler(f"noticias/{slug}/index.html")
+            bloco = pagina.split('<nav aria-labelledby="continuar-conta">')[1]
+            bloco = bloco.split("</nav>")[0]
+            self.assertIn('<ul class="continuar-lista">', bloco, slug)
+            self.assertIn('<li><a class="pill"', bloco, slug)
+            self.assertNotIn("<p>", bloco, slug)
+
+    def test_js_nao_cria_elemento_obsoleto_em_execucao(self):
+        # A varredura do PR #195 procurava a tag literal nos arquivos; o
+        # elemento obsoleto do simulador e do comparador nasce em tempo de
+        # execução, via createElement no helper el(). O contrato cobre a
+        # fábrica de elementos, não só o texto literal.
+        for alvo in sorted(DOCS.glob("*.js")):
+            texto = alvo.read_text(encoding="utf-8")
+            self.assertNotIn('el("b"', texto, str(alvo))
+            self.assertNotIn("el('b'", texto, str(alvo))
+            self.assertNotIn('createElement("b")', texto, str(alvo))
+            self.assertNotIn("createElement('b')", texto, str(alvo))
+        self.assertIn('el("strong", C.br(res.resultado[k].pct, 2) + "%")',
+                      ler("comparador.js"))
+        self.assertIn('el("strong", reais(final))', ler("simulador-cdi.js"))
+
+    def test_retransmissora_campo_oculto_tambem_desabilitado(self):
+        # Os campos de mês do período personalizado ficam numa linha
+        # display:none até a pessoa escolher "Personalizado". Parte dos
+        # avaliadores só olha o estilo do próprio campo, conta o input
+        # escondido como focável e aponta "JavaScript que remove o foco"
+        # (2 casos na retransmissora). Desabilitado, nenhum avaliador o
+        # conta como focável, e a ordem de tabulação real não muda.
+        pagina = ler("retransmissora.html")
+        self.assertIn('<input type="month" id="de" disabled', pagina)
+        self.assertIn('<input type="month" id="ate" disabled', pagina)
+        self.assertIn('$("de").disabled = $("ate").disabled = '
+                      'st.periodo !== "custom";', pagina)
+
+    def test_selic_deltas_legiveis_no_cartao_escuro(self):
+        # O cartão da Selic na home é sempre escuro (gradiente), nos dois
+        # temas, mas as cores de variação (--sobe/--cai/--igual) trocam
+        # com o tema da página: no tema claro, os valores pensados para
+        # fundo claro ficavam sobre o cartão escuro (medido: 2,12:1 no
+        # delta estável, 2,29:1 no de alta e 1,81:1 no de baixa). O PR
+        # #195 mediu as variáveis contra branco e contra o fundo do tema
+        # escuro, nunca contra o cartão. Aqui o fundo é a parada mais
+        # clara do gradiente composta sobre branco, #353836, e o fundo
+        # sólido da variante sem transparência, #0e1210.
+        home = ler("index.html")
+        for classe, cor in (("up", "#5fd49b"), ("down", "#ff8a80"),
+                            ("flat", "#b9bcb4")):
+            regra = (r"#selic \.num-delta\." + classe + r"\{color:"
+                     + cor + r"\}")
+            self.assertRegex(home, regra)
+            self.assertGreaterEqual(_contraste(cor, "#353836"), 4.5, classe)
+            self.assertGreaterEqual(_contraste(cor, "#0e1210"), 4.5, classe)
+
+
 if __name__ == "__main__":
     unittest.main()
