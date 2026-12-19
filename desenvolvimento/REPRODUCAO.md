@@ -88,7 +88,10 @@ versionada junto da página:
 O player aparece no topo do artigo, logo depois do título e dos
 metadados, com `<audio controls preload="none">`: nada baixa antes do
 play. A duração aparece ao lado do player e no JSON-LD da notícia
-(`AudioObject`).
+(`AudioObject`). O cartão traz também um seletor de velocidade
+(0,75x, 1x, 1,25x, 1,5x e 2x, padrão 1x) que o `docs/ouvir.js` liga ao
+`playbackRate` do áudio; em tela estreita ele quebra para a linha de
+baixo do cartão, sem estourar a largura.
 
 ### Contador de reproduções
 
