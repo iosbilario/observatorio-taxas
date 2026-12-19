@@ -92,7 +92,17 @@ play. A duração aparece ao lado do player e no JSON-LD da notícia
 como no player do UOL: é a foto pública do perfil dele no GitHub,
 baixada e guardada no repositório em `docs/noticias/foto-autor.jpg`
 (96×96, exibida a 44px), sem hotlink; se ele trocar a foto no GitHub,
-baixe a nova e substitua o arquivo. No canto direito da linha do
+baixe a nova e substitua o arquivo. Ao lado do título vai o símbolo
+universal de acessibilidade em SVG inline, pequeno (19px), no azul do
+símbolo (token próprio do componente, `--ouvir-azul`, com variante
+clara no tema escuro): ele marca que a narração é um recurso de
+acessibilidade com voz sintetizada, e não a voz do autor da foto. O
+ícone é decorativo para tecnologia assistiva (`aria-hidden`), a
+dica visual é o atributo `title` do próprio SVG (um elemento
+`<title>` filho vazaria para o título da página na auditoria de
+SEO, que concatena todo `<title>` do documento) e o significado
+vai num span visualmente oculto junto dele ("Recurso de
+acessibilidade, narração por voz sintetizada"). No canto direito da linha do
 player fica a pílula
 única de velocidade, mostrando a taxa atual (padrão 1×): tocar nela
 abre um menu suspenso compacto com as taxas (0,5×, 0,75×, 1×, 1,25×,

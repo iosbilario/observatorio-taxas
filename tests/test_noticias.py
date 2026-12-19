@@ -559,6 +559,23 @@ class Noticias(unittest.TestCase):
             '<img class="ouvir-foto" src="../foto-autor.jpg" '
             'alt="Foto de Leandro Borges Pereira" width="44" '
             'height="44" loading="lazy">', self.paf)
+        # Símbolo universal de acessibilidade ao lado do título, para
+        # deixar claro que a narração é recurso de acessibilidade com
+        # voz sintetizada, e não a voz do autor da foto. Ícone
+        # decorativo para tecnologia assistiva (aria-hidden), com o
+        # significado no span visualmente oculto e o <title> como dica.
+        self.assertIn(
+            '<svg class="ouvir-icone" width="19" height="19" '
+            'viewBox="0 0 24 24" title="Recurso de acessibilidade" '
+            'aria-hidden="true" focusable="false">', self.paf)
+        # Sem elemento <title> dentro do SVG: a auditoria de SEO
+        # concatena o texto de todo <title> ao título da página.
+        inicio = self.paf.index('class="ouvir"')
+        secao = self.paf[inicio:self.paf.index("</section>", inicio)]
+        self.assertNotIn("<title>", secao)
+        self.assertIn(
+            '<span class="ouvir-oculto">Recurso de acessibilidade, '
+            'narração por voz sintetizada</span>', self.paf)
         foto = DOCS / "noticias" / "foto-autor.jpg"
         self.assertTrue(foto.is_file())
         with foto.open("rb") as fh:
@@ -617,6 +634,8 @@ class Noticias(unittest.TestCase):
             if artigo.get("audio"):
                 self.assertIn('class="ouvir"', html, artigo["slug"])
                 self.assertIn('class="ouvir-foto"', html, artigo["slug"])
+                self.assertIn('class="ouvir-icone"', html, artigo["slug"])
+                self.assertIn('class="ouvir-oculto"', html, artigo["slug"])
                 self.assertIn("data-ouvir-taxa", html, artigo["slug"])
                 self.assertIn('class="velocidade-menu"', html, artigo["slug"])
                 self.assertNotIn("data-ouvir-velocidade", html,
@@ -695,6 +714,18 @@ class Noticias(unittest.TestCase):
         self.assertIn(
             ".noticia .ouvir .ouvir-foto{width:44px;height:44px;", css)
         self.assertIn("border-radius:50%;object-fit:cover", css)
+        # Ícone de acessibilidade: pequeno, no azul do símbolo, com
+        # token próprio do componente (o tema Vidro reaponta tokens
+        # genéricos) e variante clara no tema escuro. O span oculto
+        # usa o padrão visualmente oculto, sem ocupar layout.
+        self.assertIn(
+            ".noticia .ouvir .ouvir-icone{width:19px;height:19px;", css)
+        self.assertIn("fill:var(--ouvir-azul)", css)
+        self.assertIn("--ouvir-azul:#0058B8", css)
+        self.assertIn("--ouvir-azul:#7db8ff", css)
+        self.assertIn(
+            ".noticia .ouvir .ouvir-oculto{position:absolute;"
+            "width:1px;height:1px;", css)
 
     @unittest.skipUnless(shutil.which("node"),
                          "node não disponível para a bancada do player")
@@ -757,7 +788,11 @@ class Noticias(unittest.TestCase):
                            "<span>Copiar</span>"):
                 self.assertEqual(html.count(rotulo), 2, rotulo)
             self.assertNotIn('<span class="rotulo">Compartilhar</span>', html)
-            self.assertEqual(html.count('aria-hidden="true" focusable="false"'), 10)
+            # 10 ícones de compartilhar (5 redes x 2 barras) + 1
+            # símbolo de acessibilidade do player "Ouvir esta
+            # notícia", todos decorativos com o mesmo par de
+            # atributos.
+            self.assertEqual(html.count('aria-hidden="true" focusable="false"'), 11)
         css = build_noticias.NOTICIA_CSS
         # O botão genérico da base tem width:100% e margin-top; a pílula
         # precisa cancelar os dois para não virar bloco gigante no celular.
