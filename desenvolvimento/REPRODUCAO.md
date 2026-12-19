@@ -88,19 +88,37 @@ versionada junto da página:
 O player aparece no topo do artigo, logo depois do título e dos
 metadados, com `<audio controls preload="none">`: nada baixa antes do
 play. A duração aparece ao lado do player e no JSON-LD da notícia
-(`AudioObject`). O cartão traz também as pílulas de velocidade
-(0,75x, 1x, 1,25x, 1,5x e 2x, padrão 1x), no padrão dos chips das
-ferramentas do site (vidro, raio total, ativa cheia no dourado), que o
-`docs/ouvir.js` liga ao `playbackRate` do áudio. A taxa escolhida é
-reaplicada a cada começo de reprodução (eventos `play`, `playing` e
-`loadedmetadata`) e vira o `defaultPlaybackRate` do elemento: sem
-isso o Safari do iPhone, que cria o motor de mídia na hora do play e
-começa em 1x, descarta a velocidade escolhida antes do play. Foi o
-defeito da primeira versão do controle, um `<select>` nativo que só
-aplicava a taxa no `change` e ainda destoava do cartão. Em tela
-estreita as pílulas quebram para a linha de baixo do cartão, sem
-estourar a largura. A bancada `tests/ouvir_harness.js`, chamada por
-`tests/test_noticias.py`, trava esse comportamento.
+(`AudioObject`). À esquerda do título vai a foto redonda do autor,
+como no player do UOL: é a foto pública do perfil dele no GitHub,
+baixada e guardada no repositório em `docs/noticias/foto-autor.jpg`
+(96×96, exibida a 44px), sem hotlink; se ele trocar a foto no GitHub,
+baixe a nova e substitua o arquivo. No canto direito da linha do
+player fica a pílula
+única de velocidade, mostrando a taxa atual (padrão 1×): tocar nela
+abre um menu suspenso compacto com as taxas (0,5×, 0,75×, 1×, 1,25×,
+1,5×, 1,75× e 2×), no padrão do player do UOL que o Leandro escolheu
+como referência. Escolher uma opção fecha o menu, troca o rótulo da
+pílula e aplica a taxa; tocar fora do cartão ou apertar Escape também
+fecha. Pílula e menu são de vidro, nos tokens do cartão, e a opção
+atual ganha destaque em dourado suave com o token próprio do
+componente (`--ouvir-ouro`): o `--carimbo` das páginas é reapontado
+pelo tema Vidro para o azul de destaque, então usar `var(--carimbo)`
+pintaria o destaque de azul. O `docs/ouvir.js` liga o menu ao
+`playbackRate` do áudio. A taxa escolhida é reaplicada a cada começo
+de reprodução (eventos `play`, `playing` e `loadedmetadata`) e vira
+o `defaultPlaybackRate` do elemento: sem isso o Safari do iPhone,
+que cria o motor de mídia na hora do play e começa em 1x, descarta
+a velocidade escolhida antes do play. Foi o defeito da primeira
+versão do controle, um `<select>` nativo que só aplicava a taxa no
+`change` e ainda destoava do cartão. A segunda versão, uma fileira
+de pílulas, também foi reprovada: a regra genérica de `button` da
+base das páginas (`width:100%`, `margin-top:14px`) vazava para as
+pílulas, que não declaravam `width:auto` nem `margin:0`, e elas
+empilhavam em largura total com a ativa em azul. Por isso os botões
+do controle atual declaram largura e margem explicitamente, e os
+testes guardam esse contrato. A bancada `tests/ouvir_harness.js`,
+chamada por `tests/test_noticias.py`, trava o comportamento do
+menu e da taxa.
 
 ### Contador de reproduções
 

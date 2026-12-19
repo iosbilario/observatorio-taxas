@@ -2,10 +2,13 @@
 //
 // Uso: node tests/ouvir_harness.js <caminho-do-ouvir.js>
 //
-// Monta o cartão com as pílulas de velocidade num DOM mínimo, carrega o
-// docs/ouvir.js de verdade e exercita o comportamento: tocar na pílula
-// de 1,5x e na de 2x tem que mudar o playbackRate do elemento de áudio,
-// e a taxa tem que SOBREVIVER ao começo da reprodução.
+// Monta o cartão com a pílula única de velocidade e o menu suspenso
+// num DOM mínimo, carrega o docs/ouvir.js de verdade e exercita o
+// comportamento: tocar na pílula abre o menu, escolher 1,5× ou 2× no
+// menu tem que mudar o playbackRate do elemento de áudio, trocar o
+// rótulo da pílula e fechar o menu; tocar fora do cartão ou apertar
+// Escape também fecha. E a taxa tem que SOBREVIVER ao começo da
+// reprodução.
 //
 // O passo darPlayComoNoSafari() reproduz o comportamento do WebKit do
 // iPhone com preload="none": o motor de mídia é criado na hora do play
@@ -90,6 +93,14 @@ class El {
     while (el) { if (el.matches(sel)) return el; el = el.parent; }
     return null;
   }
+  contains(alvo) {
+    let el = alvo;
+    while (el) { if (el === this) return true; el = el.parent; }
+    return false;
+  }
+  get hidden() { return "hidden" in this.attrs; }
+  set hidden(v) { if (v) this.attrs.hidden = ""; else delete this.attrs.hidden; }
+  focus() {}
   querySelectorAll(sel) {
     const achados = [];
     const andar = (el) => el.children.forEach((f) => { if (f.matches(sel)) achados.push(f); andar(f); });
@@ -103,16 +114,33 @@ class El {
 // com áudio: os testes estáticos de tests/test_noticias.py conferem o
 // HTML gerado; aqui o que se confere é o comportamento do script.
 function montarCartao() {
-  const taxas = ["0.75", "1", "1.25", "1.5", "2"];
-  const botoes = taxas.map((t) => {
+  const taxas = [["0.5", "0,5×"], ["0.75", "0,75×"], ["1", "1×"],
+    ["1.25", "1,25×"], ["1.5", "1,5×"], ["1.75", "1,75×"], ["2", "2×"]];
+  const opcoes = taxas.map(([t, rotulo]) => {
     const b = new El("button", {
       type: "button",
+      role: "option",
       "data-ouvir-taxa": t,
-      "aria-pressed": t === "1" ? "true" : "false",
+      "aria-selected": t === "1" ? "true" : "false",
     });
-    if (t === "1") b.classList.add("ativa");
+    b.textContent = rotulo;
     return b;
   });
+  const botao = new El("button", {
+    type: "button",
+    class: "velocidade-botao",
+    "data-ouvir-botao": "",
+    "aria-haspopup": "listbox",
+    "aria-expanded": "false",
+    "aria-label": "Velocidade da narração",
+  });
+  botao.textContent = "1×";
+  const menu = new El("div", {
+    class: "velocidade-menu",
+    role: "listbox",
+    "aria-label": "Velocidade da narração",
+    hidden: "",
+  }, opcoes);
   const audio = new El("audio", {
     controls: "", preload: "none", src: "audio.mp3", "data-ouvir": "slug-teste",
   });
@@ -120,19 +148,26 @@ function montarCartao() {
     new El("span", { class: "ouvir-rotulo" }),
     audio,
     new El("span", { class: "ouvir-duracao" }),
-    new El("div", { class: "ouvir-velocidade" }, [
-      new El("span", { class: "velocidade-rotulo" }),
-      new El("div", { class: "pilulas", role: "group", "aria-label": "Velocidade da narração" }, botoes),
-    ]),
+    new El("div", { class: "ouvir-velocidade" }, [botao, menu]),
   ]);
-  return { cartao, audio, botoes };
+  return { cartao, audio, botao, menu, opcoes };
 }
 
 function carregarOuvirJs(caminho, raiz) {
-  const documento = { querySelectorAll: (sel) => raiz.querySelectorAll(sel) };
+  const ouvintes = {};
+  const documento = {
+    querySelectorAll: (sel) => raiz.querySelectorAll(sel),
+    addEventListener: (tipo, fn) => {
+      (ouvintes[tipo] = ouvintes[tipo] || []).push(fn);
+    },
+    dispatchEvent: (tipo, evento) => {
+      (ouvintes[tipo] || []).slice().forEach((fn) => fn(evento));
+    },
+  };
   const caixa = { document: documento, fetch: () => Promise.resolve({}), console };
   vm.createContext(caixa);
   vm.runInContext(fs.readFileSync(caminho, "utf-8"), caixa, { filename: caminho });
+  return documento;
 }
 
 // O WebKit do iPhone cria o motor de mídia na hora do play e começa em
@@ -156,27 +191,56 @@ if (!caminho) {
   process.exit(2);
 }
 
-const { cartao, audio, botoes } = montarCartao();
-const raiz = new El("body", {}, [cartao]);
-carregarOuvirJs(caminho, raiz);
-const botao = (t) => botoes.find((b) => b.getAttribute("data-ouvir-taxa") === t);
+const { cartao, audio, botao, menu, opcoes } = montarCartao();
+const fora = new El("p");
+const raiz = new El("body", {}, [cartao, fora]);
+const documento = carregarOuvirJs(caminho, raiz);
+const opcao = (t) => opcoes.find((b) => b.getAttribute("data-ouvir-taxa") === t);
 
-botao("1.5").dispatchEvent("click");
-cenario("pílula 1,5x aplica playbackRate 1.5 na hora", audio.playbackRate === 1.5);
-cenario("pílula 1,5x fica ativa e pressionada",
-  botao("1.5").classList.contains("ativa") && botao("1.5").getAttribute("aria-pressed") === "true");
-cenario("pílula 1x perde o destaque",
-  !botao("1").classList.contains("ativa") && botao("1").getAttribute("aria-pressed") === "false");
+cenario("menu começa fechado e a pílula mostra 1×",
+  menu.hidden === true && botao.textContent === "1×" &&
+  botao.getAttribute("aria-expanded") === "false");
+
+botao.dispatchEvent("click");
+cenario("tocar na pílula abre o menu",
+  menu.hidden === false && botao.getAttribute("aria-expanded") === "true");
+
+botao.dispatchEvent("click");
+cenario("tocar de novo na pílula fecha o menu",
+  menu.hidden === true && botao.getAttribute("aria-expanded") === "false");
+
+botao.dispatchEvent("click");
+opcao("1.5").dispatchEvent("click");
+cenario("opção 1,5× aplica playbackRate 1.5 na hora", audio.playbackRate === 1.5);
+cenario("pílula passa a mostrar 1,5× e marca velocidade diferente",
+  botao.textContent === "1,5×" && botao.classList.contains("diferente"));
+cenario("escolher uma opção fecha o menu",
+  menu.hidden === true && botao.getAttribute("aria-expanded") === "false");
+cenario("opção 1,5× fica selecionada e a de 1× perde a seleção",
+  opcao("1.5").getAttribute("aria-selected") === "true" &&
+  opcao("1").getAttribute("aria-selected") === "false");
 
 darPlayComoNoSafari(audio);
 cenario("velocidade 1.5 sobrevive ao começo da reprodução", audio.playbackRate === 1.5);
 
-botao("2").dispatchEvent("click");
-cenario("pílula 2x aplica playbackRate 2", audio.playbackRate === 2);
+botao.dispatchEvent("click");
+documento.dispatchEvent("click", { type: "click", target: fora });
+cenario("tocar fora do cartão fecha o menu", menu.hidden === true);
+
+botao.dispatchEvent("click");
+documento.dispatchEvent("keydown", { type: "keydown", key: "Escape" });
+cenario("Escape fecha o menu", menu.hidden === true);
+
+botao.dispatchEvent("click");
+opcao("2").dispatchEvent("click");
+cenario("opção 2× aplica playbackRate 2", audio.playbackRate === 2);
 darPlayComoNoSafari(audio);
 cenario("velocidade 2 sobrevive ao começo da reprodução", audio.playbackRate === 2);
 
-botao("1").dispatchEvent("click");
-cenario("pílula 1x volta a velocidade ao normal", audio.playbackRate === 1);
+botao.dispatchEvent("click");
+opcao("1").dispatchEvent("click");
+cenario("opção 1× volta a velocidade ao normal e limpa o destaque da pílula",
+  audio.playbackRate === 1 && botao.textContent === "1×" &&
+  !botao.classList.contains("diferente"));
 
 process.exit(falhas ? 1 : 0);
