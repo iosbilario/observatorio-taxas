@@ -517,5 +517,37 @@ class TestAccessMonitorRestos20261219(unittest.TestCase):
             self.assertGreaterEqual(_contraste(cor, "#0e1210"), 4.5, classe)
 
 
+class TestAccessMonitorFinal20261219(unittest.TestCase):
+    """Rodada final da remedição de 19/12/2026, depois do PR #196: o
+    foco marcado nos dois elementos do gráfico incorporado e os nomes
+    dos botões de reação (estes, corrigidos no componente e travados
+    pela bancada de tests/reacoes_harness.js, invocada de
+    tests/test_noticias.py)."""
+
+    def test_embed_sem_nenhuma_api_de_foco(self):
+        # A remedição seguiu marcando "JavaScript que remove o foco"
+        # (F55) nos únicos dois elementos focáveis do embed, o link da
+        # plaquinha e o <summary> da tabela, em todas as páginas com o
+        # gráfico. A investigação desta rodada (corpo do PR) leu o
+        # código do teste do avaliador e rodou o embed num navegador
+        # de verdade: o script do embed não chama nenhuma API de foco,
+        # nenhum dos dois elementos tem handler, e o foco fica preso
+        # nos dois, no embed solto e dentro do iframe das páginas de
+        # série. O que o avaliador lê como "não manteve o foco" é o
+        # activeElement do documento principal, que para qualquer
+        # elemento dentro de iframe é o próprio <iframe>. Este
+        # contrato fixa a metade que é do site: nenhuma API de foco
+        # entra no embed, e os dois elementos seguem sem handler.
+        embed = ler("embed.html")
+        for proibido in (".blur(", ".focus(", "onfocus", "activeElement",
+                         "tabindex"):
+            self.assertNotIn(proibido, embed)
+        self.assertIn(
+            '<a class="plaq" id="plaq" '
+            'href="https://observatoriodetaxas.tec.br" target="_blank" '
+            'rel="noopener noreferrer">', embed)
+        self.assertIn("<summary>Ver os dados em tabela</summary>", embed)
+
+
 if __name__ == "__main__":
     unittest.main()

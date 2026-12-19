@@ -14,6 +14,20 @@
     var escolhida = null;
     try { escolhida = localStorage.getItem(chave); } catch (e) { escolhida = null; }
 
+    // O nome acessível acompanha o texto visível do botão (WCAG 2.5.3):
+    // o que se vê é o emoji mais a contagem, então, com contagem na
+    // tela, ela entra no nome ("Reagir com surpresa, 1 reação"). Sem
+    // contagem, o nome é o da reação. Foi o único caso que restou nas
+    // notícias na remedição do AccessMonitor de 19/12/2026: o botão
+    // que já tinha reação mostrava "😮1" com o nome "Reagir com
+    // surpresa", sem o número.
+    function rotulo(botao, n) {
+      var nome = botao.getAttribute("data-nome");
+      if (!nome) return null;
+      var base = "Reagir com " + nome;
+      if (!n) return base;
+      return base + ", " + n + (n === 1 ? " reação" : " reações");
+    }
     function pintar(contagens) {
       botoes.forEach(function (botao) {
         var emoji = botao.getAttribute("data-emoji");
@@ -21,8 +35,11 @@
           emoji === escolhida ? "true" : "false");
         botao.classList.toggle("ativa", emoji === escolhida);
         if (contagens && typeof contagens[emoji] === "number") {
+          var n = contagens[emoji];
           botao.querySelector(".contagem").textContent =
-            contagens[emoji] > 0 ? String(contagens[emoji]) : "";
+            n > 0 ? String(n) : "";
+          var nome = rotulo(botao, n);
+          if (nome) botao.setAttribute("aria-label", nome);
         }
       });
     }
