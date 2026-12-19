@@ -64,17 +64,27 @@ html[data-theme]:not([data-refy-scope]){
 html[data-theme="light"]{
   --bg:#fbfbfc;--surface:#ffffff;--surface-2:#f3f3f5;
   --ink-1:#0b0b0c;--ink-2:#3d3d42;--ink-3:#66666e;
-  --line:#e4e4e7;--line-soft:#efeff1;
+  --line:#8e8e94;--line-soft:#efeff1;
   --obs-destaque:#1b6fd8;--obs-destaque-texto:#1b5bcc;
   --obs-sobe:#1f7a35;--obs-cai:#d70015;
 }
 html[data-theme="dark"]{
   --bg:#08090a;--surface:#131416;--surface-2:#1b1c1f;
   --ink-1:#f4f4f5;--ink-2:#c9c9ce;--ink-3:#8e8f98;
-  --line:#2a2b30;--line-soft:#1f2024;
+  --line:#62636a;--line-soft:#1f2024;
   --obs-destaque:#6aafff;--obs-destaque-texto:#a8cbf7;
   --obs-sobe:#30d158;--obs-cai:#ff6961;
 }
+/* Auditoria de acessibilidade de 19/12/2026 (achado G2): a --line antiga
+   media 1,23:1 no claro e 1,41:1 no escuro contra o fundo da página, e é
+   ela que identifica o limite de campos e cartões (o fundo do campo quase
+   não difere do fundo da página). Os valores novos são os tons mais
+   próximos dos antigos que passam dos 3:1 do WCAG 1.4.11 contra o fundo
+   da página E contra a superfície do cartão: #8e8e94 mede 3,15:1 sobre
+   #fbfbfc e 3,26:1 sobre #ffffff; #62636a mede 3,33:1 sobre #08090a e
+   3,08:1 sobre #131416. A --line-soft fica: ela é divisor decorativo
+   interno dos componentes do Refy, não a borda que identifica campo ou
+   cartão. O contrato vive em tests/test_acessibilidade.py. */
 /* Material vidro da barra em pílula: a regra mora em nav.css, que vale
    para o site todo, com e sem data-theme. Aqui ficam só os tokens. */
 
@@ -167,8 +177,11 @@ html[data-theme] .carro-pontos span::after{content:"";position:absolute;inset:8p
   border:1px solid var(--ink-3)}
 html[data-theme] .carro-pontos span.ativo::after{background:var(--primary);border-color:var(--primary)}
 html[data-theme] .rj-modes button{min-height:44px;padding:.5rem 1rem}
+/* Placeholder sem a redução de opacidade que a auditoria de 19/12/2026
+   mediu em ~3,9:1 no claro (achado L4): com a cor cheia do ink-3 ele passa
+   de 7:1 nos dois temas, acima dos 4,5:1 de texto do WCAG 1.4.3. */
 html[data-theme] .rj-calc input::placeholder,html[data-theme] input::placeholder{
-  color:var(--ink-3);opacity:.75;font-style:italic}
+  color:var(--ink-3);font-style:italic}
 html[data-theme] .cal-lista a{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem}
 html[data-theme] .lateral li a{min-height:44px;display:flex;flex-direction:column;justify-content:center}
 /* Selo do Carimbo: cartão claro deliberado, não destoa no escuro. */

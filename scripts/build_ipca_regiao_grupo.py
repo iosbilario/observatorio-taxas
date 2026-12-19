@@ -399,7 +399,7 @@ def tabela_html(titulo_id: str, titulo: str, cabecalho: list[str], linhas: list[
     nota_html = f'<p class="mut">{nota}</p>' if nota else ""
     return (f'<section class="card" aria-labelledby="{titulo_id}"><h2 id="{titulo_id}">{bi.e(titulo)}</h2>'
             f'<div class="tabela-rolagem" role="region" aria-labelledby="{titulo_id}" tabindex="0">'
-            f'<table class="tabela-hub"><thead><tr>{th}</tr></thead>'
+            f'<table class="tabela-hub"><caption>{bi.e(titulo)}</caption><thead><tr>{th}</tr></thead>'
             f'<tbody>{"".join(linhas)}</tbody></table></div>{nota_html}</section>')
 
 

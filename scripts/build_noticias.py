@@ -1641,12 +1641,17 @@ def url_compartilhada(url: str, rede: str) -> str:
             f"&utm_campaign=compartilhar-noticia")
 
 
-def compartilhar(artigo: dict, url: str) -> str:
+def compartilhar(artigo: dict, url: str, posicao: str = "início") -> str:
     """Botões de compartilhar da notícia, sem script de terceiros.
 
     WhatsApp, Facebook e X têm endereço oficial de compartilhamento.
     Instagram não tem: o botão usa o compartilhamento nativo do aparelho
     (docs/compartilhar.js) e, sem ele, copia o link com confirmação.
+
+    O bloco sai duas vezes na página (topo e fim do artigo) e cada um é um
+    landmark de navegação: o nome diz a posição para quem navega por
+    landmarks não ouvir o mesmo nome duas vezes (auditoria de 19/12/2026,
+    achado L2; WCAG 1.3.1 e 2.4.6).
     """
     titulo = artigo["titulo"]
     wa = "https://wa.me/?text=" + quote(f"{titulo} {url_compartilhada(url, 'whatsapp')}")
@@ -1661,7 +1666,7 @@ def compartilhar(artigo: dict, url: str) -> str:
         'aria-hidden="true" focusable="false">{}</svg>'
     )
     return f"""
-<nav class="compartilhar" aria-label="Compartilhar esta notícia">
+<nav class="compartilhar" aria-label="Compartilhar esta notícia ({posicao} do artigo)">
 <a href="{e(wa)}" target="_blank" rel="noopener"
  aria-label="Compartilhar no WhatsApp">{icone.format('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/>')}<span>WhatsApp</span></a>
 <button type="button" data-compartilhar-nativo data-url="{e(insta)}"
@@ -1851,10 +1856,10 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Publicado em <time datetime="{artigo["publicado"].isoformat()}">{dia(artigo["publicado"])}</time>.
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
-{ouvir(artigo)}{compartilhar(artigo, url)}
+{ouvir(artigo)}{compartilhar(artigo, url, "início")}
 {CORPOS[artigo["slug"]]()}
 {reacoes(artigo)}
-{compartilhar(artigo, url)}
+{compartilhar(artigo, url, "fim")}
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>

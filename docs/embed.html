@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Y1R+L6Nrmz9bNNKJ5/ykmv1gdf4H07xp602k4J0me6E='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-j3BwZ36ifUpSXEFG96WHUhR2TZkJcVKpC/mDRLj3pPQ='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -67,6 +67,22 @@
   .plaq:hover { opacity: 1; }
   .plaq b { font-weight: 700; }
   .msg { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 13px; text-align: center; }
+  /* Dados em tabela (auditoria de acessibilidade de 19/12/2026, G1): o
+     resumo do aria-label continua no SVG, e a tabela completa dos pontos
+     mora neste <details>, fechado por padrão para não mudar o visual do
+     embed. Aberto, o gráfico sai de cena e a tabela rola dentro do iframe. */
+  .dados { margin-top: 6px; }
+  .dados summary { font-size: 11px; font-weight: 600; color: var(--mut); cursor: pointer; width: max-content; padding: 2px 0; }
+  .dados summary:hover, .dados summary:focus-visible { color: var(--tx); }
+  .dados .rolagem { overflow: auto; margin-top: 4px; }
+  .dados table { border-collapse: collapse; width: 100%; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .dados caption { text-align: left; font-weight: 700; color: var(--tx); padding: 4px 0; }
+  .dados th, .dados td { padding: 2px 8px 2px 0; text-align: left; border-bottom: 1px solid var(--line); }
+  .dados th { color: var(--mut); font-weight: 600; }
+  .dados .num { text-align: right; }
+  body.dados-abertos .chart-wrap { display: none; }
+  body.dados-abertos .dados { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.dados-abertos .dados .rolagem { flex: 1 1 auto; min-height: 0; }
   .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
   .nojs a { color: inherit; }
 </style>
@@ -87,6 +103,10 @@
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
     <a class="plaq" id="plaq" href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">dados: <b>Observatório de Taxas</b></a>
   </div>
+  <details class="dados" id="dados" hidden>
+    <summary>Ver os dados em tabela</summary>
+    <div class="rolagem" id="dados-rolagem"></div>
+  </details>
 
   <noscript>
     <div class="nojs">
@@ -227,8 +247,26 @@
     }
     function sai() { var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }
 
+    // A tabela completa dos pontos exibidos, dentro do próprio embed
+    // (G1 da auditoria de 19/12/2026): quem usa leitor de tela fora do
+    // Observatório recebe a série inteira, não só o resumo do gráfico.
+    function montaTabela() {
+      var det = $("dados");
+      if (!pontos.length) { det.hidden = true; return; }
+      var linhas = pontos.map(function (p) {
+        return "<tr><td>" + esc(dataBonita(p.d)) + '</td><td class="num">' + esc(fmt(p.v)) + "</td></tr>";
+      }).join("");
+      $("dados-rolagem").innerHTML =
+        "<table><caption>Dados de " + esc(m.nome) + ": " + esc(dataBonita(pontos[0].d)) +
+        " a " + esc(dataBonita(pontos[pontos.length - 1].d)) + "</caption>" +
+        '<thead><tr><th scope="col">Data</th><th scope="col" class="num">Valor</th></tr></thead>' +
+        "<tbody>" + linhas + "</tbody></table>";
+      det.hidden = false;
+    }
+
     function render(hist) {
       pontos = filtra(hist);
+      montaTabela();
       var last = pontos[pontos.length - 1];
       if (last) {
         $("ref").textContent = "ref. " + dataBonita(last.d);
@@ -257,6 +295,11 @@
       wrap.addEventListener("mouseleave", sai);
       wrap.addEventListener("touchend", sai);
     }
+
+    $("dados").addEventListener("toggle", function () {
+      document.body.classList.toggle("dados-abertos", this.open);
+      if (!this.open && pontos.length > 1) desenha();
+    });
 
     var redrawT;
     window.addEventListener("resize", function () {

@@ -435,13 +435,14 @@ Source: SGS series {codigo} from the Central Bank of Brazil.</p>
 <section class="card">
 <h2>Recent observations</h2>
 <div style="overflow-x:auto"><table>
+<caption>Recent observations of {esc(nome)}</caption>
 <thead><tr><th scope="col">Reference date</th><th scope="col">Value ({esc(unidade)})</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><tbody>
+<table><caption>Technical sheet of {esc(nome)}</caption><tbody>
 <tr><td>Producer</td><td>{esc(produtor_en(codigo))}</td></tr>
 <tr><td>Source series</td><td>SGS {codigo} (Central Bank of Brazil)</td></tr>
 <tr><td>Unit</td><td>{esc(unidade)}</td></tr>
@@ -606,6 +607,7 @@ reference date. History since 2015, with collection attempted every hour from th
 Bank of Brazil's SGS and versioned in Git.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>Every series as CSV and JSON, with producer, license and latest reference date</caption>
 <thead><tr><th scope="col">Series</th><th scope="col">Code</th><th scope="col">Producer</th><th scope="col">Latest data</th><th scope="col">License</th><th scope="col">Download</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
@@ -655,6 +657,7 @@ statistic of {MESES_EN[dt.month - 1]} {dt.day}, {dt.year}. Institutions surveyed
 by the central bank project IPCA, Selic, GDP and the dollar for this year and the next three.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>Median projections of the Focus survey</caption>
 <thead><tr><th scope="col">Indicator (median)</th>{cab}</tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
@@ -685,6 +688,7 @@ individuals through Tesouro Direto, base date {esc(data_en(dados['data_base']))}
 from the official Tesouro Transparente file.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>Tesouro Direto bonds: rates and prices on the base date</caption>
 <thead><tr><th scope="col">Bond</th><th scope="col">Maturity</th><th scope="col">Buy rate</th><th scope="col">Sell rate</th><th scope="col">Buy price</th><th scope="col">Sell price</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
@@ -824,6 +828,7 @@ by an inflation index. The table shows the accumulated 12-month variation of the
 main indexes and what it does to a BRL 2,000.00 monthly payment.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>Accumulated 12-month variation of the main indexes and the effect on a BRL 2,000.00 payment</caption>
 <thead><tr><th scope="col">Index</th><th scope="col">Accumulated 12 months</th><th scope="col">Period</th><th scope="col">BRL 2,000.00 becomes</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
@@ -862,6 +867,7 @@ def pagina_comparador() -> None:
 compounded month by month from the official series, through {esc(mes_ano_en(ate))}.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>Selic, CDI and IPCA accumulated by period</caption>
 <thead><tr><th scope="col">Period</th><th scope="col">Selic</th><th scope="col">CDI</th><th scope="col">IPCA</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
@@ -895,6 +901,7 @@ def pagina_simulador() -> None:
 which accumulated {fmt(ac, 2)}% in the period.</p>
 <section class="card">
 <div style="overflow-x:auto"><table>
+<caption>What BRL 10,000.00 earned at different percentages of the CDI</caption>
 <thead><tr><th scope="col">Rate</th><th scope="col">Earnings</th><th scope="col">Final amount</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>

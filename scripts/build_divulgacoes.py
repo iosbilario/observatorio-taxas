@@ -361,7 +361,8 @@ def bloco_revisao(reg: dict) -> str:
     return (f'<section class="card" aria-labelledby="rev-t"><h2 id="rev-t">O que esta revisão mudou</h2>'
             f'<p>Esta leitura substitui a <a href="{url_por_id(r["id"])}">anterior</a>, que continua publicada. '
             "Valores que mudaram:</p>"
-            '<div class="tabela-rolagem" role="region" aria-labelledby="rev-t" tabindex="0"><table><thead><tr>'
+            '<div class="tabela-rolagem" role="region" aria-labelledby="rev-t" tabindex="0"><table>'
+            '<caption>Valores que mudaram nesta revisão</caption><thead><tr>'
             '<th scope="col">Observação</th><th scope="col">O que mudou</th><th scope="col">Valor anterior</th>'
             '<th scope="col">Valor revisado</th>'
             f"</tr></thead><tbody>{linhas}</tbody></table></div>"
@@ -386,6 +387,7 @@ def tabela_generica(lt: dict, rotulo: str) -> str:
     th = "".join(f'<th scope="col">{e(c)}</th>' for c in lt["tabela"]["cab"])
     corpo = "".join("<tr>" + "".join(f"<td>{cel(x)}</td>" for x in li) + "</tr>" for li in lt["tabela"]["linhas"])
     return (f'<div class="tabela-rolagem" role="region" aria-labelledby="{rotulo}" tabindex="0"><table>'
+            "<caption>Os dados usados</caption>"
             f"<thead><tr>{th}</tr></thead><tbody>{corpo}</tbody></table></div>")
 
 

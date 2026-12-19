@@ -458,7 +458,7 @@ def pagina_simulador(s: dict) -> str:
 <div id="resultado" aria-live="polite">
 <p class="resultado">R$ 1.000,00 a 100% do CDI, de {periodo}: <b>{reais(c100['bruto'])}</b> brutos e
 <b>{reais(c100['liquido'])}</b> líquidos num CDB (IR de {fmt_num(s['aliquota_ir'], 1)}% sobre o rendimento).</p>
-<div class="rolagem"><table><thead><tr><th scope="col">Percentual</th><th scope="col">Valor bruto</th><th scope="col">Rendimento bruto</th>
+<div class="rolagem"><table><caption>Resultado da simulação por percentual do CDI</caption><thead><tr><th scope="col">Percentual</th><th scope="col">Valor bruto</th><th scope="col">Rendimento bruto</th>
 <th scope="col">IR + IOF (CDB)</th><th scope="col">Valor líquido</th></tr></thead><tbody>{cen}</tbody></table></div>
 </div>
 <p class="aviso">Simulação informativa com a taxa DI diária publicada. Não considera custos, risco do emissor,
