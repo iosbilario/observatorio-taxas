@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "06daf980350b6f6a",
+  "hash": "0b41cf3b5a2db78b",
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1420,7 +1420,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "4fd46f0630668a74",
+  "hash": "705e3a91e9e654f4",
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/noticias/escala-5x2-42-horas-valor-da-hora/": {
@@ -1445,6 +1445,10 @@
  },
  "https://observatoriodetaxas.tec.br/noticias/nova-cesta-ipca-2027-plano-de-saude-maior-peso/": {
   "hash": "78a3f494fd52ba3a",
+  "lastmod": "2026-12-19"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/onibus-sao-paulo-escala-5x2-1-bilhao-sptrans/": {
+  "hash": "a43235827f371500",
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/noticias/paf-2027-divida-federal-11-5-trilhoes/": {
