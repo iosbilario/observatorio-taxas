@@ -125,6 +125,21 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "el-nino-19-bilhoes-prejuizo-prevencao",
+        "titulo": "El Niño custou mais de R$ 19 bilhões em cinco meses",
+        "h1": "El Niño custou mais de 19 bilhões de reais em cinco meses, e a prevenção federal opera em centenas de milhões por ano",
+        "desc": ("A CNM contabilizou prejuízos que ultrapassam 19 bilhões de reais entre julho e novembro "
+                 "de 2026. No orçamento federal, as obras de prevenção foram autorizadas em média a "
+                 "409 milhões por ano entre 2016 e 2023. Veja a conta corrigida pelo IPCA."),
+        "resumo": ("Corrigida pelo IPCA, a média de prevenção sobe para 584 milhões por ano em reais de "
+                   "novembro de 2026. Mesmo assim, o prejuízo de cinco meses equivale a cerca de 32 anos "
+                   "de obras de prevenção nesse ritmo."),
+        "publicado": date(2026, 12, 20),
+        "revisado": date(2026, 12, 20),
+        "audio": "audio.mp3",
+        "audio_segundos": 865,
+    },
+    {
         "slug": "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans",
         "titulo": "Ônibus de SP: a conta de R$ 1 bilhão da escala 5x2",
         "h1": "Ônibus de São Paulo: a conta de 1 bilhão da escala 5x2 e o que a SPTrans ainda não abriu",
@@ -1804,7 +1819,211 @@ ao conselho, este mesmo texto será atualizado com o que mudar na conta e a data
 """
 
 
+
+def corpo_el_nino_prevencao() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 20 de dezembro de 2026.</strong> A Confederação Nacional de Municípios, a CNM, publicou em
+14 de dezembro o boletim do El Niño 2026/2027 com os registros de 1º de julho a 30 de novembro de 2026. Os
+prejuízos econômicos ultrapassam 19 bilhões de reais em cinco meses. A própria CNM projeta o pico do fenômeno
+para dezembro de 2026, então a conta do boletim ainda não é a conta final do episódio.</p>
+</div>
+
+<p class="resposta">O El Niño custou mais de 19 bilhões de reais em cinco meses aos municípios brasileiros,
+enquanto as obras federais de prevenção a desastres foram autorizadas, em média, a 409 milhões de reais por
+ano entre 2016 e 2023, em valores nominais. Corrigida pelo IPCA, essa média sobe para 584 milhões de reais por
+ano em valores de novembro de 2026, e mesmo assim o prejuízo de cinco meses equivale a cerca de 32 anos de
+prevenção nesse ritmo.</p>
+
+<h2>Os números da CNM</h2>
+<p>O boletim contou 46 mortes no período, e 18 delas aconteceram em novembro, o que dá 39,1 por cento do total
+em um único mês. Foram 15,9 milhões de pessoas afetadas e 1.734 municípios com decreto de emergência ou de
+calamidade. Um total de 164,6 mil pessoas precisou deixar a própria casa. As residências danificadas ou
+destruídas somaram 142.762, com prejuízos estimados de 495,4 milhões de reais.</p>
+<p>Do prejuízo total, 13,4 bilhões de reais são perdas privadas e mais de 5 bilhões de reais são perdas
+públicas. A palavra da CNM é "ultrapassam", então os 19 bilhões são um piso, e não um valor fechado.</p>
+<p>Nos setores privados, a conta se divide assim.</p>
+<ul>
+<li><strong>Agricultura.</strong> 8,3 bilhões de reais.</li>
+<li><strong>Pecuária.</strong> 3,5 bilhões de reais.</li>
+<li><strong>Comércio.</strong> 987,3 milhões de reais.</li>
+<li><strong>Demais serviços.</strong> 402 milhões de reais.</li>
+<li><strong>Indústria.</strong> 171,1 milhões de reais.</li>
+</ul>
+<p>Somados, os cinco setores fecham os 13,4 bilhões de reais do bloco privado. Por região, o boletim distribui
+18,88 bilhões de reais.</p>
+<ul>
+<li><strong>Nordeste.</strong> 7,9 bilhões de reais.</li>
+<li><strong>Sudeste.</strong> 4,7 bilhões de reais.</li>
+<li><strong>Sul.</strong> 3,55 bilhões de reais.</li>
+<li><strong>Norte.</strong> 2,1 bilhões de reais.</li>
+<li><strong>Centro-Oeste.</strong> 632,6 milhões de reais.</li>
+</ul>
+<p>Os blocos não fecham numa única soma porque o prejuízo público é apresentado como "acima de 5 bilhões" e o
+boletim não traz uma tabela de reconciliação fechada entre setores, regiões e o total. O que está escrito aqui
+é o que o boletim apresenta, bloco por bloco.</p>
+<p>No clima, a CNM descreve um El Niño muito forte. A anomalia de temperatura na região Niño 3.4 chegou a
+mais 3,3 graus Celsius na semana centrada em 1º de novembro, e o pico projetado do fenômeno é dezembro
+de 2026.</p>
+
+<h2>De onde vêm esses números</h2>
+<p>A metodologia precisa ficar visível porque ela define o que o número é. Os registros são lançados pelos
+próprios municípios, a partir dos decretos de emergência e de calamidade, no S2ID, o Sistema Integrado de
+Informações sobre Desastres do Ministério da Integração e do Desenvolvimento Regional e da Defesa Civil. A CNM
+consolida esses registros no boletim. Não é uma medição independente feita pela confederação, e o boletim não
+faz uma ressalva expressa de subnotificação. Município que não registra não entra na conta, e registro de
+município não passa por auditoria antes de virar boletim.</p>
+
+<h2>O orçamento federal de desastres, com o recorte declarado</h2>
+<p>Do outro lado da comparação está o orçamento federal. Os dados são do SIOP, o Sistema Integrado de
+Planejamento e Orçamento, e o recorte é o programa Gestão de Riscos e Desastres, em todos os órgãos. O programa
+mudou de código a cada Plano Plurianual. Foi 2040 nos planos de 2012 a 2019, 2218 de 2020 a 2023 e 2318 de 2024
+a 2027. Nesta notícia, "autorizado" é a dotação atualizada do SIOP, a lei mais os créditos do ano, e "pago" é
+o pago dentro do próprio exercício, sem restos a pagar. Essa segunda escolha importa e volta na seção do que
+os dados não provam.</p>
+<p>A série do programa inteiro, em bilhões de reais nominais, com o autorizado e o pago de cada ano.</p>
+<ul>
+<li><strong>2012.</strong> 5,27 autorizados e 1,25 pago.</li>
+<li><strong>2013.</strong> 6,54 autorizados e 2,29 pagos.</li>
+<li><strong>2014.</strong> 4,40 autorizados e 1,75 pago.</li>
+<li><strong>2015.</strong> 2,93 autorizados e 1,14 pago.</li>
+<li><strong>2016.</strong> 1,80 autorizado e 1,02 pago.</li>
+<li><strong>2017.</strong> 2,07 autorizados e 1,33 pago.</li>
+<li><strong>2018.</strong> 1,78 autorizado e 0,89 pago.</li>
+<li><strong>2019.</strong> 1,16 autorizado e 0,75 pago.</li>
+<li><strong>2020.</strong> 1,89 autorizado e 1,01 pago.</li>
+<li><strong>2021.</strong> 1,23 autorizado e 0,75 pago.</li>
+<li><strong>2022.</strong> 1,94 autorizado e 0,98 pago.</li>
+<li><strong>2023.</strong> 2,27 autorizados e 1,11 pago.</li>
+<li><strong>2024.</strong> 6,99 autorizados e 4,38 pagos.</li>
+<li><strong>2025.</strong> 2,48 autorizados e 1,22 pago.</li>
+<li><strong>2026, parcial até 20 de dezembro.</strong> 3,54 autorizados e 1,97 pago.</li>
+</ul>
+<p>Três leituras saem dessa série. A primeira é o pico. O maior autorizado do programa é o de 2013, com
+6,54 bilhões de reais. A segunda é a queda de 2015. Naquele ano o autorizado caiu para 2,93 bilhões, uma queda
+de 33 por cento sobre 2014 e de 55 por cento sobre 2013, no contexto do ajuste fiscal do período. A terceira é
+o platô que veio depois. De 2016 a 2023, a média autorizada do programa inteiro ficou em 1,77 bilhão de reais
+por ano, com média paga de 0,98 bilhão por ano.</p>
+<p>O ano de 2024 destoa, mas destoa por resposta, e não por prevenção. Dos 6,99 bilhões autorizados, 3,71
+bilhões são da ação 22BO, de Defesa Civil, e 2,29 bilhões são da ação 00WD, de apoio a famílias desabrigadas
+nas enchentes do Rio Grande do Sul. É dinheiro de socorro e de reconstrução entrando no mesmo programa, e é por
+isso que ele não entra na média de prevenção desta notícia.</p>
+
+<h2>Só as obras de prevenção</h2>
+<p>Dentro do programa, esta notícia separa um sub-recorte mais estreito, o das obras de prevenção. Entram as
+ações de drenagem urbana, contenção de encostas, macrodrenagem e controle de cheias rastreadas no SIOP. Ficam
+de fora monitoramento, alerta e gestão, então o sub-recorte é um piso conservador do que se pode chamar de
+obra de prevenção. A série, também em bilhões de reais nominais.</p>
+<ul>
+<li><strong>2012.</strong> 2,83 autorizados e 0,29 pago.</li>
+<li><strong>2013.</strong> 2,18 autorizados e 0,34 pago.</li>
+<li><strong>2014.</strong> 2,00 autorizados e 0,33 pago.</li>
+<li><strong>2015.</strong> 1,18 autorizado e 0,14 pago.</li>
+<li><strong>2016.</strong> 0,33 autorizado e 0,12 pago.</li>
+<li><strong>2017.</strong> 0,55 autorizado e 0,25 pago.</li>
+<li><strong>2018.</strong> 0,81 autorizado e 0,21 pago.</li>
+<li><strong>2019.</strong> 0,31 autorizado e 0,10 pago.</li>
+<li><strong>2020.</strong> 0,41 autorizado e 0,28 pago.</li>
+<li><strong>2021.</strong> 0,17 autorizado e 0,13 pago.</li>
+<li><strong>2022.</strong> 0,34 autorizado e 0,10 pago.</li>
+<li><strong>2023.</strong> 0,36 autorizado e 0,04 pago.</li>
+<li><strong>2024.</strong> 0,76 autorizado e 0,10 pago.</li>
+<li><strong>2025.</strong> 0,67 autorizado e 0,16 pago.</li>
+<li><strong>2026, parcial até 20 de dezembro.</strong> 0,69 autorizado e 0,38 pago.</li>
+</ul>
+<p>De 2016 a 2023, a média autorizada das obras de prevenção ficou em 0,41 bilhão de reais por ano, os
+409 milhões citados na abertura. Em 2025, o autorizado foi de 0,67 bilhão. O Tribunal de Contas da União, no
+Acórdão 2744 de 2025, contou 8,87 bilhões de reais aplicados em prevenção entre 2012 e 2024 somando todas as
+formas de execução. Esse número é maior que a soma do sub-recorte acima porque a forma de contar é outra, com
+restos a pagar e um conjunto mais amplo de ações. Os dois números convivem porque os recortes são diferentes,
+e é o recorte que manda na leitura.</p>
+
+<h2>A conta central, corrigida pelo IPCA</h2>
+<p>Comparar prejuízo de 2026 com orçamento de 2016 em valores nominais mistura duas moedas de poder de compra
+diferente. Por isso a conta principal desta notícia é corrigida. Cada ano da série do SIOP foi trazido para
+reais de novembro de 2026 pelo IPCA acumulado, usando a série 433 do Banco Central, que é o IPCA mensal
+calculado pelo IBGE e coletado por este site. A correção de cada ano usa o IPCA acumulado de janeiro do ano
+seguinte até novembro de 2026, a mesma convenção da nossa calculadora de correção.</p>
+<p>Com a correção, a média autorizada das obras de prevenção de 2016 a 2023 sobe de 409 milhões nominais para
+584 milhões de reais por ano em valores de novembro de 2026. O autorizado de 2025 sobe de 668 milhões para
+698 milhões. E a média do programa inteiro de 2016 a 2023 sobe de 1,77 bilhão para 2,46 bilhões de reais
+por ano.</p>
+<ol>
+<li><strong>Prejuízo contra a média de prevenção.</strong> Mais de 19 bilhões de reais divididos por 584 milhões
+por ano dão cerca de 32 anos de obras de prevenção no ritmo médio de 2016 a 2023. Em valores nominais, sem
+correção, a mesma divisão dá cerca de 46 anos.</li>
+<li><strong>Prejuízo contra 2025.</strong> Mais de 19 bilhões divididos pelos 698 milhões corrigidos de 2025 dão
+cerca de 27 vezes o autorizado de obras de prevenção daquele ano. Em valores nominais, cerca de 28 vezes.</li>
+<li><strong>Prejuízo contra o programa inteiro.</strong> Mais de 19 bilhões divididos pela média corrigida de
+2,46 bilhões por ano dão cerca de 7,7 anos do programa inteiro, que inclui resposta e reconstrução além da
+prevenção. Em valores nominais, cerca de 11 anos.</li>
+<li><strong>Só o prejuízo público.</strong> Os mais de 5 bilhões de reais de perdas públicas, sozinhos, divididos
+pela média corrigida das obras de prevenção dão cerca de 8,6 anos desse ritmo de obra. Em valores nominais,
+cerca de 12 anos.</li>
+</ol>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 433 do Banco Central, o IPCA mensal. Ele entra nesta notícia como
+deflator, porque é dele que sai a correção que transforma a série nominal do orçamento em reais de novembro
+de 2026. Os dados de prejuízo da CNM e os dados de orçamento do SIOP não são séries que o Observatório coleta,
+e esta notícia não finge que são. O que o site coleta, e o leitor pode conferir, é o índice usado na
+correção.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=433&amp;de=2015-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA mensal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA, variação mensal em por cento, série 433 do SGS do Banco Central, com o IPCA calculado pelo
+IBGE. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca/">IPCA</a>.</figcaption>
+</figure>
+
+<h2>O que os dados não provam</h2>
+<ul>
+<li><strong>Correlação não é causalidade.</strong> O boletim organiza registros municipais sob o episódio do
+El Niño, mas cada decreto é um registro local, e nem todo prejuízo do período nasce do fenômeno na mesma
+medida. A comparação desta notícia é de ordem de grandeza entre prejuízo registrado e orçamento de prevenção,
+e não uma prova de que um real a mais de obra teria evitado um real de prejuízo.</li>
+<li><strong>Prevenção não elimina desastre.</strong> Um fenômeno da intensidade descrita pela CNM, com anomalia
+de mais 3,3 graus, causaria dano mesmo com orçamento maior. Obra de drenagem e de contenção reduz dano em área
+mapeada e com obra entregue, e não zera o risco do país inteiro.</li>
+<li><strong>A responsabilidade é dividida.</strong> A Lei 12.608 de 2012, que institui a Política Nacional de
+Proteção e Defesa Civil, reparte o dever de reduzir riscos entre União, estados, Distrito Federal e
+municípios. A série do SIOP mede só a ponta federal. Orçamento estadual e municipal de prevenção não está
+nesta conta.</li>
+<li><strong>Autorizado não é obra entregue.</strong> Na série do SIOP, o pago de cada ano fica bem abaixo do
+autorizado, e no sub-recorte de obras a distância é ainda maior. Dinheiro autorizado pode não virar obra, e
+obra pode levar anos entre a autorização e a entrega.</li>
+<li><strong>O pago aqui não inclui restos a pagar.</strong> A série de pago desta notícia é o pago dentro do
+próprio exercício. Levantamentos que somam restos a pagar de anos anteriores, como o do Tribunal de Contas da
+União, mostram valores pagos maiores. Quem comparar esta série com outra precisa conferir essa regra antes
+de comparar o número.</li>
+</ul>
+<p>Este texto é informativo e não é recomendação de política pública nem orientação jurídica. Os números têm
+fonte e recorte declarados, e a série fala por si.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../correcao/">Correção monetária pelo IPCA</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../guias/ipca-igpm-inpc-igpdi/">Guia IPCA, IGP-M, INPC e IGP-DI</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Confederação Nacional de Municípios. <a href="https://cnm.org.br/comunicacao/noticias/el-nino-cnm-contabiliza-prejuizos-r-19-bilhoes-para-os-municipios-com-em-novo-boletim">El Niño. CNM contabiliza prejuízos acima de 19 bilhões de reais para os municípios em novo boletim</a>. Publicado em 14 de dezembro de 2026, com os registros de 1º de julho a 30 de novembro de 2026.</li>
+<li>Confederação Nacional de Municípios. <a href="https://cnm.org.br/storage/noticias/2026/Links/BOLETIM%20JULHO-NOVEMBRO%20%281%29.pdf">Boletim El Niño 2026/2027, julho a novembro de 2026</a>, em PDF, com os prejuízos por setor e por região, as mortes, as pessoas afetadas e os municípios com decreto.</li>
+<li>Ministério do Planejamento e Orçamento, SIOP, Sistema Integrado de Planejamento e Orçamento. <a href="https://www1.siop.planejamento.gov.br/sparql/">Consulta SPARQL do SIOP</a>, com a dotação atualizada e o pago do exercício do programa Gestão de Riscos e Desastres, códigos 2040, 2218 e 2318, e das ações de obras de prevenção rastreadas nesta notícia. Extração consultada em 20 de dezembro de 2026, com 2026 parcial até essa data.</li>
+<li>Tribunal de Contas da União. <a href="https://portal.tcu.gov.br/imprensa/noticias/tribunal-determina-medidas-para-fortalecer-prevencao-de-desastres-naturais-no-brasil">Tribunal determina medidas para fortalecer prevenção de desastres naturais no Brasil</a>, sobre o Acórdão 2744 de 2025 do Plenário, com os 8,87 bilhões de reais aplicados em prevenção entre 2012 e 2024 somando todas as formas de execução. A íntegra fica na <a href="https://pesquisa.apps.tcu.gov.br//resultado/acordao-completo/897920243.PROC">pesquisa integrada do TCU</a>.</li>
+<li>Presidência da República. <a href="https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12608.htm">Lei nº 12.608, de 10 de abril de 2012</a>, que institui a Política Nacional de Proteção e Defesa Civil e reparte o dever de reduzir riscos entre União, estados, Distrito Federal e municípios.</li>
+<li>Banco Central do Brasil, SGS série 433, IPCA variação mensal, com o IPCA calculado pelo IBGE. Valores consultados na coleta do Observatório em 20 de dezembro de 2026 e usados como deflator para reais de novembro de 2026.</li>
+</ul>
+<p class="mut">Quando a CNM publicar o boletim com dezembro, o mês projetado do pico do fenômeno, este mesmo
+texto será atualizado com a nova conta e a data de revisão.</p>
+"""
+
 CORPOS = {
+    "el-nino-19-bilhoes-prejuizo-prevencao": corpo_el_nino_prevencao,
     "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans": corpo_tarifa_onibus_sp,
     "paf-2027-divida-federal-11-5-trilhoes": corpo_paf_2027,
     "rpm-dezembro-2026-ipca-acima-do-teto-em-2027": corpo_rpm_dezembro,

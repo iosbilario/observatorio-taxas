@@ -32,6 +32,7 @@ SLUG_IPCS = "ipc-s-dezembro-2026-conta-de-luz"
 SLUG_RPM = "rpm-dezembro-2026-ipca-acima-do-teto-em-2027"
 SLUG_PAF = "paf-2027-divida-federal-11-5-trilhoes"
 SLUG_ONIBUS = "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans"
+SLUG_ELNINO = "el-nino-19-bilhoes-prejuizo-prevencao"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -53,6 +54,7 @@ class Noticias(unittest.TestCase):
         cls.rpm = cls.saida[f"noticias/{SLUG_RPM}/index.html"]
         cls.paf = cls.saida[f"noticias/{SLUG_PAF}/index.html"]
         cls.onibus = cls.saida[f"noticias/{SLUG_ONIBUS}/index.html"]
+        cls.elnino = cls.saida[f"noticias/{SLUG_ELNINO}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -68,6 +70,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_RPM}/index.html",
             f"noticias/{SLUG_PAF}/index.html",
             f"noticias/{SLUG_ONIBUS}/index.html",
+            f"noticias/{SLUG_ELNINO}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -135,29 +138,69 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 11)
+        self.assertEqual(len(itens), 12)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[7].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[8].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[9].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[10].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[10].findtext("link"), URL)
-        self.assertIn("19 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[11].findtext("link"), URL)
+        self.assertIn("20 Dec 2026", itens[0].findtext("pubDate"))
+
+    def test_el_nino_com_embed_ipca_e_conta_corrigida(self):
+        for trecho in (
+            "Situação em 20 de dezembro de 2026",
+            "ultrapassam 19 bilhões de reais em cinco meses",
+            "46 mortes",
+            "15,9 milhões de pessoas afetadas",
+            "1.734 municípios com decreto",
+            "142.762",
+            "13,4 bilhões de reais são perdas privadas",
+            "8,3 bilhões de reais",
+            "S2ID",
+            "Não é uma medição independente",
+            "código a cada Plano Plurianual",
+            "6,54 bilhões de reais",
+            "409 milhões de reais por",
+            "584 milhões de reais por ano em valores de novembro de 2026",
+            "cerca de 32 anos",
+            "cerca de 27 vezes",
+            "7,7 anos do programa inteiro",
+            "8,87 bilhões de reais aplicados em prevenção",
+            "sem restos a pagar",
+            "Correlação não é causalidade",
+            "Lei 12.608 de 2012",
+            "s=433",
+            "indicadores/ipca/",
+            "cnm.org.br",
+            "BOLETIM%20JULHO-NOVEMBRO%20%281%29.pdf",
+            "siop.planejamento.gov.br",
+            "portal.tcu.gov.br",
+            "portaldalegislacao.presidencia.gov.br",
+            "não é recomendação de política pública",
+            "Fontes consultadas",
+        ):
+            self.assertIn(trecho, self.elnino)
+        # Sem foto: nenhum espaço de imagem reservado na página nem no hub.
+        self.assertNotIn('class="foto"', self.elnino)
+        self.assertNotIn(f'{SLUG_ELNINO}/foto-', self.hub)
 
     def test_onibus_sptrans_com_embed_e_pedido(self):
         for trecho in (
@@ -920,21 +963,18 @@ class Noticias(unittest.TestCase):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        destaque, seguintes = recentes[0], recentes[1:]
-        self.assertTrue(destaque.get("imagem"))
-        self.assertEqual(bloco.count('class="noticia-destaque"'), 1)
+        # A mais recente (El Niño) não tem foto, então o bloco inteiro volta
+        # ao formato de cartões, sem destaque de vidro, como no contrato de
+        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
+        self.assertFalse(recentes[0].get("imagem"))
+        self.assertNotIn("noticia-destaque", bloco)
+        self.assertTrue(bloco.startswith('<div class="guias-grade">'))
         self.assertIn(
-            f'<a class="noticia-destaque" href="noticias/{destaque["slug"]}/">'
-            f'<img class="noticia-destaque-foto" '
-            f'src="noticias/{destaque["slug"]}/{destaque["imagem"]}"', bloco)
-        self.assertIn(f'alt="{destaque["imagem_alt"]}" loading="lazy" decoding="async"/>',
+            f'<a class="guia-card" href="noticias/{recentes[0]["slug"]}/">', bloco)
+        self.assertIn("El Niño custou mais de 19 bilhões de reais em cinco meses",
                       bloco)
-        self.assertIn('<span class="noticia-destaque-kicker">Notícias</span>', bloco)
-        self.assertIn("<h3>Ônibus de São Paulo: a conta de 1 bilhão da escala 5x2 e o "
-                      "que a SPTrans ainda não abriu</h3>", bloco)
-        self.assertIn("20% do quadro confere na conta da escala 5x2", bloco)
-        self.assertIn(f'Foto de {destaque["imagem_credito"]}', bloco)
-        # As seguintes seguem nos cartões atuais, com miniatura discreta.
+        # As seguintes com foto seguem nos cartões com miniatura discreta.
+        seguintes = recentes[1:]
         com_foto = [a for a in seguintes if a.get("imagem")]
         self.assertEqual(bloco.count("noticia-com-foto"), len(com_foto))
         self.assertEqual(bloco.count('class="miniatura"'), len(com_foto))
