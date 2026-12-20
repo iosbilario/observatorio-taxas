@@ -31,6 +31,7 @@ SLUG_ESCALA = "escala-5x2-42-horas-valor-da-hora"
 SLUG_IPCS = "ipc-s-dezembro-2026-conta-de-luz"
 SLUG_RPM = "rpm-dezembro-2026-ipca-acima-do-teto-em-2027"
 SLUG_PAF = "paf-2027-divida-federal-11-5-trilhoes"
+SLUG_ONIBUS = "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -51,6 +52,7 @@ class Noticias(unittest.TestCase):
         cls.ipcs = cls.saida[f"noticias/{SLUG_IPCS}/index.html"]
         cls.rpm = cls.saida[f"noticias/{SLUG_RPM}/index.html"]
         cls.paf = cls.saida[f"noticias/{SLUG_PAF}/index.html"]
+        cls.onibus = cls.saida[f"noticias/{SLUG_ONIBUS}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -65,6 +67,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_IPCS}/index.html",
             f"noticias/{SLUG_RPM}/index.html",
             f"noticias/{SLUG_PAF}/index.html",
+            f"noticias/{SLUG_ONIBUS}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -132,27 +135,58 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 10)
+        self.assertEqual(len(itens), 11)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[7].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[8].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[9].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[9].findtext("link"), URL)
-        self.assertIn("18 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[10].findtext("link"), URL)
+        self.assertIn("19 Dec 2026", itens[0].findtext("pubDate"))
+
+    def test_onibus_sptrans_com_embed_e_pedido(self):
+        for trecho in (
+            "Situação em 19 de dezembro de 2026",
+            "8,5 mil profissionais a mais",
+            "6,34 reais",
+            "19,6%",
+            "7,6%",
+            "960 milhões",
+            "117,6 mil reais por profissional ao ano",
+            "13,1 bilhões de reais",
+            "13,6 bilhões",
+            "enviou à Assessoria de Imprensa da SPTrans, em 19 de dezembro de 2026",
+            "o pedido ainda não teve",
+            "Se não chegar, o silêncio",
+            "Fontes consultadas",
+        ):
+            self.assertIn(trecho, self.onibus)
+        self.assertIn("../../embed.html?s=1619", self.onibus)
+        self.assertIn("frame-src 'self'", self.onibus)
+        for href in ("../../indicadores/salario-minimo/",
+                     "../../indicadores/empregos-formais/",
+                     "../../noticias/escala-5x2-42-horas-valor-da-hora/",
+                     "../../noticias/salario-minimo-2027-1743-reais/",
+                     "../../reajuste/", "../../retransmissora.html"):
+            self.assertIn(f'href="{href}"', self.onibus)
+            alvo = (DOCS / "noticias" / SLUG_ONIBUS / href).resolve()
+            esperado = alvo if alvo.suffix == ".html" else alvo / "index.html"
+            self.assertTrue(esperado.is_file(), href)
 
     def test_focus_com_embed_da_serie_historica(self):
         for trecho in (
@@ -896,9 +930,9 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'alt="{destaque["imagem_alt"]}" loading="lazy" decoding="async"/>',
                       bloco)
         self.assertIn('<span class="noticia-destaque-kicker">Notícias</span>', bloco)
-        self.assertIn("<h3>Dívida federal pode chegar a 11,5 trilhões de reais em 2027, "
-                      "projeta o Tesouro no PAF</h3>", bloco)
-        self.assertIn("51,3% para algo entre 47 e 51% no fim de 2027", bloco)
+        self.assertIn("<h3>Ônibus de São Paulo: a conta de 1 bilhão da escala 5x2 e o "
+                      "que a SPTrans ainda não abriu</h3>", bloco)
+        self.assertIn("20% do quadro confere na conta da escala 5x2", bloco)
         self.assertIn(f'Foto de {destaque["imagem_credito"]}', bloco)
         # As seguintes seguem nos cartões atuais, com miniatura discreta.
         com_foto = [a for a in seguintes if a.get("imagem")]

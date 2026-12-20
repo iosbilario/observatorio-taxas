@@ -125,6 +125,26 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans",
+        "titulo": "Ônibus de SP: a conta de R$ 1 bilhão da escala 5x2",
+        "h1": "Ônibus de São Paulo: a conta de 1 bilhão da escala 5x2 e o que a SPTrans ainda não abriu",
+        "desc": ("A SPTrans estima 8,5 mil contratações com o fim da escala 6x1 e uma tarifa de 6,34 reais "
+                 "no repasse integral ao passageiro. A aritmética da escala confere. A composição do custo "
+                 "não foi apresentada, e nós pedimos os dados."),
+        "resumo": ("A ampliação de 20 por cento do quadro confere na conta da escala 5x2, e o bilhão "
+                   "dividido por quem paga passagem explica a tarifa de 6,34 reais. O que falta é a "
+                   "abertura do custo por item, que pedimos à SPTrans."),
+        "publicado": date(2026, 12, 19),
+        "revisado": date(2026, 12, 19),
+        "imagem": "foto-onibus.jpg",
+        "imagem_credito": "Rafael-CDHT, via Wikimedia Commons",
+        "imagem_alt": "Trólebus municipal vermelho e branco da Cidade de São Paulo em rua do centro, com a Catedral da Sé ao fundo",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 773,
+    },
+    {
         "slug": "paf-2027-divida-federal-11-5-trilhoes",
         "titulo": "PAF 2027: dívida federal pode chegar a R$ 11,5 trilhões",
         "h1": "Dívida federal pode chegar a 11,5 trilhões de reais em 2027, projeta o Tesouro no PAF",
@@ -1626,7 +1646,166 @@ revisão, no mesmo endereço.</p>
 """
 
 
+def corpo_tarifa_onibus_sp() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 19 de dezembro de 2026.</strong> A SPTrans levou os estudos de custo dos ônibus
+paulistanos à reunião do Conselho Municipal de Trânsito e Transporte de sexta, 18 de dezembro, mas não levou
+proposta de valor para a tarifa de 2027. Apreciar a proposta tarifária é atribuição formal do conselho, e os
+conselheiros cobraram a proposta na reunião. A passagem segue em 5,30 reais, e a decisão ficou para depois,
+com o prefeito Ricardo Nunes dizendo que a definição sai ainda em dezembro.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-onibus.jpg" width="1200" height="675" fetchpriority="high"
+alt="Trólebus municipal vermelho e branco da Cidade de São Paulo em rua do centro, com a Catedral da Sé ao fundo"/>
+<figcaption>Trólebus municipal de São Paulo, na Avenida Rangel Pestana. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Trolleybus_Low_Floor_4_1500_-_Sao_Paulo,_Brazil.JPG">Rafael-CDHT, via Wikimedia Commons</a>,
+dedicada ao domínio público pelo autor.</figcaption>
+</figure>
+
+<p class="resposta">O que os estudos trouxeram de concreto é uma estimativa. Com o fim da escala 6x1, a
+gerenciadora calcula que o sistema vai precisar de cerca de 8,5 mil profissionais a mais, uma ampliação de
+20% do quadro operacional, com impacto de aproximadamente 1 bilhão de reais por ano nos custos. Para mostrar
+o tamanho do problema, a SPTrans desenhou dois cenários extremos. Se a Prefeitura absorver tudo, os subsídios
+sobem de 7,8 bilhões para 8,8 bilhões de reais por ano e a tarifa fica onde está. Se o custo for repassado
+integralmente a quem paga passagem, a tarifa vai a 6,34 reais. A própria gerenciadora avisa que os dois
+cenários são ilustrativos, que nenhum deles é proposta e que nenhum conta os efeitos da reforma tributária,
+que ela declarou não ter calculado.</p>
+
+<h2>O sistema que recebe esse custo</h2>
+<p>A tarifa que o passageiro paga já cobre uma parte pequena do custo real. A tarifa técnica do sistema,
+calculada pela planilha da SPTrans, é de 16,20 reais por passageiro equivalente. Quem paga a passagem cobre
+32,7% desse valor. O restante sai do orçamento municipal, e essa fatia não para de crescer. Em 2019, os
+subsídios eram 3,1 bilhões de reais e representavam 36% das receitas do sistema. Em 2026, a previsão é de
+7,8 bilhões, ou 59,5% das receitas, sobre um custo total de 13,6 bilhões de reais.</p>
+<p>A demanda anda na direção contrária. Os ônibus paulistanos faziam 8,88 milhões de embarques por dia útil
+em 2019 e fazem 6,80 milhões em 2026. E quem paga virou minoria dentro do ônibus: em 2026, 49% dos embarques
+são pagantes, 30% são gratuidades e 21% são integrações sem nova cobrança. É sobre essa base encolhida que
+qualquer custo novo precisa ser dividido.</p>
+
+<h2>A conta da escala, com a régua da casa</h2>
+<p>Dá para conferir a mecânica da estimativa com as séries que o Observatório coleta, e a conta tem duas
+pernas.</p>
+<p>A primeira é o valor da hora. A Emenda Constitucional 141 de 2026 cortou a jornada normal de 44 para 42
+horas semanais em 16 de dezembro, sem redução de salário, e o Decreto 13.173 fixou os divisores do
+salário-hora. Com o salário mínimo de 1.621 reais, o da série 1619 do Banco Central na nossa coleta, a hora
+passou de 7,37 para 7,72 reais, uma alta de 4,76%. Em dezembro de 2027, na etapa das 40 horas, ela vai a
+8,11 reais. O salário do mês de quem já trabalha não muda. O que muda é o preço de cada hora, e é esse preço
+que entra em hora extra, adicional noturno e contrato por hora.</p>
+<p>A segunda perna é o tamanho do quadro, e ela é aritmética pura. Na escala 6x1, cada trabalhador cobre 6
+dias da semana. Na 5x2, cobre 5. Para manter os ônibus rodando 7 dias com a mesma oferta, que foi o
+compromisso assumido pela SPTrans na reunião, o quadro precisa crescer na razão de 6 para 5, ou seja, 20%.
+É o percentual da gerenciadora, e a premissa que ela declarou, de 52 dias a mais de descanso por trabalhador
+ao ano, é esse mesmo dia semanal somado no ano. Com 8,5 mil contratações representando 20%, o quadro
+operacional de hoje, que a SPTrans não declarou, fica implícito em cerca de 42,5 mil profissionais.</p>
+<p>Onde a aritmética para de decidir é no detalhe. Ela vale para quem hoje está na escala 6x1 e para uma
+oferta idêntica à atual. Na reunião, o especialista Rafael Calábria questionou justamente as premissas: as
+empresas ainda não apresentaram dados consolidados, as negociações coletivas não terminaram e parte das
+funções já trabalha em escalas compatíveis com a nova jornada. Se uma fatia relevante do quadro já folga
+dois dias, o número de contratações cai. Sem a abertura do quadro por função, que está com a SPTrans e com
+as empresas, não há como fechar esse número por fora.</p>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 1619 do Banco Central, o salário mínimo nacional em reais, desde
+2020. Ele se atualiza sozinho a cada coleta, e é essa trajetória do piso que ancora a conta do valor da hora
+e parte das remunerações do setor.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Salário mínimo nacional, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Salário mínimo nacional em reais, série 1619 do SGS do Banco Central. Gráfico vivo do Observatório
+de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/salario-minimo/">Salário mínimo</a>.</figcaption>
+</figure>
+
+<h2>Por que 7,6% de custo viram 19,6% de tarifa</h2>
+<p>O cenário de repasse integral assusta pelo salto da passagem, de 5,30 para 6,34 reais, uma alta de 19,6%.
+Só que o custo adicional estimado é de 7,6% sobre a base do estudo. A diferença entre os dois percentuais é
+a explicação mais importante desta história, e ela está na base de quem paga.</p>
+<p>O bilhão a mais dividido pela base de custo dá 7,6%. Dividido só por quem paga passagem, dá 1,04 real por
+viagem. A conta fecha com os passageiros equivalentes, que são a arrecadação convertida em tarifas integrais:
+a SPTrans prevê 960 milhões deles em 2026, e 1 bilhão de reais divididos por 960 milhões dão exatamente o
+1,04 real do cenário. No repasse integral, a minoria que paga a passagem carrega sozinha um custo que nasce
+de uma regra trabalhista que vale para o país inteiro. É por isso que a decisão real de dezembro não é sobre
+o tamanho do custo, e sim sobre como ele se divide entre a tarifa e o subsídio.</p>
+<p>Tem um terceiro número nessa divisão que quase não apareceu na discussão. A proposta orçamentária de 2027
+prevê cerca de 7,2 bilhões de reais para as compensações tarifárias. É menos do que os 7,8 bilhões de
+referência de 2026 e 1,6 bilhão a menos do que o cenário em que a Prefeitura absorve sozinha o custo da
+escala. Mesmo antes de qualquer cenário novo, o orçamento aprovado parte de um valor menor que o subsídio
+deste ano.</p>
+
+<h2>O que a nossa coleta mostra, e o que ela não mostra</h2>
+<p>O salário mínimo subiu de 998 reais em janeiro de 2019 para 1.621 reais em janeiro de 2026, uma alta
+nominal de 62,4%, acima do IPCA acumulado no período de referência usado pela SPTrans, de 47,05%, e acima do
+crescimento nominal do custo total do sistema, de 56,3% entre 2019 e 2026. O piso nacional não é o salário de
+motoristas e cobradores, que sai de negociação coletiva da categoria. Mas ele é a âncora de remunerações e
+benefícios do setor, e a trajetória dele mostra que a pressão salarial sobre a planilha tem medida e não é
+chute. Quanto dessa pressão já está dentro dos 13,6 bilhões e quanto ainda vem com os acordos de 2027 é outra
+coisa que só a planilha aberta responde.</p>
+<p>Sobre o emprego, a nossa coleta pede honestidade. A série de empregos formais que acompanhamos é o estoque
+total do Novo CAGED no país, com 48,4 milhões de vínculos em outubro de 2026 e alta de 1,48% em 12 meses. Ela
+não abre por setor nem por cidade, então não mede o ritmo de contratação do transporte paulistano nem a
+disponibilidade de motoristas no mercado local. O que ela permite dizer é só o contraste: uma ampliação de
+20% de quadro é muito maior que o ritmo do emprego formal como um todo, o que reforça a leitura de que as
+contratações seriam recomposição de escala, para cobrir as folgas novas, e não crescimento da operação.</p>
+<p>O diesel fica fora da conta pelo mesmo motivo. Ele não é uma série do nosso catálogo, e esta reportagem
+não usa nenhum número de combustível que não tenhamos conferido. A referência pública para preço de diesel é
+a pesquisa da ANP, a Agência Nacional do Petróleo. Na planilha mensal que a SPTrans apresentou, o combustível
+está dentro do bloco de operação da frota, que concentra 92,4% do custo mensal, sem abertura por item. Saber
+quanto desse bloco é diesel, quanto é mão de obra e quanto é frota é parte do que falta.</p>
+
+<h2>O que falta abrir</h2>
+<p>Sobram perguntas que nenhum dado público disponível responde hoje:</p>
+<ul>
+<li>A composição do bilhão por item. Dividindo a estimativa pelas 8,5 mil contratações, o custo médio
+implícito é de 117,6 mil reais por profissional ao ano, perto de 9,8 mil reais por mês com encargos e
+benefícios. É uma média derivada dos números oficiais, não um dado apresentado. Quanto dela é salário, quanto
+é encargo e quanto é treinamento e estrutura, ninguém mostrou.</li>
+<li>A base certa do percentual. O estudo divulgado em 15 de dezembro trabalha com custo de referência de
+13,1 bilhões de reais, e é sobre ele que os 7,6% fecham. A apresentação da reunião fala em 13,6 bilhões, que
+é a previsão de custo total de 2026. As duas bases podem ter escopos diferentes, mas nenhum material público
+reconcilia os dois números.</li>
+<li>Os índices do contrato. Os contratos de concessão são de 2019, e a remuneração das empresas segue uma
+planilha com índices e pesos. Quais índices corrigem cada item, com que data-base e com que peso, define
+quanto do custo de 2027 já está contratado antes de qualquer decisão sobre a tarifa. Isso também não foi
+apresentado.</li>
+</ul>
+
+<h2>Pedimos os dados à SPTrans</h2>
+<p>O Observatório de Taxas enviou à Assessoria de Imprensa da SPTrans, em 19 de dezembro de 2026, um pedido
+de esclarecimento com a composição do custo adicional por item, a reconciliação das duas bases de custo, os
+índices e pesos do reajuste contratual, a base da estimativa de contratações por função e a íntegra do estudo
+de custos e da apresentação feita ao conselho. Até a publicação desta reportagem, o pedido ainda não teve
+retorno. Publicamos esta reportagem com a conta que dá para fazer hoje e com as perguntas registradas.
+Quando a resposta chegar, ela entra aqui como atualização, com a data e o conteúdo. Se não chegar, o silêncio
+também fica registrado.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../noticias/escala-5x2-42-horas-valor-da-hora/">Escala 5x2 e o valor da hora</a>
+<a class="pill" href="../../indicadores/salario-minimo/">Indicador do salário mínimo</a>
+<a class="pill" href="../../noticias/salario-minimo-2027-1743-reais/">Salário mínimo de 2027, a conta dos 1.743 reais</a>
+<a class="pill" href="../../indicadores/empregos-formais/">Indicador de empregos formais</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Diário do Transporte. <a href="https://diariodotransporte.com.br/2026/12/18/tarifa-de-onibus-em-sao-paulo-integrantes-do-cmtt-cobram-proposta-de-valor-sptrans-estima-alta-de-custos-com-fim-da-escala-6x1-e-necessidade-de-85-mil-profissionais-a-mais/">Cobertura da reunião do CMTT de 18 de dezembro de 2026</a>, com os estudos de custo, os cenários de tarifa e subsídio e os questionamentos dos conselheiros.</li>
+<li>Diário do Transporte. <a href="https://diariodotransporte.com.br/2026/12/17/prestes-a-um-aumento-na-tarifa-de-onibus-sao-paulo-transfere-mais-r-120-milhoes-em-subsidos-a-onibus-preve-r-72-bilhoes-para-2027-mas-valor-pode-ser-insuficiente-diante-do-fim-da-escala-6x1/">Orçamento de 2027 e crédito suplementar</a>, com os 7,2 bilhões de reais previstos para as compensações tarifárias de 2027. Publicado em 17 de dezembro de 2026.</li>
+<li>The Insider. <a href="https://www.theinsider.com.br/brasil/tarifa-de-onibus-em-sp-iria-a-r-634-com-repasse-integral-do-custo-da-escala-5x2">Tarifa de ônibus em SP iria a 6,34 reais com repasse integral do custo da escala 5x2</a>. Publicado em 18 de dezembro de 2026.</li>
+<li>Observatório de Taxas. <a href="../../noticias/escala-5x2-42-horas-valor-da-hora/">Escala 5x2 e o valor da hora do salário mínimo</a>, com a conta do divisor do salário-hora na Emenda Constitucional 141 de 2026 e no Decreto 13.173 de 2026. Publicado em 16 de dezembro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional, e série 28763, estoque de empregos formais do Novo CAGED, com dados do Ministério do Trabalho e Emprego no caso do CAGED. Valores consultados na coleta do Observatório em 19 de dezembro de 2026.</li>
+<li>Foto de <a href="https://commons.wikimedia.org/wiki/File:Trolleybus_Low_Floor_4_1500_-_Sao_Paulo,_Brazil.JPG">Rafael-CDHT, via Wikimedia Commons</a>, dedicada ao domínio público pelo autor.</li>
+</ul>
+<p class="mut">Quando a SPTrans responder ao pedido, ou quando a proposta de tarifa de 2027 for apresentada
+ao conselho, este mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
+"""
+
+
 CORPOS = {
+    "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans": corpo_tarifa_onibus_sp,
     "paf-2027-divida-federal-11-5-trilhoes": corpo_paf_2027,
     "rpm-dezembro-2026-ipca-acima-do-teto-em-2027": corpo_rpm_dezembro,
     "ipc-s-dezembro-2026-conta-de-luz": corpo_ipc_s_dezembro,
