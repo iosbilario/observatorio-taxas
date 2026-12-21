@@ -1,806 +1,806 @@
 {
- "data_anterior": "2026-11-13",
- "data_estatistica": "2026-12-11",
+ "data_anterior": "2026-11-19",
+ "data_estatistica": "2026-12-18",
  "fonte": "Banco Central do Brasil, API Olinda, serviço Expectativas (ExpectativasMercadoAnuais, baseCalculo 0)",
  "registros": [
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2026",
    "Indicador": "Câmbio",
    "Maximo": 6.0,
-   "Media": 5.6121,
-   "Mediana": 5.6,
+   "Media": 5.6388,
+   "Mediana": 5.68,
    "Minimo": 5.2,
-   "numeroRespondentes": 116
+   "numeroRespondentes": 121
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2027",
    "Indicador": "Câmbio",
-   "Maximo": 6.29,
-   "Media": 5.5604,
-   "Mediana": 5.5022,
+   "Maximo": 6.42,
+   "Media": 5.5876,
+   "Mediana": 5.55,
    "Minimo": 4.8,
-   "numeroRespondentes": 116
+   "numeroRespondentes": 122
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "Câmbio",
    "Maximo": 6.65,
-   "Media": 5.5752,
+   "Media": 5.5952,
    "Mediana": 5.6,
    "Minimo": 4.7,
-   "numeroRespondentes": 93
+   "numeroRespondentes": 96
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2029",
    "Indicador": "Câmbio",
    "Maximo": 7.1,
-   "Media": 5.6119,
-   "Mediana": 5.6,
+   "Media": 5.6367,
+   "Mediana": 5.61,
    "Minimo": 4.5,
-   "numeroRespondentes": 88
+   "numeroRespondentes": 91
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2030",
    "Indicador": "Câmbio",
-   "Maximo": 7.6,
-   "Media": 5.6588,
-   "Mediana": 5.644,
+   "Maximo": 7.5,
+   "Media": 5.687,
+   "Mediana": 5.6971,
    "Minimo": 4.6,
-   "numeroRespondentes": 87
+   "numeroRespondentes": 89
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2026",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 73.9,
-   "Media": 70.3407,
+   "Media": 70.299,
    "Mediana": 70.2,
    "Minimo": 68.3,
-   "numeroRespondentes": 54
+   "numeroRespondentes": 59
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2027",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 80.56,
-   "Media": 74.3977,
-   "Mediana": 74.455,
+   "Media": 74.3777,
+   "Mediana": 74.4,
    "Minimo": 68.0,
-   "numeroRespondentes": 54
+   "numeroRespondentes": 59
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 86.75,
-   "Media": 77.9773,
+   "Media": 77.9347,
    "Mediana": 78.3,
    "Minimo": 68.0,
-   "numeroRespondentes": 51
+   "numeroRespondentes": 55
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2029",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 91.94,
-   "Media": 80.853,
-   "Mediana": 81.0251,
+   "Media": 80.7593,
+   "Mediana": 80.8,
    "Minimo": 68.0,
-   "numeroRespondentes": 44
+   "numeroRespondentes": 48
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2030",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 96.84,
-   "Media": 83.5543,
-   "Mediana": 84.15,
+   "Media": 83.3358,
+   "Mediana": 83.9,
    "Minimo": 68.0,
-   "numeroRespondentes": 41
+   "numeroRespondentes": 45
   },
   {
-   "Data": "2026-12-11",
+   "Data": "2026-12-18",
    "DataReferencia": "2031",
    "Indicador": "Dívida líquida do setor público",
    "Maximo": 100.22,
-   "Media": 85.3721,
-   "Mediana": 86.1,
+   "Media": 85.0718,
+   "Mediana": 85.7078,
    "Minimo": 68.0,
-   "numeroRespondentes": 37
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2032",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 103.69,
-   "Media": 86.8633,
-   "Mediana": 88.2,
-   "Minimo": 68.0,
-   "numeroRespondentes": 37
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2033",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 107.3,
-   "Media": 88.0591,
-   "Mediana": 89.9,
-   "Minimo": 68.0,
-   "numeroRespondentes": 37
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2034",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 111.08,
-   "Media": 89.1412,
-   "Mediana": 90.0,
-   "Minimo": 68.0,
-   "numeroRespondentes": 37
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2035",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 116.1,
-   "Media": 90.6556,
-   "Mediana": 90.975,
-   "Minimo": 68.0,
-   "numeroRespondentes": 36
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2026",
-   "Indicador": "IGP-M",
-   "Maximo": 7.7525,
-   "Media": 6.7948,
-   "Mediana": 6.7748,
-   "Minimo": 5.153,
-   "numeroRespondentes": 65
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2027",
-   "Indicador": "IGP-M",
-   "Maximo": 7.1593,
-   "Media": 4.7268,
-   "Mediana": 4.7,
-   "Minimo": 1.4856,
-   "numeroRespondentes": 65
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2028",
-   "Indicador": "IGP-M",
-   "Maximo": 6.97,
-   "Media": 4.0747,
-   "Mediana": 4.0,
-   "Minimo": 0.0,
-   "numeroRespondentes": 61
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2029",
-   "Indicador": "IGP-M",
-   "Maximo": 6.26,
-   "Media": 4.0138,
-   "Mediana": 4.0,
-   "Minimo": 2.02,
-   "numeroRespondentes": 56
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2030",
-   "Indicador": "IGP-M",
-   "Maximo": 6.98,
-   "Media": 3.9804,
-   "Mediana": 4.0,
-   "Minimo": 2.2,
-   "numeroRespondentes": 54
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2026",
-   "Indicador": "IPCA",
-   "Maximo": 5.49,
-   "Media": 5.1831,
-   "Mediana": 5.2,
-   "Minimo": 4.8372,
-   "numeroRespondentes": 145
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2027",
-   "Indicador": "IPCA",
-   "Maximo": 6.5002,
-   "Media": 5.3099,
-   "Mediana": 5.3188,
-   "Minimo": 3.5046,
-   "numeroRespondentes": 145
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2028",
-   "Indicador": "IPCA",
-   "Maximo": 6.0,
-   "Media": 4.115,
-   "Mediana": 4.02,
-   "Minimo": 3.0,
-   "numeroRespondentes": 129
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2029",
-   "Indicador": "IPCA",
-   "Maximo": 6.05,
-   "Media": 3.9366,
-   "Mediana": 4.0,
-   "Minimo": 3.0,
-   "numeroRespondentes": 121
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2030",
-   "Indicador": "IPCA",
-   "Maximo": 6.78,
-   "Media": 3.886,
-   "Mediana": 3.925,
-   "Minimo": 3.0,
-   "numeroRespondentes": 116
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2026",
-   "Indicador": "PIB Total",
-   "Maximo": 1.9706,
-   "Media": 1.7043,
-   "Mediana": 1.6974,
-   "Minimo": 1.45,
-   "numeroRespondentes": 116
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2027",
-   "Indicador": "PIB Total",
-   "Maximo": 2.1514,
-   "Media": 0.7406,
-   "Mediana": 0.7,
-   "Minimo": -0.4089,
-   "numeroRespondentes": 115
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2028",
-   "Indicador": "PIB Total",
-   "Maximo": 2.803,
-   "Media": 1.528,
-   "Mediana": 1.585,
-   "Minimo": -0.1,
-   "numeroRespondentes": 88
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2029",
-   "Indicador": "PIB Total",
-   "Maximo": 2.64,
-   "Media": 1.8656,
-   "Mediana": 2.0,
-   "Minimo": 1.0,
-   "numeroRespondentes": 76
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2030",
-   "Indicador": "PIB Total",
-   "Maximo": 2.62,
-   "Media": 1.9369,
-   "Mediana": 2.0,
-   "Minimo": 1.0,
-   "numeroRespondentes": 74
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2027",
-   "Indicador": "Selic",
-   "Maximo": 15.0,
-   "Media": 12.9143,
-   "Mediana": 13.0,
-   "Minimo": 10.5,
-   "numeroRespondentes": 143
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2028",
-   "Indicador": "Selic",
-   "Maximo": 13.75,
-   "Media": 11.404,
-   "Mediana": 11.0,
-   "Minimo": 9.0,
-   "numeroRespondentes": 125
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2029",
-   "Indicador": "Selic",
-   "Maximo": 13.75,
-   "Media": 10.6104,
-   "Mediana": 10.5,
-   "Minimo": 8.0,
-   "numeroRespondentes": 111
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2030",
-   "Indicador": "Selic",
-   "Maximo": 13.75,
-   "Media": 10.3328,
-   "Mediana": 10.0,
-   "Minimo": 8.0,
-   "numeroRespondentes": 109
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2031",
-   "Indicador": "Selic",
-   "Maximo": 13.0,
-   "Media": 10.4107,
-   "Mediana": 10.0,
-   "Minimo": 8.0,
-   "numeroRespondentes": 14
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2026",
-   "Indicador": "Taxa de desocupação",
-   "Maximo": 5.8,
-   "Media": 5.1829,
-   "Mediana": 5.14,
-   "Minimo": 4.732,
-   "numeroRespondentes": 72
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2027",
-   "Indicador": "Taxa de desocupação",
-   "Maximo": 6.6,
-   "Media": 5.7128,
-   "Mediana": 5.7,
-   "Minimo": 4.7,
-   "numeroRespondentes": 70
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2028",
-   "Indicador": "Taxa de desocupação",
-   "Maximo": 7.5,
-   "Media": 6.1724,
-   "Mediana": 6.2,
-   "Minimo": 4.3,
-   "numeroRespondentes": 56
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2029",
-   "Indicador": "Taxa de desocupação",
-   "Maximo": 7.5,
-   "Media": 6.2992,
-   "Mediana": 6.5,
-   "Minimo": 4.5,
-   "numeroRespondentes": 51
-  },
-  {
-   "Data": "2026-12-11",
-   "DataReferencia": "2030",
-   "Indicador": "Taxa de desocupação",
-   "Maximo": 7.5,
-   "Media": 6.3647,
-   "Mediana": 6.5,
-   "Minimo": 4.5,
-   "numeroRespondentes": 51
-  }
- ],
- "registros_anteriores": [
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2026",
-   "Indicador": "Câmbio",
-   "Maximo": 6.0,
-   "Media": 5.3926,
-   "Mediana": 5.4,
-   "Minimo": 4.9,
-   "numeroRespondentes": 121
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2027",
-   "Indicador": "Câmbio",
-   "Maximo": 6.3,
-   "Media": 5.4251,
-   "Mediana": 5.45,
-   "Minimo": 4.7,
-   "numeroRespondentes": 120
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2028",
-   "Indicador": "Câmbio",
-   "Maximo": 6.52,
-   "Media": 5.4722,
-   "Mediana": 5.4821,
-   "Minimo": 4.5,
-   "numeroRespondentes": 93
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2029",
-   "Indicador": "Câmbio",
-   "Maximo": 7.0,
-   "Media": 5.5101,
-   "Mediana": 5.5,
-   "Minimo": 4.5,
-   "numeroRespondentes": 90
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2030",
-   "Indicador": "Câmbio",
-   "Maximo": 7.5,
-   "Media": 5.5626,
-   "Mediana": 5.55,
-   "Minimo": 4.5,
-   "numeroRespondentes": 87
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2026",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 74.0,
-   "Media": 70.3801,
-   "Mediana": 70.2,
-   "Minimo": 67.2,
-   "numeroRespondentes": 57
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2027",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 80.02,
-   "Media": 74.3936,
-   "Mediana": 74.5,
-   "Minimo": 68.0,
-   "numeroRespondentes": 56
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2028",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 85.87,
-   "Media": 77.7792,
-   "Mediana": 78.17,
-   "Minimo": 68.0,
-   "numeroRespondentes": 51
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2029",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 91.0,
-   "Media": 80.8208,
-   "Mediana": 80.9,
-   "Minimo": 68.0,
-   "numeroRespondentes": 47
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2030",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 95.86,
-   "Media": 83.4373,
-   "Mediana": 84.15,
-   "Minimo": 68.0,
-   "numeroRespondentes": 44
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2031",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 99.1,
-   "Media": 85.2941,
-   "Mediana": 85.9,
-   "Minimo": 68.0,
-   "numeroRespondentes": 42
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2032",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 102.35,
-   "Media": 86.7843,
-   "Mediana": 88.0,
-   "Minimo": 68.0,
-   "numeroRespondentes": 42
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2033",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 105.73,
-   "Media": 88.0252,
-   "Mediana": 89.6,
-   "Minimo": 68.0,
-   "numeroRespondentes": 42
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2034",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 110.05,
-   "Media": 89.1142,
-   "Mediana": 90.0,
-   "Minimo": 67.7,
-   "numeroRespondentes": 42
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2035",
-   "Indicador": "Dívida líquida do setor público",
-   "Maximo": 114.99,
-   "Media": 90.5773,
-   "Mediana": 90.0,
-   "Minimo": 67.3,
    "numeroRespondentes": 41
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
+   "DataReferencia": "2032",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 103.69,
+   "Media": 86.5722,
+   "Mediana": 87.2,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2033",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 107.3,
+   "Media": 87.6467,
+   "Mediana": 88.3209,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2034",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 111.08,
+   "Media": 88.8542,
+   "Mediana": 88.8714,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2035",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 115.07,
+   "Media": 90.3176,
+   "Mediana": 90.2,
+   "Minimo": 68.0,
+   "numeroRespondentes": 40
+  },
+  {
+   "Data": "2026-12-18",
    "DataReferencia": "2026",
    "Indicador": "IGP-M",
-   "Maximo": 7.8457,
-   "Media": 6.2734,
-   "Mediana": 6.2175,
-   "Minimo": 5.223,
-   "numeroRespondentes": 64
+   "Maximo": 8.3264,
+   "Media": 6.8382,
+   "Mediana": 6.7748,
+   "Minimo": 5.153,
+   "numeroRespondentes": 70
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2027",
    "Indicador": "IGP-M",
-   "Maximo": 7.7463,
-   "Media": 4.504,
-   "Mediana": 4.3547,
-   "Minimo": 1.4856,
-   "numeroRespondentes": 62
+   "Maximo": 8.5341,
+   "Media": 4.85,
+   "Mediana": 4.728,
+   "Minimo": 2.22,
+   "numeroRespondentes": 71
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "IGP-M",
    "Maximo": 6.97,
-   "Media": 4.0958,
+   "Media": 4.1008,
    "Mediana": 4.0,
-   "Minimo": 1.5,
+   "Minimo": 0.0,
+   "numeroRespondentes": 63
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2029",
+   "Indicador": "IGP-M",
+   "Maximo": 6.26,
+   "Media": 3.9987,
+   "Mediana": 4.0,
+   "Minimo": 2.02,
+   "numeroRespondentes": 58
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2030",
+   "Indicador": "IGP-M",
+   "Maximo": 6.98,
+   "Media": 3.9638,
+   "Mediana": 4.0,
+   "Minimo": 2.2,
    "numeroRespondentes": 56
   },
   {
-   "Data": "2026-11-13",
-   "DataReferencia": "2029",
-   "Indicador": "IGP-M",
-   "Maximo": 5.3153,
-   "Media": 3.936,
-   "Mediana": 3.92,
-   "Minimo": 2.56,
-   "numeroRespondentes": 52
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2030",
-   "Indicador": "IGP-M",
-   "Maximo": 5.3153,
-   "Media": 3.9044,
-   "Mediana": 3.95,
-   "Minimo": 2.8,
-   "numeroRespondentes": 50
-  },
-  {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2026",
    "Indicador": "IPCA",
-   "Maximo": 5.8005,
-   "Media": 5.1123,
-   "Mediana": 5.1082,
-   "Minimo": 4.7481,
-   "numeroRespondentes": 146
+   "Maximo": 5.49,
+   "Media": 5.1991,
+   "Mediana": 5.2028,
+   "Minimo": 4.8372,
+   "numeroRespondentes": 149
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2027",
    "Indicador": "IPCA",
-   "Maximo": 6.46,
-   "Media": 4.9551,
-   "Mediana": 5.0,
+   "Maximo": 6.4797,
+   "Media": 5.3632,
+   "Mediana": 5.3765,
    "Minimo": 3.5046,
-   "numeroRespondentes": 146
+   "numeroRespondentes": 149
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "IPCA",
    "Maximo": 6.0,
-   "Media": 4.0509,
-   "Mediana": 4.0,
+   "Media": 4.1328,
+   "Mediana": 4.0728,
    "Minimo": 3.0,
    "numeroRespondentes": 133
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2029",
    "Indicador": "IPCA",
-   "Maximo": 6.0,
-   "Media": 3.8897,
+   "Maximo": 6.05,
+   "Media": 3.9322,
    "Mediana": 4.0,
    "Minimo": 3.0,
-   "numeroRespondentes": 122
+   "numeroRespondentes": 123
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2030",
    "Indicador": "IPCA",
-   "Maximo": 6.0,
-   "Media": 3.8594,
-   "Mediana": 3.935,
+   "Maximo": 6.78,
+   "Media": 3.8708,
+   "Mediana": 3.95,
    "Minimo": 3.0,
-   "numeroRespondentes": 114
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2026",
-   "Indicador": "PIB Total",
-   "Maximo": 2.2825,
-   "Media": 1.7319,
-   "Mediana": 1.7215,
-   "Minimo": 1.2515,
-   "numeroRespondentes": 119
-  },
-  {
-   "Data": "2026-11-13",
-   "DataReferencia": "2027",
-   "Indicador": "PIB Total",
-   "Maximo": 2.3755,
-   "Media": 1.0502,
-   "Mediana": 1.0224,
-   "Minimo": -0.3315,
    "numeroRespondentes": 118
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
+   "DataReferencia": "2026",
+   "Indicador": "PIB Total",
+   "Maximo": 1.9706,
+   "Media": 1.6784,
+   "Mediana": 1.6949,
+   "Minimo": 1.449,
+   "numeroRespondentes": 125
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2027",
+   "Indicador": "PIB Total",
+   "Maximo": 2.1514,
+   "Media": 0.655,
+   "Mediana": 0.6,
+   "Minimo": -0.4089,
+   "numeroRespondentes": 124
+  },
+  {
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "PIB Total",
    "Maximo": 2.803,
-   "Media": 1.7234,
-   "Mediana": 1.8,
-   "Minimo": 0.5,
-   "numeroRespondentes": 89
+   "Media": 1.5295,
+   "Mediana": 1.6,
+   "Minimo": -0.1,
+   "numeroRespondentes": 93
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2029",
    "Indicador": "PIB Total",
-   "Maximo": 2.8,
-   "Media": 1.8873,
-   "Mediana": 2.0,
-   "Minimo": -1.0,
+   "Maximo": 2.64,
+   "Media": 1.8515,
+   "Mediana": 1.97,
+   "Minimo": 1.0,
    "numeroRespondentes": 81
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2030",
    "Indicador": "PIB Total",
-   "Maximo": 2.8,
-   "Media": 1.9403,
+   "Maximo": 2.75,
+   "Media": 1.931,
    "Mediana": 2.0,
-   "Minimo": 0.0,
-   "numeroRespondentes": 79
+   "Minimo": 1.0,
+   "numeroRespondentes": 80
   },
   {
-   "Data": "2026-11-13",
-   "DataReferencia": "2026",
-   "Indicador": "Selic",
-   "Maximo": 13.75,
-   "Media": 13.684,
-   "Mediana": 13.75,
-   "Minimo": 13.25,
-   "numeroRespondentes": 144
-  },
-  {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2027",
    "Indicador": "Selic",
    "Maximo": 15.0,
-   "Media": 12.776,
+   "Media": 12.9245,
    "Mediana": 12.75,
-   "Minimo": 10.25,
-   "numeroRespondentes": 144
+   "Minimo": 11.0,
+   "numeroRespondentes": 149
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2028",
    "Indicador": "Selic",
-   "Maximo": 15.0,
-   "Media": 11.3572,
+   "Maximo": 13.75,
+   "Media": 11.4272,
    "Mediana": 11.0,
-   "Minimo": 9.0,
-   "numeroRespondentes": 126
+   "Minimo": 9.5,
+   "numeroRespondentes": 134
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2029",
    "Indicador": "Selic",
    "Maximo": 13.75,
-   "Media": 10.7091,
+   "Media": 10.6304,
    "Mediana": 10.5,
    "Minimo": 8.0,
-   "numeroRespondentes": 116
+   "numeroRespondentes": 115
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
    "DataReferencia": "2030",
    "Indicador": "Selic",
    "Maximo": 13.75,
-   "Media": 10.4759,
+   "Media": 10.3277,
    "Mediana": 10.0,
    "Minimo": 8.0,
    "numeroRespondentes": 113
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
+   "DataReferencia": "2031",
+   "Indicador": "Selic",
+   "Maximo": 13.0,
+   "Media": 10.2455,
+   "Mediana": 10.0,
+   "Minimo": 7.5,
+   "numeroRespondentes": 55
+  },
+  {
+   "Data": "2026-12-18",
    "DataReferencia": "2026",
    "Indicador": "Taxa de desocupação",
    "Maximo": 5.8,
-   "Media": 5.2043,
-   "Mediana": 5.2,
-   "Minimo": 4.7,
-   "numeroRespondentes": 73
+   "Media": 5.1857,
+   "Mediana": 5.14,
+   "Minimo": 4.8,
+   "numeroRespondentes": 78
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-12-18",
+   "DataReferencia": "2027",
+   "Indicador": "Taxa de desocupação",
+   "Maximo": 6.6,
+   "Media": 5.7328,
+   "Mediana": 5.7,
+   "Minimo": 4.7,
+   "numeroRespondentes": 77
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2028",
+   "Indicador": "Taxa de desocupação",
+   "Maximo": 7.5,
+   "Media": 6.1816,
+   "Mediana": 6.2,
+   "Minimo": 4.3,
+   "numeroRespondentes": 60
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2029",
+   "Indicador": "Taxa de desocupação",
+   "Maximo": 7.5,
+   "Media": 6.3078,
+   "Mediana": 6.5,
+   "Minimo": 4.5,
+   "numeroRespondentes": 55
+  },
+  {
+   "Data": "2026-12-18",
+   "DataReferencia": "2030",
+   "Indicador": "Taxa de desocupação",
+   "Maximo": 7.5,
+   "Media": 6.378,
+   "Mediana": 6.5,
+   "Minimo": 4.5,
+   "numeroRespondentes": 55
+  }
+ ],
+ "registros_anteriores": [
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "Câmbio",
+   "Maximo": 6.0,
+   "Media": 5.5523,
+   "Mediana": 5.55,
+   "Minimo": 4.9,
+   "numeroRespondentes": 121
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "Câmbio",
+   "Maximo": 6.3,
+   "Media": 5.5115,
+   "Mediana": 5.5,
+   "Minimo": 4.8,
+   "numeroRespondentes": 120
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "Câmbio",
+   "Maximo": 6.52,
+   "Media": 5.5384,
+   "Mediana": 5.5,
+   "Minimo": 4.7,
+   "numeroRespondentes": 95
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "Câmbio",
+   "Maximo": 7.0,
+   "Media": 5.566,
+   "Mediana": 5.5469,
+   "Minimo": 4.5,
+   "numeroRespondentes": 92
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "Câmbio",
+   "Maximo": 7.5,
+   "Media": 5.6084,
+   "Mediana": 5.6,
+   "Minimo": 4.6,
+   "numeroRespondentes": 90
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 74.0,
+   "Media": 70.4127,
+   "Mediana": 70.2,
+   "Minimo": 67.2,
+   "numeroRespondentes": 57
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 80.02,
+   "Media": 74.4574,
+   "Mediana": 74.45,
+   "Minimo": 68.0,
+   "numeroRespondentes": 56
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 85.87,
+   "Media": 77.8663,
+   "Mediana": 78.1876,
+   "Minimo": 68.0,
+   "numeroRespondentes": 52
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 91.0,
+   "Media": 80.8485,
+   "Mediana": 80.9,
+   "Minimo": 68.0,
+   "numeroRespondentes": 47
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 95.86,
+   "Media": 83.4279,
+   "Mediana": 84.15,
+   "Minimo": 68.0,
+   "numeroRespondentes": 44
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2031",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 99.1,
+   "Media": 85.3417,
+   "Mediana": 86.6,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2032",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 102.35,
+   "Media": 86.7909,
+   "Mediana": 88.3,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2033",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 105.73,
+   "Media": 87.9678,
+   "Mediana": 89.9,
+   "Minimo": 68.0,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2034",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 110.05,
+   "Media": 89.0021,
+   "Mediana": 90.0,
+   "Minimo": 67.7,
+   "numeroRespondentes": 41
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2035",
+   "Indicador": "Dívida líquida do setor público",
+   "Maximo": 114.99,
+   "Media": 90.4175,
+   "Mediana": 90.65,
+   "Minimo": 67.3,
+   "numeroRespondentes": 40
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "IGP-M",
+   "Maximo": 8.133,
+   "Media": 6.3766,
+   "Mediana": 6.3339,
+   "Minimo": 5.4334,
+   "numeroRespondentes": 64
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "IGP-M",
+   "Maximo": 6.9263,
+   "Media": 4.6713,
+   "Mediana": 4.52,
+   "Minimo": 1.4856,
+   "numeroRespondentes": 63
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "IGP-M",
+   "Maximo": 6.97,
+   "Media": 4.0592,
+   "Mediana": 4.0,
+   "Minimo": 1.5,
+   "numeroRespondentes": 58
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "IGP-M",
+   "Maximo": 5.3153,
+   "Media": 3.9197,
+   "Mediana": 3.94,
+   "Minimo": 2.02,
+   "numeroRespondentes": 53
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "IGP-M",
+   "Maximo": 5.3153,
+   "Media": 3.8881,
+   "Mediana": 4.0,
+   "Minimo": 2.2,
+   "numeroRespondentes": 51
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "IPCA",
+   "Maximo": 5.6427,
+   "Media": 5.1452,
+   "Mediana": 5.1505,
+   "Minimo": 4.7481,
+   "numeroRespondentes": 147
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "IPCA",
+   "Maximo": 6.5002,
+   "Media": 5.1068,
+   "Mediana": 5.1214,
+   "Minimo": 3.5046,
+   "numeroRespondentes": 146
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "IPCA",
+   "Maximo": 6.0,
+   "Media": 4.091,
+   "Mediana": 4.0,
+   "Minimo": 3.0,
+   "numeroRespondentes": 134
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "IPCA",
+   "Maximo": 6.0,
+   "Media": 3.9091,
+   "Mediana": 4.0,
+   "Minimo": 3.0,
+   "numeroRespondentes": 123
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "IPCA",
+   "Maximo": 6.0,
+   "Media": 3.8708,
+   "Mediana": 3.95,
+   "Minimo": 3.0,
+   "numeroRespondentes": 116
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "PIB Total",
+   "Maximo": 2.2825,
+   "Media": 1.7053,
+   "Mediana": 1.7018,
+   "Minimo": 1.4273,
+   "numeroRespondentes": 119
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "PIB Total",
+   "Maximo": 2.3755,
+   "Media": 0.9513,
+   "Mediana": 0.9995,
+   "Minimo": -0.3315,
+   "numeroRespondentes": 118
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "PIB Total",
+   "Maximo": 2.803,
+   "Media": 1.6628,
+   "Mediana": 1.7071,
+   "Minimo": 0.5,
+   "numeroRespondentes": 90
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "PIB Total",
+   "Maximo": 2.8,
+   "Media": 1.9073,
+   "Mediana": 2.0,
+   "Minimo": 1.0,
+   "numeroRespondentes": 81
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "PIB Total",
+   "Maximo": 2.8,
+   "Media": 1.9567,
+   "Mediana": 2.0,
+   "Minimo": 1.0,
+   "numeroRespondentes": 79
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "Selic",
+   "Maximo": 13.75,
+   "Media": 13.7138,
+   "Mediana": 13.75,
+   "Minimo": 13.25,
+   "numeroRespondentes": 145
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2027",
+   "Indicador": "Selic",
+   "Maximo": 15.0,
+   "Media": 12.8837,
+   "Mediana": 13.0,
+   "Minimo": 10.5,
+   "numeroRespondentes": 144
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2028",
+   "Indicador": "Selic",
+   "Maximo": 15.0,
+   "Media": 11.4425,
+   "Mediana": 11.0,
+   "Minimo": 9.5,
+   "numeroRespondentes": 126
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2029",
+   "Indicador": "Selic",
+   "Maximo": 13.75,
+   "Media": 10.7607,
+   "Mediana": 10.5,
+   "Minimo": 8.0,
+   "numeroRespondentes": 117
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2030",
+   "Indicador": "Selic",
+   "Maximo": 13.75,
+   "Media": 10.5288,
+   "Mediana": 10.25,
+   "Minimo": 8.0,
+   "numeroRespondentes": 114
+  },
+  {
+   "Data": "2026-11-19",
+   "DataReferencia": "2026",
+   "Indicador": "Taxa de desocupação",
+   "Maximo": 5.8,
+   "Media": 5.1924,
+   "Mediana": 5.2,
+   "Minimo": 4.732,
+   "numeroRespondentes": 74
+  },
+  {
+   "Data": "2026-11-19",
    "DataReferencia": "2027",
    "Indicador": "Taxa de desocupação",
    "Maximo": 6.7,
-   "Media": 5.7099,
+   "Media": 5.7316,
    "Mediana": 5.7,
    "Minimo": 4.7,
    "numeroRespondentes": 71
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-11-19",
    "DataReferencia": "2028",
    "Indicador": "Taxa de desocupação",
    "Maximo": 7.5,
-   "Media": 6.1659,
+   "Media": 6.181,
    "Mediana": 6.2,
    "Minimo": 4.3,
    "numeroRespondentes": 58
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-11-19",
    "DataReferencia": "2029",
    "Indicador": "Taxa de desocupação",
    "Maximo": 7.5,
-   "Media": 6.277,
+   "Media": 6.3068,
    "Mediana": 6.5,
    "Minimo": 4.5,
    "numeroRespondentes": 54
   },
   {
-   "Data": "2026-11-13",
+   "Data": "2026-11-19",
    "DataReferencia": "2030",
    "Indicador": "Taxa de desocupação",
    "Maximo": 7.5,
-   "Media": 6.3364,
+   "Media": 6.3705,
    "Mediana": 6.5,
    "Minimo": 4.5,
    "numeroRespondentes": 54
