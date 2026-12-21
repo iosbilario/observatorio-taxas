@@ -83,6 +83,11 @@ class BotoesVidro(unittest.TestCase):
         excecoes = {"nav-menu", "nav-tema", "nav-marca", "nav-github",
                     "carro-pontos", "slot", "slot${sub ? ", "opt",
                     "blip", "active",
+                    # Botão flutuante do painel de acessibilidade:
+                    # identidade própria (fundo escuro e dourado da
+                    # marca) no CSS do painel, fora da camada por não
+                    # ser botão de conteúdo e nem morar no <main>.
+                    "a11y-botao",
                     # Pílula de velocidade do player "Ouvir esta
                     # notícia": vidro próprio do cartão, no CSS do
                     # gerador de notícias, fora da camada por ser um

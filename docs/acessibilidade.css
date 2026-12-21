@@ -1,0 +1,193 @@
+/* =========================================================================
+   acessibilidade.css — Painel de acessibilidade do site (fase 1).
+
+   Carregado por todas as páginas com tema (sync_nav.py insere o <link>
+   logo depois do tema.css), junto com acessibilidade.js. O script lê os
+   ajustes salvos e os publica como atributos no <html> (data-a11y-*) e
+   como font-size em linha; esta folha traduz os atributos em efeito.
+
+   Botão e painel NÃO são descendentes do <body>: o acessibilidade.js os
+   move para filhos do <html>. Motivo: os filtros de cor são aplicados ao
+   body, e um filter no ancestral vira o bloco contêiner dos descendentes
+   de posição fixa — dentro do body, o botão deixaria de acompanhar a
+   tela e o painel herdaria o filtro que ele mesmo controla. Fora do
+   body, os controles ficam fixos no canto e com as cores do tema.
+
+   Cores só dos tokens do tema (refy/tokens.css + tema.css): o painel
+   acompanha claro e escuro sem paleta própria, fora o dourado da marca
+   (#D9B54A) no botão sobre o fundo escuro (#0E1210) da identidade.
+   ========================================================================= */
+
+/* Fonte para dislexia (OpenDyslexic, SIL OFL 1.1, ver fonts/LICENSE.txt).
+   Só baixa quando o ajuste é ligado: o @font-face sozinho não transfere
+   nada, quem transfere é o uso. */
+@font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/opendyslexic-400.woff2) format('woff2')}
+@font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/opendyslexic-700.woff2) format('woff2')}
+
+/* ---------- Botão flutuante ---------- */
+.a11y-botao{
+  position:fixed;right:1rem;bottom:1rem;z-index:120;
+  width:3.25rem;height:3.25rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#D9B54A;
+  background:linear-gradient(180deg,#1B221E,#0E1210);
+  border:1px solid color-mix(in srgb,#D9B54A 55%,transparent);
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  cursor:pointer;
+}
+.a11y-botao[hidden]{display:none}
+.a11y-botao:hover{border-color:#D9B54A}
+.a11y-botao:focus-visible{outline:2px solid var(--obs-destaque);outline-offset:2px}
+
+/* ---------- Painel ---------- */
+.a11y-painel{
+  position:fixed;right:1rem;bottom:5rem;z-index:130;
+  width:min(21.5rem,calc(100vw - 2rem));
+  max-height:calc(100dvh - 6.5rem);overflow-y:auto;overscroll-behavior:contain;
+  padding:1rem 1.1rem 1.1rem;border-radius:24px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 88%,transparent),
+    color-mix(in srgb,var(--surface-2) 92%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 24px 48px -16px rgba(0,0,0,.35);
+  color:var(--ink-1);
+  font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:1rem;line-height:1.45;
+}
+.a11y-painel[hidden]{display:none}
+@media (prefers-reduced-transparency:reduce){
+  .a11y-painel{background:var(--surface)}
+}
+.a11y-topo{display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;margin-bottom:.4rem}
+.a11y-titulo{font-size:1.08rem;font-weight:700;margin:0;color:var(--ink-1)}
+.a11y-fechar{
+  flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:transparent;color:var(--ink-1);
+  cursor:pointer;
+}
+.a11y-fechar:hover{border-color:var(--obs-destaque)}
+.a11y-fechar:focus-visible,.a11y-painel button:focus-visible{
+  outline:2px solid var(--obs-destaque);outline-offset:2px}
+.a11y-grupo{margin-top:.9rem}
+.a11y-grupo-titulo{
+  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 .45rem;
+}
+.a11y-perfis{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.a11y-perfis button{
+  min-height:44px;padding:.45rem .6rem;border-radius:9999px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-2);font:inherit;font-size:.92rem;cursor:pointer;
+}
+.a11y-perfis button:hover{border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line));color:var(--ink-1)}
+.a11y-perfis button[aria-pressed="true"]{
+  border-color:color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
+  background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
+  color:var(--obs-botao-texto);font-weight:600;
+}
+.a11y-linha{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;min-height:48px;
+}
+.a11y-rotulo{color:var(--ink-1)}
+.a11y-passo{display:flex;align-items:center;gap:.35rem}
+.a11y-passo button{
+  width:2.5rem;height:2.5rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-1);font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;
+}
+.a11y-passo button:hover:not(:disabled){border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line))}
+.a11y-passo button:disabled{opacity:.38;cursor:default}
+.a11y-passo output{
+  min-width:3.1rem;text-align:center;color:var(--ink-1);
+  font-variant-numeric:tabular-nums;
+}
+.a11y-opcao{
+  display:flex;align-items:center;gap:.6rem;width:100%;min-height:44px;
+  padding:0;background:none;border:0;text-align:left;
+  color:var(--ink-1);font:inherit;cursor:pointer;
+}
+.a11y-caixa{
+  width:1.3rem;height:1.3rem;flex:0 0 auto;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--line);background:var(--surface);color:transparent;
+}
+.a11y-opcao[aria-pressed="true"] .a11y-caixa{
+  background:var(--obs-destaque);border-color:var(--obs-destaque);color:#ffffff;
+}
+.a11y-restaurar{
+  width:100%;min-height:44px;margin-top:1rem;padding:.55rem 1.35rem;
+  border-radius:9999px;border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-1);font:inherit;cursor:pointer;
+}
+.a11y-restaurar:hover{border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line))}
+
+/* ---------- Ajustes de texto ---------- */
+/* O tamanho da fonte é o font-size em linha do <html> (acessibilidade.js):
+   as páginas dimensionam em rem, então o site inteiro escala junto. */
+html[data-a11y-letras="1"] body{letter-spacing:.04em}
+html[data-a11y-letras="2"] body{letter-spacing:.08em}
+html[data-a11y-letras="3"] body{letter-spacing:.12em}
+html[data-a11y-palavras="1"] body{word-spacing:.05em}
+html[data-a11y-palavras="2"] body{word-spacing:.11em}
+html[data-a11y-palavras="3"] body{word-spacing:.16em}
+html[data-a11y-linhas="1"] body{line-height:1.8}
+html[data-a11y-linhas="2"] body{line-height:1.95}
+html[data-a11y-linhas="3"] body{line-height:2.1}
+
+/* Fonte para dislexia: troca a família do texto corrido e dos títulos.
+   Código e pré-formatado ficam na fonte mono: trocar eles também
+   atrapalharia a leitura de número e de comando. */
+html[data-a11y-dislexia] body,
+html[data-a11y-dislexia] body :not(pre):not(code):not(kbd):not(samp){
+  font-family:'OpenDyslexic',Verdana,Geneva,sans-serif;
+}
+html[data-a11y-dislexia] .a11y-painel{
+  font-family:'OpenDyslexic',Verdana,Geneva,sans-serif;
+}
+
+/* ---------- Ajustes de cor ---------- */
+/* Contraste alto: os tokens do tema empurrados para o extremo de cada
+   modo. A especificidade (dois atributos) ganha das declarações do
+   tema.css, e esta folha ainda carrega depois dele. */
+html[data-theme="light"][data-a11y-contraste="alto"]{
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#ffffff;
+  --ink-1:#000000;--ink-2:#000000;--ink-3:#1c1c1e;
+  --line:#000000;--line-soft:#595959;
+  --obs-destaque:#0033cc;--obs-destaque-texto:#0033cc;
+  --obs-sobe:#00591f;--obs-cai:#a30000;
+}
+html[data-theme="dark"][data-a11y-contraste="alto"]{
+  --bg:#000000;--surface:#000000;--surface-2:#0a0a0a;
+  --ink-1:#ffffff;--ink-2:#ffffff;--ink-3:#e8e8e8;
+  --line:#ffffff;--line-soft:#9a9a9a;
+  --obs-destaque:#99c2ff;--obs-destaque-texto:#c2d9ff;
+  --obs-sobe:#4dff88;--obs-cai:#ff7a70;
+}
+
+/* Filtros sobre o conteúdo (o body). Botão e painel ficam fora do body
+   justamente para não herdarem o filtro que controlam. Combinações
+   listadas uma a uma: filter não compõe por variável. */
+html[data-a11y-cinza] body{filter:grayscale(1)}
+html[data-a11y-saturacao] body{filter:saturate(.35)}
+html[data-a11y-inverter] body{filter:invert(1)}
+html[data-a11y-cinza][data-a11y-saturacao] body{filter:grayscale(1) saturate(.35)}
+html[data-a11y-cinza][data-a11y-inverter] body{filter:grayscale(1) invert(1)}
+html[data-a11y-saturacao][data-a11y-inverter] body{filter:saturate(.35) invert(1)}
+html[data-a11y-cinza][data-a11y-saturacao][data-a11y-inverter] body{
+  filter:grayscale(1) saturate(.35) invert(1)}

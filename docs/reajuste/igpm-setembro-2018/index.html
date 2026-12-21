@@ -103,6 +103,8 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
+  <link rel="stylesheet" href="../../acessibilidade.css?v=b40420de24" />
+  <script src="../../acessibilidade.js?v=fbb1d88966"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -136,6 +138,66 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
   </div>
 </header>
+<button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
+<section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
+  <div class="a11y-topo">
+    <h2 class="a11y-titulo" id="a11y-titulo">Acessibilidade</h2>
+    <button class="a11y-fechar" type="button" data-a11y-fechar aria-label="Fechar o painel de acessibilidade"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Perfis prontos</h3>
+    <div class="a11y-perfis">
+      <button type="button" data-a11y-perfil="baixa-visao" aria-pressed="false">Baixa visão</button>
+      <button type="button" data-a11y-perfil="daltonismo" aria-pressed="false">Daltonismo</button>
+      <button type="button" data-a11y-perfil="tdah" aria-pressed="false">TDAH</button>
+      <button type="button" data-a11y-perfil="leitura" aria-pressed="false">Leitura confortável</button>
+    </div>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Texto</h3>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-fonte-rot">Tamanho da fonte</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-fonte-rot">
+        <button type="button" data-a11y-passo="fonte:-1" aria-label="Diminuir o tamanho da fonte">−</button>
+        <output data-a11y-valor="fonte" aria-live="polite">100%</output>
+        <button type="button" data-a11y-passo="fonte:1" aria-label="Aumentar o tamanho da fonte">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-letras-rot">Espaço entre letras</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-letras-rot">
+        <button type="button" data-a11y-passo="letras:-1" aria-label="Diminuir o espaço entre letras">−</button>
+        <output data-a11y-valor="letras" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="letras:1" aria-label="Aumentar o espaço entre letras">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-palavras-rot">Espaço entre palavras</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-palavras-rot">
+        <button type="button" data-a11y-passo="palavras:-1" aria-label="Diminuir o espaço entre palavras">−</button>
+        <output data-a11y-valor="palavras" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="palavras:1" aria-label="Aumentar o espaço entre palavras">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-linhas-rot">Altura das linhas</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-linhas-rot">
+        <button type="button" data-a11y-passo="linhas:-1" aria-label="Diminuir a altura das linhas">−</button>
+        <output data-a11y-valor="linhas" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="linhas:1" aria-label="Aumentar a altura das linhas">+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="dislexia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Fonte para dislexia</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Cores</h3>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="contraste" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Contraste alto</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="cinza" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Escala de cinza</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="saturacao" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Saturação reduzida</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="inverter" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Inverter cores</button>
+  </div>
+  <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
+</section>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/reajuste/">Reajuste de contratos</a> › <span aria-current="page">IGP-M · setembro de 2018</span></nav>

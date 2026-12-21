@@ -288,6 +288,29 @@ def garante_tema_site(html: str, rel: str, prefixo: str) -> str:
     return html
 
 
+def garante_acessibilidade(html: str, rel: str, prefixo: str) -> str:
+    """Painel de acessibilidade (docs/acessibilidade.css + acessibilidade.js).
+
+    Logo depois do tema.js: o CSS precisa vir depois do tema.css (os
+    ajustes de contraste e de texto ganham dos tokens do tema) e o JS
+    aplica os ajustes salvos antes da primeira pintura, como o tema.
+    O Radar fica de fora, junto com o tema: tem paleta própria. O botão
+    e o painel em si vêm dos partials de navegação, como o botão de tema;
+    sem os arquivos, eles ficam `hidden` para sempre."""
+    if rel.startswith(SEM_TEMA_CLARO):
+        return html
+    if "acessibilidade.css" in html:
+        return html
+    tags = (f'  <link rel="stylesheet" href="{prefixo}acessibilidade.css" />\n'
+            f'  <script src="{prefixo}acessibilidade.js"></script>\n')
+    m = re.search(r'[ \t]*<script src="(?:\.\./)*tema\.js(?:\?v=[0-9a-f]+)?"></script>\n?', html)
+    if not m:
+        raise SystemExit(f"{rel} sem tema.js para ancorar o painel")
+    fim = m.end()
+    sep = "" if html[fim - 1] == "\n" else "\n"
+    return html[:fim] + sep + tags + html[fim:]
+
+
 # Ícones (docs/favicon.*, scripts/build_icones.py). Arquivos com URL própria:
 # o Google não usa favicon embutido em data: no resultado da busca.
 ICONES_INICIO = "<!-- icones:start -->"
@@ -323,7 +346,7 @@ def garante_icones(html: str, prefixo: str) -> str:
 # conteúdo>: quando o arquivo muda, a URL muda e o navegador não usa a cópia
 # velha do cache (o GitHub Pages manda max-age=600). Sem isso, uma página
 # nova pode carregar com o nav.css antigo por até 10 minutos.
-VERSIONADOS = ("nav.css", "nav.js", "tema.css", "tema.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
+VERSIONADOS = ("nav.css", "nav.js", "tema.css", "tema.js", "acessibilidade.css", "acessibilidade.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
 
 
 def _versao(nome: str) -> str:
@@ -396,6 +419,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_script_estrelas(html, prefixo)
     html = garante_script_nav(html, prefixo)
     html = garante_tema_site(html, rel, prefixo)
+    html = garante_acessibilidade(html, rel, prefixo)
     html = garante_icones(html, prefixo)
     html = versiona_arquivos(html)
     html = garante_hreflang(html, rel)
