@@ -197,6 +197,19 @@
   </style>
   <link rel="stylesheet" href="nav.css?v=3e29ebd231" />
   <link rel="stylesheet" href="refy/tokens.css?v=ee92076019" />
+  <!-- fita:start -->
+  <style id="a11y-fita">
+    /* Botões flutuantes e painel acima da linha do tempo do
+       Rebobinador (gerado por scripts/sync_nav.py). */
+    html .a11y-botao, html .a11y-libras-botao {
+      bottom: calc(var(--fita-h, 92px) + 1rem + env(safe-area-inset-bottom, 0px));
+    }
+    html .a11y-painel {
+      bottom: calc(var(--fita-h, 92px) + 5rem + env(safe-area-inset-bottom, 0px));
+      max-height: calc(100dvh - var(--fita-h, 92px) - 6.5rem);
+    }
+  </style>
+  <!-- fita:end -->
   <link rel="stylesheet" href="tema.css?v=404f9fb1f4" />
   <script src="tema.js?v=02cb43da0a"></script>
   <link rel="stylesheet" href="acessibilidade.css?v=76efd8e868" />

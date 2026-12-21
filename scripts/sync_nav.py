@@ -364,6 +364,63 @@ def garante_csp_vlibras(html: str, rel: str) -> str:
         + m.group(3) + html[m.end():]
 
 
+# Rebobinador: a linha do tempo (.fita-outer) é fixa na borda inferior,
+# em largura total, com a altura da variável --fita-h da própria página
+# (92px; 84px até 560px). Os botões flutuantes do painel ficariam por
+# cima dos pontos finais e do rótulo do mês à direita. Só nas páginas
+# que têm a fita, um bloco de estilo próprio sobe os botões (e o painel
+# aberto) a altura da faixa mais a folga que eles têm nas outras
+# páginas: 1rem para os botões, 5rem para o painel, que também perde a
+# mesma altura do max-height para o topo não sair da tela. A regra usa
+# a --fita-h da página, então acompanha o valor de celular sozinha, e
+# mora só nessas páginas: no CSS compartilhado ela existiria no site
+# inteiro para valer numa página só. Sem versão em inglês do
+# Rebobinador hoje; se uma nascer com a mesma fita, o sync cobre,
+# porque o gatilho é a marca da fita, não o caminho da página.
+FITA_INICIO = "<!-- fita:start -->"
+FITA_FIM = "<!-- fita:end -->"
+
+
+def bloco_fita() -> str:
+    return (f"{FITA_INICIO}\n"
+            '  <style id="a11y-fita">\n'
+            "    /* Botões flutuantes e painel acima da linha do tempo do\n"
+            "       Rebobinador (gerado por scripts/sync_nav.py). */\n"
+            "    html .a11y-botao, html .a11y-libras-botao {\n"
+            "      bottom: calc(var(--fita-h, 92px) + 1rem"
+            " + env(safe-area-inset-bottom, 0px));\n"
+            "    }\n"
+            "    html .a11y-painel {\n"
+            "      bottom: calc(var(--fita-h, 92px) + 5rem"
+            " + env(safe-area-inset-bottom, 0px));\n"
+            "      max-height: calc(100dvh - var(--fita-h, 92px) - 6.5rem);\n"
+            "    }\n"
+            "  </style>\n"
+            f"  {FITA_FIM}")
+
+
+def garante_fita(html: str, rel: str) -> str:
+    """Páginas com a linha do tempo do Rebobinador ganham o bloco que
+    levanta os botões flutuantes; as demais ficam byte a byte iguais.
+    Idempotente, como o bloco de ícones. O bloco entra logo antes do
+    <link> do tema.css: o tema precisa vir depois de qualquer <style>
+    da página (tests/test_tema.py), e a regra da fita ganha da do
+    acessibilidade.css pela especificidade (html .a11y-botao), não
+    pela ordem."""
+    if 'class="fita-outer"' not in html:
+        return html
+    bloco = bloco_fita()
+    if FITA_INICIO in html:
+        html = re.sub(r"[ \t]*" + re.escape(FITA_INICIO) + r".*?"
+                      + re.escape(FITA_FIM) + r"\n?", "", html,
+                      count=1, flags=re.S)
+    m = re.search(r'[ \t]*<link rel="stylesheet" href="(?:\.\./)*tema\.css'
+                  r'(?:\?v=[0-9a-f]+)?" ?/>', html)
+    if not m:
+        raise SystemExit(f"{rel} sem tema.css para ancorar o bloco da fita")
+    return html[:m.start()] + "  " + bloco + "\n" + html[m.start():]
+
+
 # Ícones (docs/favicon.*, scripts/build_icones.py). Arquivos com URL própria:
 # o Google não usa favicon embutido em data: no resultado da busca.
 ICONES_INICIO = "<!-- icones:start -->"
@@ -474,6 +531,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
+    html = garante_fita(html, rel)
     html = garante_icones(html, prefixo)
     html = versiona_arquivos(html)
     html = garante_hreflang(html, rel)
