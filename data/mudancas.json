@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "78c5175046c521ee1b1211a61b4fdb70c1deb4b0",
+      "commit": null,
+      "gerado_em": "2026-12-21T00:18:24-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "21/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "14296f79bd54d8eb93017029a72864bb8eeabddb",
       "commit": "0ba22668e787b3ebce86209a9ffbacbbefc89222",
       "gerado_em": "2026-12-20T00:18:06-03:00",
@@ -741,45 +756,6 @@
           "data": "11/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6109"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "b62b4dcbe65547ca5e7a847b69bb08bda4f93bfc",
-      "commit": "6c02249421e8c93f88cb8a4f3f44f60d2a9e4e6d",
-      "gerado_em": "2026-12-13T04:12:17-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "12/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        },
-        {
-          "codigo": 432,
-          "data": "13/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        },
-        {
-          "codigo": 29543,
-          "data": "01/05/2026",
-          "nome": "Taxa Legal - mensal (%)",
-          "valor": "0.198293"
-        },
-        {
-          "codigo": 29543,
-          "data": "01/06/2026",
-          "nome": "Taxa Legal - mensal (%)",
-          "valor": "0.450641"
-        },
-        {
-          "codigo": 29543,
-          "data": "01/07/2026",
-          "nome": "Taxa Legal - mensal (%)",
-          "valor": "0.706607"
         }
       ],
       "revisoes": [],
