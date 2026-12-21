@@ -136,6 +136,11 @@ ARTIGOS = [
                    "de obras de prevenção nesse ritmo."),
         "publicado": date(2026, 12, 20),
         "revisado": date(2026, 12, 20),
+        "imagem": "foto-seca.jpg",
+        "imagem_credito": "Marcello Casal Jr, Agência Brasil",
+        "imagem_alt": "Barco encalhado no leito seco e rachado do reservatório de Sobradinho, na Bahia",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 865,
     },
@@ -1828,6 +1833,15 @@ def corpo_el_nino_prevencao() -> str:
 prejuízos econômicos ultrapassam 19 bilhões de reais em cinco meses. A própria CNM projeta o pico do fenômeno
 para dezembro de 2026, então a conta do boletim ainda não é a conta final do episódio.</p>
 </div>
+
+<figure class="foto">
+<img src="foto-seca.jpg" width="1200" height="675" fetchpriority="high"
+alt="Barco encalhado no leito seco e rachado do reservatório de Sobradinho, na Bahia"/>
+<figcaption>Barco encalhado no leito seco do reservatório de Sobradinho, em Remanso, na Bahia, durante a
+seca do rio São Francisco. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Seca_em_Sobradinho_05.jpg">Marcello Casal Jr, da Agência Brasil, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by/3.0/br/deed.pt">CC BY 3.0 Brasil</a>.</figcaption>
+</figure>
 
 <p class="resposta">O El Niño custou mais de 19 bilhões de reais em cinco meses aos municípios brasileiros,
 enquanto as obras federais de prevenção a desastres foram autorizadas, em média, a 409 milhões de reais por
