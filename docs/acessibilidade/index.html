@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Acessibilidade | Observatório de Taxas</title>
 <meta name="description" content="Como o Observatório de Taxas trata acessibilidade, qual padrão busca, quais limitações ainda conhece e como relatar uma barreira."/>
@@ -49,8 +49,8 @@ footer a{color:var(--papel-70)}
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../acessibilidade.css?v=76efd8e868" />
-  <script src="../acessibilidade.js?v=6c95f9c3d5"></script>
+  <link rel="stylesheet" href="../acessibilidade.css?v=c80f23c7dc" />
+  <script src="../acessibilidade.js?v=65a09633e8"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -164,6 +164,17 @@ footer a{color:var(--papel-70)}
     <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Guia de leitura</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Foco de teclado reforçado</button>
   </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Teclado e face <span class="a11y-exp">Experimental</span></h3>
+    <button type="button" class="a11y-acao" data-a11y-teclado aria-pressed="false">Teclado virtual</button>
+    <button type="button" class="a11y-acao" data-a11y-face aria-pressed="false">Navegar com a face</button>
+    <div data-a11y-face-explica hidden>
+      <p class="a11y-dica">A câmera lê os movimentos da sua cabeça para mover um indicador na tela. Ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Todo o processamento acontece no seu aparelho, com arquivos do próprio site: nenhuma imagem sai do navegador e nada é gravado. É um recurso experimental: a precisão varia com a luz e com a câmera, e ele desliga sozinho ao fechar o painel ou sair da página.</p>
+      <button type="button" class="a11y-acao" data-a11y-face-confirmar>Ligar a câmera e começar</button>
+      <button type="button" class="a11y-acao" data-a11y-face-cancelar>Agora não</button>
+    </div>
+    <p class="a11y-dica" data-a11y-face-msg role="status" hidden></p>
+  </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
 <!-- nav:end -->
@@ -190,6 +201,7 @@ footer a{color:var(--papel-70)}
 <p>O mesmo painel cuida da leitura e da navegação. Nas páginas de conteúdo, como notícias e indicadores, o modo de leitura esconde o menu, o rodapé e os enfeites e deixa só o texto do artigo, numa coluna centrada; nas páginas de ferramenta, onde não há artigo, ele nem aparece. O botão “Ouvir esta página” lê o conteúdo principal em voz alta com a voz do próprio navegador, quando o navegador oferece esse recurso. É uma leitura automática, diferente da narração gravada das notícias, que continua no player “Ouvir esta notícia” no topo de cada matéria. Completam o painel o zoom só do conteúdo, em passos de 10%, o cursor do mouse maior com uma guia de leitura que acompanha a linha atual e o foco de teclado reforçado, com contorno mais grosso em tudo que pode receber foco. Tudo isso também fica salvo só no seu aparelho e sai no mesmo botão de restaurar.</p>
 <p>Ao lado do botão do painel fica o botão de Libras, com o desenho de uma mão. Ele abre o <strong>VLibras</strong>, o tradutor de Libras oficial e gratuito do governo federal: você toca num trecho da página e o avatar traduz o texto para a Língua Brasileira de Sinais. Nada do VLibras carrega quando a página abre; o código dele só é buscado no seu toque no botão, e é aí que o navegador se conecta aos servidores do serviço. Por isso o botão de Libras só aparece nas páginas em português.</p>
 <p>Os campos de texto e de busca ganharam o recurso de falar e preencher: com o campo focado, um botão de microfone aparece junto dele, quando o navegador tem reconhecimento de voz; você toca, fala e o texto entra no campo. O site não grava nem recebe o seu áudio. A limitação é do navegador: no Chrome, quem transforma a sua fala em texto é um serviço do Google, e em navegadores sem reconhecimento de voz o botão nem aparece.</p>
+<p>O painel se completa com dois recursos de sessão, que nunca nascem ligados e não ficam salvos. O teclado virtual abre um teclado na tela, com teclas grandes, que digita no campo focado das calculadoras e das buscas, para quem navega por toque, por interruptor ou por outro apontador. E a navegação por face, marcada como experimental no painel, usa a câmera do aparelho para mover um indicador com os movimentos da cabeça: ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Antes de pedir a câmera, o painel explica o recurso; todo o processamento acontece no seu aparelho, com arquivos do próprio site, e nenhuma imagem sai do navegador. Uma barra com a prévia da câmera e o botão de desligar fica visível enquanto o recurso está ligado, e ele desliga sozinho ao fechar o painel ou sair da página. A precisão varia com a luz e com a câmera, e é por isso que ele entra como experimental.</p>
 </section>
 <section class="card" aria-labelledby="auditoria-t">
 <h2 id="auditoria-t">Como auditamos</h2>

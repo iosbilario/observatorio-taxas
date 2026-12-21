@@ -9,6 +9,10 @@ grande com guia de leitura e foco de teclado reforçado).
 Fase 3: botão de Libras (VLibras sob demanda, só no PT, com as origens
 do serviço liberadas na CSP pelo sync_nav) e falar e preencher
 (reconhecimento de voz do navegador junto aos campos).
+Fase 4: teclado virtual próprio e navegação por face experimental
+(MediaPipe auto-hospedado em docs/face/, token 'wasm-unsafe-eval' na
+CSP das páginas com painel), os dois de sessão, nunca ligados ao
+abrir a página.
 O comportamento do script é travado pela bancada executável
 tests/painel_harness.js, no mesmo espírito da bancada do player.
 
@@ -107,6 +111,14 @@ class EstruturaDoPainel(unittest.TestCase):
                            'data-a11y-ler', 'data-a11y-ler-rotulo',
                            'data-a11y-ler-parar', 'class="a11y-dica"'):
                 self.assertIn(gancho, parcial, (nome, gancho))
+            # Fase 4: grupo de teclado e face, com o selo de
+            # experimental, a explicação que precede a câmera e a
+            # linha de mensagem de estado da face.
+            for gancho in ('data-a11y-teclado', 'data-a11y-face',
+                           'data-a11y-face-explica', 'data-a11y-face-confirmar',
+                           'data-a11y-face-cancelar', 'data-a11y-face-msg',
+                           'class="a11y-exp"', 'Experimental'):
+                self.assertIn(gancho, parcial, (nome, gancho))
             # Opções são botões de alternância, não <input>: página
             # nenhuma ganha campo de formulário por causa do painel
             # (a de apoio, por exemplo, garante não ter <input> algum).
@@ -204,6 +216,167 @@ class EstruturaDoPainel(unittest.TestCase):
                        "reconhecimento de voz do seu navegador"):
             self.assertIn(trecho, html, trecho)
 
+
+class Fase4TecladoEFace(unittest.TestCase):
+    """Fase 4 do painel: teclado virtual próprio e navegação por face
+    experimental, com o MediaPipe auto-hospedado em docs/face/ e a
+    compilação de WebAssembly liberada na CSP só das páginas com
+    painel. Os dois recursos são de sessão e nunca persistem ligados;
+    o comportamento é travado pela bancada (cenários 10 a 14)."""
+
+    def test_css_fase_4(self):
+        css = (DOCS / "acessibilidade.css").read_text(encoding="utf-8")
+        for trecho in (".a11y-exp", ".a11y-teclado", ".a11y-tecla",
+                       ".a11y-tecla-espaco", ".a11y-teclado-dica",
+                       ".a11y-face-barra", ".a11y-face-video",
+                       ".a11y-face-parar", ".a11y-face-indicador",
+                       "--a11y-dwell"):
+            self.assertIn(trecho, css, trecho)
+
+    def test_assets_da_face_auto_hospedados(self):
+        base = DOCS / "face"
+        for nome in ("vision_bundle.mjs", "face_landmarker.task",
+                     "wasm/vision_wasm_internal.js",
+                     "wasm/vision_wasm_internal.wasm",
+                     "wasm/vision_wasm_nosimd_internal.js",
+                     "wasm/vision_wasm_nosimd_internal.wasm"):
+            arquivo = base / nome
+            self.assertTrue(arquivo.is_file(), nome)
+            self.assertGreater(arquivo.stat().st_size, 1000, nome)
+        bundle = (base / "vision_bundle.mjs").read_text(encoding="utf-8")
+        self.assertIn("FaceLandmarker", bundle)
+        # Auto-hospedado de verdade: o pacote não aponta para CDN
+        # nenhuma; quem resolve os arquivos é o endereço do site.
+        self.assertNotIn("cdn.jsdelivr.net", bundle)
+        self.assertNotIn("storage.googleapis.com", bundle)
+        licenca = (base / "LICENSE.txt").read_text(encoding="utf-8")
+        self.assertIn("Apache License", licenca)
+        self.assertIn("mediapipe", licenca.lower())
+        self.assertIn("tasks-vision", licenca.lower())
+
+    def _script_src(self, html):
+        m = re.search(r'Content-Security-Policy" content="([^"]*)"', html)
+        self.assertIsNotNone(m)
+        for diretiva in m.group(1).split(";"):
+            partes = diretiva.split()
+            if partes and partes[0] == "script-src":
+                return partes[1:]
+        self.fail("página sem script-src")
+
+    def test_csp_libera_wasm_so_nas_paginas_com_painel(self):
+        n = 0
+        for rel, html in paginas():
+            n += 1
+            self.assertIn("'wasm-unsafe-eval'", self._script_src(html), rel)
+            # O token não é o 'unsafe-eval': eval() segue proibido.
+            self.assertNotIn("'unsafe-eval'", self._script_src(html), rel)
+        self.assertGreater(n, 500)
+        for p in sorted(DOCS.rglob("*.html")):
+            rel = p.relative_to(DOCS).as_posix()
+            if rel in FORA or rel.startswith("radar/"):
+                html = p.read_text(encoding="utf-8")
+                self.assertNotIn("'wasm-unsafe-eval'",
+                                 self._script_src(html), rel)
+
+    def test_garante_csp_face(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import sync_nav
+        base = ('<html><head><meta http-equiv="Content-Security-Policy" '
+                'content="default-src \'self\'; script-src \'self\' '
+                '\'sha256-abc=\'"></head><body></body></html>')
+        uma = sync_nav.garante_csp_face(base, "index.html")
+        self.assertIn("script-src 'self' 'sha256-abc=' 'wasm-unsafe-eval'",
+                      uma)
+        self.assertEqual(sync_nav.garante_csp_face(uma, "index.html"), uma)
+        self.assertEqual(
+            sync_nav.garante_csp_face(base, "radar/index.html"), base)
+
+    def test_pagina_de_acessibilidade_descreve_a_fase_4(self):
+        html = (DOCS / "acessibilidade" / "index.html").read_text(encoding="utf-8")
+        for trecho in ("teclado virtual", "navegação por face",
+                       "experimental", "nenhuma imagem sai do navegador",
+                       "nunca nascem ligados"):
+            self.assertIn(trecho, html, trecho)
+
+    def test_pagina_de_privacidade_descreve_a_face(self):
+        html = (DOCS / "privacidade" / "index.html").read_text(encoding="utf-8")
+        for trecho in ("Navegação por face, só quando você pede",
+                       "MediaPipe", "Apache 2.0",
+                       "nenhuma imagem é enviada a servidor algum"):
+            self.assertIn(trecho, html, trecho)
+
+
+
+class RebobinadorSemSobreposicao(unittest.TestCase):
+    """Rebobinador: a linha do tempo (.fita-outer) é fixa na borda
+    inferior em largura total, e os botões flutuantes ficavam por cima
+    dos pontos finais e do rótulo do mês (reportado por Leandro em
+    21/12/2026). O sync_nav injeta só nessa página o bloco que sobe os
+    botões e o painel a altura da faixa (--fita-h da página: 92px, e
+    84px até 560px) mais a folga de 1rem/5rem das outras páginas.
+    Não há versão em inglês do Rebobinador: o gatilho do sync é a
+    marca da fita, não o idioma, então uma versão EN futura com a
+    mesma fita é coberta pelo mesmo mecanismo (travado no teste do
+    garante_fita, que não depende do caminho da página)."""
+
+    def test_pagina_do_rebobinador_tem_o_bloco_da_fita(self):
+        html = (DOCS / "rebobinar.html").read_text(encoding="utf-8")
+        self.assertIn('class="fita-outer"', html)
+        self.assertIn("<!-- fita:start -->", html)
+        self.assertIn('<style id="a11y-fita">', html)
+        self.assertIn("html .a11y-botao, html .a11y-libras-botao", html)
+        self.assertIn("bottom: calc(var(--fita-h, 92px) + 1rem", html)
+        self.assertIn("html .a11y-painel", html)
+        self.assertIn("bottom: calc(var(--fita-h, 92px) + 5rem", html)
+        self.assertIn("max-height: calc(100dvh - var(--fita-h, 92px)"
+                      " - 6.5rem)", html)
+        # Fase 4: o teclado virtual e a barra da face, também fixos na
+        # borda inferior, sobem pela mesma regra.
+        self.assertIn("html .a11y-teclado, html .a11y-face-barra", html)
+
+    def test_altura_de_reserva_bate_com_a_fita_da_pagina(self):
+        # O 92px de reserva da regra é o --fita-h do :root da página:
+        # se a faixa mudar de altura, os dois têm que mudar juntos.
+        html = (DOCS / "rebobinar.html").read_text(encoding="utf-8")
+        m = re.search(r"--fita-h:\s*(\d+)px", html)
+        self.assertIsNotNone(m)
+        self.assertIn(f"var(--fita-h, {m.group(1)}px)", html)
+
+    def test_nenhuma_outra_pagina_tem_o_bloco(self):
+        com_fita = []
+        for p in sorted(DOCS.rglob("*.html")):
+            rel = p.relative_to(DOCS).as_posix()
+            html = p.read_text(encoding="utf-8")
+            if 'class="fita-outer"' in html:
+                com_fita.append(rel)
+            if rel == "rebobinar.html":
+                continue
+            self.assertNotIn("a11y-fita", html, rel)
+            self.assertNotIn("fita:start", html, rel)
+        # Hoje só o Rebobinador PT tem a linha do tempo; a versão EN
+        # não existe. Se nascer outra página com a fita, ela entra
+        # aqui e o teste do bloco passa a valer para ela também.
+        self.assertEqual(com_fita, ["rebobinar.html"])
+
+    def test_garante_fita_so_age_onde_ha_fita(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import sync_nav
+        base = ('<html><head><link rel="stylesheet" href="tema.css" />'
+                "</head><body>{}</body></html>")
+        com = base.format('<div class="fita-outer"></div>')
+        sem = base.format("<p>conteúdo</p>")
+        self.assertEqual(sync_nav.garante_fita(sem, "en/exemplo.html"), sem)
+        uma = sync_nav.garante_fita(com, "en/rebobinar.html")
+        self.assertIn('<style id="a11y-fita">', uma)
+        # Antes do tema.css: o tema vem depois de todo <style> de
+        # página (invariante do tests/test_tema.py).
+        self.assertLess(uma.index("a11y-fita"), uma.index("tema.css"))
+        self.assertEqual(sync_nav.garante_fita(uma, "en/rebobinar.html"), uma)
+
+
+class BancadaDoPainel(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"),
                          "node não disponível para a bancada do painel")
     def test_bancada_do_painel(self):

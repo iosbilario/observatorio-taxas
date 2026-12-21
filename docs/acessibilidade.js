@@ -11,8 +11,20 @@
 // roda no DOMContentLoaded. Sem JavaScript, botão e painel nem aparecem
 // (nascem `hidden` nos partials/nav.html e nav-en.html) e o site segue
 // acessível como sempre foi: o painel é uma ajuda a mais, não a base.
+// A fase 4 soma o teclado virtual e a navegação por face (experimental):
+// os dois são de sessão, nunca nascem ligados, e os arquivos de
+// detecção (MediaPipe auto-hospedado em docs/face/) só são buscados
+// quando a pessoa confirma a ativação da face.
 (function () {
   "use strict";
+  // Endereço deste script: é a base para achar docs/face/ sem depender
+  // da profundidade da página. No DOMContentLoaded ele já se perdeu,
+  // então fica guardado aqui, na carga.
+  var URL_SCRIPT = "";
+  if (typeof document !== "undefined" && document.currentScript
+    && document.currentScript.src) {
+    URL_SCRIPT = document.currentScript.src;
+  }
   var CHAVE = "acessibilidade";
   var FAIXAS = { fonte: [-2, 5], letras: [0, 3], palavras: [0, 3], linhas: [0, 3], zoom: [0, 5] };
   var PADRAO = {
@@ -528,6 +540,520 @@
       }
     }
 
+    // ----- Fase 4: teclado virtual e navegação por face -----
+
+    // Os dois recursos são de sessão: não entram no estado salvo, não
+    // são ligados por perfil nenhum e o restaurar também os desliga.
+    // A navegação por face nunca persiste ligada: ninguém reabre o
+    // site com a câmera acendendo sozinha.
+    var EN4 = (raiz.getAttribute("lang") || "").indexOf("en") === 0;
+    var TXT4 = EN4 ? {
+      tecladoDica: "Tap a field on the page to type.",
+      tecladoFechar: "Close the virtual keyboard",
+      shift: "Uppercase letters",
+      apagar: "Delete the previous character",
+      espaco: "Space",
+      enter: "Enter",
+      faceStatus: "Face navigation is on",
+      faceParar: "Turn off",
+      msgSemCamera: "This browser does not offer camera access, so face navigation cannot be turned on.",
+      msgNegada: "Without camera access, face navigation stayed off. To try again, allow the camera in your browser settings.",
+      msgFalha: "Face navigation could not start on this device and stayed off."
+    } : {
+      tecladoDica: "Toque em um campo da página para digitar.",
+      tecladoFechar: "Fechar o teclado virtual",
+      shift: "Letras maiúsculas",
+      apagar: "Apagar o caractere anterior",
+      espaco: "Espaço",
+      enter: "Enter",
+      faceStatus: "Navegação por face ligada",
+      faceParar: "Desligar",
+      msgSemCamera: "Este navegador não oferece acesso à câmera, então a navegação por face não pode ser ligada.",
+      msgNegada: "Sem acesso à câmera, a navegação por face ficou desligada. Para tentar de novo, permita a câmera nas configurações do navegador.",
+      msgFalha: "A navegação por face não pôde ser iniciada neste aparelho e ficou desligada."
+    };
+
+    function campoDeTexto4(el) {
+      if (!el || el.disabled || el.readOnly) return false;
+      if (el.tagName === "TEXTAREA") return true;
+      if (el.tagName !== "INPUT") return false;
+      var tipo = (el.getAttribute("type") || "text").toLowerCase();
+      return ["text", "search", "email", "tel", "url", "number"]
+        .indexOf(tipo) >= 0;
+    }
+    function disparaEdicao(campo) {
+      var tipos = ["input", "change"];
+      for (var i = 0; i < tipos.length; i++) {
+        var ev = null;
+        try { ev = new Event(tipos[i], { bubbles: true }); }
+        catch (e) { ev = null; }
+        if (ev && campo.dispatchEvent) campo.dispatchEvent(ev);
+      }
+    }
+
+    // Teclado virtual: criado aqui, fora do <body> como os demais
+    // controles, com teclas grandes de verdade. Digita no campo que a
+    // pessoa focou por último (ou no primeiro campo da página, ao
+    // abrir sem campo focado), na posição do cursor, disparando os
+    // eventos de input e change para as calculadoras reagirem. O
+    // mousedown não tira o foco do campo, como o microfone da fase 3.
+    var tecladoBotao = painel.querySelector("[data-a11y-teclado]");
+    var tecladoEl = document.createElement("div");
+    tecladoEl.setAttribute("class", "a11y-teclado");
+    tecladoEl.setAttribute("data-a11y-teclado-el", "");
+    tecladoEl.hidden = true;
+    var tecladoDica = document.createElement("p");
+    tecladoDica.setAttribute("class", "a11y-teclado-dica");
+    tecladoDica.textContent = TXT4.tecladoDica;
+    tecladoDica.hidden = true;
+    tecladoEl.appendChild(tecladoDica);
+    var campoTeclado = null;
+    var tecladoAberto = false;
+    var maiusculas = false;
+    function insereTexto(texto) {
+      if (!campoTeclado || campoTeclado.disabled || campoTeclado.readOnly) return;
+      var campo = campoTeclado;
+      var atual = campo.value || "";
+      var inicio = (typeof campo.selectionStart === "number")
+        ? campo.selectionStart : atual.length;
+      var fim = (typeof campo.selectionEnd === "number")
+        ? campo.selectionEnd : inicio;
+      campo.value = atual.slice(0, inicio) + texto + atual.slice(fim);
+      var pos = inicio + texto.length;
+      if (campo.setSelectionRange) {
+        try { campo.setSelectionRange(pos, pos); } catch (e) { /* sem cursor */ }
+      }
+      if (campo.focus) campo.focus();
+      disparaEdicao(campo);
+    }
+    function apagaTexto() {
+      if (!campoTeclado || campoTeclado.disabled || campoTeclado.readOnly) return;
+      var campo = campoTeclado;
+      var atual = campo.value || "";
+      var inicio = (typeof campo.selectionStart === "number")
+        ? campo.selectionStart : atual.length;
+      var fim = (typeof campo.selectionEnd === "number")
+        ? campo.selectionEnd : inicio;
+      if (inicio === fim && inicio > 0) inicio--;
+      if (inicio === fim) return;
+      campo.value = atual.slice(0, inicio) + atual.slice(fim);
+      if (campo.setSelectionRange) {
+        try { campo.setSelectionRange(inicio, inicio); } catch (e) { /* sem cursor */ }
+      }
+      if (campo.focus) campo.focus();
+      disparaEdicao(campo);
+    }
+    function teclaEnter() {
+      if (!campoTeclado) return;
+      if (campoTeclado.tagName === "TEXTAREA") { insereTexto("\n"); return; }
+      var ev = null;
+      try {
+        ev = new KeyboardEvent("keydown",
+          { key: "Enter", bubbles: true, cancelable: true });
+      } catch (e) { ev = null; }
+      if (!ev) {
+        try { ev = new Event("keydown", { bubbles: true }); }
+        catch (e) { ev = null; }
+        if (ev) { try { ev.key = "Enter"; } catch (e) { /* só o tipo */ } }
+      }
+      if (ev && campoTeclado.dispatchEvent) campoTeclado.dispatchEvent(ev);
+    }
+    function novaTecla(rotulo, especial, rotuloAcessivel) {
+      var tecla = document.createElement("button");
+      tecla.setAttribute("type", "button");
+      tecla.setAttribute("class", "a11y-tecla");
+      if (especial) tecla.setAttribute("data-especial", especial);
+      if (rotuloAcessivel) tecla.setAttribute("aria-label", rotuloAcessivel);
+      tecla.textContent = rotulo;
+      tecla.addEventListener("click", function () {
+        if (especial === "fechar") { fechaTeclado(); return; }
+        if (especial === "shift") {
+          maiusculas = !maiusculas;
+          tecla.setAttribute("aria-pressed", String(maiusculas));
+          return;
+        }
+        if (!campoTeclado) return;
+        if (especial === "espaco") insereTexto(" ");
+        else if (especial === "apagar") apagaTexto();
+        else if (especial === "enter") teclaEnter();
+        else insereTexto(maiusculas ? rotulo.toUpperCase() : rotulo);
+      });
+      return tecla;
+    }
+    var LINHAS_TECLADO = ["1234567890", "qwertyuiop", "asdfghjklç",
+      "zxcvbnm", "áàâãéêíóôõú"];
+    for (var lt = 0; lt < LINHAS_TECLADO.length; lt++) {
+      var linhaEl = document.createElement("div");
+      linhaEl.setAttribute("class", "a11y-teclado-linha");
+      var letrasLinha = LINHAS_TECLADO[lt].split("");
+      for (var lq = 0; lq < letrasLinha.length; lq++) {
+        linhaEl.appendChild(novaTecla(letrasLinha[lq], "", ""));
+      }
+      tecladoEl.appendChild(linhaEl);
+    }
+    var linhaAcoes = document.createElement("div");
+    linhaAcoes.setAttribute("class", "a11y-teclado-linha");
+    linhaAcoes.appendChild(novaTecla("⇧", "shift", TXT4.shift));
+    var teclaEspaco = novaTecla(TXT4.espaco, "espaco", "");
+    teclaEspaco.setAttribute("class", "a11y-tecla a11y-tecla-espaco");
+    linhaAcoes.appendChild(teclaEspaco);
+    linhaAcoes.appendChild(novaTecla("⌫", "apagar", TXT4.apagar));
+    linhaAcoes.appendChild(novaTecla("⏎", "enter", TXT4.enter));
+    linhaAcoes.appendChild(novaTecla("✕", "fechar", TXT4.tecladoFechar));
+    tecladoEl.appendChild(linhaAcoes);
+    tecladoEl.addEventListener("mousedown", function (ev) {
+      ev.preventDefault();
+    });
+    raiz.insertBefore(tecladoEl, document.body);
+    document.addEventListener("focusin", function (ev) {
+      if (campoDeTexto4(ev.target)) campoTeclado = ev.target;
+    });
+    function marcaTeclado() {
+      if (tecladoBotao) {
+        tecladoBotao.setAttribute("aria-pressed", String(tecladoAberto));
+      }
+    }
+    function abreTeclado() {
+      tecladoAberto = true;
+      tecladoEl.hidden = false;
+      marcaTeclado();
+      if (!campoTeclado || !campoDeTexto4(campoTeclado)) {
+        campoTeclado = null;
+        var campos = document.querySelectorAll("input, textarea");
+        for (var i = 0; i < campos.length; i++) {
+          if (campoDeTexto4(campos[i])) { campoTeclado = campos[i]; break; }
+        }
+      }
+      tecladoDica.hidden = !!campoTeclado;
+      if (campoTeclado && campoTeclado.focus) campoTeclado.focus();
+    }
+    function fechaTeclado() {
+      tecladoAberto = false;
+      tecladoEl.hidden = true;
+      marcaTeclado();
+    }
+    if (tecladoBotao) {
+      tecladoBotao.addEventListener("click", function () {
+        if (tecladoAberto) { fechaTeclado(); return; }
+        fecha();
+        abreTeclado();
+      });
+    }
+
+    // Navegação por face (experimental): a câmera lê a cabeça e o
+    // indicador segue o nariz; ficar parado sobre um alvo por 1,2s
+    // (dwell) ou uma piscada longa clica nele. A explicação do painel
+    // vem antes do pedido de permissão, e a permissão vem antes de
+    // baixar os arquivos de detecção: quem nega a câmera não baixa
+    // nada. Os arquivos são do próprio site (docs/face/, MediaPipe
+    // auto-hospedado, licença em docs/face/LICENSE.txt) e o
+    // processamento é todo no aparelho: nenhum quadro sai do
+    // navegador. A barra com a prévia e o botão de desligar fica
+    // visível o tempo todo em que o recurso está ligado, e ele
+    // desliga ao fechar o painel, ao restaurar e ao sair da página.
+    // window.A11yFaceDetector, quando existe, substitui o MediaPipe:
+    // é a costura da bancada de testes (tests/painel_harness.js).
+    var faceBotao = painel.querySelector("[data-a11y-face]");
+    var faceExplica = painel.querySelector("[data-a11y-face-explica]");
+    var faceConfirmar = painel.querySelector("[data-a11y-face-confirmar]");
+    var faceCancelar = painel.querySelector("[data-a11y-face-cancelar]");
+    var faceMsg = painel.querySelector("[data-a11y-face-msg]");
+    function mostraMsgFace(texto) {
+      if (!faceMsg) return;
+      faceMsg.textContent = texto || "";
+      faceMsg.hidden = !texto;
+    }
+    var faceBarra = document.createElement("div");
+    faceBarra.setAttribute("class", "a11y-face-barra");
+    faceBarra.setAttribute("data-a11y-face-barra", "");
+    faceBarra.hidden = true;
+    var faceVideo = document.createElement("video");
+    faceVideo.setAttribute("class", "a11y-face-video");
+    faceVideo.setAttribute("autoplay", "");
+    faceVideo.setAttribute("muted", "");
+    faceVideo.setAttribute("playsinline", "");
+    faceVideo.setAttribute("aria-hidden", "true");
+    faceVideo.muted = true;
+    var faceStatus = document.createElement("span");
+    faceStatus.setAttribute("class", "a11y-face-status");
+    faceStatus.textContent = TXT4.faceStatus;
+    var faceParar = document.createElement("button");
+    faceParar.setAttribute("type", "button");
+    faceParar.setAttribute("class", "a11y-face-parar");
+    faceParar.setAttribute("data-a11y-face-parar", "");
+    faceParar.textContent = TXT4.faceParar;
+    faceBarra.appendChild(faceVideo);
+    faceBarra.appendChild(faceStatus);
+    faceBarra.appendChild(faceParar);
+    raiz.insertBefore(faceBarra, document.body);
+    var faceIndicador = document.createElement("div");
+    faceIndicador.setAttribute("class", "a11y-face-indicador");
+    faceIndicador.setAttribute("aria-hidden", "true");
+    faceIndicador.hidden = true;
+    raiz.insertBefore(faceIndicador, document.body);
+
+    var faceAtiva = false;
+    var faceStream = null;
+    var faceDetector = null;
+    var faceRaf = 0;
+    var faceX = 0, faceY = 0, faceTemPos = false;
+    var dwellAlvo = null, dwellDesde = 0, dwellBloqueioAte = 0;
+    var piscandoDesde = 0;
+
+    function larguraTela() {
+      return (typeof window !== "undefined" && window.innerWidth) || 1024;
+    }
+    function alturaTela() {
+      return (typeof window !== "undefined" && window.innerHeight) || 768;
+    }
+    function alvoClicavel(el) {
+      var candidato = null;
+      for (var n = el; n && n.tagName; n = n.parentNode) {
+        var cls = (n.getAttribute && n.getAttribute("class")) || "";
+        if (/(^|\s)(a11y-painel|a11y-botao|a11y-libras-botao|a11y-teclado|a11y-face-barra|a11y-microfone)(\s|$)/.test(cls)) {
+          return null;
+        }
+        if (!candidato) {
+          var tag = n.tagName;
+          if (tag === "A" || tag === "BUTTON" || tag === "INPUT"
+            || tag === "TEXTAREA" || tag === "SELECT" || tag === "LABEL"
+            || (n.getAttribute && n.getAttribute("role") === "button")) {
+            candidato = n;
+          }
+        }
+      }
+      return candidato;
+    }
+    function clicaNo(alvo) {
+      if (!alvo) return;
+      if (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA"
+        || alvo.tagName === "SELECT") {
+        if (alvo.focus) alvo.focus();
+        return;
+      }
+      if (alvo.click) alvo.click();
+      else if (alvo.focus) alvo.focus();
+    }
+    function dwellProgresso(v) {
+      if (faceIndicador.style.setProperty) {
+        faceIndicador.style.setProperty("--a11y-dwell", String(v));
+      }
+    }
+    function processaCliqueFace(r, agora) {
+      var alvo = null;
+      if (typeof document.elementFromPoint === "function") {
+        alvo = alvoClicavel(document.elementFromPoint(faceX, faceY));
+      }
+      if (r.piscada) {
+        if (!piscandoDesde) piscandoDesde = agora;
+        if (agora - piscandoDesde >= 600 && agora >= dwellBloqueioAte) {
+          clicaNo(alvo);
+          dwellBloqueioAte = agora + 1500;
+          piscandoDesde = 0;
+          dwellAlvo = null;
+          dwellDesde = 0;
+          dwellProgresso(0);
+        }
+      } else {
+        piscandoDesde = 0;
+      }
+      if (alvo && alvo === dwellAlvo) {
+        dwellProgresso(Math.min(1, (agora - dwellDesde) / 1200));
+        if (agora - dwellDesde >= 1200 && agora >= dwellBloqueioAte) {
+          clicaNo(alvo);
+          dwellBloqueioAte = agora + 1500;
+          dwellAlvo = null;
+          dwellDesde = 0;
+          dwellProgresso(0);
+        }
+      } else {
+        dwellAlvo = alvo;
+        dwellDesde = agora;
+        dwellProgresso(0);
+      }
+    }
+    function lacoFace() {
+      if (!faceAtiva) return;
+      var agora = (typeof performance !== "undefined" && performance.now)
+        ? performance.now() : Date.now();
+      var r = null;
+      try {
+        r = faceDetector ? faceDetector.detectar(faceVideo, agora) : null;
+      } catch (e) {
+        paraFace();
+        mostraMsgFace(TXT4.msgFalha);
+        return;
+      }
+      if (r) {
+        var tx = Math.min(1, Math.max(0, 0.5 + (r.x - 0.5) * 1.7))
+          * larguraTela();
+        var ty = Math.min(1, Math.max(0, 0.5 + (r.y - 0.5) * 1.7))
+          * alturaTela();
+        if (!faceTemPos) { faceX = tx; faceY = ty; faceTemPos = true; }
+        faceX += (tx - faceX) * 0.35;
+        faceY += (ty - faceY) * 0.35;
+        faceIndicador.style.left = faceX + "px";
+        faceIndicador.style.top = faceY + "px";
+        faceIndicador.hidden = false;
+        processaCliqueFace(r, agora);
+      }
+      if (typeof requestAnimationFrame !== "undefined") {
+        faceRaf = requestAnimationFrame(lacoFace);
+      }
+    }
+    function paraFace() {
+      faceAtiva = false;
+      if (faceRaf && typeof cancelAnimationFrame !== "undefined") {
+        try { cancelAnimationFrame(faceRaf); } catch (e) { /* sem laço */ }
+      }
+      faceRaf = 0;
+      if (faceStream) {
+        try {
+          var trilhas = faceStream.getTracks
+            ? faceStream.getTracks() : [];
+          for (var i = 0; i < trilhas.length; i++) {
+            if (trilhas[i].stop) trilhas[i].stop();
+          }
+        } catch (e) { /* câmera já liberada */ }
+        faceStream = null;
+      }
+      try { faceVideo.srcObject = null; } catch (e) { /* sem vídeo */ }
+      if (faceDetector && faceDetector.fechar) {
+        try { faceDetector.fechar(); } catch (e) { /* detector já fechado */ }
+      }
+      faceDetector = null;
+      faceBarra.hidden = true;
+      faceIndicador.hidden = true;
+      faceTemPos = false;
+      dwellAlvo = null;
+      dwellDesde = 0;
+      piscandoDesde = 0;
+      if (faceBotao) faceBotao.setAttribute("aria-pressed", "false");
+    }
+    function carregaDetectorFace() {
+      if (typeof window !== "undefined" && window.A11yFaceDetector
+        && typeof window.A11yFaceDetector.detectar === "function") {
+        return Promise.resolve(window.A11yFaceDetector);
+      }
+      var urlBundle, urlWasm, urlModelo;
+      try {
+        urlBundle = new URL("face/vision_bundle.mjs", URL_SCRIPT).href;
+        urlWasm = new URL("face/wasm", URL_SCRIPT).href;
+        urlModelo = new URL("face/face_landmarker.task", URL_SCRIPT).href;
+      } catch (e) {
+        return Promise.reject(new Error("sem base para os arquivos"));
+      }
+      var mod = null;
+      return import(urlBundle).then(function (m) {
+        mod = m;
+        return m.FilesetResolver.forVisionTasks(urlWasm);
+      }).then(function (fileset) {
+        return mod.FaceLandmarker.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: urlModelo, delegate: "CPU" },
+          runningMode: "VIDEO",
+          numFaces: 1,
+          outputFaceBlendshapes: true
+        });
+      }).then(function (lm) {
+        return {
+          detectar: function (video, ts) {
+            if (!video || video.readyState < 2) return null;
+            var res = lm.detectForVideo(video, ts);
+            if (!res || !res.faceLandmarks || !res.faceLandmarks.length) {
+              return null;
+            }
+            var nariz = res.faceLandmarks[0][1];
+            if (!nariz) return null;
+            var piscada = false;
+            var formas = res.faceBlendshapes && res.faceBlendshapes[0]
+              && res.faceBlendshapes[0].categories;
+            if (formas) {
+              var esq = 0, dir = 0;
+              for (var i = 0; i < formas.length; i++) {
+                if (formas[i].categoryName === "eyeBlinkLeft") {
+                  esq = formas[i].score;
+                }
+                if (formas[i].categoryName === "eyeBlinkRight") {
+                  dir = formas[i].score;
+                }
+              }
+              piscada = esq > 0.65 && dir > 0.65;
+            }
+            // A câmera é um espelho: mexer a cabeça para a direita
+            // leva o indicador para a direita com o x invertido.
+            return { x: 1 - nariz.x, y: nariz.y, piscada: piscada };
+          },
+          fechar: function () { if (lm.close) lm.close(); }
+        };
+      });
+    }
+    function iniciaFace() {
+      mostraMsgFace("");
+      var md = (typeof navigator !== "undefined")
+        ? navigator.mediaDevices : null;
+      if (!md || typeof md.getUserMedia !== "function") {
+        mostraMsgFace(TXT4.msgSemCamera);
+        return;
+      }
+      var pedido;
+      try {
+        pedido = md.getUserMedia({ video: true, audio: false });
+      } catch (e) {
+        mostraMsgFace(TXT4.msgSemCamera);
+        return;
+      }
+      pedido.then(function (stream) {
+        faceStream = stream;
+        try { faceVideo.srcObject = stream; } catch (e) { /* prévia só */ }
+        if (faceVideo.play) {
+          var p = faceVideo.play();
+          if (p && p.catch) p.catch(function () { /* prévia parada */ });
+        }
+        carregaDetectorFace().then(function (detector) {
+          if (!faceStream) return; // desligou enquanto carregava
+          faceDetector = detector;
+          faceAtiva = true;
+          if (faceExplica) faceExplica.hidden = true;
+          faceBarra.hidden = false;
+          if (faceBotao) faceBotao.setAttribute("aria-pressed", "true");
+          lacoFace();
+        }, function () {
+          paraFace();
+          mostraMsgFace(TXT4.msgFalha);
+        });
+      }, function () {
+        mostraMsgFace(TXT4.msgNegada);
+      });
+    }
+    if (faceBotao) {
+      faceBotao.addEventListener("click", function () {
+        if (faceAtiva) { paraFace(); return; }
+        if (faceExplica) {
+          faceExplica.hidden = !faceExplica.hidden;
+          if (!faceExplica.hidden && faceConfirmar) faceConfirmar.focus();
+        }
+      });
+    }
+    if (faceCancelar) {
+      faceCancelar.addEventListener("click", function () {
+        if (faceExplica) faceExplica.hidden = true;
+        if (faceBotao) faceBotao.focus();
+      });
+    }
+    if (faceConfirmar) {
+      faceConfirmar.addEventListener("click", iniciaFace);
+    }
+    faceParar.addEventListener("click", function () { paraFace(); });
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("pagehide", paraFace);
+    }
+    if (restaurar) {
+      restaurar.addEventListener("click", function () {
+        fechaTeclado();
+        paraFace();
+      });
+    }
+
     var aberto = false;
     function oculto(el) {
       for (var n = el; n && n !== painel; n = n.parentNode) {
@@ -571,6 +1097,10 @@
     }
     function fecha() {
       aberto = false;
+      // Fase 4: fechar o painel desliga a navegação por face, como
+      // prometido na explicação do recurso. O teclado virtual fica:
+      // ele é a ferramenta de digitação de quem está usando a página.
+      paraFace();
       painel.hidden = true;
       botao.setAttribute("aria-expanded", "false");
       document.removeEventListener("keydown", trataTecla, true);

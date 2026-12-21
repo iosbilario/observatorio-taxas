@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://raw.githubusercontent.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://raw.githubusercontent.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <title>IGP-DI de agosto de 2019: -0,51% no mês e 4,30% em 12 meses</title>
@@ -103,8 +103,8 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../../acessibilidade.css?v=76efd8e868" />
-  <script src="../../acessibilidade.js?v=6c95f9c3d5"></script>
+  <link rel="stylesheet" href="../../acessibilidade.css?v=c80f23c7dc" />
+  <script src="../../acessibilidade.js?v=65a09633e8"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -217,6 +217,17 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <button type="button" class="a11y-opcao" data-a11y-opcao="cursor" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Cursor grande</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Guia de leitura</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Foco de teclado reforçado</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Teclado e face <span class="a11y-exp">Experimental</span></h3>
+    <button type="button" class="a11y-acao" data-a11y-teclado aria-pressed="false">Teclado virtual</button>
+    <button type="button" class="a11y-acao" data-a11y-face aria-pressed="false">Navegar com a face</button>
+    <div data-a11y-face-explica hidden>
+      <p class="a11y-dica">A câmera lê os movimentos da sua cabeça para mover um indicador na tela. Ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Todo o processamento acontece no seu aparelho, com arquivos do próprio site: nenhuma imagem sai do navegador e nada é gravado. É um recurso experimental: a precisão varia com a luz e com a câmera, e ele desliga sozinho ao fechar o painel ou sair da página.</p>
+      <button type="button" class="a11y-acao" data-a11y-face-confirmar>Ligar a câmera e começar</button>
+      <button type="button" class="a11y-acao" data-a11y-face-cancelar>Agora não</button>
+    </div>
+    <p class="a11y-dica" data-a11y-face-msg role="status" hidden></p>
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>

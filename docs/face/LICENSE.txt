@@ -1,0 +1,38 @@
+Detecção facial no navegador — licenciamento
+=============================================
+
+Os arquivos desta pasta servem à navegação por face do painel de
+acessibilidade (docs/acessibilidade.js). Nada aqui carrega com a
+página: o navegador só baixa estes arquivos quando a pessoa confirma
+a ativação do recurso, e todo o processamento acontece no aparelho
+dela. Nenhuma imagem sai do navegador.
+
+  vision_bundle.mjs              MediaPipe Tasks Vision 0.10.14
+  wasm/vision_wasm_internal.js   (@mediapipe/tasks-vision)
+  wasm/vision_wasm_internal.wasm Copyright 2023 The MediaPipe Authors
+  wasm/vision_wasm_nosimd_internal.js
+  wasm/vision_wasm_nosimd_internal.wasm
+                                 (https://github.com/google-ai-edge/mediapipe)
+
+  face_landmarker.task           Face Landmarker (modelo float16)
+                                 Copyright 2023 The MediaPipe Authors
+                                 (https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task)
+
+Os dois são distribuídos sob a Apache License, Version 2.0, cujo texto
+integral acompanha os pacotes de origem:
+
+    Apache License
+    Version 2.0, January 2004
+    http://www.apache.org/licenses/
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use these files except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+    implied. See the License for the specific language governing
+    permissions and limitations under the License.
