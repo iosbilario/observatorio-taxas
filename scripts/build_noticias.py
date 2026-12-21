@@ -125,6 +125,25 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "focus-ipca-2027-5-38-pib-0-60",
+        "titulo": "Focus sobe IPCA de 2027 a 5,38% e corta PIB a 0,60%",
+        "h1": "Focus sobe o IPCA de 2027 para 5,38 por cento e corta o PIB para 0,60 por cento",
+        "desc": ("A mediana do Focus para o IPCA de 2027 subiu de 5,32 para 5,38 por cento e a do PIB "
+                 "caiu de 0,70 para 0,60 por cento, com a Selic do fim de 2027 em 12,75 por cento. "
+                 "Veja a conta do juro real, do câmbio e dos contratos."),
+        "resumo": ("Inflação esperada mais alta e crescimento menor no mesmo boletim. A mediana do PIB "
+                   "de 2027 saiu de 1,41 por cento no fim de setembro para 0,60 por cento agora."),
+        "publicado": date(2026, 12, 21),
+        "revisado": date(2026, 12, 21),
+        "imagem": "foto-bcb.jpg",
+        "imagem_credito": "Banco Central do Brasil, via Wikimedia Commons",
+        "imagem_alt": "Topo do edifício-sede do Banco Central do Brasil em Brasília, com as torres de concreto e vidro contra o céu",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 542,
+    },
+    {
         "slug": "el-nino-19-bilhoes-prejuizo-prevencao",
         "titulo": "El Niño custou mais de R$ 19 bilhões em cinco meses",
         "h1": "El Niño custou mais de 19 bilhões de reais em cinco meses, e a prevenção federal opera em centenas de milhões por ano",
@@ -574,6 +593,143 @@ cento, o Decreto 12.079 de 2024 e a Resolução CMN 5.141 de 2024.</li>
 </ul>
 <p class="mut">Quando sair o próximo boletim ou o IPCA de dezembro, este mesmo texto será atualizado com a nova
 situação e a data de revisão.</p>
+"""
+
+
+def corpo_focus_21_12() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 21 de dezembro de 2026.</strong> O Boletim Focus divulgado nesta segunda-feira pelo Banco
+Central traz a estatística de 18 de dezembro. A mediana do IPCA de 2027 subiu de 5,32 para 5,38 por cento e a
+do PIB de 2027 caiu de 0,70 para 0,60 por cento. A projeção para 2026 ficou onde estava, com o IPCA em
+5,20 por cento. Quando sair o próximo boletim, na segunda-feira que vem, este mesmo texto será atualizado no
+mesmo endereço.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-bcb.jpg" width="1200" height="675" fetchpriority="high"
+alt="Topo do edifício-sede do Banco Central do Brasil em Brasília, com as torres de concreto e vidro contra o céu"/>
+<figcaption>Edifício-sede do Banco Central do Brasil em Brasília, em recorte da parte superior da torre. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg">Banco Central do Brasil, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte é nosso, a foto original é vertical.</figcaption>
+</figure>
+
+<p class="resposta">O retrato de 2027 piorou nos dois sentidos no mesmo boletim. O mercado espera inflação
+mais alta e crescimento menor para o ano que vem, e mesmo assim passou a esperar um corte maior da Selic ao
+longo do ano. São 149 instituições respondentes na projeção do IPCA e 124 na do PIB, na estatística de
+18 de dezembro consultada na API do Banco Central e conferida na coleta do próprio Observatório, que
+republica a mesma fonte na página do <a href="../../focus/">Boletim Focus</a>.</p>
+
+<h2>O que mudou nesta semana</h2>
+<ul>
+<li><strong>IPCA de 2027.</strong> De 5,32 para 5,38 por cento. O número fica 0,88 ponto percentual acima do teto
+da meta, que é de 4,50 por cento, e 2,38 pontos acima do centro, de 3 por cento. Para 2028, a mediana subiu
+de 4,02 para 4,07 por cento. Para 2029, ficou em 4,00 por cento.</li>
+<li><strong>IPCA de 2026.</strong> Mantido em 5,20 por cento, o mesmo valor da semana passada e o tema da nossa
+<a href="../focus-ipca-2026-5-20-por-cento/">notícia do boletim anterior</a>. Para o ano fechar nesses
+5,20 por cento, o IPCA de dezembro precisa vir perto de 0,70 por cento no mês, porque o acumulado de janeiro
+a novembro está em 4,47 por cento.</li>
+<li><strong>PIB de 2027.</strong> De 0,70 para 0,60 por cento. A queda não é só desta semana. Na estatística de
+25 de setembro, a mediana estava em 1,41 por cento. Depois ela passou por 1,40 por cento no começo de
+outubro, 1,20 por cento no fim de outubro e 0,90 por cento no fim de novembro, até os 0,60 por cento de
+agora. Em menos de três meses, a expectativa de crescimento de 2027 caiu para menos da metade.</li>
+<li><strong>Selic no fim de 2027.</strong> De 13,00 para 12,75 por cento ao ano. A meta de hoje é de 13,75 por cento
+ao ano, mantida pelo Copom na reunião de 8 e 9 de dezembro. A mediana nova embute um corte de 1 ponto
+percentual ao longo de 2027. Para 2028 e 2029, as medianas ficaram em 11,00 e 10,50 por cento.</li>
+<li><strong>Câmbio.</strong> A mediana do dólar no fim de 2026 subiu de 5,60 para 5,68 reais, e a do fim de 2027 foi
+de 5,50 para 5,55 reais. Para 2028, ficou em 5,60 reais.</li>
+<li><strong>IGP-M de 2027.</strong> De 4,70 para 4,73 por cento, uma alta bem menor que a do IPCA. Para 2026, a
+mediana do IGP-M ficou em 6,77 por cento.</li>
+</ul>
+<p>Projeção não é resultado. O Focus é a mediana do que as instituições esperam, e ele muda toda semana. O
+que já foi medido é o IPCA de novembro, que subiu 0,36 por cento no mês e acumula 4,82 por cento em
+12 meses.</p>
+
+<h2>A série histórica, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 13522 do Banco Central, que é o IPCA acumulado em 12 meses. Ele se
+atualiza sozinho a cada coleta, então este texto continua mostrando o número mais recente sem ninguém precisar
+trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13522&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA acumulado em 12 meses, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA acumulado em 12 meses, série 13522 do SGS do Banco Central, com o IPCA calculado pelo IBGE.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>.</figcaption>
+</figure>
+<p>O que a série mostra é a régua medida contra a régua projetada. O acumulado de 12 meses está em
+4,82 por cento em novembro, acima do teto de 4,50 por cento pelo terceiro mês seguido. O Focus projeta o
+fechamento de 2026 acima disso, em 5,20 por cento, e o de 2027 ainda em 5,38 por cento. Na leitura do
+mercado, a inflação não volta para dentro do intervalo da meta nem no ano que vem.</p>
+
+<h2>Onde este boletim discorda do Banco Central</h2>
+<p>Na quinta-feira passada, o <a href="../rpm-dezembro-2026-ipca-acima-do-teto-em-2027/">Relatório de Política
+Monetária de dezembro</a> projetou o IPCA do fim de 2027 em 5,1 por cento e o PIB de 2027 crescendo
+0,7 por cento no cenário do próprio Banco Central. Quatro dias depois, o mercado está acima do Banco Central
+na inflação, com 5,38 por cento, e abaixo no crescimento, com 0,60 por cento. São duas leituras oficiais do
+mesmo ano, feitas na mesma semana, e elas não fecham entre si.</p>
+<p>A diferença na Selic ajuda a entender o desenho. O cenário do relatório trabalha com a Selic em
+13,75 por cento até agosto de 2027. O mercado, no Focus de hoje, já espera o ano terminando em
+12,75 por cento. Quem projeta crescimento de só 0,60 por cento tende a esperar que a fraqueza da atividade
+abra espaço para cortar o juro, mesmo com a inflação projetada subindo. Isso não diz o que o Copom vai
+fazer. Diz o que as instituições que respondem à pesquisa esperam hoje.</p>
+
+<h2>A conta que muda para contratos e para o bolso</h2>
+<p><strong>Juro real esperado de 2027.</strong> Com a Selic esperada em 12,75 por cento e o IPCA esperado em
+5,38 por cento, o juro real embutido nas duas medianas é de 6,99 por cento. A conta é 1,1275 dividido por
+1,0538, menos 1. É esse número que separa o rendimento nominal do ganho de poder de compra em aplicações
+atreladas à Selic e ao CDI, e a nossa página de <a href="../../juro-real-hoje/">juro real hoje</a> faz essa
+conta com os valores medidos.</p>
+<p><strong>Câmbio de contrato.</strong> A mediana do dólar no fim de 2026, de 5,68 reais, ficou praticamente no
+nível da PTAX de fechamento de sexta-feira, que foi de 5,6807 reais na venda em 18 de dezembro, na série 1
+da nossa coleta. É uma coincidência de nível, não uma promessa. Mas ela mostra que, a dez dias do fim do
+ano, o mercado não espera nem alívio nem susto grande no câmbio até o fechamento, e contrato que liquida
+pela PTAX segue olhando para uma taxa perto da atual.</p>
+<p><strong>Reajuste pelo IGP-M ou pelo IPCA.</strong> Para 2027, o Focus espera o IGP-M em 4,73 por cento e o IPCA
+em 5,38 por cento. Quem tem contrato pelo IPCA carrega uma expectativa de reajuste maior que a de quem está
+no IGP-M, na leitura de hoje. Vale o índice do contrato e o acumulado de 12 meses no aniversário dele, e a
+nossa <a href="../../reajuste/">calculadora de reajuste</a> faz essa conta com as séries coletadas.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Projeção de mercado não é promessa de
+resultado, e os números aqui têm data porque eles mudam.</p>
+
+<h2>O que observar nas próximas semanas</h2>
+<p>Na quarta-feira, 23 de dezembro, o IBGE divulga o IPCA-15 de dezembro, a prévia da inflação do mês, que
+testa a conta do dezembro forte embutida no fechamento de 5,20 por cento para 2026. Na segunda-feira que
+vem sai o último Focus do ano. E o IPCA de dezembro, divulgado em janeiro, fecha a conta de 2026 e diz se o
+ano terminou onde o mercado projetou.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../focus/">Boletim Focus no site</a>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../copom/">Página do Copom</a>
+<a class="pill" href="../../juro-real-hoje/">Juro real hoje</a>
+<a class="pill" href="../../quanto-vale-o-dolar-hoje/">Quanto vale o dólar hoje</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil, API Olinda, serviço Expectativas, recurso ExpectativasMercadoAnuais com baseCalculo 0.
+Estatísticas de 18 de dezembro e de 11 de dezembro de 2026 para IPCA, PIB Total, Selic, Câmbio e IGP-M, e a
+trajetória semanal do PIB de 2027 desde 25 de setembro de 2026, consultadas em 21 de dezembro de 2026. A
+página do <a href="../../focus/">Boletim Focus no site</a> usa a mesma fonte e já traz a estatística de
+18 de dezembro na coleta do Observatório.</li>
+<li>Banco Central do Brasil, SGS série 13522, IPCA acumulado em 12 meses, série 433, IPCA variação mensal,
+série 432, meta da taxa Selic, e série 1, PTAX de venda. Valores de novembro de 2026, de 21 de dezembro de
+2026 e de 18 de dezembro de 2026, respectivamente, consultados na coleta do Observatório em 21 de dezembro
+de 2026.</li>
+<li>Banco Central do Brasil, Relatório de Política Monetária de dezembro de 2026, com o IPCA do fim de 2027
+em 5,1 por cento e o PIB de 2027 em 0,7 por cento no cenário de referência. Divulgado em 17 de dezembro de
+2026 e tratado na <a href="../rpm-dezembro-2026-ipca-acima-do-teto-em-2027/">notícia do Observatório sobre o
+relatório</a>.</li>
+<li>Reuters. <a href="https://www.reuters.com/pt/economia/T452TKIBYVI7NAUPCDB7E4R7AQ-2026-12-21/">Analistas reduzem projeção para Selic em 2027 a 12,75 por cento</a>. Publicado em 21 de dezembro de 2026.</li>
+</ul>
+<p class="mut">Quando sair o próximo boletim ou o IPCA-15 de dezembro, este mesmo texto será atualizado com a
+nova situação e a data de revisão.</p>
 """
 
 
@@ -2111,6 +2267,7 @@ texto será atualizado com a nova conta e a data de revisão.</p>
 """
 
 CORPOS = {
+    "focus-ipca-2027-5-38-pib-0-60": corpo_focus_21_12,
     "el-nino-19-bilhoes-prejuizo-prevencao": corpo_el_nino_prevencao,
     "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans": corpo_tarifa_onibus_sp,
     "paf-2027-divida-federal-11-5-trilhoes": corpo_paf_2027,
