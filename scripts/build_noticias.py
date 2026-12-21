@@ -286,6 +286,11 @@ ARTIGOS = [
                    "saúde passa a empurrar o IPCA bem mais que hoje."),
         "publicado": date(2026, 12, 16),
         "revisado": date(2026, 12, 16),
+        "imagem": "foto-hospital.jpg",
+        "imagem_credito": "Maycon Corazza, via Wikimedia Commons",
+        "imagem_alt": "Fachada de vidro e tijolo da recepção de atendimento particular e convênio de um hospital em Cascavel, no Paraná",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 477,
     },
@@ -299,6 +304,11 @@ ARTIGOS = [
                    "acelerou de 0,33 para 0,66 por cento no mês."),
         "publicado": date(2026, 12, 15),
         "revisado": date(2026, 12, 15),
+        "imagem": "foto-ceasa.jpg",
+        "imagem_credito": "Gisele Porcaro, via Wikimedia Commons",
+        "imagem_alt": "Sacos de rede com laranjas no atacado da Ceasa, com uma laranja cortada ao meio por cima",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 363,
     },
@@ -313,6 +323,11 @@ ARTIGOS = [
                    "valer a partir de 1º de janeiro de 2027."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 18),
+        "imagem": "foto-carteira.jpg",
+        "imagem_credito": "Marcello Casal Jr, Agência Brasil",
+        "imagem_alt": "Carteira de Trabalho e Previdência Social azul em primeiro plano, com uma mão escrevendo ao lado",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 479,
     },
@@ -326,6 +341,11 @@ ARTIGOS = [
                    "e o teto da meta é 4,50 por cento."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 14),
+        "imagem": "foto-banco-central.jpg",
+        "imagem_credito": "Leonardo Sá, Agência Senado",
+        "imagem_alt": "Prédio-sede do Banco Central do Brasil em Brasília, visto de baixo contra o céu azul",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 282,
     },
@@ -339,6 +359,11 @@ ARTIGOS = [
                    "emitidos a partir de 2027. A Lei 15.588 foi sancionada sem vetos."),
         "publicado": date(2026, 12, 14),
         "revisado": date(2026, 12, 17),
+        "imagem": "foto-colheita.jpg",
+        "imagem_credito": "Roosevelt Pinheiro, Agência Brasil",
+        "imagem_alt": "Colheitadeira descarregando soja num caminhão durante a colheita em Rondonópolis, no Mato Grosso",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
         "audio": "audio.mp3",
         "audio_segundos": 253,
     },
@@ -396,6 +421,16 @@ def corpo_lci_lca() -> str:
 e publicada no Diário Oficial da União em 16 de dezembro. A cobrança vale para títulos emitidos e
 integralizados a partir de 1º de janeiro de 2027.</p>
 </div>
+
+<figure class="foto">
+<img src="foto-colheita.jpg" width="1200" height="675" fetchpriority="high"
+alt="Colheitadeira descarregando soja num caminhão durante a colheita em Rondonópolis, no Mato Grosso"/>
+<figcaption>Colheita de soja em Rondonópolis, no Mato Grosso. É esse tipo de produção que a LCA financia,
+e o título novo passa a pagar Imposto de Renda de 5 por cento sobre o rendimento. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_2_(Roosevelt_Pinheiro)_28mar09.JPG">Roosevelt Pinheiro, da Agência Brasil, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by/3.0/br/deed.pt">CC BY 3.0 Brasil</a>. A
+imagem foi recortada para o formato da página.</figcaption>
+</figure>
 
 <p class="resposta">Quem já tem LCI ou LCA não passa a pagar imposto sobre o título que já possui, pela lei sancionada. A cobrança nova alcança títulos emitidos a partir de 2027. Os títulos emitidos e
 integralizados até 31 de dezembro de 2026 continuam isentos, mesmo se forem vendidos depois para outro
@@ -469,6 +504,16 @@ def corpo_focus_ipca() -> str:
 projeções para o IPCA de 2026 em 5,20 por cento, com estatística de 11 de dezembro. É a quarta alta seguida da
 projeção e o número fica acima do teto da meta de inflação, que é de 4,50 por cento.</p>
 </div>
+
+<figure class="foto">
+<img src="foto-banco-central.jpg" width="1200" height="675" fetchpriority="high"
+alt="Prédio-sede do Banco Central do Brasil em Brasília, visto de baixo contra o céu azul"/>
+<figcaption>Prédio-sede do Banco Central em Brasília, de onde sai o Boletim Focus com as projeções do
+mercado. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Imagens_de_Bras%C3%ADlia_Banco_Central_do_Brasil_(52781989814).jpg">Leonardo Sá, da Agência Senado, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. A imagem foi recortada
+para o formato da página.</figcaption>
+</figure>
 
 <p class="resposta">O mercado espera que a inflação feche 2026 em 5,20 por cento. Um mês atrás, na estatística de
 13 de novembro, a mediana estava em 5,11 por cento. Depois ela passou por 5,15 por cento em 19 de novembro,
@@ -698,6 +743,16 @@ e o texto seguiu para sanção presidencial. Ainda falta o decreto presidencial 
 para antes do Natal. Enquanto o decreto não sai, o valor que vale é o de 2026, de 1.621 reais.</p>
 </div>
 
+<figure class="foto">
+<img src="foto-carteira.jpg" width="1200" height="675" fetchpriority="high"
+alt="Carteira de Trabalho e Previdência Social azul em primeiro plano, com uma mão escrevendo ao lado"/>
+<figcaption>Carteira de Trabalho e Previdência Social, em foto de arquivo. É nela que o novo piso de
+1.743 reais aparece para quem ganha o salário mínimo. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Carteiradetrabalho.jpg">Marcello Casal Jr, da Agência Brasil, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by/3.0/br/deed.pt">CC BY 3.0 Brasil</a>. A
+imagem foi recortada para o formato da página.</figcaption>
+</figure>
+
 <p class="resposta">Se o decreto confirmar a conta, o salário mínimo passa de 1.621 para 1.743 reais em
 1º de janeiro de 2027. São 122 reais a mais por mês, uma alta de 7,53 por cento. O reajuste junta a reposição
 da inflação medida pelo INPC com um ganho real de 2,5 por cento, que é o teto da regra atual.</p>
@@ -804,6 +859,15 @@ cento no mês e 6,27 por cento no acumulado de 2026. O índice geral desacelerou
 de novembro, mas a composição pede cuidado na leitura, porque o alívio veio do atacado e o consumo acelerou.</p>
 </div>
 
+<figure class="foto">
+<img src="foto-ceasa.jpg" width="1200" height="675" fetchpriority="high"
+alt="Sacos de rede com laranjas no atacado da Ceasa, com uma laranja cortada ao meio por cima"/>
+<figcaption>Laranjas em sacos de rede no atacado da Ceasa de Brasília, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Ceasa_Bras%C3%ADlia_(8544166167).jpg">Gisele Porcaro, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. A imagem foi recortada
+para o formato da página.</figcaption>
+</figure>
+
 <p class="resposta">Quem olhar só o número geral vai ler desaceleração. Quem abrir o índice encontra outra
 história. O IPA-10, que mede o atacado e pesa 60 por cento do IGP-10, caiu de 0,94 para 0,71 por cento. O
 IPC-10, que mede o consumo e pesa 30 por cento, dobrou de 0,33 para 0,66 por cento, com a alimentação
@@ -898,6 +962,16 @@ ponderação do IPCA, feita com a Pesquisa de Orçamentos Familiares 2024-2025. 
 janeiro de 2027, divulgado em fevereiro. O índice de dezembro de 2026, divulgado em janeiro, ainda usa a
 cesta atual.</p>
 </div>
+
+<figure class="foto">
+<img src="foto-hospital.jpg" width="1200" height="675" fetchpriority="high"
+alt="Fachada de vidro e tijolo da recepção de atendimento particular e convênio de um hospital em Cascavel, no Paraná"/>
+<figcaption>Recepção de atendimento particular e convênio do CEONC, em Cascavel, no Paraná, em foto
+ilustrativa. É a mensalidade desse tipo de plano que vira o maior peso da nova cesta do IPCA. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:CEONC_Hospital_do_C%C3%A2ncer_Cascavel.jpg">Maycon Corazza, via Wikimedia Commons</a>,
+sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. A imagem foi
+recortada para o formato da página.</figcaption>
+</figure>
 
 <p class="resposta">A partir de 2027, o item que mais pesa na inflação oficial deixa de ser a gasolina e passa
 a ser o plano de saúde. O peso dele sobe de 3,63 para 5,95 por cento do IPCA, saindo do quinto para o

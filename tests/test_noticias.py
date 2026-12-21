@@ -251,10 +251,20 @@ class Noticias(unittest.TestCase):
             "não é recomendação de investimento",
             "Fontes consultadas",
             "API Olinda",
+            "Leonardo Sá, da Agência Senado",
+            "CC BY 2.0",
         ):
             self.assertIn(trecho, self.focus)
         self.assertIn("../../embed.html?s=13522", self.focus)
         self.assertIn("frame-src 'self'", self.focus)
+        self.assertIn('<figure class="foto">', self.focus)
+        self.assertIn('src="foto-banco-central.jpg"', self.focus)
+        self.assertTrue((DOCS / "noticias" / SLUG_FOCUS / "foto-banco-central.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/foto-banco-central.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.focus)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.focus)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.focus)
+        self.assertIn(f'"image": ["{foto_url}"]', self.focus)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
                      "../../focus/", "../../copom/"):
             self.assertIn(f'href="{href}"', self.focus)
@@ -317,10 +327,20 @@ class Noticias(unittest.TestCase):
             "Fontes consultadas",
             "agenciadenoticias.ibge.gov.br",
             "contabeis.com.br",
+            "Marcello Casal Jr, da Agência Brasil",
+            "CC BY 3.0 Brasil",
         ):
             self.assertIn(trecho, self.salario)
         self.assertIn("../../embed.html?s=1619", self.salario)
         self.assertIn("frame-src 'self'", self.salario)
+        self.assertIn('<figure class="foto">', self.salario)
+        self.assertIn('src="foto-carteira.jpg"', self.salario)
+        self.assertTrue((DOCS / "noticias" / SLUG_SALARIO / "foto-carteira.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/foto-carteira.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.salario)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.salario)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.salario)
+        self.assertIn(f'"image": ["{foto_url}"]', self.salario)
         for href in ("../../indicadores/salario-minimo/", "../../indicadores/inpc/",
                      "../../reajuste/", "../../qual-o-salario-minimo-hoje/"):
             self.assertIn(f'href="{href}"', self.salario)
@@ -345,10 +365,20 @@ class Noticias(unittest.TestCase):
             "não é recomendação financeira",
             "Fontes consultadas",
             "reuters.com",
+            "Gisele Porcaro, via Wikimedia Commons",
+            "CC BY 2.0",
         ):
             self.assertIn(trecho, self.igp10)
         self.assertIn("../../embed.html?s=189", self.igp10)
         self.assertIn("frame-src 'self'", self.igp10)
+        self.assertIn('<figure class="foto">', self.igp10)
+        self.assertIn('src="foto-ceasa.jpg"', self.igp10)
+        self.assertTrue((DOCS / "noticias" / SLUG_IGP10 / "foto-ceasa.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/foto-ceasa.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.igp10)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.igp10)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.igp10)
+        self.assertIn(f'"image": ["{foto_url}"]', self.igp10)
         for href in ("../../indicadores/igp-m/", "../../indicadores/igp-di/",
                      "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/"):
             self.assertIn(f'href="{href}"', self.igp10)
@@ -375,10 +405,20 @@ class Noticias(unittest.TestCase):
             "não é recomendação financeira",
             "Fontes consultadas",
             "agenciadenoticias.ibge.gov.br",
+            "Maycon Corazza, via Wikimedia Commons",
+            "CC BY-SA 4.0",
         ):
             self.assertIn(trecho, self.cesta)
         self.assertIn("../../embed.html?s=433", self.cesta)
         self.assertIn("frame-src 'self'", self.cesta)
+        self.assertIn('<figure class="foto">', self.cesta)
+        self.assertIn('src="foto-hospital.jpg"', self.cesta)
+        self.assertTrue((DOCS / "noticias" / SLUG_CESTA / "foto-hospital.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/foto-hospital.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.cesta)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.cesta)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.cesta)
+        self.assertIn(f'"image": ["{foto_url}"]', self.cesta)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
                      "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/",
                      "../focus-ipca-2026-5-20-por-cento/"):
@@ -390,6 +430,21 @@ class Noticias(unittest.TestCase):
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
+
+    def test_lci_lca_com_foto_licenciada(self):
+        for trecho in (
+            "Roosevelt Pinheiro, da Agência Brasil",
+            "CC BY 3.0 Brasil",
+        ):
+            self.assertIn(trecho, self.artigo)
+        self.assertIn('<figure class="foto">', self.artigo)
+        self.assertIn('src="foto-colheita.jpg"', self.artigo)
+        self.assertTrue((DOCS / "noticias" / SLUG / "foto-colheita.jpg").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/foto-colheita.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.artigo)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.artigo)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.artigo)
+        self.assertIn(f'"image": ["{foto_url}"]', self.artigo)
 
     def test_ptax_com_foto_embed_e_conta_aberta(self):
         for trecho in (
@@ -976,11 +1031,13 @@ class Noticias(unittest.TestCase):
         self.assertEqual(resultado.returncode, 0,
                          resultado.stdout + resultado.stderr)
 
-    def test_hub_mostra_miniatura_so_de_quem_tem_foto(self):
+    def test_hub_mostra_miniatura_de_todas_as_materias(self):
+        # Desde o lote de fotos de 21/12/2026 todas as matérias têm foto,
+        # então todos os cartões do hub levam miniatura. O comportamento de
+        # cartão sem foto segue coberto pelo contrato da home em
+        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
-        sem_foto = [a for a in build_noticias.ARTIGOS if not a.get("imagem")]
-        self.assertTrue(com_foto)
-        self.assertTrue(sem_foto)
+        self.assertEqual(len(com_foto), len(build_noticias.ARTIGOS))
         self.assertEqual(self.hub.count('class="com-foto"'), len(com_foto))
         self.assertEqual(self.hub.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
@@ -991,10 +1048,6 @@ class Noticias(unittest.TestCase):
                           self.hub)
             self.assertTrue(
                 (DOCS / "noticias" / a["slug"] / a["imagem"]).is_file(), a["slug"])
-        for a in sem_foto:
-            # Sem foto o cartão continua o de sempre, sem buraco reservado.
-            self.assertIn(f'<a href="{a["slug"]}/"><strong>', self.hub)
-            self.assertNotIn(f'{a["slug"]}/foto-', self.hub)
         css = build_noticias.NOTICIA_CSS
         self.assertIn("grid-template-columns:112px minmax(0,1fr)", css)
         self.assertIn("aspect-ratio:16/9;object-fit:cover", css)
