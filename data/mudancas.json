@@ -1,6 +1,33 @@
 {
   "coletas": [
     {
+      "base": "976fb83a87f45ff771bd6a76affb31edaa0d3c9b",
+      "commit": null,
+      "gerado_em": "2026-12-21T13:18:00-03:00",
+      "novas": [
+        {
+          "codigo": 1,
+          "data": "21/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.6759"
+        },
+        {
+          "codigo": 10813,
+          "data": "21/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6753"
+        },
+        {
+          "codigo": 21619,
+          "data": "21/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.0795000"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "83cbe9bd3230c9e4bbc69326551bca4e0253bdc1",
       "commit": "933cb84bb9decc303b9044c7b7e88c7924988e27",
       "gerado_em": "2026-12-21T09:18:02-03:00",
@@ -750,35 +777,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "83ee5343b7dd6b65569a805c8f38abe66bab110f",
-      "commit": "3a1f3a25d050c551d81cec768027b36baae968ce",
-      "gerado_em": "2026-12-14T12:27:54-03:00",
-      "novas": [
-        {
-          "codigo": 195,
-          "data": "11/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6109"
-        },
-        {
-          "codigo": 4389,
-          "data": "11/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.41",
-          "codigo": 4391,
-          "data": "01/12/2026",
-          "depois": "0.46",
-          "nome": "CDI - acumulado no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
