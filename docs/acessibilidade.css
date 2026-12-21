@@ -1,5 +1,5 @@
 /* =========================================================================
-   acessibilidade.css — Painel de acessibilidade do site (fase 1).
+   acessibilidade.css — Painel de acessibilidade do site (fases 1 e 2).
 
    Carregado por todas as páginas com tema (sync_nav.py insere o <link>
    logo depois do tema.css), junto com acessibilidade.js. O script lê os
@@ -191,3 +191,84 @@ html[data-a11y-cinza][data-a11y-inverter] body{filter:grayscale(1) invert(1)}
 html[data-a11y-saturacao][data-a11y-inverter] body{filter:saturate(.35) invert(1)}
 html[data-a11y-cinza][data-a11y-saturacao][data-a11y-inverter] body{
   filter:grayscale(1) saturate(.35) invert(1)}
+
+/* ---------- Fase 2: leitura e navegação ---------- */
+/* Botão de ação do painel (ouvir esta página) e a nota sob ele. */
+.a11y-acao{
+  width:100%;min-height:44px;margin-top:.55rem;padding:.55rem 1.35rem;
+  border-radius:9999px;border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-1);font:inherit;cursor:pointer;
+}
+.a11y-acao:hover{border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line))}
+.a11y-acao[aria-pressed="true"]{
+  border-color:color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
+  background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
+  color:var(--obs-botao-texto);font-weight:600;
+}
+.a11y-dica{font-size:.85rem;line-height:1.5;color:var(--ink-3);margin:.45rem 0 0}
+
+/* Zoom só do conteúdo: escala o <main>, sem tocar no botão nem no
+   painel, que moram fora do <body>. Os passos são de 10%, como a fonte,
+   mas sobre o conteúdo inteiro (texto, gráfico e cartão juntos). */
+html[data-a11y-zoom="1"] main{zoom:1.1}
+html[data-a11y-zoom="2"] main{zoom:1.2}
+html[data-a11y-zoom="3"] main{zoom:1.3}
+html[data-a11y-zoom="4"] main{zoom:1.4}
+html[data-a11y-zoom="5"] main{zoom:1.5}
+
+/* Foco de teclado reforçado: contorno grosso e deslocado em tudo que
+   recebe foco visível, no conteúdo e nos controles do próprio painel. */
+html[data-a11y-foco="forte"] :focus-visible{
+  outline:3px solid var(--obs-destaque);outline-offset:2px;
+}
+
+/* Cursor grande: seta e mão próprias, auto-hospedadas (cursor-seta.svg
+   e cursor-mao.svg, ao lado desta folha), bem maiores que as do
+   sistema. Campo de texto mantém o cursor de texto, que já é fino
+   por natureza e não tem versão grande nossa. */
+html[data-a11y-cursor="grande"] body{
+  cursor:url(cursor-seta.svg) 9 5,auto !important}
+html[data-a11y-cursor="grande"] body a,
+html[data-a11y-cursor="grande"] body button,
+html[data-a11y-cursor="grande"] body select,
+html[data-a11y-cursor="grande"] body label,
+html[data-a11y-cursor="grande"] body summary,
+html[data-a11y-cursor="grande"] body [role="button"]{
+  cursor:url(cursor-mao.svg) 17 5,pointer !important}
+html[data-a11y-cursor="grande"] body input,
+html[data-a11y-cursor="grande"] body textarea{
+  cursor:text !important}
+
+/* Guia de leitura: faixa dourada suave que acompanha o mouse e
+   destaca a linha atual. Criada pelo acessibilidade.js fora do
+   <body>, sem responder a clique. */
+.a11y-guia{
+  position:fixed;left:0;right:0;top:0;height:2.4rem;z-index:110;
+  pointer-events:none;
+  background:color-mix(in srgb,#D9B54A 13%,transparent);
+  border-top:1px solid color-mix(in srgb,#D9B54A 40%,transparent);
+  border-bottom:1px solid color-mix(in srgb,#D9B54A 40%,transparent);
+}
+.a11y-guia[hidden]{display:none}
+
+/* Modo de leitura: só onde há artigo de verdade (o :has garante que
+   páginas de ferramenta e a home ficam intactas mesmo com o ajuste
+   ligado e salvo). Some o chrome do site e tudo do <main> que não é o
+   artigo; dentro do artigo somem player, compartilhamento, reações e
+   gráficos embutidos, e o texto fica numa coluna centrada. */
+html[data-a11y-leitura]:has(main > article) header.nav-site,
+html[data-a11y-leitura]:has(main > article) footer{display:none}
+html[data-a11y-leitura]:has(main > article) main > *:not(article){display:none}
+html[data-a11y-leitura]:has(main > article) main > article{
+  max-width:44rem;margin-inline:auto;
+}
+html[data-a11y-leitura]:has(main > article) main > article .ouvir,
+html[data-a11y-leitura]:has(main > article) main > article .compartilhar,
+html[data-a11y-leitura]:has(main > article) main > article .reacoes,
+html[data-a11y-leitura]:has(main > article) main > article .continuar-lista,
+html[data-a11y-leitura]:has(main > article) main > article .card.grafico{display:none}
+html[data-a11y-leitura]:has(main > article) main > article figure.embed iframe{
+  display:none}

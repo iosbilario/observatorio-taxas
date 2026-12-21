@@ -106,8 +106,8 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../acessibilidade.css?v=b40420de24" />
-  <script src="../acessibilidade.js?v=fbb1d88966"></script>
+  <link rel="stylesheet" href="../acessibilidade.css?v=391fbabed4" />
+  <script src="../acessibilidade.js?v=1dffc842be"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -198,6 +198,27 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
     <button type="button" class="a11y-opcao" data-a11y-opcao="cinza" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Escala de cinza</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="saturacao" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Saturação reduzida</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="inverter" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Inverter cores</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Leitura e navegação</h3>
+    <div data-a11y-leitura-linha>
+      <button type="button" class="a11y-opcao" data-a11y-opcao="modoleitura" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Modo de leitura (só o texto)</button>
+    </div>
+    <div data-a11y-ler-linha>
+      <button type="button" class="a11y-acao" data-a11y-ler data-a11y-ler-parar="Parar a leitura" aria-pressed="false"><span data-a11y-ler-rotulo>Ouvir esta página</span></button>
+      <p class="a11y-dica">Leitura automática feita pela voz do navegador. É diferente da narração gravada das notícias, que fica no player “Ouvir esta notícia”, no topo de cada matéria.</p>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-zoom-rot">Zoom do conteúdo</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-zoom-rot">
+        <button type="button" data-a11y-passo="zoom:-1" aria-label="Diminuir o zoom do conteúdo">−</button>
+        <output data-a11y-valor="zoom" aria-live="polite">100%</output>
+        <button type="button" data-a11y-passo="zoom:1" aria-label="Aumentar o zoom do conteúdo">+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="cursor" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Cursor grande</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Guia de leitura</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Foco de teclado reforçado</button>
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>

@@ -130,6 +130,7 @@ function novoDocumento() {
     },
     querySelector(sel) { return this.documentElement.querySelector(sel); },
     querySelectorAll(sel) { return this.documentElement.querySelectorAll(sel); },
+    createElement(tag) { return new El(this, tag); },
   };
   const html = new El(doc, "html", { lang: "pt-BR", "data-theme": "light" });
   html.appendChild(new El(doc, "head"));
@@ -151,7 +152,23 @@ function novoStorage(inicial) {
 
 // Mesma estrutura de ganchos do partial: botão e painel como filhos do
 // body (o script os move para fora), controles com os data-a11y-*.
-function montaPagina(doc) {
+// opcoes.artigo = "longo" monta um <main> com <article> filho direto de
+// texto longo (página de conteúdo); sem ele, o <main> fica vazio, como
+// nas páginas de ferramenta, e o modo de leitura não aparece.
+const TEXTO_ARTIGO = "O IPCA subiu 0,36 por cento em novembro e acumula " +
+  "4,82 por cento em doze meses. A meta de inflação para 2026 é de 3 " +
+  "por cento, com teto de 4,50 por cento, e o Banco Central usa a taxa " +
+  "Selic para trazer a inflação de volta ao centro da meta. Quem tem " +
+  "contrato corrigido pelo IPCA sente a alta no reajuste anual do " +
+  "aluguel, da mensalidade e do plano de saúde. A série histórica " +
+  "completa, com a tabela de valores mês a mês desde 2015, fica na " +
+  "página do indicador, com a fonte e a data de cada coleta. O gráfico " +
+  "incorporado mostra a variação mensal e o acumulado em doze meses. " +
+  "Este parágrafo existe para a bancada ter um artigo de verdade, com " +
+  "mais de seiscentos caracteres de texto corrido, como as notícias e " +
+  "as páginas de indicador do site têm.";
+function montaPagina(doc, cfg) {
+  cfg = cfg || {};
   const h = (tag, attrs, filhos) => new El(doc, tag, attrs, filhos);
   const botao = h("button", { "data-a11y-botao": "", hidden: "", "aria-expanded": "false" });
   const fechar = h("button", { "data-a11y-fechar": "" });
@@ -164,32 +181,67 @@ function montaPagina(doc) {
   const passos = {};
   const valores = {};
   const grupos = [];
-  for (const campo of ["fonte", "letras", "palavras", "linhas"]) {
+  for (const campo of ["fonte", "letras", "palavras", "linhas", "zoom"]) {
     passos[campo + ":-1"] = h("button", { "data-a11y-passo": campo + ":-1" });
     passos[campo + ":1"] = h("button", { "data-a11y-passo": campo + ":1" });
     valores[campo] = h("output", { "data-a11y-valor": campo });
     grupos.push(h("div", {}, [passos[campo + ":-1"], valores[campo], passos[campo + ":1"]]));
   }
-  const opcoes = {};
+  const opcoes1 = {};
   for (const n of ["dislexia", "contraste", "cinza", "saturacao", "inverter"]) {
-    opcoes[n] = h("button", { "data-a11y-opcao": n, "aria-pressed": "false" });
+    opcoes1[n] = h("button", { "data-a11y-opcao": n, "aria-pressed": "false" });
   }
+  // Fase 2: grupo de leitura e navegação.
+  const opcoes2 = {};
+  for (const n of ["modoleitura", "cursor", "guia", "foco"]) {
+    opcoes2[n] = h("button", { "data-a11y-opcao": n, "aria-pressed": "false" });
+  }
+  const leituraLinha = h("div", { "data-a11y-leitura-linha": "" }, [opcoes2.modoleitura]);
+  const lerRotulo = h("span", { "data-a11y-ler-rotulo": "" });
+  lerRotulo._texto = "Ouvir esta página";
+  const ler = h("button", { "data-a11y-ler": "", "data-a11y-ler-parar": "Parar a leitura", "aria-pressed": "false" }, [lerRotulo]);
+  const lerLinha = h("div", { "data-a11y-ler-linha": "" }, [ler, h("p", {})]);
+  const grupo2 = h("div", {}, [leituraLinha, lerLinha, grupos[4],
+    opcoes2.cursor, opcoes2.guia, opcoes2.foco]);
+  const opcoes = Object.assign({}, opcoes1, opcoes2);
   const restaurar = h("button", { "data-a11y-restaurar": "" });
   const painel = h("section", { "data-a11y-painel": "", hidden: "", id: "painel-acessibilidade" },
-    [topo, grupoPerfis, ...grupos, ...Object.values(opcoes), restaurar]);
+    [topo, grupoPerfis, ...grupos.slice(0, 4), ...Object.values(opcoes1), grupo2, restaurar]);
+  const principal = h("main", { id: "conteudo" });
+  if (cfg.artigo === "longo") {
+    const p = h("p", {});
+    p._texto = TEXTO_ARTIGO;
+    principal.appendChild(h("article", {}, [p]));
+  }
+  doc.body.appendChild(principal);
   doc.body.appendChild(botao);
   doc.body.appendChild(painel);
-  return { botao, painel, fechar, perfis, passos, valores, opcoes, restaurar };
+  return { botao, painel, fechar, perfis, passos, valores, opcoes, restaurar,
+    leituraLinha, lerLinha, ler, lerRotulo, principal };
 }
 
 const codigo = fs.readFileSync(process.argv[2], "utf8");
-function carregaPagina(storage) {
+function carregaPagina(storage, opcoes) {
+  opcoes = opcoes || {};
   const doc = novoDocumento();
-  const refs = montaPagina(doc);
+  const refs = montaPagina(doc, opcoes);
   const sandbox = { document: doc, localStorage: storage, console };
+  const voz = { falas: [], canceladas: 0 };
+  if (opcoes.voz) {
+    sandbox.SpeechSynthesisUtterance = function (texto) {
+      this.text = texto; this.lang = ""; this.voice = null;
+      this.onend = null; this.onerror = null;
+    };
+    sandbox.speechSynthesis = {
+      speak(f) { voz.falas.push(f); },
+      cancel() { voz.canceladas++; },
+      getVoices() { return [{ lang: "pt-BR", name: "Voz de teste" }]; },
+    };
+    sandbox.window = { addEventListener() {} };
+  }
   vm.createContext(sandbox);
   vm.runInContext(codigo, sandbox, { filename: "acessibilidade.js" });
-  return { doc, refs };
+  return { doc, refs, voz };
 }
 
 let falhas = 0;
@@ -294,6 +346,107 @@ function ok(cond, nome) {
   ok(doc.documentElement.style.fontSize === "", "JSON inválido cai no padrão sem erro");
   doc.dispara("DOMContentLoaded");
   ok(true, "DOMContentLoaded completa mesmo com dado inválido");
+}
+
+// ---------- Cenário 5 (fase 2): zoom, cursor, guia e foco ----------
+{
+  const storage = novoStorage();
+  const { doc, refs } = carregaPagina(storage);
+  const raiz = doc.documentElement;
+  doc.dispara("DOMContentLoaded");
+
+  refs.passos["zoom:1"].click();
+  refs.passos["zoom:1"].click();
+  ok(raiz.getAttribute("data-a11y-zoom") === "2", "dois passos de zoom aplicam o atributo");
+  ok(refs.valores.zoom.textContent === "120%", "saída do zoom mostra 120%");
+  ok(JSON.parse(storage.getItem("acessibilidade")).zoom === 2, "zoom persistido");
+  refs.passos["zoom:-1"].click();
+  ok(raiz.getAttribute("data-a11y-zoom") === "1", "passo para trás reduz o zoom");
+  ok(refs.valores.zoom.textContent === "110%", "saída do zoom mostra 110%");
+
+  refs.opcoes.cursor.click();
+  ok(raiz.getAttribute("data-a11y-cursor") === "grande", "cursor grande liga pelo botão");
+  ok(refs.opcoes.cursor.getAttribute("aria-pressed") === "true", "cursor marcado como ligado");
+  refs.opcoes.foco.click();
+  ok(raiz.getAttribute("data-a11y-foco") === "forte", "foco reforçado liga pelo botão");
+
+  const guia = raiz.children.find((f) => f.getAttribute("class") === "a11y-guia");
+  ok(!!guia, "guia de leitura é criada fora do body");
+  ok(guia.hidden === true, "guia nasce oculta");
+  refs.opcoes.guia.click();
+  ok(raiz.getAttribute("data-a11y-guia") === "true", "guia liga pelo botão");
+  doc.dispara("mousemove", { clientY: 120 });
+  ok(guia.hidden === false, "guia aparece quando o mouse se mexe");
+  ok(guia.style.top === "101px", "guia acompanha a altura do mouse");
+  refs.opcoes.guia.click();
+  ok(!raiz.hasAttribute("data-a11y-guia"), "segundo clique desliga a guia");
+  ok(guia.hidden === true, "guia some ao desligar, sem esperar o mouse");
+
+  refs.restaurar.click();
+  ok(!raiz.hasAttribute("data-a11y-zoom") && !raiz.hasAttribute("data-a11y-cursor")
+    && !raiz.hasAttribute("data-a11y-guia") && !raiz.hasAttribute("data-a11y-foco"),
+    "restaurar limpa também os ajustes da fase 2");
+  ok(storage.getItem("acessibilidade") === null, "restaurar apaga o salvo da fase 2");
+  ok(refs.valores.zoom.textContent === "100%", "saída do zoom volta a 100%");
+}
+
+// ---------- Cenário 6 (fase 2): modo de leitura só onde há artigo ----------
+{
+  const storage = novoStorage();
+  const sem = carregaPagina(storage);
+  sem.doc.dispara("DOMContentLoaded");
+  ok(sem.refs.leituraLinha.hidden === true,
+    "sem artigo no <main>, a linha do modo de leitura some");
+
+  const com = carregaPagina(novoStorage(), { artigo: "longo" });
+  const raiz = com.doc.documentElement;
+  com.doc.dispara("DOMContentLoaded");
+  ok(com.refs.leituraLinha.hidden === false,
+    "com artigo longo, a linha do modo de leitura aparece");
+  com.refs.opcoes.modoleitura.click();
+  ok(raiz.getAttribute("data-a11y-leitura") === "true", "modo de leitura liga pelo botão");
+  ok(com.refs.opcoes.modoleitura.getAttribute("aria-pressed") === "true",
+    "modo de leitura marcado como ligado");
+  com.refs.opcoes.modoleitura.click();
+  ok(!raiz.hasAttribute("data-a11y-leitura"), "segundo clique sai do modo de leitura");
+  com.refs.opcoes.modoleitura.click();
+  com.refs.restaurar.click();
+  ok(!raiz.hasAttribute("data-a11y-leitura"), "restaurar também sai do modo de leitura");
+}
+
+// ---------- Cenário 7 (fase 2): leitor da página com a voz do navegador ----------
+{
+  const sem = carregaPagina(novoStorage(), { artigo: "longo" });
+  sem.doc.dispara("DOMContentLoaded");
+  ok(sem.refs.lerLinha.hidden === true,
+    "sem speechSynthesis no navegador, a linha do leitor some");
+
+  const { doc, refs, voz } = carregaPagina(novoStorage(),
+    { artigo: "longo", voz: true });
+  doc.dispara("DOMContentLoaded");
+  ok(refs.lerLinha.hidden === false, "com speechSynthesis, a linha do leitor aparece");
+  refs.ler.click();
+  ok(voz.falas.length >= 1, "clique no leitor enfileira falas");
+  ok(voz.falas[0].lang === "pt-BR", "fala sai em pt-BR");
+  ok(voz.falas[0].voice && voz.falas[0].voice.lang === "pt-BR",
+    "voz pt-BR da lista do navegador é a escolhida");
+  ok(voz.falas.map((f) => f.text).join(" ").includes("IPCA subiu"),
+    "o que se lê é o texto do conteúdo principal");
+  ok(voz.falas.every((f) => f.text.length <= 200), "falas são trechos curtos");
+  ok(refs.ler.getAttribute("aria-pressed") === "true", "lendo, o botão fica pressionado");
+  ok(refs.lerRotulo.textContent === "Parar a leitura", "lendo, o rótulo vira parar");
+  refs.ler.click();
+  ok(voz.canceladas === 1, "segundo clique cancela a leitura");
+  ok(refs.ler.getAttribute("aria-pressed") === "false", "ao parar, o botão solta");
+  ok(refs.lerRotulo.textContent === "Ouvir esta página", "ao parar, o rótulo volta");
+
+  refs.ler.click();
+  const ultima = voz.falas[voz.falas.length - 1];
+  ultima.onend();
+  ok(refs.ler.getAttribute("aria-pressed") === "false",
+    "fim natural da última fala solta o botão");
+  ok(refs.lerRotulo.textContent === "Ouvir esta página",
+    "fim natural da leitura restaura o rótulo");
 }
 
 if (falhas) {

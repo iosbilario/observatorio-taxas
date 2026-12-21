@@ -3,6 +3,9 @@ docs/acessibilidade.js, scripts/sync_nav.py, partials/nav.html e nav-en.html).
 
 Fase 1 do painel próprio: botão flutuante e diálogo de ajustes (texto,
 cores e perfis) replicados pelo sync_nav, como o tema claro/escuro.
+Fase 2: grupo de leitura e navegação no mesmo painel (modo de leitura,
+leitor da página com a voz do navegador, zoom do conteúdo, cursor
+grande com guia de leitura e foco de teclado reforçado).
 O comportamento do script é travado pela bancada executável
 tests/painel_harness.js, no mesmo espírito da bancada do player.
 
@@ -83,12 +86,20 @@ class EstruturaDoPainel(unittest.TestCase):
                 self.assertIn(gancho, parcial, (nome, gancho))
             for perfil in ("baixa-visao", "daltonismo", "tdah", "leitura"):
                 self.assertIn(f'data-a11y-perfil="{perfil}"', parcial, (nome, perfil))
-            for campo in ("fonte", "letras", "palavras", "linhas"):
+            for campo in ("fonte", "letras", "palavras", "linhas", "zoom"):
                 self.assertIn(f'data-a11y-passo="{campo}:-1"', parcial, (nome, campo))
                 self.assertIn(f'data-a11y-passo="{campo}:1"', parcial, (nome, campo))
                 self.assertIn(f'data-a11y-valor="{campo}"', parcial, (nome, campo))
-            for opcao in ("dislexia", "contraste", "cinza", "saturacao", "inverter"):
+            for opcao in ("dislexia", "contraste", "cinza", "saturacao", "inverter",
+                          "modoleitura", "cursor", "guia", "foco"):
                 self.assertIn(f'data-a11y-opcao="{opcao}"', parcial, (nome, opcao))
+            # Fase 2: linhas que o script esconde quando o recurso não
+            # cabe na página (modo de leitura sem artigo, leitor sem
+            # speechSynthesis) e o botão de ouvir a página.
+            for gancho in ('data-a11y-leitura-linha', 'data-a11y-ler-linha',
+                           'data-a11y-ler', 'data-a11y-ler-rotulo',
+                           'data-a11y-ler-parar', 'class="a11y-dica"'):
+                self.assertIn(gancho, parcial, (nome, gancho))
             # Opções são botões de alternância, não <input>: página
             # nenhuma ganha campo de formulário por causa do painel
             # (a de apoio, por exemplo, garante não ter <input> algum).
@@ -119,8 +130,27 @@ class EstruturaDoPainel(unittest.TestCase):
             "html[data-a11y-saturacao] body{filter:saturate(.35)}",
             "html[data-a11y-inverter] body{filter:invert(1)}",
             "#D9B54A", "#0E1210",
+            # Fase 2: zoom do conteúdo, foco reforçado, cursor grande,
+            # guia de leitura e modo de leitura guardado pelo :has.
+            ".a11y-acao", ".a11y-dica", ".a11y-guia",
+            'html[data-a11y-zoom="1"] main{zoom:1.1}',
+            'html[data-a11y-zoom="5"] main{zoom:1.5}',
+            'html[data-a11y-foco="forte"] :focus-visible',
+            "url(cursor-seta.svg)", "url(cursor-mao.svg)",
+            "html[data-a11y-leitura]:has(main > article)",
+            "main > article .ouvir",
+            "figure.embed iframe",
         ):
             self.assertIn(trecho, css, trecho)
+
+    def test_cursores_grandes_auto_hospedados(self):
+        for nome in ("cursor-seta.svg", "cursor-mao.svg"):
+            arquivo = DOCS / nome
+            self.assertTrue(arquivo.is_file(), nome)
+            svg = arquivo.read_text(encoding="utf-8")
+            self.assertIn("<svg", svg, nome)
+            self.assertIn("<path", svg, nome)
+            self.assertIn('viewBox="0 0 48 48"', svg, nome)
 
     def test_fonte_para_dislexia_registrada(self):
         for nome in ("opendyslexic-400.woff2", "opendyslexic-700.woff2"):
@@ -132,6 +162,12 @@ class EstruturaDoPainel(unittest.TestCase):
         html = (DOCS / "acessibilidade" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="painel-t"', html)
         self.assertIn("painel de ajustes", html)
+        # Fase 2 descrita sem prometer as fases seguintes.
+        for trecho in ("modo de leitura", "Ouvir esta página",
+                       "voz do próprio navegador", "narração gravada",
+                       "zoom só do conteúdo", "guia de leitura",
+                       "foco de teclado reforçado"):
+            self.assertIn(trecho, html, trecho)
 
     @unittest.skipUnless(shutil.which("node"),
                          "node não disponível para a bancada do painel")

@@ -2,27 +2,32 @@
 //
 // Carregado no <head>, sem defer, para aplicar os ajustes salvos antes da
 // primeira pintura, como o tema.js: tamanho da fonte, espaçamentos, fonte
-// para dislexia, contraste e filtros de cor viram atributos no <html> e o
-// acessibilidade.css faz o resto. A fiação do painel (botão flutuante e
-// diálogo) roda no DOMContentLoaded. Sem JavaScript, botão e painel nem
-// aparecem (nascem `hidden` nos partials/nav.html e nav-en.html) e o site
-// segue acessível como sempre foi: o painel é uma ajuda a mais, não a base.
+// para dislexia, contraste, filtros de cor, zoom do conteúdo, modo de
+// leitura, cursor grande, guia de leitura e foco reforçado viram atributos
+// no <html> e o acessibilidade.css faz o resto. A fiação do painel (botão
+// flutuante e diálogo), do leitor da página (speechSynthesis) e da guia
+// roda no DOMContentLoaded. Sem JavaScript, botão e painel nem aparecem
+// (nascem `hidden` nos partials/nav.html e nav-en.html) e o site segue
+// acessível como sempre foi: o painel é uma ajuda a mais, não a base.
 (function () {
   "use strict";
   var CHAVE = "acessibilidade";
-  var FAIXAS = { fonte: [-2, 5], letras: [0, 3], palavras: [0, 3], linhas: [0, 3] };
+  var FAIXAS = { fonte: [-2, 5], letras: [0, 3], palavras: [0, 3], linhas: [0, 3], zoom: [0, 5] };
   var PADRAO = {
-    fonte: 0, letras: 0, palavras: 0, linhas: 0,
+    fonte: 0, letras: 0, palavras: 0, linhas: 0, zoom: 0,
     dislexia: false, contraste: false, cinza: false,
-    saturacao: false, inverter: false
+    saturacao: false, inverter: false,
+    modoleitura: false, cursor: false, guia: false, foco: false
   };
   // Perfis prontos: combinações dos mesmos ajustes, nada além deles.
-  // Aplicar um perfil e depois mexer num ajuste desfaz o perfil.
+  // Aplicar um perfil e depois mexer num ajuste desfaz o perfil. Os
+  // ajustes da fase 2 (leitura e navegação) nascem no padrão em todos
+  // os perfis: perfil nenhum liga modo de leitura, cursor ou guia.
   var PERFIS = {
-    "baixa-visao": { fonte: 3, letras: 1, palavras: 0, linhas: 1, dislexia: false, contraste: true, cinza: false, saturacao: false, inverter: false },
-    "daltonismo": { fonte: 1, letras: 0, palavras: 0, linhas: 0, dislexia: false, contraste: true, cinza: false, saturacao: false, inverter: false },
-    "tdah": { fonte: 0, letras: 1, palavras: 1, linhas: 2, dislexia: false, contraste: false, cinza: false, saturacao: true, inverter: false },
-    "leitura": { fonte: 1, letras: 1, palavras: 1, linhas: 1, dislexia: false, contraste: false, cinza: false, saturacao: false, inverter: false }
+    "baixa-visao": { fonte: 3, letras: 1, palavras: 0, linhas: 1, zoom: 0, dislexia: false, contraste: true, cinza: false, saturacao: false, inverter: false, modoleitura: false, cursor: false, guia: false, foco: false },
+    "daltonismo": { fonte: 1, letras: 0, palavras: 0, linhas: 0, zoom: 0, dislexia: false, contraste: true, cinza: false, saturacao: false, inverter: false, modoleitura: false, cursor: false, guia: false, foco: false },
+    "tdah": { fonte: 0, letras: 1, palavras: 1, linhas: 2, zoom: 0, dislexia: false, contraste: false, cinza: false, saturacao: true, inverter: false, modoleitura: false, cursor: false, guia: false, foco: false },
+    "leitura": { fonte: 1, letras: 1, palavras: 1, linhas: 1, zoom: 0, dislexia: false, contraste: false, cinza: false, saturacao: false, inverter: false, modoleitura: false, cursor: false, guia: false, foco: false }
   };
 
   function copia(base) {
@@ -67,6 +72,11 @@
     atributo("data-a11y-cinza", estado.cinza ? "true" : "");
     atributo("data-a11y-saturacao", estado.saturacao ? "reduzida" : "");
     atributo("data-a11y-inverter", estado.inverter ? "true" : "");
+    atributo("data-a11y-zoom", estado.zoom ? String(estado.zoom) : "");
+    atributo("data-a11y-leitura", estado.modoleitura ? "true" : "");
+    atributo("data-a11y-cursor", estado.cursor ? "grande" : "");
+    atributo("data-a11y-guia", estado.guia ? "true" : "");
+    atributo("data-a11y-foco", estado.foco ? "forte" : "");
   }
 
   var estado = carrega();
@@ -104,8 +114,8 @@
       for (i = 0; i < saidas.length; i++) {
         el = saidas[i];
         var campo = el.getAttribute("data-a11y-valor");
-        el.textContent = campo === "fonte"
-          ? (100 + estado.fonte * 10) + "%"
+        el.textContent = (campo === "fonte" || campo === "zoom")
+          ? (100 + estado[campo] * 10) + "%"
           : String(estado[campo]);
       }
       var passos = painel.querySelectorAll("[data-a11y-passo]");
@@ -128,6 +138,10 @@
         el = perfis[i];
         el.setAttribute("aria-pressed",
           String(el.getAttribute("data-a11y-perfil") === ativo));
+      }
+      // Guia desligada some na hora, sem esperar o mouse se mexer.
+      if (typeof guiaEl !== "undefined" && guiaEl && !estado.guia) {
+        guiaEl.hidden = true;
       }
     }
 
@@ -178,13 +192,137 @@
       restaurar.addEventListener("click", function () { muda(copia(PADRAO)); });
     }
 
+    // ----- Fase 2: leitura e navegação -----
+
+    // O conteúdo principal da página e, quando existe, o artigo dele.
+    // O modo de leitura só faz sentido onde há um artigo de verdade
+    // (notícias, indicadores, guias): nas ferramentas (calculadoras,
+    // Rebobinador, VAR, Retransmissora) e na home não há artigo filho
+    // direto do <main> com texto que baste, e a linha do modo some.
+    var principal = document.querySelector("main");
+    var artigo = null;
+    if (principal) {
+      for (var c = 0; c < principal.children.length; c++) {
+        if (principal.children[c].tagName === "ARTICLE") {
+          artigo = principal.children[c];
+          break;
+        }
+      }
+    }
+    var leituraOk = !!artigo
+      && artigo.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").length >= 600;
+    var leituraLinha = painel.querySelector("[data-a11y-leitura-linha]");
+    if (leituraLinha && !leituraOk) leituraLinha.hidden = true;
+
+    // Guia de leitura: faixa horizontal que acompanha o mouse. Mora
+    // fora do <body>, como o botão e o painel, para os filtros de cor
+    // não a tingirem. Só aparece com o ajuste ligado e depois que o
+    // mouse se mexe; em tela de toque, simplesmente nunca aparece.
+    var guiaEl = document.createElement("div");
+    guiaEl.setAttribute("class", "a11y-guia");
+    guiaEl.setAttribute("aria-hidden", "true");
+    guiaEl.hidden = true;
+    raiz.insertBefore(guiaEl, document.body);
+    document.addEventListener("mousemove", function (ev) {
+      if (!estado.guia) { guiaEl.hidden = true; return; }
+      guiaEl.style.top = Math.max(0, ev.clientY - 19) + "px";
+      guiaEl.hidden = false;
+    });
+
+    // Leitor da página: lê o conteúdo principal com a voz do navegador
+    // (speechSynthesis), em trechos curtos enfileirados, porque os
+    // navegadores cortam falas longas demais. É leitura automática,
+    // outra coisa que a narração gravada do player das notícias.
+    // Sem speechSynthesis no navegador, a linha nem aparece.
+    var lerLinha = painel.querySelector("[data-a11y-ler-linha]");
+    var lerBotao = painel.querySelector("[data-a11y-ler]");
+    var lerRotulo = lerBotao
+      ? lerBotao.querySelector("[data-a11y-ler-rotulo]") : null;
+    var temVoz = typeof speechSynthesis !== "undefined"
+      && typeof SpeechSynthesisUtterance !== "undefined";
+    var falando = false;
+    function marcaLeitura() {
+      if (!lerBotao || !lerRotulo) return;
+      lerBotao.setAttribute("aria-pressed", String(falando));
+      lerRotulo.textContent = falando
+        ? lerBotao.getAttribute("data-a11y-ler-parar")
+        : lerBotao.getAttribute("data-a11y-ler-ini");
+    }
+    function paraLeitura() {
+      if (!temVoz) return;
+      falando = false;
+      try { speechSynthesis.cancel(); } catch (e) { /* sem voz ativa */ }
+      marcaLeitura();
+    }
+    if (!temVoz || !principal) {
+      if (lerLinha) lerLinha.hidden = true;
+    } else if (lerBotao && lerRotulo) {
+      lerBotao.setAttribute("data-a11y-ler-ini", lerRotulo.textContent);
+      lerBotao.addEventListener("click", function () {
+        if (falando) { paraLeitura(); return; }
+        var texto = principal.textContent
+          .replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        if (!texto) return;
+        var frases = texto.match(/[^.!?…]+[.!?…]+["”)]*|\S[^.!?…]*$/g) || [texto];
+        var trechos = [];
+        var atual = "";
+        for (var f = 0; f < frases.length; f++) {
+          var frase = frases[f].replace(/^\s+|\s+$/g, "");
+          if (!frase) continue;
+          if (atual && (atual.length + frase.length + 1) > 200) {
+            trechos.push(atual);
+            atual = frase;
+          } else {
+            atual = atual ? atual + " " + frase : frase;
+          }
+          while (atual.length > 200) {
+            trechos.push(atual.slice(0, 200));
+            atual = atual.slice(200);
+          }
+        }
+        if (atual) trechos.push(atual);
+        if (!trechos.length) return;
+        var voz = null;
+        try {
+          var vozes = speechSynthesis.getVoices() || [];
+          for (var v = 0; v < vozes.length; v++) {
+            var lang = (vozes[v].lang || "").replace("_", "-");
+            if (lang === "pt-BR") { voz = vozes[v]; break; }
+            if (!voz && lang.indexOf("pt") === 0) voz = vozes[v];
+          }
+        } catch (e) { /* sem lista de vozes: vale a padrão do navegador */ }
+        falando = true;
+        marcaLeitura();
+        for (var t = 0; t < trechos.length; t++) {
+          var fala = new SpeechSynthesisUtterance(trechos[t]);
+          fala.lang = "pt-BR";
+          if (voz) fala.voice = voz;
+          if (t === trechos.length - 1) {
+            fala.onend = function () { falando = false; marcaLeitura(); };
+            fala.onerror = function () { falando = false; marcaLeitura(); };
+          }
+          speechSynthesis.speak(fala);
+        }
+      });
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("pagehide", paraLeitura);
+      }
+    }
+
     var aberto = false;
+    function oculto(el) {
+      for (var n = el; n && n !== painel; n = n.parentNode) {
+        if (n.hidden) return true;
+      }
+      return false;
+    }
     function focaveis() {
       var todos = painel.querySelectorAll("a[href], button, input, select, textarea");
       var lista = [];
       for (var j = 0; j < todos.length; j++) {
         if (todos[j].disabled) continue;
         if (todos[j].getAttribute("tabindex") === "-1") continue;
+        if (oculto(todos[j])) continue;
         lista.push(todos[j]);
       }
       return lista;
