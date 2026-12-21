@@ -9,6 +9,9 @@
 // painel movidos para fora do <body>, abrir e fechar com foco preso,
 // Esc devolvendo o foco ao botão, passos que aplicam e persistem,
 // perfil que desfaz ao mexer num ajuste e restaurar que limpa tudo.
+// Fase 3: o script do VLibras só entra depois do clique no botão de
+// Libras (com dublês de VLibras e VLibrasWidget) e o ditado preenche o
+// campo com um dublê de reconhecimento de voz.
 "use strict";
 const fs = require("fs");
 const vm = require("vm");
@@ -89,6 +92,10 @@ class El {
     if (!ev.preventDefault) ev.preventDefault = function () { this.evPrevenido = true; };
     for (const fn of (this.listeners[t] || []).slice()) fn.call(this, ev);
     return ev;
+  }
+  dispatchEvent(ev) {
+    if (ev && ev.type) this.dispara(ev.type, ev);
+    return true;
   }
   click() { this.dispara("click", {}); }
   focus() { this.ownerDocument.activeElement = this; }
@@ -213,11 +220,18 @@ function montaPagina(doc, cfg) {
     p._texto = TEXTO_ARTIGO;
     principal.appendChild(h("article", {}, [p]));
   }
+  // Fase 3: campo de texto no conteúdo (alvo do falar e preencher) e o
+  // botão de Libras do partial em português.
+  const campo = h("input", { type: "text", id: "campo-teste" });
+  campo.value = "";
+  principal.appendChild(campo);
+  const libras = h("button", { "data-a11y-libras": "", hidden: "", "aria-pressed": "false" });
   doc.body.appendChild(principal);
   doc.body.appendChild(botao);
+  doc.body.appendChild(libras);
   doc.body.appendChild(painel);
   return { botao, painel, fechar, perfis, passos, valores, opcoes, restaurar,
-    leituraLinha, lerLinha, ler, lerRotulo, principal };
+    leituraLinha, lerLinha, ler, lerRotulo, principal, libras, campo };
 }
 
 const codigo = fs.readFileSync(process.argv[2], "utf8");
@@ -226,7 +240,11 @@ function carregaPagina(storage, opcoes) {
   const doc = novoDocumento();
   const refs = montaPagina(doc, opcoes);
   const sandbox = { document: doc, localStorage: storage, console };
+  sandbox.Event = function (tipo) { this.type = tipo; this.bubbles = false; };
+  sandbox.setTimeout = (fn) => { fn(); };
   const voz = { falas: [], canceladas: 0 };
+  const janela = {};
+  let temJanela = false;
   if (opcoes.voz) {
     sandbox.SpeechSynthesisUtterance = function (texto) {
       this.text = texto; this.lang = ""; this.voice = null;
@@ -237,11 +255,40 @@ function carregaPagina(storage, opcoes) {
       cancel() { voz.canceladas++; },
       getVoices() { return [{ lang: "pt-BR", name: "Voz de teste" }]; },
     };
-    sandbox.window = { addEventListener() {} };
+    janela.addEventListener = function () {};
+    temJanela = true;
   }
+  // Fase 3, Libras: dublês do VLibras (o Widget registra a criação e o
+  // VLibrasWidget.open registra cada abertura da janela do tradutor).
+  const chamadas = { widget: 0, abrir: 0 };
+  if (opcoes.libras) {
+    janela.addEventListener = function () {};
+    janela.VLibras = { Widget: function () { chamadas.widget++; } };
+    janela.VLibrasWidget = { open() { chamadas.abrir++; } };
+    temJanela = true;
+  }
+  // Fase 3, ditado: dublê do reconhecimento de voz do navegador.
+  const reconhecimentos = [];
+  if (opcoes.ditado) {
+    janela.addEventListener = function () {};
+    janela.SpeechRecognition = function () {
+      this.lang = "";
+      this.iniciou = false;
+      this.parou = false;
+      this.start = function () { this.iniciou = true; };
+      this.stop = function () { this.parou = true; };
+      reconhecimentos.push(this);
+    };
+    temJanela = true;
+  }
+  if (opcoes.janelaVazia) {
+    janela.addEventListener = function () {};
+    temJanela = true;
+  }
+  if (temJanela) sandbox.window = janela;
   vm.createContext(sandbox);
   vm.runInContext(codigo, sandbox, { filename: "acessibilidade.js" });
-  return { doc, refs, voz };
+  return { doc, refs, voz, chamadas, reconhecimentos };
 }
 
 let falhas = 0;
@@ -447,6 +494,114 @@ function ok(cond, nome) {
     "fim natural da última fala solta o botão");
   ok(refs.lerRotulo.textContent === "Ouvir esta página",
     "fim natural da leitura restaura o rótulo");
+}
+
+// ---------- Cenário 8 (fase 3): Libras só carrega no clique ----------
+{
+  const { doc, refs, chamadas } = carregaPagina(novoStorage(), { libras: true });
+  const raiz = doc.documentElement;
+  doc.dispara("DOMContentLoaded");
+  ok(refs.libras.parentNode === raiz && refs.libras.hidden === false,
+    "botão de Libras mora fora do body e aparece");
+  ok(refs.libras.getAttribute("aria-pressed") === "false",
+    "botão de Libras nasce solto");
+  const scriptsVlibras = () => doc.querySelectorAll("script")
+    .filter((s) => (s.src || "").includes("vlibras.gov.br"));
+  ok(scriptsVlibras().length === 0,
+    "nenhum script do VLibras antes do clique");
+
+  refs.libras.click();
+  ok(scriptsVlibras().length === 1, "o clique busca o script do VLibras");
+  ok(scriptsVlibras()[0].src === "https://vlibras.gov.br/app/vlibras-plugin.js",
+    "o script é o oficial do VLibras");
+  ok(refs.libras.getAttribute("data-a11y-carregando") === "true",
+    "carregando, o botão marca o estado");
+  ok(chamadas.abrir === 0, "tradutor ainda fechado antes do load");
+
+  scriptsVlibras()[0].dispara("load");
+  ok(chamadas.widget === 1, "o Widget do VLibras é criado no load");
+  ok(chamadas.abrir === 1, "a janela do tradutor abre depois do load");
+  ok(refs.libras.getAttribute("aria-pressed") === "true",
+    "aberto, o botão fica pressionado");
+  ok(!refs.libras.hasAttribute("data-a11y-carregando"),
+    "aberto, some a marca de carregando");
+
+  // A raiz do aplicativo aparece (o widget a cria); fechar e reabrir
+  // pelo botão do site alterna o data-active dela.
+  const raizApp = new El(doc, "div", { id: "vlibras-app-root", "data-active": "true" });
+  doc.body.appendChild(raizApp);
+  refs.libras.click();
+  ok(raizApp.getAttribute("data-active") === "false",
+    "segundo clique fecha o tradutor");
+  ok(refs.libras.getAttribute("aria-pressed") === "false",
+    "fechado, o botão solta");
+  refs.libras.click();
+  ok(chamadas.abrir === 2, "terceiro clique reabre pelo open do widget");
+  ok(refs.libras.getAttribute("aria-pressed") === "true",
+    "reaberto, o botão pressiona de novo");
+  ok(scriptsVlibras().length === 1, "o script nunca é buscado duas vezes");
+}
+
+// ---------- Cenário 8b (fase 3): sem window, o clique não quebra ----------
+{
+  const { doc, refs } = carregaPagina(novoStorage());
+  doc.dispara("DOMContentLoaded");
+  refs.libras.click();
+  ok(doc.querySelectorAll("script").length === 0,
+    "sem window, nenhum script é criado no clique");
+  ok(refs.libras.getAttribute("aria-pressed") === "false",
+    "sem window, o botão segue solto e a página não quebra");
+  ok(doc.querySelector("[data-a11y-microfone]") === null,
+    "sem window, o microfone do ditado nem é criado");
+}
+
+// ---------- Cenário 9 (fase 3): falar e preencher com dublê de voz ----------
+{
+  const { doc, refs, reconhecimentos } = carregaPagina(novoStorage(),
+    { ditado: true });
+  doc.dispara("DOMContentLoaded");
+  const mic = doc.querySelector("[data-a11y-microfone]");
+  ok(!!mic, "com reconhecimento de voz, o microfone é criado");
+  ok(mic.hidden === true, "microfone nasce oculto, sem campo focado");
+
+  doc.dispara("focusin", { target: refs.campo });
+  ok(mic.hidden === false, "campo focado, o microfone aparece junto dele");
+
+  let entradas = 0;
+  refs.campo.addEventListener("input", () => { entradas++; });
+  mic.click();
+  ok(reconhecimentos.length === 1, "o clique cria o reconhecimento");
+  const rec = reconhecimentos[0];
+  ok(rec.lang === "pt-BR", "reconhecimento configurado em pt-BR");
+  ok(rec.iniciou === true, "reconhecimento começa a ouvir");
+  ok(mic.getAttribute("aria-pressed") === "true"
+    && mic.getAttribute("data-ouvindo") === "true",
+    "ouvindo, o microfone marca o estado visual");
+
+  rec.onresult({ resultIndex: 0, results: [[{ transcript: "mil e duzentos" }]] });
+  ok(refs.campo.value === "mil e duzentos", "o ditado preenche o campo");
+  ok(entradas >= 1, "o preenchimento dispara o evento de input");
+  rec.onresult({ resultIndex: 0, results: [[{ transcript: "reais" }]] });
+  ok(refs.campo.value === "mil e duzentos reais",
+    "ditado seguinte entra depois do texto que já havia");
+
+  mic.click();
+  ok(rec.parou === true, "segundo clique para de ouvir");
+  ok(mic.getAttribute("aria-pressed") === "false"
+    && !mic.hasAttribute("data-ouvindo"),
+    "ao parar, o microfone desmarca o estado");
+
+  doc.dispara("focusin", { target: refs.botao });
+  ok(mic.hidden === true, "foco fora de campo de texto esconde o microfone");
+}
+
+// ---------- Cenário 9b (fase 3): sem reconhecimento, nada aparece ----------
+{
+  const { doc, refs } = carregaPagina(novoStorage(), { janelaVazia: true });
+  doc.dispara("DOMContentLoaded");
+  doc.dispara("focusin", { target: refs.campo });
+  ok(doc.querySelector("[data-a11y-microfone]") === null,
+    "navegador sem reconhecimento de voz não ganha microfone");
 }
 
 if (falhas) {

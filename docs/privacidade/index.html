@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Política de privacidade | Observatório de Taxas</title>
 <meta name="description" content="Quais dados o Observatório de Taxas coleta, quais serviços de terceiros usa, como funcionam os cookies de publicidade do Google e como desativá-los."/>
@@ -49,8 +49,8 @@ footer a{color:var(--papel-70)}
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../acessibilidade.css?v=391fbabed4" />
-  <script src="../acessibilidade.js?v=1dffc842be"></script>
+  <link rel="stylesheet" href="../acessibilidade.css?v=76efd8e868" />
+  <script src="../acessibilidade.js?v=6c95f9c3d5"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -85,6 +85,7 @@ footer a{color:var(--papel-70)}
   </div>
 </header>
 <button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
+<button class="a11y-libras-botao" type="button" data-a11y-libras hidden aria-pressed="false" aria-label="Libras: abrir o tradutor VLibras"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.9 12.8v1.8a5.3 5.3 0 0 0 10.6 0v-1.8"/><path d="M8.6 11.8V5.4"/><path d="M11.2 11.8V4.2"/><path d="M13.8 11.8V5.4"/><path d="M16.3 11.8V7.2"/><path d="M7.1 15.4L5.0 12.2"/></svg></button>
 <section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
   <div class="a11y-topo">
     <h2 class="a11y-titulo" id="a11y-titulo">Acessibilidade</h2>
@@ -188,6 +189,7 @@ footer a{color:var(--papel-70)}
 <li><strong>Nenhum cadastro.</strong> O site não tem login, não pede CPF, e-mail ou outros dados pessoais e não usa formulários que enviem dados a um servidor nosso.</li>
 <li><strong>Carta à redação.</strong> O formulário da página inicial apenas abre o seu programa de e-mail com a mensagem preenchida. Nada é enviado pelo site; recebemos só o e-mail que você decidir mandar.</li>
 <li><strong>Calculadoras.</strong> Os valores digitados nas calculadoras de reajuste e correção ficam no seu navegador e não são enviados.</li>
+<li><strong>Ditado nos campos.</strong> O botão de microfone que aparece junto aos campos de texto usa o reconhecimento de voz do seu navegador; o site não grava nem recebe o áudio. No Chrome, esse reconhecimento é feito por um serviço do Google.</li>
 <li><strong>Contribuições via Pix.</strong> O pagamento é feito no app do seu banco. O site não recebe dados bancários nem a confirmação da transferência.</li>
 </ul>
 </section>
@@ -206,6 +208,7 @@ footer a{color:var(--papel-70)}
 <h2 id="host-t">Hospedagem e gráficos incorporados</h2>
 <p>O site é hospedado no GitHub Pages. O GitHub pode registrar dados técnicos de acesso, como o endereço IP, para segurança e funcionamento do serviço, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Declaração de Privacidade do GitHub</a>.</p>
 <p>Os gráficos para incorporar (Retransmissora) não usam cookies.</p>
+<p><strong>VLibras, só quando você pede.</strong> O botão de Libras usa o VLibras, o tradutor oficial e gratuito do governo federal. Nada dele carrega quando a página abre: só no seu toque no botão o navegador baixa o código do widget de vlibras.gov.br, servido pela rede de distribuição jsDelivr (cdn.jsdelivr.net), e se conecta aos serviços de tradução e de dicionário do VLibras (traducao2.vlibras.gov.br, dicionario2.vlibras.gov.br e repositorio.vlibras.gov.br). O que o avatar traduz é o texto público da própria página. O widget traz ainda um serviço de métricas de uso, o PostHog (us.i.posthog.com), que pede o seu consentimento dentro do próprio widget antes de registrar qualquer uso.</p>
 <p>A segurança do domínio também pode ser conferida fora daqui. No relatório de transparência do Google, a página do Safe Browsing mostra o status atual de observatoriodetaxas.tec.br, atualizado pelo próprio Google. <a href="https://transparencyreport.google.com/safe-browsing/search?url=observatoriodetaxas.tec.br">Consultar o status no Google Safe Browsing</a></p>
 </section>
 <section class="card" aria-labelledby="mcp-t">
