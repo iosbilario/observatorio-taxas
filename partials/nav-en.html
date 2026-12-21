@@ -81,5 +81,26 @@
     <button type="button" class="a11y-opcao" data-a11y-opcao="saturacao" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Reduced saturation</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="inverter" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Invert colors</button>
   </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Reading and navigation</h3>
+    <div data-a11y-leitura-linha>
+      <button type="button" class="a11y-opcao" data-a11y-opcao="modoleitura" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Reading mode (text only)</button>
+    </div>
+    <div data-a11y-ler-linha>
+      <button type="button" class="a11y-acao" data-a11y-ler data-a11y-ler-parar="Stop reading" aria-pressed="false"><span data-a11y-ler-rotulo>Listen to this page</span></button>
+      <p class="a11y-dica">Automatic reading spoken by your browser's own voice. It is different from the recorded narration on news stories, which stays in the player at the top of each story.</p>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-zoom-rot">Content zoom</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-zoom-rot">
+        <button type="button" data-a11y-passo="zoom:-1" aria-label="Decrease content zoom">−</button>
+        <output data-a11y-valor="zoom" aria-live="polite">100%</output>
+        <button type="button" data-a11y-passo="zoom:1" aria-label="Increase content zoom">+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="cursor" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Large cursor</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Reading guide</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Stronger keyboard focus</button>
+  </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restore settings</button>
 </section>
