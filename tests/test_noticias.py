@@ -198,9 +198,14 @@ class Noticias(unittest.TestCase):
             "Fontes consultadas",
         ):
             self.assertIn(trecho, self.elnino)
-        # Sem foto: nenhum espaço de imagem reservado na página nem no hub.
-        self.assertNotIn('class="foto"', self.elnino)
-        self.assertNotIn(f'{SLUG_ELNINO}/foto-', self.hub)
+        # Foto licenciada da seca de Sobradinho: figura com crédito e link
+        # da licença na página, e miniatura no cartão do hub.
+        self.assertIn('class="foto"', self.elnino)
+        self.assertIn('src="foto-seca.jpg"', self.elnino)
+        self.assertIn("Marcello Casal Jr, da Agência Brasil", self.elnino)
+        self.assertIn("https://creativecommons.org/licenses/by/3.0/br/deed.pt",
+                      self.elnino)
+        self.assertIn(f'{SLUG_ELNINO}/foto-seca.jpg', self.hub)
 
     def test_onibus_sptrans_com_embed_e_pedido(self):
         for trecho in (
@@ -963,16 +968,21 @@ class Noticias(unittest.TestCase):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        # A mais recente (El Niño) não tem foto, então o bloco inteiro volta
-        # ao formato de cartões, sem destaque de vidro, como no contrato de
+        # A mais recente (El Niño) tem foto licenciada, então ela vira o
+        # destaque de vidro sobre a foto. O formato sem foto na mais recente
+        # segue coberto por
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
-        self.assertFalse(recentes[0].get("imagem"))
-        self.assertNotIn("noticia-destaque", bloco)
-        self.assertTrue(bloco.startswith('<div class="guias-grade">'))
+        self.assertTrue(recentes[0].get("imagem"))
+        self.assertTrue(bloco.startswith('<div class="noticias-home">'))
         self.assertIn(
-            f'<a class="guia-card" href="noticias/{recentes[0]["slug"]}/">', bloco)
+            f'<a class="noticia-destaque" href="noticias/{recentes[0]["slug"]}/">',
+            bloco)
+        self.assertIn(
+            f'<img class="noticia-destaque-foto" '
+            f'src="noticias/{recentes[0]["slug"]}/{recentes[0]["imagem"]}"', bloco)
         self.assertIn("El Niño custou mais de 19 bilhões de reais em cinco meses",
                       bloco)
+        self.assertIn(f'Foto de {recentes[0]["imagem_credito"]}', bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.
         seguintes = recentes[1:]
         com_foto = [a for a in seguintes if a.get("imagem")]
