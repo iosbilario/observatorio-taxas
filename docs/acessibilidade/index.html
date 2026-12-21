@@ -188,12 +188,18 @@ footer a{color:var(--papel-70)}
 </header>
 <div class="intro">
 <p class="lead">O Observatório de Taxas publica número oficial para qualquer pessoa conferir. Isso só vale se qualquer pessoa conseguir ler a página, usar a calculadora e baixar o dado, com teclado, com leitor de tela, com zoom forte ou só com o toque.</p>
-<p class="mut">Última auditoria: <time datetime="2026-12-19">19 de dezembro de 2026</time>.</p>
+<p class="mut">Última auditoria em <time datetime="2026-12-19">19 de dezembro de 2026</time>. Esta página foi atualizada em <time datetime="2026-12-21">21 de dezembro de 2026</time>.</p>
 </div>
+<section class="card" aria-labelledby="construcao-t">
+<h2 id="construcao-t">Acessível por construção, sem painel</h2>
+<p>A base do site já nasce acessível, antes de qualquer ajuste. A estrutura de cada página usa os marcos certos (cabeçalho, navegação, conteúdo principal e rodapé), um link no topo pula direto pro conteúdo e dá pra fazer tudo com o teclado, com o foco sempre visível. O contraste de texto e de bordas é medido par a par nos temas claro e escuro e entra na suíte de testes, então uma mudança que derrube o contraste quebra a esteira em vez de ir ao ar.</p>
+<p>Imagem nenhuma fica sem texto alternativo (e imagem decorativa é marcada como decorativa, pra não virar ruído). Toda tabela tem nome, e todo gráfico vem acompanhado da tabela com os mesmos dados, porque gráfico sozinho não serve pra todo mundo. Campo de formulário tem rótulo, resultado de cálculo é anunciado pra quem usa leitor de tela, título e idioma são declarados em cada página e a cor nunca é o único sinal de alta ou de queda. Quem prefere movimento reduzido no sistema tem esse pedido respeitado pelas animações do site. E os dados também saem em CSV, pra quem prefere baixar e abrir na própria ferramenta.</p>
+</section>
 <section class="card" aria-labelledby="padrao-t">
 <h2 id="padrao-t">O padrão que buscamos</h2>
-<p>Buscamos atender às diretrizes WCAG 2.2 no nível AA, que são a referência internacional e a base das normas técnicas brasileiras de acessibilidade digital. Na prática, isso aparece em coisas concretas: link para pular direto ao conteúdo, foco visível para quem navega por teclado, contraste folgado nos temas claro e escuro, campo de formulário com rótulo, resultado de cálculo anunciado para leitor de tela, título e idioma declarados em cada página e cor nunca sendo o único sinal de alta ou queda.</p>
+<p>Buscamos atender às diretrizes WCAG 2.2 no nível AA, a referência internacional que a norma técnica brasileira de acessibilidade digital, a ABNT NBR 17225, acompanha. A conferência é nossa, por autoavaliação: auditoria de código, medição externa página por página e passagem com leitor de tela de verdade, tudo registrado na seção de auditoria aqui embaixo.</p>
 <p>Esta página não é um certificado e não promete conformidade jurídica. Ela declara o compromisso, o padrão buscado e o que ainda falta, para dar para cobrar.</p>
+<p>Em 19 de dezembro de 2026 enviamos à SMPED o requerimento do Selo de Acessibilidade Digital, com o diagnóstico das 20 páginas medidas (média 9,95) e os documentos que o processo pede. O requerimento está em análise e o selo não foi concedido. Se e quando houver decisão, esta página conta.</p>
 </section>
 <section class="card" aria-labelledby="painel-t">
 <h2 id="painel-t">Ajustes na hora, no botão de acessibilidade</h2>
@@ -202,6 +208,7 @@ footer a{color:var(--papel-70)}
 <p>Ao lado do botão do painel fica o botão de Libras, com o desenho de uma mão. Ele abre o <strong>VLibras</strong>, o tradutor de Libras oficial e gratuito do governo federal: você toca num trecho da página e o avatar traduz o texto para a Língua Brasileira de Sinais. Nada do VLibras carrega quando a página abre; o código dele só é buscado no seu toque no botão, e é aí que o navegador se conecta aos servidores do serviço. Por isso o botão de Libras só aparece nas páginas em português.</p>
 <p>Os campos de texto e de busca ganharam o recurso de falar e preencher: com o campo focado, um botão de microfone aparece junto dele, quando o navegador tem reconhecimento de voz; você toca, fala e o texto entra no campo. O site não grava nem recebe o seu áudio. A limitação é do navegador: no Chrome, quem transforma a sua fala em texto é um serviço do Google, e em navegadores sem reconhecimento de voz o botão nem aparece.</p>
 <p>O painel se completa com dois recursos de sessão, que nunca nascem ligados e não ficam salvos. O teclado virtual abre um teclado na tela, com teclas grandes, que digita no campo focado das calculadoras e das buscas, para quem navega por toque, por interruptor ou por outro apontador. E a navegação por face, marcada como experimental no painel, usa a câmera do aparelho para mover um indicador com os movimentos da cabeça: ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Antes de pedir a câmera, o painel explica o recurso; todo o processamento acontece no seu aparelho, com arquivos do próprio site, e nenhuma imagem sai do navegador. Uma barra com a prévia da câmera e o botão de desligar fica visível enquanto o recurso está ligado, e ele desliga sozinho ao fechar o painel ou sair da página. A precisão varia com a luz e com a câmera, e é por isso que ele entra como experimental.</p>
+<p>O que cada recurso carrega, e pra onde ele se conecta quando você usa, está contado na <a href="../privacidade/">página de privacidade</a>. A regra geral é simples: quem nunca tocar nesses botões não carrega nada deles.</p>
 </section>
 <section class="card" aria-labelledby="auditoria-t">
 <h2 id="auditoria-t">Como auditamos</h2>
@@ -214,6 +221,8 @@ footer a{color:var(--papel-70)}
 <h2 id="limites-t">Limitações que conhecemos</h2>
 <ul class="lista">
 <li><strong>Alvos pequenos em tabela densa.</strong> Os links principais já têm alvo confortável, mas tabela com muita linha ainda tem link menor que o ideal em alguns lugares.</li>
+<li><strong>Painel mais alto que a janela em tela baixa.</strong> Em notebook com janela de pouca altura, o painel de ajustes passa da altura da tela e rola por dentro, então o botão de restaurar pode pedir essa rolagem interna pra aparecer.</li>
+<li><strong>Botão de microfone sobre a borda do campo.</strong> O microfone do falar e preencher fica montado sobre a borda direita do campo, metade dentro e metade fora. Ele não cobre o texto digitado, mas a posição ainda não é a ideal.</li>
 </ul>
 </section>
 <section class="card" aria-labelledby="ouvir-t">
