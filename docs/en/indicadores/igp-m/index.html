@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com; frame-src 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>IGP-M inflation (monthly) today: 1.24% (November 1, 2026)</title>
 <meta name="description" content="IGP-M inflation (monthly): 1.24% as of November 1, 2026, according to FGV IBRE (SGS series 189). What it measures, history since 2015 and open data in JSON and CSV."/>
@@ -72,8 +72,8 @@ footer a{color:var(--papel-70)}
   <link rel="stylesheet" href="../../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../../tema.css?v=404f9fb1f4" />
   <script src="../../../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../../../acessibilidade.css?v=76efd8e868" />
-  <script src="../../../acessibilidade.js?v=6c95f9c3d5"></script>
+  <link rel="stylesheet" href="../../../acessibilidade.css?v=c80f23c7dc" />
+  <script src="../../../acessibilidade.js?v=65a09633e8"></script>
   <script src="../../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -186,6 +186,17 @@ footer a{color:var(--papel-70)}
     <button type="button" class="a11y-opcao" data-a11y-opcao="cursor" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Large cursor</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Reading guide</button>
     <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Stronger keyboard focus</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Keyboard and face <span class="a11y-exp">Experimental</span></h3>
+    <button type="button" class="a11y-acao" data-a11y-teclado aria-pressed="false">Virtual keyboard</button>
+    <button type="button" class="a11y-acao" data-a11y-face aria-pressed="false">Navigate with your face</button>
+    <div data-a11y-face-explica hidden>
+      <p class="a11y-dica">The camera reads your head movements to move a pointer on the screen. Holding your head still over a button or link for a moment, or a long blink, clicks it. All processing happens on your device, with files from this site: no image ever leaves the browser and nothing is recorded. This is an experimental feature: accuracy varies with light and camera, and it turns itself off when you close the panel or leave the page.</p>
+      <button type="button" class="a11y-acao" data-a11y-face-confirmar>Turn on the camera and start</button>
+      <button type="button" class="a11y-acao" data-a11y-face-cancelar>Not now</button>
+    </div>
+    <p class="a11y-dica" data-a11y-face-msg role="status" hidden></p>
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restore settings</button>
 </section>

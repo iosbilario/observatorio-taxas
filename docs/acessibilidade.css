@@ -1,5 +1,5 @@
 /* =========================================================================
-   acessibilidade.css — Painel de acessibilidade do site (fases 1, 2 e 3).
+   acessibilidade.css — Painel de acessibilidade do site (fases 1 a 4).
 
    Carregado por todas as páginas com tema (sync_nav.py insere o <link>
    logo depois do tema.css), junto com acessibilidade.js. O script lê os
@@ -315,3 +315,116 @@ html[data-a11y-leitura]:has(main > article) main > article figure.embed iframe{
 .a11y-microfone[data-ouvindo="true"]{
   background:#D9B54A;color:#0E1210;border-color:#D9B54A;
 }
+
+/* ---------- Fase 4: teclado virtual e navegação por face ---------- */
+/* Selo de experimental, no título do grupo do painel. */
+.a11y-exp{
+  display:inline-block;margin-left:.35rem;padding:.08rem .5rem;
+  border:1px solid color-mix(in srgb,#D9B54A 60%,transparent);
+  border-radius:9999px;color:var(--ink-2);
+  font-size:.68rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;vertical-align:.14em;
+}
+
+/* Teclado virtual: criado pelo acessibilidade.js fora do <body>,
+   fixo na base da tela, com teclas de 48px de altura. A linha de
+   ações tem o espaço largo e as teclas de maiúsculas, apagar, enter
+   e fechar. */
+.a11y-teclado{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:140;
+  width:min(46rem,calc(100vw - 1rem));
+  display:flex;flex-direction:column;gap:.35rem;
+  padding:.6rem;border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 92%,transparent),
+    color-mix(in srgb,var(--surface-2) 95%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 24px 48px -16px rgba(0,0,0,.35);
+  color:var(--ink-1);
+  font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+.a11y-teclado[hidden]{display:none}
+@media (prefers-reduced-transparency:reduce){
+  .a11y-teclado{background:var(--surface)}
+}
+.a11y-teclado-dica{margin:.1rem .2rem 0;font-size:.9rem;color:var(--ink-3)}
+.a11y-teclado-dica[hidden]{display:none}
+.a11y-teclado-linha{display:flex;gap:.35rem}
+.a11y-tecla{
+  flex:1 1 0;min-width:0;min-height:48px;padding:.3rem 0;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 82%,transparent),
+    color-mix(in srgb,var(--surface-2) 88%,transparent));
+  color:var(--ink-1);font:inherit;font-size:1.05rem;line-height:1.2;
+  cursor:pointer;
+}
+.a11y-tecla:hover{border-color:color-mix(in srgb,var(--obs-destaque) 55%,var(--line))}
+.a11y-tecla:focus-visible{outline:2px solid var(--obs-destaque);outline-offset:2px}
+.a11y-tecla[aria-pressed="true"]{
+  background:#D9B54A;color:#0E1210;border-color:#D9B54A;font-weight:700;
+}
+.a11y-tecla-espaco{flex:4 1 0}
+@media (max-width:560px){
+  .a11y-teclado-linha{gap:.25rem}
+  .a11y-tecla{font-size:.95rem}
+}
+
+/* Barra da navegação por face: fica visível o tempo todo em que o
+   recurso está ligado, com a prévia da câmera (espelhada, como um
+   espelho) e o botão de desligar sempre ao alcance. Criada pelo
+   acessibilidade.js fora do <body>. */
+.a11y-face-barra{
+  position:fixed;left:1rem;bottom:1rem;z-index:150;
+  display:flex;align-items:center;gap:.7rem;
+  max-width:calc(100vw - 2rem);
+  padding:.55rem .7rem;border-radius:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--surface) 92%,transparent),
+    color-mix(in srgb,var(--surface-2) 95%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 24px 48px -16px rgba(0,0,0,.35);
+  color:var(--ink-1);
+  font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:1rem;line-height:1.4;
+}
+.a11y-face-barra[hidden]{display:none}
+@media (prefers-reduced-transparency:reduce){
+  .a11y-face-barra{background:var(--surface)}
+}
+.a11y-face-video{
+  width:6rem;height:4.5rem;flex:0 0 auto;object-fit:cover;
+  border-radius:10px;background:#000;transform:scaleX(-1);
+}
+.a11y-face-status{font-size:.9rem;max-width:11rem}
+.a11y-face-parar{
+  flex:0 0 auto;min-height:44px;padding:.5rem 1.05rem;border-radius:9999px;
+  border:1px solid color-mix(in srgb,var(--obs-botao-2) 70%,transparent);
+  background:linear-gradient(180deg,var(--obs-botao-1),var(--obs-botao-2));
+  color:var(--obs-botao-texto);font:inherit;font-weight:600;cursor:pointer;
+}
+.a11y-face-parar:focus-visible{outline:2px solid var(--obs-destaque);outline-offset:2px}
+
+/* Indicador da face: anel dourado que segue a cabeça, com o progresso
+   do dwell (a fração do segundo parado sobre o alvo) desenhado pelo
+   gradiente cônico, alimentado pela variável --a11y-dwell que o
+   acessibilidade.js atualiza. Não responde a clique. */
+.a11y-face-indicador{
+  position:fixed;left:0;top:0;z-index:160;
+  width:2.75rem;height:2.75rem;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  border:3px solid #D9B54A;
+  background:conic-gradient(rgba(217,181,74,.75)
+    calc(var(--a11y-dwell,0)*1turn),rgba(217,181,74,.12) 0);
+}
+.a11y-face-indicador::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:.45rem;height:.45rem;border-radius:50%;
+  transform:translate(-50%,-50%);background:#D9B54A;
+}
+.a11y-face-indicador[hidden]{display:none}

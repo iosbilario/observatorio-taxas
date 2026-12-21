@@ -364,6 +364,43 @@ def garante_csp_vlibras(html: str, rel: str) -> str:
         + m.group(3) + html[m.end():]
 
 
+# Navegação por face (fase 4 do painel): a detecção roda com MediaPipe
+# em WebAssembly, auto-hospedado em docs/face/, e compilar WebAssembly
+# pede o token 'wasm-unsafe-eval' na script-src. Ele NÃO é o
+# 'unsafe-eval': não libera eval() nem script embutido, só a compilação
+# de módulos WebAssembly, e o csp_hashes.py o preserva (só mexe em
+# hashes e no 'unsafe-inline'). Vale nas páginas com o painel, em
+# português e em inglês (a navegação por face existe nos dois idiomas;
+# quem é só do português é a Libras). Radar, embeds e admin ficam de
+# fora, como o resto do painel. Nada do MediaPipe carrega com a
+# página: o acessibilidade.js só busca os arquivos de docs/face/
+# quando a pessoa confirma a ativação do recurso.
+TOKEN_WASM = "'wasm-unsafe-eval'"
+
+
+def garante_csp_face(html: str, rel: str) -> str:
+    """CSP das páginas com painel libera a compilação de WebAssembly.
+
+    Determinístico e idempotente: o token entra uma vez só, no fim da
+    diretiva script-src (o csp_hashes.py acrescenta os hashes depois
+    dele, na mesma ordem, ao regenerar)."""
+    if rel.startswith(SEM_TEMA_CLARO):
+        return html
+    m = RE_META_CSP.search(html)
+    if not m:
+        raise SystemExit(f"{rel} sem meta de CSP para a navegação por face")
+    diretivas = [d.strip() for d in m.group(2).split(";") if d.strip()]
+    saida = []
+    for d in diretivas:
+        nome, *fontes = d.split()
+        if nome == "script-src" and TOKEN_WASM not in fontes:
+            fontes.append(TOKEN_WASM)
+            d = " ".join([nome] + fontes)
+        saida.append(d)
+    return html[:m.start()] + m.group(1) + "; ".join(saida) \
+        + m.group(3) + html[m.end():]
+
+
 # Rebobinador: a linha do tempo (.fita-outer) é fixa na borda inferior,
 # em largura total, com a altura da variável --fita-h da própria página
 # (92px; 84px até 560px). Os botões flutuantes do painel ficariam por
@@ -371,7 +408,9 @@ def garante_csp_vlibras(html: str, rel: str) -> str:
 # que têm a fita, um bloco de estilo próprio sobe os botões (e o painel
 # aberto) a altura da faixa mais a folga que eles têm nas outras
 # páginas: 1rem para os botões, 5rem para o painel, que também perde a
-# mesma altura do max-height para o topo não sair da tela. A regra usa
+# mesma altura do max-height para o topo não sair da tela. O teclado
+# virtual e a barra da navegação por face (fase 4), também fixos na
+# borda inferior, sobem pela mesma regra. A regra usa
 # a --fita-h da página, então acompanha o valor de celular sozinha, e
 # mora só nessas páginas: no CSS compartilhado ela existiria no site
 # inteiro para valer numa página só. Sem versão em inglês do
@@ -394,6 +433,10 @@ def bloco_fita() -> str:
             "      bottom: calc(var(--fita-h, 92px) + 5rem"
             " + env(safe-area-inset-bottom, 0px));\n"
             "      max-height: calc(100dvh - var(--fita-h, 92px) - 6.5rem);\n"
+            "    }\n"
+            "    html .a11y-teclado, html .a11y-face-barra {\n"
+            "      bottom: calc(var(--fita-h, 92px) + 1rem"
+            " + env(safe-area-inset-bottom, 0px));\n"
             "    }\n"
             "  </style>\n"
             f"  {FITA_FIM}")
@@ -531,6 +574,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
+    html = garante_csp_face(html, rel)
     html = garante_fita(html, rel)
     html = garante_icones(html, prefixo)
     html = versiona_arquivos(html)

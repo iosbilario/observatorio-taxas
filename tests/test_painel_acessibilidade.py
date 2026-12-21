@@ -9,6 +9,10 @@ grande com guia de leitura e foco de teclado reforçado).
 Fase 3: botão de Libras (VLibras sob demanda, só no PT, com as origens
 do serviço liberadas na CSP pelo sync_nav) e falar e preencher
 (reconhecimento de voz do navegador junto aos campos).
+Fase 4: teclado virtual próprio e navegação por face experimental
+(MediaPipe auto-hospedado em docs/face/, token 'wasm-unsafe-eval' na
+CSP das páginas com painel), os dois de sessão, nunca ligados ao
+abrir a página.
 O comportamento do script é travado pela bancada executável
 tests/painel_harness.js, no mesmo espírito da bancada do player.
 
@@ -106,6 +110,14 @@ class EstruturaDoPainel(unittest.TestCase):
             for gancho in ('data-a11y-leitura-linha', 'data-a11y-ler-linha',
                            'data-a11y-ler', 'data-a11y-ler-rotulo',
                            'data-a11y-ler-parar', 'class="a11y-dica"'):
+                self.assertIn(gancho, parcial, (nome, gancho))
+            # Fase 4: grupo de teclado e face, com o selo de
+            # experimental, a explicação que precede a câmera e a
+            # linha de mensagem de estado da face.
+            for gancho in ('data-a11y-teclado', 'data-a11y-face',
+                           'data-a11y-face-explica', 'data-a11y-face-confirmar',
+                           'data-a11y-face-cancelar', 'data-a11y-face-msg',
+                           'class="a11y-exp"', 'Experimental'):
                 self.assertIn(gancho, parcial, (nome, gancho))
             # Opções são botões de alternância, não <input>: página
             # nenhuma ganha campo de formulário por causa do painel
@@ -205,6 +217,96 @@ class EstruturaDoPainel(unittest.TestCase):
             self.assertIn(trecho, html, trecho)
 
 
+class Fase4TecladoEFace(unittest.TestCase):
+    """Fase 4 do painel: teclado virtual próprio e navegação por face
+    experimental, com o MediaPipe auto-hospedado em docs/face/ e a
+    compilação de WebAssembly liberada na CSP só das páginas com
+    painel. Os dois recursos são de sessão e nunca persistem ligados;
+    o comportamento é travado pela bancada (cenários 10 a 14)."""
+
+    def test_css_fase_4(self):
+        css = (DOCS / "acessibilidade.css").read_text(encoding="utf-8")
+        for trecho in (".a11y-exp", ".a11y-teclado", ".a11y-tecla",
+                       ".a11y-tecla-espaco", ".a11y-teclado-dica",
+                       ".a11y-face-barra", ".a11y-face-video",
+                       ".a11y-face-parar", ".a11y-face-indicador",
+                       "--a11y-dwell"):
+            self.assertIn(trecho, css, trecho)
+
+    def test_assets_da_face_auto_hospedados(self):
+        base = DOCS / "face"
+        for nome in ("vision_bundle.mjs", "face_landmarker.task",
+                     "wasm/vision_wasm_internal.js",
+                     "wasm/vision_wasm_internal.wasm",
+                     "wasm/vision_wasm_nosimd_internal.js",
+                     "wasm/vision_wasm_nosimd_internal.wasm"):
+            arquivo = base / nome
+            self.assertTrue(arquivo.is_file(), nome)
+            self.assertGreater(arquivo.stat().st_size, 1000, nome)
+        bundle = (base / "vision_bundle.mjs").read_text(encoding="utf-8")
+        self.assertIn("FaceLandmarker", bundle)
+        # Auto-hospedado de verdade: o pacote não aponta para CDN
+        # nenhuma; quem resolve os arquivos é o endereço do site.
+        self.assertNotIn("cdn.jsdelivr.net", bundle)
+        self.assertNotIn("storage.googleapis.com", bundle)
+        licenca = (base / "LICENSE.txt").read_text(encoding="utf-8")
+        self.assertIn("Apache License", licenca)
+        self.assertIn("mediapipe", licenca.lower())
+        self.assertIn("tasks-vision", licenca.lower())
+
+    def _script_src(self, html):
+        m = re.search(r'Content-Security-Policy" content="([^"]*)"', html)
+        self.assertIsNotNone(m)
+        for diretiva in m.group(1).split(";"):
+            partes = diretiva.split()
+            if partes and partes[0] == "script-src":
+                return partes[1:]
+        self.fail("página sem script-src")
+
+    def test_csp_libera_wasm_so_nas_paginas_com_painel(self):
+        n = 0
+        for rel, html in paginas():
+            n += 1
+            self.assertIn("'wasm-unsafe-eval'", self._script_src(html), rel)
+            # O token não é o 'unsafe-eval': eval() segue proibido.
+            self.assertNotIn("'unsafe-eval'", self._script_src(html), rel)
+        self.assertGreater(n, 500)
+        for p in sorted(DOCS.rglob("*.html")):
+            rel = p.relative_to(DOCS).as_posix()
+            if rel in FORA or rel.startswith("radar/"):
+                html = p.read_text(encoding="utf-8")
+                self.assertNotIn("'wasm-unsafe-eval'",
+                                 self._script_src(html), rel)
+
+    def test_garante_csp_face(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import sync_nav
+        base = ('<html><head><meta http-equiv="Content-Security-Policy" '
+                'content="default-src \'self\'; script-src \'self\' '
+                '\'sha256-abc=\'"></head><body></body></html>')
+        uma = sync_nav.garante_csp_face(base, "index.html")
+        self.assertIn("script-src 'self' 'sha256-abc=' 'wasm-unsafe-eval'",
+                      uma)
+        self.assertEqual(sync_nav.garante_csp_face(uma, "index.html"), uma)
+        self.assertEqual(
+            sync_nav.garante_csp_face(base, "radar/index.html"), base)
+
+    def test_pagina_de_acessibilidade_descreve_a_fase_4(self):
+        html = (DOCS / "acessibilidade" / "index.html").read_text(encoding="utf-8")
+        for trecho in ("teclado virtual", "navegação por face",
+                       "experimental", "nenhuma imagem sai do navegador",
+                       "nunca nascem ligados"):
+            self.assertIn(trecho, html, trecho)
+
+    def test_pagina_de_privacidade_descreve_a_face(self):
+        html = (DOCS / "privacidade" / "index.html").read_text(encoding="utf-8")
+        for trecho in ("Navegação por face, só quando você pede",
+                       "MediaPipe", "Apache 2.0",
+                       "nenhuma imagem é enviada a servidor algum"):
+            self.assertIn(trecho, html, trecho)
+
+
 
 class RebobinadorSemSobreposicao(unittest.TestCase):
     """Rebobinador: a linha do tempo (.fita-outer) é fixa na borda
@@ -229,6 +331,9 @@ class RebobinadorSemSobreposicao(unittest.TestCase):
         self.assertIn("bottom: calc(var(--fita-h, 92px) + 5rem", html)
         self.assertIn("max-height: calc(100dvh - var(--fita-h, 92px)"
                       " - 6.5rem)", html)
+        # Fase 4: o teclado virtual e a barra da face, também fixos na
+        # borda inferior, sobem pela mesma regra.
+        self.assertIn("html .a11y-teclado, html .a11y-face-barra", html)
 
     def test_altura_de_reserva_bate_com_a_fita_da_pagina(self):
         # O 92px de reserva da regra é o --fita-h do :root da página:

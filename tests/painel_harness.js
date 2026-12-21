@@ -138,6 +138,19 @@ function novoDocumento() {
     querySelector(sel) { return this.documentElement.querySelector(sel); },
     querySelectorAll(sel) { return this.documentElement.querySelectorAll(sel); },
     createElement(tag) { return new El(this, tag); },
+    // Fase 4: a navegação por face pergunta quem está sob o indicador.
+    // A bancada registra retângulos e responde como o navegador faria.
+    _alvosPonto: [],
+    registraAlvo(el, r) { this._alvosPonto.push({ el, r }); },
+    elementFromPoint(x, y) {
+      for (let i = this._alvosPonto.length - 1; i >= 0; i--) {
+        const a = this._alvosPonto[i];
+        if (x >= a.r.left && x <= a.r.right && y >= a.r.top && y <= a.r.bottom) {
+          return a.el;
+        }
+      }
+      return null;
+    },
   };
   const html = new El(doc, "html", { lang: "pt-BR", "data-theme": "light" });
   html.appendChild(new El(doc, "head"));
@@ -211,9 +224,20 @@ function montaPagina(doc, cfg) {
   const grupo2 = h("div", {}, [leituraLinha, lerLinha, grupos[4],
     opcoes2.cursor, opcoes2.guia, opcoes2.foco]);
   const opcoes = Object.assign({}, opcoes1, opcoes2);
+  // Fase 4: grupo de teclado e face, antes do restaurar (que segue o
+  // último focável do painel). A explicação da face nasce oculta, com
+  // os botões de confirmar e cancelar dentro dela.
+  const teclado = h("button", { "data-a11y-teclado": "", "aria-pressed": "false" });
+  const face = h("button", { "data-a11y-face": "", "aria-pressed": "false" });
+  const faceConfirmar = h("button", { "data-a11y-face-confirmar": "" });
+  const faceCancelar = h("button", { "data-a11y-face-cancelar": "" });
+  const faceExplica = h("div", { "data-a11y-face-explica": "", hidden: "" },
+    [h("p", {}), faceConfirmar, faceCancelar]);
+  const faceMsg = h("p", { "data-a11y-face-msg": "", hidden: "" });
+  const grupo4 = h("div", {}, [teclado, face, faceExplica, faceMsg]);
   const restaurar = h("button", { "data-a11y-restaurar": "" });
   const painel = h("section", { "data-a11y-painel": "", hidden: "", id: "painel-acessibilidade" },
-    [topo, grupoPerfis, ...grupos.slice(0, 4), ...Object.values(opcoes1), grupo2, restaurar]);
+    [topo, grupoPerfis, ...grupos.slice(0, 4), ...Object.values(opcoes1), grupo2, grupo4, restaurar]);
   const principal = h("main", { id: "conteudo" });
   if (cfg.artigo === "longo") {
     const p = h("p", {});
@@ -224,14 +248,15 @@ function montaPagina(doc, cfg) {
   // botão de Libras do partial em português.
   const campo = h("input", { type: "text", id: "campo-teste" });
   campo.value = "";
-  principal.appendChild(campo);
+  if (!cfg.semCampo) principal.appendChild(campo);
   const libras = h("button", { "data-a11y-libras": "", hidden: "", "aria-pressed": "false" });
   doc.body.appendChild(principal);
   doc.body.appendChild(botao);
   doc.body.appendChild(libras);
   doc.body.appendChild(painel);
   return { botao, painel, fechar, perfis, passos, valores, opcoes, restaurar,
-    leituraLinha, lerLinha, ler, lerRotulo, principal, libras, campo };
+    leituraLinha, lerLinha, ler, lerRotulo, principal, libras, campo,
+    teclado, face, faceExplica, faceConfirmar, faceCancelar, faceMsg };
 }
 
 const codigo = fs.readFileSync(process.argv[2], "utf8");
@@ -245,6 +270,27 @@ function carregaPagina(storage, opcoes) {
   const voz = { falas: [], canceladas: 0 };
   const janela = {};
   let temJanela = false;
+  // Fase 4: relógio e fila de quadros da navegação por face, bombeados
+  // à mão pelos cenários (ambiente.agora anda em passos).
+  const ambiente = { agora: 0, rafFila: [], rafCancelados: [] };
+  if (opcoes.faceAmbiente) {
+    janela.addEventListener = function () {};
+    janela.innerWidth = 1000;
+    janela.innerHeight = 800;
+    if (opcoes.faceAmbiente.detector) {
+      janela.A11yFaceDetector = opcoes.faceAmbiente.detector;
+    }
+    temJanela = true;
+    sandbox.navigator = {
+      mediaDevices: { getUserMedia: opcoes.faceAmbiente.getUserMedia },
+    };
+    sandbox.performance = { now: () => ambiente.agora };
+    sandbox.requestAnimationFrame = (fn) => {
+      ambiente.rafFila.push(fn);
+      return ambiente.rafFila.length;
+    };
+    sandbox.cancelAnimationFrame = (id) => { ambiente.rafCancelados.push(id); };
+  }
   if (opcoes.voz) {
     sandbox.SpeechSynthesisUtterance = function (texto) {
       this.text = texto; this.lang = ""; this.voice = null;
@@ -288,7 +334,7 @@ function carregaPagina(storage, opcoes) {
   if (temJanela) sandbox.window = janela;
   vm.createContext(sandbox);
   vm.runInContext(codigo, sandbox, { filename: "acessibilidade.js" });
-  return { doc, refs, voz, chamadas, reconhecimentos };
+  return { doc, refs, voz, chamadas, reconhecimentos, ambiente };
 }
 
 let falhas = 0;
@@ -604,8 +650,209 @@ function ok(cond, nome) {
     "navegador sem reconhecimento de voz não ganha microfone");
 }
 
-if (falhas) {
-  console.error(falhas + " cenário(s) falharam");
-  process.exit(1);
+// ---------- Cenário 10 (fase 4): teclado virtual digita no campo ----------
+{
+  const { doc, refs } = carregaPagina(novoStorage());
+  doc.dispara("DOMContentLoaded");
+  const teclado = doc.querySelector("[data-a11y-teclado-el]");
+  ok(!!teclado, "teclado virtual é criado fora do body");
+  ok(teclado.hidden === true, "teclado nasce fechado");
+  refs.botao.click();
+  refs.teclado.click();
+  ok(teclado.hidden === false, "botão do painel abre o teclado");
+  ok(refs.painel.hidden === true, "ao abrir o teclado, o painel fecha");
+  ok(refs.teclado.getAttribute("aria-pressed") === "true",
+    "teclado aberto marca o botão do painel");
+  ok(doc.activeElement === refs.campo,
+    "sem campo focado, o primeiro campo da página ganha o foco");
+  const teclas = teclado.querySelectorAll("button");
+  const tecla = (rotulo) => teclas.find((t) => t.textContent === rotulo);
+  const especial = (nome) =>
+    teclas.find((t) => t.getAttribute("data-especial") === nome);
+  let entradas = 0;
+  refs.campo.addEventListener("input", () => { entradas++; });
+  tecla("1").click();
+  tecla("a").click();
+  ok(refs.campo.value === "1a", "teclas digitam no campo focado");
+  ok(entradas >= 2, "cada tecla dispara o evento de input");
+  const shift = especial("shift");
+  shift.click();
+  ok(shift.getAttribute("aria-pressed") === "true", "shift marca maiúsculas");
+  tecla("b").click();
+  ok(refs.campo.value === "1aB", "com shift, a letra entra maiúscula");
+  shift.click();
+  especial("apagar").click();
+  ok(refs.campo.value === "1a", "apagar tira o último caractere");
+  let enter = 0;
+  refs.campo.addEventListener("keydown", () => { enter++; });
+  especial("enter").click();
+  ok(enter === 1, "enter do teclado dispara o keydown no campo");
+  especial("fechar").click();
+  ok(teclado.hidden === true, "a tecla de fechar fecha o teclado");
+  ok(refs.teclado.getAttribute("aria-pressed") === "false",
+    "teclado fechado solta o botão do painel");
 }
-console.log("bancada do painel: todos os cenários passaram");
+
+// ---------- Cenário 10b (fase 4): teclado sem campo na página ----------
+{
+  const { doc, refs } = carregaPagina(novoStorage(), { semCampo: true });
+  doc.dispara("DOMContentLoaded");
+  refs.botao.click();
+  refs.teclado.click();
+  const teclado = doc.querySelector("[data-a11y-teclado-el]");
+  ok(teclado.hidden === false, "sem campo, o teclado abre mesmo assim");
+  const dica = doc.querySelector(".a11y-teclado-dica");
+  ok(dica && dica.hidden === false,
+    "sem campo na página, o teclado mostra a dica de tocar num campo");
+}
+
+// ---------- Cenário 11 (fase 4): face sem acesso à câmera ----------
+{
+  const { doc, refs } = carregaPagina(novoStorage(), { janelaVazia: true });
+  doc.dispara("DOMContentLoaded");
+  refs.botao.click();
+  refs.face.click();
+  ok(refs.faceExplica.hidden === false,
+    "o clique na face mostra a explicação antes de qualquer câmera");
+  refs.faceConfirmar.click();
+  ok(refs.faceMsg.hidden === false && refs.faceMsg.textContent.length > 0,
+    "sem getUserMedia, a mensagem explica e o recurso fica desligado");
+  ok(refs.face.getAttribute("aria-pressed") === "false",
+    "sem câmera, o botão da face segue solto");
+  const barra = doc.querySelector("[data-a11y-face-barra]");
+  ok(barra && barra.hidden === true, "sem câmera, a barra da face não aparece");
+}
+
+// ---------- Cenas assíncronas da fase 4 ----------
+const flush = () => new Promise((r) => setTimeout(r, 0));
+function bombeia(ambiente, vezes, passo) {
+  for (let i = 0; i < vezes; i++) {
+    ambiente.agora += passo;
+    const fila = ambiente.rafFila.splice(0);
+    for (const fn of fila) fn(ambiente.agora);
+  }
+}
+function novaCamera() {
+  const trilha = { paradas: 0, stop() { this.paradas++; } };
+  const stream = { getTracks: () => [trilha] };
+  return { trilha, stream };
+}
+
+async function cenarioFaceNegada() {
+  const { doc, refs } = carregaPagina(novoStorage(), {
+    faceAmbiente: { getUserMedia: () => Promise.reject(new Error("negado")) },
+  });
+  doc.dispara("DOMContentLoaded");
+  refs.faceConfirmar.click();
+  await flush();
+  await flush();
+  ok(refs.faceMsg.hidden === false
+    && refs.faceMsg.textContent.includes("câmera"),
+    "permissão negada mostra a mensagem de câmera");
+  ok(refs.face.getAttribute("aria-pressed") === "false",
+    "permissão negada, o botão da face segue solto");
+  const barra = doc.querySelector("[data-a11y-face-barra]");
+  ok(barra && barra.hidden === true, "permissão negada, a barra não aparece");
+}
+
+async function cenarioFaceComDubles() {
+  const { trilha, stream } = novaCamera();
+  const detector = { detectar: () => ({ x: 0.5, y: 0.5, piscada: false }) };
+  const { doc, refs, ambiente } = carregaPagina(novoStorage(), {
+    faceAmbiente: { detector, getUserMedia: () => Promise.resolve(stream) },
+  });
+  doc.dispara("DOMContentLoaded");
+  const alvo = new El(doc, "button", {});
+  let cliques = 0;
+  alvo.addEventListener("click", () => { cliques++; });
+  doc.body.appendChild(alvo);
+  doc.registraAlvo(alvo, { left: 460, top: 360, right: 540, bottom: 440 });
+  refs.faceConfirmar.click();
+  await flush();
+  await flush();
+  const barra = doc.querySelector("[data-a11y-face-barra]");
+  ok(barra && barra.hidden === false,
+    "com câmera e detector, a barra da face aparece");
+  ok(refs.face.getAttribute("aria-pressed") === "true",
+    "face ligada marca o botão do painel");
+  const indicador = doc.querySelector(".a11y-face-indicador");
+  bombeia(ambiente, 5, 100);
+  ok(indicador.hidden === false, "o indicador aparece com o rosto detectado");
+  ok(indicador.style.left === "500px" && indicador.style.top === "400px",
+    "o indicador vai para o centro da tela (1000x800 da bancada)");
+  bombeia(ambiente, 8, 100);
+  ok(cliques === 1, "dwell de 1,2s sobre o alvo clica nele uma vez");
+  bombeia(ambiente, 5, 100);
+  ok(cliques === 1, "depois do clique, o dwell não repete em seguida");
+  doc.querySelector("[data-a11y-face-parar]").click();
+  ok(trilha.paradas === 1, "desligar libera a câmera (stop na trilha)");
+  ok(barra.hidden === true && indicador.hidden === true,
+    "desligar esconde a barra e o indicador");
+  ok(refs.face.getAttribute("aria-pressed") === "false",
+    "desligada, o botão da face solta");
+  bombeia(ambiente, 3, 100);
+  ok(cliques === 1, "com a face desligada, o laço para de rodar");
+}
+
+async function cenarioFechaPainelDesligaFace() {
+  const { trilha, stream } = novaCamera();
+  const detector = { detectar: () => null };
+  const { doc, refs } = carregaPagina(novoStorage(), {
+    faceAmbiente: { detector, getUserMedia: () => Promise.resolve(stream) },
+  });
+  doc.dispara("DOMContentLoaded");
+  refs.faceConfirmar.click();
+  await flush();
+  await flush();
+  ok(refs.face.getAttribute("aria-pressed") === "true",
+    "face ligada para o teste de fechar o painel");
+  refs.botao.click();
+  ok(refs.painel.hidden === false, "o painel abre com a face ligada");
+  refs.fechar.click();
+  ok(refs.painel.hidden === true, "o botão de fechar fecha o painel");
+  ok(trilha.paradas === 1,
+    "fechar o painel desliga a face e libera a câmera");
+  ok(refs.face.getAttribute("aria-pressed") === "false",
+    "fechar o painel solta o botão da face");
+}
+
+async function cenarioRestaurarDesligaFase4() {
+  const { trilha, stream } = novaCamera();
+  const detector = { detectar: () => null };
+  const { doc, refs } = carregaPagina(novoStorage(), {
+    faceAmbiente: { detector, getUserMedia: () => Promise.resolve(stream) },
+  });
+  doc.dispara("DOMContentLoaded");
+  refs.botao.click();
+  refs.teclado.click();
+  const teclado = doc.querySelector("[data-a11y-teclado-el]");
+  ok(teclado.hidden === false, "teclado aberto para o teste do restaurar");
+  refs.faceConfirmar.click();
+  await flush();
+  await flush();
+  ok(refs.face.getAttribute("aria-pressed") === "true",
+    "face ligada para o teste do restaurar");
+  refs.restaurar.click();
+  ok(trilha.paradas === 1, "restaurar desliga a face e libera a câmera");
+  ok(teclado.hidden === true, "restaurar fecha o teclado virtual");
+  ok(refs.teclado.getAttribute("aria-pressed") === "false",
+    "restaurar solta o botão do teclado");
+}
+
+Promise.resolve()
+  .then(() => cenarioFaceNegada())
+  .then(() => cenarioFaceComDubles())
+  .then(() => cenarioFechaPainelDesligaFace())
+  .then(() => cenarioRestaurarDesligaFase4())
+  .catch((e) => {
+    falhas++;
+    console.error("FALHOU - exceção nas cenas da fase 4: "
+      + (e && e.stack ? e.stack : e));
+  })
+  .then(() => {
+    if (falhas) {
+      console.error(falhas + " cenário(s) falharam");
+      process.exit(1);
+    }
+    console.log("bancada do painel: todos os cenários passaram");
+  });
