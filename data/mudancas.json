@@ -1,6 +1,29 @@
 {
   "coletas": [
     {
+      "base": "5d9982fcdd3e3303dee80df59b0cf7061ca8ba76",
+      "commit": null,
+      "gerado_em": "2026-12-21T19:17:58-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "21/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.71",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "0.76",
+          "nome": "Selic - acumulada no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "976fb83a87f45ff771bd6a76affb31edaa0d3c9b",
       "commit": "aa7b1361e14f69bc6e973aebf8706f7b98280e1b",
       "gerado_em": "2026-12-21T13:18:00-03:00",
@@ -753,27 +776,6 @@
           "data": "14/12/2026",
           "nome": "Câmbio USD/BRL - venda",
           "valor": "5.7686"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "b94730253836197fca871e6bd7092457a70f30ae",
-      "commit": "d202fbdc45143f426a07b38b81f56f267affb9b9",
-      "gerado_em": "2026-12-14T13:17:44-03:00",
-      "novas": [
-        {
-          "codigo": 10813,
-          "data": "14/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.7680"
-        },
-        {
-          "codigo": 21619,
-          "data": "14/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.1961000"
         }
       ],
       "revisoes": [],
