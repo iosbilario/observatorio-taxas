@@ -28,6 +28,14 @@ distribuídas sob a SIL Open Font License, Version 1.1 (SIL OFL 1.1).
                          Copyright 2010-2020 Adobe
                          (https://github.com/adobe-fonts/source-sans)
 
+  opendyslexic-400.woff2 OpenDyslexic
+  opendyslexic-700.woff2 Copyright 2019 The OpenDyslexic Project Authors
+                         (https://github.com/antijingoist/opendyslexic)
+                         Fonte do ajuste "fonte para dislexia" do painel
+                         de acessibilidade (docs/acessibilidade.css);
+                         arquivos subsetados com scripts/subset_fontes.py
+                         a partir dos woff2 latinos do Fontsource.
+
 IBM Plex Serif, Manrope e Source Sans 3 vêm do pacote @refy-design/web
 1.11.0 (Apache 2.0), que as redistribui com a mesma licença OFL 1.1.
 
