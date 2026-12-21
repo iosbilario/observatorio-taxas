@@ -5,7 +5,9 @@
 // para dislexia, contraste, filtros de cor, zoom do conteúdo, modo de
 // leitura, cursor grande, guia de leitura e foco reforçado viram atributos
 // no <html> e o acessibilidade.css faz o resto. A fiação do painel (botão
-// flutuante e diálogo), do leitor da página (speechSynthesis) e da guia
+// flutuante e diálogo), do leitor da página (speechSynthesis), da guia,
+// do botão de Libras (VLibras, carregado só sob demanda, fase 3) e do
+// falar e preencher (reconhecimento de voz do navegador, fase 3)
 // roda no DOMContentLoaded. Sem JavaScript, botão e painel nem aparecem
 // (nascem `hidden` nos partials/nav.html e nav-en.html) e o site segue
 // acessível como sempre foi: o painel é uma ajuda a mais, não a base.
@@ -306,6 +308,223 @@
       });
       if (typeof window !== "undefined" && window.addEventListener) {
         window.addEventListener("pagehide", paraLeitura);
+      }
+    }
+
+    // ----- Fase 3: Libras (VLibras) e falar e preencher -----
+
+    // Botão de Libras: só existe nas páginas em português (partial
+    // nav.html); na versão em inglês ele nem entra no HTML. Nada do
+    // VLibras carrega com a página: o script oficial só é buscado no
+    // primeiro toque no botão, e a CSP das páginas em português libera
+    // só as origens do serviço (garante_csp_vlibras do sync_nav). O
+    // botão flutuante do próprio VLibras fica oculto pelo CSS: quem
+    // chama o tradutor aqui é este botão, e a janela dele abre e
+    // fecha pelo atributo data-active da raiz do aplicativo.
+    var librasBotao = document.querySelector("[data-a11y-libras]");
+    var librasScript = null;
+    var librasAberto = false;
+    function marcaLibras() {
+      if (!librasBotao) return;
+      librasBotao.setAttribute("aria-pressed", String(librasAberto));
+      if (librasAberto) librasBotao.removeAttribute("data-a11y-carregando");
+    }
+    function raizVlibras() {
+      return document.querySelector('[id="vlibras-app-root"]');
+    }
+    function abreVlibras(tentativa) {
+      var widget = (typeof window !== "undefined") ? window.VLibrasWidget : null;
+      if (widget && typeof widget.open === "function") {
+        widget.open();
+        librasAberto = true;
+        marcaLibras();
+        return;
+      }
+      var raizApp = raizVlibras();
+      if (raizApp) {
+        raizApp.setAttribute("data-active", "true");
+        librasAberto = true;
+        marcaLibras();
+        return;
+      }
+      if (tentativa < 20 && typeof setTimeout !== "undefined") {
+        setTimeout(function () { abreVlibras(tentativa + 1); }, 150);
+      } else {
+        librasAberto = false;
+        marcaLibras();
+      }
+    }
+    if (librasBotao) {
+      raiz.insertBefore(librasBotao, document.body);
+      librasBotao.hidden = false;
+      // Se a pessoa fechar o tradutor na janela dele, o botão do site
+      // acompanha o estado de verdade (data-active da raiz muda lá).
+      if (typeof MutationObserver !== "undefined") {
+        new MutationObserver(function () {
+          var raizApp = raizVlibras();
+          if (!raizApp) return;
+          var ativo = raizApp.getAttribute("data-active") === "true";
+          if (ativo !== librasAberto) {
+            librasAberto = ativo;
+            marcaLibras();
+          }
+        }).observe(document.body, {
+          attributes: true, attributeFilter: ["data-active"], subtree: true
+        });
+      }
+      librasBotao.addEventListener("click", function () {
+        if (typeof window === "undefined") return;
+        if (librasScript) {
+          var raizApp = raizVlibras();
+          if (raizApp && raizApp.getAttribute("data-active") === "true") {
+            raizApp.setAttribute("data-active", "false");
+            librasAberto = false;
+            marcaLibras();
+          } else {
+            abreVlibras(0);
+          }
+          return;
+        }
+        librasBotao.setAttribute("data-a11y-carregando", "true");
+        librasScript = document.createElement("script");
+        librasScript.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+        librasScript.async = true;
+        librasScript.addEventListener("load", function () {
+          try {
+            if (window.VLibras && typeof window.VLibras.Widget === "function") {
+              new window.VLibras.Widget("https://vlibras.gov.br/app");
+            }
+          } catch (e) { /* o abreVlibras abaixo tenta pelo outro caminho */ }
+          abreVlibras(0);
+        });
+        librasScript.addEventListener("error", function () {
+          librasScript = null;
+          librasAberto = false;
+          marcaLibras();
+        });
+        document.body.appendChild(librasScript);
+      });
+    }
+
+    // Falar e preencher: com reconhecimento de voz no navegador, um
+    // botão de microfone aparece junto ao campo de texto ou de busca
+    // focado; tocar e falar preenche o campo, com eventos de input e
+    // change para as calculadoras reagirem. O site não grava nem
+    // recebe áudio: quem reconhece a fala é o serviço do próprio
+    // navegador (no Chrome, um serviço do Google). Sem o recurso no
+    // navegador, o botão nem é criado.
+    var Reconhecimento = null;
+    if (typeof window !== "undefined") {
+      Reconhecimento = window.SpeechRecognition
+        || window.webkitSpeechRecognition || null;
+    }
+    if (Reconhecimento) {
+      var microfone = document.createElement("button");
+      microfone.setAttribute("type", "button");
+      microfone.setAttribute("class", "a11y-microfone");
+      microfone.setAttribute("data-a11y-microfone", "");
+      microfone.setAttribute("aria-label",
+        "Falar e preencher: ditar texto para o campo");
+      microfone.setAttribute("aria-pressed", "false");
+      microfone.hidden = true;
+      microfone.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"'
+        + ' fill="none" stroke="currentColor" stroke-width="1.8"'
+        + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+        + ' focusable="false"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/>'
+        + '<path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+      raiz.insertBefore(microfone, document.body);
+      var campoDitado = null;
+      var reconhecimento = null;
+      var ditando = false;
+      function campoDeTexto(el) {
+        if (!el || el.disabled || el.readOnly) return false;
+        if (el.tagName === "TEXTAREA") return true;
+        if (el.tagName !== "INPUT") return false;
+        var tipo = (el.getAttribute("type") || "text").toLowerCase();
+        return ["text", "search", "email", "tel", "url", "number"]
+          .indexOf(tipo) >= 0;
+      }
+      function posicionaMicrofone() {
+        if (!campoDitado
+          || typeof campoDitado.getBoundingClientRect !== "function") return;
+        var r = campoDitado.getBoundingClientRect();
+        microfone.style.left = Math.max(4, r.right - 52) + "px";
+        microfone.style.top = Math.max(4, r.top + (r.height - 44) / 2) + "px";
+      }
+      function marcaDitado() {
+        microfone.setAttribute("aria-pressed", String(ditando));
+        if (ditando) microfone.setAttribute("data-ouvindo", "true");
+        else microfone.removeAttribute("data-ouvindo");
+      }
+      function paraDitado() {
+        if (reconhecimento) {
+          try { reconhecimento.stop(); } catch (e) { /* já parado */ }
+        }
+        ditando = false;
+        marcaDitado();
+      }
+      document.addEventListener("focusin", function (ev) {
+        if (ev.target === microfone) return;
+        if (campoDeTexto(ev.target)) {
+          campoDitado = ev.target;
+          microfone.hidden = false;
+          posicionaMicrofone();
+        } else if (!ditando) {
+          microfone.hidden = true;
+          campoDitado = null;
+        }
+      });
+      document.addEventListener("focusout", function (ev) {
+        if (ditando || ev.relatedTarget === microfone) return;
+        microfone.hidden = true;
+        campoDitado = null;
+      });
+      // O toque no microfone não tira o foco do campo: o ditado entra
+      // no campo que a pessoa estava preenchendo.
+      microfone.addEventListener("mousedown", function (ev) {
+        ev.preventDefault();
+      });
+      microfone.addEventListener("click", function () {
+        if (!campoDitado) return;
+        if (ditando) { paraDitado(); return; }
+        var rec;
+        try { rec = new Reconhecimento(); } catch (e) { return; }
+        reconhecimento = rec;
+        rec.lang = "pt-BR";
+        rec.interimResults = false;
+        rec.continuous = false;
+        rec.onresult = function (ev) {
+          var texto = "";
+          var inicio = ev.resultIndex || 0;
+          for (var i2 = inicio; i2 < ev.results.length; i2++) {
+            texto += ev.results[i2][0].transcript;
+          }
+          texto = texto.replace(/^\s+|\s+$/g, "");
+          if (!texto || !campoDitado) return;
+          var atual = campoDitado.value || "";
+          campoDitado.value = atual
+            ? atual.replace(/\s+$/, "") + " " + texto : texto;
+          var evInput = null, evMuda = null;
+          try { evInput = new Event("input", { bubbles: true }); }
+          catch (e) { evInput = null; }
+          if (evInput && campoDitado.dispatchEvent) {
+            campoDitado.dispatchEvent(evInput);
+          }
+          try { evMuda = new Event("change", { bubbles: true }); }
+          catch (e) { evMuda = null; }
+          if (evMuda && campoDitado.dispatchEvent) {
+            campoDitado.dispatchEvent(evMuda);
+          }
+        };
+        rec.onend = function () { ditando = false; marcaDitado(); };
+        rec.onerror = function () { ditando = false; marcaDitado(); };
+        ditando = true;
+        marcaDitado();
+        try { rec.start(); } catch (e) { ditando = false; marcaDitado(); }
+      });
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("resize", posicionaMicrofone);
+        window.addEventListener("scroll", posicionaMicrofone, true);
       }
     }
 

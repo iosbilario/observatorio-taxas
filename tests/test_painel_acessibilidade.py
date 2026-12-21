@@ -6,6 +6,9 @@ cores e perfis) replicados pelo sync_nav, como o tema claro/escuro.
 Fase 2: grupo de leitura e navegação no mesmo painel (modo de leitura,
 leitor da página com a voz do navegador, zoom do conteúdo, cursor
 grande com guia de leitura e foco de teclado reforçado).
+Fase 3: botão de Libras (VLibras sob demanda, só no PT, com as origens
+do serviço liberadas na CSP pelo sync_nav) e falar e preencher
+(reconhecimento de voz do navegador junto aos campos).
 O comportamento do script é travado pela bancada executável
 tests/painel_harness.js, no mesmo espírito da bancada do player.
 
@@ -53,8 +56,12 @@ class PainelNasPaginas(unittest.TestCase):
             self.assertIn('aria-controls="painel-acessibilidade"', html, rel)
             if rel.startswith("en/"):
                 self.assertIn('aria-label="Accessibility: open the settings panel"', html, rel)
+                # Fase 3: Libras é recurso do português; o EN nem tem o botão.
+                self.assertNotIn("data-a11y-libras", html, rel)
             else:
                 self.assertIn('aria-label="Acessibilidade: abrir o painel de ajustes"', html, rel)
+                self.assertIn("data-a11y-libras hidden", html, rel)
+                self.assertIn('aria-label="Libras: abrir o tradutor VLibras"', html, rel)
         self.assertGreater(n, 500)
 
     def test_versao_dos_arquivos_bate_com_o_conteudo(self):
@@ -106,6 +113,23 @@ class EstruturaDoPainel(unittest.TestCase):
             bloco = parcial.split("data-a11y-painel", 1)[1]
             self.assertNotIn("<input", bloco, nome)
             self.assertNotIn("<form", bloco, nome)
+
+    def test_botao_de_libras_so_no_partial_pt(self):
+        pt = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
+        en = (ROOT / "partials" / "nav-en.html").read_text(encoding="utf-8")
+        self.assertIn("data-a11y-libras", pt)
+        self.assertIn('aria-label="Libras: abrir o tradutor VLibras"', pt)
+        self.assertNotIn("data-a11y-libras", en)
+        fonte = (ROOT / "scripts" / "sync_nav.py").read_text(encoding="utf-8")
+        self.assertIn("garante_csp_vlibras", fonte)
+        self.assertIn("ORIGENS_VLIBRAS", fonte)
+
+    def test_css_fase_3(self):
+        css = (DOCS / "acessibilidade.css").read_text(encoding="utf-8")
+        for trecho in (".a11y-libras-botao", ".a11y-microfone",
+                       "#vlibras-access-wrapper", 'data-ouvindo="true"',
+                       '.a11y-libras-botao[aria-pressed="true"]'):
+            self.assertIn(trecho, css, trecho)
 
     def test_sync_nav_versiona_e_insere_os_arquivos(self):
         import sys
@@ -167,6 +191,17 @@ class EstruturaDoPainel(unittest.TestCase):
                        "voz do próprio navegador", "narração gravada",
                        "zoom só do conteúdo", "guia de leitura",
                        "foco de teclado reforçado"):
+            self.assertIn(trecho, html, trecho)
+        # Fase 3 descrita: VLibras sob demanda e falar e preencher.
+        for trecho in ("VLibras", "só é buscado no seu toque no botão",
+                       "falar e preencher", "serviço do Google"):
+            self.assertIn(trecho, html, trecho)
+
+    def test_pagina_de_privacidade_descreve_o_vlibras(self):
+        html = (DOCS / "privacidade" / "index.html").read_text(encoding="utf-8")
+        for trecho in ("VLibras, só quando você pede", "cdn.jsdelivr.net",
+                       "traducao2.vlibras.gov.br", "PostHog",
+                       "reconhecimento de voz do seu navegador"):
             self.assertIn(trecho, html, trecho)
 
     @unittest.skipUnless(shutil.which("node"),

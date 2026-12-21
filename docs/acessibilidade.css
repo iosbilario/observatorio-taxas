@@ -1,5 +1,5 @@
 /* =========================================================================
-   acessibilidade.css — Painel de acessibilidade do site (fases 1 e 2).
+   acessibilidade.css — Painel de acessibilidade do site (fases 1, 2 e 3).
 
    Carregado por todas as páginas com tema (sync_nav.py insere o <link>
    logo depois do tema.css), junto com acessibilidade.js. O script lê os
@@ -24,9 +24,11 @@
 @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/opendyslexic-400.woff2) format('woff2')}
 @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/opendyslexic-700.woff2) format('woff2')}
 
-/* ---------- Botão flutuante ---------- */
-.a11y-botao{
-  position:fixed;right:1rem;bottom:1rem;z-index:120;
+/* ---------- Botões flutuantes ---------- */
+/* O do painel, no canto; o de Libras (fase 3), à esquerda dele, na
+   mesma identidade. O de Libras só existe nas páginas em português. */
+.a11y-botao,.a11y-libras-botao{
+  position:fixed;bottom:1rem;z-index:120;
   width:3.25rem;height:3.25rem;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   color:#D9B54A;
@@ -36,9 +38,22 @@
     inset 0 1px 0 rgba(255,255,255,.14);
   cursor:pointer;
 }
-.a11y-botao[hidden]{display:none}
-.a11y-botao:hover{border-color:#D9B54A}
-.a11y-botao:focus-visible{outline:2px solid var(--obs-destaque);outline-offset:2px}
+.a11y-botao{right:1rem}
+.a11y-libras-botao{right:calc(1rem + 3.25rem + .6rem)}
+.a11y-botao[hidden],.a11y-libras-botao[hidden]{display:none}
+.a11y-botao:hover,.a11y-libras-botao:hover{border-color:#D9B54A}
+.a11y-botao:focus-visible,.a11y-libras-botao:focus-visible{
+  outline:2px solid var(--obs-destaque);outline-offset:2px}
+.a11y-libras-botao[aria-pressed="true"]{
+  background:linear-gradient(180deg,#3A3120,#241D0E);
+  border-color:#D9B54A;
+}
+.a11y-libras-botao[data-a11y-carregando="true"]{
+  animation:a11y-pulso 1s ease-in-out infinite}
+@keyframes a11y-pulso{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+  .a11y-libras-botao[data-a11y-carregando="true"]{animation:none}
+}
 
 /* ---------- Painel ---------- */
 .a11y-painel{
@@ -272,3 +287,31 @@ html[data-a11y-leitura]:has(main > article) main > article .continuar-lista,
 html[data-a11y-leitura]:has(main > article) main > article .card.grafico{display:none}
 html[data-a11y-leitura]:has(main > article) main > article figure.embed iframe{
   display:none}
+
+/* ---------- Fase 3: Libras (VLibras) e falar e preencher ---------- */
+/* O botão flutuante do próprio VLibras fica oculto: quem chama o
+   tradutor aqui é o botão do site, ao lado do painel. A janela do
+   tradutor (a raiz do aplicativo) não é afetada por esta regra. */
+#vlibras-access-wrapper{display:none !important}
+
+/* Botão de microfone do falar e preencher: criado pelo
+   acessibilidade.js fora do <body> (pelo mesmo motivo do painel) e
+   posicionado junto ao campo focado, com as coordenadas em linha.
+   Ouvindo, inverte para o dourado cheio da marca. */
+.a11y-microfone{
+  position:fixed;z-index:120;
+  width:2.75rem;height:2.75rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#D9B54A;
+  background:linear-gradient(180deg,#1B221E,#0E1210);
+  border:1px solid color-mix(in srgb,#D9B54A 55%,transparent);
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  cursor:pointer;
+}
+.a11y-microfone[hidden]{display:none}
+.a11y-microfone:hover{border-color:#D9B54A}
+.a11y-microfone:focus-visible{outline:2px solid var(--obs-destaque);outline-offset:2px}
+.a11y-microfone[data-ouvindo="true"]{
+  background:#D9B54A;color:#0E1210;border-color:#D9B54A;
+}

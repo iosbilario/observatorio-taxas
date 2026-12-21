@@ -36,6 +36,13 @@
   acessibilidade.js, que também os move para fora do <body> (os filtros de
   cor do painel são aplicados ao body e quebrariam a posição fixa de
   descendentes). Sem JavaScript, nada aparece e o site segue como está.
+
+  Ao lado do botão do painel fica o botão de Libras (fase 3), que só
+  existe neste partial: a versão em inglês não ganha o botão, porque
+  Libras é recurso do português. Ele também nasce `hidden` e nada do
+  VLibras carrega com a página: o acessibilidade.js só busca o script
+  oficial no primeiro toque no botão (a CSP das páginas em português
+  libera as origens do serviço, via garante_csp_vlibras do sync_nav).
 -->
 <header class="nav-site" data-meta-url="{{P}}data/meta.json">
   <div class="nav-caixa">
@@ -57,6 +64,7 @@
   </div>
 </header>
 <button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
+<button class="a11y-libras-botao" type="button" data-a11y-libras hidden aria-pressed="false" aria-label="Libras: abrir o tradutor VLibras"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.9 12.8v1.8a5.3 5.3 0 0 0 10.6 0v-1.8"/><path d="M8.6 11.8V5.4"/><path d="M11.2 11.8V4.2"/><path d="M13.8 11.8V5.4"/><path d="M16.3 11.8V7.2"/><path d="M7.1 15.4L5.0 12.2"/></svg></button>
 <section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
   <div class="a11y-topo">
     <h2 class="a11y-titulo" id="a11y-titulo">Acessibilidade</h2>

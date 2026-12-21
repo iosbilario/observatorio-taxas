@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://observatoriotaxas.goatcounter.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Acessibilidade | Observatório de Taxas</title>
 <meta name="description" content="Como o Observatório de Taxas trata acessibilidade, qual padrão busca, quais limitações ainda conhece e como relatar uma barreira."/>
@@ -49,8 +49,8 @@ footer a{color:var(--papel-70)}
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../acessibilidade.css?v=391fbabed4" />
-  <script src="../acessibilidade.js?v=1dffc842be"></script>
+  <link rel="stylesheet" href="../acessibilidade.css?v=76efd8e868" />
+  <script src="../acessibilidade.js?v=6c95f9c3d5"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <!-- icones:start -->
@@ -85,6 +85,7 @@ footer a{color:var(--papel-70)}
   </div>
 </header>
 <button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
+<button class="a11y-libras-botao" type="button" data-a11y-libras hidden aria-pressed="false" aria-label="Libras: abrir o tradutor VLibras"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.9 12.8v1.8a5.3 5.3 0 0 0 10.6 0v-1.8"/><path d="M8.6 11.8V5.4"/><path d="M11.2 11.8V4.2"/><path d="M13.8 11.8V5.4"/><path d="M16.3 11.8V7.2"/><path d="M7.1 15.4L5.0 12.2"/></svg></button>
 <section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
   <div class="a11y-topo">
     <h2 class="a11y-titulo" id="a11y-titulo">Acessibilidade</h2>
@@ -187,6 +188,8 @@ footer a{color:var(--papel-70)}
 <h2 id="painel-t">Ajustes na hora, no botão de acessibilidade</h2>
 <p>Toda página traz um botão redondo com o símbolo de acessibilidade no canto inferior direito. Ele abre um painel de ajustes da própria página: tamanho da fonte, espaçamento entre letras, palavras e linhas, fonte pensada para quem tem dislexia, contraste alto, escala de cinza, saturação reduzida e inversão de cores, além de perfis prontos para baixa visão, daltonismo, TDAH e leitura confortável. O que você escolher fica salvo só no seu aparelho, vale para o site inteiro e pode ser desfeito no botão de restaurar do próprio painel. O painel é uma ajuda a mais, não um requisito: sem ele, o site continua o mesmo que esta página descreve.</p>
 <p>O mesmo painel cuida da leitura e da navegação. Nas páginas de conteúdo, como notícias e indicadores, o modo de leitura esconde o menu, o rodapé e os enfeites e deixa só o texto do artigo, numa coluna centrada; nas páginas de ferramenta, onde não há artigo, ele nem aparece. O botão “Ouvir esta página” lê o conteúdo principal em voz alta com a voz do próprio navegador, quando o navegador oferece esse recurso. É uma leitura automática, diferente da narração gravada das notícias, que continua no player “Ouvir esta notícia” no topo de cada matéria. Completam o painel o zoom só do conteúdo, em passos de 10%, o cursor do mouse maior com uma guia de leitura que acompanha a linha atual e o foco de teclado reforçado, com contorno mais grosso em tudo que pode receber foco. Tudo isso também fica salvo só no seu aparelho e sai no mesmo botão de restaurar.</p>
+<p>Ao lado do botão do painel fica o botão de Libras, com o desenho de uma mão. Ele abre o <strong>VLibras</strong>, o tradutor de Libras oficial e gratuito do governo federal: você toca num trecho da página e o avatar traduz o texto para a Língua Brasileira de Sinais. Nada do VLibras carrega quando a página abre; o código dele só é buscado no seu toque no botão, e é aí que o navegador se conecta aos servidores do serviço. Por isso o botão de Libras só aparece nas páginas em português.</p>
+<p>Os campos de texto e de busca ganharam o recurso de falar e preencher: com o campo focado, um botão de microfone aparece junto dele, quando o navegador tem reconhecimento de voz; você toca, fala e o texto entra no campo. O site não grava nem recebe o seu áudio. A limitação é do navegador: no Chrome, quem transforma a sua fala em texto é um serviço do Google, e em navegadores sem reconhecimento de voz o botão nem aparece.</p>
 </section>
 <section class="card" aria-labelledby="auditoria-t">
 <h2 id="auditoria-t">Como auditamos</h2>

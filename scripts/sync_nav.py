@@ -311,6 +311,59 @@ def garante_acessibilidade(html: str, rel: str, prefixo: str) -> str:
     return html[:fim] + sep + tags + html[fim:]
 
 
+# VLibras (fase 3 do painel de acessibilidade): o tradutor de Libras só
+# carrega sob demanda, no toque do botão de Libras, e só nas páginas em
+# português com o painel (a versão em inglês nem tem o botão, e o Radar
+# fica de fora com o resto do painel). A CSP dessas páginas libera só
+# as origens do serviço: o código vem de vlibras.gov.br servido pela
+# rede jsDelivr, a tradução e o dicionário moram nos subdomínios do
+# VLibras, o player do avatar é um iframe dessas mesmas origens e o
+# widget traz um serviço de métricas próprio (PostHog). Fora dessas
+# páginas, a CSP fica exatamente como os geradores a escreveram.
+ORIGENS_VLIBRAS = {
+    "script-src": ("https://vlibras.gov.br", "https://cdn.jsdelivr.net"),
+    "img-src": ("https://vlibras.gov.br", "https://cdn.jsdelivr.net"),
+    "connect-src": ("https://vlibras.gov.br", "https://cdn.jsdelivr.net",
+                    "https://traducao2.vlibras.gov.br",
+                    "https://dicionario2.vlibras.gov.br",
+                    "https://repositorio.vlibras.gov.br",
+                    "https://us.i.posthog.com"),
+    "frame-src": ("https://vlibras.gov.br", "https://cdn.jsdelivr.net"),
+}
+
+RE_META_CSP = re.compile(
+    r'(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]*)(")', re.I)
+
+
+def garante_csp_vlibras(html: str, rel: str) -> str:
+    """CSP das páginas PT com painel libera as origens do VLibras.
+
+    Determinístico e idempotente: as origens entram no fim de cada
+    diretiva, uma vez só, e as páginas que não tinham frame-src ganham
+    a diretiva logo depois do default-src, com 'self' preservado."""
+    if rel.startswith("en/") or rel.startswith(SEM_TEMA_CLARO):
+        return html
+    m = RE_META_CSP.search(html)
+    if not m:
+        raise SystemExit(f"{rel} sem meta de CSP para o VLibras")
+    diretivas = [d.strip() for d in m.group(2).split(";") if d.strip()]
+    nomes = [d.split()[0] for d in diretivas]
+    saida = []
+    for d in diretivas:
+        nome, *fontes = d.split()
+        if nome in ORIGENS_VLIBRAS:
+            for origem in ORIGENS_VLIBRAS[nome]:
+                if origem not in fontes:
+                    fontes.append(origem)
+            d = " ".join([nome] + fontes)
+        saida.append(d)
+        if nome == "default-src" and "frame-src" not in nomes:
+            saida.append("frame-src 'self' "
+                         + " ".join(ORIGENS_VLIBRAS["frame-src"]))
+    return html[:m.start()] + m.group(1) + "; ".join(saida) \
+        + m.group(3) + html[m.end():]
+
+
 # Ícones (docs/favicon.*, scripts/build_icones.py). Arquivos com URL própria:
 # o Google não usa favicon embutido em data: no resultado da busca.
 ICONES_INICIO = "<!-- icones:start -->"
@@ -420,6 +473,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_script_nav(html, prefixo)
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
+    html = garante_csp_vlibras(html, rel)
     html = garante_icones(html, prefixo)
     html = versiona_arquivos(html)
     html = garante_hreflang(html, rel)
