@@ -761,6 +761,20 @@ def _mapa_meses_js(paginas: dict) -> str:
     return json.dumps(mapa, ensure_ascii=False, sort_keys=True)
 
 
+def _destinos_js(paginas: dict) -> str:
+    """{chave do seletor: destino} para o seletor 'vá direto ao mês'.
+
+    A chave é a mesma que o script monta nas opções (índice-mês-ano) e o
+    destino é o caminho da página do mês, emitido aqui a partir do catálogo:
+    quem navega é o valor deste mapa, nunca o texto do seletor.
+    """
+    destinos: dict[str, str] = {}
+    for _, p in paginas.items():
+        chave = f"{p['key']}-{MESES[p['dt'].month - 1]}-{p['dt'].year}"
+        destinos[chave] = chave + "/"
+    return json.dumps(destinos, ensure_ascii=False, sort_keys=True)
+
+
 def build_hub(paginas: dict, resumo: dict) -> str:
     url = f"{BASE_URL}/reajuste/"
     # Título dinâmico pelo mês de aniversário corrente: quem reajusta neste mês
@@ -869,17 +883,10 @@ comparação com outro índice?</p>
   var PAG = {_mapa_meses_js(paginas)};
   var selI = document.getElementById("ir-indice");
   var selM = document.getElementById("ir-mes");
-  // Destinos válidos são só as combinações que o próprio PAG conhece
-  // (índice, mês e ano com página gerada). O envio valida contra esse
-  // conjunto antes de navegar, em vez de confiar no valor do seletor.
-  var VALIDOS = {{}};
-  Object.keys(PAG).forEach(function (ind) {{
-    Object.keys(PAG[ind]).forEach(function (ano) {{
-      PAG[ind][ano].forEach(function (m) {{
-        VALIDOS[ind + "-" + MESES[m - 1] + "-" + ano] = true;
-      }});
-    }});
-  }});
+  // Mapa canônico chave -> destino, emitido pelo gerador a partir do
+  // catálogo (só combinações de índice, mês e ano com página gerada).
+  // O envio navega pro valor do mapa, nunca pro texto do seletor.
+  var DESTINOS = {_destinos_js(paginas)};
   function popula() {{
     var anos = PAG[selI.value] || {{}};
     selM.innerHTML = "";
@@ -895,7 +902,8 @@ comparação com outro índice?</p>
   selI.addEventListener("change", popula);
   document.getElementById("ir-form").addEventListener("submit", function (ev) {{
     ev.preventDefault();
-    if (selM.value && VALIDOS[selM.value]) window.location.href = selM.value + "/";
+    var destino = DESTINOS[selM.value];
+    if (destino) window.location.href = destino;
   }});
   popula();
 }})();

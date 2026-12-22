@@ -180,10 +180,17 @@
 
   // "Comparar com outro índice": abre /reajuste/evolucao/ com índice, período e
   // regra no endereço e o VALOR só no sessionStorage desta aba.
+  // A base vem de um atributo da página: só vale caminho relativo simples
+  // (../evolucao/); qualquer outra coisa cai no padrão. Os componentes da
+  // query passam por encodeURIComponent.
+  var BASE_EVOLUCAO = "../evolucao/";
+  var RE_BASE_RELATIVA = /^(?:\.\.\/|\.\/)*[\w-]+(?:\/[\w-]+)*\/$/;
   function linkComparar(base, chave, refYm) {
     var inicio = somaMeses(refYm, -11), corte = somaMeses(refYm, 1);
-    return base + "?indice=" + chave + "&inicio=" + inicio + "&regra=1&corte=" + corte + "&comparar=1&cenario=" +
-      (chave === "ipca" ? "igpm" : "ipca");
+    var b = RE_BASE_RELATIVA.test(base || "") ? base : BASE_EVOLUCAO;
+    return b + "?indice=" + encodeURIComponent(chave) + "&inicio=" + encodeURIComponent(inicio) +
+      "&regra=1&corte=" + encodeURIComponent(corte) + "&comparar=1&cenario=" +
+      encodeURIComponent(chave === "ipca" ? "igpm" : "ipca");
   }
   function ligaComparar(a, chave, refYm, valor, base) {
     a.href = linkComparar(base, chave, refYm);
