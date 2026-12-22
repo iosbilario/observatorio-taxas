@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlparse
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -18,6 +19,90 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 sys.path.insert(0, str(ROOT / "scripts"))
+
+
+class _Blocos(HTMLParser):
+    """Spans dos elementos pedidos, para recortar sem regex de tag."""
+
+    def __init__(self, fonte: str, tags: set[str]):
+        super().__init__(convert_charrefs=False)
+        self._fonte = fonte
+        self._tags = tags
+        self._inicios = [0] + [m.end() for m in re.finditer("\n", fonte)]
+        self.spans: list[tuple[int, int]] = []
+        self._aberto: int | None = None
+
+    def _pos(self) -> int:
+        linha, col = self.getpos()
+        return self._inicios[linha - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self._tags and self._aberto is None:
+            self._aberto = self._pos()
+
+    def handle_startendtag(self, tag, attrs):
+        if tag in self._tags:
+            ini = self._pos()
+            self.spans.append((ini, ini + len(self.get_starttag_text())))
+
+    def handle_endtag(self, tag):
+        if tag in self._tags and self._aberto is not None:
+            ini = self._pos()
+            self.spans.append((self._aberto, self._fonte.index(">", ini) + 1))
+            self._aberto = None
+
+
+def sem_blocos(html: str, *tags: str) -> str:
+    """O HTML sem os elementos das tags dadas (script e style, no uso)."""
+    p = _Blocos(html, set(tags))
+    p.feed(html)
+    p.close()
+    partes, pos = [], 0
+    for ini, fim in p.spans:
+        partes.append(html[pos:ini])
+        pos = fim
+    partes.append(html[pos:])
+    return "".join(partes)
+
+
+class _Texto(HTMLParser):
+    """Texto corrido: cada tag vira um espaço, o resto é o texto da página."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.partes: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        self.partes.append(" ")
+
+    def handle_startendtag(self, tag, attrs):
+        self.partes.append(" ")
+
+    def handle_endtag(self, tag):
+        self.partes.append(" ")
+
+    def handle_data(self, data):
+        self.partes.append(data)
+
+    def handle_entityref(self, name):
+        self.partes.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.partes.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.partes.append(" ")
+
+    def handle_decl(self, decl):
+        self.partes.append(" ")
+
+
+def texto_de(html: str) -> str:
+    """O texto da página sem as tags, para conferir frases e palavras."""
+    p = _Texto()
+    p.feed(html)
+    p.close()
+    return "".join(p.partes)
 
 import build_noticias  # noqa: E402
 
@@ -131,8 +216,8 @@ class Noticias(unittest.TestCase):
             self.assertTrue((alvo / "index.html").is_file(), href)
 
     def test_texto_sem_marcas_proibidas(self):
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.artigo)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.artigo, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
         self.assertNotIn("None", texto)
@@ -270,8 +355,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.focus)
             alvo = (DOCS / "noticias" / SLUG_FOCUS / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.focus)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.focus, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -305,8 +390,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.focus21)
             alvo = (DOCS / "noticias" / SLUG_FOCUS21 / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.focus21)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.focus21, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -346,8 +431,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.salario)
             alvo = (DOCS / "noticias" / SLUG_SALARIO / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.salario)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.salario, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -384,8 +469,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.igp10)
             alvo = (DOCS / "noticias" / SLUG_IGP10 / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.igp10)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.igp10, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -425,8 +510,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.cesta)
             alvo = (DOCS / "noticias" / SLUG_CESTA / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.cesta)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.cesta, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -479,8 +564,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.ptax)
             alvo = (DOCS / "noticias" / SLUG_PTAX / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ptax)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.ptax, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -517,8 +602,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.escala)
             alvo = (DOCS / "noticias" / SLUG_ESCALA / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.escala)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.escala, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -578,8 +663,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.ipcs)
             alvo = (DOCS / "noticias" / SLUG_IPCS / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.ipcs)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.ipcs, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -649,8 +734,8 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.rpm)
             alvo = (DOCS / "noticias" / SLUG_RPM / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.rpm)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.rpm, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 
@@ -719,8 +804,8 @@ class Noticias(unittest.TestCase):
                 self.assertTrue(alvo.is_file(), href)
             else:
                 self.assertTrue((alvo / "index.html").is_file(), href)
-        corpo = re.sub(r"(?s)<style>.*?</style>|<script.*?</script>", "", self.paf)
-        texto = re.sub(r"<[^>]+>", " ", corpo)
+        corpo = sem_blocos(self.paf, "style", "script")
+        texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
 

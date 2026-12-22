@@ -31,6 +31,7 @@ import base64
 import hashlib
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,21 +39,56 @@ DOCS = ROOT / "docs"
 
 PAGINAS = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.html"))
 
-RE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 RE_META_CSP = re.compile(
     r'(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]*)(")',
     re.I,
 )
 
 
+class _Scripts(HTMLParser):
+    """(atributos, corpo) de cada <script>, na ordem do documento.
+
+    O parser trata o conteúdo do script como texto cru até o fechamento,
+    o mesmo recorte que uma varredura textual faria, mas com a estrutura
+    do HTML de verdade: script dentro de comentário não entra e atributo
+    sem aspas ou com aspas simples é lido do mesmo jeito.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.blocos: list[tuple[dict[str, str | None], str]] = []
+        self._attrs: dict[str, str | None] | None = None
+        self._partes: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script" and self._attrs is None:
+            self._attrs = dict(attrs)
+            self._partes = []
+
+    def handle_startendtag(self, tag, attrs):
+        pass  # <script/> não tem corpo nem fecha bloco
+
+    def handle_data(self, data):
+        if self._attrs is not None:
+            self._partes.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._attrs is not None:
+            self.blocos.append((self._attrs, "".join(self._partes)))
+            self._attrs = None
+
+
 def hashes_inline(html: str) -> list[str]:
     """sha256 (base64) de cada <script> inline executável, na ordem."""
+    p = _Scripts()
+    p.feed(html)
+    p.close()
     out = []
-    for attrs, corpo in RE_SCRIPT.findall(html):
-        if re.search(r"\bsrc\s*=", attrs, re.I):
+    for attrs, corpo in p.blocos:
+        if "src" in attrs:
             continue                      # externo: coberto por host na CSP
-        m = re.search(r'\btype\s*=\s*"([^"]*)"', attrs, re.I)
-        if m and m.group(1).strip().lower() not in ("", "text/javascript", "module"):
+        tipo = (attrs.get("type") or "").strip().lower()
+        if tipo not in ("", "text/javascript", "module"):
             continue                      # ld+json e afins: não executáveis
         digest = hashlib.sha256(corpo.encode("utf-8")).digest()
         out.append("'sha256-" + base64.b64encode(digest).decode("ascii") + "'")

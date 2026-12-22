@@ -46,7 +46,7 @@ test("coleta grava no KV só com credencial válida na fonte", async () => {
     get: async (k) => gravados[k] || null,
     put: async (k, v) => { gravados[k] = v; } } };
   const fetchOriginal = globalThis.fetch;
-  globalThis.fetch = async (url) => String(url).includes("bing.com")
+  globalThis.fetch = async (url) => new URL(String(url)).hostname === "ssl.bing.com"
       ? Response.json({ d: [{ Url: "https://observatoriodetaxas.tec.br/" }] })
       : new Response("{}", { status: 200 });
   try {

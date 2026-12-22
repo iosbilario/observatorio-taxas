@@ -27,13 +27,39 @@ const docsDir = path.dirname(htmlPath);
 const dataDir = path.join(docsDir, "..", "data");
 
 // Scripts na ordem do documento: externo (src) ou inline.
+// Varredura manual da tag, sem regex de tag: acha o '<script', lê os
+// atributos até o '>' respeitando aspas e captura o corpo até o
+// primeiro '</script>', que é o recorte que o navegador faz.
+function listaScripts(fonte) {
+  const achados = [];
+  let i = 0;
+  while (i < fonte.length) {
+    const ini = fonte.indexOf("<script", i);
+    if (ini < 0) break;
+    const depois = fonte[ini + 7];
+    if (depois && !/[\s>/]/.test(depois)) { i = ini + 7; continue; }
+    let j = ini + 7, aspas = null;
+    while (j < fonte.length) {
+      const c = fonte[j];
+      if (aspas) { if (c === aspas) aspas = null; }
+      else if (c === '"' || c === "'") aspas = c;
+      else if (c === ">") break;
+      j++;
+    }
+    const fecha = fonte.indexOf("</script>", j + 1);
+    achados.push({
+      attrs: fonte.slice(ini + 7, j),
+      corpo: fecha < 0 ? "" : fonte.slice(j + 1, fecha),
+    });
+    i = fecha < 0 ? fonte.length : fecha + "</script>".length;
+  }
+  return achados;
+}
 const scripts = [];
-const reScript = /<script\b([^>]*)>([\s\S]*?)<\/script>/g;
-let m;
-while ((m = reScript.exec(html)) !== null) {
-  const srcM = m[1].match(/src="([^"]+)"/);
+for (const { attrs, corpo } of listaScripts(html)) {
+  const srcM = attrs.match(/src="([^"]+)"/);
   if (srcM) scripts.push({ src: srcM[1] });
-  else if (m[2].trim()) scripts.push({ inline: m[2] });
+  else if (corpo.trim()) scripts.push({ inline: corpo });
 }
 
 // Opções iniciais do <select id="indice">, como o navegador as leria.
