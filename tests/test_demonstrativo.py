@@ -126,6 +126,42 @@ class TestDemonstrativo(unittest.TestCase):
         sem = js("return [D.linkConferencia('ipca','2024-03',null),D.linkConferencia('ipca','2024-03','abc')];")
         self.assertEqual(sem, ["https://observatoriodetaxas.tec.br/reajuste/ipca-março-2024/"] * 2)
 
+    def test_link_comparar_igual_ao_endereco_de_sempre(self):
+        """A linkComparar nova (base validada, query com encodeURIComponent)
+        produz exatamente o endereço da fórmula antiga para todo (índice, mês)
+        publicado e para a base real das páginas ("../evolucao/")."""
+        pares = set()
+        for p in sorted((DOCS / "reajuste").glob("*/index.html")):
+            html = p.read_text(encoding="utf-8")
+            c = re.search(r'data-chave="([^"]+)"', html)
+            r = re.search(r'data-ref="([^"]+)"', html)
+            if c and r:
+                pares.add((c.group(1), r.group(1)))
+        self.assertGreater(len(pares), 500)
+        res = js("function antiga(base,chave,refYm){var i=D.somaMeses(refYm,-11),c=D.somaMeses(refYm,1);"
+                 "return base+'?indice='+chave+'&inicio='+i+'&regra=1&corte='+c+'&comparar=1&cenario='"
+                 "+(chave==='ipca'?'igpm':'ipca');}"
+                 "return pares.map(([c,r])=>[antiga('../evolucao/',c,r),D.linkComparar('../evolucao/',c,r)]);",
+                 pares=sorted(pares))
+        for (c, r), (antes, agora) in zip(sorted(pares), res):
+            self.assertEqual(agora, antes, (c, r))
+
+    def test_link_comparar_so_aceita_base_relativa_simples(self):
+        """Base vinda do atributo da página: endereço absoluto, esquema ou
+        caminho com query/fragmento cai no padrão "../evolucao/"; caminho
+        relativo simples segue valendo."""
+        estranhas = ["https://exemplo-malicioso.invalid/x/", "javascript:alert(1)",
+                     "//exemplo-malicioso.invalid/", "../evolucao/?indice=igpm", "../evolucao/#x",
+                     "..\\evolucao\\", "/evolucao/", "", None]
+        res = js("return {padrao:D.linkComparar('../evolucao/','ipca','2024-10'),"
+                 "estranhas:bases.map(b=>D.linkComparar(b,'ipca','2024-10')),"
+                 "legitimas:['../evolucao/','../../evolucao/','./evolucao/','evolucao/']"
+                 ".map(b=>D.linkComparar(b,'igpm','2023-01'))};",
+                 bases=estranhas)
+        self.assertEqual(res["estranhas"], [res["padrao"]] * len(estranhas))
+        for base, link in zip(["../evolucao/", "../../evolucao/", "./evolucao/", "evolucao/"], res["legitimas"]):
+            self.assertTrue(link.startswith(base + "?indice=igpm"), link)
+
     def test_parse_valor(self):
         casos = {"2.000,00": 2000, "2000,5": 2000.5, "2000.50": 2000.5, "2.000": 2000,
                  "R$ 1.234,56": 1234.56, "10.000.000,00": 10000000, "0,01": 0.01,
