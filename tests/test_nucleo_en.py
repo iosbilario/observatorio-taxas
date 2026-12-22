@@ -12,11 +12,102 @@ from __future__ import annotations
 import re
 import sys
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 sys.path.insert(0, str(ROOT / "scripts"))
+
+
+class _Recortes(HTMLParser):
+    """Spans a recortar do corpo: comentários, scripts e atributos href.
+
+    O parser entrega a posição de cada peça no texto original, então o
+    recorte é exato e o resto do HTML fica byte a byte igual, sem regex
+    de tag. O href é localizado varrendo a lista de atributos do texto
+    cru da tag, atributo por atributo.
+    """
+
+    def __init__(self, fonte: str):
+        super().__init__(convert_charrefs=False)
+        self._fonte = fonte
+        self._inicios = [0] + [m.end() for m in re.finditer("\n", fonte)]
+        self.spans: list[tuple[int, int]] = []
+        self._script_aberto: int | None = None
+
+    def _pos(self) -> int:
+        linha, col = self.getpos()
+        return self._inicios[linha - 1] + col
+
+    def handle_comment(self, data):
+        ini = self._pos()
+        if self._fonte.startswith("<!--", ini):
+            self.spans.append((ini, self._fonte.index("-->", ini) + 3))
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            if self._script_aberto is None:
+                self._script_aberto = self._pos()
+            return
+        self._href(tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag != "script":
+            self._href(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._script_aberto is not None:
+            ini = self._pos()
+            self.spans.append((self._script_aberto, self._fonte.index(">", ini) + 1))
+            self._script_aberto = None
+
+    def _href(self, tag, attrs):
+        if not any(nome == "href" for nome, _ in attrs):
+            return
+        bruto = self.get_starttag_text()
+        base = self._pos()
+        i, n = 1 + len(tag), len(bruto)
+        while i < n:
+            while i < n and bruto[i] in " \t\r\n/":
+                i += 1
+            if i >= n or bruto[i] == ">":
+                break
+            ini_nome = i
+            while i < n and bruto[i] not in "= \t\r\n/>":
+                i += 1
+            nome = bruto[ini_nome:i].lower()
+            j = i
+            while j < n and bruto[j] in " \t\r\n":
+                j += 1
+            if j < n and bruto[j] == "=":
+                j += 1
+                while j < n and bruto[j] in " \t\r\n":
+                    j += 1
+                if j < n and bruto[j] in "\"'":
+                    fim_valor = bruto.index(bruto[j], j + 1) + 1
+                else:
+                    fim_valor = j
+                    while fim_valor < n and bruto[fim_valor] not in " \t\r\n>":
+                        fim_valor += 1
+                if nome == "href":
+                    self.spans.append((base + ini_nome, base + fim_valor))
+                i = fim_valor
+            else:
+                i = j
+
+
+def sem_ruido(corpo: str) -> str:
+    """O corpo sem comentários, sem scripts e sem os href das âncoras."""
+    p = _Recortes(corpo)
+    p.feed(corpo)
+    p.close()
+    partes, pos = [], 0
+    for ini, fim in sorted(p.spans):
+        partes.append(corpo[pos:ini])
+        pos = fim
+    partes.append(corpo[pos:])
+    return "".join(partes)
 
 import nucleo_en  # noqa: E402
 import sync_nav  # noqa: E402
@@ -95,10 +186,8 @@ class TestSemVazamentoPt(unittest.TestCase):
         for caminho in sorted(NUCLEO):
             html = ler("en/" + arquivo(caminho))
             corpo = html.split("</head>", 1)[1]
-            corpo = re.sub(r"<!--.*?-->", "", corpo, flags=re.S)
-            corpo = re.sub(r"<script.*?</script>", "", corpo, flags=re.S)
             # Slugs das URLs espelham o PT por desenho; o que não pode vazar é texto.
-            corpo = re.sub(r'href="[^"]*"', "", corpo)
+            corpo = sem_ruido(corpo)
             for palavra in VAZAMENTOS:
                 self.assertNotIn(palavra, corpo, f"{caminho}: {palavra}")
 

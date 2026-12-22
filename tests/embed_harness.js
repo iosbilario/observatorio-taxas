@@ -13,7 +13,11 @@
 "use strict";
 const fs = require("fs");
 const html = fs.readFileSync(process.argv[2], "utf8");
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+// O embed tem um único <script> inline, sem atributos: o corpo é o trecho
+// entre a abertura e o primeiro fechamento, localizado por busca direta.
+const abre = html.indexOf("<script>");
+const fecha = html.indexOf("</script>", abre);
+const script = html.slice(abre + "<script>".length, fecha);
 
 function el(id) {
   return {

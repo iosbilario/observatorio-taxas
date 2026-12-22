@@ -10,6 +10,7 @@ import re
 import sys
 import unittest
 from decimal import Decimal, getcontext
+from html.parser import HTMLParser
 from pathlib import Path
 
 getcontext().prec = 50
@@ -27,6 +28,40 @@ PAGINAS = {"comparador/index.html": bf.URL_COMP, "simulador-cdi/index.html": bf.
 
 def ler(rel: str) -> str:
     return (DOCS / rel).read_text(encoding="utf-8")
+
+
+class _Scripts(HTMLParser):
+    """(atributos, corpo) de cada <script>, na ordem do documento."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.blocos: list[tuple[dict, str]] = []
+        self._attrs: dict | None = None
+        self._partes: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script" and self._attrs is None:
+            self._attrs = dict(attrs)
+            self._partes = []
+
+    def handle_startendtag(self, tag, attrs):
+        pass  # <script/> não tem corpo nem fecha bloco
+
+    def handle_data(self, data):
+        if self._attrs is not None:
+            self._partes.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._attrs is not None:
+            self.blocos.append((self._attrs, "".join(self._partes)))
+            self._attrs = None
+
+
+def scripts_de(html: str) -> list[tuple[dict, str]]:
+    p = _Scripts()
+    p.feed(html)
+    p.close()
+    return p.blocos
 
 
 def jsonlds(h: str) -> list[dict]:
@@ -88,8 +123,8 @@ class TestHtml(unittest.TestCase):
             h = ler(rel)
             csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', h).group(1)
             self.assertNotIn("'unsafe-inline'", csp.split("script-src")[1].split(";")[0])
-            for attrs, corpo in re.findall(r"<script\b([^>]*)>(.*?)</script>", h, re.S):
-                self.assertTrue("src=" in attrs or "application/ld+json" in attrs, rel)
+            for attrs, _corpo in scripts_de(h):
+                self.assertTrue("src" in attrs or attrs.get("type") == "application/ld+json", rel)
             self.assertNotRegex(h, r'\son[a-z]+="')
 
     def test_tabelas_com_rolagem_horizontal_no_celular(self):
@@ -175,7 +210,9 @@ class TestAdSense(unittest.TestCase):
         self.assertNotIn('<script src="/simulador-cdi.js" defer></script>', ligado)
         self.assertIn('e.src="/simulador-cdi.js"', ligado)
         self.assertIn("'strict-dynamic'", ligado)
-        for corpo in re.findall(r"<script>(.*?)</script>", ligado, re.S):
+        for attrs, corpo in scripts_de(ligado):
+            if attrs:
+                continue  # só os blocos inline puros, sem atributo nenhum
             import base64
             import hashlib
             h = "'sha256-" + base64.b64encode(hashlib.sha256(corpo.encode()).digest()).decode() + "'"
