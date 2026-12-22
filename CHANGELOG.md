@@ -1687,3 +1687,9 @@
     ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6417 para 0,6696.
 [2026-12-22 12:17:30 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355960 -> 355811
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355960 para 355811.
+[2026-12-22 17:17:28 +0000] Câmbio USD/BRL - venda: 5.6759 -> 5.6635
+    ↳ Câmbio USD/BRL - venda: caiu de 5,6759 para 5,6635.
+[2026-12-22 17:17:28 +0000] Câmbio USD/BRL - compra: 5.6753 -> 5.6629
+    ↳ Câmbio USD/BRL - compra: caiu de 5,6753 para 5,6629.
+[2026-12-22 17:17:28 +0000] Câmbio EUR/BRL - venda: 6.0795000 -> 6.0622000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0795 para 6,0622.

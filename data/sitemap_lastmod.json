@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "bd859865d3847d04",
+  "hash": "d19d79572e0c4638",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -208,7 +208,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "1c5b541dbecbc555",
+  "hash": "995a2d6d8c44db19",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -256,7 +256,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/": {
-  "hash": "76bc2a65eb03dcd9",
+  "hash": "558bd79714a76355",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/comparador/": {
@@ -268,7 +268,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "1caa30793e4e7b21",
+  "hash": "ff3a9f26a4362d64",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -276,7 +276,7 @@
   "lastmod": "2026-12-21"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "700181ed697e97db",
+  "hash": "8836f81dd5c6ec87",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -304,12 +304,12 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/dolar-compra/": {
-  "hash": "f1ebc82988010512",
-  "lastmod": "2026-12-21"
+  "hash": "35cb5b0abffcee43",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/dolar/": {
-  "hash": "6b20aedb65c174be",
-  "lastmod": "2026-12-21"
+  "hash": "fdd640b6c8f48e3c",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/empregos-formais/": {
   "hash": "c0e64bb46fbd57f8",
@@ -320,8 +320,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/euro/": {
-  "hash": "e841a68d0ae17adf",
-  "lastmod": "2026-12-21"
+  "hash": "ec5467011c7a851e",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/ibc-br-ajustado/": {
   "hash": "84da5c5084105ea3",
@@ -492,8 +492,8 @@
   "lastmod": "2026-12-21"
  },
  "https://observatoriodetaxas.tec.br/guias/": {
-  "hash": "75626d50b8bf489c",
-  "lastmod": "2026-12-21"
+  "hash": "af2880a797394cf3",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
   "hash": "fcfd7bc06176ae37",
@@ -504,7 +504,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "dc646f62cc23fdf6",
+  "hash": "48977c4f55354db8",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
@@ -520,7 +520,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "a93374ed20e967b9",
+  "hash": "65cfc29e30d3bac8",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -736,12 +736,12 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "b24369edcd19e26d",
-  "lastmod": "2026-12-21"
+  "hash": "22ff8f4980588912",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "89c632d26a2e57d2",
-  "lastmod": "2026-12-21"
+  "hash": "7f367023a8c617cd",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/empregos-formais/": {
   "hash": "0b798ba2c164b102",
@@ -752,8 +752,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "7512c11383429f63",
-  "lastmod": "2026-12-21"
+  "hash": "a232345dc6371b21",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/fevereiro-2015/": {
   "hash": "5e7f7d622b1a2ae4",
@@ -1416,7 +1416,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "32ae90246f3d8baf",
+  "hash": "5e7644cbdabd15fb",
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
@@ -1652,56 +1652,56 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-vale-o-dolar-hoje/": {
-  "hash": "254fc2e8a5bdd85c",
-  "lastmod": "2026-12-21"
+  "hash": "06df64cace7482f9",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2015/": {
-  "hash": "3c82aa81c2316644",
-  "lastmod": "2026-12-21"
+  "hash": "8a5d649baafa52a7",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2016/": {
-  "hash": "177edeb9e64d718f",
-  "lastmod": "2026-12-21"
+  "hash": "14a0370735aece82",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2017/": {
-  "hash": "d10a816504e934f3",
-  "lastmod": "2026-12-21"
+  "hash": "8ff133de9b8103e0",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2018/": {
-  "hash": "860231905162ac47",
-  "lastmod": "2026-12-21"
+  "hash": "ce7c09dde8cbfc8a",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2019/": {
-  "hash": "19d076d2b0ed24b3",
-  "lastmod": "2026-12-21"
+  "hash": "a818063a5c7500c0",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2020/": {
-  "hash": "2d70f0e01ea11925",
-  "lastmod": "2026-12-21"
+  "hash": "f8ff63c7f14fb47c",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2021/": {
-  "hash": "84fe7055c039d671",
-  "lastmod": "2026-12-21"
+  "hash": "5c405dbecca70de7",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2022/": {
-  "hash": "707a17c387ce5e43",
-  "lastmod": "2026-12-21"
+  "hash": "df368676dd6c0b6d",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2023/": {
-  "hash": "83a7b6ee626df2f5",
-  "lastmod": "2026-12-21"
+  "hash": "8c231990841299f7",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2024/": {
-  "hash": "c9d8f2d61c6a1385",
-  "lastmod": "2026-12-21"
+  "hash": "00ceff28b67274f8",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2025/": {
-  "hash": "123c84f315126f52",
-  "lastmod": "2026-12-21"
+  "hash": "89aedf44537e59fb",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/quanto-valia-o-dolar-em-2026/": {
-  "hash": "39cb37000f57bd8e",
-  "lastmod": "2026-12-21"
+  "hash": "1c75d28139639ba8",
+  "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/reajuste/": {
   "hash": "40133c2e258de566",
