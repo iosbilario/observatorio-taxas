@@ -28,6 +28,13 @@ def pagina(valor: str) -> str:
             f"<!-- conteudo:inicio --><p>{valor}</p><!-- conteudo:fim --></body></html>")
 
 
+def pagina_asset(versao: str, valor: str = "1") -> str:
+    """Página cujo conteúdo referencia um asset versionado (?v= de cache-busting)."""
+    return (f"<html><head><title>T</title></head><body>"
+            f"<!-- conteudo:inicio --><script src=\"demonstrativo.js?v={versao}\"></script>"
+            f"<p>{valor}</p><!-- conteudo:fim --></body></html>")
+
+
 class Site:
     """Site publicado falso: url -> (status, html)."""
 
@@ -127,6 +134,23 @@ class TestPlano(Base):
         self.assertTrue(url.isascii())
         self.assertIn("mar%C3%A7o", url)
 
+    def test_so_mudou_versao_do_asset_nao_envia(self):
+        # O caso do merge do PR #219: só o ?v= do demonstrativo.js mudou.
+        antes = {A: pagina_asset("5d5a7a70d8")}
+        depois = {A: pagina_asset("9f1b2c3d4e")}
+        self.assertEqual(impressao_digital_html(antes[A]), impressao_digital_html(depois[A]),
+                         "troca de ?v= de asset não pode mudar a impressão digital")
+        rc, novo, posts = self.rodar(self.estado_envio(antes), self.estado_atual(depois),
+                                     Site(depois), Buscador([]))
+        self.assertEqual((rc, posts), (0, []))
+
+    def test_versao_do_asset_com_mudanca_de_conteudo_envia(self):
+        antes = {A: pagina_asset("5d5a7a70d8", "1")}
+        depois = {A: pagina_asset("9f1b2c3d4e", "2")}
+        rc, novo, posts = self.rodar(self.estado_envio(antes), self.estado_atual(depois),
+                                     Site(depois), Buscador([200]))
+        self.assertEqual(len(posts), 1, "conteúdo mudou junto: tem que enviar")
+
     def test_url_de_outro_host_e_ignorada(self):
         p = self.d / "anterior.json"
         p.write_text(json.dumps({"urls": {}}), encoding="utf-8")
@@ -156,6 +180,64 @@ class TestDeploy(Base):
                                      Site(depois, chave_ok=False), Buscador([]))
         self.assertEqual((rc, posts), (0, []))
         self.assertEqual(novo[A], impressao_digital_html(antes[A]))
+
+
+class SiteInstavel:
+    """Serve a versão antiga na primeira sondagem de página e a nova depois."""
+
+    def __init__(self, antes: dict[str, str], depois: dict[str, str]):
+        self.antes, self.depois = antes, depois
+        self.sondagens = 0
+
+    def get(self, url: str) -> ix.Resposta:
+        if url == f"{B}/{CHAVE}.txt":
+            return ix.Resposta(200, CHAVE + "\n")
+        self.sondagens += 1
+        pags = self.antes if self.sondagens == 1 else self.depois
+        for u, html in pags.items():
+            if ix.codificar(u) == url:
+                return ix.Resposta(200, html)
+        return ix.Resposta(404)
+
+
+class TestCanario(Base):
+    def test_espera_sonda_so_o_canario(self):
+        # 30 páginas alteradas: a espera pelo deploy faz UMA sondagem de
+        # página (o canário), não uma por URL.
+        antes = {f"{B}/p{i}/": pagina("1") for i in range(30)}
+        depois = {u: pagina("2") for u in antes}
+        site = Site(depois)
+        rc, novo, posts = self.rodar(self.estado_envio(antes), self.estado_atual(depois),
+                                     site, Buscador([200]))
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(len(posts[0]["urlList"]), 30)
+        sondagens = [g for g in site.gets if g != f"{B}/{CHAVE}.txt"]
+        self.assertEqual(len(sondagens), 1, f"sondagens de página: {sondagens}")
+
+    def test_ar_com_versao_mais_nova_que_a_do_estado_tambem_libera(self):
+        # O caso da capa: outra coleta publicou uma versão AINDA mais nova
+        # antes da conferência. Não é a versão anterior, então o deploy
+        # virou e o envio sai (com a sondagem antiga por casamento exato,
+        # essa URL ficava pendente para sempre).
+        antes, depois = {A: pagina("1")}, {A: pagina("2")}
+        site = Site({A: pagina("3")})                       # ar serve a versão 3
+        rc, novo, posts = self.rodar(self.estado_envio(antes), self.estado_atual(depois),
+                                     site, Buscador([200]))
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(novo[A], impressao_digital_html(depois[A]))
+
+    def test_canario_vira_na_segunda_sondagem_e_envia(self):
+        antes, depois = {A: pagina("1")}, {A: pagina("2")}
+        site = SiteInstavel(antes, depois)
+        busc = Buscador([200])
+        saida, logp = self.d / "novo.json", self.d / "envios.jsonl"
+        rc = ix.executar(self.estado_envio(antes), saida, logp, False, True, None,
+                         get=site.get, post=busc.post, tentativas_deploy=2,
+                         intervalo_deploy=0, dormir=lambda s: None,
+                         atual_path=self.estado_atual(depois), chave=CHAVE, endpoint=EP, commit="abc")
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(busc.posts), 1)
+        self.assertEqual(site.sondagens, 2)
 
 
 class TestEnvio(Base):

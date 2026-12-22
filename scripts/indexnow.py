@@ -12,11 +12,20 @@ sucedido fica fora da main (branch `indexnow-state`, ver
 
 Antes de enviar, confirma o deploy NO SITE PUBLICADO:
   1. o arquivo de chave https://<host>/<chave>.txt responde com a chave;
-  2. cada URL nova/alterada responde 200 com a MESMA impressão digital do
-     estado (a versão no ar é a que vamos anunciar);
-  3. cada URL removida responde 404 ou 410.
-URL que não passa fica pendente: não é enviada e continua na diferença da
-próxima execução. Sem diferença, nada é enviado.
+  2. UMA URL do plano (o canário) prova que o deploy virou: a primeira
+     nova/alterada responde 200 com impressão digital DIFERENTE da versão
+     anterior (a última notificada), ou, se o plano só tem removidas, a
+     primeira removida responde 404/410.
+O GitHub Pages publica o site inteiro de uma vez, então o canário virando
+prova que o deploy virou, sem sondar URL por URL. A prova é "não é mais a
+versão anterior", e não "é exatamente a versão do estado": páginas que
+mudam a cada coleta (a capa, com o boletim do dia) nunca casam a impressão
+exata, porque outra coleta pode publicar uma versão ainda mais nova antes
+da conferência, e a sondagem serial por URL com casamento exato deixou
+centenas de URLs pendentes para sempre (execuções de 11+ minutos que
+estouravam o tempo sem chegar ao envio). Se o canário não vira nas
+tentativas, o plano inteiro fica pendente: nada é enviado e tudo continua
+na diferença da próxima execução. Sem diferença, nada é enviado.
 
 Envio: POST JSON em lotes de até 10.000 URLs, timeout por requisição, retry
 com espera crescente só para 429, 5xx e falha de rede. 400/403/422 não são
@@ -163,22 +172,42 @@ def chave_publicada(chave: str, get: Get) -> bool:
     return r.status == 200 and r.corpo.strip() == chave
 
 
-def verificar_publicacao(plano: Plano, atual: dict[str, str], get: Get) -> tuple[list[str], list[str]]:
-    """(prontas, pendentes) conforme o que o site publicado responde agora."""
-    prontas, pendentes = [], []
-    for u in plano.novas + plano.alteradas:
-        r = get(codificar(u))
-        ok = r.status == 200 and impressao_digital_html(r.corpo) == atual[u]
-        (prontas if ok else pendentes).append(u)
-        if not ok:
-            log(f"pendente (no ar ainda não é a versão nova, HTTP {r.status}): {u}")
-    for u in plano.removidas:
-        r = get(codificar(u))
-        ok = r.status in (404, 410)
-        (prontas if ok else pendentes).append(u)
-        if not ok:
-            log(f"pendente (removida mas responde HTTP {r.status}): {u}")
-    return prontas, pendentes
+def _canario(plano: Plano) -> tuple[str, str]:
+    """A URL que prova a virada do deploy e o tipo de prova esperado:
+    ("pagina", url) = responder 200 com a impressão digital nova;
+    ("removida", url) = responder 404 ou 410."""
+    if plano.novas or plano.alteradas:
+        return "pagina", (plano.novas + plano.alteradas)[0]
+    return "removida", plano.removidas[0]
+
+
+def aguardar_deploy(plano: Plano, anterior: dict[str, str], get: Get,
+                    tentativas: int = 6, intervalo: float = 30.0,
+                    dormir: Callable[[float], None] = time.sleep) -> bool:
+    """Espera o deploy virar sondando SÓ o canário (uma URL), com uma linha
+    de log por tentativa. True = o site publicado não serve mais a versão
+    anterior do canário e o plano inteiro pode ser enviado; False = plano
+    inteiro pendente. Para URL nova (sem versão anterior), basta responder
+    200: ela não existia no site publicado antes do deploy."""
+    tipo, url = _canario(plano)
+    total = len(plano.novas) + len(plano.alteradas) + len(plano.removidas)
+    for t in range(1, tentativas + 1):
+        r = get(codificar(url))
+        if tipo == "pagina":
+            ok = r.status == 200 and (url not in anterior
+                                      or impressao_digital_html(r.corpo) != anterior[url])
+        else:
+            ok = r.status in (404, 410)
+        if ok:
+            log(f"deploy confirmado na tentativa {t}/{tentativas} (canário: {url}); "
+                f"{total} URL(s) liberada(s) para envio")
+            return True
+        if t < tentativas:
+            log(f"deploy ainda não refletiu ({total} URL(s) aguardando); "
+                f"nova sondagem do canário em {intervalo:.0f}s ({t}/{tentativas})")
+            dormir(intervalo)
+    log(f"deploy não refletiu após {tentativas} tentativa(s); {total} URL(s) fica(m) pendente(s)")
+    return False
 
 
 def enviar(urls: list[str], chave: str, endpoint: str, post: Post,
@@ -242,8 +271,10 @@ def executar(anterior_path: Path | None, saida: Path | None, log_path: Path | No
     plano = planejar(anterior, atual)
     log(f"plano: {len(plano.novas)} novas, {len(plano.alteradas)} alteradas, {len(plano.removidas)} removidas")
     for rot, lst in (("nova", plano.novas), ("alterada", plano.alteradas), ("removida", plano.removidas)):
-        for u in lst[:50]:
+        for u in lst[:10]:
             log(f"  {rot}: {u}")
+        if len(lst) > 10:
+            log(f"  ... e mais {len(lst) - 10} ({rot}s)")
 
     novo_estado = dict(anterior)
     registro: list[dict] = []
@@ -264,17 +295,15 @@ def executar(anterior_path: Path | None, saida: Path | None, log_path: Path | No
                 log("arquivo de chave não está publicado com o conteúdo esperado: nada enviado.")
                 pendentes = prontas
                 prontas = []
-            else:
-                for t in range(1, tentativas_deploy + 1):
-                    prontas, pendentes = verificar_publicacao(plano, atual, get)
-                    if not pendentes or t == tentativas_deploy:
-                        break
-                    log(f"{len(pendentes)} pendente(s); nova verificação em {intervalo_deploy:.0f}s ({t}/{tentativas_deploy})")
-                    dormir(intervalo_deploy)
+            elif not aguardar_deploy(plano, anterior, get, tentativas_deploy, intervalo_deploy, dormir):
+                pendentes = prontas
+                prontas = []
         if dry_run:
             log(f"DRY-RUN: enviaria {len(prontas)} URL(s) para {endpoint}; nada foi enviado.")
-            for u in prontas[:50]:
+            for u in prontas[:10]:
                 log(f"  enviaria: {codificar(u)}")
+            if len(prontas) > 10:
+                log(f"  ... e mais {len(prontas) - 10}")
             return 0
         if prontas:
             aceitas, registro = enviar(prontas, chave, endpoint, post, dormir=dormir)
