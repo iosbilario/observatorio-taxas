@@ -155,7 +155,9 @@ jobs:
             echo "Nenhuma mudança — nada a commitar."
           else
             git commit -m "chore: snapshot $(date -u +%Y-%m-%d)"
-            git push
+            # Se a main andou durante a coleta (merge de PR), o push direto é
+            # rejeitado e a coleta se perde: o script rebaseia e tenta de novo.
+            bash scripts/push_snapshot.sh
           fi
 
       # Versão dos dados (docs/data/versao.json). Um commit não sabe o próprio
@@ -183,5 +185,5 @@ jobs:
             echo "Versão dos dados já em dia."
           else
             git commit -m "chore: versão dos dados $(python -c 'import json;print(json.load(open("docs/data/versao.json"))["curto"])')"
-            git push
+            bash scripts/push_snapshot.sh
           fi
