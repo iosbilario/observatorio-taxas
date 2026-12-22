@@ -6,6 +6,12 @@ updates:
   # Dependências Python do coletor (requirements.txt na raiz).
   - package-ecosystem: "pip"
     directory: "/"
+    # A entrada da raiz varre subdiretórios e já alcança
+    # servidor_mcp/requirements.txt (foi assim que nasceram os PRs
+    # duplicados #212 a #217). O servidor MCP tem entrada própria
+    # logo abaixo, então ele fica fora desta varredura.
+    exclude-paths:
+      - "servidor_mcp/**"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
