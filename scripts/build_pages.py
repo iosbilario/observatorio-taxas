@@ -869,6 +869,17 @@ comparação com outro índice?</p>
   var PAG = {_mapa_meses_js(paginas)};
   var selI = document.getElementById("ir-indice");
   var selM = document.getElementById("ir-mes");
+  // Destinos válidos são só as combinações que o próprio PAG conhece
+  // (índice, mês e ano com página gerada). O envio valida contra esse
+  // conjunto antes de navegar, em vez de confiar no valor do seletor.
+  var VALIDOS = {{}};
+  Object.keys(PAG).forEach(function (ind) {{
+    Object.keys(PAG[ind]).forEach(function (ano) {{
+      PAG[ind][ano].forEach(function (m) {{
+        VALIDOS[ind + "-" + MESES[m - 1] + "-" + ano] = true;
+      }});
+    }});
+  }});
   function popula() {{
     var anos = PAG[selI.value] || {{}};
     selM.innerHTML = "";
@@ -884,7 +895,7 @@ comparação com outro índice?</p>
   selI.addEventListener("change", popula);
   document.getElementById("ir-form").addEventListener("submit", function (ev) {{
     ev.preventDefault();
-    if (selM.value) window.location.href = selM.value + "/";
+    if (selM.value && VALIDOS[selM.value]) window.location.href = selM.value + "/";
   }});
   popula();
 }})();

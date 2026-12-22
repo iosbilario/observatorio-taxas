@@ -157,8 +157,19 @@
     return function mostra(d) {
       var r = calcula(d.valor, d.fator);
       var dif = r.diferenca;
-      res.innerHTML = "Novo valor: <strong>" + brl(r.novo) + "</strong> (" + (dif < 0 ? "redução" : "aumento") + " de " + brl(dif) + ")" +
-        "<br><span class=\"mut\">Fator " + fatorTxt(d.fator) + " · acumulado " + pctTxt((d.fator - 1) * 100) + "</span>";
+      // Montado com nós e textContent, sem innerHTML: os valores são números
+      // formatados, mas o padrão seguro dispensa a análise provar isso.
+      res.textContent = "";
+      res.appendChild(document.createTextNode("Novo valor: "));
+      var forte = document.createElement("strong");
+      forte.textContent = brl(r.novo);
+      res.appendChild(forte);
+      res.appendChild(document.createTextNode(" (" + (dif < 0 ? "redução" : "aumento") + " de " + brl(dif) + ")"));
+      res.appendChild(document.createElement("br"));
+      var mut = document.createElement("span");
+      mut.className = "mut";
+      mut.textContent = "Fator " + fatorTxt(d.fator) + " · acumulado " + pctTxt((d.fator - 1) * 100);
+      res.appendChild(mut);
       var txt = texto(d);
       botao.hidden = false; caixa.hidden = true; status.textContent = "";
       botao.onclick = function () { copiar(txt, botao, status, caixa); };

@@ -2477,13 +2477,15 @@ def _nav_continuar(corpo: str) -> str:
     canônico de links de navegação e fecha o padrão nas duas leituras da
     regra (nav e lista), então o bloco sai como lista dentro do <nav>.
     """
+    # O texto da pílula é rótulo puro, sem tag dentro: [^<]* em vez de .*?
+    # impede a regex de cruzar a tag e de retroceder sobre muitas pílulas.
     padrao = re.compile(
-        r'(<h2)(>Para continuar a conta</h2>)\s*<p>(\s*(?:<a class="pill"[^>]*>.*?</a>\s*)+)</p>',
+        r'(<h2)(>Para continuar a conta</h2>)\s*<p>(\s*(?:<a class="pill"[^>]*>[^<]*</a>\s*)+)</p>',
         re.S)
     def troca(m: re.Match) -> str:
         itens = "\n".join(
             f"<li>{a}</li>"
-            for a in re.findall(r'<a class="pill"[^>]*>.*?</a>', m.group(3), re.S))
+            for a in re.findall(r'<a class="pill"[^>]*>[^<]*</a>', m.group(3), re.S))
         return (f'{m.group(1)} id="continuar-conta"{m.group(2)}\n'
                 f'<nav aria-labelledby="continuar-conta">'
                 f'<ul class="continuar-lista">\n{itens}\n</ul></nav>')

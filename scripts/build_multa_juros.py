@@ -134,18 +134,41 @@ function calc(){
   var baseV=(base==='corrigido')?corrigido:v;
   var jurosV=baseV*(jurosMes/100)/30*dias;
   var total=corrigido+multaV+jurosV;
-  res.innerHTML=
-    '<table><caption>Conta do cálculo, parcela por parcela</caption>'
-    +'<tr><th scope="row">Valor original</th><td>'+brl(v)+'</td></tr>'
-    +'<tr><th scope="row">Correção pelo '+serie.nome+' ('+pct((fator-1)*100,2)+')</th><td>'+brl(corrigido-v)+'</td></tr>'
-    +'<tr><th scope="row">Valor corrigido</th><td>'+brl(corrigido)+'</td></tr>'
-    +'<tr><th scope="row">Multa de '+pct(multa,2)+' sobre o corrigido</th><td>'+brl(multaV)+'</td></tr>'
-    +'<tr><th scope="row">Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base+'</th><td>'+brl(jurosV)+'</td></tr>'
-    +'</table>'
-    +'<p class="res">Total a pagar: <strong>'+brl(total)+'</strong></p>'
-    +'<p class="mut">Fator de correção '+fator.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})
+  // Tabela montada com nós e textContent, sem innerHTML: nome e fonte da
+  // série são dados do próprio site e o resto é número formatado, mas o
+  // padrão seguro dispensa a análise provar isso.
+  res.textContent='';
+  var tabela=document.createElement('table');
+  var legenda=document.createElement('caption');
+  legenda.textContent='Conta do cálculo, parcela por parcela';
+  tabela.appendChild(legenda);
+  function linha(rotulo,valor){
+    var tr=document.createElement('tr');
+    var th=document.createElement('th');
+    th.scope='row'; th.textContent=rotulo;
+    var td=document.createElement('td');
+    td.textContent=valor;
+    tr.appendChild(th); tr.appendChild(td); tabela.appendChild(tr);
+  }
+  linha('Valor original',brl(v));
+  linha('Correção pelo '+serie.nome+' ('+pct((fator-1)*100,2)+')',brl(corrigido-v));
+  linha('Valor corrigido',brl(corrigido));
+  linha('Multa de '+pct(multa,2)+' sobre o corrigido',brl(multaV));
+  linha('Juros de '+pct(jurosMes,2)+' ao mês por '+dias+' dias, sobre o valor '+base,brl(jurosV));
+  res.appendChild(tabela);
+  var pTotal=document.createElement('p');
+  pTotal.className='res';
+  pTotal.appendChild(document.createTextNode('Total a pagar: '));
+  var forte=document.createElement('strong');
+  forte.textContent=brl(total);
+  pTotal.appendChild(forte);
+  res.appendChild(pTotal);
+  var pMut=document.createElement('p');
+  pMut.className='mut';
+  pMut.textContent='Fator de correção '+fator.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})
     +(meses.length?' aplicado sobre os meses '+meses.join(', '):' (mesmo mês do vencimento, sem variação aplicada)')
-    +'. Fonte do índice: '+serie.fonte+'.</p>';
+    +'. Fonte do índice: '+serie.fonte+'.';
+  res.appendChild(pMut);
 }
 document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('calc-form').addEventListener('submit',function(ev){ev.preventDefault();calc();});
