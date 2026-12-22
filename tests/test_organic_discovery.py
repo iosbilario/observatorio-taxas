@@ -135,6 +135,23 @@ class TestRastreamento(unittest.TestCase):
                          encoding="utf-8")
             self.assertNotEqual(render_index.impressao_digital(g), h2, "número fora do <main> não mudou o hash")
 
+    def test_impressao_digital_ignora_versao_de_asset(self):
+        import tempfile
+        import render_index
+        molde = ('<title>T</title><main><!-- conteudo:inicio -->'
+                 '<script src="demonstrativo.js?v={v}"></script><p>{valor}</p>'
+                 '<!-- conteudo:fim --></main>')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "p.html"
+            f.write_text(molde.format(v="5d5a7a70d8", valor="2,77%"), encoding="utf-8")
+            h1 = render_index.impressao_digital(f)
+            f.write_text(molde.format(v="9f1b2c3d4e", valor="2,77%"), encoding="utf-8")
+            self.assertEqual(render_index.impressao_digital(f), h1,
+                             "troca de ?v= do asset mudou o hash")
+            f.write_text(molde.format(v="9f1b2c3d4e", valor="2,78%"), encoding="utf-8")
+            self.assertNotEqual(render_index.impressao_digital(f), h1,
+                                "mudança de valor não mudou o hash")
+
     def test_robots_nao_bloqueia_conteudo_publico(self):
         robots = (DOCS / "robots.txt").read_text(encoding="utf-8")
         disallow = [ln.split(":", 1)[1].strip() for ln in robots.splitlines()

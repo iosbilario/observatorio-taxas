@@ -489,6 +489,12 @@ _RUIDO = [re.compile(r'commit <a href="[^"]*">[0-9a-f]{6,40}</a>'),
           re.compile(r'(?:&amp;|&)sha=[0-9a-f]{40}'),
           re.compile(r'dados do commit [0-9a-f]{7}</p>')]
 
+# Versão de asset para cache-busting (arquivo.css?v=<hash>, arquivo.js?v=<hash>):
+# trocar o hash do asset não muda o conteúdo da página. Sem normalizar, uma
+# troca de ?v= replicada (ex.: demonstrativo.js em 537 páginas) marca todas
+# como alteradas no lastmod e no IndexNow. Mantém o "?v=" e apaga só o valor.
+_VERSAO_ASSET = re.compile(r"(\.[a-z0-9]+\?v=)[0-9a-f]+")
+
 
 def impressao_digital(arquivo: Path) -> str:
     """Impressão digital de um arquivo de docs/ (ver impressao_digital_html)."""
@@ -499,7 +505,8 @@ def impressao_digital_html(html: str) -> str:
     """Hash do que importa para quem lê a página: <title>, meta description e
     o conteúdo principal. Fica de fora o que não é conteúdo (CSS, CSP, header
     replicado, beacon), para que o lastmod só mude quando a página muda.
-    O rodapé replicado de partials/rodape.html também fica de fora.
+    O rodapé replicado de partials/rodape.html também fica de fora, assim
+    como o valor do ?v= de cache-busting dos assets (ver _VERSAO_ASSET).
     Também usada por indexnow.py para conferir, no site publicado, que a
     versão no ar é a mesma do estado (deploy confirmado).
 
@@ -527,6 +534,7 @@ def impressao_digital_html(html: str) -> str:
     texto = "\n".join(partes)
     for r in _RUIDO:
         texto = r.sub("", texto)
+    texto = _VERSAO_ASSET.sub(r"\1", texto)
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
 
 
