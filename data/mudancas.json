@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "f09391a9a9bb333bdc5f6d463305f1fde7fc2dd0",
+      "commit": null,
+      "gerado_em": "2026-12-22T00:18:10-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "22/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "5d9982fcdd3e3303dee80df59b0cf7061ca8ba76",
       "commit": "51c4784fe95aa6541867f7954222e4d4a21eac29",
       "gerado_em": "2026-12-21T19:17:58-03:00",
@@ -764,21 +779,6 @@
           "nome": "Dívida líquida do setor público (% do PIB)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "d202fbdc45143f426a07b38b81f56f267affb9b9",
-      "commit": "35cec46493cdce6e35bf336e909636eb70656e59",
-      "gerado_em": "2026-12-14T14:17:35-03:00",
-      "novas": [
-        {
-          "codigo": 1,
-          "data": "14/12/2026",
-          "nome": "Câmbio USD/BRL - venda",
-          "valor": "5.7686"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
