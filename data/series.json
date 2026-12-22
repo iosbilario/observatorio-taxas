@@ -28,37 +28,37 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "18/12/2026",
+    "data_referencia": "21/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4370,
-    "ultima_mudanca": "18/12/2026",
-    "valor_atual": "0.1105"
+    "pontos": 4373,
+    "ultima_mudanca": "21/12/2026",
+    "valor_atual": "0.1688"
   },
   {
     "codigo": 25,
-    "data_referencia": "18/12/2026",
+    "data_referencia": "21/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-    "pontos": 4022,
-    "ultima_mudanca": "18/12/2026",
-    "valor_atual": "0.6111"
+    "pontos": 4025,
+    "ultima_mudanca": "21/12/2026",
+    "valor_atual": "0.6696"
   },
   {
     "codigo": 195,
-    "data_referencia": "18/12/2026",
+    "data_referencia": "21/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4022,
-    "ultima_mudanca": "18/12/2026",
-    "valor_atual": "0.6111"
+    "pontos": 4025,
+    "ultima_mudanca": "21/12/2026",
+    "valor_atual": "0.6696"
   },
   {
     "codigo": 4389,
-    "data_referencia": "18/12/2026",
+    "data_referencia": "21/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 3001,
+    "pontos": 3002,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -69,7 +69,7 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.71"
+    "valor_atual": "0.76"
   },
   {
     "codigo": 256,
@@ -388,12 +388,12 @@
   },
   {
     "codigo": 13621,
-    "data_referencia": "18/12/2026",
+    "data_referencia": "21/12/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-    "pontos": 3001,
-    "ultima_mudanca": "18/12/2026",
-    "valor_atual": "355960"
+    "pontos": 3002,
+    "ultima_mudanca": "21/12/2026",
+    "valor_atual": "355811"
   },
   {
     "codigo": 4513,
