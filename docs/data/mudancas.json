@@ -1,6 +1,29 @@
 {
   "coletas": [
     {
+      "base": "3e087ab69e4397bb59f80847bc4ade4e38f4d021",
+      "commit": null,
+      "gerado_em": "2026-12-23T19:18:03-03:00",
+      "novas": [
+        {
+          "codigo": 1178,
+          "data": "23/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.82",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "0.87",
+          "nome": "Selic - acumulada no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "e2788426963f900010155d1e1d32976127a18535",
       "commit": "670f1ef2257cbf1fecccdfb8f91c7e7825c597ce",
       "gerado_em": "2026-12-23T13:18:00-03:00",
@@ -755,29 +778,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "457c5859208243e6071199721e937b00edfa00d1",
-      "commit": "437031d207184dde47a032aa00913d72b1df7608",
-      "gerado_em": "2026-12-15T19:17:42-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "15/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.51",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.56",
-          "nome": "Selic - acumulada no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
