@@ -1697,3 +1697,9 @@
     ↳ IPCA-15 - variação mensal (%): subiu de 0,22 para 0,67.
 [2026-12-23 13:17:25 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355811 -> 355728
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355811 para 355728.
+[2026-12-23 16:17:27 +0000] Câmbio USD/BRL - venda: 5.6635 -> 5.6568
+    ↳ Câmbio USD/BRL - venda: caiu de 5,6635 para 5,6568.
+[2026-12-23 16:17:27 +0000] Câmbio USD/BRL - compra: 5.6629 -> 5.6562
+    ↳ Câmbio USD/BRL - compra: caiu de 5,6629 para 5,6562.
+[2026-12-23 16:17:27 +0000] Câmbio EUR/BRL - venda: 6.0622000 -> 6.0358000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0622 para 6,0358.
