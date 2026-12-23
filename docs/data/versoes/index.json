@@ -94,7 +94,7 @@
    "codigo": 7478,
    "nome": "IPCA-15 (prévia da inflação)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 2
+   "versoes": 3
   },
   {
    "codigo": 4449,
@@ -262,7 +262,7 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 26
+   "versoes": 27
   },
   {
    "codigo": 4513,
