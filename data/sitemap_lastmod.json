@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "93c5962bd9c8b622",
+  "hash": "d90126287827c41f",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1420,8 +1420,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "4a12101440d57bc1",
-  "lastmod": "2026-12-21"
+  "hash": "52f923f0caa9f1cd",
+  "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/noticias/el-nino-19-bilhoes-prejuizo-prevencao/": {
   "hash": "41f89afaa8d851c8",
@@ -1444,8 +1444,12 @@
   "lastmod": "2026-12-21"
  },
  "https://observatoriodetaxas.tec.br/noticias/ipc-s-dezembro-2026-conta-de-luz/": {
-  "hash": "64474adf616c59dc",
-  "lastmod": "2026-12-19"
+  "hash": "039a30d80bd5c210",
+  "lastmod": "2026-12-23"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/ipca-15-dezembro-2026-fecha-2026-em-5-08/": {
+  "hash": "5542db01c613aa87",
+  "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/noticias/lci-lca-imposto-de-renda-5-por-cento/": {
   "hash": "ed56632a042359ff",

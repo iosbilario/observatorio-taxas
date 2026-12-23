@@ -119,6 +119,7 @@ SLUG_PAF = "paf-2027-divida-federal-11-5-trilhoes"
 SLUG_ONIBUS = "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans"
 SLUG_ELNINO = "el-nino-19-bilhoes-prejuizo-prevencao"
 SLUG_FOCUS21 = "focus-ipca-2027-5-38-pib-0-60"
+SLUG_IPCA15 = "ipca-15-dezembro-2026-fecha-2026-em-5-08"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -142,6 +143,7 @@ class Noticias(unittest.TestCase):
         cls.onibus = cls.saida[f"noticias/{SLUG_ONIBUS}/index.html"]
         cls.elnino = cls.saida[f"noticias/{SLUG_ELNINO}/index.html"]
         cls.focus21 = cls.saida[f"noticias/{SLUG_FOCUS21}/index.html"]
+        cls.ipca15 = cls.saida[f"noticias/{SLUG_IPCA15}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -159,6 +161,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_ONIBUS}/index.html",
             f"noticias/{SLUG_ELNINO}/index.html",
             f"noticias/{SLUG_FOCUS21}/index.html",
+            f"noticias/{SLUG_IPCA15}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -226,33 +229,35 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 13)
+        self.assertEqual(len(itens), 14)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[7].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[8].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[9].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[10].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[11].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[12].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[12].findtext("link"), URL)
-        self.assertIn("21 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[13].findtext("link"), URL)
+        self.assertIn("23 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_el_nino_com_embed_ipca_e_conta_corrigida(self):
         for trecho in (
@@ -611,37 +616,35 @@ class Noticias(unittest.TestCase):
 
     def test_ipc_s_com_foto_embed_e_conta_da_luz(self):
         for trecho in (
-            "Situação em 16 de dezembro de 2026",
-            "Não é o fechamento de",
-            "23 de dezembro, com coleta até 22 de dezembro",
-            "0,76 por cento",
-            "0,66 por cento na primeira",
-            "4,85 por cento",
-            "4,74 por cento na leitura anterior",
-            "16 de novembro a 15 de dezembro",
-            "16 de outubro a 15 de novembro",
+            "Situação em 23 de dezembro de 2026",
+            "Ainda não é o fechamento de dezembro",
+            "coleta até 22 de dezembro",
+            "0,82 por cento",
+            "0,76 por cento na segunda e 0,66 por cento",
+            "4,91 por cento",
+            "4,85 por cento na leitura anterior",
             "não\nmede a inflação de sete dias",
             "Cinco dos oito grupos",
-            "De 0,47 para 1,12 por cento",
-            "2,25\npara 1,94 por cento",
+            "De 1,12 para 1,46 por cento",
+            "de 1,94 para 1,59 por cento",
             "maior taxa entre os oito grupos",
-            "De 3,23 para 5,54 por cento",
-            "42,48 para 30,65 por cento",
-            "3,75 para 6,30 por cento",
-            "19,82 para 19,29 por cento",
-            "5,36 para 9,72 por cento",
-            "211,08 reais",
-            "316,62 reais",
-            "527,70 reais",
+            "De 5,54 para 6,68 por cento",
+            "De 30,65 para 18,07 por cento",
+            "De 6,30 para 8,77 por cento",
+            "De 19,29 para 14,69 por cento",
+            "De 9,72 para 10,62 por cento",
+            "213,36 reais",
+            "320,04 reais",
+            "533,40 reais",
             "não coleta o IPC-S",
             "0,36 por cento no mês e acumula 4,82 por cento em",
             "1 a 33 salários mínimos em sete capitais",
             "3,95 para 3,99 por cento",
-            "0,219 ponto percentual",
-            "0,221 ponto",
+            "0,264 ponto percentual",
+            "0,267 ponto",
             "não é recomendação financeira",
             "Fontes consultadas",
-            "boletim\nnº 1153",
+            "terceira quadrissemana de dezembro de 2026",
             "Pok Rie, via Pexels",
             "licença do Pexels",
         ):
@@ -656,6 +659,7 @@ class Noticias(unittest.TestCase):
         self.assertIn('<meta property="og:image:height" content="675"/>', self.ipcs)
         self.assertIn(f'"image": ["{foto_url}"]', self.ipcs)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
+                     "../ipca-15-dezembro-2026-fecha-2026-em-5-08/",
                      "../nova-cesta-ipca-2027-plano-de-saude-maior-peso/",
                      "../igp-10-dezembro-2026-atacado-alivia-consumo-nao/",
                      "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/",
@@ -664,6 +668,59 @@ class Noticias(unittest.TestCase):
             alvo = (DOCS / "noticias" / SLUG_IPCS / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
         corpo = sem_blocos(self.ipcs, "style", "script")
+        texto = texto_de(corpo)
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+
+    def test_ipca15_com_foto_embed_da_propria_serie_e_conta_aberta(self):
+        for trecho in (
+            "Situação em 23 de dezembro de 2026",
+            "0,67 por cento, depois de 0,22 por cento em novembro",
+            "fechou o ano de\n2026 com alta de 5,08 por cento",
+            "0,58 ponto percentual acima do teto",
+            "0,66 por cento no mês e\n5,07 por cento no ano",
+            "série 7478 do Banco Central",
+            "exatamente 5,08 por cento",
+            "cerca de 82 por cento do resultado do mês",
+            "impacto de 0,30 ponto percentual",
+            "16,52 por cento",
+            "15,76 por cento",
+            "11,81 por cento",
+            "12,47 por cento",
+            "1,39 por cento",
+            "1,28 por cento",
+            "6,29 por cento",
+            "2,54 por cento",
+            "perto de 0,70 por cento",
+            "acumulado de janeiro a\nnovembro está em 4,47 por cento",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "49166-o-ipca-15-e-de-0-67-em-dezembro",
+            "Wilfredor, via Wikimedia Commons",
+            "CompartilhaIgual 4.0",
+        ):
+            self.assertIn(trecho, self.ipca15)
+        self.assertIn("../../embed.html?s=7478&amp;de=2023-01", self.ipca15)
+        self.assertIn("frame-src 'self'", self.ipca15)
+        self.assertIn('src="foto-feira.jpg"', self.ipca15)
+        self.assertTrue((DOCS / "noticias" / SLUG_IPCA15 / "foto-feira.jpg").is_file())
+        self.assertTrue((DOCS / "noticias" / SLUG_IPCA15 / "audio.mp3").is_file())
+        foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/foto-feira.jpg"
+        self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ipca15)
+        self.assertIn('<meta property="og:image:width" content="1200"/>', self.ipca15)
+        self.assertIn('<meta property="og:image:height" content="675"/>', self.ipca15)
+        self.assertIn("10 min", self.ipca15)
+        for href in ("../../indicadores/ipca-15/", "../../indicadores/ipca/",
+                     "../../indicadores/ipca-12-meses/",
+                     "../ipc-s-dezembro-2026-conta-de-luz/",
+                     "../focus-ipca-2027-5-38-pib-0-60/",
+                     "../salario-minimo-2027-1743-reais/",
+                     "../../reajuste/", "../../retransmissora.html"):
+            self.assertIn(f'href="{href}"', self.ipca15)
+            if href.startswith("../../"):
+                alvo = (DOCS / "noticias" / SLUG_IPCA15 / href).resolve()
+                self.assertTrue((alvo / "index.html").is_file() or alvo.is_file(), href)
+        corpo = sem_blocos(self.ipca15, "style", "script")
         texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
@@ -1158,7 +1215,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(
             f'<img class="noticia-destaque-foto" '
             f'src="noticias/{recentes[0]["slug"]}/{recentes[0]["imagem"]}"', bloco)
-        self.assertIn("Focus sobe o IPCA de 2027 para 5,38% e corta o PIB para 0,60%",
+        self.assertIn("IPCA-15 sobe 0,67% em dezembro e fecha 2026 em 5,08%",
                       bloco)
         self.assertIn(f'Foto de {recentes[0]["imagem_credito"]}', bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.

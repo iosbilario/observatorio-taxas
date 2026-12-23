@@ -5,8 +5,15 @@
     <link>https://observatoriodetaxas.tec.br/noticias/</link>
     <description>Mudanças de regra, decisões e divulgações explicadas com fonte aberta e conta aberta.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 -0300</lastBuildDate>
     <atom:link href="https://observatoriodetaxas.tec.br/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>IPCA-15 sobe 0,67 por cento em dezembro e fecha 2026 em 5,08 por cento</title>
+      <link>https://observatoriodetaxas.tec.br/noticias/ipca-15-dezembro-2026-fecha-2026-em-5-08/</link>
+      <guid isPermaLink="true">https://observatoriodetaxas.tec.br/noticias/ipca-15-dezembro-2026-fecha-2026-em-5-08/</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Alimentação, Transportes e Habitação responderam por cerca de 82 por cento da alta do mês. O tomate subiu 16,52 por cento e a passagem aérea, 12,47 por cento.</description>
+    </item>
     <item>
       <title>Focus sobe o IPCA de 2027 para 5,38 por cento e corta o PIB para 0,60 por cento</title>
       <link>https://observatoriodetaxas.tec.br/noticias/focus-ipca-2027-5-38-pib-0-60/</link>
@@ -43,11 +50,11 @@
       <description>A Selic do cenário fica em 13,75 por cento até agosto de 2027. Mesmo assim, a inflação projetada só volta ao intervalo da meta no primeiro trimestre de 2028.</description>
     </item>
     <item>
-      <title>Conta de luz puxa o IPC-S, que sobe 0,76 por cento na segunda quadrissemana de dezembro</title>
+      <title>Conta de luz acelera de novo e o IPC-S sobe 0,82 por cento na terceira quadrissemana de dezembro</title>
       <link>https://observatoriodetaxas.tec.br/noticias/ipc-s-dezembro-2026-conta-de-luz/</link>
       <guid isPermaLink="true">https://observatoriodetaxas.tec.br/noticias/ipc-s-dezembro-2026-conta-de-luz/</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 -0300</pubDate>
-      <description>Habitação deu a maior contribuição e a alimentação seguiu com a maior taxa, a 1,94 por cento. Em 12 meses, o IPC-S acumula 4,85 por cento.</description>
+      <description>Habitação foi de 1,12 para 1,46 por cento e a tarifa de eletricidade residencial, de 5,54 para 6,68 por cento. Em 12 meses, o IPC-S acumula 4,91 por cento.</description>
     </item>
     <item>
       <title>Escala 5x2 começa com 42 horas e a hora do salário mínimo sobe para 7,72 reais</title>
