@@ -1693,3 +1693,7 @@
     ↳ Câmbio USD/BRL - compra: caiu de 5,6753 para 5,6629.
 [2026-12-22 17:17:28 +0000] Câmbio EUR/BRL - venda: 6.0795000 -> 6.0622000
     ↳ Câmbio EUR/BRL - venda: caiu de 6,0795 para 6,0622.
+[2026-12-23 13:17:25 +0000] IPCA-15 - variação mensal (%): 0.22 -> 0.67
+    ↳ IPCA-15 - variação mensal (%): subiu de 0,22 para 0,67.
+[2026-12-23 13:17:25 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355811 -> 355728
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355811 para 355728.

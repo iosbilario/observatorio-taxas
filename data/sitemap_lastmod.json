@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "f3ed327cc859242b",
+  "hash": "c48f187e62615059",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -12,7 +12,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "5249cdf1c94785da",
+  "hash": "86e025220c2a7d16",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -172,7 +172,7 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/": {
-  "hash": "8631ab8816e7d10b",
+  "hash": "da45fd607a1028d1",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
@@ -208,7 +208,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "22a0c819fe334370",
+  "hash": "0b55c0a70c09afef",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -268,7 +268,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "62a64778d8ed2fcf",
+  "hash": "969a5bdbe3a29f7f",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -276,7 +276,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "0932cb65c05745db",
+  "hash": "2a5394b0a96ef45d",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -356,8 +356,8 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/ipca-15/": {
-  "hash": "159d76d1cdb52816",
-  "lastmod": "2026-12-22"
+  "hash": "0700b346a214fa7e",
+  "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/ipca-administrados/": {
   "hash": "b1c1f3cc599ee0d3",
@@ -412,8 +412,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/reservas-internacionais/": {
-  "hash": "6aa8bdb590353115",
-  "lastmod": "2026-12-22"
+  "hash": "eb0ab5bf742d8782",
+  "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/resultado-nominal/": {
   "hash": "5db99df0d3111651",
@@ -520,7 +520,7 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "2b0b05a420986363",
+  "hash": "28426da1fa1be1d6",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -836,7 +836,7 @@
   "lastmod": "2026-12-20"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "b5e358bad6f51282",
+  "hash": "d2be76d7dbb92e9b",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/": {
@@ -1300,8 +1300,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "09dffb85181fe978",
-  "lastmod": "2026-12-22"
+  "hash": "14a3f1aa2d050833",
+  "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/resultado-nominal/": {
   "hash": "ed31e80436b93e2f",
@@ -1416,7 +1416,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "402a6be6308c3006",
+  "hash": "18f05be31b282f3a",
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {

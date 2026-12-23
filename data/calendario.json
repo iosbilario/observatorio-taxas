@@ -760,9 +760,9 @@
    "competencia": "2026-12",
    "data_prevista": "2026-12-23",
    "datas_anteriores": [],
-   "detectado_em": null,
+   "detectado_em": "2026-12-23T10:17:59-03:00",
    "divulgacao_oficial": null,
-   "estado": "previsto",
+   "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
     "conferido_em": "2026-12-23",
@@ -773,7 +773,7 @@
    "horario": null,
    "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
    "id": "ipca15-2026-12",
-   "publicado": false,
+   "publicado": true,
    "titulo": "IPCA-15 de dezembro de 2026"
   },
   {

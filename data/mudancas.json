@@ -1,6 +1,27 @@
 {
   "coletas": [
     {
+      "base": "0881bcb2fe3ee1134ad01c6b44ef6f9823f0649b",
+      "commit": null,
+      "gerado_em": "2026-12-23T10:17:59-03:00",
+      "novas": [
+        {
+          "codigo": 7478,
+          "data": "01/12/2026",
+          "nome": "IPCA-15 - variação mensal (%)",
+          "valor": "0.67"
+        },
+        {
+          "codigo": 13621,
+          "data": "22/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "355728"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "9c4a8379b0afe706c059b300b134c68d09f549e6",
       "commit": "0881bcb2fe3ee1134ad01c6b44ef6f9823f0649b",
       "gerado_em": "2026-12-23T09:18:11-03:00",
@@ -742,27 +763,6 @@
           "data": "15/12/2026",
           "nome": "Câmbio USD/BRL - venda",
           "valor": "5.7868"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "d5ece59fc5ca4a9a4bf8409427c5c6e10c274f18",
-      "commit": "bd29859c796aea4b72f3dc5c7fefbdf13ddcc7cd",
-      "gerado_em": "2026-12-15T13:17:41-03:00",
-      "novas": [
-        {
-          "codigo": 10813,
-          "data": "15/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.7862"
-        },
-        {
-          "codigo": 21619,
-          "data": "15/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.2208000"
         }
       ],
       "revisoes": [],
