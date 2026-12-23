@@ -214,8 +214,10 @@ def pagina(rel: str, titulo: str, descricao: str, corpo: str, ld: dict | None = 
 {corpo}
 </main>
 <footer>
+<div class="wrap">
 <!-- rodape:start -->
 <!-- rodape:end -->
+</div>
 </footer>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
