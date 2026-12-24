@@ -402,10 +402,15 @@ class Noticias(unittest.TestCase):
 
     def test_salario_minimo_com_embed_e_conta_aberta(self):
         for trecho in (
-            "Situação em 18 de dezembro de 2026",
+            "Situação em 24 de dezembro de 2026",
             "confirmou esse valor em 11 de dezembro",
             "o Congresso aprovou o Orçamento de 2027",
-            "Ainda falta o decreto",
+            "Decreto 13.219, de 23 de dezembro de 2026",
+            "edição extra do Diário Oficial da União",
+            "58,10 reais",
+            "8,30 reais",
+            "8,72 reais",
+            "planalto.gov.br",
             "1.743 reais",
             "122 reais a mais",
             "7,53 por cento",
