@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "e66c4687874520d2223234653195c8f25f393f6b",
+      "commit": null,
+      "gerado_em": "2026-12-24T00:17:54-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "24/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "3e087ab69e4397bb59f80847bc4ade4e38f4d021",
       "commit": "5fdd963343a433a17f817f981548e6d2ea159cce",
       "gerado_em": "2026-12-23T19:18:03-03:00",
@@ -763,21 +778,6 @@
           "nome": "CDI - acumulado no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "cafcf0ecf37c1782dfb105c7e2cfaf583515eccd",
-      "commit": "479dda73195c0aa89834c5f10496e03672f0cb88",
-      "gerado_em": "2026-12-16T00:17:44-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "16/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
