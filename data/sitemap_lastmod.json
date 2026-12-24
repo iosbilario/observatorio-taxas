@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "046b292619b52ad1",
+  "hash": "0e63384f2bca1c02",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -208,7 +208,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "9cfeaa50e9ee86bf",
+  "hash": "11023f77c5fb9395",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -268,7 +268,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "25f26b63c7ef031c",
+  "hash": "3f9472235ef79e0d",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -276,7 +276,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "6ffd432d1c585ef1",
+  "hash": "b952dc52aedf6298",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -412,8 +412,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/reservas-internacionais/": {
-  "hash": "eb0ab5bf742d8782",
-  "lastmod": "2026-12-23"
+  "hash": "58b021fd371b184e",
+  "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/resultado-nominal/": {
   "hash": "5db99df0d3111651",
@@ -484,8 +484,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/en/tesouro-direto/": {
-  "hash": "62a28afa81473548",
-  "lastmod": "2026-12-23"
+  "hash": "5d4997fd8297dedb",
+  "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/focus/": {
   "hash": "0f456d938cc2a383",
@@ -520,7 +520,7 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "e17f6b0506764042",
+  "hash": "07811f190cfcffc6",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -1300,8 +1300,8 @@
   "lastmod": "2026-12-23"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "14a3f1aa2d050833",
-  "lastmod": "2026-12-23"
+  "hash": "4a6375628ceb65d2",
+  "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/indicadores/resultado-nominal/": {
   "hash": "ed31e80436b93e2f",
@@ -1416,7 +1416,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "c326aa6996f6f99e",
+  "hash": "df53fee21ba692e9",
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
@@ -3852,8 +3852,8 @@
   "lastmod": "2026-12-14"
  },
  "https://observatoriodetaxas.tec.br/tesouro-direto/": {
-  "hash": "31a31aec85a6eb40",
-  "lastmod": "2026-12-23"
+  "hash": "a03ce514cf7b3384",
+  "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/var.html": {
   "hash": "f056cbc2366161de",
