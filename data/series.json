@@ -10,10 +10,10 @@
   },
   {
     "codigo": 1178,
-    "data_referencia": "23/12/2026",
+    "data_referencia": "24/12/2026",
     "grupo": "Juros",
     "nome": "Selic anualizada (% a.a.)",
-    "pontos": 3004,
+    "pontos": 3005,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -24,7 +24,7 @@
     "nome": "Selic - acumulada no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.87"
+    "valor_atual": "0.92"
   },
   {
     "codigo": 226,
@@ -199,30 +199,30 @@
   },
   {
     "codigo": 1,
-    "data_referencia": "23/12/2026",
+    "data_referencia": "24/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - venda",
-    "pontos": 3004,
-    "ultima_mudanca": "23/12/2026",
-    "valor_atual": "5.6568"
+    "pontos": 3005,
+    "ultima_mudanca": "24/12/2026",
+    "valor_atual": "5.6779"
   },
   {
     "codigo": 10813,
-    "data_referencia": "23/12/2026",
+    "data_referencia": "24/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio USD/BRL - compra",
-    "pontos": 3004,
-    "ultima_mudanca": "23/12/2026",
-    "valor_atual": "5.6562"
+    "pontos": 3005,
+    "ultima_mudanca": "24/12/2026",
+    "valor_atual": "5.6772"
   },
   {
     "codigo": 21619,
-    "data_referencia": "23/12/2026",
+    "data_referencia": "24/12/2026",
     "grupo": "Câmbio",
     "nome": "Câmbio EUR/BRL - venda",
-    "pontos": 3002,
-    "ultima_mudanca": "23/12/2026",
-    "valor_atual": "6.0358000"
+    "pontos": 3003,
+    "ultima_mudanca": "24/12/2026",
+    "valor_atual": "6.0765000"
   },
   {
     "codigo": 24363,
