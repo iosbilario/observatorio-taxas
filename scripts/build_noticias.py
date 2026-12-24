@@ -268,14 +268,14 @@ ARTIGOS = [
         "resumo": ("Mesmo salário em menos horas muda o preço da hora. No piso de 1.621 reais, ela sai de "
                    "7,37 para 7,72 reais, e vai a 8,11 reais quando a jornada cair para 40 horas."),
         "publicado": date(2026, 12, 16),
-        "revisado": date(2026, 12, 16),
+        "revisado": date(2026, 12, 24),
         "imagem": "foto-relogio.jpg",
         "imagem_credito": "Meshack Emmanuel Kazanshyi, via Pexels",
         "imagem_alt": "Pessoa segurando um relógio de parede grande na frente do rosto",
         "imagem_largura": 1200,
         "imagem_altura": 675,
         "audio": "audio.mp3",
-        "audio_segundos": 708,
+        "audio_segundos": 715,
     },
     {
         "slug": "ptax-dezembro-2026-dolar-do-contrato",
@@ -333,22 +333,23 @@ ARTIGOS = [
     },
     {
         "slug": "salario-minimo-2027-1743-reais",
-        "titulo": "Salário mínimo de 2027 deve ser R$ 1.743, falta o decreto",
-        "h1": "Salário mínimo de 2027 deve ser de 1.743 reais, falta o decreto",
-        "desc": ("A conta da regra de valorização fechou em 1.743 reais para 2027, com INPC de 4,89 por cento "
-                 "e ganho real de 2,5 por cento. Veja a conta aberta, a série histórica e o que muda junto."),
-        "resumo": ("São 122 reais a mais que os 1.621 de 2026, alta de 7,53 por cento. O Congresso aprovou "
-                   "o Orçamento de 2027 com esse valor em 17 de dezembro. Ainda falta o decreto para o piso "
-                   "valer a partir de 1º de janeiro de 2027."),
+        "titulo": "Salário mínimo de 2027 é R$ 1.743, decreto publicado",
+        "h1": "Salário mínimo de 2027 é de 1.743 reais, decreto publicado",
+        "desc": ("O Decreto 13.219, de 23 de dezembro de 2026, fixou o salário mínimo de 2027 em 1.743 reais, "
+                 "com INPC de 4,89 por cento e ganho real de 2,5 por cento. Veja a conta aberta, o valor por "
+                 "dia e por hora e o que muda junto."),
+        "resumo": ("São 122 reais a mais que os 1.621 de 2026, alta de 7,53 por cento. O Decreto 13.219, "
+                   "publicado em edição extra do Diário Oficial da União em 23 de dezembro, fixou o piso em "
+                   "1.743 reais a partir de 1º de janeiro de 2027, com 58,10 reais por dia e 8,30 reais por hora."),
         "publicado": date(2026, 12, 14),
-        "revisado": date(2026, 12, 18),
+        "revisado": date(2026, 12, 24),
         "imagem": "foto-carteira.jpg",
         "imagem_credito": "Marcello Casal Jr, Agência Brasil",
         "imagem_alt": "Carteira de Trabalho e Previdência Social azul em primeiro plano, com uma mão escrevendo ao lado",
         "imagem_largura": 1200,
         "imagem_altura": 675,
         "audio": "audio.mp3",
-        "audio_segundos": 479,
+        "audio_segundos": 539,
     },
     {
         "slug": "focus-ipca-2026-5-20-por-cento",
@@ -755,11 +756,13 @@ nova situação e a data de revisão.</p>
 def corpo_salario_minimo_2027() -> str:
     return """
 <div class="situacao">
-<p><strong>Situação em 18 de dezembro de 2026.</strong> A conta da regra de valorização fechou em 1.743 reais para o
-salário mínimo de 2027, e o Ministério do Planejamento e Orçamento confirmou esse valor em 11 de dezembro.
-Na noite de 17 de dezembro, o Congresso aprovou o Orçamento de 2027 com o mínimo atualizado de 1.743 reais,
-e o texto seguiu para sanção presidencial. Ainda falta o decreto presidencial que oficializa o piso, esperado
-para antes do Natal. Enquanto o decreto não sai, o valor que vale é o de 2026, de 1.621 reais.</p>
+<p><strong>Situação em 24 de dezembro de 2026.</strong> O salário mínimo de 2027 agora é oficial. A conta da regra
+de valorização fechou em 1.743 reais, o Ministério do Planejamento e Orçamento confirmou esse valor em 11 de dezembro
+e o Congresso aprovou o Orçamento de 2027 com esse valor em 17 de dezembro. O Decreto 13.219, de 23
+de dezembro de 2026, publicado em edição extra do Diário Oficial da União no mesmo dia, fixou o piso em 1.743
+reais a partir de 1º de janeiro de 2027. O decreto também fixa o valor diário em 58,10 reais e o valor horário
+em 8,30 reais a partir de janeiro, com divisor de 210 horas, e em 8,72 reais a partir de 16 de dezembro de
+2027, com divisor de 200 horas.</p>
 </div>
 
 <figure class="foto">
@@ -772,9 +775,11 @@ sob a licença <a href="https://creativecommons.org/licenses/by/3.0/br/deed.pt">
 imagem foi recortada para o formato da página.</figcaption>
 </figure>
 
-<p class="resposta">Se o decreto confirmar a conta, o salário mínimo passa de 1.621 para 1.743 reais em
-1º de janeiro de 2027. São 122 reais a mais por mês, uma alta de 7,53 por cento. O reajuste junta a reposição
-da inflação medida pelo INPC com um ganho real de 2,5 por cento, que é o teto da regra atual.</p>
+<p class="resposta">O salário mínimo passa de 1.621 para 1.743 reais em 1º de janeiro de 2027. São 122 reais a mais
+por mês, uma alta de 7,53 por cento. O reajuste junta a reposição da inflação medida pelo INPC com um
+ganho real de 2,5 por cento, que é o teto da regra atual. Por dia, o piso vale 58,10 reais. Por hora, vale
+8,30 reais a partir de janeiro e 8,72 reais a partir de 16 de dezembro de 2027, quando o divisor da jornada
+cai de 210 para 200 horas.</p>
 
 <h2>A conta aberta</h2>
 <p>A política de valorização da Lei 14.663 de 2023 manda corrigir o piso pelo INPC acumulado nos 12 meses até
@@ -793,8 +798,9 @@ Congresso em agosto. Na época, a projeção usava crescimento menor para o PIB 
 2,5 por cento empurrou a conta para cima, mesmo com o INPC vindo um pouco abaixo do previsto.</p>
 <p>O Orçamento de 2027 foi aprovado pelo Congresso na noite de 17 de dezembro e seguiu para sanção
 presidencial. As contas do relatório aprovado na Comissão Mista de Orçamento usaram 1.741 reais, e a Agência
-Brasil registrou o texto aprovado com o salário mínimo atualizado de 1.743 reais. O Orçamento trabalha com o
-valor, mas quem fixa o piso é o decreto, e é o número do decreto que vai valer em janeiro.</p>
+Brasil registrou o texto aprovado com o salário mínimo atualizado de 1.743 reais. O Orçamento trabalhou com
+o valor, e quem fixou o piso foi o decreto. O Decreto 13.219 saiu em edição extra do Diário Oficial da União
+em 23 de dezembro e confirmou os 1.743 reais, sem mudar a conta.</p>
 <p>Na coleta do Observatório, o INPC de 12 meses até novembro também fecha em 4,89 por cento, calculado mês a
 mês a partir da série 188 do Banco Central. É o mesmo número divulgado pelo IBGE, o que permite conferir a
 conta aqui dentro, sem depender só da manchete.</p>
@@ -802,8 +808,8 @@ conta aqui dentro, sem depender só da manchete.</p>
 <h2>A série histórica, no gráfico do próprio site</h2>
 <p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
 gráficos do Observatório, mostrando a série 1619 do Banco Central, que é o salário mínimo nacional em reais.
-Ele se atualiza sozinho a cada coleta. Quando o decreto sair e a série registrar o valor novo, o degrau de
-2027 aparece aqui sem ninguém precisar trocar a imagem.</p>
+Ele se atualiza sozinho a cada coleta. Quando a série registrar o valor do decreto, o degrau de 2027 aparece
+aqui sem ninguém precisar trocar a imagem.</p>
 <figure class="embed">
 <iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
 style="border:0;width:100%;max-width:100%" loading="lazy"
@@ -813,8 +819,8 @@ de Taxas, atualizado a cada coleta. A página completa da série fica em
 <a href="../../indicadores/salario-minimo/">Salário mínimo</a>.</figcaption>
 </figure>
 <p>O que a série mostra é um piso que sobe todo janeiro e fica parado o resto do ano. Foi assim de 1.518 reais
-em 2025 para 1.621 reais em 2026, alta de 6,79 por cento. A alta desenhada para 2027, de 7,53 por cento, é
-maior porque a inflação do INPC veio mais alta e o ganho real encostou no teto de novo.</p>
+em 2025 para 1.621 reais em 2026, alta de 6,79 por cento. A alta de 2027, de 7,53 por cento, é maior porque
+a inflação do INPC veio mais alta e o ganho real encostou no teto de novo.</p>
 
 <h2>O que muda junto com o piso</h2>
 <p>O salário mínimo é a régua de vários pagamentos. Quando ele sobe 122 reais, tudo que foi fixado como
@@ -838,14 +844,16 @@ inflação do período, e a nossa <a href="../../reajuste/">calculadora de reaju
 séries coletadas. Contrato atrelado ao salário mínimo segue o piso, e aí o reajuste de janeiro é o de
 7,53 por cento, maior que a inflação de 4,89 por cento porque carrega o ganho real junto.</p>
 
-<h2>O que ainda falta</h2>
-<p>Falta o decreto. O valor oficial do salário mínimo sai por decreto presidencial publicado no fim de
-dezembro, com vigência a partir de 1º de janeiro. No ano passado, o decreto do piso de 2026 saiu em 23 de
-dezembro, e a expectativa é que o de 2027 também saia antes do Natal. A conta está fechada, confirmada pelo
-Ministério do Planejamento e Orçamento e aprovada no Orçamento de 2027, mas nada disso é o valor oficial.
-Se o decreto trouxer outro número, é o número do decreto que vale.</p>
+<h2>O decreto e a vigência</h2>
+<p>O Decreto 13.219, de 23 de dezembro de 2026, foi publicado em edição extra do Diário Oficial da União no
+mesmo dia e entra em vigor em 1º de janeiro de 2027. É esse texto que fixa o valor oficial, de 1.743 reais
+por mês, 58,10 reais por dia e 8,30 reais por hora a partir de janeiro, com o divisor de 210 horas ligado à
+jornada de 42 horas. A partir de 16 de dezembro de 2027, o divisor cai para 200 horas e a hora passa a 8,72
+reais, sem mudar o valor mensal. No ano passado, o decreto do piso de 2026 também saiu em 23 de dezembro.</p>
+<p>O salário de dezembro de 2026 continua calculado pelo piso antigo, de 1.621 reais, mesmo quando o
+pagamento cai nos primeiros dias de janeiro. O valor novo vale para o trabalho de janeiro de 2027 em diante.</p>
 <p>Este texto é informativo e não é orientação jurídica ou trabalhista. Para folha de pagamento, benefício ou
-contrato, confira o decreto quando ele for publicado e a regra do seu caso.</p>
+contrato, confira o decreto e a regra do seu caso.</p>
 
 <h2>Para continuar a conta</h2>
 <p>
@@ -859,14 +867,15 @@ contrato, confira o decreto quando ele for publicado e a regra do seu caso.</p>
 
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
+<li>Presidência da República. <a href="http://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm">Decreto 13.219, de 23 de dezembro de 2026</a>, que dispõe sobre o valor do salário mínimo a vigorar a partir de 1º de janeiro de 2027, publicado em edição extra do Diário Oficial da União em 23 de dezembro de 2026. Fixa 1.743 reais por mês, 58,10 reais por dia, 8,30 reais por hora com divisor 210 e 8,72 reais por hora com divisor 200 a partir de 16 de dezembro de 2027.</li>
 <li>IBGE, Agência de Notícias. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro">IPCA fica em 0,36 por cento em novembro</a>, com o INPC de 0,41 por cento no mês e 4,89 por cento em 12 meses. Divulgado em 11 de dezembro de 2026.</li>
 <li>Contábeis. <a href="https://www.contabeis.com.br/noticias/81757/salario-minimo-2027-sera-de-r-1-743/">Salário mínimo 2027 será de 1.743 reais</a>, com a confirmação do Ministério do Planejamento e Orçamento e as etapas da conta. Publicado em 14 de dezembro de 2026.</li>
 <li>Agência Brasil. <a href="https://www.ipe.jor.br/noticia/20046/poderes/congresso-aprova-orcamento-para-2027-com-despesas-de-r-7-5-trilhoes.html">Congresso aprova orçamento para 2027 com despesas de R$ 7,5 trilhões</a>, com a aprovação do Orçamento de 2027 em sessão conjunta na noite de 17 de dezembro e o salário mínimo atualizado de 1.743 reais no texto que seguiu para sanção. Publicado em 17 de dezembro de 2026, republicado pelo portal do Jornal Ipê.</li>
 <li>SBT News. <a href="http://sbt.news/noticia/economia/salario-minimo-como-ficam-bpc-seguro-desemprego-e-pensao-do-inss">Salário mínimo, como ficam BPC, seguro-desemprego e pensão do INSS</a>. Consultado em 14 de dezembro de 2026.</li>
 <li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional, e série 188, INPC variação mensal, com o INPC calculado pelo IBGE. Valores consultados na coleta do Observatório em 14 de dezembro de 2026. A regra de valorização é a da Lei 14.663 de 2023, com o limite de ganho real da Lei 15.077 de 2024.</li>
 </ul>
-<p class="mut">Quando o decreto for publicado, este mesmo texto será atualizado com o valor oficial, o link para
-a publicação e a data de revisão.</p>
+<p class="mut">Texto atualizado em 24 de dezembro de 2026 com o valor oficial do Decreto 13.219, publicado em
+edição extra do Diário Oficial da União em 23 de dezembro de 2026.</p>
 """
 
 
@@ -1320,10 +1329,10 @@ antigo e sem cláusula de reajuste fica defasado em relação ao custo de quem e
 
 <h2>Jornada e salário são ganhos diferentes</h2>
 <p>Em janeiro entra outra mudança, que não tem nada a ver com a escala. A conta de valorização do salário
-mínimo fechou em 1.743 reais para 2027, alta de 7,53 por cento sobre os 1.621 reais, ainda aguardando o
-decreto que oficializa o piso. Nós abrimos essa conta em outro texto, com o INPC de 4,89 por cento e o ganho
-real de 2,5 por cento.</p>
-<p>Se o decreto confirmar os 1.743 reais, os dois efeitos se somam na hora. O piso novo na jornada de 42 horas
+mínimo fechou em 1.743 reais para 2027, alta de 7,53 por cento sobre os 1.621 reais, e o Decreto 13.219, de
+23 de dezembro de 2026, oficializou o piso nesse valor. Nós abrimos essa conta em outro texto, com o INPC
+de 4,89 por cento e o ganho real de 2,5 por cento.</p>
+<p>Com o piso oficializado em 1.743 reais, os dois efeitos se somam na hora. O piso novo na jornada de 42 horas
 dá 1.743 dividido por 210, que é 8,30 reais por hora. Comparado com os 7,37 reais de hoje na jornada antiga,
 é uma alta de 12,65 por cento no valor da hora em menos de um mês. Desses, 7,53 por cento vêm do salário
 maior e 4,76 por cento vêm da jornada menor. Separar as duas origens importa para não atribuir à escala o
@@ -1336,9 +1345,8 @@ do salário do mês, que continua o mesmo até o piso novo entrar.</p>
 <h2>A série histórica, no gráfico do próprio site</h2>
 <p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
 gráficos do Observatório, mostrando a série 1619 do Banco Central, o salário mínimo nacional em reais, desde
-2020. Ele se atualiza sozinho a cada coleta. Quando o decreto do piso de 2027 sair e a série registrar o
-valor novo, o degrau aparece aqui sem ninguém precisar trocar a imagem, e a conta da hora de 8,30 reais passa
-a ser a conta vigente.</p>
+2020. Ele se atualiza sozinho a cada coleta. Quando a série registrar o valor novo, o degrau aparece aqui
+sem ninguém precisar trocar a imagem, e a conta da hora de 8,30 reais é a conta vigente a partir de janeiro.</p>
 <figure class="embed">
 <iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
 style="border:0;width:100%;max-width:100%" loading="lazy"
@@ -1372,11 +1380,12 @@ escala, folha de pagamento ou contrato, confira a norma coletiva da sua categori
 <li>Supremo Tribunal Federal. <a href="https://noticias.stf.jus.br/postsnoticias/stf-mantem-regra-de-transicao-para-implementacao-da-jornada-5x2/">STF mantém regra de transição para implementação da jornada 5x2</a>, liminar do ministro Flávio Dino nas ADIs 8.041 e 8.042, com a distribuição em cinco dias de até 8 horas e 24 minutos até 15 de dezembro de 2027. Publicado em 12 de novembro de 2026.</li>
 <li>Supremo Tribunal Federal. <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2/">STF requisita informações do governo federal sobre regulamentação da escala 5x2</a>, com o Decreto 13.173 de 2026, a Portaria MTE 2.041 de 2026 e o julgamento conjunto das quatro ações. Publicado em 26 de novembro de 2026.</li>
 <li>Presidência da República. <a href="https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm">Decreto 13.173, de 19 de novembro de 2026</a>, artigo 5º, com o divisor 210 na jornada de 42 horas e o divisor 200 na de 40 horas, prevalecendo o mais favorável ao empregado.</li>
-<li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional de 1.621 reais, e série 188, INPC variação mensal calculado pelo IBGE, com 4,89 por cento em 12 meses até novembro. Valores consultados na coleta do Observatório em 16 de dezembro de 2026. A conta do piso de 2027, de 1.743 reais aguardando decreto, está no texto do salário mínimo linkado acima.</li>
+<li>Banco Central do Brasil, SGS série 1619, salário mínimo nacional de 1.621 reais, e série 188, INPC variação mensal calculado pelo IBGE, com 4,89 por cento em 12 meses até novembro. Valores consultados na coleta do Observatório em 16 de dezembro de 2026. A conta do piso de 2027, de 1.743 reais oficializado pelo Decreto 13.219, de 23 de dezembro de 2026, está no texto do salário mínimo linkado acima.</li>
 <li>Foto de <a href="https://www.pexels.com/photo/the-hand-of-time-27726018/">Meshack Emmanuel Kazanshyi, via Pexels</a>, sob a <a href="https://www.pexels.com/license/">licença do Pexels</a>.</li>
 </ul>
-<p class="mut">Quando o acórdão do STF for publicado, ou quando o decreto do salário mínimo de 2027 sair, este
-mesmo texto será atualizado com o que mudar na conta e a data de revisão.</p>
+<p class="mut">Texto atualizado em 24 de dezembro de 2026 com a oficialização do piso de 2027 pelo Decreto
+13.219. Quando o acórdão do STF for publicado, este mesmo texto será atualizado com o que mudar na conta e
+a data de revisão.</p>
 """
 
 
@@ -2395,8 +2404,8 @@ contínua prevê para esse caso.</p>
 cheio acumulado em 12 meses até o mês do aniversário do contrato, e o valor de dezembro só sai em janeiro.
 A prévia diz a direção, e a nossa <a href="../../reajuste/">calculadora de reajuste</a> faz a conta com a
 série oficial quando ela fechar.</p>
-<p><strong>Benefício e piso.</strong> O salário mínimo de 2027 já tem valor confirmado de 1.743 reais e só
-falta o decreto, como mostramos na <a href="../salario-minimo-2027-1743-reais/">notícia do piso</a>. Quem
+<p><strong>Benefício e piso.</strong> O salário mínimo de 2027 já é oficial, de 1.743 reais, fixado pelo
+Decreto 13.219, de 23 de dezembro de 2026, como mostramos na <a href="../salario-minimo-2027-1743-reais/">notícia do piso</a>. Quem
 recebe benefício acima do piso depende do INPC de 2026, que o IBGE divulga junto com o IPCA de dezembro,
 em janeiro.</p>
 <p><strong>Compra do mês.</strong> A leitura prática é a da feira e do mercado. Alimentação em casa subiu
