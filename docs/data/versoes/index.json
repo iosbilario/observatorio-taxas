@@ -10,13 +10,13 @@
    "codigo": 1178,
    "nome": "Selic efetiva (anualizada)",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 136
+   "versoes": 137
   },
   {
    "codigo": 4390,
    "nome": "Selic acumulada no mês",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 136
+   "versoes": 137
   },
   {
    "codigo": 226,
@@ -136,19 +136,19 @@
    "codigo": 1,
    "nome": "Dólar",
    "primeira": "2026-06-15T12:55:43-03:00",
-   "versoes": 136
+   "versoes": 137
   },
   {
    "codigo": 10813,
    "nome": "Dólar (compra)",
    "primeira": "2026-06-15T15:06:04-03:00",
-   "versoes": 135
+   "versoes": 136
   },
   {
    "codigo": 21619,
    "nome": "Euro",
    "primeira": "2026-06-15T14:42:22-03:00",
-   "versoes": 135
+   "versoes": 136
   },
   {
    "codigo": 24363,
