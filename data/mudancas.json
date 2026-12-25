@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "b9b7336a1018a8a42b715f23fe2822772c68fd10",
+      "commit": null,
+      "gerado_em": "2026-12-25T00:17:55-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "25/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "e1434f40d541c763663c55548be33cfbdb7a990d",
       "commit": "fb1af85d642e1d7ebb0bdbf50803c33ae4046556",
       "gerado_em": "2026-12-24T13:31:26-03:00",
@@ -783,21 +798,6 @@
           "nome": "Selic - acumulada no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "bef237b2a11199cf2ffb609371c58d0f52495914",
-      "commit": "1acd700ac1c7a415d9bfd34621156868f4320605",
-      "gerado_em": "2026-12-16T14:17:43-03:00",
-      "novas": [
-        {
-          "codigo": 1,
-          "data": "16/12/2026",
-          "nome": "Câmbio USD/BRL - venda",
-          "valor": "5.7691"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
