@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "f0c919caf98183ed",
+  "hash": "cb61bc0fc9d610a1",
   "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -12,7 +12,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "c64688aaf768ce90",
+  "hash": "8e2b24a530146aa4",
   "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -212,8 +212,8 @@
   "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
-  "hash": "5a8b8cd5b047237b",
-  "lastmod": "2026-12-19"
+  "hash": "dd4174fa4611ef21",
+  "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/cdi/2026-10/": {
   "hash": "c75c270619a85489",
@@ -242,6 +242,10 @@
  "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W51/": {
   "hash": "b56ed475e2378b3b",
   "lastmod": "2026-12-19"
+ },
+ "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W52/": {
+  "hash": "a6273fda5bd3c1e5",
+  "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/ipca/2026-10/": {
   "hash": "8054583ee0778eaa",
@@ -740,8 +744,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "9ce91f4e3c851509",
-  "lastmod": "2026-12-24"
+  "hash": "1ec4814cfe54f7b4",
+  "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/indicadores/empregos-formais/": {
   "hash": "0b798ba2c164b102",
@@ -1416,7 +1420,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "083e549d49722502",
+  "hash": "62fa9123641625df",
   "lastmod": "2026-12-26"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {

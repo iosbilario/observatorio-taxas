@@ -1,0 +1,21 @@
+﻿Observatório de Taxas;Dólar PTAX na semana de 21/12 a 25/12/2026: R$ 5,6779, −0,05% na semana
+Série;"Dólar PTAX (venda), produzido por Banco Central do Brasil; SGS 1"
+Recorte;semana de 21/12 a 25/12/2026
+Transformação;"variação em reais = cotação − cotação de comparação; em percentual = cotação ÷ cotação de comparação − 1"
+Unidade;R$ por dólar (PTAX de venda)
+Versão dos dados;f6c2fb8ed8bee535b237e0ff6f6cbea5aff21a2d
+Regra;leitura-ptax-semanal-v1
+Registrado em;2026-12-26T03:03:30Z
+Citar (link permanente);https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W52/
+Acompanhar (visão atualizada);https://observatoriodetaxas.tec.br/indicadores/dolar/#leitura
+
+Dia;Semana;PTAX de venda (R$)
+segunda-feira 14/12/2026;anterior;5,7686
+terça-feira 15/12/2026;anterior;5,7868
+quarta-feira 16/12/2026;anterior;5,7691
+quinta-feira 17/12/2026;anterior;5,7256
+sexta-feira 18/12/2026;anterior;5,6807
+segunda-feira 21/12/2026;encerrada;5,6759
+terça-feira 22/12/2026;encerrada;5,6635
+quarta-feira 23/12/2026;encerrada;5,6568
+quinta-feira 24/12/2026;encerrada;5,6779
