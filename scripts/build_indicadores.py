@@ -788,7 +788,8 @@ PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
           ("Guia do reajuste de aluguel", "/guias/reajuste-de-aluguel/", "Como a conta do reajuste funciona.")],
     190: [("Correção pelo IGP-DI", "/correcao/igpdi/", "Um valor antigo corrigido pelo IGP-DI."),
           ("IPCA, IGP-M, INPC ou IGP-DI", "/guias/ipca-igpm-inpc-igpdi/", "Qual índice serve para cada contrato.")],
-    7478: [("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "O IPCA fechado, mês, ano e 12 meses."),
+    7478: [("IPCA-E, o acumulado no trimestre", "/ipca-e/", "O IPCA-15 dos três meses do trimestre, composto."),
+           ("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "O IPCA fechado, mês, ano e 12 meses."),
            ("Calendário de divulgações", "/calendario/", "Quando sai o próximo IPCA e o próximo IPCA-15.")],
     1: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "PTAX de compra e venda e a conversão."),
         ("Guia do dólar PTAX", "/guias/dolar-ptax/", "Como a taxa oficial é calculada."),
@@ -1196,6 +1197,9 @@ def main() -> None:
     build_ipca_regiao_grupo.main([])
     import build_multa_juros
     build_multa_juros.main()
+    # IPCA-E: derivado do IPCA-15 (7478) já coletado, sem série nova.
+    import build_ipcae
+    build_ipcae.main([])
 
 
 if __name__ == "__main__":
