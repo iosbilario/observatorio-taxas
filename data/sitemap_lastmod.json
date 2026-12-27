@@ -844,8 +844,8 @@
   "lastmod": "2026-12-20"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "5996a136a2190280",
-  "lastmod": "2026-12-24"
+  "hash": "91bb9a72bf157449",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/": {
   "hash": "1d38da3e4df7f670",
@@ -1418,6 +1418,10 @@
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
   "hash": "8d70e0f5f9784611",
   "lastmod": "2026-12-24"
+ },
+ "https://observatoriodetaxas.tec.br/ipca-e/": {
+  "hash": "791da872a8316b19",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/juro-real-hoje/": {
   "hash": "4f00cb8d80898105",
