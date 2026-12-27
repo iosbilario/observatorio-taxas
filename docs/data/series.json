@@ -243,6 +243,15 @@
     "valor_atual": "109.94936"
   },
   {
+    "codigo": 22109,
+    "data_referencia": "01/07/2026",
+    "grupo": "Atividade & Emprego",
+    "nome": "PIB - índice de volume trimestral com ajuste sazonal (média de 1995 = 100)",
+    "pontos": 123,
+    "ultima_mudanca": "01/07/2026",
+    "valor_atual": "198.03"
+  },
+  {
     "codigo": 28763,
     "data_referencia": "01/10/2026",
     "grupo": "Atividade & Emprego",

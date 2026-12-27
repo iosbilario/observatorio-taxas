@@ -77,6 +77,7 @@ SERIES_EN: dict[int, dict] = {
     4466: dict(name="IPCA core inflation, trimmed mean (monthly)", desc="Core IPCA inflation using the smoothed trimmed mean, calculated by the central bank to strip out the most extreme price changes and reveal the underlying trend."),
     13521: dict(name="Inflation target (center)", desc="Center of the annual inflation target set by the National Monetary Council, one point per year, the benchmark against which 12-month IPCA is compared."),
     24364: dict(name="IBC-Br economic activity index (seasonally adjusted)", desc="Monthly index tracking Brazilian economic activity, seasonally adjusted version highlighted by the central bank, often read as a preview of GDP."),
+    22109: dict(name="GDP volume index (quarterly, seasonally adjusted)", desc="Brazil's gross domestic product as a volume index (average of 1995 = 100), seasonally adjusted, from IBGE's Quarterly National Accounts, distributed by the central bank through the SGS."),
     28763: dict(name="Formal employment stock (CAGED)", desc="Total stock of formal employment contracts at month-end, from the Labor Ministry's Novo CAGED registry, distributed by the central bank."),
     29037: dict(name="Household indebtedness", desc="Household debt to the financial system as a share of income accumulated over the previous 12 months, including mortgage credit."),
     29034: dict(name="Household debt-service burden", desc="Seasonally adjusted share of monthly household income absorbed by debt service (interest and amortization) owed to the financial system."),
@@ -356,6 +357,9 @@ NEXT_EN: dict[int, list[tuple[str, str, str]]] = {
             ("Focus bulletin", "/en/focus/", "Market projections for inflation.")],
     24364: [("IBC-Br without seasonal adjustment", "/en/indicadores/ibc-br/", "The same GDP preview, unadjusted."),
             ("Unemployment rate", "/en/indicadores/desemprego/", "The labor-market side of activity.")],
+    22109: [("IBC-Br, seasonally adjusted", "/en/indicadores/ibc-br-ajustado/", "The central bank's monthly preview of the same activity."),
+            ("Focus bulletin", "/en/focus/", "Market projections for GDP."),
+            ("Unemployment rate", "/en/indicadores/desemprego/", "The labor-market side of activity.")],
     28763: [("Unemployment rate", "/en/indicadores/desemprego/", "The formal-jobs stock next to unemployment."),
             ("National minimum wage", "/en/indicadores/salario-minimo/", "The floor for formal workers.")],
     29037: [("Household debt-service burden", "/en/indicadores/comprometimento-de-renda/", "How much of the salary is already committed."),
@@ -524,7 +528,7 @@ Free, no sign-up, open code.</p>
 <caption>Latest value of each indicator, with reference date and source</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Latest value</th><th scope="col">Reference date</th><th scope="col">Source</th></tr></thead>
 <tbody>{linhas}</tbody>
 </table></div>
-<p class="mut">All 48 series: <a href="indicadores/">indicators index</a>.
+<p class="mut">All {len(SERIES_EN)} series: <a href="indicadores/">indicators index</a>.
 Collection attempted every hour; each change becomes an auditable Git commit.</p>
 </section>
 <section class="card bento-ferramentas">
