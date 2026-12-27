@@ -160,7 +160,7 @@ cruzeiros reais, então ela fica fora da consulta. O euro começa em 31/12/1998,
 <li>Histórico completo usado pela consulta: <a href="/data/ptax.json">ptax.json</a></li>
 </ul></section>
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
-<p><a class="pill" href="/quanto-vale-o-dolar-hoje/">Quanto vale o dólar hoje</a>
+<p><a class="pill" href="/quanto-vale-o-dolar-hoje/">Quanto vale o dólar hoje</a><a class="pill" href="/ptax/">PTAX ano a ano</a>
 <a class="pill" href="/comparador/">Comparador Selic, CDI e IPCA</a><a class="pill" href="/indicadores/">Todos os indicadores</a></p></section>
 </article>"""
     rodape = """
@@ -184,6 +184,9 @@ def main() -> None:
     out.write_text(pagina(series), encoding="utf-8")
     total = sum(len(v) for v in series.values())
     print(f"PTAX por data: {total} boletins em docs/data/ptax.json e página gerada.")
+    # As páginas de ano (mês a mês) saem das mesmas séries montadas aqui.
+    import build_ptax_anos
+    build_ptax_anos.main(series)
 
 
 if __name__ == "__main__":
