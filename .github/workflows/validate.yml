@@ -47,7 +47,11 @@ jobs:
       # 2) Os geradores reproduzem o docs/ commitado? Pega PR que mudou um
       #    script sem regenerar as páginas (ou o contrário). docs/index.html
       #    fica de fora: o carimbo do boletim leva o hash do commit, que no PR
-      #    é o merge ref.
+      #    é o merge ref. docs/resumo-do-mes/resumo.png também fica de fora:
+      #    os bytes da imagem dependem da versão do Pillow que renderiza, e
+      #    um ambiente com Pillow diferente do pin do requirements.txt gera
+      #    bytes diferentes com o mesmo conteúdo. A imagem é atualizada
+      #    quando a regeneração roda no ambiente do CI, que usa o pin.
       - name: Regenerar as páginas como o monitor.yml faz
         run: |
           python scripts/build_pages.py
@@ -67,7 +71,7 @@ jobs:
 
       - name: Conferir que a regeneração não mudou nada
         run: |
-          if ! git diff --exit-code --stat -- . ':(exclude)docs/index.html'; then
+          if ! git diff --exit-code --stat -- . ':(exclude)docs/index.html' ':(exclude)docs/resumo-do-mes/resumo.png'; then
             echo "::error::Os geradores produzem um docs/ diferente do commitado. Rode o pipeline e commite o resultado."
             exit 1
           fi
