@@ -744,12 +744,12 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar-compra/": {
-  "hash": "747be1408fbb75e2",
-  "lastmod": "2026-12-24"
+  "hash": "3f6419c1b8c9d148",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/dolar/": {
-  "hash": "1ec4814cfe54f7b4",
-  "lastmod": "2026-12-26"
+  "hash": "23a888339952df1b",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/empregos-formais/": {
   "hash": "0b798ba2c164b102",
@@ -760,8 +760,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
-  "hash": "76b9c5beb94cdfef",
-  "lastmod": "2026-12-24"
+  "hash": "de318e2017eec831",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/fevereiro-2015/": {
   "hash": "5e7f7d622b1a2ae4",
@@ -1494,6 +1494,10 @@
  "https://observatoriodetaxas.tec.br/privacidade/": {
   "hash": "d368acce5cc3fcb1",
   "lastmod": "2026-12-21"
+ },
+ "https://observatoriodetaxas.tec.br/ptax-por-data/": {
+  "hash": "e7e663c33a830e1e",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/qual-a-selic-hoje/": {
   "hash": "9c13cc6ed0a5b95a",
