@@ -770,7 +770,8 @@ PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
           ("Rendimento da poupança", "/indicadores/poupanca/", "A taxa do mês, com histórico e fonte.")],
     25: [("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "A regra atual, para comparar com a antiga."),
          ("Rendimento da poupança", "/indicadores/poupanca/", "Depósitos a partir de 04/05/2012.")],
-    195: [("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "Quanto rendem R$ 1.000, R$ 10.000 e R$ 100.000."),
+    195: [("Poupança mês a mês", "/poupanca-mes-a-mes/", "Os últimos 24 meses, com a TR e o CDI do mesmo mês."),
+          ("Quanto rende a poupança", "/quanto-rende-a-poupanca/", "Quanto rendem R$ 1.000, R$ 10.000 e R$ 100.000."),
           ("Em quanto tempo o dinheiro dobra", "/em-quanto-tempo-o-dinheiro-dobra/", "Conta exata e regra de 72."),
           ("Comparar Selic, CDI e IPCA", "/comparador/", "A poupança contra as outras taxas.")],
     4389: [("Simular rendimento do CDI", "/simulador-cdi/", "Seu valor, percentual e prazo, já com o IR."),
@@ -1215,6 +1216,9 @@ def main() -> None:
     # IPCA-E: derivado do IPCA-15 (7478) já coletado, sem série nova.
     import build_ipcae
     build_ipcae.main([])
+    # Poupança mês a mês: 195, 226 e 4391 já coletados, sem série nova.
+    import build_poupanca
+    build_poupanca.main([])
 
 
 if __name__ == "__main__":
