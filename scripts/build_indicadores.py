@@ -268,6 +268,14 @@ PAGINAS: dict[int, dict] = {
                     "comparar um mês com o anterior. Segue sendo uma prévia, o PIB oficial é o do IBGE, "
                     "trimestral.",
                 outros=["IBC-Br ajustado", "prévia do PIB ajustada"]),
+    22109: dict(slug="pib", curto="PIB (índice trimestral)", casas=2,
+                o_que="Produto Interno Bruto do Brasil em número-índice de volume (média de 1995 = 100), com "
+                      "ajuste sazonal, calculado pelo IBGE nas Contas Nacionais Trimestrais e distribuído pelo "
+                      "Banco Central no SGS.",
+                uso="É a medida oficial do ritmo da economia brasileira. A variação do índice sobre o trimestre "
+                    "anterior mostra se a economia cresceu ou encolheu no trimestre, e a variação em 12 meses, "
+                    "o crescimento frente ao mesmo trimestre do ano anterior.",
+                outros=["PIB do Brasil", "PIB trimestral", "crescimento do PIB", "produto interno bruto"]),
     28763: dict(slug="empregos-formais", curto="Empregos formais (estoque do CAGED)", casas=0, suf=" vínculos",
                 o_que="Estoque de vínculos de emprego formal no fim de cada mês, do Novo CAGED do Ministério "
                       "do Trabalho e Emprego, distribuído pelo Banco Central. É o total de empregos com "
@@ -791,12 +799,15 @@ PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
     7478: [("Qual o IPCA acumulado", "/qual-o-ipca-acumulado/", "O IPCA fechado, mês, ano e 12 meses."),
            ("Calendário de divulgações", "/calendario/", "Quando sai o próximo IPCA e o próximo IPCA-15.")],
     1: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "PTAX de compra e venda e a conversão."),
+        ("PTAX por data", "/ptax-por-data/", "O boletim de qualquer dia desde 1994."),
         ("Guia do dólar PTAX", "/guias/dolar-ptax/", "Como a taxa oficial é calculada."),
         ("Quanto valia o dólar em 2015", "/quanto-valia-o-dolar-em-2015/", "O ano inteiro, com mínimo, máximo e fechamento."),
         ("Boletim Focus", "/focus/", "O que o mercado espera do dólar.")],
     10813: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "PTAX de compra e venda e a conversão."),
+            ("PTAX por data", "/ptax-por-data/", "O boletim de qualquer dia desde 1994."),
             ("Guia do dólar PTAX", "/guias/dolar-ptax/", "Como a taxa oficial é calculada.")],
     21619: [("Quanto vale o dólar hoje", "/quanto-vale-o-dolar-hoje/", "A outra moeda da PTAX, com conversão."),
+            ("PTAX por data", "/ptax-por-data/", "O boletim do euro em qualquer dia desde 1998."),
             ("Boletim Focus", "/focus/", "O que o mercado espera do câmbio.")],
     24363: [("Boletim Focus", "/focus/", "A projeção do mercado para o PIB."),
             ("Taxa de desemprego", "/indicadores/desemprego/", "O outro lado da atividade, o mercado de trabalho."),
@@ -845,6 +856,10 @@ PROXIMOS: dict[int, list[tuple[str, str, str]]] = {
     24364: [("IBC-Br sem ajuste sazonal", "/indicadores/ibc-br/", "A mesma prévia do PIB, sem o ajuste."),
             ("Taxa de desemprego", "/indicadores/desemprego/", "O outro lado da atividade, o mercado de trabalho."),
             ("Boletim Focus", "/focus/", "A projeção do mercado para o PIB.")],
+    22109: [("IBC-Br com ajuste sazonal", "/indicadores/ibc-br-ajustado/", "A prévia mensal do Banco Central para a mesma atividade."),
+            ("IBC-Br sem ajuste sazonal", "/indicadores/ibc-br/", "A prévia mensal, sem o ajuste."),
+            ("Boletim Focus", "/focus/", "A projeção do mercado para o PIB."),
+            ("Taxa de desemprego", "/indicadores/desemprego/", "O outro lado da atividade, o mercado de trabalho.")],
     28763: [("Taxa de desemprego", "/indicadores/desemprego/", "O estoque de vagas formais ao lado da desocupação."),
             ("Salário mínimo", "/indicadores/salario-minimo/", "O piso de quem tem carteira assinada."),
             ("Calendário de divulgações", "/calendario/", "Quando sai o próximo CAGED.")],

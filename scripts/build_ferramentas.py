@@ -507,6 +507,9 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(texto, encoding="utf-8")
     print(f"Comparador ({c['de']}..{c['ate']}) e simulador ({s['inicio']}..{s['fim']}) gerados.")
+    # A consulta da PTAX por data usa as mesmas séries e entra no mesmo passo.
+    import build_ptax
+    build_ptax.main()
 
 
 if __name__ == "__main__":
