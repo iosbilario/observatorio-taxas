@@ -12,7 +12,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "576448177259795c",
+  "hash": "5cea18065c6de19b",
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -173,6 +173,10 @@
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/": {
   "hash": "779bd991c2f29d00",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/semana/": {
+  "hash": "9b6185153ef7de31",
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
@@ -844,8 +848,8 @@
   "lastmod": "2026-12-20"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "5996a136a2190280",
-  "lastmod": "2026-12-24"
+  "hash": "91bb9a72bf157449",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/": {
   "hash": "1d38da3e4df7f670",
@@ -1418,6 +1422,10 @@
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
   "hash": "8d70e0f5f9784611",
   "lastmod": "2026-12-24"
+ },
+ "https://observatoriodetaxas.tec.br/ipca-e/": {
+  "hash": "791da872a8316b19",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/juro-real-hoje/": {
   "hash": "4f00cb8d80898105",
