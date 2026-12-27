@@ -584,6 +584,10 @@ def rebuild_sitemap() -> int:
             urls.append(f"{BASE_URL}/{sub}/{idx.parent.name}/")
     for idx in sorted((docs / "calendario").glob("*/index.html")):
         urls.append(f"{BASE_URL}/calendario/{idx.parent.name}/")
+    if (docs / "ptax" / "index.html").is_file():
+        urls.append(f"{BASE_URL}/ptax/")
+        for idx in sorted((docs / "ptax").glob("*/index.html")):
+            urls.append(f"{BASE_URL}/ptax/{idx.parent.name}/")
     for idx in sorted((docs / "divulgacoes").glob("*/*/**/index.html")):
         urls.append(f"{BASE_URL}/{idx.parent.relative_to(docs).as_posix()}/")
     # Núcleo em inglês (docs/en/): todas as páginas geradas por build_en.py.
