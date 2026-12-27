@@ -46,7 +46,7 @@ class Catalogo(unittest.TestCase):
         self.assertEqual(len(codigos), len(set(codigos)))
         cont = {t["titulo"]: t["n"] for t in self.temas}
         self.assertEqual(cont, {"Inflação": 12, "Juros e poupança": 10, "Câmbio": 3, "Crédito": 13,
-                                "Atividade e emprego": 5, "Setor externo e fiscal": 5})
+                                "Atividade e emprego": 6, "Setor externo e fiscal": 5})
         self.assertEqual(sum(cont.values()), len(fichas))
         self.assertIn(f"{len(fichas)} séries em {len(self.temas)} temas.", self.html)
         links = re.findall(r'class="cat-linha" href="(indicadores/[a-z0-9-]+/)"', self.html)

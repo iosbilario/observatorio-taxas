@@ -35,6 +35,7 @@ NATUREZA = {
     195: "periodo", 25: "periodo", 226: "periodo",
     13621: "posicao",
     24369: "trimestre",
+    22109: "trimestre_fixo",
 }
 
 
@@ -60,6 +61,8 @@ def referencia(cod: int, data) -> str:
         return f"competência {mes_extenso(d)}"
     if n == "trimestre":
         return f"trimestre móvel até {mes_extenso(d)}"
+    if n == "trimestre_fixo":
+        return f"{(d.month - 1) // 3 + 1}º trimestre de {d.year}"
     if n == "cotacao":
         return f"cotação de {dia}"
     if n == "taxa_dia":

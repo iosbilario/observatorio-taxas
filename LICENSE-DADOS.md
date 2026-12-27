@@ -70,6 +70,7 @@ licença.
 | 189 | IGP-M | FGV IBRE |
 | 190 | IGP-DI | FGV IBRE |
 | 7478 | IPCA-15 | IBGE |
+| 22109 | PIB, índice de volume trimestral com ajuste sazonal | IBGE |
 | 4389, 4391 | CDI (anualizado e acumulado no mês) | B3 |
 | 28763 | Estoque de empregos formais (Novo CAGED) | MTE |
 
