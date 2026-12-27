@@ -105,8 +105,8 @@ LEITURA = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHi
 
 Indicador = Annotated[str, Field(min_length=1, max_length=40, description=(
     "Código SGS (ex.: 432) ou apelido: selic, selic-efetiva, selic-mensal, tr, tjlp, poupanca, poupanca-antiga, "
-    "dolar, dolar-compra, euro, ibc-br, credito, juros-credito, inadimplencia, reservas, divida-liquida. "
-    "CDI, IPCA, IPCA-15, INPC, IGP-M, IGP-DI e desocupação podem estar suspensos por licenciamento."))]
+    "dolar, dolar-compra, euro, ibc-br, credito, juros-credito, inadimplencia, reservas, divida-liquida, pib. "
+    "CDI, IPCA, IPCA-15, INPC, IGP-M, IGP-DI, desocupação e PIB podem estar suspensos por licenciamento."))]
 Data = Annotated[str, Field(min_length=7, max_length=10, description="AAAA-MM-DD ou AAAA-MM")]
 
 

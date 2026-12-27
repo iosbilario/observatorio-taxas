@@ -12,16 +12,21 @@ Site 100% estático (GitHub Pages), gratuito e sem cadastro. Os dados são arqui
 - [Retransmissora](https://observatoriodetaxas.tec.br/retransmissora.html): configurador de gráficos embutíveis parametrizados, para publicar em sites, newsletters e portais
 - [Reajuste de contrato](https://observatoriodetaxas.tec.br/reajuste/): calculadora de reajuste por índice e mês (IPCA, IGP-M, INPC, IGP-DI), com uma página permanente por índice-mês (ex.: /reajuste/igpm-janeiro-2026/)
 - [Correção monetária](https://observatoriodetaxas.tec.br/correcao/): correção de um valor entre duas datas pelo índice escolhido (IPCA, IGP-M, INPC, IGP-DI)
+- [PTAX ano a ano](https://observatoriodetaxas.tec.br/ptax/): dólar e euro PTAX mês a mês desde 1994, uma página por ano em /ptax/<ano>/ com fechamento, média, máxima e mínima de cada mês
+- [Agenda da semana](https://observatoriodetaxas.tec.br/calendario/semana/): as divulgações da semana (IPCA, IPCA-15 e Copom), dia a dia, do calendário em /calendario/
 
 ## Indicadores
 
 - [Indicadores econômicos do Brasil hoje](https://observatoriodetaxas.tec.br/indicadores/): tabela com as 49 séries, valor atual, data de referência e produtor, em HTML estático
 - Uma página por indicador em `https://observatoriodetaxas.tec.br/indicadores/<slug>/` (ex.: [meta-selic](https://observatoriodetaxas.tec.br/indicadores/meta-selic/), [ipca](https://observatoriodetaxas.tec.br/indicadores/ipca/), [dolar](https://observatoriodetaxas.tec.br/indicadores/dolar/), [cdi](https://observatoriodetaxas.tec.br/indicadores/cdi/)): a primeira frase traz valor, unidade, referência e produtor; seguem o que o indicador mede, últimos 12 meses, ficha técnica e JSON-LD Dataset e FAQPage
+- [IPCA-E](https://observatoriodetaxas.tec.br/ipca-e/): o IPCA-15 acumulado no trimestre, derivado da série 7478 do SGS pela metodologia do IBGE, com os três meses que formam cada trimestre
 
 ## Ferramentas de cálculo
 
 - [Comparador Selic, CDI e IPCA](https://observatoriodetaxas.tec.br/comparador/): acumulado por competência mensal das séries de Selic, CDI e IPCA acumulados no mês, gráfico, tabela e metodologia; parâmetros `de`, `ate` (aaaa-mm), `i` (cdi,selic,ipca) e `ver` (pct ou reais)
 - [Simulador de rendimento do CDI](https://observatoriodetaxas.tec.br/simulador-cdi/): X% do CDI com a taxa DI diária (SGS 4389), IR e IOF do CDB, IPCA do período e memória de cálculo em CSV; parâmetros `valor`, `percentual`, `periodo` (6m, 12m, 24m, 36m, 60m) ou `de` e `ate` (aaaa-mm-dd), `modo` (liquido ou bruto)
+- [Consulta da PTAX por data](https://observatoriodetaxas.tec.br/ptax-por-data/): a PTAX de venda e de compra do dólar e a de venda do euro em qualquer dia desde 1994 (euro desde 1998), das séries 1, 10813 e 21619 do SGS
+- [Poupança mês a mês](https://observatoriodetaxas.tec.br/poupanca-mes-a-mes/): rendimento mensal da poupança (SGS 195) dos últimos 24 meses, com a TR (226) e o CDI do mês (4391) ao lado
 
 ## Notícias
 
