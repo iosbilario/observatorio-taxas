@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_en.py — Núcleo em inglês do site, sob docs/en/.
 
-Gera as páginas EN do núcleo (home, indicadores e as 48 séries, calculadoras
+Gera as páginas EN do núcleo (home, indicadores e as 49 séries, calculadoras
 principais, MCP, dados abertos, Focus e Tesouro Direto) a partir dos mesmos
 arquivos de dados e do mesmo catálogo das páginas PT. Nenhuma conta é
 duplicada: valores vêm de data/*.json e das funções compartilhadas; aqui
