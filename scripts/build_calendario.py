@@ -271,9 +271,60 @@ def hub(evs: list[dict], cob: dict, hoje: date, fontes: dict, copom: dict) -> st
 o Observatório já registrou de cada uma.</p>
 <p class="mut">Cobertura verificada: {e(cobs)}. Conferência das fontes: {e(conf)}. Situação calculada com os dados de
 {e(hoje.strftime('%d/%m/%Y'))}.</p>
+<p><a class="pill" href="semana/">A semana econômica, dia a dia</a></p>
 <h2>Próximas</h2><ul class="cal-lista">{"".join(li(ev) for ev in prox) or "<li>Nenhum evento futuro na agenda verificada.</li>"}</ul>
 <h2>Já passaram</h2><ul class="cal-lista">{"".join(li(ev) for ev in pass_)}</ul>
 <p class="mut">Como a agenda é mantida: desenvolvimento/CALENDARIO.md no repositório.</p>
+</main><footer>Agenda: IBGE (API do calendário de divulgações) e Banco Central do Brasil (notas oficiais e comunicados do
+Copom).</footer></div></body></html>
+"""
+
+
+DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
+               "sexta-feira", "sábado", "domingo"]
+
+
+def semana_de(hoje: date) -> tuple[date, date]:
+    """A segunda e o domingo da semana de hoje (semana civil, segunda a domingo)."""
+    segunda = hoje - timedelta(days=hoje.weekday())
+    return segunda, segunda + timedelta(days=6)
+
+
+def pagina_semana(evs: list[dict], hoje: date) -> str:
+    """A agenda da semana (/calendario/semana/): os eventos da semana de hoje,
+    dia a dia, e os próximos depois dela. "Hoje" é a data dos dados, como no
+    resto do calendário, para a página ser determinística."""
+    segunda, domingo = semana_de(hoje)
+    url = f"{BASE_URL}/calendario/semana/"
+    crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Calendário", f"{BASE_URL}/calendario/"),
+                                     ("A semana econômica", url)])
+    ini, fim = dia_txt(segunda.isoformat()), dia_txt(domingo.isoformat())
+    topo = head(f"A semana econômica: {ini} a {fim}",
+                f"As divulgações da semana de {ini} a {fim}: IPCA, IPCA-15 e Copom, dia a dia, com a situação "
+                "de cada uma no Observatório de Taxas.", url,
+                jsonld_script({"@context": "https://schema.org", **crumb_ld}), crumb_html, []).replace(
+                    "</style>", CSS + "</style>", 1)
+    por_dia: dict[str, list[dict]] = {}
+    for ev in evs:
+        por_dia.setdefault(ev["data_prevista"], []).append(ev)
+    blocos = ""
+    for i in range(7):
+        dia = segunda + timedelta(days=i)
+        do_dia = por_dia.get(dia.isoformat(), [])
+        itens = "".join(f'<li><a href="../{ev["id"]}/">{resumo_evento(ev)}</a></li>' for ev in do_dia)
+        marca = " (hoje, na data dos dados)" if dia == hoje else ""
+        blocos += (f'<h2>{DIAS_SEMANA[i]}, {dia_txt(dia.isoformat())}{marca}</h2>'
+                   f'<ul class="cal-lista">{itens or "<li>Nenhuma divulgação prevista.</li>"}</ul>')
+    depois = [ev for ev in evs if ev["data_prevista"] > domingo.isoformat()][:5]
+    itens_depois = "".join(f'<li><a href="../{ev["id"]}/">{resumo_evento(ev)}</a></li>' for ev in depois)
+    return topo + f"""<h1>A semana econômica</h1>
+<p class="lead">As divulgações de {ini} a {fim}, dia a dia: IPCA e IPCA-15 do IBGE e reuniões do Copom, com a
+situação de cada evento no Observatório.</p>
+<p class="mut">Semana calculada com os dados de {hoje.strftime('%d/%m/%Y')}. Um evento só aparece como publicado
+quando o dado chega à fonte que o Observatório coleta; a data chegar não basta.</p>
+{blocos}
+<h2>Depois desta semana</h2><ul class="cal-lista">{itens_depois or "<li>Nenhum evento futuro na agenda verificada.</li>"}</ul>
+<p><a class="pill" href="../">Calendário completo</a></p>
 </main><footer>Agenda: IBGE (API do calendário de divulgações) e Banco Central do Brasil (notas oficiais e comunicados do
 Copom).</footer></div></body></html>
 """
@@ -309,6 +360,9 @@ def main() -> None:
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(pagina_evento(ev, cob, hoje), encoding="utf-8")
     (DOCS / "calendario" / "index.html").write_text(hub(evs, cob, hoje, fontes, copom), encoding="utf-8")
+    d_sem = DOCS / "calendario" / "semana"
+    d_sem.mkdir(parents=True, exist_ok=True)
+    (d_sem / "index.html").write_text(pagina_semana(evs, hoje), encoding="utf-8")
     print(f"calendario: {len(evs)} eventos.")
 
 

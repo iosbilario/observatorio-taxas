@@ -12,7 +12,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "576448177259795c",
+  "hash": "5cea18065c6de19b",
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -173,6 +173,10 @@
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/": {
   "hash": "779bd991c2f29d00",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/semana/": {
+  "hash": "9b6185153ef7de31",
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
