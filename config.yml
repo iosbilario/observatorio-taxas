@@ -148,6 +148,14 @@ series:
   - codigo: 24364
     nome: "IBC-Br - índice com ajuste sazonal (proxy do PIB)"
     grupo: "Atividade & Emprego"
+  - codigo: 22109
+    # PIB trimestral do IBGE (Contas Nacionais Trimestrais), série encadeada
+    # do índice de volume com ajuste sazonal (média de 1995 = 100), distribuída
+    # pelo SGS. Conferida em 27/12/2026 contra as variações oficiais do IBGE:
+    # 1º tri/2026 +1,0%, 2º tri +0,3% e 3º tri −0,4% sobre o trimestre anterior,
+    # e índice 198,03 no 3º tri/2026.
+    nome: "PIB - índice de volume trimestral com ajuste sazonal (média de 1995 = 100)"
+    grupo: "Atividade & Emprego"
   - codigo: 28763
     # Estoque de vínculos formais do Novo CAGED (MTE), distribuído pelo SGS.
     nome: "Estoque de empregos formais - Novo CAGED (vínculos)"

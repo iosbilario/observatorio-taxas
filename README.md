@@ -47,13 +47,13 @@
 </p>
 
 O Observatório de Taxas publica indicadores econômicos do Brasil (Selic,
-IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 48 séries) com o histórico completo de
+IPCA, INPC, IGP-M, CDI, câmbio, crédito, desemprego e outros, 49 séries) com o histórico completo de
 cada número. Um robô tenta coletar as séries de hora em hora e grava cada mudança como
 um commit neste repositório. O site é estático, gratuito e sem cadastro, com
 modo claro e escuro feitos com o [Refy Design](https://refy.design/).
 O núcleo do site também existe em inglês, em
 [observatoriodetaxas.tec.br/en](https://observatoriodetaxas.tec.br/en/?utm_source=github&utm_campaign=readme):
-home, as 48 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
+home, as 49 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
 dados. São 852 URLs no sitemap.
 
 ## Conheça o Observatório
@@ -106,7 +106,7 @@ O Observatório guarda esse caminho:
 | O que mudou nesta coleta? | Observações novas e valores alterados na última coleta, separando período em andamento de período encerrado | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Versão histórica | A série como o Observatório a registrou até uma data, comparada com a atual, com link para compartilhar | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Gera o código para incorporar um gráfico que se atualiza sozinho | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
-| Dados abertos | As 48 séries em JSON e CSV no formato do Excel brasileiro, com produtor, licença e último dado de cada uma | [/dados/](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme) |
+| Dados abertos | As 49 séries em JSON e CSV no formato do Excel brasileiro, com produtor, licença e último dado de cada uma | [/dados/](https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme) |
 | Servidor MCP | Consulta indicadores, séries e cálculos de dentro do ChatGPT, do Claude e de outros clientes MCP | [/mcp/](https://observatoriodetaxas.tec.br/mcp/?utm_source=github&utm_campaign=readme) |
 
 ## Servidor MCP (ChatGPT e Claude)
