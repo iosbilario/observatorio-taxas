@@ -163,6 +163,12 @@
    "versoes": 1
   },
   {
+   "codigo": 22109,
+   "nome": "PIB (índice trimestral)",
+   "primeira": "2026-12-27T16:36:52-03:00",
+   "versoes": 1
+  },
+  {
    "codigo": 28763,
    "nome": "Empregos formais (estoque do CAGED)",
    "primeira": "2026-12-18T17:04:48-03:00",
