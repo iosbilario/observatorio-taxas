@@ -4,14 +4,17 @@ build_calculadoras.py — Família de calculadoras tributárias e financeiras.
 
 Gera o hub /calculadoras/, o Comparador de renda fixa
 (/comparador-renda-fixa/), a calculadora de DARF em atraso
-(/darf-em-atraso/) e a apuração simplificada de ações (/preco-medio/), e
-assa as regras de regras/*.json em docs/data/regras.json.
+(/darf-em-atraso/), o simulador de empréstimos e financiamentos
+(/emprestimos-e-financiamentos/) e a apuração simplificada de ações
+(/preco-medio/), e assa as regras de regras/*.json em
+docs/data/regras.json.
 
 As regras fiscais moram em regras/ (fonte única, com vigência e fonte
 oficial por versão; ver regras/FONTES.md). O cálculo interativo roda no
 navegador (docs/calc-nucleo.js + docs/calc-renda-fixa.js +
-docs/comparador-renda-fixa.js, docs/calc-darf.js + docs/darf-em-atraso.js
-e docs/calc-bolsa.js + docs/preco-medio.js).
+docs/comparador-renda-fixa.js, docs/calc-darf.js + docs/darf-em-atraso.js,
+docs/calc-credito.js + docs/emprestimos-e-financiamentos.js e
+docs/calc-bolsa.js + docs/preco-medio.js).
 Os exemplos assados das páginas são calculados aqui, em Decimal, lendo as
 mesmas regras e as mesmas séries, e o teste cruzado garante que o Python
 e o JS concordam.
@@ -28,6 +31,7 @@ import sys
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal, getcontext
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -43,6 +47,7 @@ DOCS = ROOT / "docs"
 URL_HUB = f"{BASE_URL}/calculadoras/"
 URL_RF = f"{BASE_URL}/comparador-renda-fixa/"
 URL_DARF = f"{BASE_URL}/darf-em-atraso/"
+URL_CREDITO = f"{BASE_URL}/emprestimos-e-financiamentos/"
 URL_BOLSA = f"{BASE_URL}/preco-medio/"
 CENT = Decimal("0.01")
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
@@ -624,6 +629,336 @@ calculadora avisa e não estima a taxa. Regras conferidas em {conferido_br}, com
                 ["calc-nucleo.js", "calc-darf.js", "darf-em-atraso.js"]) + corpo + RODAPE
 
 
+# --------------------------------------- empréstimos e financiamentos
+def _somar_meses(d: date, k: int) -> date:
+    total = d.year * 12 + (d.month - 1) + k
+    ano, mes = total // 12, total % 12 + 1
+    ultimo = 31 if mes == 12 else (date(ano, mes + 1, 1) - date(ano, mes, 1)).days
+    return date(ano, mes, min(d.day, ultimo))
+
+
+def _cronograma_espelho(saldo_cent: int, taxa: Decimal, n: int, sistema: str,
+                        carencia: int, modo: str, lib: date) -> list:
+    """Mesma conta de docs/calc-credito.js: linhas (tipo, data, juros,
+    amortização, parcela, saldo) em centavos inteiros."""
+    linhas, saldo = [], saldo_cent
+    for g in range(1, carencia + 1):
+        juros = _centavos(Decimal(saldo) / 100 * taxa)
+        if modo == "capitaliza":
+            saldo += juros
+            linhas.append(("carencia", _somar_meses(lib, g), juros, 0, 0, saldo))
+        else:
+            linhas.append(("carencia", _somar_meses(lib, g), juros, 0, juros, saldo))
+    if sistema == "price":
+        fixa = (_centavos(Decimal(saldo) / 100 / n) if taxa == 0 else
+                _centavos(Decimal(saldo) / 100 * taxa / (1 - (1 + taxa) ** (-n))))
+    else:
+        fixa = _centavos(Decimal(saldo) / 100 / n)
+    for k in range(1, n + 1):
+        juros = _centavos(Decimal(saldo) / 100 * taxa)
+        if k == n:
+            amort, parc = saldo, saldo + juros
+        elif sistema == "price":
+            parc, amort = fixa, fixa - juros
+        else:
+            amort, parc = fixa, fixa + juros
+        saldo -= amort
+        linhas.append(("parcela", _somar_meses(lib, carencia + k), juros, amort, parc, saldo))
+    return linhas
+
+
+def _cet_espelho(fc0_cent: int, fluxos: list) -> float:
+    """CET anual pela fórmula do art. 4º da Resolução CMN 4.881/2020,
+    bisseção sobre os fluxos (dias corridos, valor em centavos)."""
+    alvo = fc0_cent / 100.0
+
+    def npv(r: float) -> float:
+        return sum(v / 100.0 / (1 + r) ** (d / 365.0) for d, v in fluxos)
+
+    lo, hi = -0.999999, 1.0
+    while npv(hi) > alvo:
+        hi *= 2
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if npv(mid) > alvo:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def simular_credito_espelho(regras_familia: dict, entrada: dict) -> dict:
+    """Mesma conta de docs/calc-credito.js (simular), em Decimal, para o
+    exemplo assado. Entrada com as mesmas chaves do motor JS."""
+    iof = _param(regras_familia, entrada["dataLiberacao"], "iof_credito_pf")
+    valor = entrada["valorCentavos"]
+    taxa = Decimal(str(entrada["taxaMensal"]))
+    n, sistema = entrada["parcelas"], entrada["sistema"]
+    car = entrada.get("carenciaMeses") or 0
+    modo = entrada.get("carenciaModo") or "juros"
+    tarifa = entrada.get("tarifaCentavos") or 0
+    seguro = entrada.get("seguroMensalCentavos") or 0
+    lib = date.fromisoformat(entrada["dataLiberacao"])
+    base = _cronograma_espelho(valor, taxa, n, sistema, car, modo, lib)
+    soma = Decimal(0)
+    teto_dias = False
+    for tipo, data_v, _j, amort, _p, _s in base:
+        if tipo != "parcela":
+            continue
+        dias = (data_v - lib).days
+        if dias > iof["teto_dias"]:
+            teto_dias = True
+        soma += Decimal(amort) / 100 * Decimal(str(iof["diaria"])) * min(dias, iof["teto_dias"])
+    diario = _centavos(soma)
+    adicional = _centavos(Decimal(valor) / 100 * Decimal(str(iof["adicional"])))
+    teto = _centavos(Decimal(valor) / 100 * Decimal(str(iof["carga_maxima"])))
+    total_iof = min(diario + adicional, teto)
+    if entrada["iofTratamento"] == "nenhum":
+        diario = adicional = total_iof = 0
+    saldo_fin = valor + total_iof if entrada["iofTratamento"] == "financiado" else valor
+    fin = _cronograma_espelho(saldo_fin, taxa, n, sistema, car, modo, lib)
+    liquido = valor - (total_iof if entrada["iofTratamento"] == "descontado" else 0) - tarifa
+    fluxos = [((data_v - lib).days, parc + seguro) for _t, data_v, _j, _a, parc, _s in fin]
+    cet_anual = _cet_espelho(liquido, fluxos)
+    parcelas = [l for l in fin if l[0] == "parcela"]
+    return {
+        "iof": {"diario": diario, "adicional": adicional, "total": total_iof,
+                "teto": teto_dias or total_iof < diario + adicional},
+        "saldo_financiado": saldo_fin, "liquido": liquido,
+        "parcela_price": parcelas[0][4] if sistema == "price" else None,
+        "amort_sac": parcelas[0][3] if sistema == "sac" else None,
+        "primeira": parcelas[0][4], "ultima": parcelas[-1][4],
+        "cronograma": fin,
+        "total_juros": sum(l[2] for l in fin),
+        "total_parcelas": sum(l[4] for l in fin),
+        "total_seguro": seguro * len(fin),
+        "total_pago": sum(l[4] for l in fin) + seguro * len(fin) + tarifa,
+        "cet_anual": cet_anual, "cet_mensal": (1 + cet_anual) ** (1 / 12) - 1,
+    }
+
+
+MODALIDADES_SIMULADOR = {
+    "credito-pessoal-nao-consignado": "Crédito pessoal não consignado",
+    "credito-consignado-inss": "Crédito consignado INSS",
+    "credito-consignado-privado": "Crédito consignado privado",
+    "credito-consignado-publico": "Crédito consignado público",
+    "financiamento-de-veiculos": "Financiamento de veículos",
+    "aquisicao-de-outros-bens": "Aquisição de outros bens",
+    "arrendamento-mercantil-de-veiculos": "Arrendamento mercantil de veículos",
+    "cartao-de-credito-parcelado-pessoa-fisica": "Cartão de crédito parcelado",
+}
+
+
+def medianas_modalidades() -> tuple:
+    """Medianas ao mês das modalidades de crédito à pessoa física com
+    principal definido, do mesmo retrato da seção /taxas-de-juros/
+    (data/taxas_juros.json), com a mesma conta de build_juros.resumo."""
+    retrato = json.loads((ROOT / "data" / "taxas_juros.json").read_text(encoding="utf-8"))
+    saida = []
+    for m in retrato["modalidades"]:
+        if m["slug"] not in MODALIDADES_SIMULADOR or m["tipo"] != "diaria":
+            continue
+        taxas = [i["taxa_mes"] for i in m["instituicoes"]]
+        saida.append({"slug": m["slug"], "nome": MODALIDADES_SIMULADOR[m["slug"]],
+                      "mediana": median(taxas), "n": len(taxas),
+                      "inicio": m["inicio"], "fim": m["fim"]})
+    return saida, retrato["coletado_em"]
+
+
+def padrao_credito() -> dict:
+    """Exemplo padrão da página: o caso T13 do plano (Price com IOF
+    financiado, R$ 10.000,00 a 2% ao mês em 12 meses, liberação em
+    04/01/2027), para a página nascer com a memória dele assada."""
+    return {"valorCentavos": 1_000_000, "taxaMensal": 0.02, "parcelas": 12,
+            "sistema": "price", "dataLiberacao": "2027-01-04", "carenciaMeses": 0,
+            "carenciaModo": "juros", "iofTratamento": "financiado",
+            "tarifaCentavos": 0, "seguroMensalCentavos": 0}
+
+
+def pagina_credito(regras: dict, modalidades: list, coletado_em: str) -> str:
+    fam = regras["familias"]["credito"]
+    pad = padrao_credito()
+    r = simular_credito_espelho(fam, pad)
+    conferido = max(v["fonte"]["conferido_em"] for v in fam["versoes"])
+    dia, mes, ano = conferido.split("-")[2], conferido.split("-")[1], conferido.split("-")[0]
+    conferido_br = f"{dia}/{mes}/{ano}"
+    coleta_br = data_br(date.fromisoformat(coletado_em))
+    lib = date.fromisoformat(pad["dataLiberacao"])
+    linhas_cron = "".join(
+        f'<tr><td class="num">{i}</td><td>{data_br(dv)}</td>'
+        f'<td class="num">{reais(j)}</td><td class="num">{reais(am)}</td>'
+        f'<td class="num">{reais(pc)}</td><td class="num">{reais(sd)}</td></tr>'
+        for i, (_t, dv, j, am, pc, sd) in enumerate(r["cronograma"], 1))
+    frase = (f"Empréstimo de {reais(pad['valorCentavos'])} a 2% ao mês em 12 parcelas pela Tabela "
+             f"Price, com o IOF financiado: parcela de {reais(r['parcela_price'])}, total pago de "
+             f"{reais(r['total_pago'])}, com {reais(r['total_juros'])} de juros e "
+             f"{reais(r['iof']['total'])} de IOF, e CET de {pct_br(r['cet_anual'] * 100)} ao ano.")
+    opcoes = ['<option value="">Sem modalidade (taxa livre)</option>'] + [
+        f'<option value="{m["slug"]}">{e(m["nome"])} (mediana de {pct_br(m["mediana"])})</option>'
+        for m in modalidades]
+    dados = e(json.dumps({"modalidades": modalidades, "coleta": coletado_em},
+                         separators=(",", ":")))
+    perguntas = [
+        ("Qual a diferença entre Price e SAC?",
+         "Na Tabela Price a parcela é fixa e a amortização cresce mês a mês, porque os juros caem "
+         "com o saldo. No SAC a amortização é fixa e a parcela cai mês a mês. Com o mesmo valor, a "
+         "mesma taxa e o mesmo prazo, o SAC paga menos juros no total, porque devolve o principal "
+         "mais rápido no começo. A calculadora mostra os dois cronogramas para a mesma entrada."),
+        ("O que é o CET e por que ele passa da taxa de juros?",
+         "O CET (Custo Efetivo Total) é a taxa anual que iguala o valor líquido liberado ao valor "
+         "presente de todos os pagamentos, pela fórmula da Resolução CMN 4.881/2020. Ele junta "
+         "juros, IOF, tarifas e seguros no mesmo número, e por isso fica acima da taxa de juros "
+         "quando há encargos. É pelo CET, e não pela taxa nem pela parcela, que propostas de "
+         "instituições diferentes se comparam."),
+        ("Como o IOF entra no empréstimo?",
+         "O IOF do crédito à pessoa física tem duas partes (Decreto 6.306/2007, art. 7º): 0,0082% "
+         "ao dia sobre o principal de cada parcela, contados da liberação ao vencimento dela e com "
+         "teto de 365 dias por parcela, e 0,38% sobre o valor da operação. A carga máxima é de "
+         "3,373% do valor. Se o IOF é financiado, ele soma ao saldo e rende juros junto; se é "
+         "descontado, ele sai do valor que entra na conta."),
+        ("A taxa que a calculadora sugere é a que eu vou pagar?",
+         "Não. A sugestão é a mediana das instituições na modalidade escolhida, calculada sobre "
+         "contratos já fechados e publicada pelo Banco Central na seção de juros por banco deste "
+         "site. Ela serve de ponto de partida editável. A taxa de um contrato novo depende do "
+         "perfil de quem pede, do prazo, do valor e das garantias, e a comparação entre propostas "
+         "é pelo CET de cada uma."),
+        ("Esta página é uma oferta de crédito?",
+         "Não. É uma simulação pública e gratuita, sem cadastro, que roda no seu navegador e não "
+         "guarda nada do que você digita. O Observatório não é instituição financeira, não indica "
+         "instituição nem operação e não promete aprovação de crédito."),
+        ("Por que o CET da minha proposta é maior que o da simulação?",
+         "Porque a proposta real soma as tarifas e os seguros daquela instituição, que variam de "
+         "uma para outra. Sem informar tarifa e seguro, o CET da simulação é um piso do CET da "
+         "proposta. O CET que vale é o do demonstrativo que a instituição apresenta antes da "
+         "contratação."),
+    ]
+    title = "Simulador de empréstimos e financiamentos: Price, SAC, IOF e CET"
+    desc = (f"Simule empréstimo e financiamento em Price ou SAC com o IOF do crédito à pessoa física "
+            f"e o CET pela fórmula oficial, com a tabela de amortização completa. No exemplo assado, "
+            f"{frase}")
+    crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"),
+                                     ("Calculadoras", URL_HUB),
+                                     ("Empréstimos e financiamentos", URL_CREDITO)])
+    jsonld = (jsonld_script(app_ld("Empréstimos e financiamentos", URL_CREDITO, desc)) + "\n"
+              + faq_ld(URL_CREDITO, title, crumb_ld, perguntas) + "\n"
+              + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
+    corpo = f"""<article id="emprestimos-e-financiamentos" data-modalidades="{dados}">
+<h1>Empréstimos e financiamentos: Price, SAC, IOF e CET</h1>
+<p class="lead">O valor, a taxa e o prazo. A página devolve a parcela nos dois sistemas, o IOF do
+crédito à pessoa física aberto nas duas partes, o CET pela fórmula oficial e a tabela de
+amortização completa, com a memória de cálculo aberta.</p>
+<p class="aviso">Simulação de custo com as regras citadas, conferidas em {conferido_br}. Não é oferta
+de crédito, não é análise de crédito e não recomenda instituição nem operação. O CET que vale é o
+do demonstrativo da instituição na proposta real.</p>
+<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Simulação</h2>
+<form id="form-credito" class="ctrl" novalidate>
+<div><label for="valor">Valor do empréstimo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<div><label for="modalidade">Modalidade de referência (seção de juros por banco)</label>
+<select id="modalidade" name="modalidade">{''.join(opcoes)}</select>
+<p class="aviso" id="nota-modalidade">Escolher uma modalidade preenche a taxa com a mediana das instituições nela, dos contratos apurados pelo Banco Central (coleta de {coleta_br}). A taxa segue editável.</p></div>
+<div><label for="taxa">Taxa de juros</label><input id="taxa" name="taxa" type="text" inputmode="decimal" value="2" autocomplete="off"/></div>
+<div><label for="periodo-taxa">A taxa informada é</label>
+<select id="periodo-taxa" name="periodo-taxa"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select>
+<p class="aviso">A conversão entre mês e ano é por taxa efetiva, (1 + taxa) ^ 12, e não por divisão simples.</p></div>
+<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="sistema">Sistema de amortização</label>
+<select id="sistema" name="sistema"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
+<div><label for="liberacao">Data de liberação</label><input id="liberacao" name="liberacao" type="date" value="{pad['dataLiberacao']}"/>
+<p class="aviso">Os vencimentos caem no mesmo dia da liberação, mês a mês. É dessas datas que saem os dias de cada parcela para o IOF e para o CET.</p></div>
+<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" min="0" max="60" step="1" value="0"/></div>
+<div><label for="carencia-modo">Na carência</label>
+<select id="carencia-modo" name="carencia-modo"><option value="juros" selected>pago os juros de cada mês</option><option value="capitaliza">os juros capitalizam no saldo</option></select></div>
+<div><label for="iof">IOF do crédito</label>
+<select id="iof" name="iof"><option value="financiado" selected>financiado (soma ao saldo)</option><option value="descontado">descontado na liberação</option><option value="nenhum">sem IOF (só juros)</option></select></div>
+<div><label for="tarifa">Tarifa inicial (R$, opcional)</label><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<div><label for="seguro">Seguro mensal (R$, opcional)</label><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<p class="enviar"><button type="submit">Simular</button></p>
+</form>
+<div class="acoes"><button type="button" id="copiar-credito">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
+<noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
+</section>
+<section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
+<div id="resultado-credito" aria-live="polite">
+<p class="resultado">{frase}</p>
+<div class="rolagem"><table><caption>Exemplo calculado na geração da página: R$ 10.000,00 a 2% ao mês, 12 meses, Price, IOF financiado, liberação em {data_br(lib)}.</caption>
+<thead><tr><th scope="col">Parcela</th><th scope="col">Vencimento</th><th scope="col">Juros</th><th scope="col">Amortização</th><th scope="col">Parcela</th><th scope="col">Saldo</th></tr></thead>
+<tbody>{linhas_cron}</tbody></table></div>
+</div>
+<div id="memoria-credito"></div>
+</section>
+<section class="card" aria-labelledby="antecipa-t"><h2 id="antecipa-t">Amortização antecipada</h2>
+<p>Com a simulação acima calculada, informe depois de qual parcela o aporte acontece e quanto ele
+é. A página mostra os dois caminhos com os números lado a lado: reduzir o prazo mantendo a parcela
+(ou a amortização, no SAC) e reduzir a parcela mantendo o prazo. Mostrar os dois é o papel da
+calculadora; a escolha é de quem tem o empréstimo.</p>
+<form id="form-antecipa" class="ctrl" novalidate>
+<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" min="1" max="420" step="1" value="6"/></div>
+<div><label for="aporte">Valor do aporte (R$)</label><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<p class="enviar"><button type="submit">Comparar os dois caminhos</button></p>
+</form>
+<div id="resultado-antecipa" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="compara-t"><h2 id="compara-t">Comparar duas ofertas</h2>
+<p>A mesma liberação e o mesmo tratamento do IOF da simulação principal, com valor, taxa, prazo e
+sistema próprios. A comparação que decide é a do CET, que junta juros, IOF e encargos no mesmo
+número.</p>
+<form id="form-compara" class="ctrl" novalidate>
+<div><label for="valor-b">Valor da oferta B (R$)</label><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<div><label for="taxa-b">Taxa de juros da oferta B</label><input id="taxa-b" name="taxa-b" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<div><label for="periodo-taxa-b">A taxa da oferta B é</label>
+<select id="periodo-taxa-b" name="periodo-taxa-b"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select></div>
+<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="sistema-b">Sistema da oferta B</label>
+<select id="sistema-b" name="sistema-b"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
+<p class="enviar"><button type="submit">Comparar A e B</button></p>
+</form>
+<div id="resultado-compara" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="met-t"><h2 id="met-t">Como a conta é feita</h2>
+<p>Price: <span class="num">parcela = S × i / (1 − (1 + i) ^ (−n))</span>, com S o saldo financiado.
+SAC: <span class="num">amortização = S / n</span> e <span class="num">parcela = amortização + i ×
+saldo</span>. Nos dois, os juros de cada mês incidem sobre o saldo e são arredondados ao centavo; a
+última parcela quita o saldo restante com os juros do mês. A âncora oficial do Price é o exemplo
+resolvido da Calculadora do Cidadão do Banco Central: R$ 1.290,00 a 1,99% ao mês em 4 meses dá
+prestação de R$ 338,70.</p>
+<p>O IOF do crédito à pessoa física (Decreto 6.306/2007, art. 7º) tem duas partes: a diária, de
+0,0082% ao dia sobre o principal de cada parcela pelos dias da liberação ao vencimento dela, com
+teto de 365 dias por parcela, e a adicional, de 0,38% sobre o valor. A parte diária é somada sem
+arredondamento por parcela e arredondada ao centavo no total, e a carga máxima é de 3,373% do
+valor. Neste exemplo: {reais(r['iof']['diario'])} de parte diária e {reais(r['iof']['adicional'])}
+de adicional, {reais(r['iof']['total'])} de IOF, que financiado leva o saldo a
+{reais(r['saldo_financiado'])} e a parcela a {reais(r['parcela_price'])} (a última sai por
+{reais(r['ultima'])}, pelo ajuste do saldo).</p>
+<p>O CET é a taxa anual que iguala o valor líquido liberado ao valor presente dos pagamentos, com
+os intervalos contados em dias corridos sobre 365 (Resolução CMN 4.881/2020, art. 4º), resolvida
+por bisseção. Neste exemplo, {pct_br(r['cet_mensal'] * 100)} ao mês e {pct_br(r['cet_anual'] * 100)}
+ao ano: sem o IOF, os 2% ao mês puros equivaleriam a 26,82% ao ano, e a diferença é o imposto
+financiado rendendo juros no fluxo. O CET desta página cobre juros, IOF e os encargos que você
+informar; sem tarifa e seguro informados, ele é um piso do CET de uma proposta real.</p>
+<p>Cheque especial e cartão rotativo ficam fora: são crédito sem principal definido, com IOF
+sobre os saldos devedores diários, e não um cronograma fechado de parcelas. Financiamento de
+veículo e de imóvel têm regras e seguros próprios e entram como páginas filhas desta, em fase
+seguinte. Regras conferidas em {conferido_br}, com vigência e fonte em
+<a href="/data/regras.json">/data/regras.json</a>.</p>
+</section>
+{faq_html(perguntas)}
+<section class="card" aria-labelledby="fontes-t"><h2 id="fontes-t">Fontes oficiais</h2>
+<ul>
+<li>Decreto nº 6.306/2007, art. 7º (IOF sobre operações de crédito): <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm">texto compilado no Planalto</a></li>
+<li>Resolução CMN nº 4.881/2020, arts. 3º e 4º (CET): <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf">texto no Banco Central</a></li>
+<li>Calculadora do Cidadão, financiamento com prestações fixas (âncora do Price): <a href="https://www.bcb.gov.br/pec/calculo/calc_financiamento/Default.asp?frame=1">módulo no Banco Central</a></li>
+<li>Código de Defesa do Consumidor, art. 52 (informação prévia do custo efetivo total): <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078.htm">texto no Planalto</a></li>
+<li>Medianas por modalidade: seção <a href="/taxas-de-juros/">juros por banco</a> deste site, dos dados abertos do Banco Central (coleta de {coleta_br})</li>
+</ul></section>
+<section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
+<p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/taxas-de-juros/">Juros por banco</a>
+<a class="pill" href="/quanto-custa-o-credito/">Quanto custa o crédito</a><a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a>
+<a class="pill" href="/darf-em-atraso/">DARF em atraso</a></p></section>
+</article>"""
+    return head(title, desc, URL_CREDITO, jsonld, crumb_html,
+                ["calc-nucleo.js", "calc-credito.js", "emprestimos-e-financiamentos.js"]) + corpo + RODAPE
+
+
 def _preco_br(preco: Decimal) -> str:
     casas = 3 if -preco.as_tuple().exponent > 2 else 2
     return fmt_num(float(preco), casas)
@@ -799,8 +1134,9 @@ conferidas em {conferido_br}, com vigência e fonte em <a href="/data/regras.jso
 def pagina_hub() -> str:
     title = "Calculadoras financeiras e tributárias"
     desc = ("Calculadoras públicas e gratuitas do Observatório de Taxas, sem cadastro e com a memória de "
-            "cálculo aberta: renda fixa líquida de impostos, DARF em atraso, preço médio e apuração "
-            "de ações, correção monetária, reajuste de contratos, multa e juros e rendimento do CDI.")
+            "cálculo aberta: renda fixa líquida de impostos, DARF em atraso, empréstimos e "
+            "financiamentos com IOF e CET, preço médio e apuração de ações, correção "
+            "monetária, reajuste de contratos, multa e juros e rendimento do CDI.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"),
                                      ("Calculadoras", URL_HUB)])
     jsonld = (jsonld_script(app_ld("Calculadoras do Observatório de Taxas", URL_HUB, desc)) + "\n"
@@ -810,6 +1146,8 @@ def pagina_hub() -> str:
          "CDB, Tesouro Direto, LCI e LCA com a mesma taxa e o mesmo prazo, líquidos de IR, IOF e custódia, com o regime de 2027 das letras."),
         ("/darf-em-atraso/", "DARF em atraso",
          "Multa de mora de 0,33% ao dia até 20% e juros pela Selic mensal mais 1% no mês do pagamento, pela Lei 9.430/1996, com a memória aberta e a conferência no Sicalc."),
+        ("/emprestimos-e-financiamentos/", "Empréstimos e financiamentos",
+         "Price e SAC com o IOF do crédito à pessoa física embutido e o CET pela fórmula oficial, tabela de amortização completa, amortização antecipada nos dois modos e comparação de duas ofertas, com a taxa inicial nas medianas da seção de juros por banco."),
         ("/preco-medio/", "Preço médio e apuração de ações",
          "Preço médio com custos, resultado do mês por caixa (comum e day trade), isenção de R$ 20 mil nas vendas, compensação de prejuízos e o DARF 6015 estimado, pela Lei 11.033/2004, com a memória aberta e a conferência no ReVar."),
         ("/correcao/", "Correção monetária", "Atualize um valor entre datas por IPCA, IGP-M, INPC ou IGP-DI."),
@@ -839,16 +1177,19 @@ def main() -> None:
     regras = assar_regras()
     pad = padrao(regras)
     selic = serie_selic_mensal()
+    modalidades, coletado_em = medianas_modalidades()
     for slug, texto in (("calculadoras", pagina_hub()),
                         ("comparador-renda-fixa", pagina_comparador(regras, pad)),
                         ("darf-em-atraso", pagina_darf(regras, selic)),
+                        ("emprestimos-e-financiamentos",
+                         pagina_credito(regras, modalidades, coletado_em)),
                         ("preco-medio", pagina_preco_medio(regras))):
         out = DOCS / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(texto, encoding="utf-8")
-    print(f"Hub de calculadoras, comparador de renda fixa, DARF em atraso e apuração de ações "
-          f"gerados (padrão: {pad['data']}, CDI {pad['cdi_anual']}, "
-          f"IPCA 12m {pad['inflacao_pct']:.2f}%).")
+    print(f"Hub de calculadoras, comparador de renda fixa, DARF em atraso, empréstimos e "
+          f"apuração de ações gerados "
+          f"(padrão: {pad['data']}, CDI {pad['cdi_anual']}, IPCA 12m {pad['inflacao_pct']:.2f}%).")
 
 
 if __name__ == "__main__":

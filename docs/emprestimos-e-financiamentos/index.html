@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Simulador de empréstimos e financiamentos: Price, SAC, IOF e CET</title>
+<meta name="description" content="Simule empréstimo e financiamento em Price ou SAC com o IOF do crédito à pessoa física e o CET pela fórmula oficial, com a tabela de amortização completa. No exemplo assado, Empréstimo de R$ 10.000,00 a 2% ao mês em 12 parcelas pela Tabela Price, com o IOF financiado: parcela de R$ 965,02, total pago de R$ 11.580,18, com R$ 1.374,81 de juros e R$ 205,37 de IOF, e CET de 32,03% ao ano."/>
+<meta name="robots" content="index, follow, max-snippet:-1"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Simulador de empréstimos e financiamentos: Price, SAC, IOF e CET"/>
+<meta property="og:description" content="Simule empréstimo e financiamento em Price ou SAC com o IOF do crédito à pessoa física e o CET pela fórmula oficial, com a tabela de amortização completa. No exemplo assado, Empréstimo de R$ 10.000,00 a 2% ao mês em 12 parcelas pela Tabela Price, com o IOF financiado: parcela de R$ 965,02, total pago de R$ 11.580,18, com R$ 1.374,81 de juros e R$ 205,37 de IOF, e CET de 32,03% ao ano."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/"/>
+<meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Empréstimos e financiamentos", "url": "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/", "description": "Simule empréstimo e financiamento em Price ou SAC com o IOF do crédito à pessoa física e o CET pela fórmula oficial, com a tabela de amortização completa. No exemplo assado, Empréstimo de R$ 10.000,00 a 2% ao mês em 12 parcelas pela Tabela Price, com o IOF financiado: parcela de R$ 965,02, total pago de R$ 11.580,18, com R$ 1.374,81 de juros e R$ 205,37 de IOF, e CET de 32,03% ao ano.", "applicationCategory": "FinanceApplication", "operatingSystem": "Navegador web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "Observatório de Taxas", "url": "https://observatoriodetaxas.tec.br/"}, "isPartOf": {"@id": "https://observatoriodetaxas.tec.br/#website"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/", "name": "Simulador de empréstimos e financiamentos: Price, SAC, IOF e CET", "inLanguage": "pt-BR", "isPartOf": {"@id": "https://observatoriodetaxas.tec.br/#website"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Observatório de Taxas", "item": "https://observatoriodetaxas.tec.br/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://observatoriodetaxas.tec.br/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "Empréstimos e financiamentos", "item": "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/"}]}, "mainEntity": [{"@type": "Question", "name": "Qual a diferença entre Price e SAC?", "acceptedAnswer": {"@type": "Answer", "text": "Na Tabela Price a parcela é fixa e a amortização cresce mês a mês, porque os juros caem com o saldo. No SAC a amortização é fixa e a parcela cai mês a mês. Com o mesmo valor, a mesma taxa e o mesmo prazo, o SAC paga menos juros no total, porque devolve o principal mais rápido no começo. A calculadora mostra os dois cronogramas para a mesma entrada."}}, {"@type": "Question", "name": "O que é o CET e por que ele passa da taxa de juros?", "acceptedAnswer": {"@type": "Answer", "text": "O CET (Custo Efetivo Total) é a taxa anual que iguala o valor líquido liberado ao valor presente de todos os pagamentos, pela fórmula da Resolução CMN 4.881/2020. Ele junta juros, IOF, tarifas e seguros no mesmo número, e por isso fica acima da taxa de juros quando há encargos. É pelo CET, e não pela taxa nem pela parcela, que propostas de instituições diferentes se comparam."}}, {"@type": "Question", "name": "Como o IOF entra no empréstimo?", "acceptedAnswer": {"@type": "Answer", "text": "O IOF do crédito à pessoa física tem duas partes (Decreto 6.306/2007, art. 7º): 0,0082% ao dia sobre o principal de cada parcela, contados da liberação ao vencimento dela e com teto de 365 dias por parcela, e 0,38% sobre o valor da operação. A carga máxima é de 3,373% do valor. Se o IOF é financiado, ele soma ao saldo e rende juros junto; se é descontado, ele sai do valor que entra na conta."}}, {"@type": "Question", "name": "A taxa que a calculadora sugere é a que eu vou pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A sugestão é a mediana das instituições na modalidade escolhida, calculada sobre contratos já fechados e publicada pelo Banco Central na seção de juros por banco deste site. Ela serve de ponto de partida editável. A taxa de um contrato novo depende do perfil de quem pede, do prazo, do valor e das garantias, e a comparação entre propostas é pelo CET de cada uma."}}, {"@type": "Question", "name": "Esta página é uma oferta de crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É uma simulação pública e gratuita, sem cadastro, que roda no seu navegador e não guarda nada do que você digita. O Observatório não é instituição financeira, não indica instituição nem operação e não promete aprovação de crédito."}}, {"@type": "Question", "name": "Por que o CET da minha proposta é maior que o da simulação?", "acceptedAnswer": {"@type": "Answer", "text": "Porque a proposta real soma as tarifas e os seguros daquela instituição, que variam de uma para outra. Sem informar tarifa e seguro, o CET da simulação é um piso do CET da proposta. O CET que vale é o do demonstrativo que a instituição apresenta antes da contratação."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Observatório de Taxas", "item": "https://observatoriodetaxas.tec.br/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://observatoriodetaxas.tec.br/calculadoras/"}, {"@type": "ListItem", "position": 3, "name": "Empréstimos e financiamentos", "item": "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/"}]}</script>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibmplexmono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+/* Foco visível e consistente (WCAG 2.4.7) + link "pular para o conteúdo" */
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none;border-bottom:0}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.crumb{font-family:"IBM Plex Mono",monospace;color:var(--papel-45);font-size:.78rem;letter-spacing:.02em;border-bottom:0}
+.crumb a{color:var(--papel-70);border-bottom:0}.crumb a:hover{color:var(--papel)}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.08;letter-spacing:-.015em;margin:.5em 0 .35em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.1rem 1.2rem 1.3rem;margin:1rem 0}
+.big{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5vw,2.7rem);color:var(--carimbo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}.big.neg{color:var(--queda)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--linha)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--papel-45);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+tfoot th{color:var(--papel);border-bottom:0;padding-top:12px}
+input,select{background:var(--campo);border:1px solid var(--linha);border-radius:8px;color:var(--papel);padding:.6rem .7rem;font:inherit;font-size:1rem;width:100%}
+input:focus-visible,select:focus-visible{outline:2px solid var(--carimbo);outline-offset:1px}
+label{display:block;margin:12px 0 4px;color:var(--papel-45);font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+button{font-family:"IBM Plex Mono",monospace;background:var(--carimbo);color:var(--cofre);border:0;border-radius:8px;padding:.72rem 1rem;font-size:.95rem;font-weight:600;letter-spacing:.02em;cursor:pointer;margin-top:14px;width:100%;transition:filter .15s}
+button:hover{filter:brightness(1.06)}
+button:focus-visible{outline:2px solid var(--papel);outline-offset:2px}
+.res{margin-top:14px;font-size:1.1rem;color:var(--papel-70)}.res strong{color:var(--papel);font-family:"Fraunces",Georgia,serif;font-weight:700}
+.mut{color:var(--papel-45);font-size:.84rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{display:inline-block;background:transparent;border:1px solid var(--linha);border-radius:999px;padding:5px 13px;margin:3px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;color:var(--papel-70)}
+a.pill{border-bottom:1px solid var(--linha)}a.pill:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent);color:var(--papel)}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.faq h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+.faq p{margin:0 0 .4rem;color:var(--papel-70)}
+
+.lead{font-size:1.12rem;color:var(--papel)}
+.lead strong{color:var(--carimbo)}
+.resposta-rapida{border:1px solid var(--linha);border-left:3px solid var(--carimbo);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+.resposta-rapida .rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin-bottom:.35rem}
+.resposta-rapida .lead{margin:0}
+.resposta-rapida .revisado{margin:.5rem 0 0;font-size:.92rem;color:var(--papel-70,var(--papel))}
+main{overflow-wrap:anywhere}
+.rolagem{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:1rem 0}
+.kpi{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
+.kpi span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45)}
+.kpi strong{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+dl.ficha{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:.4rem 1rem;margin:0}
+dl.ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.2rem}
+dl.ficha dd{margin:0}
+.grafico iframe{width:100%;height:320px;border:0;border-radius:8px;background:var(--campo)}
+.tabela-hub td:nth-child(2){white-space:nowrap}
+.tabela-hub th,.tabela-hub td{text-align:left}
+.tabela-hub td.num{text-align:right}
+h2.grupo{margin-top:1.6rem}
+@media(max-width:520px){dl.ficha{grid-template-columns:1fr}}
+.tabela-rolagem{overflow-x:auto;margin:.4rem 0 1rem}
+.tabela-rolagem:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.tabela-rolagem table{min-width:560px}
+.tabela-rolagem caption{caption-side:bottom;text-align:left;padding-top:.5rem}
+span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:1px 8px;margin-left:.4rem;white-space:nowrap}
+.proximos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.proximos li{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
+.proximos a{font-weight:600}
+.proximos p{margin:.3rem 0 0;font-size:.92rem}
+
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.ctrl fieldset{border:1px solid var(--linha);border-radius:8px;margin:0;padding:.5rem .8rem .7rem}
+.ctrl legend{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding:0 .3rem}
+.ctrl fieldset label{display:inline-flex;align-items:center;gap:.4rem;margin:.3rem .9rem .1rem 0;text-transform:none;letter-spacing:0;font-family:"Archivo",sans-serif;font-size:.92rem;color:var(--papel)}
+.ctrl input[type=checkbox],.ctrl input[type=radio]{width:auto;accent-color:var(--carimbo)}
+.ctrl .enviar{grid-column:1/-1;margin:0}
+.ctrl .enviar button{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
+.chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem}
+.acoes button{width:auto;margin:0;background:transparent;color:var(--papel);border:1px solid var(--linha);font-size:.82rem}
+.resultado{font-size:1.06rem}
+.resultado strong{color:var(--carimbo);font-family:"IBM Plex Mono",monospace}
+.aviso{color:var(--papel-45);font-size:.84rem}
+.erro{color:var(--queda)}
+.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.rolagem{overflow-x:auto}
+.rolagem table{min-width:520px}
+.rolagem th,.rolagem td{white-space:nowrap;overflow-wrap:normal}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--papel-70);margin:.4rem 0 0}
+.legenda i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+svg.grafico{width:100%;height:auto;display:block}
+.alta{color:var(--alta)}.queda{color:var(--queda)}
+</style>
+<script src="/calc-nucleo.js" defer></script>
+<script src="/calc-credito.js" defer></script>
+<script src="/emprestimos-e-financiamentos.js" defer></script>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../nav.css?v=3e29ebd231" />
+  <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
+  <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
+  <script src="../tema.js?v=02cb43da0a"></script>
+  <link rel="stylesheet" href="../acessibilidade.css?v=c80f23c7dc" />
+  <script src="../acessibilidade.js?v=65a09633e8"></script>
+  <script src="../estrelas.js?v=4dbe197388" defer></script>
+  <script src="../nav.js?v=5fbc139293" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- Header replicado de partials/nav.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<header class="nav-site" data-meta-url="../data/meta.json">
+  <div class="nav-caixa">
+    <a class="nav-marca" href="../index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observatório de Taxas</a>
+    <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
+    <nav class="nav-itens" id="nav-principal" aria-label="Navegação principal">
+      <a href="../index.html" data-nav="painel">Painel</a>
+      <a href="../rebobinar.html" data-nav="rebobinador">Rebobinador</a>
+      <a href="../var.html" data-nav="var" title="VAR da Economia">Conferir uma afirmação</a>
+      <a href="../indicadores/" data-nav="indicadores">Indicadores</a>
+      <a href="../reajuste/index.html" data-nav="calculadoras">Calculadoras</a>
+      <a href="../noticias/" data-nav="noticias">Notícias</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/iosbilario/observatorio-taxas" aria-label="Código no GitHub">
+      <svg class="nav-github-logo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+    <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="../en/index.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a></span>
+    <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+</header>
+<button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
+<button class="a11y-libras-botao" type="button" data-a11y-libras hidden aria-pressed="false" aria-label="Libras: abrir o tradutor VLibras"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.9 12.8v1.8a5.3 5.3 0 0 0 10.6 0v-1.8"/><path d="M8.6 11.8V5.4"/><path d="M11.2 11.8V4.2"/><path d="M13.8 11.8V5.4"/><path d="M16.3 11.8V7.2"/><path d="M7.1 15.4L5.0 12.2"/></svg></button>
+<section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
+  <div class="a11y-topo">
+    <h2 class="a11y-titulo" id="a11y-titulo">Acessibilidade</h2>
+    <button class="a11y-fechar" type="button" data-a11y-fechar aria-label="Fechar o painel de acessibilidade"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Perfis prontos</h3>
+    <div class="a11y-perfis">
+      <button type="button" data-a11y-perfil="baixa-visao" aria-pressed="false">Baixa visão</button>
+      <button type="button" data-a11y-perfil="daltonismo" aria-pressed="false">Daltonismo</button>
+      <button type="button" data-a11y-perfil="tdah" aria-pressed="false">TDAH</button>
+      <button type="button" data-a11y-perfil="leitura" aria-pressed="false">Leitura confortável</button>
+    </div>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Texto</h3>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-fonte-rot">Tamanho da fonte</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-fonte-rot">
+        <button type="button" data-a11y-passo="fonte:-1" aria-label="Diminuir o tamanho da fonte">−</button>
+        <output data-a11y-valor="fonte" aria-live="polite">100%</output>
+        <button type="button" data-a11y-passo="fonte:1" aria-label="Aumentar o tamanho da fonte">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-letras-rot">Espaço entre letras</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-letras-rot">
+        <button type="button" data-a11y-passo="letras:-1" aria-label="Diminuir o espaço entre letras">−</button>
+        <output data-a11y-valor="letras" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="letras:1" aria-label="Aumentar o espaço entre letras">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-palavras-rot">Espaço entre palavras</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-palavras-rot">
+        <button type="button" data-a11y-passo="palavras:-1" aria-label="Diminuir o espaço entre palavras">−</button>
+        <output data-a11y-valor="palavras" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="palavras:1" aria-label="Aumentar o espaço entre palavras">+</button>
+      </div>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-linhas-rot">Altura das linhas</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-linhas-rot">
+        <button type="button" data-a11y-passo="linhas:-1" aria-label="Diminuir a altura das linhas">−</button>
+        <output data-a11y-valor="linhas" aria-live="polite">0</output>
+        <button type="button" data-a11y-passo="linhas:1" aria-label="Aumentar a altura das linhas">+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="dislexia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Fonte para dislexia</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Cores</h3>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="contraste" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Contraste alto</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="cinza" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Escala de cinza</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="saturacao" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Saturação reduzida</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="inverter" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Inverter cores</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Leitura e navegação</h3>
+    <div data-a11y-leitura-linha>
+      <button type="button" class="a11y-opcao" data-a11y-opcao="modoleitura" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Modo de leitura (só o texto)</button>
+    </div>
+    <div data-a11y-ler-linha>
+      <button type="button" class="a11y-acao" data-a11y-ler data-a11y-ler-parar="Parar a leitura" aria-pressed="false"><span data-a11y-ler-rotulo>Ouvir esta página</span></button>
+      <p class="a11y-dica">Leitura automática feita pela voz do navegador. É diferente da narração gravada das notícias, que fica no player “Ouvir esta notícia”, no topo de cada matéria.</p>
+    </div>
+    <div class="a11y-linha">
+      <span class="a11y-rotulo" id="a11y-zoom-rot">Zoom do conteúdo</span>
+      <div class="a11y-passo" role="group" aria-labelledby="a11y-zoom-rot">
+        <button type="button" data-a11y-passo="zoom:-1" aria-label="Diminuir o zoom do conteúdo">−</button>
+        <output data-a11y-valor="zoom" aria-live="polite">100%</output>
+        <button type="button" data-a11y-passo="zoom:1" aria-label="Aumentar o zoom do conteúdo">+</button>
+      </div>
+    </div>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="cursor" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Cursor grande</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="guia" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Guia de leitura</button>
+    <button type="button" class="a11y-opcao" data-a11y-opcao="foco" aria-pressed="false"><span class="a11y-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span> Foco de teclado reforçado</button>
+  </div>
+  <div class="a11y-grupo">
+    <h3 class="a11y-grupo-titulo">Teclado e face <span class="a11y-exp">Experimental</span></h3>
+    <button type="button" class="a11y-acao" data-a11y-teclado aria-pressed="false">Teclado virtual</button>
+    <button type="button" class="a11y-acao" data-a11y-face aria-pressed="false">Navegar com a face</button>
+    <div data-a11y-face-explica hidden>
+      <p class="a11y-dica">A câmera lê os movimentos da sua cabeça para mover um indicador na tela. Ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Todo o processamento acontece no seu aparelho, com arquivos do próprio site: nenhuma imagem sai do navegador e nada é gravado. É um recurso experimental: a precisão varia com a luz e com a câmera, e ele desliga sozinho ao fechar o painel ou sair da página.</p>
+      <button type="button" class="a11y-acao" data-a11y-face-confirmar>Ligar a câmera e começar</button>
+      <button type="button" class="a11y-acao" data-a11y-face-cancelar>Agora não</button>
+    </div>
+    <p class="a11y-dica" data-a11y-face-msg role="status" hidden></p>
+  </div>
+  <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
+</section>
+<!-- nav:end -->
+<div class="wrap">
+<nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/calculadoras/">Calculadoras</a> › <span aria-current="page">Empréstimos e financiamentos</span></nav>
+<main id="conteudo">
+<article id="emprestimos-e-financiamentos" data-modalidades="{&quot;modalidades&quot;:[{&quot;slug&quot;:&quot;cartao-de-credito-parcelado-pessoa-fisica&quot;,&quot;nome&quot;:&quot;Cart\u00e3o de cr\u00e9dito parcelado&quot;,&quot;mediana&quot;:8.105,&quot;n&quot;:60,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-inss&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado INSS&quot;,&quot;mediana&quot;:1.82,&quot;n&quot;:37,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-privado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado privado&quot;,&quot;mediana&quot;:3.5,&quot;n&quot;:50,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-publico&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado p\u00fablico&quot;,&quot;mediana&quot;:1.85,&quot;n&quot;:43,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-pessoal-nao-consignado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito pessoal n\u00e3o consignado&quot;,&quot;mediana&quot;:6.805,&quot;n&quot;:80,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;financiamento-de-veiculos&quot;,&quot;nome&quot;:&quot;Financiamento de ve\u00edculos&quot;,&quot;mediana&quot;:1.81,&quot;n&quot;:42,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;aquisicao-de-outros-bens&quot;,&quot;nome&quot;:&quot;Aquisi\u00e7\u00e3o de outros bens&quot;,&quot;mediana&quot;:2.5949999999999998,&quot;n&quot;:38,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;arrendamento-mercantil-de-veiculos&quot;,&quot;nome&quot;:&quot;Arrendamento mercantil de ve\u00edculos&quot;,&quot;mediana&quot;:1.59,&quot;n&quot;:1,&quot;inicio&quot;:&quot;2026-11-04&quot;,&quot;fim&quot;:&quot;2026-11-10&quot;}],&quot;coleta&quot;:&quot;2026-12-27&quot;}">
+<h1>Empréstimos e financiamentos: Price, SAC, IOF e CET</h1>
+<p class="lead">O valor, a taxa e o prazo. A página devolve a parcela nos dois sistemas, o IOF do
+crédito à pessoa física aberto nas duas partes, o CET pela fórmula oficial e a tabela de
+amortização completa, com a memória de cálculo aberta.</p>
+<p class="aviso">Simulação de custo com as regras citadas, conferidas em 28/12/2026. Não é oferta
+de crédito, não é análise de crédito e não recomenda instituição nem operação. O CET que vale é o
+do demonstrativo da instituição na proposta real.</p>
+<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Simulação</h2>
+<form id="form-credito" class="ctrl" novalidate>
+<div><label for="valor">Valor do empréstimo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<div><label for="modalidade">Modalidade de referência (seção de juros por banco)</label>
+<select id="modalidade" name="modalidade"><option value="">Sem modalidade (taxa livre)</option><option value="cartao-de-credito-parcelado-pessoa-fisica">Cartão de crédito parcelado (mediana de 8,11%)</option><option value="credito-consignado-inss">Crédito consignado INSS (mediana de 1,82%)</option><option value="credito-consignado-privado">Crédito consignado privado (mediana de 3,50%)</option><option value="credito-consignado-publico">Crédito consignado público (mediana de 1,85%)</option><option value="credito-pessoal-nao-consignado">Crédito pessoal não consignado (mediana de 6,80%)</option><option value="financiamento-de-veiculos">Financiamento de veículos (mediana de 1,81%)</option><option value="aquisicao-de-outros-bens">Aquisição de outros bens (mediana de 2,59%)</option><option value="arrendamento-mercantil-de-veiculos">Arrendamento mercantil de veículos (mediana de 1,59%)</option></select>
+<p class="aviso" id="nota-modalidade">Escolher uma modalidade preenche a taxa com a mediana das instituições nela, dos contratos apurados pelo Banco Central (coleta de 27/12/2026). A taxa segue editável.</p></div>
+<div><label for="taxa">Taxa de juros</label><input id="taxa" name="taxa" type="text" inputmode="decimal" value="2" autocomplete="off"/></div>
+<div><label for="periodo-taxa">A taxa informada é</label>
+<select id="periodo-taxa" name="periodo-taxa"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select>
+<p class="aviso">A conversão entre mês e ano é por taxa efetiva, (1 + taxa) ^ 12, e não por divisão simples.</p></div>
+<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="sistema">Sistema de amortização</label>
+<select id="sistema" name="sistema"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
+<div><label for="liberacao">Data de liberação</label><input id="liberacao" name="liberacao" type="date" value="2027-01-04"/>
+<p class="aviso">Os vencimentos caem no mesmo dia da liberação, mês a mês. É dessas datas que saem os dias de cada parcela para o IOF e para o CET.</p></div>
+<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" min="0" max="60" step="1" value="0"/></div>
+<div><label for="carencia-modo">Na carência</label>
+<select id="carencia-modo" name="carencia-modo"><option value="juros" selected>pago os juros de cada mês</option><option value="capitaliza">os juros capitalizam no saldo</option></select></div>
+<div><label for="iof">IOF do crédito</label>
+<select id="iof" name="iof"><option value="financiado" selected>financiado (soma ao saldo)</option><option value="descontado">descontado na liberação</option><option value="nenhum">sem IOF (só juros)</option></select></div>
+<div><label for="tarifa">Tarifa inicial (R$, opcional)</label><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<div><label for="seguro">Seguro mensal (R$, opcional)</label><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<p class="enviar"><button type="submit">Simular</button></p>
+</form>
+<div class="acoes"><button type="button" id="copiar-credito">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
+<noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
+</section>
+<section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
+<div id="resultado-credito" aria-live="polite">
+<p class="resultado">Empréstimo de R$ 10.000,00 a 2% ao mês em 12 parcelas pela Tabela Price, com o IOF financiado: parcela de R$ 965,02, total pago de R$ 11.580,18, com R$ 1.374,81 de juros e R$ 205,37 de IOF, e CET de 32,03% ao ano.</p>
+<div class="rolagem"><table><caption>Exemplo calculado na geração da página: R$ 10.000,00 a 2% ao mês, 12 meses, Price, IOF financiado, liberação em 04/01/2027.</caption>
+<thead><tr><th scope="col">Parcela</th><th scope="col">Vencimento</th><th scope="col">Juros</th><th scope="col">Amortização</th><th scope="col">Parcela</th><th scope="col">Saldo</th></tr></thead>
+<tbody><tr><td class="num">1</td><td>04/02/2027</td><td class="num">R$ 204,11</td><td class="num">R$ 760,91</td><td class="num">R$ 965,02</td><td class="num">R$ 9.444,46</td></tr><tr><td class="num">2</td><td>04/03/2027</td><td class="num">R$ 188,89</td><td class="num">R$ 776,13</td><td class="num">R$ 965,02</td><td class="num">R$ 8.668,33</td></tr><tr><td class="num">3</td><td>04/04/2027</td><td class="num">R$ 173,37</td><td class="num">R$ 791,65</td><td class="num">R$ 965,02</td><td class="num">R$ 7.876,68</td></tr><tr><td class="num">4</td><td>04/05/2027</td><td class="num">R$ 157,53</td><td class="num">R$ 807,49</td><td class="num">R$ 965,02</td><td class="num">R$ 7.069,19</td></tr><tr><td class="num">5</td><td>04/06/2027</td><td class="num">R$ 141,38</td><td class="num">R$ 823,64</td><td class="num">R$ 965,02</td><td class="num">R$ 6.245,55</td></tr><tr><td class="num">6</td><td>04/07/2027</td><td class="num">R$ 124,91</td><td class="num">R$ 840,11</td><td class="num">R$ 965,02</td><td class="num">R$ 5.405,44</td></tr><tr><td class="num">7</td><td>04/08/2027</td><td class="num">R$ 108,11</td><td class="num">R$ 856,91</td><td class="num">R$ 965,02</td><td class="num">R$ 4.548,53</td></tr><tr><td class="num">8</td><td>04/09/2027</td><td class="num">R$ 90,97</td><td class="num">R$ 874,05</td><td class="num">R$ 965,02</td><td class="num">R$ 3.674,48</td></tr><tr><td class="num">9</td><td>04/10/2027</td><td class="num">R$ 73,49</td><td class="num">R$ 891,53</td><td class="num">R$ 965,02</td><td class="num">R$ 2.782,95</td></tr><tr><td class="num">10</td><td>04/11/2027</td><td class="num">R$ 55,66</td><td class="num">R$ 909,36</td><td class="num">R$ 965,02</td><td class="num">R$ 1.873,59</td></tr><tr><td class="num">11</td><td>04/12/2027</td><td class="num">R$ 37,47</td><td class="num">R$ 927,55</td><td class="num">R$ 965,02</td><td class="num">R$ 946,04</td></tr><tr><td class="num">12</td><td>04/01/2028</td><td class="num">R$ 18,92</td><td class="num">R$ 946,04</td><td class="num">R$ 964,96</td><td class="num">R$ 0,00</td></tr></tbody></table></div>
+</div>
+<div id="memoria-credito"></div>
+</section>
+<section class="card" aria-labelledby="antecipa-t"><h2 id="antecipa-t">Amortização antecipada</h2>
+<p>Com a simulação acima calculada, informe depois de qual parcela o aporte acontece e quanto ele
+é. A página mostra os dois caminhos com os números lado a lado: reduzir o prazo mantendo a parcela
+(ou a amortização, no SAC) e reduzir a parcela mantendo o prazo. Mostrar os dois é o papel da
+calculadora; a escolha é de quem tem o empréstimo.</p>
+<form id="form-antecipa" class="ctrl" novalidate>
+<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" min="1" max="420" step="1" value="6"/></div>
+<div><label for="aporte">Valor do aporte (R$)</label><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<p class="enviar"><button type="submit">Comparar os dois caminhos</button></p>
+</form>
+<div id="resultado-antecipa" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="compara-t"><h2 id="compara-t">Comparar duas ofertas</h2>
+<p>A mesma liberação e o mesmo tratamento do IOF da simulação principal, com valor, taxa, prazo e
+sistema próprios. A comparação que decide é a do CET, que junta juros, IOF e encargos no mesmo
+número.</p>
+<form id="form-compara" class="ctrl" novalidate>
+<div><label for="valor-b">Valor da oferta B (R$)</label><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<div><label for="taxa-b">Taxa de juros da oferta B</label><input id="taxa-b" name="taxa-b" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<div><label for="periodo-taxa-b">A taxa da oferta B é</label>
+<select id="periodo-taxa-b" name="periodo-taxa-b"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select></div>
+<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="sistema-b">Sistema da oferta B</label>
+<select id="sistema-b" name="sistema-b"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
+<p class="enviar"><button type="submit">Comparar A e B</button></p>
+</form>
+<div id="resultado-compara" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="met-t"><h2 id="met-t">Como a conta é feita</h2>
+<p>Price: <span class="num">parcela = S × i / (1 − (1 + i) ^ (−n))</span>, com S o saldo financiado.
+SAC: <span class="num">amortização = S / n</span> e <span class="num">parcela = amortização + i ×
+saldo</span>. Nos dois, os juros de cada mês incidem sobre o saldo e são arredondados ao centavo; a
+última parcela quita o saldo restante com os juros do mês. A âncora oficial do Price é o exemplo
+resolvido da Calculadora do Cidadão do Banco Central: R$ 1.290,00 a 1,99% ao mês em 4 meses dá
+prestação de R$ 338,70.</p>
+<p>O IOF do crédito à pessoa física (Decreto 6.306/2007, art. 7º) tem duas partes: a diária, de
+0,0082% ao dia sobre o principal de cada parcela pelos dias da liberação ao vencimento dela, com
+teto de 365 dias por parcela, e a adicional, de 0,38% sobre o valor. A parte diária é somada sem
+arredondamento por parcela e arredondada ao centavo no total, e a carga máxima é de 3,373% do
+valor. Neste exemplo: R$ 167,37 de parte diária e R$ 38,00
+de adicional, R$ 205,37 de IOF, que financiado leva o saldo a
+R$ 10.205,37 e a parcela a R$ 965,02 (a última sai por
+R$ 964,96, pelo ajuste do saldo).</p>
+<p>O CET é a taxa anual que iguala o valor líquido liberado ao valor presente dos pagamentos, com
+os intervalos contados em dias corridos sobre 365 (Resolução CMN 4.881/2020, art. 4º), resolvida
+por bisseção. Neste exemplo, 2,34% ao mês e 32,03%
+ao ano: sem o IOF, os 2% ao mês puros equivaleriam a 26,82% ao ano, e a diferença é o imposto
+financiado rendendo juros no fluxo. O CET desta página cobre juros, IOF e os encargos que você
+informar; sem tarifa e seguro informados, ele é um piso do CET de uma proposta real.</p>
+<p>Cheque especial e cartão rotativo ficam fora: são crédito sem principal definido, com IOF
+sobre os saldos devedores diários, e não um cronograma fechado de parcelas. Financiamento de
+veículo e de imóvel têm regras e seguros próprios e entram como páginas filhas desta, em fase
+seguinte. Regras conferidas em 28/12/2026, com vigência e fonte em
+<a href="/data/regras.json">/data/regras.json</a>.</p>
+</section>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>Qual a diferença entre Price e SAC?</h3><p>Na Tabela Price a parcela é fixa e a amortização cresce mês a mês, porque os juros caem com o saldo. No SAC a amortização é fixa e a parcela cai mês a mês. Com o mesmo valor, a mesma taxa e o mesmo prazo, o SAC paga menos juros no total, porque devolve o principal mais rápido no começo. A calculadora mostra os dois cronogramas para a mesma entrada.</p><h3>O que é o CET e por que ele passa da taxa de juros?</h3><p>O CET (Custo Efetivo Total) é a taxa anual que iguala o valor líquido liberado ao valor presente de todos os pagamentos, pela fórmula da Resolução CMN 4.881/2020. Ele junta juros, IOF, tarifas e seguros no mesmo número, e por isso fica acima da taxa de juros quando há encargos. É pelo CET, e não pela taxa nem pela parcela, que propostas de instituições diferentes se comparam.</p><h3>Como o IOF entra no empréstimo?</h3><p>O IOF do crédito à pessoa física tem duas partes (Decreto 6.306/2007, art. 7º): 0,0082% ao dia sobre o principal de cada parcela, contados da liberação ao vencimento dela e com teto de 365 dias por parcela, e 0,38% sobre o valor da operação. A carga máxima é de 3,373% do valor. Se o IOF é financiado, ele soma ao saldo e rende juros junto; se é descontado, ele sai do valor que entra na conta.</p><h3>A taxa que a calculadora sugere é a que eu vou pagar?</h3><p>Não. A sugestão é a mediana das instituições na modalidade escolhida, calculada sobre contratos já fechados e publicada pelo Banco Central na seção de juros por banco deste site. Ela serve de ponto de partida editável. A taxa de um contrato novo depende do perfil de quem pede, do prazo, do valor e das garantias, e a comparação entre propostas é pelo CET de cada uma.</p><h3>Esta página é uma oferta de crédito?</h3><p>Não. É uma simulação pública e gratuita, sem cadastro, que roda no seu navegador e não guarda nada do que você digita. O Observatório não é instituição financeira, não indica instituição nem operação e não promete aprovação de crédito.</p><h3>Por que o CET da minha proposta é maior que o da simulação?</h3><p>Porque a proposta real soma as tarifas e os seguros daquela instituição, que variam de uma para outra. Sem informar tarifa e seguro, o CET da simulação é um piso do CET da proposta. O CET que vale é o do demonstrativo que a instituição apresenta antes da contratação.</p></section>
+<section class="card" aria-labelledby="fontes-t"><h2 id="fontes-t">Fontes oficiais</h2>
+<ul>
+<li>Decreto nº 6.306/2007, art. 7º (IOF sobre operações de crédito): <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm">texto compilado no Planalto</a></li>
+<li>Resolução CMN nº 4.881/2020, arts. 3º e 4º (CET): <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf">texto no Banco Central</a></li>
+<li>Calculadora do Cidadão, financiamento com prestações fixas (âncora do Price): <a href="https://www.bcb.gov.br/pec/calculo/calc_financiamento/Default.asp?frame=1">módulo no Banco Central</a></li>
+<li>Código de Defesa do Consumidor, art. 52 (informação prévia do custo efetivo total): <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078.htm">texto no Planalto</a></li>
+<li>Medianas por modalidade: seção <a href="/taxas-de-juros/">juros por banco</a> deste site, dos dados abertos do Banco Central (coleta de 27/12/2026)</li>
+</ul></section>
+<section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
+<p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/taxas-de-juros/">Juros por banco</a>
+<a class="pill" href="/quanto-custa-o-credito/">Quanto custa o crédito</a><a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a>
+<a class="pill" href="/darf-em-atraso/">DARF em atraso</a></p></section>
+</article>
+</main>
+<footer>Simulações informativas, com as regras fiscais citadas em cada memória de cálculo e conferidas nas
+fontes oficiais indicadas. Não são consultoria fiscal nem recomendação de investimento. As regras ficam em
+<a href="https://github.com/iosbilario/observatorio-taxas/tree/main/regras">regras/</a> no repositório, com
+vigência e fonte de cada versão, e são servidas em <a href="/data/regras.json">/data/regras.json</a>.
+<!-- rodape:start -->
+<!-- Rodapé replicado de partials/rodape.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
+<div class="rodape-site">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="rodape-nome" href="../index.html">Observatório de Taxas</a>
+      <p>Os números mudam. O histórico fica.</p>
+      <p>Indicadores econômicos do Brasil com histórico versionado e cálculos verificáveis.</p>
+      <div class="rodape-redes">
+        <a class="rodape-rede" href="https://www.linkedin.com/company/observatorio-de-taxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas no LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="rodape-rede" href="https://www.instagram.com/observatorio.de.taxas/" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas no Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="rodape-rede" href="https://www.facebook.com/profile.php?id=61597567529227" target="_blank" rel="noopener noreferrer" aria-label="Observatório de Taxas no Facebook">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 6.99 5.373 12.818 12.224 12.818v-9.294H9.578v-3.524h3.596V9.13c0-3.55 2.115-5.516 5.35-5.516 1.55 0 3.17.276 3.17.276v3.485h-1.786c-1.76 0-2.31 1.093-2.31 2.225v2.67h3.934l-.629 3.524h-3.305v9.293C18.971 24.891 24 18.063 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="rodape-coluna" aria-labelledby="rodape-produto">
+      <h2 id="rodape-produto">Produto</h2>
+      <ul>
+        <li><a href="../index.html">Painel</a></li>
+        <li><a href="../indicadores/">Indicadores</a></li>
+        <li><a href="../focus/">Boletim Focus</a> · <a href="../calendario/">Calendário</a></li>
+        <li><a href="../indicadores/ipca-por-regiao/">IPCA por região</a> · <a href="../indicadores/ipca-por-grupo/">IPCA por grupo</a> · <a href="../ipca-e/">IPCA-E</a></li>
+        <li><a href="../resumo-do-mes/">Resumo do mês</a> · <a href="../calendario/semana/">Agenda da semana</a></li>
+        <li><a href="../tesouro-direto/">Tesouro Direto</a> · <a href="../copom/">Copom</a> · <a href="../taxas-de-juros/">Juros por banco</a> · <a href="../combustiveis/">Combustíveis</a></li>
+        <li><a href="../guias/">Guias</a> · <a href="../noticias/">Notícias</a></li>
+        <li><a href="../rebobinar.html">Rebobinar</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ferramentas">
+      <h2 id="rodape-ferramentas">Ferramentas</h2>
+      <ul>
+        <li><a href="../comparador/">Comparador Selic, CDI e IPCA</a></li>
+        <li><a href="../simulador-cdi/">Simulador de CDI</a></li>
+        <li><a href="../calculadoras/">Calculadoras</a> · <a href="../comparador-renda-fixa/">Comparador de renda fixa</a> · <a href="../darf-em-atraso/">DARF em atraso</a> · <a href="../preco-medio/">Preço médio e apuração de ações</a> · <a href="../emprestimos-e-financiamentos/">Empréstimos e financiamentos</a></li>
+        <li><a href="../poupanca-mes-a-mes/">Poupança mês a mês</a></li>
+        <li><a href="../reajuste/">Reajuste de contratos</a></li>
+        <li><a href="../correcao/">Correção monetária</a></li>
+        <li><a href="../ptax-por-data/">PTAX por data</a></li>
+        <li><a href="../ptax/">PTAX ano a ano</a></li>
+        <li><a href="../correcao-monetaria-com-multa-e-juros/">Multa e juros de mora</a></li>
+        <li><a href="../var.html">VAR da Economia</a></li>
+        <li><a href="../retransmissora.html">Embeds</a></li>
+        <li><a href="../dados/">Dados em CSV</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-docs">
+      <h2 id="rodape-docs">Documentação</h2>
+      <ul>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas#dados-e-metodologia">Metodologia</a></li>
+        <li><a href="../dados/">Dados abertos</a></li>
+        <li><a href="../api/">API pública</a></li>
+        <li><a href="../selos/">Selos e auditorias</a></li>
+        <li><a href="../divulgacoes/">Divulgações</a> · <a href="../feed.xml">RSS</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/desenvolvimento/GUIA.md">Guia do desenvolvedor</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/desenvolvimento/REPRODUCAO.md">Reprodução</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/releases">Versões</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.24151062">Como citar (DOI)</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-ias">
+      <h2 id="rodape-ias">Para IAs</h2>
+      <ul>
+        <li><a href="../mcp/">Visão geral</a></li>
+        <li><a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279">Plugin no ChatGPT</a></li>
+        <li><a href="https://claude.ai/directory/connectors/observatorio-de-taxas">Conector no Claude</a></li>
+        <li><a href="../mcp/#usar-t">Servidor MCP</a></li>
+        <li><a href="../llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/tree/main/servidor_mcp">Código do servidor</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-coluna" aria-labelledby="rodape-projeto">
+      <h2 id="rodape-projeto">Projeto</h2>
+      <ul>
+        <li><a href="../sobre/">Sobre e contato</a></li>
+        <li><a href="../apoie/">Apoie o projeto ♡</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas">Código no GitHub</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/SECURITY.md">Segurança</a></li>
+        <li><a href="../acessibilidade/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:.35rem"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg>Acessibilidade</a></li>
+        <li><a href="../privacidade/">Privacidade</a></li>
+        <li><a href="../termos/">Termos de uso</a></li>
+        <li><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Licenças</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>. Conteúdo informativo, sem caráter de recomendação financeira.</p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.28.0" aria-label="v1.28.0, notas da release no GitHub">v1.28.0</a></p>
+  </div>
+</div>
+<!-- rodape:end -->
+</footer>
+</div></body></html>
