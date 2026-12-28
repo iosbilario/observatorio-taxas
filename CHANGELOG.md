@@ -1719,3 +1719,29 @@
     ↳ Câmbio EUR/BRL - venda: subiu de 6,0358 para 6,0765.
 [2026-12-28 11:17:24 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355324 -> 356002
     ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 355324 para 356002.
+[2026-12-28 12:17:28 +0000] Saldo da carteira de crédito - total (R$ milhões): 7459078 -> 7516601
+    ↳ Saldo da carteira de crédito - total (R$ milhões): subiu de 7459078 para 7516601.
+[2026-12-28 12:17:28 +0000] Taxa média de juros das operações de crédito - total (% a.a.): 32.86 -> 33.23
+    ↳ Taxa média de juros das operações de crédito - total (% a.a.): subiu de 32,86 para 33,23.
+[2026-12-28 12:17:28 +0000] Inadimplência da carteira de crédito - total (%): 5.10 -> 5.19
+    ↳ Inadimplência da carteira de crédito - total (%): subiu de 5,1 para 5,19.
+[2026-12-28 12:17:28 +0000] Endividamento das famílias em relação à renda acumulada em 12 meses (%): 50.01 -> 50.14
+    ↳ Endividamento das famílias em relação à renda acumulada em 12 meses (%): subiu de 50,01 para 50,14.
+[2026-12-28 12:17:28 +0000] Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%): 28.99 -> 28.92
+    ↳ Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%): caiu de 28,99 para 28,92.
+[2026-12-28 12:17:28 +0000] Spread médio das operações de crédito - total (p.p.): 22.08 -> 21.98
+    ↳ Spread médio das operações de crédito - total (p.p.): caiu de 22,08 para 21,98.
+[2026-12-28 12:17:28 +0000] Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.): 62.57 -> 63.88
+    ↳ Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.): subiu de 62,57 para 63,88.
+[2026-12-28 12:17:28 +0000] Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.): 14.05 -> 14.45
+    ↳ Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.): subiu de 14,05 para 14,45.
+[2026-12-28 12:17:28 +0000] Saldo do financiamento imobiliário - pessoas físicas (R$ milhões): 1459512 -> 1475985
+    ↳ Saldo do financiamento imobiliário - pessoas físicas (R$ milhões): subiu de 1459512 para 1475985.
+[2026-12-28 12:17:28 +0000] Saldo do crédito pessoal consignado - total (R$ milhões): 804660 -> 811145
+    ↳ Saldo do crédito pessoal consignado - total (R$ milhões): subiu de 804660 para 811145.
+[2026-12-28 12:17:28 +0000] Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões): 97638 -> 100997
+    ↳ Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões): subiu de 97638 para 100997.
+[2026-12-28 12:17:28 +0000] Saldo do cheque especial - pessoas físicas (R$ milhões): 46247 -> 46537
+    ↳ Saldo do cheque especial - pessoas físicas (R$ milhões): subiu de 46247 para 46537.
+[2026-12-28 12:17:28 +0000] Inadimplência do cartão de crédito parcelado - pessoas físicas (%): 11.79 -> 12.05
+    ↳ Inadimplência do cartão de crédito parcelado - pessoas físicas (%): subiu de 11,79 para 12,05.

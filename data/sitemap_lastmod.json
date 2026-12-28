@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "eb62195b6746d9b9",
+  "hash": "27c15c15e85279b0",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -324,7 +324,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "d7825123167548ca",
+  "hash": "5c9654add7f3d9ee",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -388,15 +388,15 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "4cc5161f92fb1aef",
+  "hash": "3499724732f86de1",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
-  "hash": "93ebd7003826d162",
-  "lastmod": "2026-12-22"
+  "hash": "cca481e0090e1e24",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "b56fc283a4c8f513",
+  "hash": "09bf51d4c05597d0",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -408,8 +408,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/comprometimento-de-renda/": {
-  "hash": "b66adeff3b6fb289",
-  "lastmod": "2026-12-22"
+  "hash": "6d850f4cc5a16b41",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/desemprego/": {
   "hash": "7ae7b822c8f6141b",
@@ -436,8 +436,8 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/endividamento-das-familias/": {
-  "hash": "5c0cb1d61d62dcc6",
-  "lastmod": "2026-12-22"
+  "hash": "22b067bec67d6ce3",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/euro/": {
   "hash": "1d63b1d7debfb54d",
@@ -460,12 +460,12 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/inadimplencia-cartao-parcelado/": {
-  "hash": "350e02f24532208e",
-  "lastmod": "2026-12-22"
+  "hash": "fdcfc1933552d3de",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/inadimplencia/": {
-  "hash": "eab5eb7df2835c94",
-  "lastmod": "2026-12-22"
+  "hash": "2d9366899c3b0a75",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/inpc/": {
   "hash": "eb7e4fff20df065a",
@@ -504,16 +504,16 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/juros-credito-pf/": {
-  "hash": "e53becd89ffcf6f7",
-  "lastmod": "2026-12-22"
+  "hash": "40bde951808178c3",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/juros-do-credito/": {
-  "hash": "314d7c7d6e8298b1",
-  "lastmod": "2026-12-22"
+  "hash": "73ac2179ef94a75e",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/juros-financiamento-imobiliario/": {
-  "hash": "cb1f70517322c8ee",
-  "lastmod": "2026-12-22"
+  "hash": "1afd62cf34c4309b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/meta-de-inflacao/": {
   "hash": "982b7b43b3d67190",
@@ -552,24 +552,24 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/saldo-cartao-rotativo/": {
-  "hash": "f642f1a0013a0f2a",
-  "lastmod": "2026-12-22"
+  "hash": "d946160412cfbdd1",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/saldo-cheque-especial/": {
-  "hash": "309bfa19395055f5",
-  "lastmod": "2026-12-22"
+  "hash": "06a3c4c9e79857b8",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/saldo-consignado/": {
-  "hash": "a687d7c0f7666693",
-  "lastmod": "2026-12-22"
+  "hash": "c3461b20e556839f",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/saldo-de-credito/": {
-  "hash": "b5e722d0cda20615",
-  "lastmod": "2026-12-22"
+  "hash": "c892d4ae9a07379b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/saldo-financiamento-imobiliario/": {
-  "hash": "1051b7f426c9c3f5",
-  "lastmod": "2026-12-22"
+  "hash": "8d2bdd699bd846f3",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/selic-acumulada-no-mes/": {
   "hash": "20f2ab9eb1caccb9",
@@ -580,8 +580,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/spread-do-credito/": {
-  "hash": "2e5838df25ffdaab",
-  "lastmod": "2026-12-22"
+  "hash": "4813b8ec3e86fd52",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/taxa-legal/": {
   "hash": "a972aca0fbd25a00",
@@ -612,8 +612,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/focus/": {
-  "hash": "0f456d938cc2a383",
-  "lastmod": "2026-12-21"
+  "hash": "bc92348e7bb235e7",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/guias/": {
   "hash": "f3e026871dd4e58a",
@@ -644,7 +644,7 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "adf09c9dca44e135",
+  "hash": "567e1261307b419a",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -788,8 +788,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/agosto-2026/": {
-  "hash": "e55357bcceab3895",
-  "lastmod": "2026-12-19"
+  "hash": "4d88e9084719c563",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
   "hash": "0b23813e84b78ef1",
@@ -800,8 +800,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/indicadores/comprometimento-de-renda/": {
-  "hash": "b387c69006038388",
-  "lastmod": "2026-12-19"
+  "hash": "6d46bbd96a805e77",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/desemprego/": {
   "hash": "eeac3f1ec243164a",
@@ -872,8 +872,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/endividamento-das-familias/": {
-  "hash": "ad5879f1896b4b32",
-  "lastmod": "2026-12-19"
+  "hash": "4c1b6ca374c33367",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/euro/": {
   "hash": "de318e2017eec831",
@@ -944,12 +944,12 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/inadimplencia-cartao-parcelado/": {
-  "hash": "e89d9dea9a6e40b8",
-  "lastmod": "2026-12-19"
+  "hash": "962f21b9d894e62c",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/inadimplencia/": {
-  "hash": "5176102331ef6e62",
-  "lastmod": "2026-12-19"
+  "hash": "bc32bdbb2b395aed",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/inpc/": {
   "hash": "48eb357954d0f5d3",
@@ -1204,16 +1204,16 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-credito-pf/": {
-  "hash": "6ea717afa408eaa3",
-  "lastmod": "2026-12-19"
+  "hash": "9fe204c4babaf098",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/": {
-  "hash": "deaf802b98194aa9",
-  "lastmod": "2026-12-19"
+  "hash": "ad69946fb2c9e30a",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/juros-financiamento-imobiliario/": {
-  "hash": "5ba21264d28cda00",
-  "lastmod": "2026-12-19"
+  "hash": "740f874777041773",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/maio-2015/": {
   "hash": "26b477a58cbd3044",
@@ -1364,8 +1364,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/novembro-2026/": {
-  "hash": "4753b7f1ad503df1",
-  "lastmod": "2026-12-19"
+  "hash": "47eb8d6fc59a7470",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/outubro-2015/": {
   "hash": "30a0833dd7999242",
@@ -1412,8 +1412,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/outubro-2026/": {
-  "hash": "372bff2b78e53c2d",
-  "lastmod": "2026-12-19"
+  "hash": "bfad8dc1d587c53b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/pib/": {
   "hash": "33967334e62f2139",
@@ -1444,24 +1444,24 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-cartao-rotativo/": {
-  "hash": "be44647deddb2fdb",
-  "lastmod": "2026-12-19"
+  "hash": "e8229fa2c4198130",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-cheque-especial/": {
-  "hash": "67a65d92f51bcc07",
-  "lastmod": "2026-12-19"
+  "hash": "e1b1c834c735f87b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-consignado/": {
-  "hash": "0fcc6db46710bf6e",
-  "lastmod": "2026-12-19"
+  "hash": "9d33caf0fe59f595",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-de-credito/": {
-  "hash": "4ee1b4a5cdb4c65b",
-  "lastmod": "2026-12-19"
+  "hash": "15a1dc82df0f398d",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/saldo-financiamento-imobiliario/": {
-  "hash": "5418d4d85fc2a56d",
-  "lastmod": "2026-12-19"
+  "hash": "bbd593783e5fa9e7",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/": {
   "hash": "04556ae32136e1c0",
@@ -1516,12 +1516,12 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/indicadores/setembro-2026/": {
-  "hash": "f38cfad51079c709",
-  "lastmod": "2026-12-19"
+  "hash": "fa4643690a1ba07b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/spread-do-credito/": {
-  "hash": "63b74a3def1c308e",
-  "lastmod": "2026-12-19"
+  "hash": "add22d6c46275bdd",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/taxa-legal/": {
   "hash": "2c2d64726323a72e",
@@ -1548,7 +1548,7 @@
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "4aac082e55da101b",
+  "hash": "bf2eaf80c6331898",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
@@ -1820,8 +1820,8 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/quanto-custa-o-credito/": {
-  "hash": "33674441b015393b",
-  "lastmod": "2026-12-19"
+  "hash": "930d272cc8658cf6",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/quanto-era-a-selic-em-2015/": {
   "hash": "13fc67bd8ca1e344",
@@ -4216,16 +4216,16 @@
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-ipca/": {
-  "hash": "95076e3f5eb3c68f",
-  "lastmod": "2026-12-27"
+  "hash": "b4c5fde0014e6214",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-prefixado/": {
-  "hash": "91b42991fbf95383",
-  "lastmod": "2026-12-27"
+  "hash": "cd48346bf800948b",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-tr/": {
-  "hash": "5c63807adcc6fee1",
-  "lastmod": "2026-12-27"
+  "hash": "5a2c13aaca706945",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-ipca/": {
   "hash": "2ef4e7b53f594117",

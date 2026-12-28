@@ -280,120 +280,120 @@
   },
   {
     "codigo": 20539,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Saldo da carteira de crédito - total (R$ milhões)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "7466155"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "7516601"
   },
   {
     "codigo": 20714,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Taxa média de juros das operações de crédito - total (% a.a.)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "32.93"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "33.23"
   },
   {
     "codigo": 21082,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Inadimplência da carteira de crédito - total (%)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "5.10"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "5.19"
   },
   {
     "codigo": 29037,
-    "data_referencia": "01/09/2026",
+    "data_referencia": "01/10/2026",
     "grupo": "Crédito",
     "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)",
-    "pontos": 141,
-    "ultima_mudanca": "01/09/2026",
-    "valor_atual": "50.02"
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "50.14"
   },
   {
     "codigo": 29034,
-    "data_referencia": "01/09/2026",
+    "data_referencia": "01/10/2026",
     "grupo": "Crédito",
     "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)",
-    "pontos": 141,
-    "ultima_mudanca": "01/09/2026",
-    "valor_atual": "29.02"
+    "pontos": 142,
+    "ultima_mudanca": "01/10/2026",
+    "valor_atual": "28.92"
   },
   {
     "codigo": 20783,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Spread médio das operações de crédito - total (p.p.)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "22.15"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "21.98"
   },
   {
     "codigo": 20740,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "62.57"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "63.88"
   },
   {
     "codigo": 20772,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "14.05"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "14.45"
   },
   {
     "codigo": 20612,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "1459455"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "1475985"
   },
   {
     "codigo": 20579,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "803989"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "811145"
   },
   {
     "codigo": 20587,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "97511"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "100997"
   },
   {
     "codigo": 20573,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "46469"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "46537"
   },
   {
     "codigo": 21128,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Crédito",
     "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "11.78"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "12.05"
   },
   {
     "codigo": 13621,

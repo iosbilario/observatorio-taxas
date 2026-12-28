@@ -1,6 +1,262 @@
 {
   "coletas": [
     {
+      "base": "71ad3f79fa51a0214d125bb26891454c863b0909",
+      "commit": null,
+      "gerado_em": "2026-12-28T09:18:03-03:00",
+      "novas": [
+        {
+          "codigo": 20539,
+          "data": "01/11/2026",
+          "nome": "Saldo da carteira de crédito - total (R$ milhões)",
+          "valor": "7516601"
+        },
+        {
+          "codigo": 20714,
+          "data": "01/11/2026",
+          "nome": "Taxa média de juros das operações de crédito - total (% a.a.)",
+          "valor": "33.23"
+        },
+        {
+          "codigo": 21082,
+          "data": "01/11/2026",
+          "nome": "Inadimplência da carteira de crédito - total (%)",
+          "valor": "5.19"
+        },
+        {
+          "codigo": 29037,
+          "data": "01/10/2026",
+          "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)",
+          "valor": "50.14"
+        },
+        {
+          "codigo": 29034,
+          "data": "01/10/2026",
+          "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)",
+          "valor": "28.92"
+        },
+        {
+          "codigo": 20783,
+          "data": "01/11/2026",
+          "nome": "Spread médio das operações de crédito - total (p.p.)",
+          "valor": "21.98"
+        },
+        {
+          "codigo": 20740,
+          "data": "01/11/2026",
+          "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)",
+          "valor": "63.88"
+        },
+        {
+          "codigo": 20772,
+          "data": "01/11/2026",
+          "nome": "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)",
+          "valor": "14.45"
+        },
+        {
+          "codigo": 20612,
+          "data": "01/11/2026",
+          "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)",
+          "valor": "1475985"
+        },
+        {
+          "codigo": 20579,
+          "data": "01/11/2026",
+          "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)",
+          "valor": "811145"
+        },
+        {
+          "codigo": 20587,
+          "data": "01/11/2026",
+          "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)",
+          "valor": "100997"
+        },
+        {
+          "codigo": 20573,
+          "data": "01/11/2026",
+          "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)",
+          "valor": "46537"
+        },
+        {
+          "codigo": 21128,
+          "data": "01/11/2026",
+          "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)",
+          "valor": "12.05"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "7412361",
+          "codigo": 20539,
+          "data": "01/08/2026",
+          "depois": "7412518",
+          "nome": "Saldo da carteira de crédito - total (R$ milhões)"
+        },
+        {
+          "antes": "7437699",
+          "codigo": 20539,
+          "data": "01/09/2026",
+          "depois": "7439357",
+          "nome": "Saldo da carteira de crédito - total (R$ milhões)"
+        },
+        {
+          "antes": "7466155",
+          "codigo": 20539,
+          "data": "01/10/2026",
+          "depois": "7459078",
+          "nome": "Saldo da carteira de crédito - total (R$ milhões)"
+        },
+        {
+          "antes": "32.22",
+          "codigo": 20714,
+          "data": "01/08/2026",
+          "depois": "32.21",
+          "nome": "Taxa média de juros das operações de crédito - total (% a.a.)"
+        },
+        {
+          "antes": "32.38",
+          "codigo": 20714,
+          "data": "01/09/2026",
+          "depois": "32.41",
+          "nome": "Taxa média de juros das operações de crédito - total (% a.a.)"
+        },
+        {
+          "antes": "32.93",
+          "codigo": 20714,
+          "data": "01/10/2026",
+          "depois": "32.86",
+          "nome": "Taxa média de juros das operações de crédito - total (% a.a.)"
+        },
+        {
+          "antes": "5.05",
+          "codigo": 21082,
+          "data": "01/08/2026",
+          "depois": "5.06",
+          "nome": "Inadimplência da carteira de crédito - total (%)"
+        },
+        {
+          "antes": "4.99",
+          "codigo": 21082,
+          "data": "01/09/2026",
+          "depois": "5.00",
+          "nome": "Inadimplência da carteira de crédito - total (%)"
+        },
+        {
+          "antes": "50.07",
+          "codigo": 29037,
+          "data": "01/08/2026",
+          "depois": "50.08",
+          "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)"
+        },
+        {
+          "antes": "50.02",
+          "codigo": 29037,
+          "data": "01/09/2026",
+          "depois": "50.01",
+          "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)"
+        },
+        {
+          "antes": "29.02",
+          "codigo": 29034,
+          "data": "01/09/2026",
+          "depois": "28.99",
+          "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)"
+        },
+        {
+          "antes": "21.14",
+          "codigo": 20783,
+          "data": "01/08/2026",
+          "depois": "21.13",
+          "nome": "Spread médio das operações de crédito - total (p.p.)"
+        },
+        {
+          "antes": "21.64",
+          "codigo": 20783,
+          "data": "01/09/2026",
+          "depois": "21.67",
+          "nome": "Spread médio das operações de crédito - total (p.p.)"
+        },
+        {
+          "antes": "22.15",
+          "codigo": 20783,
+          "data": "01/10/2026",
+          "depois": "22.08",
+          "nome": "Spread médio das operações de crédito - total (p.p.)"
+        },
+        {
+          "antes": "61.74",
+          "codigo": 20740,
+          "data": "01/08/2026",
+          "depois": "61.73",
+          "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)"
+        },
+        {
+          "antes": "62.38",
+          "codigo": 20740,
+          "data": "01/09/2026",
+          "depois": "62.46",
+          "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)"
+        },
+        {
+          "antes": "1459455",
+          "codigo": 20612,
+          "data": "01/10/2026",
+          "depois": "1459512",
+          "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)"
+        },
+        {
+          "antes": "792464",
+          "codigo": 20579,
+          "data": "01/08/2026",
+          "depois": "792469",
+          "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)"
+        },
+        {
+          "antes": "798437",
+          "codigo": 20579,
+          "data": "01/09/2026",
+          "depois": "798498",
+          "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)"
+        },
+        {
+          "antes": "803989",
+          "codigo": 20579,
+          "data": "01/10/2026",
+          "depois": "804660",
+          "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)"
+        },
+        {
+          "antes": "97758",
+          "codigo": 20587,
+          "data": "01/09/2026",
+          "depois": "97864",
+          "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)"
+        },
+        {
+          "antes": "97511",
+          "codigo": 20587,
+          "data": "01/10/2026",
+          "depois": "97638",
+          "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)"
+        },
+        {
+          "antes": "46469",
+          "codigo": 20573,
+          "data": "01/10/2026",
+          "depois": "46247",
+          "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)"
+        },
+        {
+          "antes": "11.78",
+          "codigo": 21128,
+          "data": "01/10/2026",
+          "depois": "11.79",
+          "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "fda02830a4ae315b99fd8cc7d54351d2fabd0a05",
       "commit": "71ad3f79fa51a0214d125bb26891454c863b0909",
       "gerado_em": "2026-12-28T08:17:56-03:00",
@@ -737,27 +993,6 @@
           "nome": "Selic - acumulada no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "de4767e5c64111ad55dd1af2c6dd7923db8b16f0",
-      "commit": "047878fe85c42cb2d006576b6aa07f399d33fca9",
-      "gerado_em": "2026-12-17T14:17:43-03:00",
-      "novas": [
-        {
-          "codigo": 1,
-          "data": "17/12/2026",
-          "nome": "Câmbio USD/BRL - venda",
-          "valor": "5.7256"
-        },
-        {
-          "codigo": 21619,
-          "data": "17/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.1270000"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
