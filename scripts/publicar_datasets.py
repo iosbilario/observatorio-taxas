@@ -26,6 +26,14 @@
 # --public, porque o padrão do Kaggle é privado. Os arquivos vão todos
 # na raiz do pacote, porque a CLI ignora subpastas no envio por padrão
 # (--dir-mode skip); ver scripts/export_datasets.py.
+# Depois da subida, o script roda a atualização de metadados da CLI
+# (kaggle datasets metadata --update) sobre a mesma pasta: a criação e
+# a nova versão NÃO aplicam a descrição dos arquivos nem os
+# descritores de colunas do campo "resources" (na CLI 2.2.6 eles só
+# servem para validar e escolher os arquivos do envio); quem aplica
+# os dois é essa atualização separada. Se ela falhar, a publicação no
+# Kaggle conta como falha, para nenhum metadado ficar para trás em
+# silêncio.
 # Hugging Face: usa huggingface_hub. O nome do usuário sai do próprio
 # token (whoami), e o dataset é <usuario>/observatorio-de-taxas, criado
 # se ainda não existir.
@@ -43,6 +51,22 @@ from pathlib import Path
 
 SLUG = "observatorio-de-taxas"
 
+# Proveniência do dataset, o texto que está salvo no campo Sources da
+# página do Kaggle (preenchido na interface em 28/12/2026). Ele vai
+# regravado no metadata a cada publicação porque a atualização de
+# metadados da CLI monta as configurações inteiras a partir do
+# arquivo e manda "userSpecifiedSources" mesmo quando o campo falta
+# (como texto vazio): sem esta garantia, a etapa apagaria a
+# proveniência digitada na interface.
+FONTES_KAGGLE = (
+    "Dados de fontes oficiais brasileiras: séries temporais do "
+    "Banco Central do Brasil (Sistema Gerenciador de Séries "
+    "Temporais, SGS), taxas de juros de crédito do serviço de dados "
+    "abertos do Banco Central e preços semanais de combustíveis da "
+    "Agência Nacional do Petróleo (ANP). Coleta, organização e "
+    "publicação pelo Observatório de Taxas "
+    "(https://observatoriodetaxas.tec.br).")
+
 
 def preparar_metadata_kaggle(pacote, usuario):
     """Regrava o dataset-metadata.json do pacote para a publicação.
@@ -52,12 +76,15 @@ def preparar_metadata_kaggle(pacote, usuario):
     "isPrivate": false o Kaggle mantém o dataset privado, invisível
     para quem não é o dono. Garantir aqui, e não só no exportador,
     faz a correção valer também para um pacote montado por uma versão
-    antiga do exportador.
+    antiga do exportador. A proveniência (FONTES_KAGGLE) entra pela
+    mesma razão: a atualização de metadados que roda depois da subida
+    a relê do arquivo, e sem ela mandaria o campo vazio.
     """
     meta_path = Path(pacote) / "dataset-metadata.json"
     metadados = json.loads(meta_path.read_text(encoding="utf-8"))
     metadados["id"] = f"{usuario}/{SLUG}"
     metadados["isPrivate"] = False
+    metadados["userSpecifiedSources"] = FONTES_KAGGLE
     meta_path.write_text(
         json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
@@ -124,6 +151,29 @@ def publicar_kaggle(pacote):
     if resultado.returncode != 0:
         print(resultado.stderr.strip(), file=sys.stderr)
         print(f"ERRO: a publicação no Kaggle falhou ({acao}).",
+              file=sys.stderr)
+        return False
+
+    # A subida não aplica tudo que o metadata declara: na CLI 2.2.6,
+    # a criação e a nova versão mandam título, subtítulo, descrição e
+    # palavras-chave, mas o campo "resources" só é usado para validar
+    # os caminhos e escolher os arquivos do envio. A descrição de cada
+    # arquivo e os descritores de colunas (schema.fields) só entram
+    # pela atualização de metadados separada, que converte os
+    # resources nas configurações do dataset. Sem esta etapa, as
+    # ações pendentes "Add file information" e "Include column
+    # descriptors" nunca fecham (visto em produção em 28/12/2026: o
+    # subtítulo entrou na republicação e as duas ações continuaram
+    # abertas, com a nota de usabilidade em 8,24).
+    print(f"Kaggle: atualizando os metadados de {dataset_id} ...")
+    metadados = subprocess.run(
+        ["kaggle", "datasets", "metadata", dataset_id,
+         "-p", str(pacote), "--update"],
+        capture_output=True, text=True, env=env)
+    print(metadados.stdout.strip())
+    if metadados.returncode != 0:
+        print(metadados.stderr.strip(), file=sys.stderr)
+        print("ERRO: a atualização de metadados do Kaggle falhou.",
               file=sys.stderr)
         return False
     print(f"Kaggle: ok, https://www.kaggle.com/datasets/{dataset_id}")

@@ -21,8 +21,10 @@
 #                            subtítulo, descrição e a lista de recursos
 #                            com a descrição de cada arquivo e os
 #                            descritores de colunas dos tabulares
-#                            (campo "resources", que a CLI envia na
-#                            criação e em cada nova versão)
+#                            (campo "resources"; quem o aplica no
+#                            Kaggle é a atualização de metadados que
+#                            o publicar_datasets.py roda depois da
+#                            subida, não a criação nem a nova versão)
 #
 # Por que os históricos ficam na raiz, e não numa subpasta: a CLI do
 # Kaggle ignora subdiretórios no envio por padrão (--dir-mode skip).
@@ -440,8 +442,10 @@ def montar_pacote(dados_dir, saida, kaggle_user):
         "collaborators": [],
         "data": [],
         # Descrição de cada arquivo e descritores de colunas dos
-        # tabulares; a CLI valida os caminhos contra o pacote e manda
-        # tudo na criação e em cada nova versão.
+        # tabulares. Na criação e em cada nova versão a CLI só
+        # valida os caminhos contra o pacote; quem aplica os
+        # resources é a atualização de metadados que a publicação
+        # roda depois da subida (ver publicar_datasets.py).
         "resources": recursos_kaggle(catalogo),
     }
     (saida / "dataset-metadata.json").write_text(

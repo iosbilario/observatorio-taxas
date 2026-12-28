@@ -253,6 +253,28 @@ class TestPrepararMetadataKaggle(unittest.TestCase):
                          "usuario-teste/observatorio-de-taxas")
         self.assertIs(meta["isPrivate"], False)
 
+    def test_regrava_a_proveniencia_das_fontes(self):
+        # A atualização de metadados da CLI relê as configurações do
+        # arquivo e manda "userSpecifiedSources" mesmo sem o campo
+        # (como texto vazio): sem regravar a proveniência aqui, a
+        # etapa apagaria o texto salvo no campo Sources da página.
+        publicador = carregar_publicador()
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            (pacote / "dataset-metadata.json").write_text(
+                json.dumps({"title": "Qualquer"}), encoding="utf-8")
+            publicador.preparar_metadata_kaggle(pacote, "usuario-teste")
+            meta = json.loads(
+                (pacote / "dataset-metadata.json").read_text(
+                    encoding="utf-8"))
+        self.assertEqual(meta["userSpecifiedSources"],
+                         publicador.FONTES_KAGGLE)
+        self.assertIn("Banco Central do Brasil (Sistema Gerenciador "
+                      "de Séries Temporais, SGS)",
+                      meta["userSpecifiedSources"])
+        self.assertIn("Agência Nacional do Petróleo (ANP)",
+                      meta["userSpecifiedSources"])
+
 
 class TestPublicarSemSecrets(unittest.TestCase):
     def test_sem_secrets_pula_tudo_e_termina_bem(self):
@@ -334,6 +356,77 @@ class TestPublicarKaggleCredenciais(unittest.TestCase):
         for env in ambientes:
             self.assertEqual(env["KAGGLE_KEY"], "chave-legada-de-teste")
             self.assertNotIn("KAGGLE_API_TOKEN", env)
+
+
+class TestPublicarKaggleMetadados(unittest.TestCase):
+    """A etapa de atualização de metadados depois da subida, com a
+    CLI mockada: a criação e a nova versão da CLI não aplicam a
+    descrição dos arquivos nem os descritores de colunas do campo
+    "resources", então a publicação precisa chamar o comando de
+    metadados em seguida, com a mesma pasta e o mesmo ambiente. Uma
+    falha nessa etapa derruba a publicação."""
+
+    def _publicar(self, status_ok, metadados_ok=True):
+        publicador = carregar_publicador()
+        chamadas = []
+
+        def falso_run(comando, **kwargs):
+            chamadas.append((list(comando), kwargs.get("env")))
+            if comando[1:3] == ["datasets", "status"]:
+                return mock.Mock(returncode=0 if status_ok else 1,
+                                 stdout="", stderr="")
+            if comando[1:3] == ["datasets", "metadata"]:
+                return mock.Mock(
+                    returncode=0 if metadados_ok else 1,
+                    stdout="", stderr="")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        ambiente = {nome: valor for nome, valor in os.environ.items()
+                    if nome not in ("KAGGLE_USERNAME", "KAGGLE_KEY",
+                                    "KAGGLE_API_TOKEN")}
+        ambiente.update({
+            "KAGGLE_USERNAME": "usuario-teste",
+            "KAGGLE_API_TOKEN": "KGAT_token-de-teste",
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            (pacote / "dataset-metadata.json").write_text(
+                json.dumps({"title": "Qualquer"}), encoding="utf-8")
+            with mock.patch.object(os, "environ", ambiente):
+                with mock.patch.object(publicador.subprocess, "run",
+                                       side_effect=falso_run):
+                    ok = publicador.publicar_kaggle(pacote)
+            return ok, chamadas, str(pacote)
+
+    def _conferir_etapa_de_metadados(self, chamadas, pacote, subida):
+        subcomandos = [comando[2] for comando, _ in chamadas]
+        self.assertEqual(subcomandos, ["status", subida, "metadata"])
+        comando_meta, env_meta = chamadas[-1]
+        self.assertEqual(
+            comando_meta,
+            ["kaggle", "datasets", "metadata",
+             "usuario-teste/observatorio-de-taxas",
+             "-p", pacote, "--update"])
+        self.assertEqual(env_meta["KAGGLE_API_TOKEN"],
+                         "KGAT_token-de-teste")
+        self.assertNotIn("KAGGLE_KEY", env_meta)
+        self.assertEqual(env_meta["KAGGLE_USERNAME"], "usuario-teste")
+
+    def test_metadados_depois_da_nova_versao(self):
+        ok, chamadas, pacote = self._publicar(status_ok=True)
+        self.assertTrue(ok)
+        self._conferir_etapa_de_metadados(chamadas, pacote, "version")
+
+    def test_metadados_depois_da_criacao(self):
+        ok, chamadas, pacote = self._publicar(status_ok=False)
+        self.assertTrue(ok)
+        self._conferir_etapa_de_metadados(chamadas, pacote, "create")
+
+    def test_falha_nos_metadados_falha_a_publicacao(self):
+        ok, chamadas, _ = self._publicar(status_ok=True,
+                                         metadados_ok=False)
+        self.assertFalse(ok)
+        self.assertEqual(chamadas[-1][0][2], "metadata")
 
 
 if __name__ == "__main__":
