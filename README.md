@@ -16,6 +16,8 @@
   <a href="https://observatoriodetaxas.tec.br/simulador-cdi/?utm_source=github&utm_campaign=readme">Simulador de CDI</a> ·
   <a href="https://observatoriodetaxas.tec.br/reajuste/?utm_source=github&utm_campaign=readme">Reajuste</a> ·
   <a href="https://observatoriodetaxas.tec.br/correcao/?utm_source=github&utm_campaign=readme">Correção monetária</a> ·
+  <a href="https://observatoriodetaxas.tec.br/taxas-de-juros/?utm_source=github&utm_campaign=readme">Juros por banco</a> ·
+  <a href="https://observatoriodetaxas.tec.br/combustiveis/?utm_source=github&utm_campaign=readme">Combustíveis</a> ·
   <a href="https://observatoriodetaxas.tec.br/guias/?utm_source=github&utm_campaign=readme">Guias</a> ·
   <a href="https://observatoriodetaxas.tec.br/var.html?utm_source=github&utm_campaign=readme">VAR</a> ·
   <a href="https://observatoriodetaxas.tec.br/dados/?utm_source=github&utm_campaign=readme">Dados abertos</a> ·
@@ -54,7 +56,7 @@ modo claro e escuro feitos com o [Refy Design](https://refy.design/).
 O núcleo do site também existe em inglês, em
 [observatoriodetaxas.tec.br/en](https://observatoriodetaxas.tec.br/en/?utm_source=github&utm_campaign=readme):
 home, as 49 séries, calculadoras, MCP e dados abertos, gerados dos mesmos
-dados. São 852 URLs no sitemap.
+dados. São 1.064 URLs no sitemap.
 
 ## Conheça o Observatório
 
@@ -189,7 +191,7 @@ O tema inteiro (cor, fonte, raio, modo claro e escuro) fica num arquivo de token
 
 O Observatório mostra o Refy num cenário diferente do habitual. O site é HTML
 estático gerado por Python, sem React. Mesmo assim, só os tokens bastaram para
-redesenhar o site inteiro, hoje com 852 URLs, incluindo o tema Vidro do
+redesenhar o site inteiro, hoje com 1.064 URLs, incluindo o tema Vidro do
 Refy aplicado num arquivo só:
 
 - [`docs/refy/tokens.css`](docs/refy/tokens.css) é o arquivo de tokens do
@@ -313,6 +315,8 @@ pip install --require-hashes -r requirements.txt
 ```bash
 python scripts/backfill.py                # opcional, uma vez: histórico desde 2015 (ou: backfill.py 2019)
 python scripts/fetch.py                   # coleta os pontos novos em data/ e docs/data/
+python scripts/fetch_juros.py             # coleta semanal das taxas de juros por instituição (Olinda), em data/taxas_juros.json
+python scripts/fetch_combustiveis.py      # coleta semanal dos preços de combustíveis (ANP), em data/combustiveis.json
 python scripts/build_pages.py             # páginas de reajuste
 python scripts/build_correcao.py          # páginas de correção
 python scripts/build_indicadores.py       # /indicadores/ (uma página por série)
@@ -353,6 +357,8 @@ publicado: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
 | [`monitor.yml`](.github/workflows/monitor.yml) | Tentativas de hora em hora e sob demanda | Coleta as séries e as estrelas do repositório, gera as páginas, atualiza CSP e card social, e commita só se algo mudou ou se o registro de conferência venceu 6 horas. O agendamento do GitHub atrasa e pula execuções, então quem dispara a tentativa horária é um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva e o registro de conferência no meta.json é o sinal de vida que o aviso de coleta velha lê |
+| [`taxas-juros.yml`](.github/workflows/taxas-juros.yml) | Quartas às 10h47 (Brasília) e sob demanda | Coleta as taxas de juros de crédito por instituição no serviço Olinda taxaJuros v2 do Banco Central e atualiza o retrato `data/taxas_juros.json`; as páginas são regeneradas dele pelo pipeline normal |
+| [`combustiveis.yml`](.github/workflows/combustiveis.yml) | Sábados e terças às 10h37 (Brasília) e sob demanda | Coleta os preços do Levantamento de Preços de Combustíveis da ANP, relendo as semanas recentes para absorver correções da agência, e atualiza o retrato `data/combustiveis.json` |
 | [`validate.yml`](.github/workflows/validate.yml) | Em pull requests | Roda os testes do site e do servidor MCP, regenera as páginas e confere que o resultado é igual ao commitado. Não toca na coleta |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do monitor, em push na `main` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | A cada 5 minutos, pelo agendamento | Chama o `/health` do servidor MCP para ele não dormir. O GitHub pode atrasar esse agendamento em horas, então o servidor às vezes leva cerca de 1 minuto para responder à primeira chamada |
@@ -391,7 +397,8 @@ O status de cada execução fica na aba [Actions](https://github.com/iosbilario/
 | O quê | Licença |
 | --- | --- |
 | Código | MIT ([`LICENSE`](LICENSE)) |
-| Séries do Banco Central | ODbL 1.0, com atribuição ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)) |
+| Séries e taxas do Banco Central (SGS e Olinda) | ODbL 1.0, com atribuição ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)) |
+| Preços de combustíveis (ANP) | Livre utilização com atribuição, nos termos do Decreto nº 8.777/2016 ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)) |
 | IPCA, IPCA-15, INPC, desocupação (IBGE), IGP-M, IGP-DI (FGV IBRE), CDI (B3) | Termos dos produtores; não são relicenciadas ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)) |
 | Textos do site | CC BY 4.0, com atribuição |
 
