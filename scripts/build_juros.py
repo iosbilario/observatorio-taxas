@@ -14,6 +14,11 @@ scripts/fetch_juros.py do serviço Olinda taxaJuros v2 do Banco Central):
   - docs/data/taxas-juros.json e docs/data/taxas-juros.csv: os dados abertos
     da seção, no mesmo formato das demais séries do site.
 
+O índice e cada página de modalidade levam um Dataset schema.org gerado do
+retrato (dataset_indice e dataset_modalidade), para o Google Dataset Search:
+é a mesma marcação que as séries e os combustíveis já têm nas páginas deles
+e que esta seção só tinha embutida no catálogo de /dados/.
+
 Sem rede e sem data de hoje no conteúdo: a página só muda quando o retrato
 muda, como as demais páginas geradas de retrato. A tabela é fiel à fonte:
 nenhuma instituição omitida e taxa de 0,00% mantida como o Banco Central
@@ -27,6 +32,7 @@ Chamado por build_indicadores.main().
 
 from __future__ import annotations
 
+import calendar
 import csv
 import io
 import json
@@ -175,6 +181,94 @@ separados por instituição e por indexação.</p>
 </section>"""
 
 
+def distribuicao_secao() -> list[dict]:
+    """Os arquivos abertos da seção, como distribuição dos Datasets dela."""
+    return [
+        {"@type": "DataDownload", "encodingFormat": "application/json",
+         "contentUrl": f"{BASE_URL}/data/taxas-juros.json"},
+        {"@type": "DataDownload", "encodingFormat": "text/csv",
+         "contentUrl": f"{BASE_URL}/data/taxas-juros.csv"},
+    ]
+
+
+def dataset_indice(retrato: dict) -> dict:
+    """Dataset schema.org da seção inteira, para o Google Dataset Search.
+
+    Gerado do retrato: contagens, janela diária mais recente e data da
+    coleta vêm do arquivo, para a marcação nunca divergir da página. O
+    mesmo conjunto já aparece embutido no catálogo de /dados/ (build_dados);
+    aqui ele fica na página de destino da própria seção.
+    """
+    modalidades = retrato["modalidades"]
+    total = sum(len(m["instituicoes"]) for m in modalidades)
+    diaria = next(m for m in modalidades if m["tipo"] == "diaria")
+    return {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "@id": f"{SECAO_URL}#dataset",
+        "name": "Taxas de juros de operações de crédito por instituição financeira",
+        "description": (f"Taxa média de juros das {len(modalidades)} modalidades de crédito por "
+                        f"instituição financeira ({total} linhas de instituições), nas janelas "
+                        "de apuração do Banco Central do Brasil (cinco dias úteis; médias "
+                        "mensais no financiamento imobiliário), coletada do serviço Olinda "
+                        "taxaJuros v2 e republicada pelo Observatório de Taxas. A janela "
+                        f"diária mais recente vai de {data_extensa(diaria['inicio'])} a "
+                        f"{data_extensa(diaria['fim'])}."),
+        "url": SECAO_URL, "inLanguage": "pt-BR", "isAccessibleForFree": True,
+        "license": bi.ODBL_URL,
+        "creator": {"@type": "Organization", "name": "Banco Central do Brasil",
+                    "url": "https://www.bcb.gov.br/"},
+        "provider": {"@type": "Organization", "name": "Banco Central do Brasil",
+                     "url": "https://www.bcb.gov.br/"},
+        "publisher": {"@type": "Organization", "name": "Observatório de Taxas",
+                      "url": f"{BASE_URL}/"},
+        "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+        "dateModified": retrato["coletado_em"],
+        "distribution": distribuicao_secao() + [
+            {"@type": "DataDownload", "encodingFormat": "application/vnd.oai.openapi+json",
+             "contentUrl": f"{BASE_URL}/openapi.json",
+             "name": "OpenAPI — descrição dos arquivos de dados do Observatório de Taxas"}],
+    }
+
+
+def dataset_modalidade(m: dict, r: dict, titulo: str, periodo_desc: str) -> dict:
+    """Dataset schema.org da modalidade, gerado da linha dela no retrato.
+
+    A distribuição aponta para os arquivos da seção, que é onde as linhas
+    desta modalidade estão (não há arquivo por modalidade).
+    """
+    url = f"{SECAO_URL}{m['slug']}/"
+    if m["tipo"] == "diaria":
+        cobertura = f"{m['inicio']}/{m['fim']}"
+    else:
+        ano, mes = (int(p) for p in m["ano_mes"].split("-"))
+        cobertura = f"{m['ano_mes']}-01/{m['ano_mes']}-{calendar.monthrange(ano, mes)[1]:02d}"
+    return {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "@id": f"{url}#dataset",
+        "name": f"{titulo} ({m['segmento']}) — taxa média por instituição financeira",
+        "description": (f"Taxa média de {titulo.lower()} por instituição financeira "
+                        f"{periodo_desc}: {r['n']} instituições, menor de {fmt_pct(r['menor'])} "
+                        f"ao mês, mediana de {fmt_pct(r['mediana'])} e maior de "
+                        f"{fmt_pct(r['maior'])}, do conjunto \"Taxas de juros de operações de "
+                        "crédito por instituição financeira\" do Banco Central do Brasil "
+                        "(serviço Olinda taxaJuros v2), republicado pelo Observatório de Taxas."),
+        "url": url, "inLanguage": "pt-BR", "isAccessibleForFree": True,
+        "license": bi.ODBL_URL,
+        "creator": {"@type": "Organization", "name": "Banco Central do Brasil",
+                    "url": "https://www.bcb.gov.br/"},
+        "provider": {"@type": "Organization", "name": "Banco Central do Brasil",
+                     "url": "https://www.bcb.gov.br/"},
+        "publisher": {"@type": "Organization", "name": "Observatório de Taxas",
+                      "url": f"{BASE_URL}/"},
+        "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+        "temporalCoverage": cobertura,
+        "variableMeasured": {"@type": "PropertyValue", "name": "Taxa média de juros",
+                             "unitText": "% ao mês"},
+        "distribution": distribuicao_secao(),
+        "isPartOf": {"@id": f"{SECAO_URL}#dataset"},
+    }
+
+
 def pagina_modalidade(m: dict, coletado_em: str) -> str:
     titulo = titulo_curto(m["modalidade"])
     r = resumo(m["instituicoes"])
@@ -218,7 +312,8 @@ def pagina_modalidade(m: dict, coletado_em: str) -> str:
          "nesta modalidade no período ou porque não prestou as informações no prazo previsto. A "
          "ausência não é nota nem punição, é o retrato da janela."),
     ]
-    jsonld = (faq_ld(url, title, crumb_ld, perguntas) + "\n"
+    jsonld = (jsonld_script(dataset_modalidade(m, r, titulo, periodo_desc)) + "\n"
+              + faq_ld(url, title, crumb_ld, perguntas) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
     linhas = ""
     for pos, i in enumerate(m["instituicoes"], 1):
@@ -286,7 +381,7 @@ def pagina_indice(retrato: dict) -> str:
                              "name": f"{titulo_curto(m['modalidade'])} ({m['segmento']})"}
                             for i, m in enumerate(modalidades, 1)],
     }
-    jsonld = (jsonld_script(lista) + "\n"
+    jsonld = (jsonld_script(dataset_indice(retrato)) + "\n" + jsonld_script(lista) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
     grupos = [("Pessoa Física", [m for m in modalidades if m["segmento"] == "Pessoa Física" and m["tipo"] == "diaria"]),
               ("Financiamento imobiliário (médias mensais)", [m for m in modalidades if m["tipo"] == "mensal"]),

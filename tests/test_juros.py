@@ -130,5 +130,53 @@ class TestDadosAbertosESitemap(unittest.TestCase):
                           sitemap, m["slug"])
 
 
+LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+ODBL = "https://opendatacommons.org/licenses/odbl/1-0/"
+BASE = "https://observatoriodetaxas.tec.br"
+
+
+def dataset_de(pagina: Path) -> dict:
+    for bloco in LD.findall(pagina.read_text(encoding="utf-8")):
+        no = json.loads(bloco)
+        if isinstance(no, dict) and no.get("@type") == "Dataset":
+            return no
+    raise AssertionError(f"{pagina}: nenhum Dataset no JSON-LD")
+
+
+class TestDatasetJsonLd(unittest.TestCase):
+    """A seção tinha Dataset só embutido no catálogo de /dados/; o índice e
+    as páginas de modalidade precisam do deles para o Dataset Search."""
+
+    def test_dataset_do_indice(self):
+        ds = dataset_de(SECAO / "index.html")
+        self.assertEqual(ds["@id"], f"{BASE}/taxas-de-juros/#dataset")
+        self.assertEqual(ds["license"], ODBL)
+        self.assertEqual(ds["creator"]["name"], "Banco Central do Brasil")
+        self.assertEqual(ds["dateModified"], RETRATO["coletado_em"])
+        urls = {d["contentUrl"] for d in ds["distribution"]}
+        self.assertEqual(urls, {f"{BASE}/data/taxas-juros.json",
+                                f"{BASE}/data/taxas-juros.csv",
+                                f"{BASE}/openapi.json"})
+        total = sum(len(m["instituicoes"]) for m in RETRATO["modalidades"])
+        self.assertIn(f"{len(RETRATO['modalidades'])} modalidades", ds["description"])
+        self.assertIn(f"{total} linhas", ds["description"])
+
+    def test_dataset_de_cada_modalidade(self):
+        for m in RETRATO["modalidades"]:
+            with self.subTest(slug=m["slug"]):
+                ds = dataset_de(SECAO / m["slug"] / "index.html")
+                self.assertEqual(ds["@id"], f"{BASE}/taxas-de-juros/{m['slug']}/#dataset")
+                self.assertEqual(ds["license"], ODBL)
+                self.assertEqual(ds["isPartOf"], {"@id": f"{BASE}/taxas-de-juros/#dataset"})
+                urls = {d["contentUrl"] for d in ds["distribution"]}
+                self.assertEqual(urls, {f"{BASE}/data/taxas-juros.json",
+                                        f"{BASE}/data/taxas-juros.csv"})
+                if m["tipo"] == "diaria":
+                    self.assertEqual(ds["temporalCoverage"], f"{m['inicio']}/{m['fim']}")
+                else:
+                    self.assertTrue(ds["temporalCoverage"].startswith(m["ano_mes"] + "-01/"))
+                self.assertIn(f"{len(m['instituicoes'])} instituições", ds["description"])
+
+
 if __name__ == "__main__":
     unittest.main()
