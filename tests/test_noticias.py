@@ -120,6 +120,7 @@ SLUG_ONIBUS = "onibus-sao-paulo-escala-5x2-1-bilhao-sptrans"
 SLUG_ELNINO = "el-nino-19-bilhoes-prejuizo-prevencao"
 SLUG_FOCUS21 = "focus-ipca-2027-5-38-pib-0-60"
 SLUG_IPCA15 = "ipca-15-dezembro-2026-fecha-2026-em-5-08"
+SLUG_CUBA = "ataque-dos-eua-a-cuba-dolar-e-combustiveis"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -144,6 +145,7 @@ class Noticias(unittest.TestCase):
         cls.elnino = cls.saida[f"noticias/{SLUG_ELNINO}/index.html"]
         cls.focus21 = cls.saida[f"noticias/{SLUG_FOCUS21}/index.html"]
         cls.ipca15 = cls.saida[f"noticias/{SLUG_IPCA15}/index.html"]
+        cls.cuba = cls.saida[f"noticias/{SLUG_CUBA}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -162,6 +164,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_ELNINO}/index.html",
             f"noticias/{SLUG_FOCUS21}/index.html",
             f"noticias/{SLUG_IPCA15}/index.html",
+            f"noticias/{SLUG_CUBA}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -229,35 +232,37 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 14)
+        self.assertEqual(len(itens), 15)
         self.assertEqual(itens[0].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CUBA}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[7].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[8].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[9].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[10].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[11].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
         self.assertEqual(itens[12].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
+        self.assertEqual(itens[13].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
-        self.assertEqual(itens[13].findtext("link"), URL)
-        self.assertIn("23 Dec 2026", itens[0].findtext("pubDate"))
+        self.assertEqual(itens[14].findtext("link"), URL)
+        self.assertIn("28 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_el_nino_com_embed_ipca_e_conta_corrigida(self):
         for trecho in (
@@ -1178,13 +1183,63 @@ class Noticias(unittest.TestCase):
         self.assertEqual(resultado.returncode, 0,
                          resultado.stdout + resultado.stderr)
 
+    def test_cuba_fato_atribuido_dois_canais_e_frase_honesta(self):
+        for trecho in (
+            "Situação em 28 de dezembro de 2026, de manhã",
+            "bombardearam uma instalação militar e um estaleiro naval no\nporto de Havana",
+            "programa ofensivo\ncubano de drones e mísseis",
+            "caças F-35 executaram os ataques",
+            "32 bombas guiadas de precisão",
+            "uma pessoa ficou ferida",
+            "ato de agressão injustificado",
+            "O Itamaraty também condenou o ataque",
+            "0,19 por cento, a 90,97\ndólares o barril",
+            "6,45 reais o\nlitro na média nacional",
+            "4.289 postos",
+            "5,6829 reais às 9h02",
+            "5,6779 reais na venda",
+            "5.677,90 reais",
+            "nenhuma série coletada pelo Observatório mostra efeito do\nataque",
+            "não é recomendação de investimento",
+            "Fontes consultadas",
+            "sai sem foto",
+            "US strikes on Cuba: What we know so far",
+        ):
+            self.assertIn(trecho, self.cuba)
+        # Voz neutra: as palavras fortes só aparecem atribuídas.
+        texto = texto_de(sem_blocos(self.cuba, "style", "script"))
+        self.assertNotIn("—", texto)
+        self.assertNotRegex(texto.lower(), r"\bciclo\b")
+        self.assertIn("porta-voz da chancelaria do Irã\nchamou a ação de crime", self.cuba)
+        self.assertIn("chamou a ação de ato de agressão injustificado", self.cuba)
+        self.assertEqual(texto.count("crime"), 1)
+        # Embed da própria coleta (PTAX) e seção de combustíveis da casa.
+        self.assertIn("../../embed.html?s=1&amp;de=2026-11", self.cuba)
+        self.assertIn("frame-src 'self'", self.cuba)
+        self.assertIn('href="../../combustiveis/"', self.cuba)
+        self.assertIn('href="../../indicadores/dolar/"', self.cuba)
+        # Sem foto: nenhum figure de foto e o og:image é o padrão do site.
+        self.assertNotIn('class="foto"', self.cuba)
+        self.assertIn('<meta property="og:image" '
+                      'content="https://observatoriodetaxas.tec.br/og-image.png"/>',
+                      self.cuba)
+        # Narração presente e metadados do dia.
+        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.cuba)
+        self.assertTrue((DOCS / "noticias" / SLUG_CUBA / "audio.mp3").is_file())
+        self.assertIn('<meta property="article:published_time" content="2026-12-28"/>',
+                      self.cuba)
+
     def test_hub_mostra_miniatura_de_todas_as_materias(self):
-        # Desde o lote de fotos de 21/12/2026 todas as matérias têm foto,
-        # então todos os cartões do hub levam miniatura. O comportamento de
-        # cartão sem foto segue coberto pelo contrato da home em
+        # Desde o lote de fotos de 21/12/2026 as matérias têm foto e os
+        # cartões do hub levam miniatura. A matéria do ataque a Cuba, de
+        # 28/12/2026, é a exceção registrada: saiu sem foto porque nenhuma
+        # imagem do evento com licença livre e origem verificada existia
+        # na publicação, e o cartão dela sai sem miniatura, no formato
+        # coberto pelo contrato da home em
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
-        self.assertEqual(len(com_foto), len(build_noticias.ARTIGOS))
+        sem_foto = [a for a in build_noticias.ARTIGOS if not a.get("imagem")]
+        self.assertEqual([a["slug"] for a in sem_foto], [SLUG_CUBA])
         self.assertEqual(self.hub.count('class="com-foto"'), len(com_foto))
         self.assertEqual(self.hub.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
@@ -1208,28 +1263,30 @@ class Noticias(unittest.TestCase):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        # A mais recente (Focus de 21/12) tem foto licenciada, então ela vira o
-        # destaque de vidro sobre a foto. O formato sem foto na mais recente
-        # segue coberto por
-        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
-        self.assertTrue(recentes[0].get("imagem"))
-        self.assertTrue(bloco.startswith('<div class="noticias-home">'))
+        # A mais recente é a do ataque a Cuba (28/12/2026), que saiu sem
+        # foto porque nenhuma imagem do evento com licença livre e origem
+        # verificada existia na publicação. Sem foto na mais recente, o
+        # bloco inteiro volta ao formato atual de cartões, como prevê o
+        # contrato de render_index.bloco_noticias_home e o teste
+        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual. O
+        # destaque de vidro volta sozinho quando a matéria mais recente
+        # tiver foto de novo, e a geometria dele segue conferida abaixo.
+        self.assertEqual(recentes[0]["slug"], SLUG_CUBA)
+        self.assertFalse(recentes[0].get("imagem"))
+        self.assertTrue(bloco.startswith('<div class="guias-grade">'))
+        self.assertNotIn("noticia-destaque", bloco)
         self.assertIn(
-            f'<a class="noticia-destaque" href="noticias/{recentes[0]["slug"]}/">',
-            bloco)
-        self.assertIn(
-            f'<img class="noticia-destaque-foto" '
-            f'src="noticias/{recentes[0]["slug"]}/{recentes[0]["imagem"]}"', bloco)
-        self.assertIn("IPCA-15 sobe 0,67% em dezembro e fecha 2026 em 5,08%",
-                      bloco)
-        self.assertIn(f'Foto de {recentes[0]["imagem_credito"]}', bloco)
+            f'<a class="guia-card" href="noticias/{SLUG_CUBA}/">', bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.
         seguintes = recentes[1:]
         com_foto = [a for a in seguintes if a.get("imagem")]
+        self.assertEqual(len(com_foto), 2)
         self.assertEqual(bloco.count("noticia-com-foto"), len(com_foto))
         self.assertEqual(bloco.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
             self.assertIn(f'src="noticias/{a["slug"]}/{a["imagem"]}"', bloco)
+        self.assertIn("IPCA-15 sobe 0,67 por cento em dezembro e fecha "
+                      "2026 em 5,08 por cento", bloco)
         home = (DOCS / "index.html").read_text(encoding="utf-8")
         self.assertIn("a.guia-card.noticia-com-foto{display:grid;"
                       "grid-template-columns:88px minmax(0,1fr)", home)
