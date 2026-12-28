@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "fda02830a4ae315b99fd8cc7d54351d2fabd0a05",
+      "commit": null,
+      "gerado_em": "2026-12-28T08:17:56-03:00",
+      "novas": [
+        {
+          "codigo": 13621,
+          "data": "24/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "356002"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "3a7d8b92b94cf5b214c33525e323c03aaf72e68c",
       "commit": "b1be3d96fd7bd6537e2ab3be1bff55c2ec7c49c8",
       "gerado_em": "2026-12-28T00:18:09-03:00",
@@ -740,27 +755,6 @@
           "data": "17/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
           "valor": "6.1270000"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "c68c7794f939205eabddd145e454fcbd1d0865fa",
-      "commit": "de4767e5c64111ad55dd1af2c6dd7923db8b16f0",
-      "gerado_em": "2026-12-17T13:17:37-03:00",
-      "novas": [
-        {
-          "codigo": 10813,
-          "data": "17/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.7250"
-        },
-        {
-          "codigo": 13621,
-          "data": "16/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "356278"
         }
       ],
       "revisoes": [],

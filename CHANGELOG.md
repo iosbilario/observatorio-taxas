@@ -1717,3 +1717,5 @@
     ↳ Câmbio USD/BRL - compra: subiu de 5,6562 para 5,6772.
 [2026-12-24 16:30:58 +0000] Câmbio EUR/BRL - venda: 6.0358000 -> 6.0765000
     ↳ Câmbio EUR/BRL - venda: subiu de 6,0358 para 6,0765.
+[2026-12-28 11:17:24 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355324 -> 356002
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): subiu de 355324 para 356002.

@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "282118cf3d5a3997",
+  "hash": "eb62195b6746d9b9",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -324,7 +324,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "a037dccef27dfc92",
+  "hash": "d7825123167548ca",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -388,7 +388,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "89ffe31ad0b98494",
+  "hash": "4cc5161f92fb1aef",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -396,7 +396,7 @@
   "lastmod": "2026-12-22"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "0dbe7995c8858cdd",
+  "hash": "b56fc283a4c8f513",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
@@ -536,8 +536,8 @@
   "lastmod": "2026-12-24"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/reservas-internacionais/": {
-  "hash": "58b021fd371b184e",
-  "lastmod": "2026-12-24"
+  "hash": "781a29f4528fdcba",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/resultado-nominal/": {
   "hash": "5db99df0d3111651",
@@ -644,7 +644,7 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "d0dbccb4f062a7c8",
+  "hash": "adf09c9dca44e135",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -1428,8 +1428,8 @@
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/indicadores/reservas-internacionais/": {
-  "hash": "4a6375628ceb65d2",
-  "lastmod": "2026-12-24"
+  "hash": "8823be30f2c4231e",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/resultado-nominal/": {
   "hash": "ed31e80436b93e2f",
@@ -1548,7 +1548,7 @@
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "947ffa0c5bd6dac0",
+  "hash": "55ffb717f0a5f9a9",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
