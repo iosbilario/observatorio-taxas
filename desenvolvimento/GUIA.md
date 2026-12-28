@@ -31,7 +31,7 @@ para `git diff` limpo):
 | `data/<codigo>_history.json` | Série temporal acumulada: lista de `{data, valor}` por data de referência do SGS, ordenada. Fundida por data (sem duplicar) a cada coleta. |
 | `data/series.json` | Manifesto (`codigo`, `nome`, `grupo`, `valor_atual`, `data_referencia`, `ultima_mudanca`, `pontos`) consumido pelas páginas. |
 | `data/taxas_juros.json` | Retrato semanal das taxas de juros de crédito por instituição (serviço Olinda taxaJuros v2 do Banco Central), gravado por `scripts/fetch_juros.py` na coleta das quartas. Não é série do SGS: tem `fonte`, `coletado_em` e a lista de modalidades com as instituições de cada janela. |
-| `data/combustiveis.json` | Retrato semanal dos preços de combustíveis do Levantamento de Preços de Combustíveis da ANP, gravado por `scripts/fetch_combustiveis.py` aos sábados e terças, relendo as semanas recentes. Tem `fonte`, `coletado_em`, as semanas guardadas e o histórico mensal desde 2001. |
+| `data/combustiveis.json` | Retrato dos preços de combustíveis do Levantamento de Preços de Combustíveis da ANP, gravado por `scripts/fetch_combustiveis.py` aos sábados e terças, relendo as semanas recentes. Tem `fonte`, `coletado_em`, as semanas guardadas e o histórico mensal desde 2001. |
 | `data/meta.json` | Instante da última coleta com mudança (`gerado_em_fmt`, ex.: `15/06/2026 às 15:06`), em horário de Brasília. Gravado só quando há mudança de dados, para o job ser idempotente. |
 | KV privado da admin | Estatísticas de acesso e backlinks (`scripts/fetch_stats.py` e `scripts/fetch_backlinks.py` gravam via Worker, nada no repositório público desde 17/12/2026). |
 | `data/sitemap_lastmod.json` | Impressão digital do conteúdo de cada URL e data da última mudança (mantido por `scripts/render_index.py`). |
@@ -51,7 +51,9 @@ observatorio-taxas/
 │   ├── validate.yml         # testes em pull request (não toca na coleta)
 │   ├── indexnow.yml         # avisa buscadores das URLs alteradas, após o deploy
 │   ├── taxas-juros.yml      # coleta semanal (quartas): taxas de juros por instituição, do Olinda
-│   └── combustiveis.yml     # coleta semanal (sábados e terças): preços de combustíveis, da ANP
+│   ├── combustiveis.yml     # coleta aos sábados e terças: preços de combustíveis, da ANP
+│   ├── mcp-acordado.yml     # a cada 5 minutos: chama o /health do servidor MCP para ele não dormir
+│   └── backlinks.yml        # coleta semanal (segundas): quem cita o Observatório, via Bing Webmaster
 ├── .github/FUNDING.yml      # botão Sponsor → /apoie/
 ├── config.yml               # séries monitoradas, GoatCounter, IndexNow
 ├── data/                    # armazenamento canônico, versionado
