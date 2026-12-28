@@ -59,6 +59,29 @@ Dois cuidados que a primeira publicação ensinou (28/12/2026):
   de cada subida bem-sucedida, e uma falha nela derruba a rodada: é
   o que faz o enriquecimento persistir sozinho a cada republicação
   mensal.
+- **Palavras-chave: a atualização é mais exigente que a subida.** O
+  Kaggle valida as palavras-chave contra o catálogo de tags dele.
+  Na criação e na nova versão, as que estão fora do catálogo só
+  geram um aviso (`invalidTags` na resposta) e nunca viram tag; na
+  atualização de metadados, as mesmas palavras voltam como erro na
+  resposta e a CLI sai com código 1 (mecanismo conferido no código
+  da CLI 2.2.6, em `dataset_metadata_update`). A primeira rodada
+  com a etapa de metadados (52377907576, de 28/12/2026) provou em
+  produção: a versão subiu, o Hugging Face publicou e a rodada
+  morreu na atualização, com o Kaggle listando sete palavras
+  inválidas das nove do exportador: `inflation`, `interest rates`,
+  `open data`, `banco central`, `central bank`, `fuel prices` e
+  `time series`. As aceitas são só `economics` e `brazil`. Por isso
+  a publicação filtra as rejeitadas **só para o arquivo da
+  atualização** (`filtrar_palavras_chave_para_atualizacao`, com a
+  lista e a evidência em `PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO`, em
+  `publicar_datasets.py`): a subida continua lendo a lista completa
+  do exportador, porque ela a tolera e porque uma palavra que o
+  Kaggle passe a aceitar entra pela subida sem ninguém precisar
+  mexer no exportador. Como as sete nunca viraram tag (a subida
+  sempre as descartou com aviso), o filtro não tira nada que
+  estivesse no ar, e as removidas são impressas no log de cada
+  rodada, para a remoção não ser silenciosa.
 - **A proveniência vai no metadata; a frequência e a capa ficam na
   interface.** A atualização de metadados monta as configurações
   inteiras a partir do arquivo e manda `userSpecifiedSources` mesmo

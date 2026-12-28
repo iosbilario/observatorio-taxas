@@ -34,6 +34,15 @@
 # os dois é essa atualização separada. Se ela falhar, a publicação no
 # Kaggle conta como falha, para nenhum metadado ficar para trás em
 # silêncio.
+# A atualização tem uma exigência que a subida não tem: o Kaggle
+# valida as palavras-chave contra o catálogo de tags dele e devolve
+# as fora do catálogo como ERRO, e a CLI sai com código 1 (na criação
+# e na nova versão as mesmas palavras só geram um aviso de tags não
+# adicionadas e o comando termina bem). Por isso, entre a subida e a
+# atualização, a publicação regrava o metadata sem as palavras-chave
+# rejeitadas conhecidas (PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO), e só
+# para a atualização: a subida continua recebendo a lista completa
+# do exportador.
 # Hugging Face: usa huggingface_hub. O nome do usuário sai do próprio
 # token (whoami), e o dataset é <usuario>/observatorio-de-taxas, criado
 # se ainda não existir.
@@ -67,6 +76,34 @@ FONTES_KAGGLE = (
     "publicação pelo Observatório de Taxas "
     "(https://observatoriodetaxas.tec.br).")
 
+# Palavras-chave do dataset-metadata.json que o Kaggle NÃO aceita na
+# atualização de metadados. Evidência: a rodada 52377907576 do
+# datasets-mensal.yml, de 28/12/2026, a primeira com a etapa de
+# metadados, falhou com a resposta do Kaggle "The following keywords
+# are invalid" listando exatamente estas sete. O mecanismo, conferido
+# no código da CLI 2.2.6 (dataset_metadata_update): a atualização
+# manda as palavras-chave no pedido e, se a resposta trouxer erros, a
+# CLI os imprime e sai com código 1; já na criação e na nova versão
+# as palavras fora do catálogo voltam no campo invalidTags da
+# resposta e a CLI só imprime um aviso ("could not be added"), sem
+# falhar. Das nove palavras atuais do exportador, as aceitas são só
+# "economics" e "brazil". As sete abaixo nunca viraram tag do dataset
+# (a subida sempre as descartou com aviso), então tirá-las do arquivo
+# da atualização não perde nada que estivesse no ar; elas seguem na
+# lista do exportador e no arquivo que a criação e a nova versão
+# leem, e a remoção fica registrada aqui e no log da rodada, não é
+# silenciosa. Se o Kaggle passar a aceitar alguma, basta tirar a
+# palavra desta lista.
+PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO = (
+    "inflation",
+    "interest rates",
+    "open data",
+    "banco central",
+    "central bank",
+    "fuel prices",
+    "time series",
+)
+
 
 def preparar_metadata_kaggle(pacote, usuario):
     """Regrava o dataset-metadata.json do pacote para a publicação.
@@ -88,6 +125,37 @@ def preparar_metadata_kaggle(pacote, usuario):
     meta_path.write_text(
         json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
+    return metadados
+
+
+def filtrar_palavras_chave_para_atualizacao(pacote):
+    """Regrava o dataset-metadata.json sem as palavras rejeitadas.
+
+    Roda entre a subida (criação ou nova versão) e a atualização de
+    metadados: a subida tolera as palavras fora do catálogo do
+    Kaggle com um aviso, mas a atualização as recebe como erro e
+    falha (ver PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO). Só as
+    palavras-chave mudam; id, visibilidade, proveniência, resources
+    e o resto do arquivo seguem como a preparação anterior deixou. O
+    pacote é um artefato de build, refeito pelo exportador a cada
+    rodada, então regravar o arquivo aqui não contamina a próxima
+    publicação. As removidas são impressas no log da rodada.
+    """
+    meta_path = Path(pacote) / "dataset-metadata.json"
+    metadados = json.loads(meta_path.read_text(encoding="utf-8"))
+    atuais = metadados.get("keywords") or []
+    removidas = [p for p in atuais
+                 if p in PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO]
+    if removidas:
+        metadados["keywords"] = [
+            p for p in atuais
+            if p not in PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO]
+        meta_path.write_text(
+            json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
+        print("Kaggle: palavras-chave fora do arquivo da atualização "
+              "de metadados, porque o Kaggle as rejeita nesse "
+              "comando: " + ", ".join(removidas))
     return metadados
 
 
@@ -165,6 +233,12 @@ def publicar_kaggle(pacote):
     # descriptors" nunca fecham (visto em produção em 28/12/2026: o
     # subtítulo entrou na republicação e as duas ações continuaram
     # abertas, com a nota de usabilidade em 8,24).
+    # Antes dela, o filtro de palavras-chave: a atualização é o único
+    # comando que falha com palavra fora do catálogo do Kaggle (a
+    # primeira rodada com a etapa, 52377907576 de 28/12/2026, subiu a
+    # versão e morreu aqui). A subida acima leu o arquivo com a lista
+    # completa; daqui em diante o arquivo carrega só as aceitas.
+    filtrar_palavras_chave_para_atualizacao(pacote)
     print(f"Kaggle: atualizando os metadados de {dataset_id} ...")
     metadados = subprocess.run(
         ["kaggle", "datasets", "metadata", dataset_id,

@@ -276,6 +276,78 @@ class TestPrepararMetadataKaggle(unittest.TestCase):
                       meta["userSpecifiedSources"])
 
 
+class TestFiltrarPalavrasChaveParaAtualizacao(unittest.TestCase):
+    """O filtro de palavras-chave do arquivo da atualização de
+    metadados: o Kaggle rejeita nesse comando as palavras fora do
+    catálogo de tags dele (rodada 52377907576, de 28/12/2026), então
+    o arquivo que a atualização lê carrega só as aceitas, sem perder
+    resources, schema nem proveniência."""
+
+    PALAVRAS_DO_EXPORTADOR = [
+        "economics", "brazil", "inflation", "interest rates",
+        "open data", "banco central", "central bank", "fuel prices",
+        "time series",
+    ]
+
+    def _pacote_com_metadata_completo(self, pacote):
+        (pacote / "dataset-metadata.json").write_text(
+            json.dumps({
+                "title": "Qualquer",
+                "id": "usuario-teste/observatorio-de-taxas",
+                "isPrivate": False,
+                "userSpecifiedSources": "fontes de teste",
+                "keywords": list(self.PALAVRAS_DO_EXPORTADOR),
+                "resources": [{
+                    "path": "series.json",
+                    "description": "Catálogo das séries",
+                    "schema": {"fields": [
+                        {"name": "codigo", "description": "Código",
+                         "type": "integer"},
+                    ]},
+                }],
+            }), encoding="utf-8")
+
+    def test_so_as_aceitas_ficam_e_o_resto_se_mantem(self):
+        publicador = carregar_publicador()
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            self._pacote_com_metadata_completo(pacote)
+            publicador.filtrar_palavras_chave_para_atualizacao(pacote)
+            meta = json.loads(
+                (pacote / "dataset-metadata.json").read_text(
+                    encoding="utf-8"))
+        # Das nove atuais, o Kaggle só aceita estas duas na
+        # atualização (as outras sete são as do erro da rodada).
+        self.assertEqual(meta["keywords"], ["economics", "brazil"])
+        self.assertEqual(
+            sorted(publicador.PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO),
+            sorted(set(self.PALAVRAS_DO_EXPORTADOR)
+                   - {"economics", "brazil"}))
+        # Nada além das palavras-chave muda.
+        self.assertEqual(meta["id"],
+                         "usuario-teste/observatorio-de-taxas")
+        self.assertIs(meta["isPrivate"], False)
+        self.assertEqual(meta["userSpecifiedSources"],
+                         "fontes de teste")
+        self.assertEqual(meta["resources"][0]["path"], "series.json")
+        self.assertEqual(
+            meta["resources"][0]["schema"]["fields"][0]["name"],
+            "codigo")
+
+    def test_sem_palavras_rejeitadas_nao_mexe_no_arquivo(self):
+        publicador = carregar_publicador()
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            (pacote / "dataset-metadata.json").write_text(
+                json.dumps({"title": "Qualquer",
+                            "keywords": ["economics", "brazil"]}),
+                encoding="utf-8")
+            antes = (pacote / "dataset-metadata.json").read_bytes()
+            publicador.filtrar_palavras_chave_para_atualizacao(pacote)
+            depois = (pacote / "dataset-metadata.json").read_bytes()
+        self.assertEqual(antes, depois)
+
+
 class TestPublicarSemSecrets(unittest.TestCase):
     def test_sem_secrets_pula_tudo_e_termina_bem(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -427,6 +499,66 @@ class TestPublicarKaggleMetadados(unittest.TestCase):
                                          metadados_ok=False)
         self.assertFalse(ok)
         self.assertEqual(chamadas[-1][0][2], "metadata")
+
+    def test_atualizacao_le_arquivo_sem_palavras_rejeitadas(self):
+        # A subida (aqui, nova versão) lê o metadata com a lista
+        # completa de palavras-chave, porque ela só avisa sobre as
+        # fora do catálogo; quem lê o arquivo depois do filtro é a
+        # atualização de metadados, e ele precisa chegar nela só com
+        # as aceitas e com os resources intactos (é deles que a
+        # etapa vive). Foi a falta desse filtro que derrubou a
+        # rodada 52377907576.
+        publicador = carregar_publicador()
+        palavras_completas = [
+            "economics", "brazil", "inflation", "interest rates",
+            "open data", "banco central", "central bank",
+            "fuel prices", "time series",
+        ]
+        lidos = {}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            meta_path = pacote / "dataset-metadata.json"
+            meta_path.write_text(
+                json.dumps({
+                    "title": "Qualquer",
+                    "keywords": list(palavras_completas),
+                    "resources": [{"path": "series.json",
+                                   "description": "Catálogo"}],
+                }), encoding="utf-8")
+
+            def falso_run(comando, **kwargs):
+                sub = comando[2]
+                if sub in ("version", "create", "metadata"):
+                    lidos[sub] = json.loads(
+                        meta_path.read_text(encoding="utf-8"))
+                if comando[1:3] == ["datasets", "status"]:
+                    return mock.Mock(returncode=0, stdout="",
+                                     stderr="")
+                return mock.Mock(returncode=0, stdout="", stderr="")
+
+            ambiente = {nome: valor
+                        for nome, valor in os.environ.items()
+                        if nome not in ("KAGGLE_USERNAME", "KAGGLE_KEY",
+                                        "KAGGLE_API_TOKEN")}
+            ambiente.update({
+                "KAGGLE_USERNAME": "usuario-teste",
+                "KAGGLE_API_TOKEN": "KGAT_token-de-teste",
+            })
+            with mock.patch.object(os, "environ", ambiente):
+                with mock.patch.object(publicador.subprocess, "run",
+                                       side_effect=falso_run):
+                    self.assertTrue(publicador.publicar_kaggle(pacote))
+
+        self.assertEqual(lidos["version"]["keywords"],
+                         palavras_completas)
+        self.assertEqual(lidos["metadata"]["keywords"],
+                         ["economics", "brazil"])
+        self.assertEqual(lidos["metadata"]["resources"],
+                         [{"path": "series.json",
+                           "description": "Catálogo"}])
+        self.assertEqual(lidos["metadata"]["userSpecifiedSources"],
+                         publicador.FONTES_KAGGLE)
 
 
 if __name__ == "__main__":

@@ -428,6 +428,14 @@ def montar_pacote(dados_dir, saida, kaggle_user):
         "subtitle": SUBTITULO_KAGGLE,
         "description": DESCRICAO_KAGGLE.format(n_series=len(catalogo)),
         "licenses": [{"name": "ODbL-1.0"}],
+        # Lista completa, como sai daqui. Nem toda palavra está no
+        # catálogo de tags do Kaggle: na criação e na nova versão as
+        # de fora só geram aviso e não viram tag, e na atualização de
+        # metadados elas derrubam o comando, então a publicação
+        # filtra as rejeitadas conhecidas só para o arquivo da
+        # atualização (PALAVRAS_CHAVE_FORA_DA_ATUALIZACAO em
+        # publicar_datasets.py, com a evidência da rodada que
+        # falhou).
         "keywords": [
             "economics",
             "brazil",
