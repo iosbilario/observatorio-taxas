@@ -15,6 +15,10 @@
   "hash": "d86c84ac2a2d4b53",
   "lastmod": "2026-12-19"
  },
+ "https://observatoriodetaxas.tec.br/calculadoras/": {
+  "hash": "6db743b1997f3128",
+  "lastmod": "2026-12-28"
+ },
  "https://observatoriodetaxas.tec.br/calendario/": {
   "hash": "1f337bad6cddb43c",
   "lastmod": "2026-12-28"
@@ -294,6 +298,10 @@
  "https://observatoriodetaxas.tec.br/combustiveis/to/": {
   "hash": "362065accd74cf38",
   "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
+  "hash": "efef4e9cc2a38f77",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
   "hash": "d08f38cea845aa45",
