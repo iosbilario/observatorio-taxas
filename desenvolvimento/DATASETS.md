@@ -1,10 +1,10 @@
 # Datasets no Kaggle e no Hugging Face
 
 Como o conteúdo público do Observatório vira um dataset nas duas
-plataformas, como a atualização mensal funciona e o que falta configurar
-à mão. Estado atual: **pacote e workflow prontos, publicação desligada
-por falta dos secrets** (sem eles, o workflow roda, pula a publicação
-com aviso no log e termina verde).
+plataformas e como a atualização mensal funciona. Estado atual:
+**secrets cadastrados e primeira publicação feita em 28/12/2026**
+nas duas plataformas. A primeira versão no Kaggle nasceu privada e
+sem os históricos das séries; a causa e a correção estão na seção 1.
 
 ## 1. O pacote
 
@@ -15,17 +15,33 @@ plataformas:
 | Arquivo do pacote | Origem |
 | --- | --- |
 | `series.json` | Catálogo das séries (código SGS, nome, grupo, valor atual, data de referência) |
-| `historicos/<codigo>_history.json` e `.csv` | Histórico de cada série do catálogo |
+| `historicos-<codigo>_history.json` e `.csv` | Histórico de cada série do catálogo, na raiz do pacote |
 | `taxas-juros.json` e `.csv` | Juros de crédito por instituição (serviço Olinda taxaJuros v2, Banco Central) |
 | `combustiveis.json` e `.csv` | Preços de combustíveis (Levantamento de Preços de Combustíveis, ANP) |
 | `LICENSE-DADOS.md` | Cópia dos termos de uso dos dados do repositório |
 | `README.md` | Gerado pelo script: cartão do dataset com o front matter YAML do Hugging Face e o texto completo (conteúdo, fontes, licenças, citação) |
-| `dataset-metadata.json` | Gerado pelo script, no formato do Kaggle, com licença ODbL-1.0 |
+| `dataset-metadata.json` | Gerado pelo script, no formato do Kaggle, com licença ODbL-1.0 e `"isPrivate": false` (dataset público) |
 
 O script confere antes de copiar: se faltar o histórico de alguma série
 do catálogo, ele aborta sem gerar pacote, para o dataset nunca anunciar
 um conteúdo que não tem. A contagem de séries do README sai do próprio
 catálogo, não de um número fixo no texto.
+
+Dois cuidados que a primeira publicação ensinou (28/12/2026):
+
+- **Os históricos ficam na raiz do pacote**, com nomes
+  `historicos-<codigo>_history.json` e `.csv`. A CLI do Kaggle ignora
+  subdiretórios no envio por padrão (`--dir-mode skip`): com os
+  históricos numa subpasta `historicos/`, só os 7 arquivos da raiz
+  subiram e o log terminou verde, sem erro. O Hugging Face aceita
+  subpastas, mas o pacote é um só, então o layout plano vale para as
+  duas plataformas.
+- **O dataset do Kaggle é público por decisão e por código.** O
+  padrão do Kaggle é privado: sem o `"isPrivate": false` no metadata
+  (e o `--public` na criação) a página fica invisível para quem não
+  é o dono e responde 404 para visitantes. A publicação regarante os
+  dois pontos a cada execução, em `preparar_metadata_kaggle` e no
+  comando de criação de `scripts/publicar_datasets.py`.
 
 Rodar à mão, para conferir o pacote:
 

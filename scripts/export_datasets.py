@@ -8,14 +8,23 @@
 # Saída (padrão: build/dataset/, fora do versionamento):
 #   series.json              catálogo das séries (código SGS, nome, grupo,
 #                            valor atual, data de referência)
-#   historicos/              <codigo>_history.json e <codigo>_history.csv
-#                            de cada série do catálogo
+#   historicos-<codigo>_history.json e .csv
+#                            histórico completo de cada série do catálogo,
+#                            na raiz do pacote (ver a nota abaixo)
 #   taxas-juros.json/.csv    juros de crédito por instituição (BCB, Olinda)
 #   combustiveis.json/.csv   preços de combustíveis (ANP, LPC)
 #   LICENSE-DADOS.md         cópia dos termos de uso dos dados do repo
 #   README.md                cartão do dataset: front matter YAML no
 #                            formato do Hugging Face + texto completo
-#   dataset-metadata.json    metadados no formato do Kaggle
+#   dataset-metadata.json    metadados no formato do Kaggle, com
+#                            "isPrivate": false (dataset público)
+#
+# Por que os históricos ficam na raiz, e não numa subpasta: a CLI do
+# Kaggle ignora subdiretórios no envio por padrão (--dir-mode skip).
+# Na primeira publicação real (28/12/2026) só os 7 arquivos da raiz
+# subiram e os 98 históricos ficaram de fora, sem erro no log. Com os
+# nomes achatados (historicos-<codigo>_history.*), o mesmo pacote vale
+# para o Kaggle e para o Hugging Face, sem depender de --dir-mode.
 #
 # O usuário do Kaggle entra no "id" do dataset-metadata.json pela variável
 # de ambiente KAGGLE_USERNAME (ou --kaggle-user). Sem ele, o script grava
@@ -74,8 +83,8 @@ Pacote gerado em {gerado_em}, a partir dos dados públicos do site
 | Arquivo | O que é |
 | --- | --- |
 | `series.json` | Catálogo das {n_series} séries: código SGS, nome, grupo, valor atual, número de pontos e data de referência de cada uma |
-| `historicos/<codigo>_history.json` | Histórico completo de cada série, em JSON: lista de pontos com `data` (dd/mm/aaaa) e `valor` |
-| `historicos/<codigo>_history.csv` | O mesmo histórico em CSV, com separador `;` e decimal com vírgula, como o site publica |
+| `historicos-<codigo>_history.json` | Histórico completo de cada série, em JSON: lista de pontos com `data` (dd/mm/aaaa) e `valor`. Um arquivo por série, na raiz do pacote |
+| `historicos-<codigo>_history.csv` | O mesmo histórico em CSV, com separador `;` e decimal com vírgula, como o site publica |
 | `taxas-juros.json` e `taxas-juros.csv` | Taxas de juros de operações de crédito por instituição financeira (modalidades para pessoa física e jurídica), do serviço Olinda taxaJuros v2 do Banco Central |
 | `combustiveis.json` e `combustiveis.csv` | Preços médios semanais de revenda de combustíveis (gasolina, etanol, diesel, GNV e GLP), nacional e por estado, do Levantamento de Preços de Combustíveis da ANP, com histórico mensal |
 | `LICENSE-DADOS.md` | Termos de uso completos de cada conjunto, como estão no repositório |
@@ -167,15 +176,16 @@ def montar_pacote(dados_dir, saida, kaggle_user):
 
     if saida.exists():
         shutil.rmtree(saida)
-    historicos = saida / "historicos"
-    historicos.mkdir(parents=True)
+    saida.mkdir(parents=True)
 
     shutil.copy2(dados_dir / "series.json", saida / "series.json")
     for item in catalogo:
         codigo = item["codigo"]
         for sufixo in ("_history.json", "_history.csv"):
+            # Na raiz do pacote, com o prefixo historicos-: a CLI do
+            # Kaggle ignora subpastas no envio (ver o cabeçalho).
             shutil.copy2(dados_dir / f"{codigo}{sufixo}",
-                         historicos / f"{codigo}{sufixo}")
+                         saida / f"historicos-{codigo}{sufixo}")
     for nome in ("taxas-juros.json", "taxas-juros.csv",
                  "combustiveis.json", "combustiveis.csv"):
         shutil.copy2(dados_dir / nome, saida / nome)
@@ -204,6 +214,11 @@ def montar_pacote(dados_dir, saida, kaggle_user):
     metadados = {
         "title": TITULO_KAGGLE,
         "id": f"{dono}/{SLUG}",
+        # O Kaggle cria dataset privado por padrão: sem este campo a
+        # página nasce invisível para quem não é o dono (404 para
+        # visitantes), como aconteceu na primeira publicação, em
+        # 28/12/2026. A publicação também passa --public na criação.
+        "isPrivate": False,
         "licenses": [{"name": "ODbL-1.0"}],
         "keywords": [
             "economics",
