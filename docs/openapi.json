@@ -1,0 +1,1276 @@
+{
+  "components": {
+    "parameters": {
+      "CodigoSerie": {
+        "description": "Código numérico da série no SGS do Banco Central, como listado em /data/series.json",
+        "example": 432,
+        "in": "path",
+        "name": "codigo",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "schemas": {
+      "ColetaMudancas": {
+        "properties": {
+          "base": {
+            "description": "Hash curto da versão dos dados usada como base da comparação",
+            "type": "string"
+          },
+          "commit": {
+            "description": "SHA do commit que gravou a coleta",
+            "type": "string"
+          },
+          "gerado_em": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "novas": {
+            "items": {
+              "$ref": "#/components/schemas/PontoNovo"
+            },
+            "type": "array"
+          },
+          "revisoes": {
+            "items": {
+              "$ref": "#/components/schemas/Revisao"
+            },
+            "type": "array"
+          },
+          "series_novas": {
+            "description": "Séries que estrearam nesta coleta (objetos com codigo e nome)",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Combustiveis": {
+        "properties": {
+          "coletado_em": {
+            "example": "2026-12-27",
+            "format": "date",
+            "type": "string"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteCombustiveis"
+          },
+          "mensal": {
+            "description": "Histórico mensal: brasil e estados (por UF), cada um um mapa de produto para a lista de pontos mensais",
+            "properties": {
+              "brasil": {
+                "additionalProperties": {
+                  "items": {
+                    "$ref": "#/components/schemas/PontoMensalCombustivel"
+                  },
+                  "type": "array"
+                },
+                "type": "object"
+              },
+              "estados": {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "items": {
+                      "$ref": "#/components/schemas/PontoMensalCombustivel"
+                    },
+                    "type": "array"
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "semanas": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SemanaCombustiveis"
+            },
+            "description": "Mapa da data de início da semana (aaaa-mm-dd) para os preços daquela semana",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "Focus": {
+        "properties": {
+          "data_anterior": {
+            "example": "2026-11-26",
+            "format": "date",
+            "type": "string"
+          },
+          "data_estatistica": {
+            "example": "2026-12-24",
+            "format": "date",
+            "type": "string"
+          },
+          "fonte": {
+            "type": "string"
+          },
+          "registros": {
+            "items": {
+              "$ref": "#/components/schemas/RegistroFocus"
+            },
+            "type": "array"
+          },
+          "registros_anteriores": {
+            "items": {
+              "$ref": "#/components/schemas/RegistroFocus"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "FonteCombustiveis": {
+        "properties": {
+          "base_legal": {
+            "type": "string"
+          },
+          "nome": {
+            "example": "Levantamento de Preços de Combustíveis (LPC)",
+            "type": "string"
+          },
+          "pagina_historica": {
+            "format": "uri",
+            "type": "string"
+          },
+          "pagina_semanas": {
+            "format": "uri",
+            "type": "string"
+          },
+          "publicador": {
+            "example": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+            "type": "string"
+          },
+          "termos": {
+            "description": "Termos de reutilização dos dados, como declarados pela ANP",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FonteJuros": {
+        "properties": {
+          "conjunto": {
+            "description": "Página do conjunto de dados no portal de dados abertos do Banco Central",
+            "format": "uri",
+            "type": "string"
+          },
+          "licenca": {
+            "example": "ODbL 1.0",
+            "type": "string"
+          },
+          "licenca_url": {
+            "format": "uri",
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "publicador": {
+            "example": "Banco Central do Brasil",
+            "type": "string"
+          },
+          "servico": {
+            "description": "Endereço do serviço Olinda taxaJuros v2",
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "InstituicaoTaxa": {
+        "properties": {
+          "cnpj8": {
+            "description": "Raiz do CNPJ da instituição (8 dígitos)",
+            "example": "05351887",
+            "type": "string"
+          },
+          "nome": {
+            "example": "ZEMA CFI S/A",
+            "type": "string"
+          },
+          "posicao": {
+            "description": "Posição da instituição na modalidade, da menor para a maior taxa",
+            "example": 1,
+            "type": "integer"
+          },
+          "taxa_ano": {
+            "description": "Taxa média ao ano, em %",
+            "example": 1.0,
+            "type": "number"
+          },
+          "taxa_mes": {
+            "description": "Taxa média ao mês, em %",
+            "example": 0.08,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "IpcaRegiaoGrupo": {
+        "description": "Estrutura da tabela 7060 do SIDRA como publicada: areas e brasil trazem, por área, o índice geral e os grupos, cada um com os mapas mensal, acumulada_ano e acumulada_12_meses de período (aaaa-mm) para valor",
+        "properties": {
+          "areas": {
+            "description": "Uma entrada por área geográfica, no mesmo formato do objeto brasil",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "brasil": {
+            "additionalProperties": true,
+            "description": "Objeto da área Brasil, com cidade e os mapas por índice/grupo",
+            "type": "object"
+          },
+          "classificacao": {
+            "description": "Código da classificação de grupos do SIDRA usada na tabela",
+            "type": "integer"
+          },
+          "coletado_em": {
+            "type": "string"
+          },
+          "competencia": {
+            "description": "Competência mais recente, em aaaa-mm",
+            "type": "string"
+          },
+          "fonte": {
+            "type": "string"
+          },
+          "periodos": {
+            "description": "Períodos presentes, em aaaa-mm",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tabela_sidra": {
+            "example": 7060,
+            "type": "integer"
+          },
+          "variaveis": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Mapa do código da variável do SIDRA para o seu nome",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "Meta": {
+        "properties": {
+          "conferido_em": {
+            "example": "2026-12-28T11:18:09-03:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "conferido_em_fmt": {
+            "example": "28/12/2026 às 11:18",
+            "type": "string"
+          },
+          "gerado_em": {
+            "example": "2026-12-28T11:18:09-03:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "gerado_em_fmt": {
+            "example": "28/12/2026 às 11:18",
+            "type": "string"
+          },
+          "timezone": {
+            "example": "America/Sao_Paulo (UTC-3)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ModalidadeTaxa": {
+        "properties": {
+          "codigo_modalidade": {
+            "example": "204101",
+            "type": "string"
+          },
+          "codigo_segmento": {
+            "example": "1",
+            "type": "string"
+          },
+          "fim": {
+            "description": "Fim da janela de apuração",
+            "example": "2026-12-10",
+            "format": "date",
+            "type": "string"
+          },
+          "inicio": {
+            "description": "Início da janela de apuração",
+            "example": "2026-12-04",
+            "format": "date",
+            "type": "string"
+          },
+          "instituicoes": {
+            "items": {
+              "$ref": "#/components/schemas/InstituicaoTaxa"
+            },
+            "type": "array"
+          },
+          "modalidade": {
+            "example": "Cartão de crédito - rotativo total - Prefixado",
+            "type": "string"
+          },
+          "segmento": {
+            "example": "Pessoa Física",
+            "type": "string"
+          },
+          "slug": {
+            "example": "cartao-de-credito-rotativo-pessoa-fisica",
+            "type": "string"
+          },
+          "tipo": {
+            "description": "Periodicidade da apuração no Banco Central (por exemplo, diaria ou mensal)",
+            "example": "diaria",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Mudancas": {
+        "properties": {
+          "coletas": {
+            "items": {
+              "$ref": "#/components/schemas/ColetaMudancas"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "PontoMensalCombustivel": {
+        "properties": {
+          "medio": {
+            "description": "Preço médio de revenda no mês",
+            "type": "number"
+          },
+          "mes": {
+            "description": "Mês de referência, em aaaa-mm",
+            "example": "2001-07",
+            "type": "string"
+          },
+          "postos": {
+            "description": "Postos pesquisados no mês; ausente em parte do histórico por estado",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mes",
+          "medio"
+        ],
+        "type": "object"
+      },
+      "PontoNovo": {
+        "properties": {
+          "codigo": {
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data do ponto, em dd/mm/aaaa",
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "valor": {
+            "description": "Valor do ponto, como string com ponto decimal",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PontoSerie": {
+        "properties": {
+          "data": {
+            "description": "Data do ponto, em dd/mm/aaaa",
+            "example": "02/01/2015",
+            "type": "string"
+          },
+          "valor": {
+            "description": "Valor do ponto, como string com ponto decimal",
+            "example": "2.6929",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "valor"
+        ],
+        "type": "object"
+      },
+      "PrecoCombustivel": {
+        "description": "Estatísticas de preço de um produto numa semana pesquisada",
+        "properties": {
+          "desvio": {
+            "description": "Desvio padrão dos preços",
+            "type": "number"
+          },
+          "maximo": {
+            "type": "number"
+          },
+          "medio": {
+            "description": "Preço médio de revenda",
+            "example": 6.45,
+            "type": "number"
+          },
+          "minimo": {
+            "type": "number"
+          },
+          "postos": {
+            "description": "Postos pesquisados",
+            "example": 4289,
+            "type": "integer"
+          },
+          "unidade": {
+            "example": "R$/l",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Ptax": {
+        "properties": {
+          "series": {
+            "additionalProperties": {
+              "items": {
+                "description": "Par [data em aaaa-mm-dd, valor como string com ponto decimal]",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "description": "Mapa do código da série (\"1\", \"10813\", \"21619\") para a lista de pares [data, valor]",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "Publicacao": {
+        "properties": {
+          "carga_inicial": {
+            "type": "boolean"
+          },
+          "codigo": {
+            "description": "Código SGS da série da divulgação",
+            "example": 433,
+            "type": "integer"
+          },
+          "competencia": {
+            "description": "Competência da divulgação, em aaaa-mm",
+            "example": "2026-10",
+            "type": "string"
+          },
+          "divulgacao_oficial": {
+            "description": "Data da divulgação oficial, quando registrada",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "example": "ipca-2026-10",
+            "type": "string"
+          },
+          "identificado": {
+            "nullable": true,
+            "type": "string"
+          },
+          "leitura": {
+            "additionalProperties": true,
+            "description": "Valores lidos da divulgação; os campos variam conforme o indicador",
+            "type": "object"
+          },
+          "registrado_em": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "revisa": {
+            "nullable": true,
+            "type": "string"
+          },
+          "revisao": {
+            "type": "integer"
+          },
+          "serie": {
+            "example": "ipca",
+            "type": "string"
+          },
+          "url": {
+            "description": "Página da divulgação no site",
+            "format": "uri",
+            "type": "string"
+          },
+          "versao_dados": {
+            "properties": {
+              "curto": {
+                "type": "string"
+              },
+              "sha": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "Publicacoes": {
+        "properties": {
+          "formato": {
+            "description": "Versão do formato do arquivo",
+            "example": 1,
+            "type": "integer"
+          },
+          "publicacoes": {
+            "items": {
+              "$ref": "#/components/schemas/Publicacao"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "RegistroFocus": {
+        "properties": {
+          "Data": {
+            "description": "Data da estatística",
+            "format": "date",
+            "type": "string"
+          },
+          "DataReferencia": {
+            "description": "Ano de referência da expectativa",
+            "example": "2026",
+            "type": "string"
+          },
+          "Indicador": {
+            "example": "Câmbio",
+            "type": "string"
+          },
+          "Maximo": {
+            "type": "number"
+          },
+          "Media": {
+            "type": "number"
+          },
+          "Mediana": {
+            "type": "number"
+          },
+          "Minimo": {
+            "type": "number"
+          },
+          "numeroRespondentes": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Revisao": {
+        "properties": {
+          "antes": {
+            "description": "Valor publicado antes da revisão",
+            "type": "string"
+          },
+          "codigo": {
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data do ponto revisado, em dd/mm/aaaa",
+            "type": "string"
+          },
+          "depois": {
+            "description": "Valor depois da revisão",
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SemanaCombustiveis": {
+        "properties": {
+          "brasil": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PrecoCombustivel"
+            },
+            "description": "Mapa de produto (etanol, gasolina-comum, diesel, gnv, glp) para as estatísticas nacionais",
+            "type": "object"
+          },
+          "estados": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "description": "Mapa de UF para um objeto com regiao e o mapa de produto para estatísticas do estado",
+            "type": "object"
+          },
+          "fim": {
+            "description": "Último dia da semana pesquisada",
+            "format": "date",
+            "type": "string"
+          },
+          "inicio": {
+            "description": "Primeiro dia da semana pesquisada",
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SerieCatalogo": {
+        "properties": {
+          "codigo": {
+            "description": "Código da série no SGS do Banco Central",
+            "example": 432,
+            "type": "integer"
+          },
+          "data_referencia": {
+            "description": "Data de referência do valor atual, em dd/mm/aaaa",
+            "example": "28/12/2026",
+            "type": "string"
+          },
+          "grupo": {
+            "description": "Grupo temático da série no site",
+            "example": "Juros",
+            "type": "string"
+          },
+          "nome": {
+            "example": "Meta Selic (% a.a.)",
+            "type": "string"
+          },
+          "pontos": {
+            "description": "Número de pontos no histórico da série",
+            "example": 4380,
+            "type": "integer"
+          },
+          "ultima_mudanca": {
+            "description": "Data em que o valor mudou pela última vez, em dd/mm/aaaa",
+            "example": "17/09/2026",
+            "type": "string"
+          },
+          "valor_atual": {
+            "description": "Valor mais recente, como string com ponto decimal",
+            "example": "13.75",
+            "type": "string"
+          }
+        },
+        "required": [
+          "codigo",
+          "nome",
+          "grupo",
+          "valor_atual",
+          "data_referencia",
+          "ultima_mudanca",
+          "pontos"
+        ],
+        "type": "object"
+      },
+      "TaxasJuros": {
+        "properties": {
+          "coletado_em": {
+            "example": "2026-12-27",
+            "format": "date",
+            "type": "string"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteJuros"
+          },
+          "modalidades": {
+            "items": {
+              "$ref": "#/components/schemas/ModalidadeTaxa"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Tesouro": {
+        "properties": {
+          "conjunto": {
+            "description": "Página do conjunto no Tesouro Transparente",
+            "format": "uri",
+            "type": "string"
+          },
+          "data_base": {
+            "description": "Data-base das taxas, em dd/mm/aaaa",
+            "example": "23/12/2026",
+            "type": "string"
+          },
+          "fonte": {
+            "type": "string"
+          },
+          "titulos": {
+            "items": {
+              "$ref": "#/components/schemas/TituloTesouro"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "TituloTesouro": {
+        "properties": {
+          "pu_compra": {
+            "description": "Preço unitário de compra, em R$",
+            "type": "number"
+          },
+          "pu_venda": {
+            "description": "Preço unitário de venda, em R$",
+            "type": "number"
+          },
+          "taxa_compra": {
+            "description": "Taxa de compra, em % ao ano",
+            "type": "number"
+          },
+          "taxa_venda": {
+            "description": "Taxa de venda, em % ao ano",
+            "type": "number"
+          },
+          "titulo": {
+            "example": "Tesouro Selic",
+            "type": "string"
+          },
+          "vencimento": {
+            "description": "Data de vencimento, em dd/mm/aaaa",
+            "example": "01/03/2027",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "VersoesIndex": {
+        "properties": {
+          "series": {
+            "items": {
+              "properties": {
+                "codigo": {
+                  "type": "integer"
+                },
+                "nome": {
+                  "type": "string"
+                },
+                "primeira": {
+                  "description": "Instante da primeira versão registrada",
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "versoes": {
+                  "description": "Número de versões registradas",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "VersoesSerie": {
+        "properties": {
+          "arquivo": {
+            "description": "Caminho do arquivo de histórico da série",
+            "example": "data/1_history.json",
+            "type": "string"
+          },
+          "casas": {
+            "description": "Casas decimais de exibição da série",
+            "type": "integer"
+          },
+          "codigo": {
+            "type": "integer"
+          },
+          "mensal": {
+            "description": "Verdadeiro quando a série é mensal",
+            "type": "boolean"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "pref": {
+            "description": "Prefixo de exibição do valor",
+            "example": "R$ ",
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "suf": {
+            "description": "Sufixo de exibição do valor",
+            "type": "string"
+          },
+          "versoes": {
+            "items": {
+              "properties": {
+                "registrado_em": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "sha": {
+                  "description": "SHA do commit que registrou a versão",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "name": "Observatório de Taxas",
+      "url": "https://observatoriodetaxas.tec.br"
+    },
+    "description": "Arquivos públicos de dados do Observatório de Taxas, servidos como arquivos estáticos em https://observatoriodetaxas.tec.br/data/, sem autenticação e sem parâmetros de consulta: cada endereço devolve o arquivo inteiro, substituído a cada coleta. São 49 séries temporais do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central do Brasil, as taxas de juros de operações de crédito por instituição financeira do serviço Olinda taxaJuros v2 (Banco Central), os preços de combustíveis do Levantamento de Preços de Combustíveis da ANP, as expectativas do Relatório Focus (Banco Central), as taxas dos títulos do Tesouro Direto (Tesouro Nacional) e o IPCA por região e grupo da tabela 7060 do SIDRA (IBGE). Nos históricos das séries, as datas estão em dd/mm/aaaa e o campo valor é uma string com ponto decimal; nos arquivos CSV, o separador é ponto e vírgula e o decimal é vírgula. Não há uma licença única para os dados: cada conjunto segue os termos de quem o produz e publica, descritos em LICENSE-DADOS.md no repositório. As séries do Banco Central estão sob ODbL 1.0.",
+    "license": {
+      "name": "ODbL 1.0 (séries do Banco Central; demais conjuntos seguem os termos do produtor, ver LICENSE-DADOS.md)",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "title": "Observatório de Taxas — dados públicos",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/data/combustiveis.csv": {
+      "get": {
+        "description": "Os mesmos dados do arquivo JSON, uma linha por granularidade, abrangência, produto e referência, com cabeçalho \"granularidade;abrangencia;produto;referencia;unidade;preco_medio;preco_minimo;preco_maximo;postos_pesquisados\", separador ponto e vírgula e decimal com vírgula.",
+        "operationId": "getCombustiveisCsv",
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Preços de combustíveis em CSV"
+          }
+        },
+        "summary": "Preços de combustíveis em CSV",
+        "tags": [
+          "Combustíveis"
+        ]
+      }
+    },
+    "/data/combustiveis.json": {
+      "get": {
+        "description": "Preços médios de revenda de gasolina comum, etanol hidratado, óleo diesel, GNV e GLP P13 do Levantamento de Preços de Combustíveis da ANP: as semanas pesquisadas mais recentes (Brasil e por estado, com preço médio, desvio, mínimo, máximo e postos pesquisados) e o histórico mensal desde 2001 (Brasil e por estado). As médias são as oficiais da ANP, sem recálculo. Dados abertos com atribuição à ANP, nos termos do Decreto nº 8.777/2016.",
+        "operationId": "getCombustiveis",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Combustiveis"
+                }
+              }
+            },
+            "description": "Preços semanais e histórico mensal de combustíveis"
+          }
+        },
+        "summary": "Preços de combustíveis da ANP",
+        "tags": [
+          "Combustíveis"
+        ]
+      }
+    },
+    "/data/focus.json": {
+      "get": {
+        "description": "Mediana, média, mínimo, máximo e número de respondentes das expectativas de mercado do Relatório Focus (IPCA, Selic, câmbio e PIB, por ano de referência), na estatística mais recente e na anterior, como publicadas pelo serviço Expectativas do Banco Central.",
+        "operationId": "getFocus",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Focus"
+                }
+              }
+            },
+            "description": "Expectativas Focus, estatística atual e anterior"
+          }
+        },
+        "summary": "Expectativas do Relatório Focus",
+        "tags": [
+          "Câmbio e expectativas"
+        ]
+      }
+    },
+    "/data/ipca_regiao_grupo.json": {
+      "get": {
+        "description": "Variação mensal, acumulada no ano e acumulada em 12 meses do IPCA geral e por grupo de produtos, para o Brasil e para cada área geográfica da pesquisa, nos períodos mais recentes da tabela 7060 do SIDRA (IBGE). Os códigos das variáveis do SIDRA vêm traduzidos no próprio arquivo, no campo variaveis.",
+        "operationId": "getIpcaRegiaoGrupo",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpcaRegiaoGrupo"
+                }
+              }
+            },
+            "description": "IPCA por área e grupo, com séries por período (aaaa-mm)"
+          }
+        },
+        "summary": "IPCA por região e grupo",
+        "tags": [
+          "Inflação regional"
+        ]
+      }
+    },
+    "/data/meta.json": {
+      "get": {
+        "description": "Horário (America/Sao_Paulo) em que a coleta mais recente foi conferida e gerada. Serve para saber a frescura de todos os demais arquivos.",
+        "operationId": "getMeta",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            },
+            "description": "Metadados da última coleta"
+          }
+        },
+        "summary": "Instante da coleta mais recente",
+        "tags": [
+          "Metadados"
+        ]
+      }
+    },
+    "/data/mudancas.json": {
+      "get": {
+        "description": "Para cada uma das coletas recentes registradas: o commit que a gravou, os pontos novos que entraram, as revisões de pontos já publicados (valor anterior e novo) e as séries que estrearam. É o registro auditável do que mudou nos dados e quando.",
+        "operationId": "getMudancas",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mudancas"
+                }
+              }
+            },
+            "description": "Coletas recentes com novas entradas, revisões e séries novas"
+          }
+        },
+        "summary": "Mudanças detectadas a cada coleta",
+        "tags": [
+          "Registro e versões"
+        ]
+      }
+    },
+    "/data/ptax.json": {
+      "get": {
+        "description": "As séries de câmbio 1 (USD/BRL venda), 10813 (USD/BRL compra) e 21619 (EUR/BRL venda) num único arquivo, cada uma como lista de pares [data, valor], com data em aaaa-mm-dd e valor como string com ponto decimal. É o mesmo conteúdo dos arquivos individuais de histórico dessas séries, reunido para as páginas de PTAX.",
+        "operationId": "getPtax",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ptax"
+                }
+              }
+            },
+            "description": "Séries PTAX compactadas"
+          }
+        },
+        "summary": "Séries PTAX em formato compacto",
+        "tags": [
+          "Câmbio e expectativas"
+        ]
+      }
+    },
+    "/data/publicacoes.json": {
+      "get": {
+        "description": "Uma entrada por divulgação oficial acompanhada (IPCA, IPCA-15 e outras), com competência, série, endereço da página da divulgação no site e, quando a leitura já foi feita, os valores lidos da divulgação (variação do mês, acumulados e comparação com a competência anterior). O objeto leitura varia conforme o indicador.",
+        "operationId": "getPublicacoes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Publicacoes"
+                }
+              }
+            },
+            "description": "Divulgações acompanhadas e suas leituras"
+          }
+        },
+        "summary": "Leituras das divulgações oficiais acompanhadas",
+        "tags": [
+          "Registro e versões"
+        ]
+      }
+    },
+    "/data/series.json": {
+      "get": {
+        "description": "Lista de objetos com código SGS, nome, grupo, valor atual, data de referência, data da última mudança e número de pontos de cada uma das 49 séries. É o ponto de partida para descobrir os códigos usados nos demais endereços.",
+        "operationId": "getSeries",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SerieCatalogo"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Catálogo de séries"
+          }
+        },
+        "summary": "Catálogo das 49 séries acompanhadas",
+        "tags": [
+          "Séries temporais"
+        ]
+      }
+    },
+    "/data/taxas-juros.csv": {
+      "get": {
+        "description": "Os mesmos dados do arquivo JSON, uma linha por instituição, com cabeçalho \"modalidade;segmento;tipo;janela;instituicao;cnpj8;posicao;taxa_ao_mes;taxa_ao_ano\", separador ponto e vírgula e decimal com vírgula.",
+        "operationId": "getTaxasJurosCsv",
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Taxas de juros em CSV"
+          }
+        },
+        "summary": "Taxas de juros de crédito em CSV",
+        "tags": [
+          "Crédito"
+        ]
+      }
+    },
+    "/data/taxas-juros.json": {
+      "get": {
+        "description": "As 29 modalidades de crédito acompanhadas, cada uma com a janela de apuração do Banco Central (cinco dias úteis; médias mensais no financiamento imobiliário) e a lista de instituições com posição, taxa ao mês e taxa ao ano. São médias de contratos fechados, não ofertas. Fonte: serviço Olinda taxaJuros v2 do Banco Central, conjunto sob ODbL 1.0.",
+        "operationId": "getTaxasJuros",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxasJuros"
+                }
+              }
+            },
+            "description": "Taxas de juros por modalidade e instituição"
+          }
+        },
+        "summary": "Taxas de juros de crédito por instituição financeira",
+        "tags": [
+          "Crédito"
+        ]
+      }
+    },
+    "/data/tesouro.json": {
+      "get": {
+        "description": "Taxa de compra e de venda e preço unitário (PU) de compra e de venda de cada título ofertado pelo Tesouro Direto, na data-base do conjunto \"Taxas dos Títulos Ofertados pelo Tesouro Direto\" do Tesouro Transparente (Tesouro Nacional), sob ODbL 1.0.",
+        "operationId": "getTesouro",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tesouro"
+                }
+              }
+            },
+            "description": "Títulos do Tesouro Direto com taxas e PUs"
+          }
+        },
+        "summary": "Taxas dos títulos do Tesouro Direto",
+        "tags": [
+          "Tesouro Direto"
+        ]
+      }
+    },
+    "/data/versoes/index.json": {
+      "get": {
+        "description": "Para cada série: desde quando seus dados são versionados neste repositório e quantas versões (commits que alteraram seus pontos) ela já teve.",
+        "operationId": "getVersoesIndex",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersoesIndex"
+                }
+              }
+            },
+            "description": "Índice de versionamento das séries"
+          }
+        },
+        "summary": "Índice de versões dos dados por série",
+        "tags": [
+          "Registro e versões"
+        ]
+      }
+    },
+    "/data/versoes/{codigo}.json": {
+      "get": {
+        "description": "Metadados da série (nome, slug, casas decimais, prefixo e sufixo de exibição, periodicidade mensal ou não e o arquivo de histórico correspondente) e a lista de versões dos seus dados, cada uma com o SHA do commit que a registrou e o instante do registro.",
+        "operationId": "getVersoesSerie",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CodigoSerie"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersoesSerie"
+                }
+              }
+            },
+            "description": "Versões dos dados da série"
+          },
+          "404": {
+            "description": "Não existe arquivo de versões para o código informado"
+          }
+        },
+        "summary": "Histórico de versões dos dados de uma série",
+        "tags": [
+          "Registro e versões"
+        ]
+      }
+    },
+    "/data/{codigo}_history.csv": {
+      "get": {
+        "description": "Os mesmos pontos do arquivo JSON, em CSV com cabeçalho \"data;valor\", separador ponto e vírgula e decimal com vírgula.",
+        "operationId": "getSerieHistoricoCsv",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CodigoSerie"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Histórico da série em CSV"
+          },
+          "404": {
+            "description": "Não existe arquivo de histórico para o código informado"
+          }
+        },
+        "summary": "Histórico completo de uma série em CSV",
+        "tags": [
+          "Séries temporais"
+        ]
+      }
+    },
+    "/data/{codigo}_history.json": {
+      "get": {
+        "description": "Todos os pontos da série, em ordem cronológica, no formato [{\"data\": \"dd/mm/aaaa\", \"valor\": \"...\"}]. O valor é string com ponto decimal. Séries diárias trazem um ponto por dia útil; séries mensais trazem a data de referência no primeiro dia do mês.",
+        "operationId": "getSerieHistorico",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CodigoSerie"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PontoSerie"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Histórico da série"
+          },
+          "404": {
+            "description": "Não existe arquivo de histórico para o código informado"
+          }
+        },
+        "summary": "Histórico completo de uma série",
+        "tags": [
+          "Séries temporais"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Site estático (GitHub Pages)",
+      "url": "https://observatoriodetaxas.tec.br"
+    }
+  ],
+  "tags": [
+    {
+      "description": "As 49 séries do SGS do Banco Central e seus metadados",
+      "name": "Séries temporais"
+    },
+    {
+      "description": "Taxas de juros de operações de crédito por instituição financeira (Olinda taxaJuros v2, Banco Central)",
+      "name": "Crédito"
+    },
+    {
+      "description": "Preços semanais e mensais de revenda de combustíveis (LPC, ANP)",
+      "name": "Combustíveis"
+    },
+    {
+      "description": "Séries PTAX em formato compacto e expectativas do Relatório Focus",
+      "name": "Câmbio e expectativas"
+    },
+    {
+      "description": "Taxas e preços unitários dos títulos ofertados pelo Tesouro Direto",
+      "name": "Tesouro Direto"
+    },
+    {
+      "description": "IPCA por área geográfica e grupo de produtos (SIDRA, IBGE)",
+      "name": "Inflação regional"
+    },
+    {
+      "description": "Mudanças detectadas a cada coleta e histórico de versões dos dados de cada série",
+      "name": "Registro e versões"
+    },
+    {
+      "description": "Instante da coleta mais recente",
+      "name": "Metadados"
+    }
+  ]
+}
