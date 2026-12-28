@@ -91,6 +91,17 @@ class TestExportDatasets(unittest.TestCase):
         self.assertEqual(meta["licenses"], [{"name": "ODbL-1.0"}])
         self.assertIn("brazil", meta["keywords"])
 
+    def test_titulo_do_kaggle_dentro_do_limite(self):
+        # O Kaggle exige título entre 6 e 50 caracteres na criação do
+        # dataset; fora disso a publicação falha (visto na primeira
+        # execução do workflow mensal, em 28/12/2026).
+        meta = json.loads(
+            (self.pacote / "dataset-metadata.json").read_text(
+                encoding="utf-8"))
+        titulo = meta["title"]
+        self.assertGreaterEqual(len(titulo), 6, titulo)
+        self.assertLessEqual(len(titulo), 50, titulo)
+
     def test_sem_usuario_do_kaggle_sai_marcador(self):
         with tempfile.TemporaryDirectory() as tmp:
             resultado = rodar(
