@@ -1,0 +1,72 @@
+# ============================================================================
+# datasets-mensal.yml — Republicação mensal do pacote de dados do
+# Observatório no Kaggle e no Hugging Face.
+#
+# O pacote é o mesmo conteúdo público do site (docs/data/), montado por
+# scripts/export_datasets.py e enviado por scripts/publicar_datasets.py.
+# Nada é commitado neste repositório: o workflow só lê os dados e publica
+# lá fora. Detalhes e os passos manuais de configuração em
+# desenvolvimento/DATASETS.md.
+#
+# Secrets esperados (Settings → Secrets and variables → Actions):
+#   KAGGLE_USERNAME, KAGGLE_KEY   token de API do Kaggle
+#   HF_TOKEN                      token de escrita do Hugging Face
+# Sem os secrets de uma plataforma, a publicação dela é pulada com aviso
+# no log e o job termina verde: o workflow pode ser mergeado e ligado
+# antes das contas existirem, e passa a publicar sozinho quando os
+# secrets entrarem. Com os secrets, uma falha de verdade (token
+# inválido, rede) derruba o job para a falha aparecer.
+#
+# Mensal no dia 5 porque as frentes de coleta (SGS de hora em hora, juros
+# às quartas, combustíveis aos sábados e terças) já mantêm o site
+# atualizado; o pacote externo é um retrato do mês, não o dado do dia.
+# ============================================================================
+name: datasets-mensal
+
+on:
+  schedule:
+    # Dia 5 de cada mês, 14h17 UTC (11h17 em Brasília), fora do minuto zero.
+    - cron: "17 14 5 * *"
+  workflow_dispatch:         # execução manual pela aba Actions
+
+permissions:
+  contents: read             # só lê os dados; a publicação é nas plataformas
+
+concurrency:
+  group: datasets-mensal
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        # Pinado por SHA de commit (supply-chain); mesmo SHA do validate.yml
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      # Dependências só desta publicação, em versões exatas: não entram
+      # no requirements.txt do site, que é o lock do coletor e das páginas.
+      - name: Instalar as dependências de publicação
+        run: pip install "kaggle==2.2.6" "huggingface_hub==2.8.0"
+
+      - name: Montar o pacote a partir de docs/data/
+        env:
+          # Sem o secret, sai o marcador e a publicação regrava o id.
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: python scripts/export_datasets.py --saida build/dataset
+
+      - name: Publicar no Kaggle e no Hugging Face
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/publicar_datasets.py --pacote build/dataset

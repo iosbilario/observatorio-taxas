@@ -373,6 +373,7 @@ publicado: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do monitor, em push na `main` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | A cada 5 minutos, pelo agendamento | Chama o `/health` do servidor MCP para ele não dormir. O GitHub pode atrasar esse agendamento em horas, então o servidor às vezes leva cerca de 1 minuto para responder à primeira chamada |
 | [`backlinks.yml`](.github/workflows/backlinks.yml) | Segundas às 08h23 (Brasília) e sob demanda | Coleta quem cita o Observatório na API do Bing Webmaster e grava `data/backlinks.json`, fundindo com o registro de domínios conhecidos |
+| [`datasets-mensal.yml`](.github/workflows/datasets-mensal.yml) | Dia 5 de cada mês às 11h17 (Brasília) e sob demanda | Monta o pacote com os dados públicos do site (catálogo, históricos das séries, juros e combustíveis) e o republica no Kaggle e no Hugging Face; sem os secrets das plataformas, pula a publicação com aviso e termina verde. Detalhes em [`desenvolvimento/DATASETS.md`](desenvolvimento/DATASETS.md) |
 
 O Render publica o servidor MCP sozinho (`render.yaml`) quando um commit na
 `main` muda `servidor_mcp/` ou os scripts de cálculo.
