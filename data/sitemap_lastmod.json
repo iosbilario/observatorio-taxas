@@ -16,7 +16,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calculadoras/": {
-  "hash": "4d80357b34d65688",
+  "hash": "b44a1edde5422d25",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
@@ -1637,6 +1637,10 @@
  },
  "https://observatoriodetaxas.tec.br/poupanca-mes-a-mes/": {
   "hash": "9234ee8dc3efc87c",
+  "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/preco-medio/": {
+  "hash": "07f99b11e8ece037",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {

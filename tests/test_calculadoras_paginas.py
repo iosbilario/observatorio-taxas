@@ -1,5 +1,5 @@
-"""Páginas /calculadoras/, /comparador-renda-fixa/ e /darf-em-atraso/
-(scripts/build_calculadoras.py).
+"""Páginas /calculadoras/, /comparador-renda-fixa/, /darf-em-atraso/ e
+/preco-medio/ (scripts/build_calculadoras.py).
 
 Confere os exemplos assados contra os espelhos em Decimal do gerador, o
 regras.json servido contra a fonte em regras/, e o registro da família no
@@ -95,6 +95,54 @@ class TestDarfEmAtraso(unittest.TestCase):
         self.assertIn("Esta calculadora substitui o Sicalc?", self.html)
 
 
+class TestPrecoMedio(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("preco-medio/index.html")
+        cls.regras = bc.carregar_regras()
+        cls.ex = bc.exemplo_bolsa()
+        cls.r = bc.apuracao_bolsa_espelho(cls.regras["familias"]["bolsa"], cls.ex)
+
+    def test_titulo_descricao_e_scripts(self):
+        self.assertIn("<title>Preço médio e apuração de ações: DARF 6015 estimado", self.html)
+        self.assertIn('name="description"', self.html)
+        for js in ("calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"):
+            self.assertIn(f'src="/{js}"', self.html)
+            self.assertTrue((DOCS / js).is_file(), js)
+
+    def test_exemplo_assado_confere_com_o_espelho(self):
+        # O caso de ouro da Receita: venda de R$ 60.000,00, ganho de
+        # R$ 9.967,00, imposto de R$ 1.495,05 e DARF de R$ 1.492,05.
+        self.assertEqual(self.r["darf"]["valor"], 149_205)
+        for chave in ("total_vendas",):
+            self.assertIn(bc.reais(self.r[chave]), self.html, chave)
+        self.assertIn(bc.reais(self.r["resultado"]["comum"]), self.html)
+        self.assertIn(bc.reais(self.r["apuracao"]["comum"]["imposto"]), self.html)
+        self.assertIn(bc.reais(self.r["darf"]["valor"]), self.html)
+        self.assertIn("31 de dezembro de 2026", self.html)
+
+    def test_preco_medio_do_metodo_confere(self):
+        t6 = bc.apuracao_bolsa_espelho(self.regras["familias"]["bolsa"],
+                                       bc.exemplo_preco_medio())
+        self.assertEqual(t6["resultado"]["comum"], 88_000)
+        self.assertIn(bc.reais(t6["resultado"]["comum"]), self.html)
+        self.assertIn(bc.reais(2510), self.html)  # preço médio de R$ 25,10
+
+    def test_aviso_de_simulacao_e_caminho_oficial(self):
+        self.assertIn("Não é consultoria", self.html)
+        self.assertIn("ReVar", self.html)
+        self.assertIn("Lei 11.033/2004", self.html)
+        self.assertIn("6015", self.html)
+
+    def test_fora_de_escopo_dito_na_pagina(self):
+        for termo in ("FII", "Fiagro", "ETF", "BDR", "Eventos corporativos"):
+            self.assertIn(termo, self.html)
+
+    def test_faq_visivel_igual_ao_jsonld(self):
+        self.assertIn('"@type": "FAQPage"', self.html.replace('"@type":"FAQPage"', '"@type": "FAQPage"') or self.html)
+        self.assertIn("Esta calculadora substitui o ReVar?", self.html)
+
+
 class TestHubERegistro(unittest.TestCase):
     def test_hub_lista_o_comparador_e_as_demais(self):
         hub = ler("calculadoras/index.html")
@@ -109,6 +157,15 @@ class TestHubERegistro(unittest.TestCase):
         self.assertIn("darf-em-atraso", ler("llms.txt"))
         rodape = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
         self.assertIn("darf-em-atraso/", rodape)
+
+    def test_preco_medio_registrado(self):
+        hub = ler("calculadoras/index.html")
+        self.assertIn('href="/preco-medio/"', hub)
+        sitemap = ler("sitemap.xml")
+        self.assertIn("https://observatoriodetaxas.tec.br/preco-medio/", sitemap)
+        self.assertIn("preco-medio", ler("llms.txt"))
+        rodape = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
+        self.assertIn("preco-medio/", rodape)
 
     def test_sitemap_llms_e_rodape(self):
         sitemap = ler("sitemap.xml")

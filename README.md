@@ -98,6 +98,7 @@ O Observatório guarda esse caminho:
 | Simulador de CDI | Quanto rende X% do CDI com a taxa DI diária, IR e IOF do CDB, inflação do período e memória de cálculo em CSV | [/simulador-cdi/](https://observatoriodetaxas.tec.br/simulador-cdi/?utm_source=github&utm_campaign=readme) |
 | Comparador de renda fixa | CDB, Tesouro Direto, LCI e LCA com a mesma taxa e o mesmo prazo, líquidos de IR, IOF e custódia, com regras fiscais versionadas por vigência em `regras/` | [/comparador-renda-fixa/](https://observatoriodetaxas.tec.br/comparador-renda-fixa/?utm_source=github&utm_campaign=readme) |
 | DARF em atraso | Multa de mora de 0,33% ao dia (teto de 20%) e juros pela Selic mensal (série 4390) mais 1% no mês do pagamento, pelo art. 61 da Lei 9.430/1996, com memória de cálculo aberta | [/darf-em-atraso/](https://observatoriodetaxas.tec.br/darf-em-atraso/?utm_source=github&utm_campaign=readme) |
+| Preço médio e apuração de ações | Preço médio com custos, resultado do mês por caixa (comum e day trade), isenção de R$ 20 mil nas vendas, compensação de prejuízos e DARF 6015 estimado, pela Lei 11.033/2004, com memória de cálculo aberta | [/preco-medio/](https://observatoriodetaxas.tec.br/preco-medio/?utm_source=github&utm_campaign=readme) |
 | Reajuste de contratos | Acumulado de 12 meses, fator e calculadora por índice e mês: uma página para cada mês desde dezembro de 2015, com a leitura do mês (o que mudou e por quê, posição no histórico, comparação com os outros índices) e um demonstrativo para copiar, com link que refaz a conta na mesma versão dos dados | [/reajuste/](https://observatoriodetaxas.tec.br/reajuste/?utm_source=github&utm_campaign=readme) |
 | Evolução do contrato | Valor de um contrato a cada aniversário desde o início, por um índice, com comparação com outro índice. O valor não sai do navegador | [/reajuste/evolucao/](https://observatoriodetaxas.tec.br/reajuste/evolucao/?utm_source=github&utm_campaign=readme) |
 | Correção monetária | Atualiza um valor entre duas datas pelo IPCA, IGP-M, INPC ou IGP-DI | [/correcao/](https://observatoriodetaxas.tec.br/correcao/?utm_source=github&utm_campaign=readme) |
@@ -333,7 +334,7 @@ python scripts/build_indicadores.py       # /indicadores/ (uma página por séri
 python scripts/build_juros.py             # /taxas-de-juros/ (também roda dentro de build_indicadores.py)
 python scripts/build_combustiveis.py      # /combustiveis/ e páginas por estado (também roda dentro de build_indicadores.py)
 python scripts/build_ferramentas.py       # /comparador/ e /simulador-cdi/
-python scripts/build_calculadoras.py      # /calculadoras/, /comparador-renda-fixa/ e /darf-em-atraso/ (e docs/data/regras.json)
+python scripts/build_calculadoras.py      # /calculadoras/, /comparador-renda-fixa/, /darf-em-atraso/ e /preco-medio/ (e docs/data/regras.json)
 python scripts/build_guias.py             # /guias/
 python scripts/build_noticias.py          # /noticias/ e /noticias/feed.xml
 python scripts/build_mudancas.py          # /mudancas/
