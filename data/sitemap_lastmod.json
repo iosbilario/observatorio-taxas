@@ -16,7 +16,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calculadoras/": {
-  "hash": "6db743b1997f3128",
+  "hash": "4d80357b34d65688",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
@@ -337,6 +337,10 @@
  },
  "https://observatoriodetaxas.tec.br/dados/": {
   "hash": "d31e67217a4ec1c5",
+  "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/darf-em-atraso/": {
+  "hash": "843827d9cf7a476a",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
