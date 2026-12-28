@@ -72,6 +72,30 @@ cópia em `data/taxas_juros.json`, `docs/data/taxas-juros.json` e
 `docs/data/taxas-juros.csv` é redistribuída nos mesmos termos:
 **ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil"**.
 
+### 1.2 Preços de combustíveis (Levantamento de Preços de Combustíveis da ANP)
+
+O conjunto de preços médios de revenda de combustíveis, que alimenta a
+seção /combustiveis/, não é do Banco Central: é o Levantamento de Preços de
+Combustíveis (LPC) da Agência Nacional do Petróleo, Gás Natural e
+Biocombustíveis (ANP). A ANP não nomeia uma licença fechada para a série nas
+páginas oficiais do levantamento. A verificação feita em 27/12/2026
+encontrou o seguinte: o Plano de Dados Abertos da ANP 2026-2028 declara
+como objetivo ampliar a transparência, o acesso à informação e a
+reutilização (reúso) dos dados públicos, e registra que a agência já
+disponibiliza a totalidade dos seus dados públicos em formato aberto; a
+página de dados abertos da agência diz que os dados podem ser
+visualizados, estudados e trabalhados; e o Decreto nº 8.777/2016, que
+institui a Política de Dados Abertos do Poder Executivo federal, define
+dado aberto como o disponibilizado sob licença aberta que permita a livre
+utilização, o consumo ou o cruzamento, limitando-se a creditar a autoria
+ou a fonte (art. 2º, III), e declara que os dados disponibilizados pelo
+Poder Executivo federal são de livre utilização pela sociedade (art. 4º).
+A cópia em `data/combustiveis.json`, `docs/data/combustiveis.json` e
+`docs/data/combustiveis.csv` é redistribuída nesses termos:
+**livre utilização, com atribuição "Fonte: Agência Nacional do Petróleo,
+Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de
+Combustíveis"**.
+
 ## 2. Séries de outros produtores, redistribuídas pelo SGS
 
 | Série SGS | Índice | Produtor |

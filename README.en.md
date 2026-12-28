@@ -70,7 +70,8 @@ The Observatory keeps that path:
   from other agencies. Every page says who produces the index. The exception
   is the credit interest rates per financial institution, which come from
   the Olinda taxaJuros v2 service, from the same Banco Central, collected
-  weekly.
+  weekly, and the fuel prices, which come from the ANP Fuel Price Survey
+  (LPC), also collected weekly.
 - **Versioned history.** Every collection that changes a value becomes a
   commit. Git history is the timeline of each indicator, and any published
   number can be checked at the exact point where it entered.
@@ -114,6 +115,7 @@ The Observatory keeps that path:
 | IPCA-E | The IPCA-15 accumulated over the quarter, derived from the official series, with the three months behind each quarter (in Portuguese) | [/ipca-e/](https://observatoriodetaxas.tec.br/ipca-e/?utm_source=github&utm_campaign=readme) |
 | Savings month by month | The savings account yield of the last 24 months, with the same month's TR and CDI beside it (in Portuguese) | [/poupanca-mes-a-mes/](https://observatoriodetaxas.tec.br/poupanca-mes-a-mes/?utm_source=github&utm_campaign=readme) |
 | Credit rates by bank | The average rate of 29 credit modalities per financial institution, in the Banco Central windows (Olinda taxaJuros v2), with the full table per modality (in Portuguese) | [/taxas-de-juros/](https://observatoriodetaxas.tec.br/taxas-de-juros/?utm_source=github&utm_campaign=readme) |
+| Fuel prices | The weekly average prices of regular gasoline, ethanol, diesel, CNG and the LPG cylinder from the ANP Fuel Price Survey, with monthly history since 2001 and one page per state with gasoline and the cylinder (in Portuguese) | [/combustiveis/](https://observatoriodetaxas.tec.br/combustiveis/?utm_source=github&utm_campaign=readme) |
 | What changed in this collection? | New observations and changed values in the latest collection, separating open periods from closed ones | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Historical version | The series as the Observatory recorded it up to a date, compared with the current one, with a shareable link | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Generates the code to embed a chart that updates itself | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
@@ -240,7 +242,7 @@ Three layers, with different roles:
 
 | Layer | Where | What it is |
 | --- | --- | --- |
-| Official source | SGS API and the Olinda taxaJuros v2 service | The data as the Banco Central distributes it. The Observatory does not change values. |
+| Official source | SGS API, the Olinda taxaJuros v2 service and the ANP LPC spreadsheets | The data as the official source distributes it. The Observatory does not change values. |
 | Versioned history | `data/` | One file per series, merged by date at every collection. This is the canonical storage. |
 | Generated files | `docs/` | HTML pages, JSON mirror and sitemap, rewritten from `data/`. This is what GitHub Pages publishes. |
 | MCP server | `servidor_mcp/` | Reads the JSON the site publishes (10-minute cache) and answers assistants. It does not query SGS and keeps no state. |

@@ -18,6 +18,7 @@ conteúdo: a página só muda quando algum dado muda.
 from __future__ import annotations
 
 import csv
+import datetime
 import io
 import json
 import sys
@@ -102,12 +103,71 @@ taxaJuros v2, sob licença ODbL. A leitura das tabelas fica em
     return html_bloco, dataset
 
 
-def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None = None) -> str:
+def bloco_combustiveis() -> tuple[str, dict | None]:
+    """Bloco e Dataset dos preços de combustíveis da ANP (LPC).
+
+    Segunda fonte fora do SGS e fora do próprio Banco Central: a entrada
+    fica separada das séries e dos juros, com a ANP como produtora e a
+    licença aberta do Decreto nº 8.777/2016 como termos (a agência não
+    nomeia licença fechada para a série; o decreto declara a livre
+    utilização dos dados abertos federais, creditada a fonte). Sem o
+    retrato da coleta (ambiente sem data/combustiveis.json), o bloco some
+    e a página segue só com as séries e os juros.
+    """
+    caminho = ROOT / "data" / "combustiveis.json"
+    if not caminho.exists():
+        return "", None
+    retrato = json.loads(caminho.read_text(encoding="utf-8"))
+    semana = retrato["semanas"][max(retrato["semanas"])]
+    ini = datetime.date.fromisoformat(semana["inicio"])
+    fim = datetime.date.fromisoformat(semana["fim"])
+    coleta = datetime.date.fromisoformat(retrato["coletado_em"])
+    meses = [p["mes"] for p in retrato["mensal"]["brasil"]["gasolina-comum"]]
+    dataset = {
+        "@type": "Dataset",
+        "name": "Preços médios de combustíveis e de GLP no Brasil e por estado (ANP, LPC)",
+        "description": ("Preços médios semanais de revenda de gasolina comum, etanol hidratado, "
+                        "óleo diesel, GNV e GLP P13 (botijão) no Brasil e médias mensais desde 2001, "
+                        "do Levantamento de Preços de Combustíveis da ANP, publicados como dados "
+                        "abertos sob o Decreto nº 8.777/2016, que declara a livre utilização dos "
+                        "dados abertos do Executivo federal creditada a fonte."),
+        "url": f"{BASE_URL}/combustiveis/",
+        "license": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "creator": {"@type": "Organization",
+                    "name": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+                    "url": "https://www.gov.br/anp/"},
+        "provider": {"@type": "Organization",
+                     "name": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+                     "url": "https://www.gov.br/anp/"},
+        "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+        "temporalCoverage": f"{meses[0]}/..",
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv",
+             "contentUrl": f"{BASE_URL}/data/combustiveis.csv"},
+            {"@type": "DataDownload", "encodingFormat": "application/json",
+             "contentUrl": f"{BASE_URL}/data/combustiveis.json"}],
+    }
+    html_bloco = f"""
+<section class="card" aria-labelledby="comb-t"><h2 id="comb-t">Preços de combustíveis (ANP)</h2>
+<p>Os preços médios de revenda de gasolina comum, etanol hidratado, óleo diesel, GNV e botijão de gás
+(GLP P13) do <strong>Levantamento de Preços de Combustíveis da ANP</strong>: as semanas recentes coletadas
+(a mais nova é a de {ini.strftime('%d/%m/%Y')} a {fim.strftime('%d/%m/%Y')}, coletada em
+{coleta.strftime('%d/%m/%Y')}) e as médias mensais do Brasil desde 2001, com a média oficial da ANP, sem
+recálculo. Os dados abertos da seção ficam separados dos arquivos do SGS, e a página da seção é
+<a class="alvo" href="{BASE_URL}/combustiveis/">Preços de combustíveis</a>.</p>
+<p><a class="alvo" href="{BASE_URL}/data/combustiveis.csv" download>CSV</a> ·
+<a class="alvo" href="{BASE_URL}/data/combustiveis.json">JSON</a></p></section>"""
+    return html_bloco, dataset
+
+
+def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None = None,
+           comb_html: str = "", comb_dataset: dict | None = None) -> str:
     title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
             "com produtor, licença e último dado de cada uma. Séries oficiais do Banco Central, "
-            "conferidas em tentativas de hora em hora e versionadas em aberto, e as taxas de juros "
-            "de crédito por instituição, do serviço Olinda do mesmo Banco Central.")
+            "conferidas em tentativas de hora em hora e versionadas em aberto, as taxas de juros "
+            "de crédito por instituição, do serviço Olinda do mesmo Banco Central, e os preços de "
+            "combustíveis do Levantamento de Preços de Combustíveis da ANP.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
     catalogo = {
         "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",
@@ -131,7 +191,8 @@ def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None 
                          {"@type": "DataDownload", "encodingFormat": "application/json",
                           "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.json"}]}
                     for l in linhas]
-                   + ([juros_dataset] if juros_dataset else []),
+                   + ([juros_dataset] if juros_dataset else [])
+                   + ([comb_dataset] if comb_dataset else []),
     }
     jsonld = (jsonld_script(catalogo) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
@@ -166,15 +227,19 @@ de hora em hora sem alteração, e cada mudança vira um commit no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>, então dá para conferir o que
 mudou e quando. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>, e
 assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
-{"".join(blocos)}{juros_html}
+{"".join(blocos)}{juros_html}{comb_html}
 <section class="card" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2>
 <p>Para as séries do Banco Central, a licença ODbL pede atribuição. Um formato que resolve: fonte, Banco Central
-do Brasil (SGS, série correspondente); dados via Observatório de Taxas ({DADOS_URL}). Para as séries de outros
-produtores, cite o produtor indicado em cada linha e confira os termos dele antes de redistribuir.</p></section>
+do Brasil (SGS, série correspondente); dados via Observatório de Taxas ({DADOS_URL}). Para os preços de
+combustíveis, a fonte é a Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de
+Preços de Combustíveis, dados abertos sob o Decreto nº 8.777/2016; dados via Observatório de Taxas ({DADOS_URL}).
+Para as séries de outros produtores, cite o produtor indicado em cada linha e confira os termos dele antes de
+redistribuir.</p></section>
 </article>"""
     return bi.head(title, desc, DADOS_URL, jsonld, crumb_html) + corpo + bi.rodape(
         "IPCA, IPCA-15, INPC e desocupação produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE; CDI pela B3; "
-        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil")
+        "estoque de empregos formais pelo MTE (Novo CAGED); as demais séries pelo Banco Central do Brasil; "
+        "preços de combustíveis pela ANP (Levantamento de Preços de Combustíveis)")
 
 
 def main() -> None:
@@ -197,8 +262,10 @@ def main() -> None:
                        "valor": bi.valor(cod, ult["valor"]), "ref": bi.data_ref(cod, ult["dt"]),
                        "desde": pts[0]["dt"].strftime("%d/%m/%Y")})
     juros_html, juros_dataset = bloco_juros()
+    comb_html, comb_dataset = bloco_combustiveis()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "index.html").write_text(pagina(linhas, juros_html, juros_dataset), encoding="utf-8")
+    (OUT_DIR / "index.html").write_text(
+        pagina(linhas, juros_html, juros_dataset, comb_html, comb_dataset), encoding="utf-8")
     print(f"Gerados {len(linhas)} CSV em docs/data/ + página em docs/dados/.")
 
 
