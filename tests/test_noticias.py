@@ -1127,9 +1127,13 @@ class Noticias(unittest.TestCase):
             self.assertNotIn('<span class="rotulo">Compartilhar</span>', html)
             # 10 ícones de compartilhar (5 redes x 2 barras) + 1
             # símbolo de acessibilidade do player "Ouvir esta
-            # notícia", todos decorativos com o mesmo par de
-            # atributos.
-            self.assertEqual(html.count('aria-hidden="true" focusable="false"'), 11)
+            # notícia" quando a notícia tem narração, todos
+            # decorativos com o mesmo par de atributos. A notícia
+            # do crédito de novembro de 2026 saiu sem narração
+            # (pendente) e tem só os 10 do compartilhamento.
+            esperado = 11 if artigo.get("audio") else 10
+            self.assertEqual(html.count('aria-hidden="true" focusable="false"'),
+                             esperado, artigo["slug"])
         css = build_noticias.NOTICIA_CSS
         # O botão genérico da base tem width:100% e margin-top; a pílula
         # precisa cancelar os dois para não virar bloco gigante no celular.
