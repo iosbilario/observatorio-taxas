@@ -14,7 +14,12 @@
 # o script termina com erro para a falha aparecer na aba Actions.
 #
 # Kaggle: usa a CLI oficial (pacote kaggle). Se o dataset ainda não
-# existe na conta, cria; se existe, publica uma nova versão.
+# existe na conta, cria; se existe, publica uma nova versão. O dataset
+# é público: o metadata sai com "isPrivate": false (garantido aqui, na
+# preparação do metadata, e não só no exportador) e a criação passa
+# --public, porque o padrão do Kaggle é privado. Os arquivos vão todos
+# na raiz do pacote, porque a CLI ignora subpastas no envio por padrão
+# (--dir-mode skip); ver scripts/export_datasets.py.
 # Hugging Face: usa huggingface_hub. O nome do usuário sai do próprio
 # token (whoami), e o dataset é <usuario>/observatorio-de-taxas, criado
 # se ainda não existir.
@@ -33,6 +38,26 @@ from pathlib import Path
 SLUG = "observatorio-de-taxas"
 
 
+def preparar_metadata_kaggle(pacote, usuario):
+    """Regrava o dataset-metadata.json do pacote para a publicação.
+
+    O id precisa ser da conta dona do token (o pacote pode ter saído
+    com o marcador do exportador) e o dataset é público: sem
+    "isPrivate": false o Kaggle mantém o dataset privado, invisível
+    para quem não é o dono. Garantir aqui, e não só no exportador,
+    faz a correção valer também para um pacote montado por uma versão
+    antiga do exportador.
+    """
+    meta_path = Path(pacote) / "dataset-metadata.json"
+    metadados = json.loads(meta_path.read_text(encoding="utf-8"))
+    metadados["id"] = f"{usuario}/{SLUG}"
+    metadados["isPrivate"] = False
+    meta_path.write_text(
+        json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+    return metadados
+
+
 def publicar_kaggle(pacote):
     usuario = os.environ.get("KAGGLE_USERNAME", "").strip()
     chave = os.environ.get("KAGGLE_KEY", "").strip()
@@ -43,14 +68,7 @@ def publicar_kaggle(pacote):
         return True
 
     pacote = Path(pacote)
-    # O id do metadata precisa ser da conta dona do token; regrava a
-    # partir do secret para o pacote nunca sair com o marcador.
-    meta_path = pacote / "dataset-metadata.json"
-    metadados = json.loads(meta_path.read_text(encoding="utf-8"))
-    metadados["id"] = f"{usuario}/{SLUG}"
-    meta_path.write_text(
-        json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8")
+    preparar_metadata_kaggle(pacote, usuario)
 
     dataset_id = f"{usuario}/{SLUG}"
     status = subprocess.run(
@@ -62,7 +80,10 @@ def publicar_kaggle(pacote):
                    "-m", mensagem]
         acao = "nova versão"
     else:
-        comando = ["kaggle", "datasets", "create", "-p", str(pacote)]
+        # --public: sem ele a criação nasce privada, mesmo com o
+        # "isPrivate": false no metadata.
+        comando = ["kaggle", "datasets", "create", "-p", str(pacote),
+                   "--public"]
         acao = "criação"
     print(f"Kaggle: publicando {acao} de {dataset_id} ...")
     resultado = subprocess.run(comando, capture_output=True, text=True)

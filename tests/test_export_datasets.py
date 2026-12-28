@@ -11,6 +11,7 @@ só no caminho sem secrets, que pula tudo com aviso e termina bem.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -55,13 +56,30 @@ class TestExportDatasets(unittest.TestCase):
         self.assertEqual(self.resultado.returncode, 0, self.resultado.stderr)
 
     def test_historicos_de_todas_as_series(self):
+        # Na raiz do pacote, com o prefixo historicos-: a CLI do Kaggle
+        # ignora subpastas no envio (--dir-mode skip por padrão) e a
+        # primeira publicação real, em 28/12/2026, subiu sem nenhum
+        # histórico por eles estarem numa subpasta. Nada de subpasta.
+        self.assertFalse((self.pacote / "historicos").exists())
         historicos = sorted(
-            p.name for p in (self.pacote / "historicos").iterdir())
+            p.name for p in self.pacote.iterdir()
+            if p.name.startswith("historicos-"))
         esperado = sorted(
-            f"{item['codigo']}{sufixo}"
+            f"historicos-{item['codigo']}{sufixo}"
             for item in self.catalogo
             for sufixo in ("_history.json", "_history.csv"))
         self.assertEqual(historicos, esperado)
+        for item in self.catalogo:
+            for sufixo in ("_history.json", "_history.csv"):
+                nome = f"historicos-{item['codigo']}{sufixo}"
+                self.assertEqual(
+                    (self.pacote / nome).read_bytes(),
+                    (DADOS / f"{item['codigo']}{sufixo}").read_bytes(),
+                    nome)
+        # O README do pacote descreve o layout que de fato vai nele.
+        readme = (self.pacote / "README.md").read_text(encoding="utf-8")
+        self.assertIn("historicos-<codigo>_history.json", readme)
+        self.assertNotIn("historicos/<codigo>", readme)
 
     def test_arquivos_principais_copiados_iguais(self):
         for nome in ("series.json", "taxas-juros.json", "taxas-juros.csv",
@@ -91,6 +109,15 @@ class TestExportDatasets(unittest.TestCase):
         self.assertEqual(meta["licenses"], [{"name": "ODbL-1.0"}])
         self.assertIn("brazil", meta["keywords"])
 
+    def test_metadata_do_kaggle_e_publico(self):
+        # O padrão do Kaggle é dataset privado: sem "isPrivate": false
+        # a página nasce invisível para quem não é o dono (404 para
+        # visitantes), como na primeira publicação, em 28/12/2026.
+        meta = json.loads(
+            (self.pacote / "dataset-metadata.json").read_text(
+                encoding="utf-8"))
+        self.assertIs(meta["isPrivate"], False)
+
     def test_titulo_do_kaggle_dentro_do_limite(self):
         # O Kaggle exige título entre 6 e 50 caracteres na criação do
         # dataset; fora disso a publicação falha (visto na primeira
@@ -115,6 +142,35 @@ class TestExportDatasets(unittest.TestCase):
                 .read_text(encoding="utf-8"))
             self.assertTrue(
                 meta["id"].startswith("SEU-USUARIO-KAGGLE/"), meta["id"])
+
+
+def carregar_publicador():
+    spec = importlib.util.spec_from_file_location(
+        "publicar_datasets", ROOT / "scripts" / "publicar_datasets.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+class TestPrepararMetadataKaggle(unittest.TestCase):
+    def test_regrava_id_e_forca_publico(self):
+        # Mesmo que o pacote saia de um exportador antigo (sem o campo
+        # ou com ele em True), a publicação manda o metadata público e
+        # com o id da conta dona do token.
+        publicador = carregar_publicador()
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            (pacote / "dataset-metadata.json").write_text(
+                json.dumps({"title": "Qualquer", "id": "marcador/x",
+                            "isPrivate": True}),
+                encoding="utf-8")
+            publicador.preparar_metadata_kaggle(pacote, "usuario-teste")
+            meta = json.loads(
+                (pacote / "dataset-metadata.json").read_text(
+                    encoding="utf-8"))
+        self.assertEqual(meta["id"],
+                         "usuario-teste/observatorio-de-taxas")
+        self.assertIs(meta["isPrivate"], False)
 
 
 class TestPublicarSemSecrets(unittest.TestCase):
