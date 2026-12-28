@@ -53,7 +53,8 @@ observatorio-taxas/
 │   ├── taxas-juros.yml      # coleta semanal (quartas): taxas de juros por instituição, do Olinda
 │   ├── combustiveis.yml     # coleta aos sábados e terças: preços de combustíveis, da ANP
 │   ├── mcp-acordado.yml     # a cada 5 minutos: chama o /health do servidor MCP para ele não dormir
-│   └── backlinks.yml        # coleta semanal (segundas): quem cita o Observatório, via Bing Webmaster
+│   ├── backlinks.yml        # coleta semanal (segundas): quem cita o Observatório, via Bing Webmaster
+│   └── datasets-mensal.yml  # mensal (dia 5): republica o pacote de dados no Kaggle e no Hugging Face
 ├── .github/FUNDING.yml      # botão Sponsor → /apoie/
 ├── config.yml               # séries monitoradas, GoatCounter, IndexNow
 ├── data/                    # armazenamento canônico, versionado
@@ -73,7 +74,9 @@ observatorio-taxas/
 │   ├── gerar_qr_pix.py      # regenera docs/apoie/pix-qr.svg (exige segno)
 │   ├── seo_audit.py         # auditoria do HTML como um robô sem JS o recebe
 │   ├── diff_summary.py      # opcional e pago: resumo via API da Anthropic
-│   └── radar_fixtures.py    # dados de exemplo do Radar (página interna)
+│   ├── radar_fixtures.py    # dados de exemplo do Radar (página interna)
+│   ├── export_datasets.py   # monta o pacote de dataset (Kaggle/Hugging Face) de docs/data/
+│   └── publicar_datasets.py # publica o pacote onde houver secret (ver DATASETS.md)
 ├── partials/nav.html        # header canônico (fora de docs/: não é publicado)
 ├── docs/                    # o que o GitHub Pages publica
 │   ├── index.html           # página inicial
