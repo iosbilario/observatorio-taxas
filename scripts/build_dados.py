@@ -57,7 +57,52 @@ def licenca_txt(codigo: int) -> str:
     return f"termos do produtor ({prod['sigla']}); o Observatório não relicencia a série"
 
 
-def pagina(linhas: list[dict]) -> str:
+def bloco_juros() -> tuple[str, dict | None]:
+    """A seção de taxas de juros por banco na página de dados abertos.
+
+    Lê o retrato data/taxas_juros.json (coletado por fetch_juros.py do
+    serviço Olinda taxaJuros v2 do Banco Central, licença ODbL) e devolve o
+    bloco HTML da página e a entrada de Dataset do catálogo JSON-LD. Sem
+    retrato, devolve vazio: a página segue só com as séries.
+    """
+    caminho = DATA_DIR / "taxas_juros.json"
+    if not caminho.exists():
+        return "", None
+    retrato = json.loads(caminho.read_text(encoding="utf-8"))
+    n_mod = len(retrato["modalidades"])
+    n_linhas = sum(len(m["instituicoes"]) for m in retrato["modalidades"])
+    dataset = {
+        "@type": "Dataset",
+        "name": "Taxas de juros de operações de crédito por instituição financeira",
+        "description": ("Taxa média de juros por modalidade de crédito e por instituição "
+                        "financeira, nas janelas de apuração do Banco Central do Brasil "
+                        "(cinco dias úteis; médias mensais no financiamento imobiliário), "
+                        "coletada do serviço Olinda taxaJuros v2 e republicada pelo "
+                        "Observatório de Taxas."),
+        "url": f"{BASE_URL}/taxas-de-juros/",
+        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "creator": {"@type": "Organization", "name": "Banco Central do Brasil",
+                    "url": "https://www.bcb.gov.br/"},
+        "provider": {"@type": "Organization", "name": "Banco Central do Brasil",
+                     "url": "https://www.bcb.gov.br/"},
+        "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "application/json",
+             "contentUrl": f"{BASE_URL}/data/taxas-juros.json"},
+            {"@type": "DataDownload", "encodingFormat": "text/csv",
+             "contentUrl": f"{BASE_URL}/data/taxas-juros.csv"}]}
+    html_bloco = f"""
+<section class="card" aria-labelledby="juros-t"><h2 id="juros-t">Taxas de juros de crédito por instituição</h2>
+<p>As {n_mod} modalidades de crédito com a taxa média de cada instituição financeira na janela mais
+recente publicada pelo Banco Central ({n_linhas} linhas), do conjunto servido pelo serviço Olinda
+taxaJuros v2, sob licença ODbL. A leitura das tabelas fica em
+<a href="{BASE_URL}/taxas-de-juros/">taxas de juros por banco</a>.</p>
+<p><a class="alvo" href="{BASE_URL}/data/taxas-juros.csv" download>CSV</a> ·
+<a class="alvo" href="{BASE_URL}/data/taxas-juros.json">JSON</a></p></section>"""
+    return html_bloco, dataset
+
+
+def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None = None) -> str:
     title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
             "com produtor, licença e último dado de cada uma. Séries oficiais do SGS do Banco Central, "
@@ -84,7 +129,8 @@ def pagina(linhas: list[dict]) -> str:
                           "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.csv"},
                          {"@type": "DataDownload", "encodingFormat": "application/json",
                           "contentUrl": f"{BASE_URL}/data/{l['codigo']}_history.json"}]}
-                    for l in linhas],
+                    for l in linhas]
+                   + ([juros_dataset] if juros_dataset else []),
     }
     jsonld = (jsonld_script(catalogo) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
@@ -119,7 +165,7 @@ de hora em hora sem alteração, e cada mudança vira um commit no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>, então dá para conferir o que
 mudou e quando. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>, e
 assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
-{"".join(blocos)}
+{"".join(blocos)}{juros_html}
 <section class="card" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2>
 <p>Para as séries do Banco Central, a licença ODbL pede atribuição. Um formato que resolve: fonte, Banco Central
 do Brasil (SGS, série correspondente); dados via Observatório de Taxas ({DADOS_URL}). Para as séries de outros
@@ -149,8 +195,9 @@ def main() -> None:
                        "desde_iso": pts[0]["dt"].strftime("%Y-%m-%d"),
                        "valor": bi.valor(cod, ult["valor"]), "ref": bi.data_ref(cod, ult["dt"]),
                        "desde": pts[0]["dt"].strftime("%d/%m/%Y")})
+    juros_html, juros_dataset = bloco_juros()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "index.html").write_text(pagina(linhas), encoding="utf-8")
+    (OUT_DIR / "index.html").write_text(pagina(linhas, juros_html, juros_dataset), encoding="utf-8")
     print(f"Gerados {len(linhas)} CSV em docs/data/ + página em docs/dados/.")
 
 

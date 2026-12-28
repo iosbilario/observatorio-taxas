@@ -1,0 +1,6087 @@
+{
+ "fonte": {
+  "nome": "Taxas de juros de operações de crédito por instituição financeira",
+  "publicador": "Banco Central do Brasil",
+  "conjunto": "https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito",
+  "servico": "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/",
+  "licenca": "ODbL 1.0",
+  "licenca_url": "https://opendatacommons.org/licenses/odbl/1-0/"
+ },
+ "coletado_em": "2026-12-27",
+ "modalidades": [
+  {
+   "slug": "cartao-de-credito-rotativo-pessoa-fisica",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "204101",
+   "modalidade": "Cartão de crédito - rotativo total - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "ZEMA CFI S/A",
+     "cnpj8": "05351887",
+     "posicao": 1,
+     "taxa_mes": 0.08,
+     "taxa_ano": 1.0
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 2,
+     "taxa_mes": 0.82,
+     "taxa_ano": 10.26
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 3,
+     "taxa_mes": 3.09,
+     "taxa_ano": 44.13
+    },
+    {
+     "nome": "PARANA BCO S.A.",
+     "cnpj8": "14388334",
+     "posicao": 4,
+     "taxa_mes": 3.17,
+     "taxa_ano": 45.35
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 5,
+     "taxa_mes": 3.4,
+     "taxa_ano": 49.44
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 6,
+     "taxa_mes": 3.54,
+     "taxa_ano": 51.87
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 7,
+     "taxa_mes": 4.96,
+     "taxa_ano": 78.75
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 8,
+     "taxa_mes": 6.36,
+     "taxa_ano": 109.58
+    },
+    {
+     "nome": "BANCO GENIAL",
+     "cnpj8": "45246410",
+     "posicao": 9,
+     "taxa_mes": 8.96,
+     "taxa_ano": 180.14
+    },
+    {
+     "nome": "BCO STELLANTIS S.A.",
+     "cnpj8": "62237425",
+     "posicao": 10,
+     "taxa_mes": 9.07,
+     "taxa_ano": 183.49
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 11,
+     "taxa_mes": 10.17,
+     "taxa_ano": 219.62
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 12,
+     "taxa_mes": 10.26,
+     "taxa_ano": 222.74
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 13,
+     "taxa_mes": 10.3,
+     "taxa_ano": 224.28
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 14,
+     "taxa_mes": 10.47,
+     "taxa_ano": 230.42
+    },
+    {
+     "nome": "RP FINANCEIRA",
+     "cnpj8": "44431743",
+     "posicao": 15,
+     "taxa_mes": 10.95,
+     "taxa_ano": 247.99
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 16,
+     "taxa_mes": 11.02,
+     "taxa_ano": 250.5
+    },
+    {
+     "nome": "ASA SCFI S.A.",
+     "cnpj8": "48703388",
+     "posicao": 17,
+     "taxa_mes": 11.86,
+     "taxa_ano": 283.94
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 18,
+     "taxa_mes": 11.9,
+     "taxa_ano": 285.6
+    },
+    {
+     "nome": "KREDILIG S.A. - CFI",
+     "cnpj8": "06040559",
+     "posicao": 19,
+     "taxa_mes": 12.02,
+     "taxa_ano": 290.35
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 20,
+     "taxa_mes": 12.15,
+     "taxa_ano": 296.0
+    },
+    {
+     "nome": "CARUANA SCFI",
+     "cnpj8": "09313766",
+     "posicao": 21,
+     "taxa_mes": 12.17,
+     "taxa_ano": 296.91
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 22,
+     "taxa_mes": 12.2,
+     "taxa_ano": 297.85
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 23,
+     "taxa_mes": 12.69,
+     "taxa_ano": 319.44
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 24,
+     "taxa_mes": 12.85,
+     "taxa_ano": 326.43
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 25,
+     "taxa_mes": 12.95,
+     "taxa_ano": 331.16
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 26,
+     "taxa_mes": 13.01,
+     "taxa_ano": 333.8
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 27,
+     "taxa_mes": 13.63,
+     "taxa_ano": 363.47
+    },
+    {
+     "nome": "ITAÚ UNIBANCO HOLDING S.A.",
+     "cnpj8": "60872504",
+     "posicao": 28,
+     "taxa_mes": 14.28,
+     "taxa_ano": 396.42
+    },
+    {
+     "nome": "SCFI EFÍ S.A.",
+     "cnpj8": "37229413",
+     "posicao": 29,
+     "taxa_mes": 15.01,
+     "taxa_ano": 435.76
+    },
+    {
+     "nome": "DM SCFI",
+     "cnpj8": "91669747",
+     "posicao": 30,
+     "taxa_mes": 15.47,
+     "taxa_ano": 461.86
+    },
+    {
+     "nome": "CLOUDWALK FINANCEIRA S.A. CFI",
+     "cnpj8": "05503849",
+     "posicao": 31,
+     "taxa_mes": 16.1,
+     "taxa_ano": 500.0
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 32,
+     "taxa_mes": 16.12,
+     "taxa_ano": 500.77
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 33,
+     "taxa_mes": 16.12,
+     "taxa_ano": 501.22
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 34,
+     "taxa_mes": 16.13,
+     "taxa_ano": 501.38
+    },
+    {
+     "nome": "BANCO CNH INDUSTRIAL CAPITAL S.A",
+     "cnpj8": "02992446",
+     "posicao": 35,
+     "taxa_mes": 16.2,
+     "taxa_ano": 506.06
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 36,
+     "taxa_mes": 16.28,
+     "taxa_ano": 510.91
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 37,
+     "taxa_mes": 16.58,
+     "taxa_ano": 530.39
+    },
+    {
+     "nome": "FIN. ITAU CBD CFI",
+     "cnpj8": "06881898",
+     "posicao": 38,
+     "taxa_mes": 16.67,
+     "taxa_ano": 536.32
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 39,
+     "taxa_mes": 16.69,
+     "taxa_ano": 537.51
+    },
+    {
+     "nome": "LUIZACRED S.A. SCFI",
+     "cnpj8": "02206577",
+     "posicao": 40,
+     "taxa_mes": 16.78,
+     "taxa_ano": 543.08
+    },
+    {
+     "nome": "BANCO INVESTCRED UNIBANCO S.A.",
+     "cnpj8": "61182408",
+     "posicao": 41,
+     "taxa_mes": 16.79,
+     "taxa_ano": 544.01
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 42,
+     "taxa_mes": 17.04,
+     "taxa_ano": 560.7
+    },
+    {
+     "nome": "BCO BV S.A.",
+     "cnpj8": "01858774",
+     "posicao": 43,
+     "taxa_mes": 17.31,
+     "taxa_ano": 579.3
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 44,
+     "taxa_mes": 17.52,
+     "taxa_ano": 594.32
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 45,
+     "taxa_mes": 17.67,
+     "taxa_ano": 604.6
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 46,
+     "taxa_mes": 18.01,
+     "taxa_ano": 629.16
+    },
+    {
+     "nome": "BANCO BRADESCARD",
+     "cnpj8": "04184779",
+     "posicao": 47,
+     "taxa_mes": 18.09,
+     "taxa_ano": 635.29
+    },
+    {
+     "nome": "BCO AFINZ S.A. - BM",
+     "cnpj8": "04814563",
+     "posicao": 48,
+     "taxa_mes": 18.55,
+     "taxa_ano": 670.23
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 49,
+     "taxa_mes": 19.03,
+     "taxa_ano": 708.55
+    },
+    {
+     "nome": "BCO CSF S.A.",
+     "cnpj8": "08357240",
+     "posicao": 50,
+     "taxa_mes": 19.41,
+     "taxa_ano": 740.51
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 51,
+     "taxa_mes": 19.49,
+     "taxa_ano": 747.34
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 52,
+     "taxa_mes": 19.56,
+     "taxa_ano": 753.39
+    },
+    {
+     "nome": "BCO SENFF S.A.",
+     "cnpj8": "11970623",
+     "posicao": 53,
+     "taxa_mes": 20.02,
+     "taxa_ano": 793.7
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 54,
+     "taxa_mes": 20.08,
+     "taxa_ano": 798.37
+    },
+    {
+     "nome": "GOLCRED S/A - CFI",
+     "cnpj8": "07631026",
+     "posicao": 55,
+     "taxa_mes": 20.09,
+     "taxa_ano": 799.39
+    },
+    {
+     "nome": "REALIZE SCFI S.A.",
+     "cnpj8": "27351731",
+     "posicao": 56,
+     "taxa_mes": 21.0,
+     "taxa_ano": 885.28
+    },
+    {
+     "nome": "NEON FINANCEIRA - SCFI S.A.",
+     "cnpj8": "11285104",
+     "posicao": 57,
+     "taxa_mes": 21.04,
+     "taxa_ano": 888.91
+    },
+    {
+     "nome": "BCO CREFISA S.A.",
+     "cnpj8": "61033106",
+     "posicao": 58,
+     "taxa_mes": 21.28,
+     "taxa_ano": 912.92
+    },
+    {
+     "nome": "CALCRED S.A.",
+     "cnpj8": "37122487",
+     "posicao": 59,
+     "taxa_mes": 21.34,
+     "taxa_ano": 918.22
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 60,
+     "taxa_mes": 21.57,
+     "taxa_ano": 942.48
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 61,
+     "taxa_mes": 21.62,
+     "taxa_ano": 946.85
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 62,
+     "taxa_mes": 22.03,
+     "taxa_ano": 990.91
+    },
+    {
+     "nome": "PEFISA S.A. - C.F.I.",
+     "cnpj8": "43180355",
+     "posicao": 63,
+     "taxa_mes": 24.99,
+     "taxa_ano": 1353.65
+    }
+   ]
+  },
+  {
+   "slug": "cartao-de-credito-parcelado-pessoa-fisica",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "215101",
+   "modalidade": "Cartão de crédito - parcelado - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "NOVO BCO CONTINENTAL S.A. - BM",
+     "cnpj8": "74828799",
+     "posicao": 1,
+     "taxa_mes": 0.12,
+     "taxa_ano": 1.42
+    },
+    {
+     "nome": "ZEMA CFI S/A",
+     "cnpj8": "05351887",
+     "posicao": 2,
+     "taxa_mes": 1.13,
+     "taxa_ano": 14.38
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 3,
+     "taxa_mes": 2.81,
+     "taxa_ano": 39.51
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 4,
+     "taxa_mes": 3.8,
+     "taxa_ano": 56.37
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 5,
+     "taxa_mes": 3.81,
+     "taxa_ano": 56.58
+    },
+    {
+     "nome": "BANCO GENIAL",
+     "cnpj8": "45246410",
+     "posicao": 6,
+     "taxa_mes": 4.13,
+     "taxa_ano": 62.59
+    },
+    {
+     "nome": "BCO ARBI S.A.",
+     "cnpj8": "54403563",
+     "posicao": 7,
+     "taxa_mes": 4.29,
+     "taxa_ano": 65.48
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 8,
+     "taxa_mes": 5.22,
+     "taxa_ano": 84.16
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 9,
+     "taxa_mes": 5.54,
+     "taxa_ano": 90.99
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 10,
+     "taxa_mes": 5.61,
+     "taxa_ano": 92.51
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 11,
+     "taxa_mes": 5.63,
+     "taxa_ano": 92.92
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 12,
+     "taxa_mes": 5.72,
+     "taxa_ano": 94.96
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 13,
+     "taxa_mes": 5.73,
+     "taxa_ano": 95.14
+    },
+    {
+     "nome": "KREDILIG S.A. - CFI",
+     "cnpj8": "06040559",
+     "posicao": 14,
+     "taxa_mes": 5.9,
+     "taxa_ano": 98.98
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 15,
+     "taxa_mes": 5.95,
+     "taxa_ano": 100.0
+    },
+    {
+     "nome": "DM SCFI",
+     "cnpj8": "91669747",
+     "posicao": 16,
+     "taxa_mes": 6.16,
+     "taxa_ano": 104.99
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 17,
+     "taxa_mes": 6.3,
+     "taxa_ano": 108.04
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 18,
+     "taxa_mes": 6.52,
+     "taxa_ano": 113.39
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 19,
+     "taxa_mes": 6.58,
+     "taxa_ano": 114.77
+    },
+    {
+     "nome": "SCFI EFÍ S.A.",
+     "cnpj8": "37229413",
+     "posicao": 20,
+     "taxa_mes": 6.79,
+     "taxa_ano": 119.89
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 21,
+     "taxa_mes": 7.14,
+     "taxa_ano": 128.8
+    },
+    {
+     "nome": "GOLCRED S/A - CFI",
+     "cnpj8": "07631026",
+     "posicao": 22,
+     "taxa_mes": 7.27,
+     "taxa_ano": 132.21
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 23,
+     "taxa_mes": 7.28,
+     "taxa_ano": 132.29
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 24,
+     "taxa_mes": 7.33,
+     "taxa_ano": 133.58
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 25,
+     "taxa_mes": 7.42,
+     "taxa_ano": 136.13
+    },
+    {
+     "nome": "RP FINANCEIRA",
+     "cnpj8": "44431743",
+     "posicao": 26,
+     "taxa_mes": 7.44,
+     "taxa_ano": 136.63
+    },
+    {
+     "nome": "ASA SCFI S.A.",
+     "cnpj8": "48703388",
+     "posicao": 27,
+     "taxa_mes": 7.53,
+     "taxa_ano": 138.88
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 28,
+     "taxa_mes": 7.54,
+     "taxa_ano": 139.21
+    },
+    {
+     "nome": "CARUANA SCFI",
+     "cnpj8": "09313766",
+     "posicao": 29,
+     "taxa_mes": 8.01,
+     "taxa_ano": 152.03
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 30,
+     "taxa_mes": 8.01,
+     "taxa_ano": 152.1
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 31,
+     "taxa_mes": 8.2,
+     "taxa_ano": 157.41
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 32,
+     "taxa_mes": 8.65,
+     "taxa_ano": 170.63
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 33,
+     "taxa_mes": 8.66,
+     "taxa_ano": 171.01
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 34,
+     "taxa_mes": 8.9,
+     "taxa_ano": 178.2
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 35,
+     "taxa_mes": 8.92,
+     "taxa_ano": 178.82
+    },
+    {
+     "nome": "BCO BV S.A.",
+     "cnpj8": "01858774",
+     "posicao": 36,
+     "taxa_mes": 9.11,
+     "taxa_ano": 184.58
+    },
+    {
+     "nome": "ITAÚ UNIBANCO HOLDING S.A.",
+     "cnpj8": "60872504",
+     "posicao": 37,
+     "taxa_mes": 9.51,
+     "taxa_ano": 197.44
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 38,
+     "taxa_mes": 9.55,
+     "taxa_ano": 198.93
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 39,
+     "taxa_mes": 9.62,
+     "taxa_ano": 201.0
+    },
+    {
+     "nome": "NEON FINANCEIRA - SCFI S.A.",
+     "cnpj8": "11285104",
+     "posicao": 40,
+     "taxa_mes": 9.74,
+     "taxa_ano": 205.22
+    },
+    {
+     "nome": "BCO AFINZ S.A. - BM",
+     "cnpj8": "04814563",
+     "posicao": 41,
+     "taxa_mes": 9.91,
+     "taxa_ano": 210.69
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 42,
+     "taxa_mes": 9.91,
+     "taxa_ano": 210.71
+    },
+    {
+     "nome": "CLOUDWALK FINANCEIRA S.A. CFI",
+     "cnpj8": "05503849",
+     "posicao": 43,
+     "taxa_mes": 10.1,
+     "taxa_ano": 217.14
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 44,
+     "taxa_mes": 10.2,
+     "taxa_ano": 220.77
+    },
+    {
+     "nome": "BCO CSF S.A.",
+     "cnpj8": "08357240",
+     "posicao": 45,
+     "taxa_mes": 10.26,
+     "taxa_ano": 222.83
+    },
+    {
+     "nome": "BCO CREFISA S.A.",
+     "cnpj8": "61033106",
+     "posicao": 46,
+     "taxa_mes": 10.9,
+     "taxa_ano": 245.98
+    },
+    {
+     "nome": "FIN. ITAU CBD CFI",
+     "cnpj8": "06881898",
+     "posicao": 47,
+     "taxa_mes": 11.31,
+     "taxa_ano": 261.9
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 48,
+     "taxa_mes": 11.36,
+     "taxa_ano": 263.56
+    },
+    {
+     "nome": "LUIZACRED S.A. SCFI",
+     "cnpj8": "02206577",
+     "posicao": 49,
+     "taxa_mes": 11.5,
+     "taxa_ano": 269.28
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 50,
+     "taxa_mes": 11.63,
+     "taxa_ano": 274.53
+    },
+    {
+     "nome": "BANCO INVESTCRED UNIBANCO S.A.",
+     "cnpj8": "61182408",
+     "posicao": 51,
+     "taxa_mes": 11.95,
+     "taxa_ano": 287.41
+    },
+    {
+     "nome": "BANCO BRADESCARD",
+     "cnpj8": "04184779",
+     "posicao": 52,
+     "taxa_mes": 12.53,
+     "taxa_ano": 312.49
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 53,
+     "taxa_mes": 12.84,
+     "taxa_ano": 326.14
+    },
+    {
+     "nome": "PEFISA S.A. - C.F.I.",
+     "cnpj8": "43180355",
+     "posicao": 54,
+     "taxa_mes": 13.07,
+     "taxa_ano": 336.64
+    },
+    {
+     "nome": "CALCRED S.A.",
+     "cnpj8": "37122487",
+     "posicao": 55,
+     "taxa_mes": 13.2,
+     "taxa_ano": 342.81
+    },
+    {
+     "nome": "REALIZE SCFI S.A.",
+     "cnpj8": "27351731",
+     "posicao": 56,
+     "taxa_mes": 14.53,
+     "taxa_ano": 409.47
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 57,
+     "taxa_mes": 14.93,
+     "taxa_ano": 431.07
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 58,
+     "taxa_mes": 15.33,
+     "taxa_ano": 453.68
+    },
+    {
+     "nome": "BCO SENFF S.A.",
+     "cnpj8": "11970623",
+     "posicao": 59,
+     "taxa_mes": 15.87,
+     "taxa_ano": 485.77
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 60,
+     "taxa_mes": 19.49,
+     "taxa_ano": 747.34
+    }
+   ]
+  },
+  {
+   "slug": "cheque-especial-pessoa-fisica",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "216101",
+   "modalidade": "Cheque especial - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 1,
+     "taxa_mes": 2.18,
+     "taxa_ano": 29.48
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 2,
+     "taxa_mes": 2.51,
+     "taxa_ano": 34.6
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 3,
+     "taxa_mes": 3.3,
+     "taxa_ano": 47.68
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 4,
+     "taxa_mes": 4.48,
+     "taxa_ano": 69.11
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 5,
+     "taxa_mes": 4.9,
+     "taxa_ano": 77.47
+    },
+    {
+     "nome": "BCO BV S.A.",
+     "cnpj8": "01858774",
+     "posicao": 6,
+     "taxa_mes": 5.0,
+     "taxa_ano": 79.5
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 7,
+     "taxa_mes": 5.65,
+     "taxa_ano": 93.44
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 8,
+     "taxa_mes": 6.05,
+     "taxa_ano": 102.33
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 9,
+     "taxa_mes": 7.28,
+     "taxa_ano": 132.49
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 10,
+     "taxa_mes": 7.33,
+     "taxa_ano": 133.63
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 11,
+     "taxa_mes": 7.58,
+     "taxa_ano": 140.4
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 12,
+     "taxa_mes": 7.76,
+     "taxa_ano": 145.18
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 13,
+     "taxa_mes": 7.84,
+     "taxa_ano": 147.5
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 14,
+     "taxa_mes": 8.12,
+     "taxa_ano": 155.23
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 15,
+     "taxa_mes": 8.14,
+     "taxa_ano": 155.7
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 16,
+     "taxa_mes": 8.16,
+     "taxa_ano": 156.44
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 17,
+     "taxa_mes": 8.19,
+     "taxa_ano": 157.3
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 18,
+     "taxa_mes": 8.2,
+     "taxa_ano": 157.38
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 19,
+     "taxa_mes": 8.21,
+     "taxa_ano": 157.8
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 20,
+     "taxa_mes": 8.23,
+     "taxa_ano": 158.28
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 21,
+     "taxa_mes": 8.26,
+     "taxa_ano": 159.07
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 22,
+     "taxa_mes": 8.26,
+     "taxa_ano": 159.23
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 23,
+     "taxa_mes": 8.26,
+     "taxa_ano": 159.31
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 24,
+     "taxa_mes": 8.27,
+     "taxa_ano": 159.53
+    },
+    {
+     "nome": "BCO CREFISA S.A.",
+     "cnpj8": "61033106",
+     "posicao": 25,
+     "taxa_mes": 8.27,
+     "taxa_ano": 159.59
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 26,
+     "taxa_mes": 8.27,
+     "taxa_ano": 159.6
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 27,
+     "taxa_mes": 10.27,
+     "taxa_ano": 223.04
+    }
+   ]
+  },
+  {
+   "slug": "credito-consignado-inss",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "218101",
+   "modalidade": "Crédito pessoal consignado INSS - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO PAULISTA S.A.",
+     "cnpj8": "61820817",
+     "posicao": 1,
+     "taxa_mes": 1.51,
+     "taxa_ano": 19.72
+    },
+    {
+     "nome": "BANCOSEGURO S.A.",
+     "cnpj8": "10264663",
+     "posicao": 2,
+     "taxa_mes": 1.52,
+     "taxa_ano": 19.85
+    },
+    {
+     "nome": "BCO PINE S.A.",
+     "cnpj8": "62144175",
+     "posicao": 3,
+     "taxa_mes": 1.56,
+     "taxa_ano": 20.36
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 4,
+     "taxa_mes": 1.58,
+     "taxa_ano": 20.63
+    },
+    {
+     "nome": "BANCO INBURSA",
+     "cnpj8": "04866275",
+     "posicao": 5,
+     "taxa_mes": 1.61,
+     "taxa_ano": 21.15
+    },
+    {
+     "nome": "MEUTUDO SCFI",
+     "cnpj8": "03311443",
+     "posicao": 6,
+     "taxa_mes": 1.62,
+     "taxa_ano": 21.29
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 7,
+     "taxa_mes": 1.68,
+     "taxa_ano": 22.09
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 8,
+     "taxa_mes": 1.71,
+     "taxa_ano": 22.54
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 9,
+     "taxa_mes": 1.72,
+     "taxa_ano": 22.71
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 10,
+     "taxa_mes": 1.75,
+     "taxa_ano": 23.1
+    },
+    {
+     "nome": "BANCO COOPERATIVO SICREDI",
+     "cnpj8": "01181521",
+     "posicao": 11,
+     "taxa_mes": 1.76,
+     "taxa_ano": 23.28
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 12,
+     "taxa_mes": 1.76,
+     "taxa_ano": 23.3
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 13,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.51
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 14,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.54
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 15,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.69
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 16,
+     "taxa_mes": 1.81,
+     "taxa_ano": 23.98
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 17,
+     "taxa_mes": 1.82,
+     "taxa_ano": 24.13
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 18,
+     "taxa_mes": 1.82,
+     "taxa_ano": 24.15
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 19,
+     "taxa_mes": 1.82,
+     "taxa_ano": 24.22
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 20,
+     "taxa_mes": 1.83,
+     "taxa_ano": 24.28
+    },
+    {
+     "nome": "FACTA S.A. CFI",
+     "cnpj8": "15581638",
+     "posicao": 21,
+     "taxa_mes": 1.83,
+     "taxa_ano": 24.36
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 22,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.38
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 23,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.39
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 24,
+     "taxa_mes": 1.85,
+     "taxa_ano": 24.53
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 25,
+     "taxa_mes": 1.85,
+     "taxa_ano": 24.61
+    },
+    {
+     "nome": "BECKER FINANCEIRA SA - CFI",
+     "cnpj8": "20443996",
+     "posicao": 26,
+     "taxa_mes": 1.85,
+     "taxa_ano": 24.65
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 27,
+     "taxa_mes": 1.86,
+     "taxa_ano": 24.69
+    },
+    {
+     "nome": "BCO C6 CONSIG",
+     "cnpj8": "61348538",
+     "posicao": 28,
+     "taxa_mes": 1.87,
+     "taxa_ano": 24.91
+    },
+    {
+     "nome": "NOVO BCO CONTINENTAL S.A. - BM",
+     "cnpj8": "74828799",
+     "posicao": 29,
+     "taxa_mes": 1.87,
+     "taxa_ano": 24.93
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 30,
+     "taxa_mes": 1.87,
+     "taxa_ano": 24.95
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 31,
+     "taxa_mes": 1.88,
+     "taxa_ano": 24.99
+    },
+    {
+     "nome": "BCO CSF S.A.",
+     "cnpj8": "08357240",
+     "posicao": 32,
+     "taxa_mes": 1.88,
+     "taxa_ano": 25.01
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 33,
+     "taxa_mes": 1.89,
+     "taxa_ano": 25.13
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 34,
+     "taxa_mes": 1.89,
+     "taxa_ano": 25.13
+    },
+    {
+     "nome": "BRB - CFI S/A",
+     "cnpj8": "33136888",
+     "posicao": 35,
+     "taxa_mes": 1.89,
+     "taxa_ano": 25.15
+    },
+    {
+     "nome": "PARANA BCO S.A.",
+     "cnpj8": "14388334",
+     "posicao": 36,
+     "taxa_mes": 1.9,
+     "taxa_ano": 25.27
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 37,
+     "taxa_mes": 2.35,
+     "taxa_ano": 32.11
+    }
+   ]
+  },
+  {
+   "slug": "credito-consignado-privado",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "219101",
+   "modalidade": "Crédito pessoal consignado privado - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 1,
+     "taxa_mes": 1.89,
+     "taxa_ano": 25.19
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 2,
+     "taxa_mes": 1.91,
+     "taxa_ano": 25.42
+    },
+    {
+     "nome": "BCO VOLKSWAGEN S.A",
+     "cnpj8": "59109165",
+     "posicao": 3,
+     "taxa_mes": 2.07,
+     "taxa_ano": 27.81
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 4,
+     "taxa_mes": 2.25,
+     "taxa_ano": 30.63
+    },
+    {
+     "nome": "SANTINVEST S.A. - CFI",
+     "cnpj8": "00122327",
+     "posicao": 5,
+     "taxa_mes": 2.27,
+     "taxa_ano": 30.93
+    },
+    {
+     "nome": "BCO SENFF S.A.",
+     "cnpj8": "11970623",
+     "posicao": 6,
+     "taxa_mes": 2.28,
+     "taxa_ano": 31.04
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 7,
+     "taxa_mes": 2.33,
+     "taxa_ano": 31.76
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 8,
+     "taxa_mes": 2.35,
+     "taxa_ano": 32.19
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 9,
+     "taxa_mes": 2.65,
+     "taxa_ano": 36.89
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 10,
+     "taxa_mes": 2.66,
+     "taxa_ano": 37.1
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 11,
+     "taxa_mes": 2.77,
+     "taxa_ano": 38.85
+    },
+    {
+     "nome": "BANCO INBURSA",
+     "cnpj8": "04866275",
+     "posicao": 12,
+     "taxa_mes": 2.79,
+     "taxa_ano": 39.08
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 13,
+     "taxa_mes": 2.84,
+     "taxa_ano": 39.95
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 14,
+     "taxa_mes": 2.86,
+     "taxa_ano": 40.32
+    },
+    {
+     "nome": "BECKER FINANCEIRA SA - CFI",
+     "cnpj8": "20443996",
+     "posicao": 15,
+     "taxa_mes": 2.9,
+     "taxa_ano": 40.92
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 16,
+     "taxa_mes": 3.1,
+     "taxa_ano": 44.2
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 17,
+     "taxa_mes": 3.13,
+     "taxa_ano": 44.73
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 18,
+     "taxa_mes": 3.13,
+     "taxa_ano": 44.76
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 19,
+     "taxa_mes": 3.16,
+     "taxa_ano": 45.27
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 20,
+     "taxa_mes": 3.21,
+     "taxa_ano": 46.11
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 21,
+     "taxa_mes": 3.36,
+     "taxa_ano": 48.59
+    },
+    {
+     "nome": "AL5 S.A. SCFI",
+     "cnpj8": "27214112",
+     "posicao": 22,
+     "taxa_mes": 3.36,
+     "taxa_ano": 48.64
+    },
+    {
+     "nome": "MEUTUDO SCFI",
+     "cnpj8": "03311443",
+     "posicao": 23,
+     "taxa_mes": 3.41,
+     "taxa_ano": 49.59
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 24,
+     "taxa_mes": 3.43,
+     "taxa_ano": 49.83
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 25,
+     "taxa_mes": 3.44,
+     "taxa_ano": 49.98
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 26,
+     "taxa_mes": 3.56,
+     "taxa_ano": 52.13
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 27,
+     "taxa_mes": 3.64,
+     "taxa_ano": 53.5
+    },
+    {
+     "nome": "BANCOSEGURO S.A.",
+     "cnpj8": "10264663",
+     "posicao": 28,
+     "taxa_mes": 3.69,
+     "taxa_ano": 54.5
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 29,
+     "taxa_mes": 3.77,
+     "taxa_ano": 55.87
+    },
+    {
+     "nome": "ZEMA CFI S/A",
+     "cnpj8": "05351887",
+     "posicao": 30,
+     "taxa_mes": 3.78,
+     "taxa_ano": 56.0
+    },
+    {
+     "nome": "BCO BV S.A.",
+     "cnpj8": "01858774",
+     "posicao": 31,
+     "taxa_mes": 3.81,
+     "taxa_ano": 56.55
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 32,
+     "taxa_mes": 3.81,
+     "taxa_ano": 56.67
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 33,
+     "taxa_mes": 3.95,
+     "taxa_ano": 59.19
+    },
+    {
+     "nome": "PAN FINAN",
+     "cnpj8": "02682287",
+     "posicao": 34,
+     "taxa_mes": 3.95,
+     "taxa_ano": 59.27
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 35,
+     "taxa_mes": 3.97,
+     "taxa_ano": 59.63
+    },
+    {
+     "nome": "BCO PAULISTA S.A.",
+     "cnpj8": "61820817",
+     "posicao": 36,
+     "taxa_mes": 4.01,
+     "taxa_ano": 60.3
+    },
+    {
+     "nome": "SOCINAL S.A. CFI",
+     "cnpj8": "03881423",
+     "posicao": 37,
+     "taxa_mes": 4.01,
+     "taxa_ano": 60.35
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 38,
+     "taxa_mes": 4.13,
+     "taxa_ano": 62.58
+    },
+    {
+     "nome": "BCO C6 CONSIG",
+     "cnpj8": "61348538",
+     "posicao": 39,
+     "taxa_mes": 4.2,
+     "taxa_ano": 63.75
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 40,
+     "taxa_mes": 4.25,
+     "taxa_ano": 64.77
+    },
+    {
+     "nome": "NEON FINANCEIRA - SCFI S.A.",
+     "cnpj8": "11285104",
+     "posicao": 41,
+     "taxa_mes": 4.26,
+     "taxa_ano": 64.97
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 42,
+     "taxa_mes": 4.43,
+     "taxa_ano": 68.27
+    },
+    {
+     "nome": "BCO ARBI S.A.",
+     "cnpj8": "54403563",
+     "posicao": 43,
+     "taxa_mes": 4.54,
+     "taxa_ano": 70.41
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 44,
+     "taxa_mes": 4.57,
+     "taxa_ano": 71.03
+    },
+    {
+     "nome": "LECCA CFI S.A.",
+     "cnpj8": "07652226",
+     "posicao": 45,
+     "taxa_mes": 4.63,
+     "taxa_ano": 72.13
+    },
+    {
+     "nome": "FACTA S.A. CFI",
+     "cnpj8": "15581638",
+     "posicao": 46,
+     "taxa_mes": 4.64,
+     "taxa_ano": 72.35
+    },
+    {
+     "nome": "VALOR S/A SCFI",
+     "cnpj8": "07799277",
+     "posicao": 47,
+     "taxa_mes": 4.98,
+     "taxa_ano": 79.1
+    },
+    {
+     "nome": "RPW S.A. SCFI",
+     "cnpj8": "06249129",
+     "posicao": 48,
+     "taxa_mes": 5.0,
+     "taxa_ano": 79.6
+    },
+    {
+     "nome": "PARANA BCO S.A.",
+     "cnpj8": "14388334",
+     "posicao": 49,
+     "taxa_mes": 5.05,
+     "taxa_ano": 80.68
+    },
+    {
+     "nome": "NEGRESCO S.A. - CFI",
+     "cnpj8": "04379829",
+     "posicao": 50,
+     "taxa_mes": 5.62,
+     "taxa_ano": 92.63
+    }
+   ]
+  },
+  {
+   "slug": "credito-consignado-publico",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "220101",
+   "modalidade": "Crédito pessoal consignado público - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO SENFF S.A.",
+     "cnpj8": "11970623",
+     "posicao": 1,
+     "taxa_mes": 0.8,
+     "taxa_ano": 10.01
+    },
+    {
+     "nome": "BANCO COOPERATIVO SICREDI",
+     "cnpj8": "01181521",
+     "posicao": 2,
+     "taxa_mes": 1.42,
+     "taxa_ano": 18.38
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 3,
+     "taxa_mes": 1.55,
+     "taxa_ano": 20.27
+    },
+    {
+     "nome": "BCO ARBI S.A.",
+     "cnpj8": "54403563",
+     "posicao": 4,
+     "taxa_mes": 1.62,
+     "taxa_ano": 21.21
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 5,
+     "taxa_mes": 1.68,
+     "taxa_ano": 22.11
+    },
+    {
+     "nome": "FINANCEIRA ALFA S.A. - SCFI",
+     "cnpj8": "17167412",
+     "posicao": 6,
+     "taxa_mes": 1.68,
+     "taxa_ano": 22.18
+    },
+    {
+     "nome": "BANCO INBURSA",
+     "cnpj8": "04866275",
+     "posicao": 7,
+     "taxa_mes": 1.69,
+     "taxa_ano": 22.24
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 8,
+     "taxa_mes": 1.7,
+     "taxa_ano": 22.44
+    },
+    {
+     "nome": "BCO ALFA S.A.",
+     "cnpj8": "03323840",
+     "posicao": 9,
+     "taxa_mes": 1.7,
+     "taxa_ano": 22.45
+    },
+    {
+     "nome": "BRB - CFI S/A",
+     "cnpj8": "33136888",
+     "posicao": 10,
+     "taxa_mes": 1.71,
+     "taxa_ano": 22.62
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 11,
+     "taxa_mes": 1.75,
+     "taxa_ano": 23.08
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 12,
+     "taxa_mes": 1.77,
+     "taxa_ano": 23.43
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 13,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.55
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 14,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.55
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 15,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.64
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 16,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.71
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 17,
+     "taxa_mes": 1.8,
+     "taxa_ano": 23.82
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 18,
+     "taxa_mes": 1.8,
+     "taxa_ano": 23.89
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 19,
+     "taxa_mes": 1.8,
+     "taxa_ano": 23.93
+    },
+    {
+     "nome": "BCO C6 CONSIG",
+     "cnpj8": "61348538",
+     "posicao": 20,
+     "taxa_mes": 1.83,
+     "taxa_ano": 24.29
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 21,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.48
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 22,
+     "taxa_mes": 1.85,
+     "taxa_ano": 24.65
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 23,
+     "taxa_mes": 1.87,
+     "taxa_ano": 24.9
+    },
+    {
+     "nome": "FACTA S.A. CFI",
+     "cnpj8": "15581638",
+     "posicao": 24,
+     "taxa_mes": 1.9,
+     "taxa_ano": 25.27
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 25,
+     "taxa_mes": 1.91,
+     "taxa_ano": 25.44
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 26,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.57
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 27,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.61
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 28,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.65
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 29,
+     "taxa_mes": 1.93,
+     "taxa_ano": 25.83
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 30,
+     "taxa_mes": 1.99,
+     "taxa_ano": 26.64
+    },
+    {
+     "nome": "SANTINVEST S.A. - CFI",
+     "cnpj8": "00122327",
+     "posicao": 31,
+     "taxa_mes": 2.05,
+     "taxa_ano": 27.5
+    },
+    {
+     "nome": "PARANA BCO S.A.",
+     "cnpj8": "14388334",
+     "posicao": 32,
+     "taxa_mes": 2.05,
+     "taxa_ano": 27.54
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 33,
+     "taxa_mes": 2.13,
+     "taxa_ano": 28.78
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 34,
+     "taxa_mes": 2.19,
+     "taxa_ano": 29.75
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 35,
+     "taxa_mes": 2.24,
+     "taxa_ano": 30.38
+    },
+    {
+     "nome": "LECCA CFI S.A.",
+     "cnpj8": "07652226",
+     "posicao": 36,
+     "taxa_mes": 2.28,
+     "taxa_ano": 31.12
+    },
+    {
+     "nome": "COMPREV CFI S.A.",
+     "cnpj8": "46241852",
+     "posicao": 37,
+     "taxa_mes": 2.35,
+     "taxa_ano": 32.18
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 38,
+     "taxa_mes": 2.42,
+     "taxa_ano": 33.23
+    },
+    {
+     "nome": "BCO PINE S.A.",
+     "cnpj8": "62144175",
+     "posicao": 39,
+     "taxa_mes": 2.66,
+     "taxa_ano": 36.95
+    },
+    {
+     "nome": "BARU SCFI S/A",
+     "cnpj8": "42723848",
+     "posicao": 40,
+     "taxa_mes": 3.71,
+     "taxa_ano": 54.88
+    },
+    {
+     "nome": "BCO PAULISTA S.A.",
+     "cnpj8": "61820817",
+     "posicao": 41,
+     "taxa_mes": 3.93,
+     "taxa_ano": 58.74
+    },
+    {
+     "nome": "PLACARPAY S.A - SCFI",
+     "cnpj8": "36583700",
+     "posicao": 42,
+     "taxa_mes": 4.53,
+     "taxa_ano": 70.12
+    },
+    {
+     "nome": "VALOR S/A SCFI",
+     "cnpj8": "07799277",
+     "posicao": 43,
+     "taxa_mes": 7.63,
+     "taxa_ano": 141.76
+    }
+   ]
+  },
+  {
+   "slug": "credito-pessoal-nao-consignado",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "221101",
+   "modalidade": "Crédito pessoal não consignado - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "RNX S/A SCFI",
+     "cnpj8": "80271455",
+     "posicao": 1,
+     "taxa_mes": 0.0,
+     "taxa_ano": 0.0
+    },
+    {
+     "nome": "ASA SCFI S.A.",
+     "cnpj8": "48703388",
+     "posicao": 2,
+     "taxa_mes": 0.38,
+     "taxa_ano": 4.67
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 3,
+     "taxa_mes": 1.62,
+     "taxa_ano": 21.32
+    },
+    {
+     "nome": "BCO. J.SAFRA S.A.",
+     "cnpj8": "03017677",
+     "posicao": 4,
+     "taxa_mes": 1.7,
+     "taxa_ano": 22.44
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 5,
+     "taxa_mes": 1.74,
+     "taxa_ano": 22.93
+    },
+    {
+     "nome": "BCO C6 CONSIG",
+     "cnpj8": "61348538",
+     "posicao": 6,
+     "taxa_mes": 1.81,
+     "taxa_ano": 23.97
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 7,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.46
+    },
+    {
+     "nome": "PLANTAE CFI",
+     "cnpj8": "35551187",
+     "posicao": 8,
+     "taxa_mes": 1.96,
+     "taxa_ano": 26.27
+    },
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 9,
+     "taxa_mes": 1.96,
+     "taxa_ano": 26.29
+    },
+    {
+     "nome": "PARANA BCO S.A.",
+     "cnpj8": "14388334",
+     "posicao": 10,
+     "taxa_mes": 1.99,
+     "taxa_ano": 26.71
+    },
+    {
+     "nome": "TENTOS S.A. CFI",
+     "cnpj8": "41498340",
+     "posicao": 11,
+     "taxa_mes": 2.0,
+     "taxa_ano": 26.79
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 12,
+     "taxa_mes": 2.3,
+     "taxa_ano": 31.42
+    },
+    {
+     "nome": "BCO TOYOTA DO BRASIL S.A.",
+     "cnpj8": "03215790",
+     "posicao": 13,
+     "taxa_mes": 2.37,
+     "taxa_ano": 32.41
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 14,
+     "taxa_mes": 2.53,
+     "taxa_ano": 34.89
+    },
+    {
+     "nome": "BCO BRADESCO FINANC. S.A.",
+     "cnpj8": "07207996",
+     "posicao": 15,
+     "taxa_mes": 2.61,
+     "taxa_ano": 36.23
+    },
+    {
+     "nome": "BARU SCFI S/A",
+     "cnpj8": "42723848",
+     "posicao": 16,
+     "taxa_mes": 2.64,
+     "taxa_ano": 36.75
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 17,
+     "taxa_mes": 2.66,
+     "taxa_ano": 37.03
+    },
+    {
+     "nome": "SANTANDER SCFI S.A.",
+     "cnpj8": "07707650",
+     "posicao": 18,
+     "taxa_mes": 2.73,
+     "taxa_ano": 38.11
+    },
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 19,
+     "taxa_mes": 2.8,
+     "taxa_ano": 39.25
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 20,
+     "taxa_mes": 2.81,
+     "taxa_ano": 39.51
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 21,
+     "taxa_mes": 3.29,
+     "taxa_ano": 47.45
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 22,
+     "taxa_mes": 3.53,
+     "taxa_ano": 51.65
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 23,
+     "taxa_mes": 3.59,
+     "taxa_ano": 52.74
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 24,
+     "taxa_mes": 3.66,
+     "taxa_ano": 54.01
+    },
+    {
+     "nome": "OMNI SA CFI",
+     "cnpj8": "92228410",
+     "posicao": 25,
+     "taxa_mes": 3.83,
+     "taxa_ano": 57.0
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 26,
+     "taxa_mes": 3.95,
+     "taxa_ano": 59.25
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 27,
+     "taxa_mes": 4.03,
+     "taxa_ano": 60.74
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 28,
+     "taxa_mes": 4.18,
+     "taxa_ano": 63.49
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 29,
+     "taxa_mes": 4.25,
+     "taxa_ano": 64.75
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 30,
+     "taxa_mes": 4.28,
+     "taxa_ano": 65.33
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 31,
+     "taxa_mes": 4.72,
+     "taxa_ano": 73.83
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 32,
+     "taxa_mes": 5.25,
+     "taxa_ano": 84.81
+    },
+    {
+     "nome": "RPW S.A. SCFI",
+     "cnpj8": "06249129",
+     "posicao": 33,
+     "taxa_mes": 5.26,
+     "taxa_ano": 84.89
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 34,
+     "taxa_mes": 5.3,
+     "taxa_ano": 85.74
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 35,
+     "taxa_mes": 5.32,
+     "taxa_ano": 86.27
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 36,
+     "taxa_mes": 5.45,
+     "taxa_ano": 88.94
+    },
+    {
+     "nome": "FINAMAX S.A. CFI",
+     "cnpj8": "00411939",
+     "posicao": 37,
+     "taxa_mes": 5.61,
+     "taxa_ano": 92.52
+    },
+    {
+     "nome": "BANCOSEGURO S.A.",
+     "cnpj8": "10264663",
+     "posicao": 38,
+     "taxa_mes": 5.68,
+     "taxa_ano": 94.02
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 39,
+     "taxa_mes": 6.57,
+     "taxa_ano": 114.67
+    },
+    {
+     "nome": "PAN FINAN",
+     "cnpj8": "02682287",
+     "posicao": 40,
+     "taxa_mes": 6.69,
+     "taxa_ano": 117.57
+    },
+    {
+     "nome": "BCO AFINZ S.A. - BM",
+     "cnpj8": "04814563",
+     "posicao": 41,
+     "taxa_mes": 6.92,
+     "taxa_ano": 123.31
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 42,
+     "taxa_mes": 6.97,
+     "taxa_ano": 124.42
+    },
+    {
+     "nome": "MIDWAY S.A. - SCFI",
+     "cnpj8": "09464032",
+     "posicao": 43,
+     "taxa_mes": 7.0,
+     "taxa_ano": 125.28
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 44,
+     "taxa_mes": 7.29,
+     "taxa_ano": 132.75
+    },
+    {
+     "nome": "KREDILIG S.A. - CFI",
+     "cnpj8": "06040559",
+     "posicao": 45,
+     "taxa_mes": 7.56,
+     "taxa_ano": 139.67
+    },
+    {
+     "nome": "NEON FINANCEIRA - SCFI S.A.",
+     "cnpj8": "11285104",
+     "posicao": 46,
+     "taxa_mes": 7.68,
+     "taxa_ano": 142.87
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 47,
+     "taxa_mes": 8.33,
+     "taxa_ano": 161.27
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 48,
+     "taxa_mes": 8.36,
+     "taxa_ano": 162.15
+    },
+    {
+     "nome": "BCO AGIBANK S.A.",
+     "cnpj8": "10664513",
+     "posicao": 49,
+     "taxa_mes": 8.63,
+     "taxa_ano": 170.12
+    },
+    {
+     "nome": "BCO ARBI S.A.",
+     "cnpj8": "54403563",
+     "posicao": 50,
+     "taxa_mes": 8.74,
+     "taxa_ano": 173.23
+    },
+    {
+     "nome": "BECKER FINANCEIRA SA - CFI",
+     "cnpj8": "20443996",
+     "posicao": 51,
+     "taxa_mes": 8.82,
+     "taxa_ano": 175.74
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 52,
+     "taxa_mes": 8.99,
+     "taxa_ano": 180.95
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 53,
+     "taxa_mes": 9.62,
+     "taxa_ano": 201.06
+    },
+    {
+     "nome": "99PAY SCFI",
+     "cnpj8": "59379565",
+     "posicao": 54,
+     "taxa_mes": 9.66,
+     "taxa_ano": 202.36
+    },
+    {
+     "nome": "GRAZZIOTIN FINANCEIRA S/A",
+     "cnpj8": "06339468",
+     "posicao": 55,
+     "taxa_mes": 10.24,
+     "taxa_ano": 221.99
+    },
+    {
+     "nome": "AGORACRED S/A SCFI",
+     "cnpj8": "36321990",
+     "posicao": 56,
+     "taxa_mes": 10.28,
+     "taxa_ano": 223.58
+    },
+    {
+     "nome": "CENTROCRED S.A. CFI",
+     "cnpj8": "26225776",
+     "posicao": 57,
+     "taxa_mes": 10.38,
+     "taxa_ano": 226.94
+    },
+    {
+     "nome": "PEFISA S.A. - C.F.I.",
+     "cnpj8": "43180355",
+     "posicao": 58,
+     "taxa_mes": 10.77,
+     "taxa_ano": 241.2
+    },
+    {
+     "nome": "CALCRED S.A.",
+     "cnpj8": "37122487",
+     "posicao": 59,
+     "taxa_mes": 11.07,
+     "taxa_ano": 252.49
+    },
+    {
+     "nome": "CREDIARE CFI S.A.",
+     "cnpj8": "05676026",
+     "posicao": 60,
+     "taxa_mes": 11.18,
+     "taxa_ano": 256.86
+    },
+    {
+     "nome": "ZEMA CFI S/A",
+     "cnpj8": "05351887",
+     "posicao": 61,
+     "taxa_mes": 11.62,
+     "taxa_ano": 273.98
+    },
+    {
+     "nome": "MONEE CFI S.A.",
+     "cnpj8": "63055668",
+     "posicao": 62,
+     "taxa_mes": 11.79,
+     "taxa_ano": 280.95
+    },
+    {
+     "nome": "LEBES FINANCEIRA S.A. - CFI",
+     "cnpj8": "11271860",
+     "posicao": 63,
+     "taxa_mes": 12.09,
+     "taxa_ano": 293.55
+    },
+    {
+     "nome": "BCO SENFF S.A.",
+     "cnpj8": "11970623",
+     "posicao": 64,
+     "taxa_mes": 12.23,
+     "taxa_ano": 299.18
+    },
+    {
+     "nome": "CREFISA S.A. CFI",
+     "cnpj8": "60779196",
+     "posicao": 65,
+     "taxa_mes": 12.44,
+     "taxa_ano": 308.42
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 66,
+     "taxa_mes": 13.06,
+     "taxa_ano": 336.33
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 67,
+     "taxa_mes": 13.26,
+     "taxa_ano": 345.6
+    },
+    {
+     "nome": "NEGRESCO S.A. - CFI",
+     "cnpj8": "04379829",
+     "posicao": 68,
+     "taxa_mes": 13.4,
+     "taxa_ano": 352.45
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 69,
+     "taxa_mes": 14.3,
+     "taxa_ano": 396.99
+    },
+    {
+     "nome": "REALIZE SCFI S.A.",
+     "cnpj8": "27351731",
+     "posicao": 70,
+     "taxa_mes": 14.74,
+     "taxa_ano": 420.48
+    },
+    {
+     "nome": "JBCRED S.A. SCFI",
+     "cnpj8": "04230630",
+     "posicao": 71,
+     "taxa_mes": 14.86,
+     "taxa_ano": 427.02
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 72,
+     "taxa_mes": 14.9,
+     "taxa_ano": 429.57
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 73,
+     "taxa_mes": 14.95,
+     "taxa_ano": 432.23
+    },
+    {
+     "nome": "FACTA S.A. CFI",
+     "cnpj8": "15581638",
+     "posicao": 74,
+     "taxa_mes": 15.03,
+     "taxa_ano": 436.85
+    },
+    {
+     "nome": "VALOR S/A SCFI",
+     "cnpj8": "07799277",
+     "posicao": 75,
+     "taxa_mes": 15.1,
+     "taxa_ano": 440.67
+    },
+    {
+     "nome": "CLOUDWALK FINANCEIRA S.A. CFI",
+     "cnpj8": "05503849",
+     "posicao": 76,
+     "taxa_mes": 15.27,
+     "taxa_ano": 450.29
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 77,
+     "taxa_mes": 16.51,
+     "taxa_ano": 525.73
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 78,
+     "taxa_mes": 18.28,
+     "taxa_ano": 650.16
+    },
+    {
+     "nome": "DM SCFI",
+     "cnpj8": "91669747",
+     "posicao": 79,
+     "taxa_mes": 18.53,
+     "taxa_ano": 669.13
+    },
+    {
+     "nome": "SUMUP SCFI S.A",
+     "cnpj8": "37241230",
+     "posicao": 80,
+     "taxa_mes": 21.63,
+     "taxa_ano": 948.63
+    }
+   ]
+  },
+  {
+   "slug": "desconto-de-cheques-pessoa-fisica",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "302101",
+   "modalidade": "Desconto de cheques - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "PLANTAE CFI",
+     "cnpj8": "35551187",
+     "posicao": 1,
+     "taxa_mes": 2.17,
+     "taxa_ano": 29.34
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 2,
+     "taxa_mes": 2.34,
+     "taxa_ano": 31.94
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 3,
+     "taxa_mes": 4.9,
+     "taxa_ano": 77.62
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 4,
+     "taxa_mes": 6.57,
+     "taxa_ano": 114.49
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-de-veiculos",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "401101",
+   "modalidade": "Aquisição de veículos - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO MERCEDES-BENZ S.A.",
+     "cnpj8": "60814191",
+     "posicao": 1,
+     "taxa_mes": 0.61,
+     "taxa_ano": 7.59
+    },
+    {
+     "nome": "BCO STELLANTIS S.A.",
+     "cnpj8": "62237425",
+     "posicao": 2,
+     "taxa_mes": 0.98,
+     "taxa_ano": 12.43
+    },
+    {
+     "nome": "BMW SA CFI",
+     "cnpj8": "04452473",
+     "posicao": 3,
+     "taxa_mes": 1.03,
+     "taxa_ano": 13.03
+    },
+    {
+     "nome": "BANCO HYUNDAI CAPITAL BRASIL",
+     "cnpj8": "30172491",
+     "posicao": 4,
+     "taxa_mes": 1.06,
+     "taxa_ano": 13.45
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 5,
+     "taxa_mes": 1.11,
+     "taxa_ano": 14.2
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 6,
+     "taxa_mes": 1.14,
+     "taxa_ano": 14.55
+    },
+    {
+     "nome": "BCO RCI BRASIL S.A.",
+     "cnpj8": "62307848",
+     "posicao": 7,
+     "taxa_mes": 1.14,
+     "taxa_ano": 14.61
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 8,
+     "taxa_mes": 1.18,
+     "taxa_ano": 15.06
+    },
+    {
+     "nome": "BCO GM S.A.",
+     "cnpj8": "59274605",
+     "posicao": 9,
+     "taxa_mes": 1.23,
+     "taxa_ano": 15.77
+    },
+    {
+     "nome": "BANCO TRATON BRASIL S.A.",
+     "cnpj8": "52067630",
+     "posicao": 10,
+     "taxa_mes": 1.33,
+     "taxa_ano": 17.22
+    },
+    {
+     "nome": "BANCO CNH INDUSTRIAL CAPITAL S.A",
+     "cnpj8": "02992446",
+     "posicao": 11,
+     "taxa_mes": 1.36,
+     "taxa_ano": 17.65
+    },
+    {
+     "nome": "BCO VOLVO BRASIL S.A.",
+     "cnpj8": "58017179",
+     "posicao": 12,
+     "taxa_mes": 1.48,
+     "taxa_ano": 19.32
+    },
+    {
+     "nome": "SCANIA BCO S.A.",
+     "cnpj8": "11417016",
+     "posicao": 13,
+     "taxa_mes": 1.54,
+     "taxa_ano": 20.14
+    },
+    {
+     "nome": "STELLANTIS FINANCIAMENTOS CFI",
+     "cnpj8": "03502961",
+     "posicao": 14,
+     "taxa_mes": 1.63,
+     "taxa_ano": 21.41
+    },
+    {
+     "nome": "BCO VOLKSWAGEN S.A",
+     "cnpj8": "59109165",
+     "posicao": 15,
+     "taxa_mes": 1.65,
+     "taxa_ano": 21.69
+    },
+    {
+     "nome": "SAFRA SCFI S.A.",
+     "cnpj8": "45437547",
+     "posicao": 16,
+     "taxa_mes": 1.68,
+     "taxa_ano": 22.1
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 17,
+     "taxa_mes": 1.72,
+     "taxa_ano": 22.73
+    },
+    {
+     "nome": "BCO TOYOTA DO BRASIL S.A.",
+     "cnpj8": "03215790",
+     "posicao": 18,
+     "taxa_mes": 1.75,
+     "taxa_ano": 23.16
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 19,
+     "taxa_mes": 1.77,
+     "taxa_ano": 23.45
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 20,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.68
+    },
+    {
+     "nome": "SINOSSERRA S/A - SCFI",
+     "cnpj8": "22639377",
+     "posicao": 21,
+     "taxa_mes": 1.8,
+     "taxa_ano": 23.82
+    },
+    {
+     "nome": "BCO RODOBENS S.A.",
+     "cnpj8": "33603457",
+     "posicao": 22,
+     "taxa_mes": 1.82,
+     "taxa_ano": 24.11
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 23,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.48
+    },
+    {
+     "nome": "BRB - CFI S/A",
+     "cnpj8": "33136888",
+     "posicao": 24,
+     "taxa_mes": 1.9,
+     "taxa_ano": 25.3
+    },
+    {
+     "nome": "SANTANDER SCFI S.A.",
+     "cnpj8": "07707650",
+     "posicao": 25,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.65
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 26,
+     "taxa_mes": 1.93,
+     "taxa_ano": 25.74
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 27,
+     "taxa_mes": 1.95,
+     "taxa_ano": 26.11
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 28,
+     "taxa_mes": 1.98,
+     "taxa_ano": 26.54
+    },
+    {
+     "nome": "ITAÚ UNIBANCO HOLDING S.A.",
+     "cnpj8": "60872504",
+     "posicao": 29,
+     "taxa_mes": 1.99,
+     "taxa_ano": 26.7
+    },
+    {
+     "nome": "BCO BRADESCO FINANC. S.A.",
+     "cnpj8": "07207996",
+     "posicao": 30,
+     "taxa_mes": 2.03,
+     "taxa_ano": 27.24
+    },
+    {
+     "nome": "BCO BRASILEIRO DE CRÉDITO S.A.",
+     "cnpj8": "01852137",
+     "posicao": 31,
+     "taxa_mes": 2.05,
+     "taxa_ano": 27.62
+    },
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 32,
+     "taxa_mes": 2.2,
+     "taxa_ano": 29.9
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 33,
+     "taxa_mes": 2.33,
+     "taxa_ano": 31.87
+    },
+    {
+     "nome": "BCO HONDA S.A.",
+     "cnpj8": "03634220",
+     "posicao": 34,
+     "taxa_mes": 2.45,
+     "taxa_ano": 33.77
+    },
+    {
+     "nome": "BECKER FINANCEIRA SA - CFI",
+     "cnpj8": "20443996",
+     "posicao": 35,
+     "taxa_mes": 2.55,
+     "taxa_ano": 35.28
+    },
+    {
+     "nome": "BCO YAMAHA MOTOR S.A.",
+     "cnpj8": "10371492",
+     "posicao": 36,
+     "taxa_mes": 2.7,
+     "taxa_ano": 37.61
+    },
+    {
+     "nome": "OMNI BANCO S.A.",
+     "cnpj8": "60850229",
+     "posicao": 37,
+     "taxa_mes": 2.75,
+     "taxa_ano": 38.4
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 38,
+     "taxa_mes": 2.78,
+     "taxa_ano": 38.99
+    },
+    {
+     "nome": "AGORACRED S/A SCFI",
+     "cnpj8": "36321990",
+     "posicao": 39,
+     "taxa_mes": 2.82,
+     "taxa_ano": 39.58
+    },
+    {
+     "nome": "FINAMAX S.A. CFI",
+     "cnpj8": "00411939",
+     "posicao": 40,
+     "taxa_mes": 3.16,
+     "taxa_ano": 45.18
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 41,
+     "taxa_mes": 3.25,
+     "taxa_ano": 46.83
+    },
+    {
+     "nome": "OMNI SA CFI",
+     "cnpj8": "92228410",
+     "posicao": 42,
+     "taxa_mes": 3.42,
+     "taxa_ano": 49.69
+    }
+   ]
+  },
+  {
+   "slug": "aquisicao-de-outros-bens",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "402101",
+   "modalidade": "Aquisição de outros bens - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "STARA FINANCEIRA S.A. - CFI",
+     "cnpj8": "17359351",
+     "posicao": 1,
+     "taxa_mes": 0.04,
+     "taxa_ano": 0.48
+    },
+    {
+     "nome": "SINOSSERRA S/A - SCFI",
+     "cnpj8": "22639377",
+     "posicao": 2,
+     "taxa_mes": 0.21,
+     "taxa_ano": 2.6
+    },
+    {
+     "nome": "BCO CATERPILLAR S.A.",
+     "cnpj8": "02658435",
+     "posicao": 3,
+     "taxa_mes": 0.91,
+     "taxa_ano": 11.42
+    },
+    {
+     "nome": "BANCO CNH INDUSTRIAL CAPITAL S.A",
+     "cnpj8": "02992446",
+     "posicao": 4,
+     "taxa_mes": 1.35,
+     "taxa_ano": 17.5
+    },
+    {
+     "nome": "BANCO RANDON S.A.",
+     "cnpj8": "11476673",
+     "posicao": 5,
+     "taxa_mes": 1.47,
+     "taxa_ano": 19.18
+    },
+    {
+     "nome": "BCO DE LAGE LANDEN BRASIL S.A.",
+     "cnpj8": "05040481",
+     "posicao": 6,
+     "taxa_mes": 1.5,
+     "taxa_ano": 19.5
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 7,
+     "taxa_mes": 1.6,
+     "taxa_ano": 20.97
+    },
+    {
+     "nome": "BANCO TRATON BRASIL S.A.",
+     "cnpj8": "52067630",
+     "posicao": 8,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.69
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 9,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.61
+    },
+    {
+     "nome": "SANTANDER SCFI S.A.",
+     "cnpj8": "07707650",
+     "posicao": 10,
+     "taxa_mes": 2.05,
+     "taxa_ano": 27.5
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 11,
+     "taxa_mes": 2.13,
+     "taxa_ano": 28.85
+    },
+    {
+     "nome": "BECKER FINANCEIRA SA - CFI",
+     "cnpj8": "20443996",
+     "posicao": 12,
+     "taxa_mes": 2.2,
+     "taxa_ano": 29.87
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 13,
+     "taxa_mes": 2.25,
+     "taxa_ano": 30.55
+    },
+    {
+     "nome": "BCO BV S.A.",
+     "cnpj8": "01858774",
+     "posicao": 14,
+     "taxa_mes": 2.25,
+     "taxa_ano": 30.67
+    },
+    {
+     "nome": "BARU SCFI S/A",
+     "cnpj8": "42723848",
+     "posicao": 15,
+     "taxa_mes": 2.26,
+     "taxa_ano": 30.72
+    },
+    {
+     "nome": "TODESCREDI S/A - CFI",
+     "cnpj8": "09473806",
+     "posicao": 16,
+     "taxa_mes": 2.3,
+     "taxa_ano": 31.31
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 17,
+     "taxa_mes": 2.34,
+     "taxa_ano": 31.95
+    },
+    {
+     "nome": "SOLFÁCIL SCFI",
+     "cnpj8": "48755901",
+     "posicao": 18,
+     "taxa_mes": 2.34,
+     "taxa_ano": 32.01
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 19,
+     "taxa_mes": 2.5,
+     "taxa_ano": 34.48
+    },
+    {
+     "nome": "BCO BRADESCO FINANC. S.A.",
+     "cnpj8": "07207996",
+     "posicao": 20,
+     "taxa_mes": 2.69,
+     "taxa_ano": 37.43
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 21,
+     "taxa_mes": 3.13,
+     "taxa_ano": 44.72
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 22,
+     "taxa_mes": 3.3,
+     "taxa_ano": 47.55
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 23,
+     "taxa_mes": 3.35,
+     "taxa_ano": 48.51
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 24,
+     "taxa_mes": 3.45,
+     "taxa_ano": 50.22
+    },
+    {
+     "nome": "KREDILIG S.A. - CFI",
+     "cnpj8": "06040559",
+     "posicao": 25,
+     "taxa_mes": 4.73,
+     "taxa_ano": 74.07
+    },
+    {
+     "nome": "CENTROCRED S.A. CFI",
+     "cnpj8": "26225776",
+     "posicao": 26,
+     "taxa_mes": 4.76,
+     "taxa_ano": 74.74
+    },
+    {
+     "nome": "BCO HONDA S.A.",
+     "cnpj8": "03634220",
+     "posicao": 27,
+     "taxa_mes": 4.77,
+     "taxa_ano": 74.94
+    },
+    {
+     "nome": "LEBES FINANCEIRA S.A. - CFI",
+     "cnpj8": "11271860",
+     "posicao": 28,
+     "taxa_mes": 5.27,
+     "taxa_ano": 85.18
+    },
+    {
+     "nome": "GRAZZIOTIN FINANCEIRA S/A",
+     "cnpj8": "06339468",
+     "posicao": 29,
+     "taxa_mes": 5.48,
+     "taxa_ano": 89.77
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 30,
+     "taxa_mes": 6.2,
+     "taxa_ano": 105.93
+    },
+    {
+     "nome": "AGORACRED S/A SCFI",
+     "cnpj8": "36321990",
+     "posicao": 31,
+     "taxa_mes": 6.48,
+     "taxa_ano": 112.37
+    },
+    {
+     "nome": "NEGRESCO S.A. - CFI",
+     "cnpj8": "04379829",
+     "posicao": 32,
+     "taxa_mes": 6.64,
+     "taxa_ano": 116.4
+    },
+    {
+     "nome": "ZEMA CFI S/A",
+     "cnpj8": "05351887",
+     "posicao": 33,
+     "taxa_mes": 7.11,
+     "taxa_ano": 127.97
+    },
+    {
+     "nome": "MAGALUPAY SCFI S.A.",
+     "cnpj8": "61021673",
+     "posicao": 34,
+     "taxa_mes": 7.59,
+     "taxa_ano": 140.52
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 35,
+     "taxa_mes": 7.72,
+     "taxa_ano": 144.06
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 36,
+     "taxa_mes": 7.89,
+     "taxa_ano": 148.81
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 37,
+     "taxa_mes": 9.51,
+     "taxa_ano": 197.56
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 38,
+     "taxa_mes": 10.79,
+     "taxa_ano": 242.03
+    }
+   ]
+  },
+  {
+   "slug": "arrendamento-mercantil-de-veiculos",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "1205101",
+   "modalidade": "Arrendamento mercantil de veículos - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-11-04",
+   "fim": "2026-11-10",
+   "instituicoes": [
+    {
+     "nome": "DAYCOVAL LEASING AM",
+     "cnpj8": "57731012",
+     "posicao": 1,
+     "taxa_mes": 1.59,
+     "taxa_ano": 20.85
+    }
+   ]
+  },
+  {
+   "slug": "capital-de-giro-ate-365-dias-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "210101",
+   "modalidade": "Capital de giro com prazo até 365 dias - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 1,
+     "taxa_mes": 0.02,
+     "taxa_ano": 0.29
+    },
+    {
+     "nome": "BCO XCMG BRASIL S.A.",
+     "cnpj8": "36658769",
+     "posicao": 2,
+     "taxa_mes": 0.33,
+     "taxa_ano": 4.01
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 3,
+     "taxa_mes": 1.29,
+     "taxa_ano": 16.59
+    },
+    {
+     "nome": "MULTIPLIKE FINANCEIRA S.A. SCFI",
+     "cnpj8": "62448932",
+     "posicao": 4,
+     "taxa_mes": 1.41,
+     "taxa_ano": 18.3
+    },
+    {
+     "nome": "BCO GM S.A.",
+     "cnpj8": "59274605",
+     "posicao": 5,
+     "taxa_mes": 1.54,
+     "taxa_ano": 20.12
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 6,
+     "taxa_mes": 1.55,
+     "taxa_ano": 20.24
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 7,
+     "taxa_mes": 1.6,
+     "taxa_ano": 21.03
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 8,
+     "taxa_mes": 1.62,
+     "taxa_ano": 21.25
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 9,
+     "taxa_mes": 1.65,
+     "taxa_ano": 21.72
+    },
+    {
+     "nome": "BANCOSEGURO S.A.",
+     "cnpj8": "10264663",
+     "posicao": 10,
+     "taxa_mes": 1.67,
+     "taxa_ano": 21.91
+    },
+    {
+     "nome": "CORA SCFI",
+     "cnpj8": "37880206",
+     "posicao": 11,
+     "taxa_mes": 1.85,
+     "taxa_ano": 24.61
+    },
+    {
+     "nome": "PLANTAE CFI",
+     "cnpj8": "35551187",
+     "posicao": 12,
+     "taxa_mes": 1.95,
+     "taxa_ano": 26.08
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 13,
+     "taxa_mes": 1.97,
+     "taxa_ano": 26.31
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 14,
+     "taxa_mes": 2.14,
+     "taxa_ano": 28.97
+    },
+    {
+     "nome": "BARU SCFI S/A",
+     "cnpj8": "42723848",
+     "posicao": 15,
+     "taxa_mes": 2.17,
+     "taxa_ano": 29.31
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 16,
+     "taxa_mes": 2.2,
+     "taxa_ano": 29.77
+    },
+    {
+     "nome": "CARUANA SCFI",
+     "cnpj8": "09313766",
+     "posicao": 17,
+     "taxa_mes": 2.28,
+     "taxa_ano": 31.12
+    },
+    {
+     "nome": "BANCO TOPÁZIO S.A.",
+     "cnpj8": "07679404",
+     "posicao": 18,
+     "taxa_mes": 2.32,
+     "taxa_ano": 31.69
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 19,
+     "taxa_mes": 2.39,
+     "taxa_ano": 32.7
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 20,
+     "taxa_mes": 2.42,
+     "taxa_ano": 33.24
+    },
+    {
+     "nome": "BCO STELLANTIS S.A.",
+     "cnpj8": "62237425",
+     "posicao": 21,
+     "taxa_mes": 2.46,
+     "taxa_ano": 33.8
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 22,
+     "taxa_mes": 2.47,
+     "taxa_ano": 33.96
+    },
+    {
+     "nome": "STARA FINANCEIRA S.A. - CFI",
+     "cnpj8": "17359351",
+     "posicao": 23,
+     "taxa_mes": 2.47,
+     "taxa_ano": 34.01
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 24,
+     "taxa_mes": 2.51,
+     "taxa_ano": 34.61
+    },
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 25,
+     "taxa_mes": 2.51,
+     "taxa_ano": 34.64
+    },
+    {
+     "nome": "BCO RODOBENS S.A.",
+     "cnpj8": "33603457",
+     "posicao": 26,
+     "taxa_mes": 2.59,
+     "taxa_ano": 35.93
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 27,
+     "taxa_mes": 2.65,
+     "taxa_ano": 36.82
+    },
+    {
+     "nome": "OMNI BANCO S.A.",
+     "cnpj8": "60850229",
+     "posicao": 28,
+     "taxa_mes": 2.67,
+     "taxa_ano": 37.24
+    },
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 29,
+     "taxa_mes": 2.74,
+     "taxa_ano": 38.28
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 30,
+     "taxa_mes": 2.79,
+     "taxa_ano": 39.2
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 31,
+     "taxa_mes": 2.87,
+     "taxa_ano": 40.41
+    },
+    {
+     "nome": "BCO HONDA S.A.",
+     "cnpj8": "03634220",
+     "posicao": 32,
+     "taxa_mes": 3.06,
+     "taxa_ano": 43.57
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 33,
+     "taxa_mes": 3.2,
+     "taxa_ano": 45.96
+    },
+    {
+     "nome": "BCO INDUSCRED DE INVESTIM. S/A",
+     "cnpj8": "33588252",
+     "posicao": 34,
+     "taxa_mes": 3.48,
+     "taxa_ano": 50.7
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 35,
+     "taxa_mes": 3.82,
+     "taxa_ano": 56.72
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 36,
+     "taxa_mes": 4.02,
+     "taxa_ano": 60.38
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 37,
+     "taxa_mes": 4.79,
+     "taxa_ano": 75.33
+    },
+    {
+     "nome": "RPW S.A. SCFI",
+     "cnpj8": "06249129",
+     "posicao": 38,
+     "taxa_mes": 4.8,
+     "taxa_ano": 75.52
+    },
+    {
+     "nome": "SCFI EFÍ S.A.",
+     "cnpj8": "37229413",
+     "posicao": 39,
+     "taxa_mes": 4.88,
+     "taxa_ano": 77.12
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 40,
+     "taxa_mes": 5.13,
+     "taxa_ano": 82.19
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 41,
+     "taxa_mes": 5.32,
+     "taxa_ano": 86.32
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 42,
+     "taxa_mes": 5.79,
+     "taxa_ano": 96.41
+    },
+    {
+     "nome": "ASA SCFI S.A.",
+     "cnpj8": "48703388",
+     "posicao": 43,
+     "taxa_mes": 6.38,
+     "taxa_ano": 110.14
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 44,
+     "taxa_mes": 7.64,
+     "taxa_ano": 142.06
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 45,
+     "taxa_mes": 8.7,
+     "taxa_ano": 172.0
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 46,
+     "taxa_mes": 8.88,
+     "taxa_ano": 177.7
+    },
+    {
+     "nome": "BCO AFINZ S.A. - BM",
+     "cnpj8": "04814563",
+     "posicao": 47,
+     "taxa_mes": 9.1,
+     "taxa_ano": 184.48
+    },
+    {
+     "nome": "SUMUP SCFI S.A",
+     "cnpj8": "37241230",
+     "posicao": 48,
+     "taxa_mes": 10.23,
+     "taxa_ano": 221.65
+    },
+    {
+     "nome": "STONE CFI S.A.",
+     "cnpj8": "53505601",
+     "posicao": 49,
+     "taxa_mes": 11.29,
+     "taxa_ano": 260.98
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 50,
+     "taxa_mes": 12.68,
+     "taxa_ano": 319.0
+    },
+    {
+     "nome": "CLOUDWALK FINANCEIRA S.A. CFI",
+     "cnpj8": "05503849",
+     "posicao": 51,
+     "taxa_mes": 15.25,
+     "taxa_ano": 449.28
+    }
+   ]
+  },
+  {
+   "slug": "capital-de-giro-ate-365-dias-pos-fixado-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "210204",
+   "modalidade": "Capital de giro com prazo até 365 dias - Pós-fixado referenciado em juros flutuantes",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO BOCOM BBM S.A.",
+     "cnpj8": "15114366",
+     "posicao": 1,
+     "taxa_mes": 1.08,
+     "taxa_ano": 13.76
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 2,
+     "taxa_mes": 1.11,
+     "taxa_ano": 14.21
+    },
+    {
+     "nome": "STONE CFI S.A.",
+     "cnpj8": "53505601",
+     "posicao": 3,
+     "taxa_mes": 1.13,
+     "taxa_ano": 14.4
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 4,
+     "taxa_mes": 1.33,
+     "taxa_ano": 17.22
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 5,
+     "taxa_mes": 1.35,
+     "taxa_ano": 17.39
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 6,
+     "taxa_mes": 1.45,
+     "taxa_ano": 18.86
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 7,
+     "taxa_mes": 1.53,
+     "taxa_ano": 19.92
+    },
+    {
+     "nome": "BANCO DE INVESTIMENTOS UBS (BRASIL) S.A.",
+     "cnpj8": "33987793",
+     "posicao": 8,
+     "taxa_mes": 1.61,
+     "taxa_ano": 21.13
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 9,
+     "taxa_mes": 1.68,
+     "taxa_ano": 22.11
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 10,
+     "taxa_mes": 1.71,
+     "taxa_ano": 22.53
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 11,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.55
+    },
+    {
+     "nome": "BCO LUSO BRASILEIRO S.A.",
+     "cnpj8": "59118133",
+     "posicao": 12,
+     "taxa_mes": 1.82,
+     "taxa_ano": 24.19
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 13,
+     "taxa_mes": 1.93,
+     "taxa_ano": 25.79
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 14,
+     "taxa_mes": 2.14,
+     "taxa_ano": 28.91
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 15,
+     "taxa_mes": 2.72,
+     "taxa_ano": 37.95
+    }
+   ]
+  },
+  {
+   "slug": "capital-de-giro-acima-de-365-dias-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "211101",
+   "modalidade": "Capital de giro com prazo superior a 365 dias - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 1,
+     "taxa_mes": 0.02,
+     "taxa_ano": 0.29
+    },
+    {
+     "nome": "BCO GM S.A.",
+     "cnpj8": "59274605",
+     "posicao": 2,
+     "taxa_mes": 1.16,
+     "taxa_ano": 14.78
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 3,
+     "taxa_mes": 1.31,
+     "taxa_ano": 16.9
+    },
+    {
+     "nome": "DEUTSCHE BANK S.A.BCO ALEMAO",
+     "cnpj8": "62331228",
+     "posicao": 4,
+     "taxa_mes": 1.35,
+     "taxa_ano": 17.42
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 5,
+     "taxa_mes": 1.36,
+     "taxa_ano": 17.65
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 6,
+     "taxa_mes": 1.39,
+     "taxa_ano": 18.06
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 7,
+     "taxa_mes": 1.56,
+     "taxa_ano": 20.4
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 8,
+     "taxa_mes": 1.63,
+     "taxa_ano": 21.34
+    },
+    {
+     "nome": "MULTIPLIKE FINANCEIRA S.A. SCFI",
+     "cnpj8": "62448932",
+     "posicao": 9,
+     "taxa_mes": 1.63,
+     "taxa_ano": 21.41
+    },
+    {
+     "nome": "BCO DES. DE MG S.A.",
+     "cnpj8": "38486817",
+     "posicao": 10,
+     "taxa_mes": 1.73,
+     "taxa_ano": 22.78
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 11,
+     "taxa_mes": 1.73,
+     "taxa_ano": 22.85
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 12,
+     "taxa_mes": 1.78,
+     "taxa_ano": 23.57
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 13,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.71
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 14,
+     "taxa_mes": 1.84,
+     "taxa_ano": 24.49
+    },
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 15,
+     "taxa_mes": 1.86,
+     "taxa_ano": 24.79
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 16,
+     "taxa_mes": 1.86,
+     "taxa_ano": 24.81
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 17,
+     "taxa_mes": 1.89,
+     "taxa_ano": 25.13
+    },
+    {
+     "nome": "BANCO TOPÁZIO S.A.",
+     "cnpj8": "07679404",
+     "posicao": 18,
+     "taxa_mes": 1.97,
+     "taxa_ano": 26.38
+    },
+    {
+     "nome": "AL5 S.A. SCFI",
+     "cnpj8": "27214112",
+     "posicao": 19,
+     "taxa_mes": 1.98,
+     "taxa_ano": 26.51
+    },
+    {
+     "nome": "OMNI BANCO S.A.",
+     "cnpj8": "60850229",
+     "posicao": 20,
+     "taxa_mes": 2.01,
+     "taxa_ano": 26.96
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 21,
+     "taxa_mes": 2.02,
+     "taxa_ano": 27.1
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 22,
+     "taxa_mes": 2.11,
+     "taxa_ano": 28.5
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 23,
+     "taxa_mes": 2.14,
+     "taxa_ano": 28.9
+    },
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 24,
+     "taxa_mes": 2.19,
+     "taxa_ano": 29.66
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 25,
+     "taxa_mes": 2.21,
+     "taxa_ano": 29.99
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 26,
+     "taxa_mes": 2.23,
+     "taxa_ano": 30.24
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 27,
+     "taxa_mes": 2.48,
+     "taxa_ano": 34.15
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 28,
+     "taxa_mes": 2.6,
+     "taxa_ano": 36.11
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 29,
+     "taxa_mes": 2.75,
+     "taxa_ano": 38.44
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 30,
+     "taxa_mes": 2.78,
+     "taxa_ano": 38.95
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 31,
+     "taxa_mes": 2.79,
+     "taxa_ano": 39.15
+    },
+    {
+     "nome": "MERCADO CRÉDITO SCFI S.A.",
+     "cnpj8": "37679449",
+     "posicao": 32,
+     "taxa_mes": 2.94,
+     "taxa_ano": 41.63
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 33,
+     "taxa_mes": 3.0,
+     "taxa_ano": 42.58
+    },
+    {
+     "nome": "BARU SCFI S/A",
+     "cnpj8": "42723848",
+     "posicao": 34,
+     "taxa_mes": 3.15,
+     "taxa_ano": 45.16
+    },
+    {
+     "nome": "STONE CFI S.A.",
+     "cnpj8": "53505601",
+     "posicao": 35,
+     "taxa_mes": 3.57,
+     "taxa_ano": 52.26
+    },
+    {
+     "nome": "OMNI SA CFI",
+     "cnpj8": "92228410",
+     "posicao": 36,
+     "taxa_mes": 3.6,
+     "taxa_ano": 52.88
+    },
+    {
+     "nome": "BANCOSEGURO S.A.",
+     "cnpj8": "10264663",
+     "posicao": 37,
+     "taxa_mes": 3.71,
+     "taxa_ano": 54.74
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 38,
+     "taxa_mes": 3.81,
+     "taxa_ano": 56.62
+    },
+    {
+     "nome": "RNX S/A SCFI",
+     "cnpj8": "80271455",
+     "posicao": 39,
+     "taxa_mes": 3.95,
+     "taxa_ano": 59.14
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 40,
+     "taxa_mes": 4.0,
+     "taxa_ano": 60.18
+    },
+    {
+     "nome": "SCFI EFÍ S.A.",
+     "cnpj8": "37229413",
+     "posicao": 41,
+     "taxa_mes": 4.26,
+     "taxa_ano": 64.94
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 42,
+     "taxa_mes": 4.75,
+     "taxa_ano": 74.56
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 43,
+     "taxa_mes": 4.85,
+     "taxa_ano": 76.6
+    },
+    {
+     "nome": "CORA SCFI",
+     "cnpj8": "37880206",
+     "posicao": 44,
+     "taxa_mes": 5.05,
+     "taxa_ano": 80.68
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 45,
+     "taxa_mes": 5.72,
+     "taxa_ano": 94.86
+    },
+    {
+     "nome": "COBUCCIO S.A. SCFI",
+     "cnpj8": "36947229",
+     "posicao": 46,
+     "taxa_mes": 9.1,
+     "taxa_ano": 184.29
+    },
+    {
+     "nome": "CLOUDWALK FINANCEIRA S.A. CFI",
+     "cnpj8": "05503849",
+     "posicao": 47,
+     "taxa_mes": 15.27,
+     "taxa_ano": 450.04
+    }
+   ]
+  },
+  {
+   "slug": "capital-de-giro-acima-de-365-dias-pos-fixado-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "211204",
+   "modalidade": "Capital de giro com prazo superior a 365 dias - Pós-fixado referenciado em juros flutuantes",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 1,
+     "taxa_mes": 0.35,
+     "taxa_ano": 4.24
+    },
+    {
+     "nome": "BANCO TOPÁZIO S.A.",
+     "cnpj8": "07679404",
+     "posicao": 2,
+     "taxa_mes": 1.15,
+     "taxa_ano": 14.74
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 3,
+     "taxa_mes": 1.19,
+     "taxa_ano": 15.23
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 4,
+     "taxa_mes": 1.33,
+     "taxa_ano": 17.19
+    },
+    {
+     "nome": "BANCO GENIAL",
+     "cnpj8": "45246410",
+     "posicao": 5,
+     "taxa_mes": 1.36,
+     "taxa_ano": 17.56
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 6,
+     "taxa_mes": 1.4,
+     "taxa_ano": 18.13
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 7,
+     "taxa_mes": 1.41,
+     "taxa_ano": 18.36
+    },
+    {
+     "nome": "BCO WOORI BANK DO BRASIL S.A.",
+     "cnpj8": "15357060",
+     "posicao": 8,
+     "taxa_mes": 1.43,
+     "taxa_ano": 18.57
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 9,
+     "taxa_mes": 1.43,
+     "taxa_ano": 18.63
+    },
+    {
+     "nome": "BCO BNP PARIBAS BRASIL S A",
+     "cnpj8": "01522368",
+     "posicao": 10,
+     "taxa_mes": 1.45,
+     "taxa_ano": 18.8
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 11,
+     "taxa_mes": 1.46,
+     "taxa_ano": 18.97
+    },
+    {
+     "nome": "BCO DES. DE MG S.A.",
+     "cnpj8": "38486817",
+     "posicao": 12,
+     "taxa_mes": 1.53,
+     "taxa_ano": 20.02
+    },
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 13,
+     "taxa_mes": 1.61,
+     "taxa_ano": 21.12
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 14,
+     "taxa_mes": 1.65,
+     "taxa_ano": 21.68
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 15,
+     "taxa_mes": 1.66,
+     "taxa_ano": 21.78
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 16,
+     "taxa_mes": 1.7,
+     "taxa_ano": 22.38
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 17,
+     "taxa_mes": 1.71,
+     "taxa_ano": 22.53
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 18,
+     "taxa_mes": 1.74,
+     "taxa_ano": 22.98
+    },
+    {
+     "nome": "DAYCOVAL LEASING - BCO MÚLTIPLO S.A.",
+     "cnpj8": "43818780",
+     "posicao": 19,
+     "taxa_mes": 1.74,
+     "taxa_ano": 23.0
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 20,
+     "taxa_mes": 1.86,
+     "taxa_ano": 24.7
+    },
+    {
+     "nome": "BCO TRICURY S.A.",
+     "cnpj8": "57839805",
+     "posicao": 21,
+     "taxa_mes": 2.06,
+     "taxa_ano": 27.75
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 22,
+     "taxa_mes": 2.09,
+     "taxa_ano": 28.19
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 23,
+     "taxa_mes": 2.12,
+     "taxa_ano": 28.67
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 24,
+     "taxa_mes": 2.26,
+     "taxa_ano": 30.71
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 25,
+     "taxa_mes": 2.5,
+     "taxa_ano": 34.47
+    }
+   ]
+  },
+  {
+   "slug": "cheque-especial-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "216101",
+   "modalidade": "Cheque especial - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO C6 CONSIG",
+     "cnpj8": "61348538",
+     "posicao": 1,
+     "taxa_mes": 0.63,
+     "taxa_ano": 7.78
+    },
+    {
+     "nome": "BCO CITIBANK S.A.",
+     "cnpj8": "33479023",
+     "posicao": 2,
+     "taxa_mes": 2.16,
+     "taxa_ano": 29.2
+    },
+    {
+     "nome": "BCO SUMITOMO MITSUI BRASIL S.A.",
+     "cnpj8": "60518222",
+     "posicao": 3,
+     "taxa_mes": 2.51,
+     "taxa_ano": 34.6
+    },
+    {
+     "nome": "BCO RIBEIRAO PRETO S.A.",
+     "cnpj8": "00517645",
+     "posicao": 4,
+     "taxa_mes": 3.22,
+     "taxa_ano": 46.26
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 5,
+     "taxa_mes": 3.65,
+     "taxa_ano": 53.69
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 6,
+     "taxa_mes": 5.1,
+     "taxa_ano": 81.7
+    },
+    {
+     "nome": "BCO PINE S.A.",
+     "cnpj8": "62144175",
+     "posicao": 7,
+     "taxa_mes": 5.37,
+     "taxa_ano": 87.37
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 8,
+     "taxa_mes": 5.47,
+     "taxa_ano": 89.46
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 9,
+     "taxa_mes": 7.27,
+     "taxa_ano": 132.18
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 10,
+     "taxa_mes": 7.39,
+     "taxa_ano": 135.33
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 11,
+     "taxa_mes": 7.43,
+     "taxa_ano": 136.19
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 12,
+     "taxa_mes": 7.61,
+     "taxa_ano": 141.24
+    },
+    {
+     "nome": "BCO DA AMAZONIA S.A.",
+     "cnpj8": "04902979",
+     "posicao": 13,
+     "taxa_mes": 8.22,
+     "taxa_ano": 158.02
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 14,
+     "taxa_mes": 9.03,
+     "taxa_ano": 182.31
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 15,
+     "taxa_mes": 9.18,
+     "taxa_ano": 186.82
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 16,
+     "taxa_mes": 9.23,
+     "taxa_ano": 188.35
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 17,
+     "taxa_mes": 9.46,
+     "taxa_ano": 195.91
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 18,
+     "taxa_mes": 11.21,
+     "taxa_ano": 257.96
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 19,
+     "taxa_mes": 11.83,
+     "taxa_ano": 282.61
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 20,
+     "taxa_mes": 13.92,
+     "taxa_ano": 377.59
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 21,
+     "taxa_mes": 14.3,
+     "taxa_ano": 397.13
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 22,
+     "taxa_mes": 14.88,
+     "taxa_ano": 428.19
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 23,
+     "taxa_mes": 14.89,
+     "taxa_ano": 428.72
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 24,
+     "taxa_mes": 14.99,
+     "taxa_ano": 434.22
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 25,
+     "taxa_mes": 15.03,
+     "taxa_ano": 436.45
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 26,
+     "taxa_mes": 15.17,
+     "taxa_ano": 444.41
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 27,
+     "taxa_mes": 15.19,
+     "taxa_ano": 445.71
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 28,
+     "taxa_mes": 15.79,
+     "taxa_ano": 481.11
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 29,
+     "taxa_mes": 16.12,
+     "taxa_ano": 500.92
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 30,
+     "taxa_mes": 16.22,
+     "taxa_ano": 507.27
+    }
+   ]
+  },
+  {
+   "slug": "conta-garantida-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "217101",
+   "modalidade": "Conta garantida - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "DEUTSCHE BANK S.A.BCO ALEMAO",
+     "cnpj8": "62331228",
+     "posicao": 1,
+     "taxa_mes": 1.24,
+     "taxa_ano": 15.97
+    },
+    {
+     "nome": "BANCO PAN",
+     "cnpj8": "59285411",
+     "posicao": 2,
+     "taxa_mes": 1.55,
+     "taxa_ano": 20.22
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 3,
+     "taxa_mes": 1.88,
+     "taxa_ano": 25.05
+    },
+    {
+     "nome": "BCO BMG S.A.",
+     "cnpj8": "61186680",
+     "posicao": 4,
+     "taxa_mes": 2.03,
+     "taxa_ano": 27.34
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 5,
+     "taxa_mes": 2.18,
+     "taxa_ano": 29.54
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 6,
+     "taxa_mes": 2.23,
+     "taxa_ano": 30.34
+    },
+    {
+     "nome": "BANCO JOHN DEERE S.A.",
+     "cnpj8": "91884981",
+     "posicao": 7,
+     "taxa_mes": 2.32,
+     "taxa_ano": 31.64
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 8,
+     "taxa_mes": 2.37,
+     "taxa_ano": 32.5
+    },
+    {
+     "nome": "BCO LUSO BRASILEIRO S.A.",
+     "cnpj8": "59118133",
+     "posicao": 9,
+     "taxa_mes": 2.51,
+     "taxa_ano": 34.61
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 10,
+     "taxa_mes": 2.59,
+     "taxa_ano": 35.95
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 11,
+     "taxa_mes": 2.6,
+     "taxa_ano": 36.08
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 12,
+     "taxa_mes": 2.78,
+     "taxa_ano": 38.94
+    },
+    {
+     "nome": "CARUANA SCFI",
+     "cnpj8": "09313766",
+     "posicao": 13,
+     "taxa_mes": 2.98,
+     "taxa_ano": 42.27
+    },
+    {
+     "nome": "OMNI BANCO S.A.",
+     "cnpj8": "60850229",
+     "posicao": 14,
+     "taxa_mes": 3.2,
+     "taxa_ano": 45.88
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 15,
+     "taxa_mes": 3.33,
+     "taxa_ano": 48.13
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 16,
+     "taxa_mes": 3.63,
+     "taxa_ano": 53.47
+    },
+    {
+     "nome": "BANCO TOPÁZIO S.A.",
+     "cnpj8": "07679404",
+     "posicao": 17,
+     "taxa_mes": 3.86,
+     "taxa_ano": 57.54
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 18,
+     "taxa_mes": 4.15,
+     "taxa_ano": 62.88
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 19,
+     "taxa_mes": 4.44,
+     "taxa_ano": 68.5
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 20,
+     "taxa_mes": 4.6,
+     "taxa_ano": 71.53
+    },
+    {
+     "nome": "BCO RIBEIRAO PRETO S.A.",
+     "cnpj8": "00517645",
+     "posicao": 21,
+     "taxa_mes": 5.37,
+     "taxa_ano": 87.37
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 22,
+     "taxa_mes": 5.4,
+     "taxa_ano": 88.07
+    },
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 23,
+     "taxa_mes": 5.42,
+     "taxa_ano": 88.41
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 24,
+     "taxa_mes": 6.21,
+     "taxa_ano": 106.05
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 25,
+     "taxa_mes": 6.57,
+     "taxa_ano": 114.51
+    },
+    {
+     "nome": "BCO PINE S.A.",
+     "cnpj8": "62144175",
+     "posicao": 26,
+     "taxa_mes": 8.1,
+     "taxa_ano": 154.65
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 27,
+     "taxa_mes": 8.27,
+     "taxa_ano": 159.6
+    },
+    {
+     "nome": "BCO AFINZ S.A. - BM",
+     "cnpj8": "04814563",
+     "posicao": 28,
+     "taxa_mes": 8.27,
+     "taxa_ano": 159.6
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 29,
+     "taxa_mes": 8.8,
+     "taxa_ano": 175.19
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 30,
+     "taxa_mes": 10.98,
+     "taxa_ano": 248.98
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 31,
+     "taxa_mes": 14.08,
+     "taxa_ano": 385.87
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 32,
+     "taxa_mes": 14.98,
+     "taxa_ano": 433.79
+    }
+   ]
+  },
+  {
+   "slug": "conta-garantida-pos-fixado-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "217204",
+   "modalidade": "Conta garantida - Pós-fixado referenciado em juros flutuantes",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO J.P. MORGAN S.A.",
+     "cnpj8": "33172537",
+     "posicao": 1,
+     "taxa_mes": 1.57,
+     "taxa_ano": 20.48
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 2,
+     "taxa_mes": 1.59,
+     "taxa_ano": 20.85
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 3,
+     "taxa_mes": 1.61,
+     "taxa_ano": 21.16
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 4,
+     "taxa_mes": 1.62,
+     "taxa_ano": 21.24
+    },
+    {
+     "nome": "OMNI BANCO S.A.",
+     "cnpj8": "60850229",
+     "posicao": 5,
+     "taxa_mes": 1.63,
+     "taxa_ano": 21.35
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 6,
+     "taxa_mes": 1.66,
+     "taxa_ano": 21.81
+    },
+    {
+     "nome": "BOFA MERRILL LYNCH BM S.A.",
+     "cnpj8": "62073200",
+     "posicao": 7,
+     "taxa_mes": 1.77,
+     "taxa_ano": 23.38
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 8,
+     "taxa_mes": 1.79,
+     "taxa_ano": 23.71
+    },
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 9,
+     "taxa_mes": 1.88,
+     "taxa_ano": 25.02
+    },
+    {
+     "nome": "BCO CITIBANK S.A.",
+     "cnpj8": "33479023",
+     "posicao": 10,
+     "taxa_mes": 1.94,
+     "taxa_ano": 25.87
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 11,
+     "taxa_mes": 1.96,
+     "taxa_ano": 26.17
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 12,
+     "taxa_mes": 2.02,
+     "taxa_ano": 27.11
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 13,
+     "taxa_mes": 2.05,
+     "taxa_ano": 27.55
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 14,
+     "taxa_mes": 2.06,
+     "taxa_ano": 27.75
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 15,
+     "taxa_mes": 2.06,
+     "taxa_ano": 27.77
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 16,
+     "taxa_mes": 2.07,
+     "taxa_ano": 27.85
+    },
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 17,
+     "taxa_mes": 2.18,
+     "taxa_ano": 29.6
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 18,
+     "taxa_mes": 2.2,
+     "taxa_ano": 29.86
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 19,
+     "taxa_mes": 2.38,
+     "taxa_ano": 32.58
+    },
+    {
+     "nome": "BCO LUSO BRASILEIRO S.A.",
+     "cnpj8": "59118133",
+     "posicao": 20,
+     "taxa_mes": 2.4,
+     "taxa_ano": 32.89
+    },
+    {
+     "nome": "BCO RIBEIRAO PRETO S.A.",
+     "cnpj8": "00517645",
+     "posicao": 21,
+     "taxa_mes": 2.48,
+     "taxa_ano": 34.12
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 22,
+     "taxa_mes": 2.57,
+     "taxa_ano": 35.66
+    },
+    {
+     "nome": "BCO MERCANTIL DO BRASIL S.A.",
+     "cnpj8": "17184037",
+     "posicao": 23,
+     "taxa_mes": 3.09,
+     "taxa_ano": 44.06
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 24,
+     "taxa_mes": 3.3,
+     "taxa_ano": 47.66
+    }
+   ]
+  },
+  {
+   "slug": "desconto-de-duplicatas",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "301101",
+   "modalidade": "Desconto de duplicatas - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 1,
+     "taxa_mes": 0.72,
+     "taxa_ano": 8.93
+    },
+    {
+     "nome": "BANCO DIGIO",
+     "cnpj8": "27098060",
+     "posicao": 2,
+     "taxa_mes": 1.04,
+     "taxa_ano": 13.26
+    },
+    {
+     "nome": "BCO MUFG BRASIL S.A.",
+     "cnpj8": "60498557",
+     "posicao": 3,
+     "taxa_mes": 1.07,
+     "taxa_ano": 13.6
+    },
+    {
+     "nome": "BCO CRÉDIT AGRICOLE BR S.A.",
+     "cnpj8": "75647891",
+     "posicao": 4,
+     "taxa_mes": 1.08,
+     "taxa_ano": 13.8
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 5,
+     "taxa_mes": 1.09,
+     "taxa_ano": 13.88
+    },
+    {
+     "nome": "BCO CITIBANK S.A.",
+     "cnpj8": "33479023",
+     "posicao": 6,
+     "taxa_mes": 1.11,
+     "taxa_ano": 14.15
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 7,
+     "taxa_mes": 1.11,
+     "taxa_ano": 14.22
+    },
+    {
+     "nome": "BCO J.P. MORGAN S.A.",
+     "cnpj8": "33172537",
+     "posicao": 8,
+     "taxa_mes": 1.14,
+     "taxa_ano": 14.54
+    },
+    {
+     "nome": "BOFA MERRILL LYNCH BM S.A.",
+     "cnpj8": "62073200",
+     "posicao": 9,
+     "taxa_mes": 1.15,
+     "taxa_ano": 14.65
+    },
+    {
+     "nome": "BCO HSBC S.A.",
+     "cnpj8": "53518684",
+     "posicao": 10,
+     "taxa_mes": 1.25,
+     "taxa_ano": 16.1
+    },
+    {
+     "nome": "BCO DE LAGE LANDEN BRASIL S.A.",
+     "cnpj8": "05040481",
+     "posicao": 11,
+     "taxa_mes": 1.28,
+     "taxa_ano": 16.49
+    },
+    {
+     "nome": "BCO BNP PARIBAS BRASIL S A",
+     "cnpj8": "01522368",
+     "posicao": 12,
+     "taxa_mes": 1.29,
+     "taxa_ano": 16.63
+    },
+    {
+     "nome": "BCO MERCEDES-BENZ S.A.",
+     "cnpj8": "60814191",
+     "posicao": 13,
+     "taxa_mes": 1.29,
+     "taxa_ano": 16.64
+    },
+    {
+     "nome": "BCO BRASILEIRO DE CRÉDITO S.A.",
+     "cnpj8": "01852137",
+     "posicao": 14,
+     "taxa_mes": 1.3,
+     "taxa_ano": 16.79
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 15,
+     "taxa_mes": 1.39,
+     "taxa_ano": 18.02
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 16,
+     "taxa_mes": 1.4,
+     "taxa_ano": 18.19
+    },
+    {
+     "nome": "BCO VOLKSWAGEN S.A",
+     "cnpj8": "59109165",
+     "posicao": 17,
+     "taxa_mes": 1.42,
+     "taxa_ano": 18.46
+    },
+    {
+     "nome": "BCO STELLANTIS S.A.",
+     "cnpj8": "62237425",
+     "posicao": 18,
+     "taxa_mes": 1.43,
+     "taxa_ano": 18.52
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 19,
+     "taxa_mes": 1.43,
+     "taxa_ano": 18.57
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 20,
+     "taxa_mes": 1.48,
+     "taxa_ano": 19.26
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 21,
+     "taxa_mes": 1.48,
+     "taxa_ano": 19.31
+    },
+    {
+     "nome": "BANCO ORIGINAL",
+     "cnpj8": "92894922",
+     "posicao": 22,
+     "taxa_mes": 1.49,
+     "taxa_ano": 19.43
+    },
+    {
+     "nome": "PICPAY BANK - BANCO MÚLTIPLO S.A",
+     "cnpj8": "09516419",
+     "posicao": 23,
+     "taxa_mes": 1.5,
+     "taxa_ano": 19.57
+    },
+    {
+     "nome": "AL5 S.A. SCFI",
+     "cnpj8": "27214112",
+     "posicao": 24,
+     "taxa_mes": 1.54,
+     "taxa_ano": 20.13
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 25,
+     "taxa_mes": 1.58,
+     "taxa_ano": 20.71
+    },
+    {
+     "nome": "BCO RENDIMENTO S.A.",
+     "cnpj8": "68900810",
+     "posicao": 26,
+     "taxa_mes": 1.66,
+     "taxa_ano": 21.83
+    },
+    {
+     "nome": "BCO YAMAHA MOTOR S.A.",
+     "cnpj8": "10371492",
+     "posicao": 27,
+     "taxa_mes": 1.69,
+     "taxa_ano": 22.28
+    },
+    {
+     "nome": "BANCO SEMEAR",
+     "cnpj8": "00795423",
+     "posicao": 28,
+     "taxa_mes": 1.7,
+     "taxa_ano": 22.42
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 29,
+     "taxa_mes": 1.71,
+     "taxa_ano": 22.53
+    },
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 30,
+     "taxa_mes": 1.75,
+     "taxa_ano": 23.15
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 31,
+     "taxa_mes": 1.87,
+     "taxa_ano": 24.85
+    },
+    {
+     "nome": "AGROLEND SCFI",
+     "cnpj8": "43774196",
+     "posicao": 32,
+     "taxa_mes": 1.92,
+     "taxa_ano": 25.66
+    },
+    {
+     "nome": "TENTOS S.A. CFI",
+     "cnpj8": "41498340",
+     "posicao": 33,
+     "taxa_mes": 1.94,
+     "taxa_ano": 25.9
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 34,
+     "taxa_mes": 1.98,
+     "taxa_ano": 26.58
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 35,
+     "taxa_mes": 2.01,
+     "taxa_ano": 26.92
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 36,
+     "taxa_mes": 2.02,
+     "taxa_ano": 27.07
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 37,
+     "taxa_mes": 2.08,
+     "taxa_ano": 28.09
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 38,
+     "taxa_mes": 2.23,
+     "taxa_ano": 30.35
+    },
+    {
+     "nome": "BCO GUANABARA S.A.",
+     "cnpj8": "31880826",
+     "posicao": 39,
+     "taxa_mes": 2.36,
+     "taxa_ano": 32.32
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 40,
+     "taxa_mes": 2.37,
+     "taxa_ano": 32.44
+    },
+    {
+     "nome": "BANCO RANDON S.A.",
+     "cnpj8": "11476673",
+     "posicao": 41,
+     "taxa_mes": 2.41,
+     "taxa_ano": 33.14
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 42,
+     "taxa_mes": 2.56,
+     "taxa_ano": 35.42
+    },
+    {
+     "nome": "BCO TRIANGULO S.A.",
+     "cnpj8": "17351180",
+     "posicao": 43,
+     "taxa_mes": 2.61,
+     "taxa_ano": 36.27
+    },
+    {
+     "nome": "BANCO MONEO S.A.",
+     "cnpj8": "07441209",
+     "posicao": 44,
+     "taxa_mes": 2.77,
+     "taxa_ano": 38.77
+    },
+    {
+     "nome": "GAZINCRED S.A. SCFI",
+     "cnpj8": "11760553",
+     "posicao": 45,
+     "taxa_mes": 2.93,
+     "taxa_ano": 41.39
+    },
+    {
+     "nome": "SANTINVEST S.A. - CFI",
+     "cnpj8": "00122327",
+     "posicao": 46,
+     "taxa_mes": 2.99,
+     "taxa_ano": 42.45
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 47,
+     "taxa_mes": 3.57,
+     "taxa_ano": 52.29
+    },
+    {
+     "nome": "HS FINANCEIRA",
+     "cnpj8": "07512441",
+     "posicao": 48,
+     "taxa_mes": 3.97,
+     "taxa_ano": 59.48
+    },
+    {
+     "nome": "AGORACRED S/A SCFI",
+     "cnpj8": "36321990",
+     "posicao": 49,
+     "taxa_mes": 4.14,
+     "taxa_ano": 62.75
+    },
+    {
+     "nome": "CARUANA SCFI",
+     "cnpj8": "09313766",
+     "posicao": 50,
+     "taxa_mes": 4.45,
+     "taxa_ano": 68.59
+    },
+    {
+     "nome": "SINOSSERRA S/A - SCFI",
+     "cnpj8": "22639377",
+     "posicao": 51,
+     "taxa_mes": 4.46,
+     "taxa_ano": 68.8
+    },
+    {
+     "nome": "BRB - BCO DE BRASILIA S.A.",
+     "cnpj8": "00000208",
+     "posicao": 52,
+     "taxa_mes": 4.47,
+     "taxa_ano": 68.94
+    },
+    {
+     "nome": "GOLCRED S/A - CFI",
+     "cnpj8": "07631026",
+     "posicao": 53,
+     "taxa_mes": 4.7,
+     "taxa_ano": 73.46
+    },
+    {
+     "nome": "VIA CERTA FINANCIADORA S.A. - CFI",
+     "cnpj8": "05192316",
+     "posicao": 54,
+     "taxa_mes": 4.76,
+     "taxa_ano": 74.77
+    },
+    {
+     "nome": "SCFI EFÍ S.A.",
+     "cnpj8": "37229413",
+     "posicao": 55,
+     "taxa_mes": 6.02,
+     "taxa_ano": 101.68
+    },
+    {
+     "nome": "NU FINANCEIRA S.A. CFI",
+     "cnpj8": "30680829",
+     "posicao": 56,
+     "taxa_mes": 7.18,
+     "taxa_ano": 129.81
+    }
+   ]
+  },
+  {
+   "slug": "desconto-de-cheques-pessoa-juridica",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "302101",
+   "modalidade": "Desconto de cheques - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 1,
+     "taxa_mes": 1.43,
+     "taxa_ano": 18.6
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 2,
+     "taxa_mes": 2.25,
+     "taxa_ano": 30.64
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 3,
+     "taxa_mes": 2.26,
+     "taxa_ano": 30.76
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 4,
+     "taxa_mes": 3.6,
+     "taxa_ano": 52.86
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 5,
+     "taxa_mes": 3.64,
+     "taxa_ano": 53.65
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 6,
+     "taxa_mes": 4.28,
+     "taxa_ano": 65.3
+    }
+   ]
+  },
+  {
+   "slug": "antecipacao-de-faturas-de-cartao",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "303101",
+   "modalidade": "Antecipação de faturas de cartão de crédito - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 1,
+     "taxa_mes": 0.98,
+     "taxa_ano": 12.47
+    },
+    {
+     "nome": "BCO HSBC S.A.",
+     "cnpj8": "53518684",
+     "posicao": 2,
+     "taxa_mes": 1.04,
+     "taxa_ano": 13.25
+    },
+    {
+     "nome": "BCO SAFRA S.A.",
+     "cnpj8": "58160789",
+     "posicao": 3,
+     "taxa_mes": 1.05,
+     "taxa_ano": 13.41
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 4,
+     "taxa_mes": 1.06,
+     "taxa_ano": 13.51
+    },
+    {
+     "nome": "BCO BS2 S.A.",
+     "cnpj8": "71027866",
+     "posicao": 5,
+     "taxa_mes": 1.08,
+     "taxa_ano": 13.72
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 6,
+     "taxa_mes": 1.11,
+     "taxa_ano": 14.16
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 7,
+     "taxa_mes": 1.15,
+     "taxa_ano": 14.64
+    },
+    {
+     "nome": "BANCO BRADESCARD",
+     "cnpj8": "04184779",
+     "posicao": 8,
+     "taxa_mes": 1.21,
+     "taxa_ano": 15.48
+    },
+    {
+     "nome": "SINOSSERRA S/A - SCFI",
+     "cnpj8": "22639377",
+     "posicao": 9,
+     "taxa_mes": 1.23,
+     "taxa_ano": 15.8
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 10,
+     "taxa_mes": 1.25,
+     "taxa_ano": 16.07
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 11,
+     "taxa_mes": 1.38,
+     "taxa_ano": 17.83
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 12,
+     "taxa_mes": 1.39,
+     "taxa_ano": 18.01
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 13,
+     "taxa_mes": 1.45,
+     "taxa_ano": 18.81
+    },
+    {
+     "nome": "AGORACRED S/A SCFI",
+     "cnpj8": "36321990",
+     "posicao": 14,
+     "taxa_mes": 1.6,
+     "taxa_ano": 20.99
+    },
+    {
+     "nome": "PORTOSEG S.A. CFI",
+     "cnpj8": "04862600",
+     "posicao": 15,
+     "taxa_mes": 1.6,
+     "taxa_ano": 21.01
+    },
+    {
+     "nome": "BCO RIBEIRAO PRETO S.A.",
+     "cnpj8": "00517645",
+     "posicao": 16,
+     "taxa_mes": 2.6,
+     "taxa_ano": 36.08
+    }
+   ]
+  },
+  {
+   "slug": "vendor",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "404101",
+   "modalidade": "Vendor - Prefixado",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "SINOSSERRA S/A - SCFI",
+     "cnpj8": "22639377",
+     "posicao": 1,
+     "taxa_mes": 0.3,
+     "taxa_ano": 3.62
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 2,
+     "taxa_mes": 1.51,
+     "taxa_ano": 19.7
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 3,
+     "taxa_mes": 1.55,
+     "taxa_ano": 20.24
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 4,
+     "taxa_mes": 1.91,
+     "taxa_ano": 25.54
+    }
+   ]
+  },
+  {
+   "slug": "adiantamento-sobre-contratos-de-cambio",
+   "segmento": "Pessoa Jurídica",
+   "codigo_segmento": "2",
+   "codigo_modalidade": "502205",
+   "modalidade": "Adiantamento sobre contratos de câmbio (ACC) - Pós-fixado referenciado em moeda estrangeira",
+   "tipo": "diaria",
+   "inicio": "2026-12-04",
+   "fim": "2026-12-10",
+   "instituicoes": [
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 1,
+     "taxa_mes": 0.15,
+     "taxa_ano": 1.79
+    },
+    {
+     "nome": "BCO SUMITOMO MITSUI BRASIL S.A.",
+     "cnpj8": "60518222",
+     "posicao": 2,
+     "taxa_mes": 0.42,
+     "taxa_ano": 5.1
+    },
+    {
+     "nome": "SCOTIABANK BRASIL",
+     "cnpj8": "29030467",
+     "posicao": 3,
+     "taxa_mes": 0.42,
+     "taxa_ano": 5.17
+    },
+    {
+     "nome": "BCO MIZUHO S.A.",
+     "cnpj8": "61088183",
+     "posicao": 4,
+     "taxa_mes": 0.43,
+     "taxa_ano": 5.25
+    },
+    {
+     "nome": "BCO CITIBANK S.A.",
+     "cnpj8": "33479023",
+     "posicao": 5,
+     "taxa_mes": 0.46,
+     "taxa_ano": 5.67
+    },
+    {
+     "nome": "BBVA BRASIL BI S.A.",
+     "cnpj8": "45283173",
+     "posicao": 6,
+     "taxa_mes": 0.46,
+     "taxa_ano": 5.7
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 7,
+     "taxa_mes": 0.47,
+     "taxa_ano": 5.73
+    },
+    {
+     "nome": "BANCO BTG PACTUAL S.A.",
+     "cnpj8": "30306294",
+     "posicao": 8,
+     "taxa_mes": 0.49,
+     "taxa_ano": 6.0
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 9,
+     "taxa_mes": 0.49,
+     "taxa_ano": 6.04
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 10,
+     "taxa_mes": 0.5,
+     "taxa_ano": 6.18
+    },
+    {
+     "nome": "BCO HSBC S.A.",
+     "cnpj8": "53518684",
+     "posicao": 11,
+     "taxa_mes": 0.51,
+     "taxa_ano": 6.24
+    },
+    {
+     "nome": "DEUTSCHE BANK S.A.BCO ALEMAO",
+     "cnpj8": "62331228",
+     "posicao": 12,
+     "taxa_mes": 0.51,
+     "taxa_ano": 6.28
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 13,
+     "taxa_mes": 0.52,
+     "taxa_ano": 6.36
+    },
+    {
+     "nome": "BCO ABC BRASIL S.A.",
+     "cnpj8": "28195667",
+     "posicao": 14,
+     "taxa_mes": 0.55,
+     "taxa_ano": 6.8
+    },
+    {
+     "nome": "BOC BRASIL",
+     "cnpj8": "07450604",
+     "posicao": 15,
+     "taxa_mes": 0.55,
+     "taxa_ano": 6.82
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 16,
+     "taxa_mes": 0.56,
+     "taxa_ano": 6.9
+    },
+    {
+     "nome": "BCO CAIXA GERAL BRASIL S.A.",
+     "cnpj8": "33466988",
+     "posicao": 17,
+     "taxa_mes": 0.57,
+     "taxa_ano": 7.05
+    },
+    {
+     "nome": "OURIBANK S.A.",
+     "cnpj8": "78632767",
+     "posicao": 18,
+     "taxa_mes": 0.58,
+     "taxa_ano": 7.17
+    },
+    {
+     "nome": "BCO RABOBANK INTL BRASIL S.A.",
+     "cnpj8": "01023570",
+     "posicao": 19,
+     "taxa_mes": 0.59,
+     "taxa_ano": 7.26
+    },
+    {
+     "nome": "BCO VOTORANTIM S.A.",
+     "cnpj8": "59588111",
+     "posicao": 20,
+     "taxa_mes": 0.63,
+     "taxa_ano": 7.79
+    },
+    {
+     "nome": "BCO DO NORDESTE DO BRASIL S.A.",
+     "cnpj8": "07237373",
+     "posicao": 21,
+     "taxa_mes": 0.63,
+     "taxa_ano": 7.87
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 22,
+     "taxa_mes": 0.64,
+     "taxa_ano": 7.92
+    },
+    {
+     "nome": "BANCO COOPERATIVO SICREDI",
+     "cnpj8": "01181521",
+     "posicao": 23,
+     "taxa_mes": 0.65,
+     "taxa_ano": 8.07
+    },
+    {
+     "nome": "BCO INDUSTRIAL DO BRASIL S.A.",
+     "cnpj8": "31895683",
+     "posicao": 24,
+     "taxa_mes": 0.66,
+     "taxa_ano": 8.16
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 25,
+     "taxa_mes": 0.66,
+     "taxa_ano": 8.22
+    },
+    {
+     "nome": "BCO SOFISA S.A.",
+     "cnpj8": "60889128",
+     "posicao": 26,
+     "taxa_mes": 0.68,
+     "taxa_ano": 8.52
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 27,
+     "taxa_mes": 0.72,
+     "taxa_ano": 8.93
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 28,
+     "taxa_mes": 0.75,
+     "taxa_ano": 9.37
+    },
+    {
+     "nome": "BCO FIBRA S.A.",
+     "cnpj8": "58616418",
+     "posicao": 29,
+     "taxa_mes": 0.76,
+     "taxa_ano": 9.47
+    },
+    {
+     "nome": "BCO C6 S.A.",
+     "cnpj8": "31872495",
+     "posicao": 30,
+     "taxa_mes": 0.86,
+     "taxa_ano": 10.82
+    },
+    {
+     "nome": "BCO LA PROVINCIA B AIRES BCE",
+     "cnpj8": "44189447",
+     "posicao": 31,
+     "taxa_mes": 0.91,
+     "taxa_ano": 11.5
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-de-mercado-prefixado",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "903101",
+   "modalidade": "Financiamento imobiliário com taxas de mercado - Prefixado",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 1,
+     "taxa_mes": 1.16,
+     "taxa_ano": 14.81
+    },
+    {
+     "nome": "BCO XP S.A.",
+     "cnpj8": "33264668",
+     "posicao": 2,
+     "taxa_mes": 1.17,
+     "taxa_ano": 15.0
+    },
+    {
+     "nome": "APE POUPEX",
+     "cnpj8": "00655522",
+     "posicao": 3,
+     "taxa_mes": 1.47,
+     "taxa_ano": 19.08
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-de-mercado-tr",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "903201",
+   "modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "APE POUPEX",
+     "cnpj8": "00655522",
+     "posicao": 1,
+     "taxa_mes": 0.75,
+     "taxa_ano": 9.41
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 2,
+     "taxa_mes": 0.79,
+     "taxa_ano": 9.89
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 3,
+     "taxa_mes": 0.86,
+     "taxa_ano": 10.79
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 4,
+     "taxa_mes": 0.87,
+     "taxa_ano": 10.93
+    },
+    {
+     "nome": "BANCO COOPERATIVO SICREDI",
+     "cnpj8": "01181521",
+     "posicao": 5,
+     "taxa_mes": 0.9,
+     "taxa_ano": 11.37
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 6,
+     "taxa_mes": 0.9,
+     "taxa_ano": 11.39
+    },
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 7,
+     "taxa_mes": 0.95,
+     "taxa_ano": 11.97
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 8,
+     "taxa_mes": 0.96,
+     "taxa_ano": 12.19
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 9,
+     "taxa_mes": 0.98,
+     "taxa_ano": 12.4
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 10,
+     "taxa_mes": 0.98,
+     "taxa_ano": 12.41
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 11,
+     "taxa_mes": 1.0,
+     "taxa_ano": 12.65
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 12,
+     "taxa_mes": 1.1,
+     "taxa_ano": 14.05
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-de-mercado-ipca",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "903203",
+   "modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "BCO RODOBENS S.A.",
+     "cnpj8": "33603457",
+     "posicao": 1,
+     "taxa_mes": 0.0,
+     "taxa_ano": 0.0
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 2,
+     "taxa_mes": 0.79,
+     "taxa_ano": 9.92
+    },
+    {
+     "nome": "OXY CH",
+     "cnpj8": "18282093",
+     "posicao": 3,
+     "taxa_mes": 1.0,
+     "taxa_ano": 12.71
+    },
+    {
+     "nome": "BCO DAYCOVAL S.A",
+     "cnpj8": "62232889",
+     "posicao": 4,
+     "taxa_mes": 1.21,
+     "taxa_ano": 15.48
+    },
+    {
+     "nome": "BANCO BARI S.A.",
+     "cnpj8": "00556603",
+     "posicao": 5,
+     "taxa_mes": 1.29,
+     "taxa_ano": 16.63
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-reguladas-prefixado",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "905101",
+   "modalidade": "Financiamento imobiliário com taxas reguladas - Prefixado",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 1,
+     "taxa_mes": 0.86,
+     "taxa_ano": 10.8
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-reguladas-tr",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "905201",
+   "modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 1,
+     "taxa_mes": 0.64,
+     "taxa_ano": 7.92
+    },
+    {
+     "nome": "BANCO INTER",
+     "cnpj8": "00416968",
+     "posicao": 2,
+     "taxa_mes": 0.76,
+     "taxa_ano": 9.45
+    },
+    {
+     "nome": "APE POUPEX",
+     "cnpj8": "00655522",
+     "posicao": 3,
+     "taxa_mes": 0.78,
+     "taxa_ano": 9.76
+    },
+    {
+     "nome": "BCO DO EST. DO PA S.A.",
+     "cnpj8": "04913711",
+     "posicao": 4,
+     "taxa_mes": 0.8,
+     "taxa_ano": 10.08
+    },
+    {
+     "nome": "BANCO SICOOB S.A.",
+     "cnpj8": "02038232",
+     "posicao": 5,
+     "taxa_mes": 0.8,
+     "taxa_ano": 10.09
+    },
+    {
+     "nome": "BCO DO ESTADO DO RS S.A.",
+     "cnpj8": "92702067",
+     "posicao": 6,
+     "taxa_mes": 0.83,
+     "taxa_ano": 10.4
+    },
+    {
+     "nome": "BCO DO EST. DE SE S.A.",
+     "cnpj8": "13009717",
+     "posicao": 7,
+     "taxa_mes": 0.84,
+     "taxa_ano": 10.52
+    },
+    {
+     "nome": "BANCO COOPERATIVO SICREDI",
+     "cnpj8": "01181521",
+     "posicao": 8,
+     "taxa_mes": 0.84,
+     "taxa_ano": 10.54
+    },
+    {
+     "nome": "BCO BANESTES S.A.",
+     "cnpj8": "28127603",
+     "posicao": 9,
+     "taxa_mes": 0.84,
+     "taxa_ano": 10.61
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 10,
+     "taxa_mes": 0.86,
+     "taxa_ano": 10.86
+    },
+    {
+     "nome": "BCO BRADESCO S.A.",
+     "cnpj8": "60746948",
+     "posicao": 11,
+     "taxa_mes": 0.93,
+     "taxa_ano": 11.8
+    },
+    {
+     "nome": "BCO SANTANDER (BRASIL) S.A.",
+     "cnpj8": "90400888",
+     "posicao": 12,
+     "taxa_mes": 0.94,
+     "taxa_ano": 11.85
+    },
+    {
+     "nome": "ITAÚ UNIBANCO S.A.",
+     "cnpj8": "60701190",
+     "posicao": 13,
+     "taxa_mes": 0.94,
+     "taxa_ano": 11.85
+    }
+   ]
+  },
+  {
+   "slug": "financiamento-imobiliario-taxas-reguladas-ipca",
+   "segmento": "Pessoa Física",
+   "codigo_segmento": "1",
+   "codigo_modalidade": "905203",
+   "modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em IPCA",
+   "tipo": "mensal",
+   "ano_mes": "2026-11",
+   "mes": "Nov-2026",
+   "instituicoes": [
+    {
+     "nome": "CAIXA ECONOMICA FEDERAL",
+     "cnpj8": "00360305",
+     "posicao": 1,
+     "taxa_mes": 0.39,
+     "taxa_ano": 4.84
+    },
+    {
+     "nome": "BCO DO BRASIL S.A.",
+     "cnpj8": "00000000",
+     "posicao": 2,
+     "taxa_mes": 0.88,
+     "taxa_ano": 11.05
+    }
+   ]
+  }
+ ]
+}
