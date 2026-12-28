@@ -300,6 +300,9 @@
       return r.sistema === "price" ? N.moeda(r.parcelaPriceCentavos)
         : N.moeda(r.primeiraParcelaCentavos) + " a " + N.moeda(r.ultimaParcelaCentavos);
     }
+    /* O sistema entra na tabela por este mapa de lista fechada, e nunca
+       como o texto que veio do formulário. */
+    function rotuloSistema(s) { return s === "sac" ? "SAC" : "Price"; }
     resCmp.textContent = "";
     var rol = document.createElement("div");
     rol.className = "rolagem";
@@ -309,7 +312,7 @@
       "<th scope=\"col\">Oferta B</th></tr></thead><tbody>" +
       celula("Valor", N.moeda(rA.valorCentavos), N.moeda(rB.valorCentavos)) +
       celula("Taxa", N.br(rA.taxaMensal * 100, 2) + "% ao mês", N.br(rB.taxaMensal * 100, 2) + "% ao mês") +
-      celula("Parcelas", String(rA.parcelas) + " (" + rA.sistema + ")", String(rB.parcelas) + " (" + rB.sistema + ")") +
+      celula("Parcelas", String(rA.parcelas) + " (" + rotuloSistema(rA.sistema) + ")", String(rB.parcelas) + " (" + rotuloSistema(rB.sistema) + ")") +
       celula("Parcela", parcelaDe(rA), parcelaDe(rB)) +
       celula("IOF", N.moeda(rA.iof.totalCentavos), N.moeda(rB.iof.totalCentavos)) +
       celula("Total de juros", N.moeda(rA.totalJurosCentavos), N.moeda(rB.totalJurosCentavos)) +
