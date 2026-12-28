@@ -1751,3 +1751,7 @@
     ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6694 para 0,6399.
 [2026-12-28 14:17:31 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6694 -> 0.6399
     ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6694 para 0,6399.
+[2026-12-28 16:17:29 +0000] Câmbio USD/BRL - compra: 5.6772 -> 5.6685
+    ↳ Câmbio USD/BRL - compra: caiu de 5,6772 para 5,6685.
+[2026-12-28 16:17:29 +0000] Câmbio EUR/BRL - venda: 6.0765000 -> 6.0529000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0765 para 6,0529.
