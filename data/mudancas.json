@@ -1,6 +1,29 @@
 {
   "coletas": [
     {
+      "base": "6c097c2e8d3384c5e033d8382e27f68b4f8b972a",
+      "commit": null,
+      "gerado_em": "2026-12-28T10:18:09-03:00",
+      "novas": [
+        {
+          "codigo": 4389,
+          "data": "24/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.87",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.92",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "71ad3f79fa51a0214d125bb26891454c863b0909",
       "commit": "6c097c2e8d3384c5e033d8382e27f68b4f8b972a",
       "gerado_em": "2026-12-28T09:18:03-03:00",
@@ -970,29 +993,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "ac03873b57c52dbc9535f4e43bb2ae85926ca466",
-      "commit": "4020902b53c1fa06cc8b51feee668305a67e7a3d",
-      "gerado_em": "2026-12-17T19:49:31-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "17/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.61",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.66",
-          "nome": "Selic - acumulada no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
