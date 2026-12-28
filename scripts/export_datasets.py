@@ -36,7 +36,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SLUG = "observatorio-de-taxas"
-TITULO_KAGGLE = "Brazilian Economic Indicators — Observatório de Taxas"
+TITULO_KAGGLE = "Brazilian Indicators — Observatório de Taxas"
 
 README_MODELO = """---
 license: other
