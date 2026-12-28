@@ -139,6 +139,15 @@ ARTIGOS = [
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
         "audio_segundos": 438,
+        "imagem": "ilustracao-cuba.jpg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": ("Observatório de Taxas, gerada por inteligência artificial "
+                           "(Muse Image, modelo de geração de imagens da Meta)"),
+        "imagem_alt": ("Ilustração de uma bandeira dividida ao meio, com a metade dos Estados "
+                       "Unidos à esquerda e a de Cuba à direita, o tecido desgastado, rasgado e "
+                       "sujo de petróleo, com a silhueta de um porto ao fundo"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
     },
     {
         "slug": "ipca-15-dezembro-2026-fecha-2026-em-5-08",
@@ -2475,6 +2484,14 @@ dia, não dado oficial novo. A PTAX de hoje sai no fechamento da tarde e este te
 nesta mesma página com o número oficial.</p>
 </div>
 
+<figure class="foto">
+<img src="ilustracao-cuba.jpg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração de uma bandeira dividida ao meio, com a metade dos Estados Unidos à esquerda e a de Cuba à direita, o tecido desgastado, rasgado e sujo de petróleo, com a silhueta de um porto ao fundo"/>
+<figcaption>Uma bandeira só, metade Estados Unidos e metade Cuba, desgastada e suja de petróleo.
+Ilustração: Observatório de Taxas, gerada por inteligência artificial (Muse Image, modelo de
+geração de imagens da Meta). É a ilustração desta matéria, não uma foto do ataque.</figcaption>
+</figure>
+
 <p class="resposta">Os Estados Unidos bombardearam uma instalação militar e um estaleiro naval no
 porto de Havana na madrugada desta segunda, 28 de dezembro. O presidente Donald Trump disse que as
 forças americanas lançaram um ataque de precisão para eliminar o que chamou de programa ofensivo
@@ -2586,7 +2603,7 @@ de combustível. A conta aqui é a do que já aconteceu até a manhã de 28 de d
 <li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda, fechamento de 24 de dezembro de 2026 a 5,6779 reais, consultado na coleta do Observatório em 28 de dezembro de 2026.</li>
 <li>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de Combustíveis, semana de 13 a 19 de dezembro de 2026, consultado na coleta do Observatório em 27 de dezembro de 2026.</li>
 <li>Abertura do dólar comercial de 28 de dezembro de 2026, 5,6829 reais às 9h02, alta de 0,6 por cento, conferida na cobertura do mercado da mesma manhã. O dólar comercial não é série coletada pelo Observatório, e por isso o gráfico desta página mostra a PTAX, que é a série da casa.</li>
-<li>Foto: esta notícia sai sem foto. Até a publicação, nenhuma imagem do ataque com licença livre e origem verificada estava disponível. As imagens de fumaça sobre o porto que circularam de manhã são de agências de notícias, sem licença de republicação, e um vídeo viral sobre o tema foi desmentido por checadores por ser de outro conflito, de 2024. Se uma imagem livre e verificada do evento for publicada, ela entra nesta página com o crédito.</li>
+<li>Imagem: esta notícia não tem foto do evento. Até a publicação, nenhuma imagem do ataque com licença livre e origem verificada estava disponível. As imagens de fumaça sobre o porto que circularam de manhã são de agências de notícias, sem licença de republicação, e um vídeo viral sobre o tema foi desmentido por checadores por ser de outro conflito, de 2024. A matéria é ilustrada pela imagem gerada por inteligência artificial que abre este texto, com o crédito junto a ela.</li>
 </ul>
 <p class="mut">Quando a PTAX de 28 de dezembro for publicada pelo Banco Central, este texto será
 atualizado na mesma página, com o fechamento oficial, a variação sobre 24 de dezembro e a data de

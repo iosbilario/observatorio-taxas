@@ -674,7 +674,8 @@ def bloco_noticias_home() -> str:
     titulo = re.sub(r"(\d+(?:,\d+)?) por cento", r"\1%", a["h1"])
     resumo = re.sub(r"(\d+(?:,\d+)?) por cento", r"\1%", a["resumo"])
     credito = a.get("imagem_credito", "")
-    credito_html = (f'<span class="noticia-destaque-credito">Foto de {esc(credito)}</span>'
+    rotulo = "Ilustração de" if a.get("imagem_tipo") == "ilustracao" else "Foto de"
+    credito_html = (f'<span class="noticia-destaque-credito">{rotulo} {esc(credito)}</span>'
                     if credito else "")
     destaque = (
         f'<a class="noticia-destaque" href="noticias/{a["slug"]}/">'

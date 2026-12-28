@@ -1202,7 +1202,10 @@ class Noticias(unittest.TestCase):
             "nenhuma série coletada pelo Observatório mostra efeito do\nataque",
             "não é recomendação de investimento",
             "Fontes consultadas",
-            "sai sem foto",
+            "esta notícia não tem foto do evento",
+            "ilustrada pela imagem gerada por inteligência artificial",
+            "Ilustração: Observatório de Taxas, gerada por inteligência "
+            "artificial (Muse Image, modelo de\ngeração de imagens da Meta)",
             "US strikes on Cuba: What we know so far",
         ):
             self.assertIn(trecho, self.cuba)
@@ -1218,11 +1221,18 @@ class Noticias(unittest.TestCase):
         self.assertIn("frame-src 'self'", self.cuba)
         self.assertIn('href="../../combustiveis/"', self.cuba)
         self.assertIn('href="../../indicadores/dolar/"', self.cuba)
-        # Sem foto: nenhum figure de foto e o og:image é o padrão do site.
-        self.assertNotIn('class="foto"', self.cuba)
+        # Sem foto do evento: a matéria é ilustrada pela imagem gerada por
+        # IA, com figure e crédito junto, e o og:image é a ilustração.
+        self.assertIn('class="foto"', self.cuba)
+        self.assertIn('src="ilustracao-cuba.jpg"', self.cuba)
+        self.assertIn("não uma foto do ataque", self.cuba)
         self.assertIn('<meta property="og:image" '
-                      'content="https://observatoriodetaxas.tec.br/og-image.png"/>',
+                      'content="https://observatoriodetaxas.tec.br/noticias/'
+                      'ataque-dos-eua-a-cuba-dolar-e-combustiveis/'
+                      'ilustracao-cuba.jpg"/>',
                       self.cuba)
+        self.assertTrue(
+            (DOCS / "noticias" / SLUG_CUBA / "ilustracao-cuba.jpg").is_file())
         # Narração presente e metadados do dia.
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.cuba)
         self.assertTrue((DOCS / "noticias" / SLUG_CUBA / "audio.mp3").is_file())
@@ -1230,16 +1240,15 @@ class Noticias(unittest.TestCase):
                       self.cuba)
 
     def test_hub_mostra_miniatura_de_todas_as_materias(self):
-        # Desde o lote de fotos de 21/12/2026 as matérias têm foto e os
-        # cartões do hub levam miniatura. A matéria do ataque a Cuba, de
-        # 28/12/2026, é a exceção registrada: saiu sem foto porque nenhuma
-        # imagem do evento com licença livre e origem verificada existia
-        # na publicação, e o cartão dela sai sem miniatura, no formato
-        # coberto pelo contrato da home em
+        # Desde o lote de fotos de 21/12/2026 todas as matérias têm imagem
+        # e todos os cartões do hub levam miniatura. A matéria do ataque a
+        # Cuba, de 28/12/2026, saiu sem foto do evento (nenhuma com licença
+        # livre e origem verificada) e fechou a conta no mesmo dia com a
+        # ilustração gerada por IA. O comportamento de cartão sem foto
+        # segue coberto pelo contrato da home em
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
-        sem_foto = [a for a in build_noticias.ARTIGOS if not a.get("imagem")]
-        self.assertEqual([a["slug"] for a in sem_foto], [SLUG_CUBA])
+        self.assertEqual(len(com_foto), len(build_noticias.ARTIGOS))
         self.assertEqual(self.hub.count('class="com-foto"'), len(com_foto))
         self.assertEqual(self.hub.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
@@ -1263,20 +1272,25 @@ class Noticias(unittest.TestCase):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        # A mais recente é a do ataque a Cuba (28/12/2026), que saiu sem
-        # foto porque nenhuma imagem do evento com licença livre e origem
-        # verificada existia na publicação. Sem foto na mais recente, o
-        # bloco inteiro volta ao formato atual de cartões, como prevê o
-        # contrato de render_index.bloco_noticias_home e o teste
-        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual. O
-        # destaque de vidro volta sozinho quando a matéria mais recente
-        # tiver foto de novo, e a geometria dele segue conferida abaixo.
+        # A mais recente é a do ataque a Cuba (28/12/2026), ilustrada pela
+        # imagem gerada por IA, então ela vira o destaque de vidro sobre a
+        # ilustração, com o crédito rotulado como ilustração. O formato
+        # sem imagem na mais recente segue coberto por
+        # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual, e a
+        # geometria do destaque segue conferida abaixo.
         self.assertEqual(recentes[0]["slug"], SLUG_CUBA)
-        self.assertFalse(recentes[0].get("imagem"))
-        self.assertTrue(bloco.startswith('<div class="guias-grade">'))
-        self.assertNotIn("noticia-destaque", bloco)
+        self.assertTrue(recentes[0].get("imagem"))
+        self.assertTrue(bloco.startswith('<div class="noticias-home">'))
         self.assertIn(
-            f'<a class="guia-card" href="noticias/{SLUG_CUBA}/">', bloco)
+            f'<a class="noticia-destaque" href="noticias/{SLUG_CUBA}/">',
+            bloco)
+        self.assertIn(
+            '<img class="noticia-destaque-foto" '
+            f'src="noticias/{SLUG_CUBA}/{recentes[0]["imagem"]}"', bloco)
+        self.assertIn("Ataque dos Estados Unidos a Cuba: o que pode mudar "
+                      "no dólar e nos combustíveis do Brasil", bloco)
+        self.assertIn(f'Ilustração de {recentes[0]["imagem_credito"]}', bloco)
+        self.assertNotIn("Foto de Observatório de Taxas", bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.
         seguintes = recentes[1:]
         com_foto = [a for a in seguintes if a.get("imagem")]
