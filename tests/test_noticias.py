@@ -1244,7 +1244,7 @@ class Noticias(unittest.TestCase):
         self.assertIn('<meta property="article:published_time" content="2026-12-28"/>',
                       self.cuba)
 
-    def test_credito_novembro_recorde_embed_e_sem_audio(self):
+    def test_credito_novembro_recorde_embed_e_narracao(self):
         for trecho in (
             "Situação em 28 de dezembro de 2026",
             "5,2 por cento",
@@ -1267,9 +1267,12 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../correcao/"', self.credito)
         self.assertIn('class="foto"', self.credito)
         self.assertIn('src="ilustracao-credito.svg"', self.credito)
-        # Sem narração nesta publicação: nada de player nem de áudio velho.
-        self.assertNotIn("<audio", self.credito)
-        self.assertNotIn("ouvir.js", self.credito)
+        # Narração presente, como nas demais notícias: a matéria saiu
+        # sem áudio no PR #270 e a narração entrou na correção do mesmo
+        # dia, com o player e o audio.mp3 na pasta da matéria.
+        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.credito)
+        self.assertTrue(
+            (DOCS / "noticias" / SLUG_CREDITO / "audio.mp3").is_file())
         self.assertTrue(
             (DOCS / "noticias" / SLUG_CREDITO / "ilustracao-credito.svg").is_file())
 

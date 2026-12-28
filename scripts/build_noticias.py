@@ -135,6 +135,8 @@ ARTIGOS = [
                    "O endividamento das famílias voltou a 50,1 por cento da renda em outubro."),
         "publicado": date(2026, 12, 28),
         "revisado": date(2026, 12, 28),
+        "audio": "audio.mp3",
+        "audio_segundos": 422,
         "imagem": "ilustracao-credito.svg",
         "imagem_tipo": "ilustracao",
         "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
@@ -2727,7 +2729,7 @@ da nota do Banco Central de 28 de dezembro, com referência a novembro de 2026, 
 são de outubro, pela defasagem da divulgação.</p>
 
 <h2>Para continuar a conta</h2>
-<p><a class="pill" href="../../indicadores/inadimplencia/">Indicador de inadimplência</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../correcao/">Correção monetária</a> <a class="pill" href="../../reajuste/">Calculadora de reajuste</a> <a class="pill" href="../../indicadores/selic/">Indicador da Selic</a></p>
+<p><a class="pill" href="../../indicadores/inadimplencia/">Indicador de inadimplência</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../correcao/">Correção monetária</a> <a class="pill" href="../../reajuste/">Calculadora de reajuste</a> <a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a></p>
 
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
