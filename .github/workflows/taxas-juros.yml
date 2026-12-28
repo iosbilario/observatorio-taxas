@@ -1,0 +1,69 @@
+# ============================================================================
+# taxas-juros.yml — Coleta semanal das taxas de juros de crédito por
+# instituição (serviço Olinda taxaJuros v2 do Banco Central).
+#
+# Passo separado da coleta horária do SGS (monitor.yml) de propósito: a fonte
+# tem defasagem habitual de 14 dias úteis entre a janela e a publicação, e
+# coletar todo dia não ganha nada. Este job só atualiza o retrato
+# data/taxas_juros.json; as páginas são geradas a partir dele pelo pipeline
+# normal (build_indicadores.py chama build_juros.py), na coleta seguinte do
+# monitor ou no próximo merge.
+#
+# Falha em qualquer modalidade aborta o coletor sem tocar no retrato
+# anterior, e o job termina em erro para a falha aparecer.
+# ============================================================================
+name: taxas-juros
+
+on:
+  schedule:
+    # Quarta, 13h47 UTC (10h47 em Brasília), fora do minuto zero. As janelas
+    # de cinco dias úteis saem ao longo da semana; a quarta pega a mais nova
+    # sem disputar horário com a coleta horária (minuto 17).
+    - cron: "47 13 * * 3"
+  workflow_dispatch:         # execução manual pela aba Actions
+
+permissions:
+  contents: write            # necessário para o commit/push automático
+
+# Não disputa com outra coleta de juros; a do monitor é outro grupo.
+concurrency:
+  group: taxas-juros
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        # Pinado por SHA de commit (supply-chain). Tag: v6.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      # requirements.txt é um lock (versões exatas + hashes), igual ao
+      # monitor.yml: --require-hashes falha se algo divergir do esperado.
+      - name: Instalar dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Coletar taxas de juros por instituição (Olinda taxaJuros v2)
+        run: python scripts/fetch_juros.py
+
+      - name: Commit + push se o retrato mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/taxas_juros.json
+          if git diff --cached --quiet; then
+            echo "Retrato sem mudança — nada a commitar."
+          else
+            git commit -m "chore: taxas de juros por instituição $(date -u +%Y-%m-%d)"
+            # Se a main andou durante a coleta (merge de PR), o push direto é
+            # rejeitado: o script rebaseia e tenta de novo, como no monitor.
+            bash scripts/push_snapshot.sh
+          fi
