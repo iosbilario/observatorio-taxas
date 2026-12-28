@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "d4e42e5d4cbb581a",
+  "hash": "ab90637f73bbbb71",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1552,8 +1552,12 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "c0d9165e51614d19",
-  "lastmod": "2026-12-24"
+  "hash": "465cf1fefa56a201",
+  "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
+  "hash": "ec991164ccee745e",
+  "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/noticias/el-nino-19-bilhoes-prejuizo-prevencao/": {
   "hash": "41f89afaa8d851c8",

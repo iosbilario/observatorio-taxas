@@ -125,6 +125,22 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "ataque-dos-eua-a-cuba-dolar-e-combustiveis",
+        "titulo": "Ataque dos EUA a Cuba: o que pode mudar no dólar e nos combustíveis",
+        "h1": "Ataque dos Estados Unidos a Cuba: o que pode mudar no dólar e nos combustíveis do Brasil",
+        "desc": ("Os Estados Unidos bombardearam uma instalação militar e um estaleiro naval no porto "
+                 "de Havana na madrugada de 28 de dezembro. Veja os dois canais que ligam o ataque ao "
+                 "Brasil, o petróleo e o câmbio, e o que as séries do Observatório já mostram e o que "
+                 "ainda não mostram."),
+        "resumo": ("O petróleo oscilou de manhã e o dólar abriu em alta, mas nenhuma série coletada pelo "
+                   "site mostra efeito do ataque até aqui. A PTAX de hoje, no fechamento, é o primeiro "
+                   "número oficial dessa história para o Brasil."),
+        "publicado": date(2026, 12, 28),
+        "revisado": date(2026, 12, 28),
+        "audio": "audio.mp3",
+        "audio_segundos": 438,
+    },
+    {
         "slug": "ipca-15-dezembro-2026-fecha-2026-em-5-08",
         "titulo": "IPCA-15 sobe 0,67% em dezembro e fecha 2026 em 5,08%",
         "h1": "IPCA-15 sobe 0,67 por cento em dezembro e fecha 2026 em 5,08 por cento",
@@ -2448,7 +2464,137 @@ mediana do IPCA de 2026 em 5,20 por cento. Tratado na
 fechamento oficial do ano e a data de revisão.</p>
 """
 
+
+def corpo_ataque_cuba() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 28 de dezembro de 2026, de manhã.</strong> Os Estados Unidos atacaram alvos
+militares no porto de Havana nesta madrugada. Até a publicação deste texto, nenhuma série coletada
+pelo Observatório mostra efeito do ataque. O que houve até aqui foi oscilação de mercado dentro do
+dia, não dado oficial novo. A PTAX de hoje sai no fechamento da tarde e este texto será atualizado
+nesta mesma página com o número oficial.</p>
+</div>
+
+<p class="resposta">Os Estados Unidos bombardearam uma instalação militar e um estaleiro naval no
+porto de Havana na madrugada desta segunda, 28 de dezembro. O presidente Donald Trump disse que as
+forças americanas lançaram um ataque de precisão para eliminar o que chamou de programa ofensivo
+cubano de drones e mísseis, e afirmou que os dois alvos foram destruídos. O secretário de Defesa,
+Pete Hegseth, disse que caças F-35 executaram os ataques, sob o Comando Sul dos Estados Unidos.
+Segundo autoridades americanas ouvidas pela CBS News, a operação começou às 2h da madrugada, atingiu
+quatro galpões, foi disparada de fora do espaço aéreo cubano e não há novos ataques previstos. Trump
+disse à Fox News que foram lançadas 32 bombas guiadas de precisão, e um jornalista da AFP em Havana
+ouviu seis explosões na capital.</p>
+
+<p>O governo de Cuba confirmou o ataque e informou que uma pessoa ficou ferida. O Ministério das
+Relações Exteriores de Cuba chamou a ação de ato de agressão injustificado e de violação flagrante do
+direito internacional e da Carta da ONU, e Cuba nega que represente uma ameaça aos Estados Unidos.
+Rússia, China e Irã condenaram o ataque. Moscou falou em ato de agressão não provocada, Pequim disse
+condenar fortemente o uso da força contra um Estado soberano e o porta-voz da chancelaria do Irã
+chamou a ação de crime e agressão militar. O Itamaraty também condenou o ataque e afirmou que a
+operação violou o direito internacional e a Carta da ONU.</p>
+
+<h2>Primeiro canal: o petróleo e o preço do combustível</h2>
+<p>Ataque no Caribe costuma mexer primeiro com o petróleo, porque o mercado lê risco em cima da
+oferta. Desta vez, a leitura foi contida. O Brent, a referência internacional, teve um repique rápido
+nas primeiras horas e estabilizou. Por volta das 9h de Brasília, subia 0,19 por cento, a 90,97
+dólares o barril, segundo a Reuters. É oscilação de uma manhã, não uma disparada.</p>
+<p>Mesmo quando o petróleo sobe de verdade, o preço da bomba no Brasil não responde no mesmo dia,
+por três motivos. O primeiro é que reajuste de refinaria não é diário nem automático, e entre o
+barril e a bomba ainda entram distribuição, revenda, impostos e a mistura com etanol e biodiesel. O
+segundo é que a régua pública do preço é semanal. A ANP pesquisa os postos numa semana e publica a
+média dias depois. O terceiro é o que a nossa coleta mostra agora: a semana mais recente pesquisada
+é a de 13 a 19 de dezembro, anterior ao ataque, e ela fechou com a gasolina comum a 6,45 reais o
+litro na média nacional, levantada em 4.289 postos.</p>
+<ul>
+<li><strong>Gasolina comum, 6,45 reais o litro.</strong> Média nacional da semana de 13 a 19 de dezembro de 2026.</li>
+<li><strong>Etanol hidratado, 4,38 reais o litro.</strong> Mesma semana, em 3.661 postos.</li>
+<li><strong>Óleo diesel, 6,80 reais o litro e botijão de 13 kg a 116,06 reais.</strong> Mesma semana da ANP.</li>
+</ul>
+<p>A primeira semana pesquisada que inclui o dia do ataque é a de 27 de dezembro a 2 de janeiro, que
+a ANP publica no começo de janeiro. Se algum repasse existir, é nela e nas seguintes que ele pode
+aparecer, e é isso que a seção de combustíveis do site vai mostrar quando os dados saírem. A página
+completa, com a média de cada estado para gasolina e botijão, fica em
+<a href="../../combustiveis/">Combustíveis</a>.</p>
+
+<h2>Segundo canal: o câmbio e os contratos em dólar</h2>
+<p>O dólar comercial abriu a segunda em alta de 0,6 por cento, a 5,6829 reais às 9h02, e devolveu
+parte da alta ao longo da manhã. Cotação de tela é o humor do mercado na hora, e ela ainda não vale
+para nenhum contrato. A última PTAX oficial é a de 24 de dezembro, 5,6779 reais na venda, da série 1
+do SGS do Banco Central, que é a série que este site coleta.</p>
+<p>A PTAX de hoje é o primeiro número oficial desta história para o Brasil. Ela é a média das
+consultas do Banco Central ao mercado ao longo da manhã e sai no começo da tarde. É ela que está
+escrita em contrato de importação, fatura de serviço de fora, dívida em dólar e cláusula de
+reajuste cambial. Um compromisso de mil dólares convertido pela última PTAX custa 5.677,90 reais.
+Pela PTAX de hoje, vai custar o que o boletim do fechamento disser, e a diferença entre os dois
+números é o tamanho concreto, em reais, do que o ataque fez com o câmbio brasileiro neste primeiro
+dia. Os pregões de 29 e 30 de dezembro completam a conta, porque a PTAX de 30 de dezembro é a
+referência de fim de ano para contratos e balanços.</p>
+
+<h2>O gráfico, com dados do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta
+de gráficos do Observatório, mostrando a série 1 do Banco Central, a PTAX de venda, desde novembro de
+2026. Ele se atualiza sozinho a cada coleta, então o fechamento de hoje entra aqui sem ninguém
+precisar trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1&amp;de=2026-11&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Dólar PTAX de venda, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Dólar PTAX de venda, em reais, série 1 do SGS do Banco Central. Gráfico vivo do
+Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/dolar/">Indicador do dólar</a>.</figcaption>
+</figure>
+
+<h2>O que os dados mostram até agora</h2>
+<p><strong>Até a publicação deste texto, nenhuma série coletada pelo Observatório mostra efeito do
+ataque.</strong> A PTAX mais recente continua sendo a de 24 de dezembro e a semana mais recente da
+ANP terminou em 19 de dezembro, antes do ataque. O que existe por enquanto é preço de tela dentro do
+dia, no petróleo e no câmbio, e preço de tela é ponto de partida de conversa, não é o número que
+entra em contrato nem o que a ANP vai publicar. Efeito, se houver, vai ter data e fonte: o fechamento
+da PTAX de hoje, a sustentação ou não do Brent nos próximos dias e as próximas semanas da pesquisa
+da ANP.</p>
+
+<h2>O que observar</h2>
+<ul>
+<li><strong>PTAX de fechamento de hoje.</strong> Sai no começo da tarde e atualiza este texto, na mesma página,
+com a variação sobre os 5,6779 reais de 24 de dezembro.</li>
+<li><strong>Pregões de 29 e 30 de dezembro.</strong> São os últimos do ano. A PTAX de 30 de dezembro fecha a
+referência de 2026 para contratos e balanços.</li>
+<li><strong>Semanas da ANP de 27 de dezembro em diante.</strong> São as primeiras que podem trazer repasse de
+petróleo para a bomba, se o Brent se sustentar em outro patamar.</li>
+<li><strong>Boletim Focus de 4 de janeiro.</strong> É o primeiro que pode incorporar o choque nas projeções de
+câmbio e de inflação de 2027.</li>
+</ul>
+<p>Este texto é informativo e não é recomendação de investimento nem previsão de câmbio ou de preço
+de combustível. A conta aqui é a do que já aconteceu até a manhã de 28 de dezembro, com fonte e data.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../indicadores/dolar/">Indicador do dólar PTAX</a>
+<a class="pill" href="../../combustiveis/">Combustíveis</a>
+<a class="pill" href="../../guias/dolar-ptax/">Guia do dólar PTAX</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Reuters. <a href="https://www.reuters.com/world/americas/us-strikes-cuba-what-we-know-so-far-2026-12-28/">US strikes on Cuba: What we know so far</a>, com as declarações de Trump e de Hegseth, a posição do Ministério das Relações Exteriores de Cuba e a reação da Rússia. Publicado em 28 de dezembro de 2026.</li>
+<li>Reuters. Preços do petróleo se estabilizam após alta repentina causada por ataque dos EUA a Cuba, com o Brent a 90,97 dólares por volta das 9h de Brasília, alta de 0,19 por cento. Publicado em 28 de dezembro de 2026.</li>
+<li>Associated Press. Cobertura dos ataques a Havana e das reações internacionais, distribuída em 28 de dezembro de 2026, incluindo a informação do governo cubano de que uma pessoa ficou ferida.</li>
+<li>CNN. What we know about the US strikes on Cuba, 28 de dezembro de 2026, com a foto geolocalizada da fumaça sobre o porto de Havana e as informações de autoridades americanas à CBS News sobre o horário, os quatro galpões atingidos e a ausência de novos ataques previstos.</li>
+<li>Le Monde. World reacts to US strike on Cuba, 28 de dezembro de 2026, com as condenações da China, da Rússia, do Irã e do Brasil.</li>
+<li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda, fechamento de 24 de dezembro de 2026 a 5,6779 reais, consultado na coleta do Observatório em 28 de dezembro de 2026.</li>
+<li>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de Combustíveis, semana de 13 a 19 de dezembro de 2026, consultado na coleta do Observatório em 27 de dezembro de 2026.</li>
+<li>Abertura do dólar comercial de 28 de dezembro de 2026, 5,6829 reais às 9h02, alta de 0,6 por cento, conferida na cobertura do mercado da mesma manhã. O dólar comercial não é série coletada pelo Observatório, e por isso o gráfico desta página mostra a PTAX, que é a série da casa.</li>
+<li>Foto: esta notícia sai sem foto. Até a publicação, nenhuma imagem do ataque com licença livre e origem verificada estava disponível. As imagens de fumaça sobre o porto que circularam de manhã são de agências de notícias, sem licença de republicação, e um vídeo viral sobre o tema foi desmentido por checadores por ser de outro conflito, de 2024. Se uma imagem livre e verificada do evento for publicada, ela entra nesta página com o crédito.</li>
+</ul>
+<p class="mut">Quando a PTAX de 28 de dezembro for publicada pelo Banco Central, este texto será
+atualizado na mesma página, com o fechamento oficial, a variação sobre 24 de dezembro e a data de
+revisão.</p>
+"""
+
 CORPOS = {
+    "ataque-dos-eua-a-cuba-dolar-e-combustiveis": corpo_ataque_cuba,
     "ipca-15-dezembro-2026-fecha-2026-em-5-08": corpo_ipca15_dezembro,
     "focus-ipca-2027-5-38-pib-0-60": corpo_focus_21_12,
     "el-nino-19-bilhoes-prejuizo-prevencao": corpo_el_nino_prevencao,
