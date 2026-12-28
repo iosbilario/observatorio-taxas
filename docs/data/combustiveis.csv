@@ -1,0 +1,1580 @@
+﻿granularidade;abrangencia;produto;referencia;unidade;preco_medio;preco_minimo;preco_maximo;postos_pesquisados
+semanal;Brasil;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,45;5,19;8,99;4289
+semanal;Brasil;Etanol hidratado;13/12/2026 a 19/12/2026;R$/l;4,38;3,59;6,6;3661
+semanal;Brasil;Óleo diesel;13/12/2026 a 19/12/2026;R$/l;6,8;5,75;8,89;1726
+semanal;Brasil;GNV;13/12/2026 a 19/12/2026;R$/m³;4,84;3,99;6,55;318
+semanal;Brasil;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;116,06;79,99;161,0;3134
+semanal;Acre;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,37;6,99;8,26;15
+semanal;Acre;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;127,65;115,0;140,0;28
+semanal;Alagoas;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;6,22;7,67;59
+semanal;Alagoas;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;107,72;87,99;120,0;48
+semanal;Amapá;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,44;6,15;6,6;6
+semanal;Amapá;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;136,66;135,0;138,0;3
+semanal;Amazonas;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,45;5,97;8,99;54
+semanal;Amazonas;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;132,43;118,0;150,0;78
+semanal;Bahia;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;5,88;7,39;212
+semanal;Bahia;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;123,22;85,99;150,0;157
+semanal;Ceará;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,73;5,62;7,2;133
+semanal;Ceará;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;117,28;100,0;135,0;78
+semanal;Distrito Federal;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,5;6,18;6,69;50
+semanal;Distrito Federal;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;107,39;100,0;119,99;32
+semanal;Espírito Santo;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,44;6,09;7,19;86
+semanal;Espírito Santo;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;106,71;96,99;120,0;62
+semanal;Goiás;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;5,19;6,87;177
+semanal;Goiás;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,91;84,0;138,0;138
+semanal;Maranhão;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,17;5,59;7,54;108
+semanal;Maranhão;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;132,32;110,0;140,0;88
+semanal;Mato Grosso;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,7;5,73;7,07;83
+semanal;Mato Grosso;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;127,77;95,0;145,0;84
+semanal;Mato Grosso do Sul;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,41;6,05;7,29;58
+semanal;Mato Grosso do Sul;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;119,39;100,0;160,0;63
+semanal;Minas Gerais;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,36;5,67;6,99;436
+semanal;Minas Gerais;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,42;80,0;148,0;354
+semanal;Pará;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,34;5,57;7,42;90
+semanal;Pará;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;116,68;89,5;145,0;96
+semanal;Paraíba;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,23;5,99;6,55;67
+semanal;Paraíba;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;109,81;92,99;125,0;52
+semanal;Paraná;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,67;5,57;7,38;257
+semanal;Paraná;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;114,8;95,0;135,0;216
+semanal;Pernambuco;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,64;5,79;7,29;175
+semanal;Pernambuco;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;105,06;90,0;130,0;127
+semanal;Piauí;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,47;5,85;6,89;54
+semanal;Piauí;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,64;99,99;130,0;22
+semanal;Rio de Janeiro;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,6;6,08;7,59;285
+semanal;Rio de Janeiro;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;105,0;85,0;151,99;147
+semanal;Rio Grande do Norte;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;5,99;5,78;6,79;28
+semanal;Rio Grande do Norte;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;118,17;97,0;135,0;29
+semanal;Rio Grande do Sul;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,32;5,85;7,43;333
+semanal;Rio Grande do Sul;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;119,24;95,0;161,0;273
+semanal;Rondônia;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,4;6,99;8,29;63
+semanal;Rondônia;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;130,91;115,0;150,0;57
+semanal;Roraima;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,57;7,57;7,57;15
+semanal;Roraima;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;145,04;135,0;156,0;21
+semanal;Santa Catarina;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,33;5,75;6,99;167
+semanal;Santa Catarina;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;121,58;94,99;145,0;91
+semanal;São Paulo;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,37;5,29;8,97;1201
+semanal;São Paulo;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;117,68;79,99;150,0;718
+semanal;Sergipe;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,83;6,7;6,92;32
+semanal;Sergipe;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,69;100,0;120,0;35
+semanal;Tocantins;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,79;5,85;7,29;45
+semanal;Tocantins;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;134,1;120,0;145,0;37
+mensal;Brasil;Gasolina comum;07/2001;R$/l;1,6814;;;18708
+mensal;Brasil;Gasolina comum;08/2001;R$/l;1,711;;;29950
+mensal;Brasil;Gasolina comum;09/2001;R$/l;1,718;;;34530
+mensal;Brasil;Gasolina comum;10/2001;R$/l;1,7787;;;44072
+mensal;Brasil;Gasolina comum;11/2001;R$/l;1,7802;;;36267
+mensal;Brasil;Gasolina comum;12/2001;R$/l;1,7747;;;40362
+mensal;Brasil;Gasolina comum;01/2002;R$/l;1,5875;;;43470
+mensal;Brasil;Gasolina comum;02/2002;R$/l;1,5088;;;38348
+mensal;Brasil;Gasolina comum;03/2002;R$/l;1,5739;;;38410
+mensal;Brasil;Gasolina comum;04/2002;R$/l;1,7129;;;47414
+mensal;Brasil;Gasolina comum;05/2002;R$/l;1,7219;;;49569
+mensal;Brasil;Gasolina comum;06/2002;R$/l;1,7107;;;38863
+mensal;Brasil;Gasolina comum;07/2002;R$/l;1,7668;;;57752
+mensal;Brasil;Gasolina comum;08/2002;R$/l;1,7508;;;46852
+mensal;Brasil;Gasolina comum;09/2002;R$/l;1,7424;;;39964
+mensal;Brasil;Gasolina comum;10/2002;R$/l;1,761;;;41545
+mensal;Brasil;Gasolina comum;11/2002;R$/l;1,9776;;;36226
+mensal;Brasil;Gasolina comum;12/2002;R$/l;2,0005;;;44705
+mensal;Brasil;Gasolina comum;01/2003;R$/l;2,1599;;;36694
+mensal;Brasil;Gasolina comum;02/2003;R$/l;2,2233;;;36200
+mensal;Brasil;Gasolina comum;03/2003;R$/l;2,2152;;;39311
+mensal;Brasil;Gasolina comum;04/2003;R$/l;2,195;;;42127
+mensal;Brasil;Gasolina comum;05/2003;R$/l;2,1133;;;36221
+mensal;Brasil;Gasolina comum;06/2003;R$/l;2,026;;;40291
+mensal;Brasil;Gasolina comum;07/2003;R$/l;1,9708;;;41828
+mensal;Brasil;Gasolina comum;08/2003;R$/l;1,9751;;;35935
+mensal;Brasil;Gasolina comum;09/2003;R$/l;2,0032;;;43291
+mensal;Brasil;Gasolina comum;10/2003;R$/l;1,9974;;;37608
+mensal;Brasil;Gasolina comum;11/2003;R$/l;1,9931;;;35911
+mensal;Brasil;Gasolina comum;12/2003;R$/l;1,9984;;;44759
+mensal;Brasil;Gasolina comum;01/2004;R$/l;2,007;;;35766
+mensal;Brasil;Gasolina comum;02/2004;R$/l;2,0025;;;35740
+mensal;Brasil;Gasolina comum;03/2004;R$/l;1,9813;;;44631
+mensal;Brasil;Gasolina comum;04/2004;R$/l;1,9715;;;35862
+mensal;Brasil;Gasolina comum;05/2004;R$/l;2,086;;;43335
+mensal;Brasil;Gasolina comum;06/2004;R$/l;2,157;;;56676
+mensal;Brasil;Gasolina comum;07/2004;R$/l;2,203;;;50174
+mensal;Brasil;Gasolina comum;08/2004;R$/l;2,226;;;60595
+mensal;Brasil;Gasolina comum;09/2004;R$/l;2,232;;;52104
+mensal;Brasil;Gasolina comum;10/2004;R$/l;2,262;;;49917
+mensal;Brasil;Gasolina comum;11/2004;R$/l;2,214;;;59375
+mensal;Brasil;Gasolina comum;12/2004;R$/l;2,303;;;52358
+mensal;Brasil;Gasolina comum;01/2005;R$/l;2,296;;;58210
+mensal;Brasil;Gasolina comum;02/2005;R$/l;2,285;;;46568
+mensal;Brasil;Gasolina comum;03/2005;R$/l;2,291;;;56656
+mensal;Brasil;Gasolina comum;04/2005;R$/l;2,302;;;49555
+mensal;Brasil;Gasolina comum;05/2005;R$/l;2,283;;;58946
+mensal;Brasil;Gasolina comum;06/2005;R$/l;2,256;;;52438
+mensal;Brasil;Gasolina comum;07/2005;R$/l;2,267;;;49437
+mensal;Brasil;Gasolina comum;08/2005;R$/l;2,273;;;31856
+mensal;Brasil;Gasolina comum;09/2005;R$/l;2,401;;;31701
+mensal;Brasil;Gasolina comum;10/2005;R$/l;2,47;;;43735
+mensal;Brasil;Gasolina comum;11/2005;R$/l;2,478;;;56700
+mensal;Brasil;Gasolina comum;12/2005;R$/l;2,483;;;49443
+mensal;Brasil;Gasolina comum;01/2006;R$/l;2,511;;;57239
+mensal;Brasil;Gasolina comum;02/2006;R$/l;2,523;;;42334
+mensal;Brasil;Gasolina comum;03/2006;R$/l;2,587;;;56264
+mensal;Brasil;Gasolina comum;04/2006;R$/l;2,595;;;46927
+mensal;Brasil;Gasolina comum;05/2006;R$/l;2,582;;;56298
+mensal;Brasil;Gasolina comum;06/2006;R$/l;2,545;;;49579
+mensal;Brasil;Gasolina comum;07/2006;R$/l;2,557;;;50363
+mensal;Brasil;Gasolina comum;08/2006;R$/l;2,559;;;57666
+mensal;Brasil;Gasolina comum;09/2006;R$/l;2,554;;;48062
+mensal;Brasil;Gasolina comum;10/2006;R$/l;2,547;;;47567
+mensal;Brasil;Gasolina comum;11/2006;R$/l;2,538;;;47122
+mensal;Brasil;Gasolina comum;12/2006;R$/l;2,531;;;42822
+mensal;Brasil;Gasolina comum;01/2007;R$/l;2,523;;;57029
+mensal;Brasil;Gasolina comum;02/2007;R$/l;2,516;;;49770
+mensal;Brasil;Gasolina comum;03/2007;R$/l;2,518;;;49574
+mensal;Brasil;Gasolina comum;04/2007;R$/l;2,532;;;49276
+mensal;Brasil;Gasolina comum;05/2007;R$/l;2,54;;;61607
+mensal;Brasil;Gasolina comum;06/2007;R$/l;2,527;;;49165
+mensal;Brasil;Gasolina comum;07/2007;R$/l;2,507;;;57896
+mensal;Brasil;Gasolina comum;08/2007;R$/l;2,487;;;41748
+mensal;Brasil;Gasolina comum;09/2007;R$/l;2,471;;;34809
+mensal;Brasil;Gasolina comum;10/2007;R$/l;2,475;;;43783
+mensal;Brasil;Gasolina comum;11/2007;R$/l;2,487;;;34848
+mensal;Brasil;Gasolina comum;12/2007;R$/l;2,509;;;38031
+mensal;Brasil;Gasolina comum;01/2008;R$/l;2,505;;;40313
+mensal;Brasil;Gasolina comum;02/2008;R$/l;2,488;;;34858
+mensal;Brasil;Gasolina comum;03/2008;R$/l;2,493;;;34901
+mensal;Brasil;Gasolina comum;04/2008;R$/l;2,493;;;43667
+mensal;Brasil;Gasolina comum;05/2008;R$/l;2,494;;;35086
+mensal;Brasil;Gasolina comum;06/2008;R$/l;2,49;;;35248
+mensal;Brasil;Gasolina comum;07/2008;R$/l;2,495;;;44034
+mensal;Brasil;Gasolina comum;08/2008;R$/l;2,5;;;35120
+mensal;Brasil;Gasolina comum;09/2008;R$/l;2,506;;;35278
+mensal;Brasil;Gasolina comum;10/2008;R$/l;2,508;;;44140
+mensal;Brasil;Gasolina comum;11/2008;R$/l;2,513;;;35239
+mensal;Brasil;Gasolina comum;12/2008;R$/l;2,518;;;44117
+mensal;Brasil;Gasolina comum;01/2009;R$/l;2,516;;;35207
+mensal;Brasil;Gasolina comum;02/2009;R$/l;2,518;;;35163
+mensal;Brasil;Gasolina comum;03/2009;R$/l;2,514;;;41341
+mensal;Brasil;Gasolina comum;04/2009;R$/l;2,5;;;37968
+mensal;Brasil;Gasolina comum;05/2009;R$/l;2,487;;;35271
+mensal;Brasil;Gasolina comum;06/2009;R$/l;2,488;;;40658
+mensal;Brasil;Gasolina comum;07/2009;R$/l;2,492;;;38666
+mensal;Brasil;Gasolina comum;08/2009;R$/l;2,498;;;18357
+mensal;Brasil;Gasolina comum;09/2009;R$/l;2,488;;;18424
+mensal;Brasil;Gasolina comum;10/2009;R$/l;2,528;;;26218
+mensal;Brasil;Gasolina comum;11/2009;R$/l;2,551;;;31319
+mensal;Brasil;Gasolina comum;12/2009;R$/l;2,556;;;35282
+mensal;Brasil;Gasolina comum;01/2010;R$/l;2,586;;;30979
+mensal;Brasil;Gasolina comum;02/2010;R$/l;2,611;;;32503
+mensal;Brasil;Gasolina comum;03/2010;R$/l;2,578;;;42412
+mensal;Brasil;Gasolina comum;04/2010;R$/l;2,555;;;34423
+mensal;Brasil;Gasolina comum;05/2010;R$/l;2,55;;;35934
+mensal;Brasil;Gasolina comum;06/2010;R$/l;2,534;;;41355
+mensal;Brasil;Gasolina comum;07/2010;R$/l;2,534;;;34592
+mensal;Brasil;Gasolina comum;08/2010;R$/l;2,542;;;40852
+mensal;Brasil;Gasolina comum;09/2010;R$/l;2,544;;;37097
+mensal;Brasil;Gasolina comum;10/2010;R$/l;2,572;;;34698
+mensal;Brasil;Gasolina comum;11/2010;R$/l;2,589;;;42551
+mensal;Brasil;Gasolina comum;12/2010;R$/l;2,602;;;35557
+mensal;Brasil;Gasolina comum;01/2011;R$/l;2,612;;;38727
+mensal;Brasil;Gasolina comum;02/2011;R$/l;2,622;;;30554
+mensal;Brasil;Gasolina comum;03/2011;R$/l;2,67;;;43565
+mensal;Brasil;Gasolina comum;04/2011;R$/l;2,824;;;34850
+mensal;Brasil;Gasolina comum;05/2011;R$/l;2,842;;;41022
+mensal;Brasil;Gasolina comum;06/2011;R$/l;2,738;;;37301
+mensal;Brasil;Gasolina comum;07/2011;R$/l;2,735;;;34782
+mensal;Brasil;Gasolina comum;08/2011;R$/l;2,736;;;42852
+mensal;Brasil;Gasolina comum;09/2011;R$/l;2,742;;;35324
+mensal;Brasil;Gasolina comum;10/2011;R$/l;2,75;;;38927
+mensal;Brasil;Gasolina comum;11/2011;R$/l;2,746;;;39189
+mensal;Brasil;Gasolina comum;12/2011;R$/l;2,75;;;34893
+mensal;Brasil;Gasolina comum;01/2012;R$/l;2,743;;;41443
+mensal;Brasil;Gasolina comum;02/2012;R$/l;2,734;;;36060
+mensal;Brasil;Gasolina comum;03/2012;R$/l;2,74;;;35411
+mensal;Brasil;Gasolina comum;04/2012;R$/l;2,742;;;35411
+mensal;Brasil;Gasolina comum;05/2012;R$/l;2,737;;;42736
+mensal;Brasil;Gasolina comum;06/2012;R$/l;2,731;;;34762
+mensal;Brasil;Gasolina comum;07/2012;R$/l;2,729;;;39703
+mensal;Brasil;Gasolina comum;08/2012;R$/l;2,725;;;38425
+mensal;Brasil;Gasolina comum;09/2012;R$/l;2,723;;;34710
+mensal;Brasil;Gasolina comum;10/2012;R$/l;2,731;;;42544
+mensal;Brasil;Gasolina comum;11/2012;R$/l;2,747;;;35563
+mensal;Brasil;Gasolina comum;12/2012;R$/l;2,754;;;36046
+mensal;Brasil;Gasolina comum;01/2013;R$/l;2,763;;;41990
+mensal;Brasil;Gasolina comum;02/2013;R$/l;2,887;;;34664
+mensal;Brasil;Gasolina comum;03/2013;R$/l;2,886;;;34663
+mensal;Brasil;Gasolina comum;04/2013;R$/l;2,876;;;39290
+mensal;Brasil;Gasolina comum;05/2013;R$/l;2,862;;;38624
+mensal;Brasil;Gasolina comum;06/2013;R$/l;2,848;;;34590
+mensal;Brasil;Gasolina comum;07/2013;R$/l;2,839;;;42206
+mensal;Brasil;Gasolina comum;08/2013;R$/l;2,835;;;35609
+mensal;Brasil;Gasolina comum;09/2013;R$/l;2,834;;;37335
+mensal;Brasil;Gasolina comum;10/2013;R$/l;2,834;;;40480
+mensal;Brasil;Gasolina comum;11/2013;R$/l;2,841;;;34574
+mensal;Brasil;Gasolina comum;12/2013;R$/l;2,946;;;39688
+mensal;Brasil;Gasolina comum;01/2014;R$/l;2,956;;;38021
+mensal;Brasil;Gasolina comum;02/2014;R$/l;2,955;;;34536
+mensal;Brasil;Gasolina comum;03/2014;R$/l;2,98;;;36567
+mensal;Brasil;Gasolina comum;04/2014;R$/l;2,988;;;40925
+mensal;Brasil;Gasolina comum;05/2014;R$/l;2,978;;;34438
+mensal;Brasil;Gasolina comum;06/2014;R$/l;2,966;;;36480
+mensal;Brasil;Gasolina comum;07/2014;R$/l;2,957;;;40985
+mensal;Brasil;Gasolina comum;08/2014;R$/l;2,96;;;34448
+mensal;Brasil;Gasolina comum;09/2014;R$/l;2,963;;;39519
+mensal;Brasil;Gasolina comum;10/2014;R$/l;2,96;;;37883
+mensal;Brasil;Gasolina comum;11/2014;R$/l;3,009;;;34316
+mensal;Brasil;Gasolina comum;12/2014;R$/l;3,031;;;42745
+mensal;Brasil;Gasolina comum;01/2015;R$/l;3,032;;;34414
+mensal;Brasil;Gasolina comum;02/2015;R$/l;3,301;;;34078
+mensal;Brasil;Gasolina comum;03/2015;R$/l;3,323;;;39073
+mensal;Brasil;Gasolina comum;04/2015;R$/l;3,308;;;37269
+mensal;Brasil;Gasolina comum;05/2015;R$/l;3,299;;;33871
+mensal;Brasil;Gasolina comum;06/2015;R$/l;3,301;;;39539
+mensal;Brasil;Gasolina comum;07/2015;R$/l;3,296;;;36463
+mensal;Brasil;Gasolina comum;08/2015;R$/l;3,295;;;20698
+mensal;Brasil;Gasolina comum;09/2015;R$/l;3,277;;;13475
+mensal;Brasil;Gasolina comum;10/2015;R$/l;3,48;;;14226
+mensal;Brasil;Gasolina comum;11/2015;R$/l;3,576;;;17843
+mensal;Brasil;Gasolina comum;12/2015;R$/l;3,633;;;24507
+mensal;Brasil;Gasolina comum;01/2016;R$/l;3,676;;;22761
+mensal;Brasil;Gasolina comum;02/2016;R$/l;3,71;;;24756
+mensal;Brasil;Gasolina comum;03/2016;R$/l;3,73;;;26434
+mensal;Brasil;Gasolina comum;04/2016;R$/l;3,717;;;22743
+mensal;Brasil;Gasolina comum;05/2016;R$/l;3,674;;;26393
+mensal;Brasil;Gasolina comum;06/2016;R$/l;3,646;;;24764
+mensal;Brasil;Gasolina comum;07/2016;R$/l;3,638;;;22686
+mensal;Brasil;Gasolina comum;08/2016;R$/l;3,651;;;27838
+mensal;Brasil;Gasolina comum;09/2016;R$/l;3,648;;;23221
+mensal;Brasil;Gasolina comum;10/2016;R$/l;3,662;;;24478
+mensal;Brasil;Gasolina comum;11/2016;R$/l;3,671;;;26093
+mensal;Brasil;Gasolina comum;12/2016;R$/l;3,734;;;23221
+mensal;Brasil;Gasolina comum;01/2017;R$/l;3,768;;;26373
+mensal;Brasil;Gasolina comum;02/2017;R$/l;3,755;;;20404
+mensal;Brasil;Gasolina comum;03/2017;R$/l;3,687;;;27073
+mensal;Brasil;Gasolina comum;04/2017;R$/l;3,635;;;22713
+mensal;Brasil;Gasolina comum;05/2017;R$/l;3,617;;;27610
+mensal;Brasil;Gasolina comum;06/2017;R$/l;3,548;;;23375
+mensal;Brasil;Gasolina comum;07/2017;R$/l;3,553;;;23377
+mensal;Brasil;Gasolina comum;08/2017;R$/l;3,781;;;14838
+mensal;Brasil;Gasolina comum;09/2017;R$/l;3,881;;;12508
+mensal;Brasil;Gasolina comum;10/2017;R$/l;3,895;;;15370
+mensal;Brasil;Gasolina comum;11/2017;R$/l;4,004;;;12806
+mensal;Brasil;Gasolina comum;12/2017;R$/l;4,085;;;12542
+mensal;Brasil;Gasolina comum;01/2018;R$/l;4,189;;;27471
+mensal;Brasil;Gasolina comum;02/2018;R$/l;4,208;;;23032
+mensal;Brasil;Gasolina comum;03/2018;R$/l;4,199;;;24090
+mensal;Brasil;Gasolina comum;04/2018;R$/l;4,215;;;25483
+mensal;Brasil;Gasolina comum;05/2018;R$/l;4,314;;;21203
+mensal;Brasil;Gasolina comum;06/2018;R$/l;4,552;;;22757
+mensal;Brasil;Gasolina comum;07/2018;R$/l;4,492;;;25523
+mensal;Brasil;Gasolina comum;08/2018;R$/l;4,447;;;26503
+mensal;Brasil;Gasolina comum;09/2018;R$/l;4,625;;;23112
+mensal;Brasil;Gasolina comum;10/2018;R$/l;4,717;;;27682
+mensal;Brasil;Gasolina comum;11/2018;R$/l;4,59;;;24409
+mensal;Brasil;Gasolina comum;12/2018;R$/l;4,365;;;23221
+mensal;Brasil;Gasolina comum;01/2019;R$/l;4,268;;;29056
+mensal;Brasil;Gasolina comum;02/2019;R$/l;4,19;;;23251
+mensal;Brasil;Gasolina comum;03/2019;R$/l;4,305;;;23219
+mensal;Brasil;Gasolina comum;04/2019;R$/l;4,437;;;27385
+mensal;Brasil;Gasolina comum;05/2019;R$/l;4,552;;;24841
+mensal;Brasil;Gasolina comum;06/2019;R$/l;4,468;;;23235
+mensal;Brasil;Gasolina comum;07/2019;R$/l;4,351;;;28065
+mensal;Brasil;Gasolina comum;08/2019;R$/l;4,316;;;24149
+mensal;Brasil;Gasolina comum;09/2019;R$/l;4,326;;;25045
+mensal;Brasil;Gasolina comum;10/2019;R$/l;4,38;;;27201
+mensal;Brasil;Gasolina comum;11/2019;R$/l;4,413;;;23235
+mensal;Brasil;Gasolina comum;12/2019;R$/l;4,531;;;26228
+mensal;Brasil;Gasolina comum;01/2020;R$/l;4,579;;;25996
+mensal;Brasil;Gasolina comum;02/2020;R$/l;4,55;;;23230
+mensal;Brasil;Gasolina comum;03/2020;R$/l;4,462;;;26055
+mensal;Brasil;Gasolina comum;04/2020;R$/l;4,066;;;25947
+mensal;Brasil;Gasolina comum;05/2020;R$/l;3,818;;;23056
+mensal;Brasil;Gasolina comum;06/2020;R$/l;3,964;;;26187
+mensal;Brasil;Gasolina comum;07/2020;R$/l;4,144;;;25641
+mensal;Brasil;Gasolina comum;08/2020;R$/l;4,237;;;17042
+mensal;Brasil;Gasolina comum;10/2020;R$/l;4,358;;;2350
+mensal;Brasil;Gasolina comum;11/2020;R$/l;4,406;;;7996
+mensal;Brasil;Gasolina comum;12/2020;R$/l;4,483;;;10805
+mensal;Brasil;Gasolina comum;01/2021;R$/l;4,622;;;10748
+mensal;Brasil;Gasolina comum;02/2021;R$/l;4,951;;;11354
+mensal;Brasil;Gasolina comum;03/2021;R$/l;5,484;;;15378
+mensal;Brasil;Gasolina comum;04/2021;R$/l;5,448;;;13478
+mensal;Brasil;Gasolina comum;05/2021;R$/l;5,604;;;15498
+mensal;Brasil;Gasolina comum;06/2021;R$/l;5,687;;;18804
+mensal;Brasil;Gasolina comum;07/2021;R$/l;5,807;;;18134
+mensal;Brasil;Gasolina comum;08/2021;R$/l;5,933;;;20490
+mensal;Brasil;Gasolina comum;09/2021;R$/l;6,078;;;19641
+mensal;Brasil;Gasolina comum;10/2021;R$/l;6,341;;;18692
+mensal;Brasil;Gasolina comum;11/2021;R$/l;6,744;;;21514
+mensal;Brasil;Gasolina comum;12/2021;R$/l;6,67;;;20695
+mensal;Brasil;Gasolina comum;01/2022;R$/l;6,635;;;19920
+mensal;Brasil;Gasolina comum;02/2022;R$/l;6,6;;;20006
+mensal;Brasil;Gasolina comum;03/2022;R$/l;7,012;;;23030
+mensal;Brasil;Gasolina comum;04/2022;R$/l;7,245;;;20863
+mensal;Brasil;Gasolina comum;05/2022;R$/l;7,28;;;24261
+mensal;Brasil;Gasolina comum;06/2022;R$/l;7,25;;;24407
+mensal;Brasil;Gasolina comum;07/2022;R$/l;6,05;;;21917
+mensal;Brasil;Gasolina comum;08/2022;R$/l;5,39;;;26424
+mensal;Brasil;Gasolina comum;09/2022;R$/l;5,0;;;12154
+mensal;Brasil;Gasolina comum;10/2022;R$/l;4,89;;;8849
+mensal;Brasil;Gasolina comum;11/2022;R$/l;5,04;;;13443
+mensal;Brasil;Gasolina comum;12/2022;R$/l;4,97;;;13541
+mensal;Brasil;Gasolina comum;01/2023;R$/l;5,05;;;17732
+mensal;Brasil;Gasolina comum;02/2023;R$/l;5,09;;;16013
+mensal;Brasil;Gasolina comum;03/2023;R$/l;5,52;;;18512
+mensal;Brasil;Gasolina comum;04/2023;R$/l;5,51;;;17619
+mensal;Brasil;Gasolina comum;05/2023;R$/l;5,39;;;22262
+mensal;Brasil;Gasolina comum;06/2023;R$/l;5,38;;;18686
+mensal;Brasil;Gasolina comum;07/2023;R$/l;5,61;;;20770
+mensal;Brasil;Gasolina comum;08/2023;R$/l;5,71;;;21321
+mensal;Brasil;Gasolina comum;09/2023;R$/l;5,83;;;18534
+mensal;Brasil;Gasolina comum;10/2023;R$/l;5,73;;;21858
+mensal;Brasil;Gasolina comum;11/2023;R$/l;5,63;;;19956
+mensal;Brasil;Gasolina comum;12/2023;R$/l;5,6;;;18822
+mensal;Brasil;Gasolina comum;01/2024;R$/l;5,57;;;22735
+mensal;Brasil;Gasolina comum;02/2024;R$/l;5,75;;;19457
+mensal;Brasil;Gasolina comum;03/2024;R$/l;5,74;;;18955
+mensal;Brasil;Gasolina comum;04/2024;R$/l;5,8;;;22464
+mensal;Brasil;Gasolina comum;05/2024;R$/l;5,86;;;19892
+mensal;Brasil;Gasolina comum;06/2024;R$/l;5,85;;;19016
+mensal;Brasil;Gasolina comum;07/2024;R$/l;6,04;;;20530
+mensal;Brasil;Gasolina comum;08/2024;R$/l;6,11;;;17279
+mensal;Brasil;Gasolina comum;09/2024;R$/l;6,08;;;19177
+mensal;Brasil;Gasolina comum;10/2024;R$/l;6,09;;;18706
+mensal;Brasil;Gasolina comum;11/2024;R$/l;6,1;;;16172
+mensal;Brasil;Gasolina comum;12/2024;R$/l;6,14;;;18631
+mensal;Brasil;Gasolina comum;01/2025;R$/l;6,18;;;17793
+mensal;Brasil;Gasolina comum;02/2025;R$/l;6,36;;;17015
+mensal;Brasil;Gasolina comum;03/2025;R$/l;6,34;;;19844
+mensal;Brasil;Gasolina comum;04/2025;R$/l;6,32;;;19037
+mensal;Brasil;Gasolina comum;05/2025;R$/l;6,28;;;18007
+mensal;Brasil;Gasolina comum;06/2025;R$/l;6,23;;;19122
+mensal;Brasil;Gasolina comum;07/2025;R$/l;6,21;;;17232
+mensal;Brasil;Gasolina comum;08/2025;R$/l;6,19;;;14266
+mensal;Brasil;Gasolina comum;09/2025;R$/l;6,19;;;17103
+mensal;Brasil;Gasolina comum;10/2025;R$/l;6,2;;;16621
+mensal;Brasil;Gasolina comum;11/2025;R$/l;6,17;;;16435
+mensal;Brasil;Gasolina comum;12/2025;R$/l;6,19;;;19948
+mensal;Brasil;Gasolina comum;01/2026;R$/l;6,32;;;17221
+mensal;Brasil;Gasolina comum;02/2026;R$/l;6,3;;;17092
+mensal;Brasil;Gasolina comum;03/2026;R$/l;6,59;;;20349
+mensal;Brasil;Gasolina comum;04/2026;R$/l;6,74;;;18406
+mensal;Brasil;Gasolina comum;05/2026;R$/l;6,64;;;17465
+mensal;Brasil;Gasolina comum;06/2026;R$/l;6,62;;;20390
+mensal;Brasil;Gasolina comum;07/2026;R$/l;6,57;;;18876
+mensal;Brasil;Gasolina comum;08/2026;R$/l;6,53;;;19803
+mensal;Brasil;Gasolina comum;09/2026;R$/l;6,54;;;19347
+mensal;Brasil;Gasolina comum;10/2026;R$/l;6,51;;;18719
+mensal;Brasil;Gasolina comum;11/2026;R$/l;6,47;;;20124
+mensal;Brasil;Etanol hidratado;07/2001;R$/l;1,0093;;;17899
+mensal;Brasil;Etanol hidratado;08/2001;R$/l;1,0143;;;28796
+mensal;Brasil;Etanol hidratado;09/2001;R$/l;1,0265;;;32994
+mensal;Brasil;Etanol hidratado;10/2001;R$/l;1,0391;;;42036
+mensal;Brasil;Etanol hidratado;11/2001;R$/l;1,0326;;;34592
+mensal;Brasil;Etanol hidratado;12/2001;R$/l;1,0289;;;38506
+mensal;Brasil;Etanol hidratado;01/2002;R$/l;1,019;;;41454
+mensal;Brasil;Etanol hidratado;02/2002;R$/l;1,0103;;;36490
+mensal;Brasil;Etanol hidratado;03/2002;R$/l;1,0102;;;36486
+mensal;Brasil;Etanol hidratado;04/2002;R$/l;1,0095;;;45003
+mensal;Brasil;Etanol hidratado;05/2002;R$/l;1,0017;;;46918
+mensal;Brasil;Etanol hidratado;06/2002;R$/l;0,9908;;;36794
+mensal;Brasil;Etanol hidratado;07/2002;R$/l;0,94;;;54610
+mensal;Brasil;Etanol hidratado;08/2002;R$/l;0,9122;;;44339
+mensal;Brasil;Etanol hidratado;09/2002;R$/l;0,9349;;;37893
+mensal;Brasil;Etanol hidratado;10/2002;R$/l;1,0136;;;39232
+mensal;Brasil;Etanol hidratado;11/2002;R$/l;1,2984;;;34131
+mensal;Brasil;Etanol hidratado;12/2002;R$/l;1,3133;;;42188
+mensal;Brasil;Etanol hidratado;01/2003;R$/l;1,3855;;;34542
+mensal;Brasil;Etanol hidratado;02/2003;R$/l;1,5689;;;34029
+mensal;Brasil;Etanol hidratado;03/2003;R$/l;1,5856;;;36919
+mensal;Brasil;Etanol hidratado;04/2003;R$/l;1,5616;;;39413
+mensal;Brasil;Etanol hidratado;05/2003;R$/l;1,5058;;;33844
+mensal;Brasil;Etanol hidratado;06/2003;R$/l;1,348;;;37652
+mensal;Brasil;Etanol hidratado;07/2003;R$/l;1,2033;;;39130
+mensal;Brasil;Etanol hidratado;08/2003;R$/l;1,2079;;;33552
+mensal;Brasil;Etanol hidratado;09/2003;R$/l;1,2331;;;40369
+mensal;Brasil;Etanol hidratado;10/2003;R$/l;1,2006;;;35025
+mensal;Brasil;Etanol hidratado;11/2003;R$/l;1,1759;;;33409
+mensal;Brasil;Etanol hidratado;12/2003;R$/l;1,1911;;;41598
+mensal;Brasil;Etanol hidratado;01/2004;R$/l;1,2052;;;33157
+mensal;Brasil;Etanol hidratado;02/2004;R$/l;1,1701;;;33194
+mensal;Brasil;Etanol hidratado;03/2004;R$/l;1,0545;;;41415
+mensal;Brasil;Etanol hidratado;04/2004;R$/l;1,0315;;;33285
+mensal;Brasil;Etanol hidratado;05/2004;R$/l;1,289;;;40002
+mensal;Brasil;Etanol hidratado;06/2004;R$/l;1,359;;;52287
+mensal;Brasil;Etanol hidratado;07/2004;R$/l;1,381;;;46315
+mensal;Brasil;Etanol hidratado;08/2004;R$/l;1,462;;;55852
+mensal;Brasil;Etanol hidratado;09/2004;R$/l;1,487;;;48033
+mensal;Brasil;Etanol hidratado;10/2004;R$/l;1,534;;;46140
+mensal;Brasil;Etanol hidratado;11/2004;R$/l;1,445;;;54839
+mensal;Brasil;Etanol hidratado;12/2004;R$/l;1,478;;;48415
+mensal;Brasil;Etanol hidratado;01/2005;R$/l;1,46;;;53931
+mensal;Brasil;Etanol hidratado;02/2005;R$/l;1,448;;;43138
+mensal;Brasil;Etanol hidratado;03/2005;R$/l;1,444;;;52519
+mensal;Brasil;Etanol hidratado;04/2005;R$/l;1,451;;;45994
+mensal;Brasil;Etanol hidratado;05/2005;R$/l;1,354;;;54816
+mensal;Brasil;Etanol hidratado;06/2005;R$/l;1,21;;;48750
+mensal;Brasil;Etanol hidratado;07/2005;R$/l;1,256;;;46050
+mensal;Brasil;Etanol hidratado;08/2005;R$/l;1,271;;;29697
+mensal;Brasil;Etanol hidratado;09/2005;R$/l;1,308;;;29556
+mensal;Brasil;Etanol hidratado;10/2005;R$/l;1,434;;;40650
+mensal;Brasil;Etanol hidratado;11/2005;R$/l;1,45;;;52504
+mensal;Brasil;Etanol hidratado;12/2005;R$/l;1,536;;;45823
+mensal;Brasil;Etanol hidratado;01/2006;R$/l;1,693;;;52997
+mensal;Brasil;Etanol hidratado;02/2006;R$/l;1,732;;;39296
+mensal;Brasil;Etanol hidratado;03/2006;R$/l;1,95;;;51989
+mensal;Brasil;Etanol hidratado;04/2006;R$/l;1,943;;;43394
+mensal;Brasil;Etanol hidratado;05/2006;R$/l;1,71;;;51907
+mensal;Brasil;Etanol hidratado;06/2006;R$/l;1,555;;;45614
+mensal;Brasil;Etanol hidratado;07/2006;R$/l;1,571;;;46215
+mensal;Brasil;Etanol hidratado;08/2006;R$/l;1,576;;;53363
+mensal;Brasil;Etanol hidratado;09/2006;R$/l;1,515;;;44288
+mensal;Brasil;Etanol hidratado;10/2006;R$/l;1,466;;;44121
+mensal;Brasil;Etanol hidratado;11/2006;R$/l;1,448;;;43874
+mensal;Brasil;Etanol hidratado;12/2006;R$/l;1,448;;;39867
+mensal;Brasil;Etanol hidratado;01/2007;R$/l;1,544;;;53047
+mensal;Brasil;Etanol hidratado;02/2007;R$/l;1,545;;;46286
+mensal;Brasil;Etanol hidratado;03/2007;R$/l;1,54;;;46214
+mensal;Brasil;Etanol hidratado;04/2007;R$/l;1,63;;;46002
+mensal;Brasil;Etanol hidratado;05/2007;R$/l;1,626;;;57160
+mensal;Brasil;Etanol hidratado;06/2007;R$/l;1,463;;;45800
+mensal;Brasil;Etanol hidratado;07/2007;R$/l;1,351;;;54071
+mensal;Brasil;Etanol hidratado;08/2007;R$/l;1,305;;;38968
+mensal;Brasil;Etanol hidratado;09/2007;R$/l;1,279;;;32415
+mensal;Brasil;Etanol hidratado;10/2007;R$/l;1,268;;;40758
+mensal;Brasil;Etanol hidratado;11/2007;R$/l;1,36;;;32534
+mensal;Brasil;Etanol hidratado;12/2007;R$/l;1,467;;;35608
+mensal;Brasil;Etanol hidratado;01/2008;R$/l;1,464;;;37812
+mensal;Brasil;Etanol hidratado;02/2008;R$/l;1,42;;;32688
+mensal;Brasil;Etanol hidratado;03/2008;R$/l;1,439;;;32757
+mensal;Brasil;Etanol hidratado;04/2008;R$/l;1,437;;;41092
+mensal;Brasil;Etanol hidratado;05/2008;R$/l;1,441;;;33092
+mensal;Brasil;Etanol hidratado;06/2008;R$/l;1,414;;;33280
+mensal;Brasil;Etanol hidratado;07/2008;R$/l;1,423;;;41613
+mensal;Brasil;Etanol hidratado;08/2008;R$/l;1,428;;;33237
+mensal;Brasil;Etanol hidratado;09/2008;R$/l;1,449;;;33414
+mensal;Brasil;Etanol hidratado;10/2008;R$/l;1,471;;;41807
+mensal;Brasil;Etanol hidratado;11/2008;R$/l;1,478;;;33405
+mensal;Brasil;Etanol hidratado;12/2008;R$/l;1,476;;;41874
+mensal;Brasil;Etanol hidratado;01/2009;R$/l;1,477;;;33436
+mensal;Brasil;Etanol hidratado;02/2009;R$/l;1,499;;;33505
+mensal;Brasil;Etanol hidratado;03/2009;R$/l;1,478;;;39370
+mensal;Brasil;Etanol hidratado;04/2009;R$/l;1,425;;;36209
+mensal;Brasil;Etanol hidratado;05/2009;R$/l;1,388;;;33661
+mensal;Brasil;Etanol hidratado;06/2009;R$/l;1,34;;;38734
+mensal;Brasil;Etanol hidratado;07/2009;R$/l;1,374;;;37042
+mensal;Brasil;Etanol hidratado;08/2009;R$/l;1,4;;;17631
+mensal;Brasil;Etanol hidratado;09/2009;R$/l;1,447;;;17921
+mensal;Brasil;Etanol hidratado;10/2009;R$/l;1,616;;;25424
+mensal;Brasil;Etanol hidratado;11/2009;R$/l;1,675;;;30236
+mensal;Brasil;Etanol hidratado;12/2009;R$/l;1,703;;;34116
+mensal;Brasil;Etanol hidratado;01/2010;R$/l;1,89;;;29971
+mensal;Brasil;Etanol hidratado;02/2010;R$/l;1,943;;;31421
+mensal;Brasil;Etanol hidratado;03/2010;R$/l;1,763;;;40918
+mensal;Brasil;Etanol hidratado;04/2010;R$/l;1,629;;;33225
+mensal;Brasil;Etanol hidratado;05/2010;R$/l;1,545;;;34680
+mensal;Brasil;Etanol hidratado;06/2010;R$/l;1,475;;;39938
+mensal;Brasil;Etanol hidratado;07/2010;R$/l;1,501;;;33401
+mensal;Brasil;Etanol hidratado;08/2010;R$/l;1,549;;;39452
+mensal;Brasil;Etanol hidratado;09/2010;R$/l;1,566;;;35782
+mensal;Brasil;Etanol hidratado;10/2010;R$/l;1,673;;;33479
+mensal;Brasil;Etanol hidratado;11/2010;R$/l;1,721;;;41036
+mensal;Brasil;Etanol hidratado;12/2010;R$/l;1,778;;;34274
+mensal;Brasil;Etanol hidratado;01/2011;R$/l;1,835;;;37173
+mensal;Brasil;Etanol hidratado;02/2011;R$/l;1,872;;;29498
+mensal;Brasil;Etanol hidratado;03/2011;R$/l;2,083;;;41873
+mensal;Brasil;Etanol hidratado;04/2011;R$/l;2,301;;;33388
+mensal;Brasil;Etanol hidratado;05/2011;R$/l;2,032;;;39243
+mensal;Brasil;Etanol hidratado;06/2011;R$/l;1,859;;;35831
+mensal;Brasil;Etanol hidratado;07/2011;R$/l;1,932;;;33418
+mensal;Brasil;Etanol hidratado;08/2011;R$/l;1,946;;;41151
+mensal;Brasil;Etanol hidratado;09/2011;R$/l;2,006;;;33933
+mensal;Brasil;Etanol hidratado;10/2011;R$/l;2,005;;;37361
+mensal;Brasil;Etanol hidratado;11/2011;R$/l;2,03;;;37623
+mensal;Brasil;Etanol hidratado;12/2011;R$/l;2,055;;;33485
+mensal;Brasil;Etanol hidratado;01/2012;R$/l;2,034;;;39795
+mensal;Brasil;Etanol hidratado;02/2012;R$/l;1,982;;;34510
+mensal;Brasil;Etanol hidratado;03/2012;R$/l;1,997;;;33793
+mensal;Brasil;Etanol hidratado;04/2012;R$/l;1,986;;;33731
+mensal;Brasil;Etanol hidratado;05/2012;R$/l;1,967;;;40688
+mensal;Brasil;Etanol hidratado;06/2012;R$/l;1,938;;;33049
+mensal;Brasil;Etanol hidratado;07/2012;R$/l;1,909;;;37732
+mensal;Brasil;Etanol hidratado;08/2012;R$/l;1,89;;;36455
+mensal;Brasil;Etanol hidratado;09/2012;R$/l;1,888;;;32881
+mensal;Brasil;Etanol hidratado;10/2012;R$/l;1,888;;;40179
+mensal;Brasil;Etanol hidratado;11/2012;R$/l;1,896;;;33523
+mensal;Brasil;Etanol hidratado;12/2012;R$/l;1,936;;;33947
+mensal;Brasil;Etanol hidratado;01/2013;R$/l;1,956;;;39584
+mensal;Brasil;Etanol hidratado;02/2013;R$/l;2,0;;;32570
+mensal;Brasil;Etanol hidratado;03/2013;R$/l;2,058;;;32591
+mensal;Brasil;Etanol hidratado;04/2013;R$/l;2,064;;;36797
+mensal;Brasil;Etanol hidratado;05/2013;R$/l;2,029;;;36036
+mensal;Brasil;Etanol hidratado;06/2013;R$/l;1,943;;;32257
+mensal;Brasil;Etanol hidratado;07/2013;R$/l;1,918;;;39298
+mensal;Brasil;Etanol hidratado;08/2013;R$/l;1,902;;;33169
+mensal;Brasil;Etanol hidratado;09/2013;R$/l;1,895;;;34648
+mensal;Brasil;Etanol hidratado;10/2013;R$/l;1,914;;;37563
+mensal;Brasil;Etanol hidratado;11/2013;R$/l;1,932;;;32090
+mensal;Brasil;Etanol hidratado;12/2013;R$/l;2,022;;;36734
+mensal;Brasil;Etanol hidratado;01/2014;R$/l;2,047;;;35088
+mensal;Brasil;Etanol hidratado;02/2014;R$/l;2,074;;;31777
+mensal;Brasil;Etanol hidratado;03/2014;R$/l;2,168;;;33549
+mensal;Brasil;Etanol hidratado;04/2014;R$/l;2,177;;;37283
+mensal;Brasil;Etanol hidratado;05/2014;R$/l;2,134;;;31337
+mensal;Brasil;Etanol hidratado;06/2014;R$/l;2,071;;;33237
+mensal;Brasil;Etanol hidratado;07/2014;R$/l;2,042;;;37356
+mensal;Brasil;Etanol hidratado;08/2014;R$/l;2,034;;;31294
+mensal;Brasil;Etanol hidratado;09/2014;R$/l;2,005;;;35737
+mensal;Brasil;Etanol hidratado;10/2014;R$/l;1,999;;;34305
+mensal;Brasil;Etanol hidratado;11/2014;R$/l;2,016;;;31032
+mensal;Brasil;Etanol hidratado;12/2014;R$/l;2,041;;;38670
+mensal;Brasil;Etanol hidratado;01/2015;R$/l;2,061;;;31032
+mensal;Brasil;Etanol hidratado;02/2015;R$/l;2,224;;;30770
+mensal;Brasil;Etanol hidratado;03/2015;R$/l;2,226;;;35541
+mensal;Brasil;Etanol hidratado;04/2015;R$/l;2,179;;;33790
+mensal;Brasil;Etanol hidratado;05/2015;R$/l;2,141;;;30876
+mensal;Brasil;Etanol hidratado;06/2015;R$/l;2,112;;;36073
+mensal;Brasil;Etanol hidratado;07/2015;R$/l;2,081;;;33344
+mensal;Brasil;Etanol hidratado;08/2015;R$/l;2,061;;;19054
+mensal;Brasil;Etanol hidratado;09/2015;R$/l;2,074;;;12475
+mensal;Brasil;Etanol hidratado;10/2015;R$/l;2,365;;;13086
+mensal;Brasil;Etanol hidratado;11/2015;R$/l;2,578;;;16338
+mensal;Brasil;Etanol hidratado;12/2015;R$/l;2,659;;;22409
+mensal;Brasil;Etanol hidratado;01/2016;R$/l;2,718;;;20842
+mensal;Brasil;Etanol hidratado;02/2016;R$/l;2,808;;;22689
+mensal;Brasil;Etanol hidratado;03/2016;R$/l;2,869;;;24029
+mensal;Brasil;Etanol hidratado;04/2016;R$/l;2,741;;;20839
+mensal;Brasil;Etanol hidratado;05/2016;R$/l;2,478;;;24153
+mensal;Brasil;Etanol hidratado;06/2016;R$/l;2,466;;;22695
+mensal;Brasil;Etanol hidratado;07/2016;R$/l;2,434;;;20747
+mensal;Brasil;Etanol hidratado;08/2016;R$/l;2,485;;;25529
+mensal;Brasil;Etanol hidratado;09/2016;R$/l;2,51;;;21236
+mensal;Brasil;Etanol hidratado;10/2016;R$/l;2,676;;;22402
+mensal;Brasil;Etanol hidratado;11/2016;R$/l;2,812;;;23703
+mensal;Brasil;Etanol hidratado;12/2016;R$/l;2,831;;;20865
+mensal;Brasil;Etanol hidratado;01/2017;R$/l;2,91;;;23751
+mensal;Brasil;Etanol hidratado;02/2017;R$/l;2,884;;;18374
+mensal;Brasil;Etanol hidratado;03/2017;R$/l;2,745;;;24159
+mensal;Brasil;Etanol hidratado;04/2017;R$/l;2,639;;;20290
+mensal;Brasil;Etanol hidratado;05/2017;R$/l;2,584;;;24694
+mensal;Brasil;Etanol hidratado;06/2017;R$/l;2,485;;;20905
+mensal;Brasil;Etanol hidratado;07/2017;R$/l;2,46;;;20953
+mensal;Brasil;Etanol hidratado;08/2017;R$/l;2,611;;;13220
+mensal;Brasil;Etanol hidratado;09/2017;R$/l;2,633;;;11187
+mensal;Brasil;Etanol hidratado;10/2017;R$/l;2,668;;;13725
+mensal;Brasil;Etanol hidratado;11/2017;R$/l;2,79;;;11431
+mensal;Brasil;Etanol hidratado;12/2017;R$/l;2,879;;;11153
+mensal;Brasil;Etanol hidratado;01/2018;R$/l;2,984;;;24362
+mensal;Brasil;Etanol hidratado;02/2018;R$/l;3,023;;;20370
+mensal;Brasil;Etanol hidratado;03/2018;R$/l;3,032;;;21290
+mensal;Brasil;Etanol hidratado;04/2018;R$/l;2,972;;;22233
+mensal;Brasil;Etanol hidratado;05/2018;R$/l;2,811;;;18501
+mensal;Brasil;Etanol hidratado;06/2018;R$/l;2,933;;;19261
+mensal;Brasil;Etanol hidratado;07/2018;R$/l;2,785;;;22282
+mensal;Brasil;Etanol hidratado;08/2018;R$/l;2,656;;;23472
+mensal;Brasil;Etanol hidratado;09/2018;R$/l;2,798;;;20416
+mensal;Brasil;Etanol hidratado;10/2018;R$/l;2,934;;;24478
+mensal;Brasil;Etanol hidratado;11/2018;R$/l;2,917;;;21602
+mensal;Brasil;Etanol hidratado;12/2018;R$/l;2,828;;;20528
+mensal;Brasil;Etanol hidratado;01/2019;R$/l;2,812;;;25791
+mensal;Brasil;Etanol hidratado;02/2019;R$/l;2,783;;;20659
+mensal;Brasil;Etanol hidratado;03/2019;R$/l;2,95;;;20661
+mensal;Brasil;Etanol hidratado;04/2019;R$/l;3,002;;;24364
+mensal;Brasil;Etanol hidratado;05/2019;R$/l;2,99;;;22088
+mensal;Brasil;Etanol hidratado;06/2019;R$/l;2,819;;;20626
+mensal;Brasil;Etanol hidratado;07/2019;R$/l;2,776;;;24885
+mensal;Brasil;Etanol hidratado;08/2019;R$/l;2,829;;;21495
+mensal;Brasil;Etanol hidratado;09/2019;R$/l;2,851;;;22208
+mensal;Brasil;Etanol hidratado;10/2019;R$/l;2,906;;;24268
+mensal;Brasil;Etanol hidratado;11/2019;R$/l;2,974;;;20683
+mensal;Brasil;Etanol hidratado;12/2019;R$/l;3,125;;;23528
+mensal;Brasil;Etanol hidratado;01/2020;R$/l;3,226;;;22882
+mensal;Brasil;Etanol hidratado;02/2020;R$/l;3,248;;;20555
+mensal;Brasil;Etanol hidratado;03/2020;R$/l;3,196;;;23156
+mensal;Brasil;Etanol hidratado;04/2020;R$/l;2,784;;;22941
+mensal;Brasil;Etanol hidratado;05/2020;R$/l;2,55;;;20575
+mensal;Brasil;Etanol hidratado;06/2020;R$/l;2,655;;;23397
+mensal;Brasil;Etanol hidratado;07/2020;R$/l;2,739;;;22862
+mensal;Brasil;Etanol hidratado;08/2020;R$/l;2,768;;;15169
+mensal;Brasil;Etanol hidratado;10/2020;R$/l;3,006;;;2093
+mensal;Brasil;Etanol hidratado;11/2020;R$/l;3,103;;;7309
+mensal;Brasil;Etanol hidratado;12/2020;R$/l;3,179;;;9816
+mensal;Brasil;Etanol hidratado;01/2021;R$/l;3,221;;;9638
+mensal;Brasil;Etanol hidratado;02/2021;R$/l;3,429;;;10201
+mensal;Brasil;Etanol hidratado;03/2021;R$/l;4,038;;;13821
+mensal;Brasil;Etanol hidratado;04/2021;R$/l;3,826;;;12140
+mensal;Brasil;Etanol hidratado;05/2021;R$/l;4,25;;;14067
+mensal;Brasil;Etanol hidratado;06/2021;R$/l;4,358;;;16976
+mensal;Brasil;Etanol hidratado;07/2021;R$/l;4,318;;;16109
+mensal;Brasil;Etanol hidratado;08/2021;R$/l;4,476;;;18263
+mensal;Brasil;Etanol hidratado;09/2021;R$/l;4,698;;;17403
+mensal;Brasil;Etanol hidratado;10/2021;R$/l;4,883;;;16652
+mensal;Brasil;Etanol hidratado;11/2021;R$/l;5,37;;;19182
+mensal;Brasil;Etanol hidratado;12/2021;R$/l;5,141;;;18420
+mensal;Brasil;Etanol hidratado;01/2022;R$/l;5,038;;;17662
+mensal;Brasil;Etanol hidratado;02/2022;R$/l;4,744;;;17522
+mensal;Brasil;Etanol hidratado;03/2022;R$/l;4,842;;;20371
+mensal;Brasil;Etanol hidratado;04/2022;R$/l;5,326;;;18369
+mensal;Brasil;Etanol hidratado;05/2022;R$/l;5,27;;;21399
+mensal;Brasil;Etanol hidratado;06/2022;R$/l;4,9;;;21499
+mensal;Brasil;Etanol hidratado;07/2022;R$/l;4,36;;;19372
+mensal;Brasil;Etanol hidratado;08/2022;R$/l;3,95;;;23455
+mensal;Brasil;Etanol hidratado;09/2022;R$/l;3,48;;;10699
+mensal;Brasil;Etanol hidratado;10/2022;R$/l;3,56;;;7713
+mensal;Brasil;Etanol hidratado;11/2022;R$/l;3,83;;;11631
+mensal;Brasil;Etanol hidratado;12/2022;R$/l;3,84;;;11662
+mensal;Brasil;Etanol hidratado;01/2023;R$/l;3,88;;;15382
+mensal;Brasil;Etanol hidratado;02/2023;R$/l;3,8;;;13792
+mensal;Brasil;Etanol hidratado;03/2023;R$/l;3,93;;;15959
+mensal;Brasil;Etanol hidratado;04/2023;R$/l;3,97;;;15133
+mensal;Brasil;Etanol hidratado;05/2023;R$/l;3,97;;;18997
+mensal;Brasil;Etanol hidratado;06/2023;R$/l;3,76;;;15938
+mensal;Brasil;Etanol hidratado;07/2023;R$/l;3,79;;;17641
+mensal;Brasil;Etanol hidratado;08/2023;R$/l;3,63;;;17990
+mensal;Brasil;Etanol hidratado;09/2023;R$/l;3,64;;;15629
+mensal;Brasil;Etanol hidratado;10/2023;R$/l;3,6;;;18476
+mensal;Brasil;Etanol hidratado;11/2023;R$/l;3,56;;;16931
+mensal;Brasil;Etanol hidratado;12/2023;R$/l;3,48;;;15981
+mensal;Brasil;Etanol hidratado;01/2024;R$/l;3,42;;;19235
+mensal;Brasil;Etanol hidratado;02/2024;R$/l;3,57;;;16477
+mensal;Brasil;Etanol hidratado;03/2024;R$/l;3,58;;;16107
+mensal;Brasil;Etanol hidratado;04/2024;R$/l;3,78;;;19066
+mensal;Brasil;Etanol hidratado;05/2024;R$/l;3,82;;;16890
+mensal;Brasil;Etanol hidratado;06/2024;R$/l;3,82;;;16021
+mensal;Brasil;Etanol hidratado;07/2024;R$/l;4,02;;;17468
+mensal;Brasil;Etanol hidratado;08/2024;R$/l;4,06;;;14670
+mensal;Brasil;Etanol hidratado;09/2024;R$/l;4,05;;;16179
+mensal;Brasil;Etanol hidratado;10/2024;R$/l;4,04;;;15814
+mensal;Brasil;Etanol hidratado;11/2024;R$/l;4,05;;;13709
+mensal;Brasil;Etanol hidratado;12/2024;R$/l;4,11;;;15669
+mensal;Brasil;Etanol hidratado;01/2025;R$/l;4,21;;;14921
+mensal;Brasil;Etanol hidratado;02/2025;R$/l;4,38;;;14164
+mensal;Brasil;Etanol hidratado;03/2025;R$/l;4,35;;;16536
+mensal;Brasil;Etanol hidratado;04/2025;R$/l;4,31;;;15895
+mensal;Brasil;Etanol hidratado;05/2025;R$/l;4,29;;;14990
+mensal;Brasil;Etanol hidratado;06/2025;R$/l;4,2;;;16092
+mensal;Brasil;Etanol hidratado;07/2025;R$/l;4,16;;;14455
+mensal;Brasil;Etanol hidratado;08/2025;R$/l;4,17;;;11996
+mensal;Brasil;Etanol hidratado;09/2025;R$/l;4,26;;;14296
+mensal;Brasil;Etanol hidratado;10/2025;R$/l;4,28;;;13908
+mensal;Brasil;Etanol hidratado;11/2025;R$/l;4,3;;;13753
+mensal;Brasil;Etanol hidratado;12/2025;R$/l;4,42;;;16747
+mensal;Brasil;Etanol hidratado;01/2026;R$/l;4,59;;;14504
+mensal;Brasil;Etanol hidratado;02/2026;R$/l;4,64;;;14452
+mensal;Brasil;Etanol hidratado;03/2026;R$/l;4,67;;;17191
+mensal;Brasil;Etanol hidratado;04/2026;R$/l;4,66;;;15634
+mensal;Brasil;Etanol hidratado;05/2026;R$/l;4,32;;;14767
+mensal;Brasil;Etanol hidratado;06/2026;R$/l;4,13;;;17343
+mensal;Brasil;Etanol hidratado;07/2026;R$/l;4,04;;;16100
+mensal;Brasil;Etanol hidratado;08/2026;R$/l;3,93;;;16850
+mensal;Brasil;Etanol hidratado;09/2026;R$/l;4,08;;;16508
+mensal;Brasil;Etanol hidratado;10/2026;R$/l;4,12;;;15950
+mensal;Brasil;Etanol hidratado;11/2026;R$/l;4,26;;;17170
+mensal;Brasil;Óleo diesel;07/2001;R$/l;0,8293;;;14011
+mensal;Brasil;Óleo diesel;08/2001;R$/l;0,85;;;24726
+mensal;Brasil;Óleo diesel;09/2001;R$/l;0,8602;;;29217
+mensal;Brasil;Óleo diesel;10/2001;R$/l;0,8983;;;37296
+mensal;Brasil;Óleo diesel;11/2001;R$/l;0,9076;;;30633
+mensal;Brasil;Óleo diesel;12/2001;R$/l;0,9078;;;34126
+mensal;Brasil;Óleo diesel;01/2002;R$/l;0,8835;;;36644
+mensal;Brasil;Óleo diesel;02/2002;R$/l;0,8784;;;32373
+mensal;Brasil;Óleo diesel;03/2002;R$/l;0,8894;;;32492
+mensal;Brasil;Óleo diesel;04/2002;R$/l;0,9583;;;39991
+mensal;Brasil;Óleo diesel;05/2002;R$/l;0,9762;;;41764
+mensal;Brasil;Óleo diesel;06/2002;R$/l;0,988;;;32784
+mensal;Brasil;Óleo diesel;07/2002;R$/l;1,0636;;;48633
+mensal;Brasil;Óleo diesel;08/2002;R$/l;1,0682;;;39510
+mensal;Brasil;Óleo diesel;09/2002;R$/l;1,0663;;;33774
+mensal;Brasil;Óleo diesel;10/2002;R$/l;1,0678;;;35062
+mensal;Brasil;Óleo diesel;11/2002;R$/l;1,2636;;;30469
+mensal;Brasil;Óleo diesel;12/2002;R$/l;1,3919;;;37539
+mensal;Brasil;Óleo diesel;01/2003;R$/l;1,5273;;;30766
+mensal;Brasil;Óleo diesel;02/2003;R$/l;1,5391;;;30340
+mensal;Brasil;Óleo diesel;03/2003;R$/l;1,5365;;;32998
+mensal;Brasil;Óleo diesel;04/2003;R$/l;1,5294;;;35327
+mensal;Brasil;Óleo diesel;05/2003;R$/l;1,4555;;;30443
+mensal;Brasil;Óleo diesel;06/2003;R$/l;1,4287;;;33842
+mensal;Brasil;Óleo diesel;07/2003;R$/l;1,4156;;;35091
+mensal;Brasil;Óleo diesel;08/2003;R$/l;1,4081;;;30058
+mensal;Brasil;Óleo diesel;09/2003;R$/l;1,4008;;;36411
+mensal;Brasil;Óleo diesel;10/2003;R$/l;1,3954;;;31463
+mensal;Brasil;Óleo diesel;11/2003;R$/l;1,3914;;;30109
+mensal;Brasil;Óleo diesel;12/2003;R$/l;1,39;;;37474
+mensal;Brasil;Óleo diesel;01/2004;R$/l;1,3929;;;29928
+mensal;Brasil;Óleo diesel;02/2004;R$/l;1,3922;;;29915
+mensal;Brasil;Óleo diesel;03/2004;R$/l;1,3895;;;37335
+mensal;Brasil;Óleo diesel;04/2004;R$/l;1,3867;;;29930
+mensal;Brasil;Óleo diesel;05/2004;R$/l;1,44;;;36726
+mensal;Brasil;Óleo diesel;06/2004;R$/l;1,494;;;47940
+mensal;Brasil;Óleo diesel;07/2004;R$/l;1,547;;;42470
+mensal;Brasil;Óleo diesel;08/2004;R$/l;1,548;;;51366
+mensal;Brasil;Óleo diesel;09/2004;R$/l;1,548;;;43842
+mensal;Brasil;Óleo diesel;10/2004;R$/l;1,58;;;42214
+mensal;Brasil;Óleo diesel;11/2004;R$/l;1,591;;;50184
+mensal;Brasil;Óleo diesel;12/2004;R$/l;1,692;;;44164
+mensal;Brasil;Óleo diesel;01/2005;R$/l;1,69;;;49264
+mensal;Brasil;Óleo diesel;02/2005;R$/l;1,687;;;39403
+mensal;Brasil;Óleo diesel;03/2005;R$/l;1,684;;;47745
+mensal;Brasil;Óleo diesel;04/2005;R$/l;1,683;;;41885
+mensal;Brasil;Óleo diesel;05/2005;R$/l;1,697;;;49831
+mensal;Brasil;Óleo diesel;06/2005;R$/l;1,695;;;44191
+mensal;Brasil;Óleo diesel;07/2005;R$/l;1,694;;;41705
+mensal;Brasil;Óleo diesel;08/2005;R$/l;1,694;;;26947
+mensal;Brasil;Óleo diesel;09/2005;R$/l;1,83;;;26797
+mensal;Brasil;Óleo diesel;10/2005;R$/l;1,885;;;36406
+mensal;Brasil;Óleo diesel;11/2005;R$/l;1,888;;;47139
+mensal;Brasil;Óleo diesel;12/2005;R$/l;1,888;;;42071
+mensal;Brasil;Óleo diesel;01/2006;R$/l;1,889;;;48593
+mensal;Brasil;Óleo diesel;02/2006;R$/l;1,889;;;35831
+mensal;Brasil;Óleo diesel;03/2006;R$/l;1,889;;;47633
+mensal;Brasil;Óleo diesel;04/2006;R$/l;1,889;;;39552
+mensal;Brasil;Óleo diesel;05/2006;R$/l;1,886;;;47372
+mensal;Brasil;Óleo diesel;06/2006;R$/l;1,883;;;41082
+mensal;Brasil;Óleo diesel;07/2006;R$/l;1,883;;;41567
+mensal;Brasil;Óleo diesel;08/2006;R$/l;1,882;;;46192
+mensal;Brasil;Óleo diesel;09/2006;R$/l;1,88;;;35684
+mensal;Brasil;Óleo diesel;10/2006;R$/l;1,879;;;34528
+mensal;Brasil;Óleo diesel;11/2006;R$/l;1,879;;;33711
+mensal;Brasil;Óleo diesel;12/2006;R$/l;1,878;;;30233
+mensal;Brasil;Óleo diesel;01/2007;R$/l;1,878;;;40045
+mensal;Brasil;Óleo diesel;02/2007;R$/l;1,877;;;33628
+mensal;Brasil;Óleo diesel;03/2007;R$/l;1,878;;;33835
+mensal;Brasil;Óleo diesel;04/2007;R$/l;1,879;;;34732
+mensal;Brasil;Óleo diesel;05/2007;R$/l;1,877;;;40734
+mensal;Brasil;Óleo diesel;06/2007;R$/l;1,875;;;30949
+mensal;Brasil;Óleo diesel;07/2007;R$/l;1,873;;;35057
+mensal;Brasil;Óleo diesel;08/2007;R$/l;1,875;;;28489
+mensal;Brasil;Óleo diesel;09/2007;R$/l;1,873;;;21320
+mensal;Brasil;Óleo diesel;10/2007;R$/l;1,872;;;27815
+mensal;Brasil;Óleo diesel;11/2007;R$/l;1,876;;;22113
+mensal;Brasil;Óleo diesel;12/2007;R$/l;1,88;;;24777
+mensal;Brasil;Óleo diesel;01/2008;R$/l;1,891;;;33019
+mensal;Brasil;Óleo diesel;02/2008;R$/l;1,894;;;29865
+mensal;Brasil;Óleo diesel;03/2008;R$/l;1,895;;;29945
+mensal;Brasil;Óleo diesel;04/2008;R$/l;1,896;;;37337
+mensal;Brasil;Óleo diesel;05/2008;R$/l;2,059;;;29709
+mensal;Brasil;Óleo diesel;06/2008;R$/l;2,068;;;29860
+mensal;Brasil;Óleo diesel;07/2008;R$/l;2,107;;;37275
+mensal;Brasil;Óleo diesel;08/2008;R$/l;2,12;;;29743
+mensal;Brasil;Óleo diesel;09/2008;R$/l;2,122;;;29865
+mensal;Brasil;Óleo diesel;10/2008;R$/l;2,123;;;37320
+mensal;Brasil;Óleo diesel;11/2008;R$/l;2,125;;;29945
+mensal;Brasil;Óleo diesel;12/2008;R$/l;2,126;;;37354
+mensal;Brasil;Óleo diesel;01/2009;R$/l;2,125;;;29693
+mensal;Brasil;Óleo diesel;02/2009;R$/l;2,126;;;29652
+mensal;Brasil;Óleo diesel;03/2009;R$/l;2,125;;;34806
+mensal;Brasil;Óleo diesel;04/2009;R$/l;2,123;;;32146
+mensal;Brasil;Óleo diesel;05/2009;R$/l;2,122;;;29821
+mensal;Brasil;Óleo diesel;06/2009;R$/l;2,078;;;34408
+mensal;Brasil;Óleo diesel;07/2009;R$/l;2,016;;;32999
+mensal;Brasil;Óleo diesel;08/2009;R$/l;2,009;;;15526
+mensal;Brasil;Óleo diesel;09/2009;R$/l;1,998;;;14919
+mensal;Brasil;Óleo diesel;10/2009;R$/l;2,0;;;22354
+mensal;Brasil;Óleo diesel;11/2009;R$/l;2,002;;;26935
+mensal;Brasil;Óleo diesel;12/2009;R$/l;1,999;;;30393
+mensal;Brasil;Óleo diesel;01/2010;R$/l;2,005;;;26486
+mensal;Brasil;Óleo diesel;02/2010;R$/l;2,008;;;27870
+mensal;Brasil;Óleo diesel;03/2010;R$/l;2,007;;;36314
+mensal;Brasil;Óleo diesel;04/2010;R$/l;2,005;;;29421
+mensal;Brasil;Óleo diesel;05/2010;R$/l;2,003;;;30691
+mensal;Brasil;Óleo diesel;06/2010;R$/l;2,002;;;35460
+mensal;Brasil;Óleo diesel;07/2010;R$/l;2,002;;;29483
+mensal;Brasil;Óleo diesel;08/2010;R$/l;1,999;;;34884
+mensal;Brasil;Óleo diesel;09/2010;R$/l;1,998;;;31537
+mensal;Brasil;Óleo diesel;10/2010;R$/l;2,0;;;29592
+mensal;Brasil;Óleo diesel;11/2010;R$/l;2,0;;;36262
+mensal;Brasil;Óleo diesel;12/2010;R$/l;2,0;;;30196
+mensal;Brasil;Óleo diesel;01/2011;R$/l;2,009;;;33045
+mensal;Brasil;Óleo diesel;02/2011;R$/l;2,016;;;26021
+mensal;Brasil;Óleo diesel;03/2011;R$/l;2,025;;;37149
+mensal;Brasil;Óleo diesel;04/2011;R$/l;2,032;;;29725
+mensal;Brasil;Óleo diesel;05/2011;R$/l;2,03;;;35021
+mensal;Brasil;Óleo diesel;06/2011;R$/l;2,026;;;31996
+mensal;Brasil;Óleo diesel;07/2011;R$/l;2,028;;;29864
+mensal;Brasil;Óleo diesel;08/2011;R$/l;2,027;;;36762
+mensal;Brasil;Óleo diesel;09/2011;R$/l;2,027;;;30239
+mensal;Brasil;Óleo diesel;10/2011;R$/l;2,029;;;33252
+mensal;Brasil;Óleo diesel;11/2011;R$/l;2,03;;;33404
+mensal;Brasil;Óleo diesel;12/2011;R$/l;2,032;;;29780
+mensal;Brasil;Óleo diesel;01/2012;R$/l;2,038;;;35300
+mensal;Brasil;Óleo diesel;02/2012;R$/l;2,04;;;30884
+mensal;Brasil;Óleo diesel;03/2012;R$/l;2,042;;;30022
+mensal;Brasil;Óleo diesel;04/2012;R$/l;2,045;;;30078
+mensal;Brasil;Óleo diesel;05/2012;R$/l;2,045;;;36387
+mensal;Brasil;Óleo diesel;06/2012;R$/l;2,045;;;29404
+mensal;Brasil;Óleo diesel;07/2012;R$/l;2,076;;;33338
+mensal;Brasil;Óleo diesel;08/2012;R$/l;2,131;;;32239
+mensal;Brasil;Óleo diesel;09/2012;R$/l;2,136;;;28844
+mensal;Brasil;Óleo diesel;10/2012;R$/l;2,145;;;35122
+mensal;Brasil;Óleo diesel;11/2012;R$/l;2,148;;;29152
+mensal;Brasil;Óleo diesel;12/2012;R$/l;2,151;;;29334
+mensal;Brasil;Óleo diesel;01/2013;R$/l;2,156;;;32749
+mensal;Brasil;Óleo diesel;02/2013;R$/l;2,252;;;26614
+mensal;Brasil;Óleo diesel;03/2013;R$/l;2,301;;;26438
+mensal;Brasil;Óleo diesel;04/2013;R$/l;2,332;;;29656
+mensal;Brasil;Óleo diesel;05/2013;R$/l;2,333;;;28753
+mensal;Brasil;Óleo diesel;06/2013;R$/l;2,333;;;25620
+mensal;Brasil;Óleo diesel;07/2013;R$/l;2,333;;;31274
+mensal;Brasil;Óleo diesel;08/2013;R$/l;2,331;;;26091
+mensal;Brasil;Óleo diesel;09/2013;R$/l;2,331;;;27230
+mensal;Brasil;Óleo diesel;10/2013;R$/l;2,332;;;29298
+mensal;Brasil;Óleo diesel;11/2013;R$/l;2,332;;;24764
+mensal;Brasil;Óleo diesel;12/2013;R$/l;2,466;;;28394
+mensal;Brasil;Óleo diesel;01/2014;R$/l;2,485;;;26880
+mensal;Brasil;Óleo diesel;02/2014;R$/l;2,491;;;24397
+mensal;Brasil;Óleo diesel;03/2014;R$/l;2,497;;;25621
+mensal;Brasil;Óleo diesel;04/2014;R$/l;2,502;;;28234
+mensal;Brasil;Óleo diesel;05/2014;R$/l;2,5;;;23865
+mensal;Brasil;Óleo diesel;06/2014;R$/l;2,5;;;25010
+mensal;Brasil;Óleo diesel;07/2014;R$/l;2,499;;;27942
+mensal;Brasil;Óleo diesel;08/2014;R$/l;2,501;;;23265
+mensal;Brasil;Óleo diesel;09/2014;R$/l;2,501;;;26629
+mensal;Brasil;Óleo diesel;10/2014;R$/l;2,5;;;25424
+mensal;Brasil;Óleo diesel;11/2014;R$/l;2,564;;;22960
+mensal;Brasil;Óleo diesel;12/2014;R$/l;2,606;;;28340
+mensal;Brasil;Óleo diesel;01/2015;R$/l;2,611;;;22914
+mensal;Brasil;Óleo diesel;02/2015;R$/l;2,788;;;22554
+mensal;Brasil;Óleo diesel;03/2015;R$/l;2,81;;;25823
+mensal;Brasil;Óleo diesel;04/2015;R$/l;2,809;;;24373
+mensal;Brasil;Óleo diesel;05/2015;R$/l;2,808;;;22157
+mensal;Brasil;Óleo diesel;06/2015;R$/l;2,807;;;25964
+mensal;Brasil;Óleo diesel;07/2015;R$/l;2,805;;;23492
+mensal;Brasil;Óleo diesel;08/2015;R$/l;2,805;;;13157
+mensal;Brasil;Óleo diesel;09/2015;R$/l;2,809;;;7915
+mensal;Brasil;Óleo diesel;10/2015;R$/l;2,925;;;8633
+mensal;Brasil;Óleo diesel;11/2015;R$/l;2,965;;;11193
+mensal;Brasil;Óleo diesel;12/2015;R$/l;2,985;;;15743
+mensal;Brasil;Óleo diesel;01/2016;R$/l;3,003;;;14961
+mensal;Brasil;Óleo diesel;02/2016;R$/l;3,017;;;16325
+mensal;Brasil;Óleo diesel;03/2016;R$/l;3,02;;;17219
+mensal;Brasil;Óleo diesel;04/2016;R$/l;3,021;;;14870
+mensal;Brasil;Óleo diesel;05/2016;R$/l;3,017;;;17335
+mensal;Brasil;Óleo diesel;06/2016;R$/l;3,015;;;15839
+mensal;Brasil;Óleo diesel;07/2016;R$/l;3,013;;;14537
+mensal;Brasil;Óleo diesel;08/2016;R$/l;3,01;;;17699
+mensal;Brasil;Óleo diesel;09/2016;R$/l;3,009;;;14777
+mensal;Brasil;Óleo diesel;10/2016;R$/l;3,009;;;15364
+mensal;Brasil;Óleo diesel;11/2016;R$/l;2,993;;;16532
+mensal;Brasil;Óleo diesel;12/2016;R$/l;3,024;;;14528
+mensal;Brasil;Óleo diesel;01/2017;R$/l;3,092;;;16537
+mensal;Brasil;Óleo diesel;02/2017;R$/l;3,098;;;12558
+mensal;Brasil;Óleo diesel;03/2017;R$/l;3,05;;;16837
+mensal;Brasil;Óleo diesel;04/2017;R$/l;3,015;;;14006
+mensal;Brasil;Óleo diesel;05/2017;R$/l;3,017;;;16949
+mensal;Brasil;Óleo diesel;06/2017;R$/l;2,985;;;14266
+mensal;Brasil;Óleo diesel;07/2017;R$/l;2,971;;;14223
+mensal;Brasil;Óleo diesel;08/2017;R$/l;3,102;;;8423
+mensal;Brasil;Óleo diesel;09/2017;R$/l;3,173;;;7041
+mensal;Brasil;Óleo diesel;10/2017;R$/l;3,223;;;8586
+mensal;Brasil;Óleo diesel;11/2017;R$/l;3,29;;;7139
+mensal;Brasil;Óleo diesel;12/2017;R$/l;3,323;;;6905
+mensal;Brasil;Óleo diesel;01/2018;R$/l;3,375;;;15772
+mensal;Brasil;Óleo diesel;02/2018;R$/l;3,388;;;13194
+mensal;Brasil;Óleo diesel;03/2018;R$/l;3,383;;;13454
+mensal;Brasil;Óleo diesel;04/2018;R$/l;3,432;;;14351
+mensal;Brasil;Óleo diesel;05/2018;R$/l;3,629;;;11820
+mensal;Brasil;Óleo diesel;06/2018;R$/l;3,424;;;12229
+mensal;Brasil;Óleo diesel;07/2018;R$/l;3,382;;;14131
+mensal;Brasil;Óleo diesel;08/2018;R$/l;3,373;;;14356
+mensal;Brasil;Óleo diesel;09/2018;R$/l;3,605;;;12565
+mensal;Brasil;Óleo diesel;10/2018;R$/l;3,706;;;14974
+mensal;Brasil;Óleo diesel;11/2018;R$/l;3,661;;;13003
+mensal;Brasil;Óleo diesel;12/2018;R$/l;3,499;;;12397
+mensal;Brasil;Óleo diesel;01/2019;R$/l;3,437;;;15552
+mensal;Brasil;Óleo diesel;02/2019;R$/l;3,453;;;12444
+mensal;Brasil;Óleo diesel;03/2019;R$/l;3,53;;;12291
+mensal;Brasil;Óleo diesel;04/2019;R$/l;3,573;;;14573
+mensal;Brasil;Óleo diesel;05/2019;R$/l;3,649;;;13220
+mensal;Brasil;Óleo diesel;06/2019;R$/l;3,608;;;12460
+mensal;Brasil;Óleo diesel;07/2019;R$/l;3,543;;;14910
+mensal;Brasil;Óleo diesel;08/2019;R$/l;3,524;;;12814
+mensal;Brasil;Óleo diesel;09/2019;R$/l;3,592;;;13460
+mensal;Brasil;Óleo diesel;10/2019;R$/l;3,705;;;14356
+mensal;Brasil;Óleo diesel;11/2019;R$/l;3,713;;;12339
+mensal;Brasil;Óleo diesel;12/2019;R$/l;3,737;;;13743
+mensal;Brasil;Óleo diesel;01/2020;R$/l;3,788;;;13821
+mensal;Brasil;Óleo diesel;02/2020;R$/l;3,714;;;12258
+mensal;Brasil;Óleo diesel;03/2020;R$/l;3,574;;;13559
+mensal;Brasil;Óleo diesel;04/2020;R$/l;3,293;;;13745
+mensal;Brasil;Óleo diesel;05/2020;R$/l;3,037;;;12070
+mensal;Brasil;Óleo diesel;06/2020;R$/l;3,064;;;13668
+mensal;Brasil;Óleo diesel;07/2020;R$/l;3,249;;;13533
+mensal;Brasil;Óleo diesel;08/2020;R$/l;3,358;;;8952
+mensal;Brasil;Óleo diesel;10/2020;R$/l;3,454;;;681
+mensal;Brasil;Óleo diesel;11/2020;R$/l;3,514;;;2703
+mensal;Brasil;Óleo diesel;12/2020;R$/l;3,606;;;3868
+mensal;Brasil;Óleo diesel;01/2021;R$/l;3,696;;;4106
+mensal;Brasil;Óleo diesel;02/2021;R$/l;3,951;;;4512
+mensal;Brasil;Óleo diesel;03/2021;R$/l;4,252;;;6159
+mensal;Brasil;Óleo diesel;04/2021;R$/l;4,202;;;5534
+mensal;Brasil;Óleo diesel;05/2021;R$/l;4,47;;;6279
+mensal;Brasil;Óleo diesel;06/2021;R$/l;4,505;;;8127
+mensal;Brasil;Óleo diesel;07/2021;R$/l;4,589;;;8098
+mensal;Brasil;Óleo diesel;08/2021;R$/l;4,611;;;9015
+mensal;Brasil;Óleo diesel;09/2021;R$/l;4,728;;;8734
+mensal;Brasil;Óleo diesel;10/2021;R$/l;5,033;;;8300
+mensal;Brasil;Óleo diesel;11/2021;R$/l;5,359;;;9627
+mensal;Brasil;Óleo diesel;12/2021;R$/l;5,347;;;9414
+mensal;Brasil;Óleo diesel;01/2022;R$/l;5,497;;;9154
+mensal;Brasil;Óleo diesel;02/2022;R$/l;5,592;;;9124
+mensal;Brasil;Óleo diesel;03/2022;R$/l;6,288;;;10449
+mensal;Brasil;Óleo diesel;04/2022;R$/l;6,602;;;9693
+mensal;Brasil;Óleo diesel;05/2022;R$/l;6,84;;;11187
+mensal;Brasil;Óleo diesel;06/2022;R$/l;7,2;;;11108
+mensal;Brasil;Óleo diesel;07/2022;R$/l;7,46;;;9996
+mensal;Brasil;Óleo diesel;08/2022;R$/l;7,1;;;11965
+mensal;Brasil;Óleo diesel;09/2022;R$/l;6,85;;;5389
+mensal;Brasil;Óleo diesel;10/2022;R$/l;6,56;;;3250
+mensal;Brasil;Óleo diesel;11/2022;R$/l;6,58;;;5480
+mensal;Brasil;Óleo diesel;12/2022;R$/l;6,36;;;5682
+mensal;Brasil;Óleo diesel;01/2023;R$/l;6,33;;;7622
+mensal;Brasil;Óleo diesel;02/2023;R$/l;6,06;;;7148
+mensal;Brasil;Óleo diesel;03/2023;R$/l;5,88;;;8358
+mensal;Brasil;Óleo diesel;04/2023;R$/l;5,76;;;8094
+mensal;Brasil;Óleo diesel;05/2023;R$/l;5,37;;;10274
+mensal;Brasil;Óleo diesel;06/2023;R$/l;5,02;;;8563
+mensal;Brasil;Óleo diesel;07/2023;R$/l;4,94;;;9588
+mensal;Brasil;Óleo diesel;08/2023;R$/l;5,51;;;9950
+mensal;Brasil;Óleo diesel;09/2023;R$/l;6,08;;;8603
+mensal;Brasil;Óleo diesel;10/2023;R$/l;6,08;;;10186
+mensal;Brasil;Óleo diesel;11/2023;R$/l;6,08;;;9168
+mensal;Brasil;Óleo diesel;12/2023;R$/l;5,92;;;8582
+mensal;Brasil;Óleo diesel;01/2024;R$/l;5,86;;;10430
+mensal;Brasil;Óleo diesel;02/2024;R$/l;5,9;;;8970
+mensal;Brasil;Óleo diesel;03/2024;R$/l;5,86;;;8743
+mensal;Brasil;Óleo diesel;04/2024;R$/l;5,88;;;10188
+mensal;Brasil;Óleo diesel;05/2024;R$/l;5,88;;;9034
+mensal;Brasil;Óleo diesel;06/2024;R$/l;5,87;;;8629
+mensal;Brasil;Óleo diesel;07/2024;R$/l;5,94;;;8726
+mensal;Brasil;Óleo diesel;08/2024;R$/l;5,95;;;7445
+mensal;Brasil;Óleo diesel;09/2024;R$/l;5,94;;;7996
+mensal;Brasil;Óleo diesel;10/2024;R$/l;5,95;;;7928
+mensal;Brasil;Óleo diesel;11/2024;R$/l;5,98;;;6728
+mensal;Brasil;Óleo diesel;12/2024;R$/l;6,03;;;7764
+mensal;Brasil;Óleo diesel;01/2025;R$/l;6,08;;;7463
+mensal;Brasil;Óleo diesel;02/2025;R$/l;6,38;;;7060
+mensal;Brasil;Óleo diesel;03/2025;R$/l;6,35;;;8152
+mensal;Brasil;Óleo diesel;04/2025;R$/l;6,22;;;7962
+mensal;Brasil;Óleo diesel;05/2025;R$/l;6,06;;;7475
+mensal;Brasil;Óleo diesel;06/2025;R$/l;5,97;;;7659
+mensal;Brasil;Óleo diesel;07/2025;R$/l;5,97;;;6911
+mensal;Brasil;Óleo diesel;08/2025;R$/l;6,0;;;5408
+mensal;Brasil;Óleo diesel;09/2025;R$/l;5,99;;;6410
+mensal;Brasil;Óleo diesel;10/2025;R$/l;5,98;;;6569
+mensal;Brasil;Óleo diesel;11/2025;R$/l;6,0;;;6758
+mensal;Brasil;Óleo diesel;12/2025;R$/l;6,01;;;8142
+mensal;Brasil;Óleo diesel;01/2026;R$/l;6,05;;;7114
+mensal;Brasil;Óleo diesel;02/2026;R$/l;6,04;;;7166
+mensal;Brasil;Óleo diesel;03/2026;R$/l;6,97;;;8203
+mensal;Brasil;Óleo diesel;04/2026;R$/l;7,28;;;7547
+mensal;Brasil;Óleo diesel;05/2026;R$/l;6,97;;;7318
+mensal;Brasil;Óleo diesel;06/2026;R$/l;6,78;;;8466
+mensal;Brasil;Óleo diesel;07/2026;R$/l;6,61;;;7867
+mensal;Brasil;Óleo diesel;08/2026;R$/l;6,5;;;8305
+mensal;Brasil;Óleo diesel;09/2026;R$/l;6,7;;;8180
+mensal;Brasil;Óleo diesel;10/2026;R$/l;6,99;;;7860
+mensal;Brasil;Óleo diesel;11/2026;R$/l;6,99;;;8204
+mensal;Brasil;GNV;07/2001;R$/m³;0,73;;;474
+mensal;Brasil;GNV;08/2001;R$/m³;0,7409;;;511
+mensal;Brasil;GNV;09/2001;R$/m³;0,7405;;;499
+mensal;Brasil;GNV;10/2001;R$/m³;0,7653;;;639
+mensal;Brasil;GNV;11/2001;R$/m³;0,7795;;;534
+mensal;Brasil;GNV;12/2001;R$/m³;0,781;;;644
+mensal;Brasil;GNV;01/2002;R$/m³;0,7815;;;714
+mensal;Brasil;GNV;02/2002;R$/m³;0,7811;;;709
+mensal;Brasil;GNV;03/2002;R$/m³;0,7812;;;788
+mensal;Brasil;GNV;04/2002;R$/m³;0,7881;;;1053
+mensal;Brasil;GNV;05/2002;R$/m³;0,7947;;;1171
+mensal;Brasil;GNV;06/2002;R$/m³;0,7943;;;941
+mensal;Brasil;GNV;07/2002;R$/m³;0,8202;;;1384
+mensal;Brasil;GNV;08/2002;R$/m³;0,8252;;;1263
+mensal;Brasil;GNV;09/2002;R$/m³;0,8255;;;1056
+mensal;Brasil;GNV;10/2002;R$/m³;0,8329;;;1160
+mensal;Brasil;GNV;11/2002;R$/m³;0,898;;;1019
+mensal;Brasil;GNV;12/2002;R$/m³;0,9372;;;1269
+mensal;Brasil;GNV;01/2003;R$/m³;1,029;;;1085
+mensal;Brasil;GNV;02/2003;R$/m³;1,0708;;;1082
+mensal;Brasil;GNV;03/2003;R$/m³;1,0696;;;1143
+mensal;Brasil;GNV;04/2003;R$/m³;1,0675;;;1366
+mensal;Brasil;GNV;05/2003;R$/m³;1,0657;;;1176
+mensal;Brasil;GNV;06/2003;R$/m³;1,0625;;;1344
+mensal;Brasil;GNV;07/2003;R$/m³;1,0609;;;1520
+mensal;Brasil;GNV;08/2003;R$/m³;1,0584;;;1294
+mensal;Brasil;GNV;09/2003;R$/m³;1,0604;;;1663
+mensal;Brasil;GNV;10/2003;R$/m³;1,0617;;;1549
+mensal;Brasil;GNV;11/2003;R$/m³;1,0636;;;1479
+mensal;Brasil;GNV;12/2003;R$/m³;1,0653;;;1892
+mensal;Brasil;GNV;01/2004;R$/m³;1,0742;;;1531
+mensal;Brasil;GNV;02/2004;R$/m³;1,0751;;;1551
+mensal;Brasil;GNV;03/2004;R$/m³;1,0758;;;1974
+mensal;Brasil;GNV;04/2004;R$/m³;1,0729;;;1634
+mensal;Brasil;GNV;05/2004;R$/m³;1,13;;;1800
+mensal;Brasil;GNV;06/2004;R$/m³;1,135;;;2698
+mensal;Brasil;GNV;07/2004;R$/m³;1,152;;;2388
+mensal;Brasil;GNV;08/2004;R$/m³;1,15;;;2904
+mensal;Brasil;GNV;09/2004;R$/m³;1,151;;;2714
+mensal;Brasil;GNV;10/2004;R$/m³;1,151;;;2597
+mensal;Brasil;GNV;11/2004;R$/m³;1,091;;;3175
+mensal;Brasil;GNV;12/2004;R$/m³;1,096;;;2848
+mensal;Brasil;GNV;01/2005;R$/m³;1,103;;;3232
+mensal;Brasil;GNV;02/2005;R$/m³;1,104;;;2522
+mensal;Brasil;GNV;03/2005;R$/m³;1,104;;;3390
+mensal;Brasil;GNV;04/2005;R$/m³;1,106;;;2904
+mensal;Brasil;GNV;05/2005;R$/m³;1,107;;;3437
+mensal;Brasil;GNV;06/2005;R$/m³;1,139;;;3233
+mensal;Brasil;GNV;07/2005;R$/m³;1,142;;;3031
+mensal;Brasil;GNV;08/2005;R$/m³;1,136;;;1808
+mensal;Brasil;GNV;09/2005;R$/m³;1,193;;;1385
+mensal;Brasil;GNV;10/2005;R$/m³;1,189;;;2223
+mensal;Brasil;GNV;11/2005;R$/m³;1,204;;;2821
+mensal;Brasil;GNV;12/2005;R$/m³;1,208;;;2325
+mensal;Brasil;GNV;01/2006;R$/m³;1,202;;;2701
+mensal;Brasil;GNV;02/2006;R$/m³;1,225;;;2097
+mensal;Brasil;GNV;03/2006;R$/m³;1,24;;;2832
+mensal;Brasil;GNV;04/2006;R$/m³;1,25;;;2193
+mensal;Brasil;GNV;05/2006;R$/m³;1,251;;;2746
+mensal;Brasil;GNV;06/2006;R$/m³;1,251;;;2411
+mensal;Brasil;GNV;07/2006;R$/m³;1,238;;;2554
+mensal;Brasil;GNV;08/2006;R$/m³;1,267;;;2935
+mensal;Brasil;GNV;09/2006;R$/m³;1,27;;;2555
+mensal;Brasil;GNV;10/2006;R$/m³;1,272;;;2427
+mensal;Brasil;GNV;11/2006;R$/m³;1,266;;;2411
+mensal;Brasil;GNV;12/2006;R$/m³;1,269;;;2196
+mensal;Brasil;GNV;01/2007;R$/m³;1,271;;;3032
+mensal;Brasil;GNV;02/2007;R$/m³;1,271;;;2797
+mensal;Brasil;GNV;03/2007;R$/m³;1,269;;;2898
+mensal;Brasil;GNV;04/2007;R$/m³;1,268;;;2969
+mensal;Brasil;GNV;05/2007;R$/m³;1,338;;;3906
+mensal;Brasil;GNV;06/2007;R$/m³;1,349;;;3158
+mensal;Brasil;GNV;07/2007;R$/m³;1,348;;;3854
+mensal;Brasil;GNV;08/2007;R$/m³;1,354;;;2433
+mensal;Brasil;GNV;09/2007;R$/m³;1,354;;;1842
+mensal;Brasil;GNV;10/2007;R$/m³;1,371;;;2399
+mensal;Brasil;GNV;11/2007;R$/m³;1,373;;;1892
+mensal;Brasil;GNV;12/2007;R$/m³;1,378;;;2129
+mensal;Brasil;GNV;01/2008;R$/m³;1,436;;;2130
+mensal;Brasil;GNV;02/2008;R$/m³;1,453;;;1916
+mensal;Brasil;GNV;03/2008;R$/m³;1,453;;;1896
+mensal;Brasil;GNV;04/2008;R$/m³;1,452;;;2468
+mensal;Brasil;GNV;05/2008;R$/m³;1,468;;;1896
+mensal;Brasil;GNV;06/2008;R$/m³;1,556;;;1951
+mensal;Brasil;GNV;07/2008;R$/m³;1,599;;;2450
+mensal;Brasil;GNV;08/2008;R$/m³;1,637;;;1942
+mensal;Brasil;GNV;09/2008;R$/m³;1,651;;;2000
+mensal;Brasil;GNV;10/2008;R$/m³;1,657;;;2582
+mensal;Brasil;GNV;11/2008;R$/m³;1,67;;;2064
+mensal;Brasil;GNV;12/2008;R$/m³;1,715;;;2597
+mensal;Brasil;GNV;01/2009;R$/m³;1,767;;;2060
+mensal;Brasil;GNV;02/2009;R$/m³;1,73;;;2096
+mensal;Brasil;GNV;03/2009;R$/m³;1,715;;;2470
+mensal;Brasil;GNV;04/2009;R$/m³;1,69;;;2300
+mensal;Brasil;GNV;05/2009;R$/m³;1,661;;;2253
+mensal;Brasil;GNV;06/2009;R$/m³;1,608;;;2545
+mensal;Brasil;GNV;07/2009;R$/m³;1,578;;;2491
+mensal;Brasil;GNV;08/2009;R$/m³;1,57;;;1177
+mensal;Brasil;GNV;09/2009;R$/m³;1,548;;;1878
+mensal;Brasil;GNV;10/2009;R$/m³;1,567;;;1913
+mensal;Brasil;GNV;11/2009;R$/m³;1,577;;;2237
+mensal;Brasil;GNV;12/2009;R$/m³;1,587;;;2419
+mensal;Brasil;GNV;01/2010;R$/m³;1,579;;;2125
+mensal;Brasil;GNV;02/2010;R$/m³;1,584;;;2214
+mensal;Brasil;GNV;03/2010;R$/m³;1,595;;;2817
+mensal;Brasil;GNV;04/2010;R$/m³;1,582;;;2256
+mensal;Brasil;GNV;05/2010;R$/m³;1,608;;;2353
+mensal;Brasil;GNV;06/2010;R$/m³;1,607;;;2750
+mensal;Brasil;GNV;07/2010;R$/m³;1,607;;;2227
+mensal;Brasil;GNV;08/2010;R$/m³;1,613;;;2459
+mensal;Brasil;GNV;09/2010;R$/m³;1,611;;;2296
+mensal;Brasil;GNV;10/2010;R$/m³;1,616;;;2102
+mensal;Brasil;GNV;11/2010;R$/m³;1,618;;;2568
+mensal;Brasil;GNV;12/2010;R$/m³;1,572;;;2072
+mensal;Brasil;GNV;01/2011;R$/m³;1,552;;;2237
+mensal;Brasil;GNV;02/2011;R$/m³;1,555;;;1820
+mensal;Brasil;GNV;03/2011;R$/m³;1,566;;;2570
+mensal;Brasil;GNV;04/2011;R$/m³;1,602;;;1977
+mensal;Brasil;GNV;05/2011;R$/m³;1,627;;;2419
+mensal;Brasil;GNV;06/2011;R$/m³;1,631;;;2226
+mensal;Brasil;GNV;07/2011;R$/m³;1,618;;;2079
+mensal;Brasil;GNV;08/2011;R$/m³;1,617;;;2591
+mensal;Brasil;GNV;09/2011;R$/m³;1,611;;;2192
+mensal;Brasil;GNV;10/2011;R$/m³;1,614;;;2321
+mensal;Brasil;GNV;11/2011;R$/m³;1,61;;;2335
+mensal;Brasil;GNV;12/2011;R$/m³;1,623;;;2022
+mensal;Brasil;GNV;01/2012;R$/m³;1,632;;;2398
+mensal;Brasil;GNV;02/2012;R$/m³;1,635;;;2091
+mensal;Brasil;GNV;03/2012;R$/m³;1,634;;;2020
+mensal;Brasil;GNV;04/2012;R$/m³;1,694;;;2094
+mensal;Brasil;GNV;05/2012;R$/m³;1,711;;;2559
+mensal;Brasil;GNV;06/2012;R$/m³;1,726;;;2128
+mensal;Brasil;GNV;07/2012;R$/m³;1,734;;;2460
+mensal;Brasil;GNV;08/2012;R$/m³;1,739;;;2204
+mensal;Brasil;GNV;09/2012;R$/m³;1,74;;;2049
+mensal;Brasil;GNV;10/2012;R$/m³;1,741;;;2538
+mensal;Brasil;GNV;11/2012;R$/m³;1,742;;;2078
+mensal;Brasil;GNV;12/2012;R$/m³;1,757;;;2081
+mensal;Brasil;GNV;01/2013;R$/m³;1,764;;;2401
+mensal;Brasil;GNV;02/2013;R$/m³;1,77;;;2035
+mensal;Brasil;GNV;03/2013;R$/m³;1,776;;;2043
+mensal;Brasil;GNV;04/2013;R$/m³;1,784;;;2435
+mensal;Brasil;GNV;05/2013;R$/m³;1,777;;;2215
+mensal;Brasil;GNV;06/2013;R$/m³;1,786;;;2071
+mensal;Brasil;GNV;07/2013;R$/m³;1,792;;;2512
+mensal;Brasil;GNV;08/2013;R$/m³;1,785;;;2135
+mensal;Brasil;GNV;09/2013;R$/m³;1,787;;;2236
+mensal;Brasil;GNV;10/2013;R$/m³;1,79;;;2461
+mensal;Brasil;GNV;11/2013;R$/m³;1,792;;;2072
+mensal;Brasil;GNV;12/2013;R$/m³;1,812;;;2301
+mensal;Brasil;GNV;01/2014;R$/m³;1,825;;;2345
+mensal;Brasil;GNV;02/2014;R$/m³;1,83;;;2108
+mensal;Brasil;GNV;03/2014;R$/m³;1,841;;;2238
+mensal;Brasil;GNV;04/2014;R$/m³;1,859;;;2550
+mensal;Brasil;GNV;05/2014;R$/m³;1,871;;;2092
+mensal;Brasil;GNV;06/2014;R$/m³;1,888;;;2222
+mensal;Brasil;GNV;07/2014;R$/m³;1,892;;;2546
+mensal;Brasil;GNV;08/2014;R$/m³;1,916;;;2134
+mensal;Brasil;GNV;09/2014;R$/m³;1,9;;;2412
+mensal;Brasil;GNV;10/2014;R$/m³;1,903;;;2370
+mensal;Brasil;GNV;11/2014;R$/m³;1,907;;;2102
+mensal;Brasil;GNV;12/2014;R$/m³;1,913;;;2642
+mensal;Brasil;GNV;01/2015;R$/m³;1,926;;;2099
+mensal;Brasil;GNV;02/2015;R$/m³;1,944;;;2156
+mensal;Brasil;GNV;03/2015;R$/m³;1,955;;;2490
+mensal;Brasil;GNV;04/2015;R$/m³;1,986;;;2283
+mensal;Brasil;GNV;05/2015;R$/m³;2,005;;;2081
+mensal;Brasil;GNV;06/2015;R$/m³;2,023;;;2353
+mensal;Brasil;GNV;07/2015;R$/m³;2,057;;;2352
+mensal;Brasil;GNV;08/2015;R$/m³;2,099;;;1292
+mensal;Brasil;GNV;09/2015;R$/m³;2,146;;;1009
+mensal;Brasil;GNV;10/2015;R$/m³;2,183;;;1012
+mensal;Brasil;GNV;11/2015;R$/m³;2,208;;;1178
+mensal;Brasil;GNV;12/2015;R$/m³;2,225;;;1474
+mensal;Brasil;GNV;01/2016;R$/m³;2,244;;;1262
+mensal;Brasil;GNV;02/2016;R$/m³;2,251;;;1316
+mensal;Brasil;GNV;03/2016;R$/m³;2,253;;;1462
+mensal;Brasil;GNV;04/2016;R$/m³;2,251;;;1219
+mensal;Brasil;GNV;05/2016;R$/m³;2,241;;;1398
+mensal;Brasil;GNV;06/2016;R$/m³;2,231;;;1323
+mensal;Brasil;GNV;07/2016;R$/m³;2,235;;;1222
+mensal;Brasil;GNV;08/2016;R$/m³;2,212;;;1460
+mensal;Brasil;GNV;09/2016;R$/m³;2,224;;;1222
+mensal;Brasil;GNV;10/2016;R$/m³;2,201;;;1308
+mensal;Brasil;GNV;11/2016;R$/m³;2,221;;;1361
+mensal;Brasil;GNV;12/2016;R$/m³;2,214;;;1156
+mensal;Brasil;GNV;01/2017;R$/m³;2,218;;;1300
+mensal;Brasil;GNV;02/2017;R$/m³;2,284;;;1001
+mensal;Brasil;GNV;03/2017;R$/m³;2,302;;;1361
+mensal;Brasil;GNV;04/2017;R$/m³;2,298;;;1129
+mensal;Brasil;GNV;05/2017;R$/m³;2,316;;;1353
+mensal;Brasil;GNV;06/2017;R$/m³;2,334;;;1123
+mensal;Brasil;GNV;07/2017;R$/m³;2,342;;;1135
+mensal;Brasil;GNV;08/2017;R$/m³;2,368;;;841
+mensal;Brasil;GNV;09/2017;R$/m³;2,376;;;703
+mensal;Brasil;GNV;10/2017;R$/m³;2,387;;;855
+mensal;Brasil;GNV;11/2017;R$/m³;2,42;;;684
+mensal;Brasil;GNV;12/2017;R$/m³;2,421;;;686
+mensal;Brasil;GNV;01/2018;R$/m³;2,468;;;1452
+mensal;Brasil;GNV;02/2018;R$/m³;2,519;;;1250
+mensal;Brasil;GNV;03/2018;R$/m³;2,551;;;1254
+mensal;Brasil;GNV;04/2018;R$/m³;2,562;;;1277
+mensal;Brasil;GNV;05/2018;R$/m³;2,64;;;1171
+mensal;Brasil;GNV;06/2018;R$/m³;2,685;;;1187
+mensal;Brasil;GNV;07/2018;R$/m³;2,712;;;1315
+mensal;Brasil;GNV;08/2018;R$/m³;2,798;;;1292
+mensal;Brasil;GNV;09/2018;R$/m³;2,851;;;1154
+mensal;Brasil;GNV;10/2018;R$/m³;2,88;;;1310
+mensal;Brasil;GNV;11/2018;R$/m³;3,005;;;1224
+mensal;Brasil;GNV;12/2018;R$/m³;3,052;;;1138
+mensal;Brasil;GNV;01/2019;R$/m³;3,084;;;1423
+mensal;Brasil;GNV;02/2019;R$/m³;3,131;;;1191
+mensal;Brasil;GNV;03/2019;R$/m³;3,154;;;1209
+mensal;Brasil;GNV;04/2019;R$/m³;3,168;;;1427
+mensal;Brasil;GNV;05/2019;R$/m³;3,162;;;1282
+mensal;Brasil;GNV;06/2019;R$/m³;3,161;;;1231
+mensal;Brasil;GNV;07/2019;R$/m³;3,148;;;1378
+mensal;Brasil;GNV;08/2019;R$/m³;3,157;;;1247
+mensal;Brasil;GNV;09/2019;R$/m³;3,156;;;1276
+mensal;Brasil;GNV;10/2019;R$/m³;3,181;;;1473
+mensal;Brasil;GNV;11/2019;R$/m³;3,188;;;1235
+mensal;Brasil;GNV;12/2019;R$/m³;3,203;;;1427
+mensal;Brasil;GNV;01/2020;R$/m³;3,211;;;1418
+mensal;Brasil;GNV;02/2020;R$/m³;3,209;;;1298
+mensal;Brasil;GNV;03/2020;R$/m³;3,195;;;1404
+mensal;Brasil;GNV;04/2020;R$/m³;3,184;;;1316
+mensal;Brasil;GNV;05/2020;R$/m³;3,098;;;1204
+mensal;Brasil;GNV;06/2020;R$/m³;3,08;;;1409
+mensal;Brasil;GNV;07/2020;R$/m³;3,062;;;1410
+mensal;Brasil;GNV;08/2020;R$/m³;3,015;;;957
+mensal;Brasil;GNV;10/2020;R$/m³;2,879;;;252
+mensal;Brasil;GNV;11/2020;R$/m³;2,965;;;803
+mensal;Brasil;GNV;12/2020;R$/m³;3,09;;;1018
+mensal;Brasil;GNV;01/2021;R$/m³;3,187;;;1010
+mensal;Brasil;GNV;02/2021;R$/m³;3,207;;;1051
+mensal;Brasil;GNV;03/2021;R$/m³;3,262;;;1417
+mensal;Brasil;GNV;04/2021;R$/m³;3,276;;;1167
+mensal;Brasil;GNV;05/2021;R$/m³;3,834;;;1229
+mensal;Brasil;GNV;06/2021;R$/m³;3,876;;;1370
+mensal;Brasil;GNV;07/2021;R$/m³;3,938;;;1295
+mensal;Brasil;GNV;08/2021;R$/m³;4,037;;;1425
+mensal;Brasil;GNV;09/2021;R$/m³;4,136;;;1319
+mensal;Brasil;GNV;10/2021;R$/m³;4,145;;;1372
+mensal;Brasil;GNV;11/2021;R$/m³;4,299;;;1606
+mensal;Brasil;GNV;12/2021;R$/m³;4,341;;;1526
+mensal;Brasil;GNV;01/2022;R$/m³;4,452;;;1495
+mensal;Brasil;GNV;02/2022;R$/m³;4,635;;;1443
+mensal;Brasil;GNV;03/2022;R$/m³;4,726;;;1615
+mensal;Brasil;GNV;04/2022;R$/m³;4,764;;;1459
+mensal;Brasil;GNV;05/2022;R$/m³;5,24;;;1740
+mensal;Brasil;GNV;06/2022;R$/m³;5,3;;;1763
+mensal;Brasil;GNV;07/2022;R$/m³;5,1;;;1558
+mensal;Brasil;GNV;08/2022;R$/m³;5,05;;;1889
+mensal;Brasil;GNV;09/2022;R$/m³;4,99;;;870
+mensal;Brasil;GNV;10/2022;R$/m³;4,9;;;916
+mensal;Brasil;GNV;11/2022;R$/m³;4,8;;;1258
+mensal;Brasil;GNV;12/2022;R$/m³;4,77;;;1245
+mensal;Brasil;GNV;01/2023;R$/m³;4,73;;;1576
+mensal;Brasil;GNV;02/2023;R$/m³;4,6;;;1275
+mensal;Brasil;GNV;03/2023;R$/m³;4,52;;;1499
+mensal;Brasil;GNV;04/2023;R$/m³;4,51;;;1420
+mensal;Brasil;GNV;05/2023;R$/m³;4,38;;;1741
+mensal;Brasil;GNV;06/2023;R$/m³;4,29;;;1540
+mensal;Brasil;GNV;07/2023;R$/m³;4,53;;;1564
+mensal;Brasil;GNV;08/2023;R$/m³;4,44;;;1667
+mensal;Brasil;GNV;09/2023;R$/m³;4,39;;;1449
+mensal;Brasil;GNV;10/2023;R$/m³;4,33;;;1700
+mensal;Brasil;GNV;11/2023;R$/m³;4,42;;;1572
+mensal;Brasil;GNV;12/2023;R$/m³;4,44;;;1488
+mensal;Brasil;GNV;01/2024;R$/m³;4,58;;;1784
+mensal;Brasil;GNV;02/2024;R$/m³;4,56;;;1463
+mensal;Brasil;GNV;03/2024;R$/m³;4,54;;;1518
+mensal;Brasil;GNV;04/2024;R$/m³;4,54;;;1768
+mensal;Brasil;GNV;05/2024;R$/m³;4,59;;;1477
+mensal;Brasil;GNV;06/2024;R$/m³;4,58;;;1480
+mensal;Brasil;GNV;07/2024;R$/m³;4,59;;;1761
+mensal;Brasil;GNV;08/2024;R$/m³;4,72;;;1475
+mensal;Brasil;GNV;09/2024;R$/m³;4,71;;;1685
+mensal;Brasil;GNV;10/2024;R$/m³;4,68;;;1559
+mensal;Brasil;GNV;11/2024;R$/m³;4,67;;;1372
+mensal;Brasil;GNV;12/2024;R$/m³;4,65;;;1599
+mensal;Brasil;GNV;01/2025;R$/m³;4,65;;;1527
+mensal;Brasil;GNV;02/2025;R$/m³;4,68;;;1482
+mensal;Brasil;GNV;03/2025;R$/m³;4,68;;;1728
+mensal;Brasil;GNV;04/2025;R$/m³;4,66;;;1570
+mensal;Brasil;GNV;05/2025;R$/m³;4,65;;;1513
+mensal;Brasil;GNV;06/2025;R$/m³;4,66;;;1688
+mensal;Brasil;GNV;07/2025;R$/m³;4,66;;;1531
+mensal;Brasil;GNV;08/2025;R$/m³;4,57;;;1356
+mensal;Brasil;GNV;09/2025;R$/m³;4,55;;;1630
+mensal;Brasil;GNV;10/2025;R$/m³;4,54;;;1437
+mensal;Brasil;GNV;11/2025;R$/m³;4,51;;;1289
+mensal;Brasil;GNV;12/2025;R$/m³;4,49;;;1489
+mensal;Brasil;GNV;01/2026;R$/m³;4,47;;;1326
+mensal;Brasil;GNV;02/2026;R$/m³;4,36;;;1074
+mensal;Brasil;GNV;03/2026;R$/m³;4,37;;;1591
+mensal;Brasil;GNV;04/2026;R$/m³;4,4;;;1437
+mensal;Brasil;GNV;05/2026;R$/m³;4,61;;;1344
+mensal;Brasil;GNV;06/2026;R$/m³;4,6;;;1665
+mensal;Brasil;GNV;07/2026;R$/m³;4,58;;;1443
+mensal;Brasil;GNV;08/2026;R$/m³;4,68;;;1579
+mensal;Brasil;GNV;09/2026;R$/m³;4,74;;;1458
+mensal;Brasil;GNV;10/2026;R$/m³;4,75;;;1484
+mensal;Brasil;GNV;11/2026;R$/m³;4,84;;;1594
+mensal;Brasil;Botijão de gás (GLP P13);07/2001;R$/13 kg;17,1949;;;8853
+mensal;Brasil;Botijão de gás (GLP P13);08/2001;R$/13 kg;17,7025;;;12299
+mensal;Brasil;Botijão de gás (GLP P13);09/2001;R$/13 kg;17,8996;;;14405
+mensal;Brasil;Botijão de gás (GLP P13);10/2001;R$/13 kg;18,7322;;;19190
+mensal;Brasil;Botijão de gás (GLP P13);11/2001;R$/13 kg;18,869;;;16373
+mensal;Brasil;Botijão de gás (GLP P13);12/2001;R$/13 kg;18,6936;;;18400
+mensal;Brasil;Botijão de gás (GLP P13);01/2002;R$/13 kg;21,8494;;;20451
+mensal;Brasil;Botijão de gás (GLP P13);02/2002;R$/13 kg;21,9395;;;18244
+mensal;Brasil;Botijão de gás (GLP P13);03/2002;R$/13 kg;21,8424;;;18578
+mensal;Brasil;Botijão de gás (GLP P13);04/2002;R$/13 kg;24,0544;;;22880
+mensal;Brasil;Botijão de gás (GLP P13);05/2002;R$/13 kg;23,4487;;;21445
+mensal;Brasil;Botijão de gás (GLP P13);06/2002;R$/13 kg;25,4718;;;23729
+mensal;Brasil;Botijão de gás (GLP P13);07/2002;R$/13 kg;26,3171;;;35334
+mensal;Brasil;Botijão de gás (GLP P13);08/2002;R$/13 kg;25,2601;;;30050
+mensal;Brasil;Botijão de gás (GLP P13);09/2002;R$/13 kg;23,3297;;;25706
+mensal;Brasil;Botijão de gás (GLP P13);10/2002;R$/13 kg;23,0926;;;27075
+mensal;Brasil;Botijão de gás (GLP P13);11/2002;R$/13 kg;26,4994;;;23574
+mensal;Brasil;Botijão de gás (GLP P13);12/2002;R$/13 kg;28,0459;;;28512
+mensal;Brasil;Botijão de gás (GLP P13);01/2003;R$/13 kg;29,3455;;;24101
+mensal;Brasil;Botijão de gás (GLP P13);02/2003;R$/13 kg;28,9308;;;23231
+mensal;Brasil;Botijão de gás (GLP P13);03/2003;R$/13 kg;28,8757;;;24904
+mensal;Brasil;Botijão de gás (GLP P13);04/2003;R$/13 kg;29,6523;;;27520
+mensal;Brasil;Botijão de gás (GLP P13);05/2003;R$/13 kg;29,6522;;;23194
+mensal;Brasil;Botijão de gás (GLP P13);06/2003;R$/13 kg;29,5312;;;24725
+mensal;Brasil;Botijão de gás (GLP P13);07/2003;R$/13 kg;29,3365;;;25787
+mensal;Brasil;Botijão de gás (GLP P13);08/2003;R$/13 kg;29,1516;;;21260
+mensal;Brasil;Botijão de gás (GLP P13);09/2003;R$/13 kg;29,2302;;;31215
+mensal;Brasil;Botijão de gás (GLP P13);10/2003;R$/13 kg;29,0391;;;21497
+mensal;Brasil;Botijão de gás (GLP P13);11/2003;R$/13 kg;28,8732;;;20309
+mensal;Brasil;Botijão de gás (GLP P13);12/2003;R$/13 kg;28,7954;;;25099
+mensal;Brasil;Botijão de gás (GLP P13);01/2004;R$/13 kg;29,0445;;;20012
+mensal;Brasil;Botijão de gás (GLP P13);02/2004;R$/13 kg;29,2103;;;19895
+mensal;Brasil;Botijão de gás (GLP P13);03/2004;R$/13 kg;29,4446;;;24683
+mensal;Brasil;Botijão de gás (GLP P13);04/2004;R$/13 kg;30,1776;;;19619
+mensal;Brasil;Botijão de gás (GLP P13);05/2004;R$/13 kg;32,201;;;24358
+mensal;Brasil;Botijão de gás (GLP P13);06/2004;R$/13 kg;32,236;;;34122
+mensal;Brasil;Botijão de gás (GLP P13);07/2004;R$/13 kg;32,226;;;29422
+mensal;Brasil;Botijão de gás (GLP P13);08/2004;R$/13 kg;32,175;;;35473
+mensal;Brasil;Botijão de gás (GLP P13);09/2004;R$/13 kg;32,03;;;31243
+mensal;Brasil;Botijão de gás (GLP P13);10/2004;R$/13 kg;32,022;;;29490
+mensal;Brasil;Botijão de gás (GLP P13);11/2004;R$/13 kg;30,319;;;35385
+mensal;Brasil;Botijão de gás (GLP P13);12/2004;R$/13 kg;30,347;;;30432
+mensal;Brasil;Botijão de gás (GLP P13);01/2005;R$/13 kg;30,228;;;34757
+mensal;Brasil;Botijão de gás (GLP P13);02/2005;R$/13 kg;30,112;;;28641
+mensal;Brasil;Botijão de gás (GLP P13);03/2005;R$/13 kg;30,177;;;31247
+mensal;Brasil;Botijão de gás (GLP P13);04/2005;R$/13 kg;30,13;;;29006
+mensal;Brasil;Botijão de gás (GLP P13);05/2005;R$/13 kg;30,006;;;35374
+mensal;Brasil;Botijão de gás (GLP P13);06/2005;R$/13 kg;29,988;;;29460
+mensal;Brasil;Botijão de gás (GLP P13);07/2005;R$/13 kg;29,975;;;28671
+mensal;Brasil;Botijão de gás (GLP P13);08/2005;R$/13 kg;29,928;;;17008
+mensal;Brasil;Botijão de gás (GLP P13);09/2005;R$/13 kg;29,938;;;13770
+mensal;Brasil;Botijão de gás (GLP P13);10/2005;R$/13 kg;30,076;;;22581
+mensal;Brasil;Botijão de gás (GLP P13);11/2005;R$/13 kg;30,244;;;35855
+mensal;Brasil;Botijão de gás (GLP P13);12/2005;R$/13 kg;30,498;;;35216
+mensal;Brasil;Botijão de gás (GLP P13);01/2006;R$/13 kg;30,749;;;37762
+mensal;Brasil;Botijão de gás (GLP P13);02/2006;R$/13 kg;30,934;;;32224
+mensal;Brasil;Botijão de gás (GLP P13);03/2006;R$/13 kg;31,193;;;45641
+mensal;Brasil;Botijão de gás (GLP P13);04/2006;R$/13 kg;31,546;;;42345
+mensal;Brasil;Botijão de gás (GLP P13);05/2006;R$/13 kg;31,948;;;50336
+mensal;Brasil;Botijão de gás (GLP P13);06/2006;R$/13 kg;32,327;;;44998
+mensal;Brasil;Botijão de gás (GLP P13);07/2006;R$/13 kg;32,599;;;43557
+mensal;Brasil;Botijão de gás (GLP P13);08/2006;R$/13 kg;32,731;;;50099
+mensal;Brasil;Botijão de gás (GLP P13);09/2006;R$/13 kg;32,893;;;41036
+mensal;Brasil;Botijão de gás (GLP P13);10/2006;R$/13 kg;32,957;;;32363
+mensal;Brasil;Botijão de gás (GLP P13);11/2006;R$/13 kg;32,993;;;33165
+mensal;Brasil;Botijão de gás (GLP P13);12/2006;R$/13 kg;32,995;;;31345
+mensal;Brasil;Botijão de gás (GLP P13);01/2007;R$/13 kg;33,023;;;39244
+mensal;Brasil;Botijão de gás (GLP P13);02/2007;R$/13 kg;33,041;;;30969
+mensal;Brasil;Botijão de gás (GLP P13);03/2007;R$/13 kg;33,057;;;30793
+mensal;Brasil;Botijão de gás (GLP P13);04/2007;R$/13 kg;33,033;;;30000
+mensal;Brasil;Botijão de gás (GLP P13);05/2007;R$/13 kg;33,0;;;37531
+mensal;Brasil;Botijão de gás (GLP P13);06/2007;R$/13 kg;32,966;;;29840
+mensal;Brasil;Botijão de gás (GLP P13);07/2007;R$/13 kg;32,941;;;33640
+mensal;Brasil;Botijão de gás (GLP P13);08/2007;R$/13 kg;32,876;;;35062
+mensal;Brasil;Botijão de gás (GLP P13);09/2007;R$/13 kg;32,822;;;33216
+mensal;Brasil;Botijão de gás (GLP P13);10/2007;R$/13 kg;32,808;;;41453
+mensal;Brasil;Botijão de gás (GLP P13);11/2007;R$/13 kg;32,765;;;33643
+mensal;Brasil;Botijão de gás (GLP P13);12/2007;R$/13 kg;32,742;;;36385
+mensal;Brasil;Botijão de gás (GLP P13);01/2008;R$/13 kg;32,759;;;39208
+mensal;Brasil;Botijão de gás (GLP P13);02/2008;R$/13 kg;32,747;;;33692
+mensal;Brasil;Botijão de gás (GLP P13);03/2008;R$/13 kg;32,731;;;33966
+mensal;Brasil;Botijão de gás (GLP P13);04/2008;R$/13 kg;32,712;;;42550
+mensal;Brasil;Botijão de gás (GLP P13);05/2008;R$/13 kg;32,933;;;34007
+mensal;Brasil;Botijão de gás (GLP P13);06/2008;R$/13 kg;33,262;;;33644
+mensal;Brasil;Botijão de gás (GLP P13);07/2008;R$/13 kg;33,42;;;42079
+mensal;Brasil;Botijão de gás (GLP P13);08/2008;R$/13 kg;33,502;;;33610
+mensal;Brasil;Botijão de gás (GLP P13);09/2008;R$/13 kg;33,501;;;33717
+mensal;Brasil;Botijão de gás (GLP P13);10/2008;R$/13 kg;33,453;;;42085
+mensal;Brasil;Botijão de gás (GLP P13);11/2008;R$/13 kg;33,405;;;33584
+mensal;Brasil;Botijão de gás (GLP P13);12/2008;R$/13 kg;33,361;;;42163
+mensal;Brasil;Botijão de gás (GLP P13);01/2009;R$/13 kg;33,377;;;33827
+mensal;Brasil;Botijão de gás (GLP P13);02/2009;R$/13 kg;33,372;;;33809
+mensal;Brasil;Botijão de gás (GLP P13);03/2009;R$/13 kg;33,71;;;38494
+mensal;Brasil;Botijão de gás (GLP P13);04/2009;R$/13 kg;34,416;;;37271
+mensal;Brasil;Botijão de gás (GLP P13);05/2009;R$/13 kg;34,754;;;33588
+mensal;Brasil;Botijão de gás (GLP P13);06/2009;R$/13 kg;35,353;;;38073
+mensal;Brasil;Botijão de gás (GLP P13);07/2009;R$/13 kg;35,798;;;37583
+mensal;Brasil;Botijão de gás (GLP P13);08/2009;R$/13 kg;36,043;;;17344
+mensal;Brasil;Botijão de gás (GLP P13);09/2009;R$/13 kg;37,61;;;13458
+mensal;Brasil;Botijão de gás (GLP P13);10/2009;R$/13 kg;38,024;;;21528
+mensal;Brasil;Botijão de gás (GLP P13);11/2009;R$/13 kg;37,961;;;25240
+mensal;Brasil;Botijão de gás (GLP P13);12/2009;R$/13 kg;38,02;;;30635
+mensal;Brasil;Botijão de gás (GLP P13);01/2010;R$/13 kg;38,12;;;27348
+mensal;Brasil;Botijão de gás (GLP P13);02/2010;R$/13 kg;38,145;;;28852
+mensal;Brasil;Botijão de gás (GLP P13);03/2010;R$/13 kg;38,37;;;38669
+mensal;Brasil;Botijão de gás (GLP P13);04/2010;R$/13 kg;38,346;;;32548
+mensal;Brasil;Botijão de gás (GLP P13);05/2010;R$/13 kg;38,306;;;36107
+mensal;Brasil;Botijão de gás (GLP P13);06/2010;R$/13 kg;38,28;;;37455
+mensal;Brasil;Botijão de gás (GLP P13);07/2010;R$/13 kg;38,221;;;32332
+mensal;Brasil;Botijão de gás (GLP P13);08/2010;R$/13 kg;38,014;;;36823
+mensal;Brasil;Botijão de gás (GLP P13);09/2010;R$/13 kg;38,068;;;33836
+mensal;Brasil;Botijão de gás (GLP P13);10/2010;R$/13 kg;38,153;;;31620
+mensal;Brasil;Botijão de gás (GLP P13);11/2010;R$/13 kg;38,178;;;36955
+mensal;Brasil;Botijão de gás (GLP P13);12/2010;R$/13 kg;38,169;;;34259
+mensal;Brasil;Botijão de gás (GLP P13);01/2011;R$/13 kg;38,16;;;34331
+mensal;Brasil;Botijão de gás (GLP P13);02/2011;R$/13 kg;38,127;;;28911
+mensal;Brasil;Botijão de gás (GLP P13);03/2011;R$/13 kg;38,141;;;39566
+mensal;Brasil;Botijão de gás (GLP P13);04/2011;R$/13 kg;38,293;;;32101
+mensal;Brasil;Botijão de gás (GLP P13);05/2011;R$/13 kg;38,344;;;38120
+mensal;Brasil;Botijão de gás (GLP P13);06/2011;R$/13 kg;38,407;;;34393
+mensal;Brasil;Botijão de gás (GLP P13);07/2011;R$/13 kg;38,406;;;32253
+mensal;Brasil;Botijão de gás (GLP P13);08/2011;R$/13 kg;38,397;;;40184
+mensal;Brasil;Botijão de gás (GLP P13);09/2011;R$/13 kg;38,677;;;32372
+mensal;Brasil;Botijão de gás (GLP P13);10/2011;R$/13 kg;38,891;;;35417
+mensal;Brasil;Botijão de gás (GLP P13);11/2011;R$/13 kg;38,908;;;36826
+mensal;Brasil;Botijão de gás (GLP P13);12/2011;R$/13 kg;38,931;;;32324
+mensal;Brasil;Botijão de gás (GLP P13);01/2012;R$/13 kg;38,954;;;37847
+mensal;Brasil;Botijão de gás (GLP P13);02/2012;R$/13 kg;38,952;;;31848
+mensal;Brasil;Botijão de gás (GLP P13);03/2012;R$/13 kg;38,961;;;34915
+mensal;Brasil;Botijão de gás (GLP P13);04/2012;R$/13 kg;39,044;;;32948
+mensal;Brasil;Botijão de gás (GLP P13);05/2012;R$/13 kg;39,164;;;39358
+mensal;Brasil;Botijão de gás (GLP P13);06/2012;R$/13 kg;39,167;;;32140
+mensal;Brasil;Botijão de gás (GLP P13);07/2012;R$/13 kg;39,185;;;34829
+mensal;Brasil;Botijão de gás (GLP P13);08/2012;R$/13 kg;39,15;;;37705
+mensal;Brasil;Botijão de gás (GLP P13);09/2012;R$/13 kg;39,355;;;32222
+mensal;Brasil;Botijão de gás (GLP P13);10/2012;R$/13 kg;39,586;;;39891
+mensal;Brasil;Botijão de gás (GLP P13);11/2012;R$/13 kg;39,948;;;32518
+mensal;Brasil;Botijão de gás (GLP P13);12/2012;R$/13 kg;40,124;;;32833
+mensal;Brasil;Botijão de gás (GLP P13);01/2013;R$/13 kg;40,164;;;39597
+mensal;Brasil;Botijão de gás (GLP P13);02/2013;R$/13 kg;40,414;;;32171
+mensal;Brasil;Botijão de gás (GLP P13);03/2013;R$/13 kg;40,513;;;32061
+mensal;Brasil;Botijão de gás (GLP P13);04/2013;R$/13 kg;40,743;;;35620
+mensal;Brasil;Botijão de gás (GLP P13);05/2013;R$/13 kg;40,899;;;36658
+mensal;Brasil;Botijão de gás (GLP P13);06/2013;R$/13 kg;40,908;;;32093
+mensal;Brasil;Botijão de gás (GLP P13);07/2013;R$/13 kg;40,899;;;38175
+mensal;Brasil;Botijão de gás (GLP P13);08/2013;R$/13 kg;40,975;;;33888
+mensal;Brasil;Botijão de gás (GLP P13);09/2013;R$/13 kg;41,532;;;33009
+mensal;Brasil;Botijão de gás (GLP P13);10/2013;R$/13 kg;42,112;;;38944
+mensal;Brasil;Botijão de gás (GLP P13);11/2013;R$/13 kg;42,337;;;31958
+mensal;Brasil;Botijão de gás (GLP P13);12/2013;R$/13 kg;42,444;;;35736
+mensal;Brasil;Botijão de gás (GLP P13);01/2014;R$/13 kg;42,484;;;36128
+mensal;Brasil;Botijão de gás (GLP P13);02/2014;R$/13 kg;42,613;;;31905
+mensal;Brasil;Botijão de gás (GLP P13);03/2014;R$/13 kg;42,631;;;33383
+mensal;Brasil;Botijão de gás (GLP P13);04/2014;R$/13 kg;42,672;;;38192
+mensal;Brasil;Botijão de gás (GLP P13);05/2014;R$/13 kg;42,664;;;31804
+mensal;Brasil;Botijão de gás (GLP P13);06/2014;R$/13 kg;42,692;;;32784
+mensal;Brasil;Botijão de gás (GLP P13);07/2014;R$/13 kg;42,657;;;38671
+mensal;Brasil;Botijão de gás (GLP P13);08/2014;R$/13 kg;42,638;;;31735
+mensal;Brasil;Botijão de gás (GLP P13);09/2014;R$/13 kg;43,7;;;35430
+mensal;Brasil;Botijão de gás (GLP P13);10/2014;R$/13 kg;44,432;;;35862
+mensal;Brasil;Botijão de gás (GLP P13);11/2014;R$/13 kg;44,596;;;31595
+mensal;Brasil;Botijão de gás (GLP P13);12/2014;R$/13 kg;44,701;;;39145
+mensal;Brasil;Botijão de gás (GLP P13);01/2015;R$/13 kg;44,673;;;31967
+mensal;Brasil;Botijão de gás (GLP P13);02/2015;R$/13 kg;44,892;;;31577
+mensal;Brasil;Botijão de gás (GLP P13);03/2015;R$/13 kg;45,228;;;34101
+mensal;Brasil;Botijão de gás (GLP P13);04/2015;R$/13 kg;45,765;;;31695
+mensal;Brasil;Botijão de gás (GLP P13);05/2015;R$/13 kg;45,95;;;29306
+mensal;Brasil;Botijão de gás (GLP P13);06/2015;R$/13 kg;45,92;;;33997
+mensal;Brasil;Botijão de gás (GLP P13);07/2015;R$/13 kg;45,959;;;31903
+mensal;Brasil;Botijão de gás (GLP P13);08/2015;R$/13 kg;46,015;;;18870
+mensal;Brasil;Botijão de gás (GLP P13);09/2015;R$/13 kg;52,918;;;14789
+mensal;Brasil;Botijão de gás (GLP P13);10/2015;R$/13 kg;53,867;;;15112
+mensal;Brasil;Botijão de gás (GLP P13);11/2015;R$/13 kg;54,205;;;18420
+mensal;Brasil;Botijão de gás (GLP P13);12/2015;R$/13 kg;54,071;;;24552
+mensal;Brasil;Botijão de gás (GLP P13);01/2016;R$/13 kg;53,947;;;22052
+mensal;Brasil;Botijão de gás (GLP P13);02/2016;R$/13 kg;53,941;;;23225
+mensal;Brasil;Botijão de gás (GLP P13);03/2016;R$/13 kg;53,871;;;26366
+mensal;Brasil;Botijão de gás (GLP P13);04/2016;R$/13 kg;53,679;;;22042
+mensal;Brasil;Botijão de gás (GLP P13);05/2016;R$/13 kg;53,384;;;25637
+mensal;Brasil;Botijão de gás (GLP P13);06/2016;R$/13 kg;53,122;;;23904
+mensal;Brasil;Botijão de gás (GLP P13);07/2016;R$/13 kg;52,878;;;22007
+mensal;Brasil;Botijão de gás (GLP P13);08/2016;R$/13 kg;52,774;;;26997
+mensal;Brasil;Botijão de gás (GLP P13);09/2016;R$/13 kg;54,688;;;22417
+mensal;Brasil;Botijão de gás (GLP P13);10/2016;R$/13 kg;55,343;;;24571
+mensal;Brasil;Botijão de gás (GLP P13);11/2016;R$/13 kg;55,607;;;23906
+mensal;Brasil;Botijão de gás (GLP P13);12/2016;R$/13 kg;55,601;;;22855
+mensal;Brasil;Botijão de gás (GLP P13);01/2017;R$/13 kg;55,611;;;24872
+mensal;Brasil;Botijão de gás (GLP P13);02/2017;R$/13 kg;55,488;;;20446
+mensal;Brasil;Botijão de gás (GLP P13);03/2017;R$/13 kg;55,679;;;26249
+mensal;Brasil;Botijão de gás (GLP P13);04/2017;R$/13 kg;57,187;;;22039
+mensal;Brasil;Botijão de gás (GLP P13);05/2017;R$/13 kg;57,206;;;26642
+mensal;Brasil;Botijão de gás (GLP P13);06/2017;R$/13 kg;57,379;;;22954
+mensal;Brasil;Botijão de gás (GLP P13);07/2017;R$/13 kg;57,526;;;22833
+mensal;Brasil;Botijão de gás (GLP P13);08/2017;R$/13 kg;57,601;;;12038
+mensal;Brasil;Botijão de gás (GLP P13);09/2017;R$/13 kg;59,451;;;10270
+mensal;Brasil;Botijão de gás (GLP P13);10/2017;R$/13 kg;63,208;;;12365
+mensal;Brasil;Botijão de gás (GLP P13);11/2017;R$/13 kg;65,186;;;10707
+mensal;Brasil;Botijão de gás (GLP P13);12/2017;R$/13 kg;66,529;;;10252
+mensal;Brasil;Botijão de gás (GLP P13);01/2018;R$/13 kg;67,306;;;21209
+mensal;Brasil;Botijão de gás (GLP P13);02/2018;R$/13 kg;66,803;;;17028
+mensal;Brasil;Botijão de gás (GLP P13);03/2018;R$/13 kg;66,79;;;18471
+mensal;Brasil;Botijão de gás (GLP P13);04/2018;R$/13 kg;66,985;;;18469
+mensal;Brasil;Botijão de gás (GLP P13);05/2018;R$/13 kg;66,957;;;16737
+mensal;Brasil;Botijão de gás (GLP P13);06/2018;R$/13 kg;68,766;;;16666
+mensal;Brasil;Botijão de gás (GLP P13);07/2018;R$/13 kg;68,574;;;19119
+mensal;Brasil;Botijão de gás (GLP P13);08/2018;R$/13 kg;68,345;;;20207
+mensal;Brasil;Botijão de gás (GLP P13);09/2018;R$/13 kg;68,476;;;17489
+mensal;Brasil;Botijão de gás (GLP P13);10/2018;R$/13 kg;68,529;;;21040
+mensal;Brasil;Botijão de gás (GLP P13);11/2018;R$/13 kg;68,971;;;18316
+mensal;Brasil;Botijão de gás (GLP P13);12/2018;R$/13 kg;69,354;;;17522
+mensal;Brasil;Botijão de gás (GLP P13);01/2019;R$/13 kg;69,26;;;21895
+mensal;Brasil;Botijão de gás (GLP P13);02/2019;R$/13 kg;69,107;;;17511
+mensal;Brasil;Botijão de gás (GLP P13);03/2019;R$/13 kg;69,169;;;17500
+mensal;Brasil;Botijão de gás (GLP P13);04/2019;R$/13 kg;69,064;;;20612
+mensal;Brasil;Botijão de gás (GLP P13);05/2019;R$/13 kg;69,294;;;18720
+mensal;Brasil;Botijão de gás (GLP P13);06/2019;R$/13 kg;69,241;;;17474
+mensal;Brasil;Botijão de gás (GLP P13);07/2019;R$/13 kg;69,077;;;21027
+mensal;Brasil;Botijão de gás (GLP P13);08/2019;R$/13 kg;68,823;;;18289
+mensal;Brasil;Botijão de gás (GLP P13);09/2019;R$/13 kg;68,859;;;17932
+mensal;Brasil;Botijão de gás (GLP P13);10/2019;R$/13 kg;68,771;;;21408
+mensal;Brasil;Botijão de gás (GLP P13);11/2019;R$/13 kg;69,113;;;17493
+mensal;Brasil;Botijão de gás (GLP P13);12/2019;R$/13 kg;69,241;;;18546
+mensal;Brasil;Botijão de gás (GLP P13);01/2020;R$/13 kg;69,743;;;20793
+mensal;Brasil;Botijão de gás (GLP P13);02/2020;R$/13 kg;69,907;;;17477
+mensal;Brasil;Botijão de gás (GLP P13);03/2020;R$/13 kg;69,937;;;19492
+mensal;Brasil;Botijão de gás (GLP P13);04/2020;R$/13 kg;69,889;;;19240
+mensal;Brasil;Botijão de gás (GLP P13);05/2020;R$/13 kg;69,536;;;17427
+mensal;Brasil;Botijão de gás (GLP P13);06/2020;R$/13 kg;69,579;;;19812
+mensal;Brasil;Botijão de gás (GLP P13);07/2020;R$/13 kg;69,961;;;19378
+mensal;Brasil;Botijão de gás (GLP P13);08/2020;R$/13 kg;69,981;;;12463
+mensal;Brasil;Botijão de gás (GLP P13);10/2020;R$/13 kg;71,611;;;1392
+mensal;Brasil;Botijão de gás (GLP P13);11/2020;R$/13 kg;73,206;;;4924
+mensal;Brasil;Botijão de gás (GLP P13);12/2020;R$/13 kg;74,744;;;7411
+mensal;Brasil;Botijão de gás (GLP P13);01/2021;R$/13 kg;76,86;;;7483
+mensal;Brasil;Botijão de gás (GLP P13);02/2021;R$/13 kg;79,69;;;7936
+mensal;Brasil;Botijão de gás (GLP P13);03/2021;R$/13 kg;83,158;;;10402
+mensal;Brasil;Botijão de gás (GLP P13);04/2021;R$/13 kg;85,006;;;9463
+mensal;Brasil;Botijão de gás (GLP P13);05/2021;R$/13 kg;85,374;;;11240
+mensal;Brasil;Botijão de gás (GLP P13);06/2021;R$/13 kg;87,43;;;13756
+mensal;Brasil;Botijão de gás (GLP P13);07/2021;R$/13 kg;91,916;;;13308
+mensal;Brasil;Botijão de gás (GLP P13);08/2021;R$/13 kg;93,427;;;15098
+mensal;Brasil;Botijão de gás (GLP P13);09/2021;R$/13 kg;97,736;;;14906
+mensal;Brasil;Botijão de gás (GLP P13);10/2021;R$/13 kg;100,782;;;14016
+mensal;Brasil;Botijão de gás (GLP P13);11/2021;R$/13 kg;102,444;;;16279
+mensal;Brasil;Botijão de gás (GLP P13);12/2021;R$/13 kg;102,32;;;15765
+mensal;Brasil;Botijão de gás (GLP P13);01/2022;R$/13 kg;102,408;;;15161
+mensal;Brasil;Botijão de gás (GLP P13);02/2022;R$/13 kg;102,516;;;15160
+mensal;Brasil;Botijão de gás (GLP P13);03/2022;R$/13 kg;109,31;;;17792
+mensal;Brasil;Botijão de gás (GLP P13);04/2022;R$/13 kg;113,513;;;15760
+mensal;Brasil;Botijão de gás (GLP P13);05/2022;R$/13 kg;112,86;;;18129
+mensal;Brasil;Botijão de gás (GLP P13);06/2022;R$/13 kg;112,55;;;18131
+mensal;Brasil;Botijão de gás (GLP P13);07/2022;R$/13 kg;112,07;;;16371
+mensal;Brasil;Botijão de gás (GLP P13);08/2022;R$/13 kg;111,62;;;19487
+mensal;Brasil;Botijão de gás (GLP P13);09/2022;R$/13 kg;112,36;;;8679
+mensal;Brasil;Botijão de gás (GLP P13);10/2022;R$/13 kg;109,75;;;4162
+mensal;Brasil;Botijão de gás (GLP P13);11/2022;R$/13 kg;110,17;;;7859
+mensal;Brasil;Botijão de gás (GLP P13);12/2022;R$/13 kg;109,18;;;10879
+mensal;Brasil;Botijão de gás (GLP P13);01/2023;R$/13 kg;108,27;;;16865
+mensal;Brasil;Botijão de gás (GLP P13);02/2023;R$/13 kg;107,89;;;15664
+mensal;Brasil;Botijão de gás (GLP P13);03/2023;R$/13 kg;107,56;;;17385
+mensal;Brasil;Botijão de gás (GLP P13);04/2023;R$/13 kg;107,58;;;15896
+mensal;Brasil;Botijão de gás (GLP P13);05/2023;R$/13 kg;107,29;;;21102
+mensal;Brasil;Botijão de gás (GLP P13);06/2023;R$/13 kg;103,46;;;18429
+mensal;Brasil;Botijão de gás (GLP P13);07/2023;R$/13 kg;101,99;;;20726
+mensal;Brasil;Botijão de gás (GLP P13);08/2023;R$/13 kg;101,09;;;21206
+mensal;Brasil;Botijão de gás (GLP P13);09/2023;R$/13 kg;101,41;;;18862
+mensal;Brasil;Botijão de gás (GLP P13);10/2023;R$/13 kg;101,76;;;21925
+mensal;Brasil;Botijão de gás (GLP P13);11/2023;R$/13 kg;101,38;;;20290
+mensal;Brasil;Botijão de gás (GLP P13);12/2023;R$/13 kg;100,93;;;18716
+mensal;Brasil;Botijão de gás (GLP P13);01/2024;R$/13 kg;100,88;;;22704
+mensal;Brasil;Botijão de gás (GLP P13);02/2024;R$/13 kg;102,09;;;19774
+mensal;Brasil;Botijão de gás (GLP P13);03/2024;R$/13 kg;102,18;;;19099
+mensal;Brasil;Botijão de gás (GLP P13);04/2024;R$/13 kg;101,86;;;21763
+mensal;Brasil;Botijão de gás (GLP P13);05/2024;R$/13 kg;101,61;;;20019
+mensal;Brasil;Botijão de gás (GLP P13);06/2024;R$/13 kg;101,46;;;18712
+mensal;Brasil;Botijão de gás (GLP P13);07/2024;R$/13 kg;102,59;;;7040
+mensal;Brasil;Botijão de gás (GLP P13);08/2024;R$/13 kg;103,53;;;5951
+mensal;Brasil;Botijão de gás (GLP P13);09/2024;R$/13 kg;106,04;;;6556
+mensal;Brasil;Botijão de gás (GLP P13);10/2024;R$/13 kg;106,57;;;6481
+mensal;Brasil;Botijão de gás (GLP P13);11/2024;R$/13 kg;106,84;;;5731
+mensal;Brasil;Botijão de gás (GLP P13);12/2024;R$/13 kg;107,41;;;6666
+mensal;Brasil;Botijão de gás (GLP P13);01/2025;R$/13 kg;107,21;;;7477
+mensal;Brasil;Botijão de gás (GLP P13);02/2025;R$/13 kg;107,24;;;10125
+mensal;Brasil;Botijão de gás (GLP P13);03/2025;R$/13 kg;107,31;;;14550
+mensal;Brasil;Botijão de gás (GLP P13);04/2025;R$/13 kg;107,5;;;14477
+mensal;Brasil;Botijão de gás (GLP P13);05/2025;R$/13 kg;108,59;;;13691
+mensal;Brasil;Botijão de gás (GLP P13);06/2025;R$/13 kg;108,63;;;11460
+mensal;Brasil;Botijão de gás (GLP P13);07/2025;R$/13 kg;108,45;;;6217
+mensal;Brasil;Botijão de gás (GLP P13);08/2025;R$/13 kg;108,1;;;5339
+mensal;Brasil;Botijão de gás (GLP P13);09/2025;R$/13 kg;109,1;;;8805
+mensal;Brasil;Botijão de gás (GLP P13);10/2025;R$/13 kg;110,3;;;9356
+mensal;Brasil;Botijão de gás (GLP P13);11/2025;R$/13 kg;110,34;;;9872
+mensal;Brasil;Botijão de gás (GLP P13);12/2025;R$/13 kg;110,22;;;13834
+mensal;Brasil;Botijão de gás (GLP P13);01/2026;R$/13 kg;110,31;;;12561
+mensal;Brasil;Botijão de gás (GLP P13);02/2026;R$/13 kg;110,0;;;12609
+mensal;Brasil;Botijão de gás (GLP P13);03/2026;R$/13 kg;110,15;;;14461
+mensal;Brasil;Botijão de gás (GLP P13);04/2026;R$/13 kg;113,69;;;13316
+mensal;Brasil;Botijão de gás (GLP P13);05/2026;R$/13 kg;114,71;;;12603
+mensal;Brasil;Botijão de gás (GLP P13);06/2026;R$/13 kg;114,52;;;14637
+mensal;Brasil;Botijão de gás (GLP P13);07/2026;R$/13 kg;114,22;;;13775
+mensal;Brasil;Botijão de gás (GLP P13);08/2026;R$/13 kg;113,9;;;14355
+mensal;Brasil;Botijão de gás (GLP P13);09/2026;R$/13 kg;114,33;;;14167
+mensal;Brasil;Botijão de gás (GLP P13);10/2026;R$/13 kg;114,73;;;13773
+mensal;Brasil;Botijão de gás (GLP P13);11/2026;R$/13 kg;115,23;;;14541
