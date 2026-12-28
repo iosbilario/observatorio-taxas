@@ -83,6 +83,18 @@ Sem os secrets de uma plataforma, a publicação dela é pulada com um
 verdade (token inválido, por exemplo) derruba o job, para aparecer na
 aba Actions em vez de passar em silêncio.
 
+**Os dois formatos de credencial do Kaggle.** A CLI do Kaggle aceita
+dois formatos de credencial, cada um na sua variável de ambiente: a
+chave legada (a do arquivo `kaggle.json` descrito na seção 3) vai em
+`KAGGLE_KEY`; o token novo, de prefixo `KGAT_`, vai em
+`KAGGLE_API_TOKEN`. Misturar dá erro: a CLI recusa o token `KGAT_` se
+ele aparecer em `KAGGLE_KEY` (foi o que derrubou a rodada do workflow
+de 28/12/2026, depois que o secret foi trocado por um token novo). O
+secret `KAGGLE_KEY` do repositório guarda hoje um token `KGAT_`; o
+workflow o expõe nas duas variáveis e o `publicar_datasets.py`
+escolhe pelo prefixo: `KGAT_` sai só como `KAGGLE_API_TOKEN` no
+ambiente da CLI, e uma chave legada sai só como `KAGGLE_KEY`.
+
 ## 3. O que falta fazer à mão (Leandro)
 
 Dois passos, nesta ordem. Os tokens vão direto das telas das
@@ -115,7 +127,9 @@ por arquivo do repositório.
    Actions**).
 2. Clicar em **New repository secret** e criar, um por vez:
    - Nome `KAGGLE_USERNAME`, valor: o campo `username` do `kaggle.json`.
-   - Nome `KAGGLE_KEY`, valor: o campo `key` do `kaggle.json`.
+   - Nome `KAGGLE_KEY`, valor: o campo `key` do `kaggle.json` (ou um
+     token novo, de prefixo `KGAT_`; os dois formatos funcionam, ver
+     a seção 2).
    - Nome `HF_TOKEN`, valor: o token de escrita do Hugging Face.
 
 ### 3.3 Primeira publicação
