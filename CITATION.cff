@@ -30,7 +30,11 @@ abstract: >-
   ao longo dos aniversários. A CSP libera os scripts inline por hash em todas
   as páginas, o cabeçalho tem menu compacto acessível em qualquer largura e o
   painel interno de acessos mede a origem das visitas e o uso das
-  ferramentas.
+  ferramentas. Os arquivos públicos de dados têm uma especificação OpenAPI
+  com uma página interativa de testes, as páginas de taxas de juros e de
+  indicadores trazem marcação schema.org de conjunto de dados e o pacote
+  completo de dados é republicado todo mês como dataset no Kaggle e no
+  Hugging Face.
 type: software
 authors:
   - given-names: "Leandro Borges"
@@ -62,7 +66,7 @@ identifiers:
 repository-code: "https://github.com/iosbilario/observatorio-taxas"
 url: "https://observatoriodetaxas.tec.br/"
 license: MIT
-version: "1.27.0"
+version: "1.28.0"
 date-released: "2026-12-28"
 keywords:
   - indicadores econômicos
@@ -82,3 +86,6 @@ keywords:
   - Model Context Protocol
   - taxas de juros de crédito
   - preços de combustíveis
+  - OpenAPI
+  - Kaggle
+  - Hugging Face
