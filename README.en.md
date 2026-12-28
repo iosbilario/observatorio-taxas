@@ -73,7 +73,7 @@ The Observatory keeps that path:
   is the credit interest rates per financial institution, which come from
   the Olinda taxaJuros v2 service, from the same Banco Central, collected
   weekly, and the fuel prices, which come from the ANP Fuel Price Survey
-  (LPC), also collected weekly.
+  (LPC), collected on Saturdays and Tuesdays.
 - **Versioned history.** Every collection that changes a value becomes a
   commit. Git history is the timeline of each indicator, and any published
   number can be checked at the exact point where it entered.
@@ -228,8 +228,12 @@ under its own license (see [LICENSE-DADOS.md](LICENSE-DADOS.md)).
 flowchart TD
   A["config.yml<br/>tracked series"] --> B["SGS API<br/>Banco Central"]
   B --> C["scripts/fetch.py<br/>collect and merge"]
-  C --> D[("data/*.json<br/>versioned history")]
-  D --> E["Python generators<br/>adjustment, correction, indicators,<br/>comparator, simulator, guides, sitemap"]
+  B2["Olinda taxaJuros v2 service<br/>Banco Central"] --> C2["scripts/fetch_juros.py<br/>weekly collection, Wednesdays"]
+  B3["ANP Fuel Price Survey<br/>(LPC)"] --> C3["scripts/fetch_combustiveis.py<br/>collection on Saturdays and Tuesdays"]
+  C --> D[("data/<br/>versioned history and snapshots")]
+  C2 --> D
+  C3 --> D
+  D --> E["Python generators<br/>adjustment, correction, indicators, credit rates,<br/>fuel prices, comparator, simulator, guides, news, sitemap"]
   E --> F["docs/<br/>HTML + JSON"]
   F --> G["GitHub Pages<br/>observatoriodetaxas.tec.br"]
   G --> H["IndexNow<br/>changed URLs"]
@@ -238,14 +242,18 @@ flowchart TD
   M{{"GitHub Actions<br/>monitor.yml, hourly attempts"}} -.-> C
   M -.-> E
   M -. "commit + push" .-> D
+  W{{"GitHub Actions<br/>taxas-juros.yml, Wednesdays"}} -.-> C2
+  W -. "commit + push" .-> D
+  X{{"GitHub Actions<br/>combustiveis.yml, Saturdays and Tuesdays"}} -.-> C3
+  X -. "commit + push" .-> D
 ```
 
-Three layers, with different roles:
+Four layers, with different roles:
 
 | Layer | Where | What it is |
 | --- | --- | --- |
 | Official source | SGS API, the Olinda taxaJuros v2 service and the ANP LPC spreadsheets | The data as the official source distributes it. The Observatory does not change values. |
-| Versioned history | `data/` | One file per series, merged by date at every collection. This is the canonical storage. |
+| Versioned history | `data/` | One file per series, merged by date at every collection, plus the snapshots from the other fronts (credit rates per institution, fuel prices, Focus, Tesouro Direto). This is the canonical storage. |
 | Generated files | `docs/` | HTML pages, JSON mirror and sitemap, rewritten from `data/`. This is what GitHub Pages publishes. |
 | MCP server | `servidor_mcp/` | Reads the JSON the site publishes (10-minute cache) and answers assistants. It does not query SGS and keeps no state. |
 
@@ -320,10 +328,12 @@ pip install --require-hashes -r requirements.txt
 python scripts/backfill.py                # optional, once: history since 2015 (or: backfill.py 2019)
 python scripts/fetch.py                   # collect new points into data/ and docs/data/
 python scripts/fetch_juros.py             # weekly collection of credit rates per institution (Olinda), into data/taxas_juros.json
-python scripts/fetch_combustiveis.py      # weekly collection of fuel prices (ANP), into data/combustiveis.json
+python scripts/fetch_combustiveis.py      # fuel price collection (ANP) on Saturdays and Tuesdays, into data/combustiveis.json
 python scripts/build_pages.py             # adjustment pages
 python scripts/build_correcao.py          # correction pages
 python scripts/build_indicadores.py       # /indicadores/ (one page per series)
+python scripts/build_juros.py             # /taxas-de-juros/ (also runs inside build_indicadores.py)
+python scripts/build_combustiveis.py      # /combustiveis/ and state pages (also runs inside build_indicadores.py)
 python scripts/build_ferramentas.py       # /comparador/ and /simulador-cdi/
 python scripts/build_guias.py             # /guias/
 python scripts/build_mudancas.py          # /mudancas/
@@ -366,6 +376,7 @@ endpoint: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-m
 | [`validate.yml`](.github/workflows/validate.yml) | On pull requests | Runs the site and MCP server tests, regenerates the pages and checks the result matches what was committed. It does not touch collection |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | After the monitor, on pushes to `main` and every 6 hours | Notifies search engines only about changed URLs, after deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | Every 5 minutes, by schedule | Calls the MCP server's `/health` so it does not sleep. GitHub can delay this schedule by hours, so the server sometimes takes about 1 minute to answer the first call |
+| [`backlinks.yml`](.github/workflows/backlinks.yml) | Mondays at 08:23 (Brasília) and on demand | Collects who cites the Observatory from the Bing Webmaster API and writes `data/backlinks.json`, merging with the known domains record |
 
 Render publishes the MCP server on its own (`render.yaml`) when a commit on
 `main` changes `servidor_mcp/` or the calculation scripts.

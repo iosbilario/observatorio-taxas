@@ -72,7 +72,7 @@ O Observatório guarda esse caminho:
   exceção são as taxas de juros de crédito por instituição, que vêm do
   serviço Olinda taxaJuros v2, do mesmo Banco Central, em coleta semanal, e
   os preços de combustíveis, que vêm do Levantamento de Preços de
-  Combustíveis da ANP, também em coleta semanal.
+  Combustíveis da ANP, em coleta aos sábados e terças.
 - **Histórico versionado.** Cada coleta que muda algum valor vira um commit.
   O histórico do Git é a linha do tempo de cada indicador, e qualquer número
   publicado pode ser conferido no ponto exato em que entrou.
@@ -226,8 +226,12 @@ os dados continuam sendo os das fontes oficiais, cada um com a sua licença
 flowchart TD
   A["config.yml<br/>séries monitoradas"] --> B["API SGS<br/>Banco Central"]
   B --> C["scripts/fetch.py<br/>coleta e funde"]
-  C --> D[("data/*.json<br/>histórico versionado")]
-  D --> E["Geradores Python<br/>reajuste, correção, indicadores,<br/>comparador, simulador, guias, sitemap"]
+  B2["Serviço Olinda taxaJuros v2<br/>Banco Central"] --> C2["scripts/fetch_juros.py<br/>coleta semanal, às quartas"]
+  B3["Levantamento de Preços<br/>de Combustíveis da ANP"] --> C3["scripts/fetch_combustiveis.py<br/>coleta aos sábados e terças"]
+  C --> D[("data/<br/>histórico e retratos versionados")]
+  C2 --> D
+  C3 --> D
+  D --> E["Geradores Python<br/>reajuste, correção, indicadores, juros,<br/>combustíveis, comparador, simulador,<br/>guias, notícias, sitemap"]
   E --> F["docs/<br/>HTML + JSON"]
   F --> G["GitHub Pages<br/>observatoriodetaxas.tec.br"]
   G --> H["IndexNow<br/>URLs alteradas"]
@@ -236,14 +240,18 @@ flowchart TD
   M{{"GitHub Actions<br/>monitor.yml, tentativas de hora em hora"}} -.-> C
   M -.-> E
   M -. "commit + push" .-> D
+  W{{"GitHub Actions<br/>taxas-juros.yml, quartas"}} -.-> C2
+  W -. "commit + push" .-> D
+  X{{"GitHub Actions<br/>combustiveis.yml, sábados e terças"}} -.-> C3
+  X -. "commit + push" .-> D
 ```
 
-Três camadas, com papéis diferentes:
+Quatro camadas, com papéis diferentes:
 
 | Camada | Onde | O que é |
 | --- | --- | --- |
 | Origem oficial | API do SGS, serviço Olinda taxaJuros v2 e planilhas do LPC da ANP | O dado como a fonte oficial distribui. O Observatório não altera os valores. |
-| Histórico versionado | `data/` | Um arquivo por série, fundido por data a cada coleta. É o armazenamento canônico. |
+| Histórico versionado | `data/` | Um arquivo por série, fundido por data a cada coleta, e os retratos das outras frentes (juros por instituição, combustíveis, Focus, Tesouro Direto). É o armazenamento canônico. |
 | Arquivos gerados | `docs/` | Páginas HTML, espelho dos JSONs e sitemap, reescritos a partir de `data/`. É o que o GitHub Pages publica. |
 | Servidor MCP | `servidor_mcp/` | Lê os JSON publicados pelo site (cache de 10 min) e responde aos assistentes. Não consulta o SGS nem guarda estado. |
 
@@ -316,10 +324,12 @@ pip install --require-hashes -r requirements.txt
 python scripts/backfill.py                # opcional, uma vez: histórico desde 2015 (ou: backfill.py 2019)
 python scripts/fetch.py                   # coleta os pontos novos em data/ e docs/data/
 python scripts/fetch_juros.py             # coleta semanal das taxas de juros por instituição (Olinda), em data/taxas_juros.json
-python scripts/fetch_combustiveis.py      # coleta semanal dos preços de combustíveis (ANP), em data/combustiveis.json
+python scripts/fetch_combustiveis.py      # coleta dos preços de combustíveis (ANP) aos sábados e terças, em data/combustiveis.json
 python scripts/build_pages.py             # páginas de reajuste
 python scripts/build_correcao.py          # páginas de correção
 python scripts/build_indicadores.py       # /indicadores/ (uma página por série)
+python scripts/build_juros.py             # /taxas-de-juros/ (também roda dentro de build_indicadores.py)
+python scripts/build_combustiveis.py      # /combustiveis/ e páginas por estado (também roda dentro de build_indicadores.py)
 python scripts/build_ferramentas.py       # /comparador/ e /simulador-cdi/
 python scripts/build_guias.py             # /guias/
 python scripts/build_noticias.py          # /noticias/ e /noticias/feed.xml
@@ -362,6 +372,7 @@ publicado: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-
 | [`validate.yml`](.github/workflows/validate.yml) | Em pull requests | Roda os testes do site e do servidor MCP, regenera as páginas e confere que o resultado é igual ao commitado. Não toca na coleta |
 | [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do monitor, em push na `main` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | A cada 5 minutos, pelo agendamento | Chama o `/health` do servidor MCP para ele não dormir. O GitHub pode atrasar esse agendamento em horas, então o servidor às vezes leva cerca de 1 minuto para responder à primeira chamada |
+| [`backlinks.yml`](.github/workflows/backlinks.yml) | Segundas às 08h23 (Brasília) e sob demanda | Coleta quem cita o Observatório na API do Bing Webmaster e grava `data/backlinks.json`, fundindo com o registro de domínios conhecidos |
 
 O Render publica o servidor MCP sozinho (`render.yaml`) quando um commit na
 `main` muda `servidor_mcp/` ou os scripts de cálculo.
