@@ -190,79 +190,79 @@
    "codigo": 20539,
    "nome": "Saldo do crédito",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 2
+   "versoes": 3
   },
   {
    "codigo": 20714,
    "nome": "Juros médios do crédito",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 2
+   "versoes": 3
   },
   {
    "codigo": 21082,
    "nome": "Inadimplência do crédito",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 2
+   "versoes": 3
   },
   {
    "codigo": 29037,
    "nome": "Endividamento das famílias",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 29034,
    "nome": "Comprometimento de renda das famílias",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20783,
    "nome": "Spread médio do crédito",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20740,
    "nome": "Juros do crédito livre (pessoa física)",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20772,
    "nome": "Juros do financiamento imobiliário",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20612,
    "nome": "Saldo do financiamento imobiliário",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20579,
    "nome": "Saldo do crédito consignado",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20587,
    "nome": "Saldo do cartão rotativo",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 20573,
    "nome": "Saldo do cheque especial",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 21128,
    "nome": "Inadimplência do cartão parcelado",
    "primeira": "2026-12-18T17:04:48-03:00",
-   "versoes": 1
+   "versoes": 2
   },
   {
    "codigo": 13621,
