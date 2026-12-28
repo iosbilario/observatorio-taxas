@@ -226,7 +226,10 @@ linha e o histórico completo da série. Os valores são os publicados no SGS do
 de hora em hora sem alteração, e cada mudança vira um commit no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório público</a>, então dá para conferir o que
 mudou e quando. A lista em formato de máquina está em <a href="{BASE_URL}/data/series.json">series.json</a>, e
-assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.</p>
+assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BASE_URL}/mcp/">servidor MCP</a>.
+Quem integra por programa tem a descrição formal de cada arquivo na
+<a href="{BASE_URL}/openapi.json">especificação OpenAPI</a>, que dá para navegar e testar na
+<a href="{BASE_URL}/api/">página da API</a>.</p>
 {"".join(blocos)}{juros_html}{comb_html}
 <section class="card" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2>
 <p>Para as séries do Banco Central, a licença ODbL pede atribuição. Um formato que resolve: fonte, Banco Central

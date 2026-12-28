@@ -7,6 +7,10 @@
   "hash": "7569a6d8a5704a73",
   "lastmod": "2026-12-21"
  },
+ "https://observatoriodetaxas.tec.br/api/": {
+  "hash": "4decd936d82acad2",
+  "lastmod": "2026-12-28"
+ },
  "https://observatoriodetaxas.tec.br/apoie/": {
   "hash": "d86c84ac2a2d4b53",
   "lastmod": "2026-12-19"
@@ -324,7 +328,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "b0bbb5fb5f25643a",
+  "hash": "d31e67217a4ec1c5",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
