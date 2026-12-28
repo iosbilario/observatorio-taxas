@@ -20,7 +20,7 @@ plataformas:
 | `combustiveis.json` e `.csv` | Preços de combustíveis (Levantamento de Preços de Combustíveis, ANP) |
 | `LICENSE-DADOS.md` | Cópia dos termos de uso dos dados do repositório |
 | `README.md` | Gerado pelo script: cartão do dataset com o front matter YAML do Hugging Face e o texto completo (conteúdo, fontes, licenças, citação) |
-| `dataset-metadata.json` | Gerado pelo script, no formato do Kaggle, com licença ODbL-1.0 e `"isPrivate": false` (dataset público) |
+| `dataset-metadata.json` | Gerado pelo script, no formato do Kaggle, com licença ODbL-1.0, `"isPrivate": false` (dataset público), subtítulo, descrição e `resources` com a descrição de cada arquivo e os descritores de colunas dos tabulares |
 
 O script confere antes de copiar: se faltar o histórico de alguma série
 do catálogo, ele aborta sem gerar pacote, para o dataset nunca anunciar
@@ -42,6 +42,17 @@ Dois cuidados que a primeira publicação ensinou (28/12/2026):
   é o dono e responde 404 para visitantes. A publicação regarante os
   dois pontos a cada execução, em `preparar_metadata_kaggle` e no
   comando de criação de `scripts/publicar_datasets.py`.
+- **Subtítulo, descrição e descritores vivem no metadata, não na
+  página.** A CLI do Kaggle manda `subtitle` (validado entre 20 e 80
+  caracteres), `description` e `resources` (descrição por arquivo e
+  `schema.fields` com nome, descrição e tipo de cada coluna) na
+  criação e em cada nova versão, então o enriquecimento da página
+  persiste sozinho a cada republicação mensal. Proveniência
+  (`userSpecifiedSources`) e frequência de atualização
+  (`expectedUpdateFrequency`) a CLI só aplica pelo comando separado
+  de atualização de metadata, que o pipeline não usa: esses dois
+  campos, e a imagem de capa, são cuidados na interface web do
+  Kaggle, não aqui.
 
 Rodar à mão, para conferir o pacote:
 
