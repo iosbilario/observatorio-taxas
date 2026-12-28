@@ -1,15 +1,19 @@
 cff-version: 1.2.0
 message: >-
   Se usar este software, cite a versão utilizada conforme abaixo. Se usar os
-  dados, cite também o produtor de cada índice (IBGE para IPCA, INPC e taxa de
-  desocupação; FGV IBRE para IGP-M e IGP-DI; Banco Central do Brasil para
-  Selic, TR, poupança, câmbio e IBC-Br) e consulte os termos por série em
-  LICENSE-DADOS.md: a licença MIT cobre só o código.
+  dados, cite também o produtor de cada índice (IBGE para IPCA, INPC, PIB e
+  taxa de desocupação; FGV IBRE para IGP-M e IGP-DI; Banco Central do Brasil
+  para Selic, TR, poupança, câmbio, IBC-Br e as taxas de juros de crédito do
+  serviço Olinda; ANP para os preços de combustíveis) e consulte os termos
+  por série em LICENSE-DADOS.md: a licença MIT cobre só o código.
 title: "Observatório de Taxas"
 abstract: >-
   Software de engenharia de dados que coleta indicadores econômicos brasileiros
   na API pública do SGS (Sistema Gerenciador de Séries Temporais) do Banco
-  Central do Brasil com tentativas de hora em hora, versiona as séries históricas em Git (um
+  Central do Brasil com tentativas de hora em hora, coleta toda semana as
+  taxas de juros de crédito por instituição no serviço Olinda do mesmo Banco
+  Central e os preços de combustíveis no Levantamento de Preços de
+  Combustíveis da ANP, versiona as séries históricas em Git (um
   commit por mudança de valor) e gera um site estático com reajuste de
   contratos pelo acumulado de 12 meses, correção monetária entre datas e
   gráficos incorporáveis. Acumulados e fatores são calculados por composição
@@ -58,8 +62,8 @@ identifiers:
 repository-code: "https://github.com/iosbilario/observatorio-taxas"
 url: "https://observatoriodetaxas.tec.br/"
 license: MIT
-version: "1.26.0"
-date-released: "2026-12-27"
+version: "1.27.0"
+date-released: "2026-12-28"
 keywords:
   - indicadores econômicos
   - séries temporais
@@ -76,3 +80,5 @@ keywords:
   - reajuste de aluguel
   - correção monetária
   - Model Context Protocol
+  - taxas de juros de crédito
+  - preços de combustíveis
