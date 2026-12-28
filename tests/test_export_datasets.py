@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +27,8 @@ DADOS = ROOT / "docs" / "data"
 
 def rodar(script, *args, env_extra=None):
     env = dict(os.environ)
-    for nome in ("KAGGLE_USERNAME", "KAGGLE_KEY", "HF_TOKEN"):
+    for nome in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN",
+                 "HF_TOKEN"):
         env.pop(nome, None)
     if env_extra:
         env.update(env_extra)
@@ -268,6 +270,70 @@ class TestPublicarSemSecrets(unittest.TestCase):
             "publicar_datasets.py", "--pacote", "/nao/existe/dataset")
         self.assertEqual(resultado.returncode, 1)
         self.assertIn("não encontrado", resultado.stderr)
+
+
+class TestPublicarKaggleCredenciais(unittest.TestCase):
+    """Os dois formatos de credencial do Kaggle, com a CLI mockada:
+    nenhum subprocesso de verdade, nenhuma rede. O que se confere é o
+    ambiente que cada chamada da CLI recebe."""
+
+    def _publicar_com_env(self, env_vars):
+        publicador = carregar_publicador()
+        ambientes = []
+
+        def falso_run(comando, **kwargs):
+            ambientes.append(kwargs.get("env"))
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        ambiente = {nome: valor for nome, valor in os.environ.items()
+                    if nome not in ("KAGGLE_USERNAME", "KAGGLE_KEY",
+                                    "KAGGLE_API_TOKEN")}
+        ambiente.update(env_vars)
+        with tempfile.TemporaryDirectory() as tmp:
+            pacote = Path(tmp)
+            (pacote / "dataset-metadata.json").write_text(
+                json.dumps({"title": "Qualquer"}), encoding="utf-8")
+            with mock.patch.object(os, "environ", ambiente):
+                with mock.patch.object(publicador.subprocess, "run",
+                                       side_effect=falso_run):
+                    self.assertTrue(publicador.publicar_kaggle(pacote))
+        self.assertTrue(ambientes)
+        return ambientes
+
+    def test_token_kgat_vai_como_kaggle_api_token(self):
+        # Como o workflow entrega depois da correção: o mesmo secret
+        # (um token KGAT_) exposto nos dois nomes. No ambiente da CLI
+        # só pode restar o KAGGLE_API_TOKEN; KAGGLE_KEY com KGAT_ é o
+        # que dispara o erro da CLI 2.2.6.
+        ambientes = self._publicar_com_env({
+            "KAGGLE_USERNAME": "usuario-teste",
+            "KAGGLE_KEY": "KGAT_token-de-teste",
+            "KAGGLE_API_TOKEN": "KGAT_token-de-teste",
+        })
+        for env in ambientes:
+            self.assertEqual(env["KAGGLE_API_TOKEN"],
+                             "KGAT_token-de-teste")
+            self.assertNotIn("KAGGLE_KEY", env)
+            self.assertEqual(env["KAGGLE_USERNAME"], "usuario-teste")
+
+    def test_so_kaggle_api_token_tambem_publica(self):
+        ambientes = self._publicar_com_env({
+            "KAGGLE_USERNAME": "usuario-teste",
+            "KAGGLE_API_TOKEN": "KGAT_token-de-teste",
+        })
+        for env in ambientes:
+            self.assertEqual(env["KAGGLE_API_TOKEN"],
+                             "KGAT_token-de-teste")
+            self.assertNotIn("KAGGLE_KEY", env)
+
+    def test_chave_legada_vai_como_kaggle_key(self):
+        ambientes = self._publicar_com_env({
+            "KAGGLE_USERNAME": "usuario-teste",
+            "KAGGLE_KEY": "chave-legada-de-teste",
+        })
+        for env in ambientes:
+            self.assertEqual(env["KAGGLE_KEY"], "chave-legada-de-teste")
+            self.assertNotIn("KAGGLE_API_TOKEN", env)
 
 
 if __name__ == "__main__":

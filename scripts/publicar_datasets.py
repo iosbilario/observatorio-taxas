@@ -4,7 +4,13 @@
 # no Kaggle e no Hugging Face.
 #
 # Credenciais, só por variável de ambiente (nunca em arquivo do repo):
-#   KAGGLE_USERNAME e KAGGLE_KEY   token de API do Kaggle
+#   KAGGLE_USERNAME                usuário do Kaggle
+#   KAGGLE_KEY ou KAGGLE_API_TOKEN credencial do Kaggle, num de dois
+#                                  formatos: a chave legada (a do
+#                                  kaggle.json) vai em KAGGLE_KEY; o
+#                                  token novo, de prefixo KGAT_, vai
+#                                  em KAGGLE_API_TOKEN, porque a CLI
+#                                  recusa KGAT_ em KAGGLE_KEY
 #   HF_TOKEN                       token de escrita do Hugging Face
 #
 # Sem as variáveis de uma plataforma, a publicação dela é PULADA com um
@@ -58,22 +64,48 @@ def preparar_metadata_kaggle(pacote, usuario):
     return metadados
 
 
+def ambiente_kaggle(usuario, credencial):
+    """Monta o ambiente dos subprocessos da CLI do Kaggle.
+
+    A CLI aceita a credencial em variáveis diferentes conforme o
+    formato, e mistura dá erro: o token novo, de prefixo KGAT_, vai em
+    KAGGLE_API_TOKEN e NÃO pode aparecer em KAGGLE_KEY, porque a CLI
+    2.2.6 recusa ("API tokens starting with KGAT_ cannot be used as a
+    legacy API key in KAGGLE_KEY"). A chave legada vai em KAGGLE_KEY,
+    como sempre. Por isso o ambiente é montado explicitamente, sem
+    herdar um KAGGLE_KEY que por acaso esteja no processo pai (o
+    workflow expõe a credencial nos dois nomes; ver
+    .github/workflows/datasets-mensal.yml).
+    """
+    env = {nome: valor for nome, valor in os.environ.items()
+           if nome not in ("KAGGLE_KEY", "KAGGLE_API_TOKEN")}
+    env["KAGGLE_USERNAME"] = usuario
+    if credencial.startswith("KGAT_"):
+        env["KAGGLE_API_TOKEN"] = credencial
+    else:
+        env["KAGGLE_KEY"] = credencial
+    return env
+
+
 def publicar_kaggle(pacote):
     usuario = os.environ.get("KAGGLE_USERNAME", "").strip()
-    chave = os.environ.get("KAGGLE_KEY", "").strip()
-    if not usuario or not chave:
-        print("AVISO: KAGGLE_USERNAME e/ou KAGGLE_KEY não configurados. "
+    credencial = (os.environ.get("KAGGLE_KEY", "").strip()
+                  or os.environ.get("KAGGLE_API_TOKEN", "").strip())
+    if not usuario or not credencial:
+        print("AVISO: credenciais do Kaggle não configuradas (defina "
+              "KAGGLE_USERNAME e KAGGLE_KEY, ou KAGGLE_API_TOKEN). "
               "Publicação no Kaggle pulada (cadastre os secrets para "
               "ativar; ver desenvolvimento/DATASETS.md).")
         return True
 
     pacote = Path(pacote)
     preparar_metadata_kaggle(pacote, usuario)
+    env = ambiente_kaggle(usuario, credencial)
 
     dataset_id = f"{usuario}/{SLUG}"
     status = subprocess.run(
         ["kaggle", "datasets", "status", dataset_id],
-        capture_output=True, text=True)
+        capture_output=True, text=True, env=env)
     mensagem = f"Atualização mensal {date.today().isoformat()}"
     if status.returncode == 0:
         comando = ["kaggle", "datasets", "version", "-p", str(pacote),
@@ -86,7 +118,8 @@ def publicar_kaggle(pacote):
                    "--public"]
         acao = "criação"
     print(f"Kaggle: publicando {acao} de {dataset_id} ...")
-    resultado = subprocess.run(comando, capture_output=True, text=True)
+    resultado = subprocess.run(comando, capture_output=True, text=True,
+                               env=env)
     print(resultado.stdout.strip())
     if resultado.returncode != 0:
         print(resultado.stderr.strip(), file=sys.stderr)

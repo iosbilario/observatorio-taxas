@@ -9,7 +9,9 @@
 # desenvolvimento/DATASETS.md.
 #
 # Secrets esperados (Settings → Secrets and variables → Actions):
-#   KAGGLE_USERNAME, KAGGLE_KEY   token de API do Kaggle
+#   KAGGLE_USERNAME        usuário do Kaggle
+#   KAGGLE_KEY             credencial do Kaggle (hoje, um token de
+#                          prefixo KGAT_; ver desenvolvimento/DATASETS.md)
 #   HF_TOKEN                      token de escrita do Hugging Face
 # Sem os secrets de uma plataforma, a publicação dela é pulada com aviso
 # no log e o job termina verde: o workflow pode ser mergeado e ligado
@@ -68,5 +70,10 @@ jobs:
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          # O mesmo secret nos dois nomes: o publicar_datasets.py
+          # escolhe a variável pelo formato da credencial (token
+          # KGAT_ vai como KAGGLE_API_TOKEN e sem KAGGLE_KEY no
+          # ambiente da CLI; chave legada vai como KAGGLE_KEY).
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/publicar_datasets.py --pacote build/dataset
