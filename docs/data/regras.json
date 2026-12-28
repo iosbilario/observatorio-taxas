@@ -86,6 +86,7 @@
      },
      "parametros": {
       "juros": "Selic acumulada mensalmente (série 4390 do SGS) dos meses depois do vencimento até o mês anterior ao do pagamento, mais 1% no mês do pagamento; sem juros quando o pagamento cai no próprio mês do vencimento",
+      "juros_mes_pagamento": 0.01,
       "multa_mora_diaria": 0.0033,
       "multa_mora_teto": 0.2,
       "referencia_oficial": "Sicalc, da Receita Federal"
