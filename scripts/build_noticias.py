@@ -125,6 +125,25 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "inadimplencia-recorde-novembro-2026-juros-50-por-cento",
+        "titulo": "Inadimplência bate recorde de 5,2% e juro livre passa de 50%",
+        "h1": "Inadimplência sobe para 5,2 por cento em novembro, recorde da série, e o juro do crédito livre passa de 50 por cento",
+        "desc": ("A inadimplência do crédito chegou a 5,2 por cento em novembro de 2026, o maior nível da "
+                 "série iniciada em 2011, e o juro médio do crédito livre passou de 50 por cento ao ano. "
+                 "Veja o que muda para quem deve, renegocia ou vai tomar crédito."),
+        "resumo": ("Nas famílias, a inadimplência chegou a 6,3 por cento e, no crédito livre, a 8,4 por cento. "
+                   "O endividamento das famílias voltou a 50,1 por cento da renda em outubro."),
+        "publicado": date(2026, 12, 28),
+        "revisado": date(2026, 12, 28),
+        "imagem": "ilustracao-credito.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração de um gráfico de linha subindo em degraus até um ponto marcado como recorde, "
+                       "com uma etiqueta de juros ao lado"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "ataque-dos-eua-a-cuba-dolar-e-combustiveis",
         "titulo": "Ataque dos EUA a Cuba: o que pode mudar no dólar e nos combustíveis",
         "h1": "Ataque dos Estados Unidos a Cuba: o que pode mudar no dólar e nos combustíveis do Brasil",
@@ -2610,7 +2629,118 @@ atualizado na mesma página, com o fechamento oficial, a variação sobre 24 de 
 revisão.</p>
 """
 
+def corpo_credito_novembro() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 28 de dezembro de 2026.</strong> O Banco Central divulgou nesta segunda as
+Estatísticas Monetárias e de Crédito de novembro. A inadimplência total do Sistema Financeiro
+Nacional chegou a 5,2 por cento, o maior nível da série histórica revisada, que começa em março de
+2011. O dado considera o saldo com atrasos acima de 90 dias. Nas famílias, a taxa também bateu
+recorde, e o juro médio do crédito livre passou de 50 por cento ao ano pela primeira vez desde
+março de 2017.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-credito.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração de um gráfico de linha subindo em degraus até um ponto marcado como recorde, com uma etiqueta de juros ao lado"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria. É a ilustração desta
+matéria, não uma foto.</figcaption>
+</figure>
+
+<p class="resposta">A inadimplência do crédito brasileiro bateu recorde em novembro de 2026. A
+parcela do saldo com atrasos acima de 90 dias chegou a <strong>5,2 por cento</strong> do total, contra 5,1 por
+cento em outubro e 1,0 ponto percentual acima do nível de um ano antes. A alta veio das famílias. A
+inadimplência das pessoas físicas subiu de 6,1 para <strong>6,3 por cento</strong>, também o maior nível da
+série, com alta de 1,2 ponto em 12 meses. Nas empresas, a taxa ficou estável em 3,3 por cento, com
+alta de 0,6 ponto em 12 meses.</p>
+
+<h2>Onde o atraso pesa mais</h2>
+<p>No crédito com recursos livres, aquele em que o banco define a taxa na hora da contratação, a
+inadimplência total chegou a 6,8 por cento. Nas famílias, o índice dos recursos livres bateu
+<strong>8,4 por cento</strong>, com alta de 0,2 ponto no mês e de 1,5 ponto em 12 meses. Nas empresas, ficou em
+4,2 por cento. No crédito direcionado, que segue regras de programa, como habitação e crédito
+rural, a inadimplência agregada ficou em 3,1 por cento.</p>
+<ul>
+<li><strong>Inadimplência total, 5,2 por cento.</strong> Recorde da série iniciada em março de 2011.</li>
+<li><strong>Famílias, 6,3 por cento no total e 8,4 por cento nos recursos livres.</strong> Os dois no maior nível da série.</li>
+<li><strong>Empresas, 3,3 por cento.</strong> Estável no mês e 0,6 ponto acima de um ano antes.</li>
+<li><strong>Crédito direcionado, 3,1 por cento.</strong> Bem abaixo dos 6,8 por cento dos recursos livres.</li>
+</ul>
+
+<h2>O gráfico, com dados do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta
+de gráficos do Observatório, mostrando a inadimplência total da carteira de crédito, a série 21082
+do SGS do Banco Central, que é a série que este site coleta. A coleta local já traz novembro, com
+5,19 por cento, o valor que a nota do Banco Central arredonda para 5,2 por cento. A série das
+famílias nos recursos livres, a 21112, também já está atualizada na fonte, com 8,36 por cento em
+novembro, os 8,4 por cento da nota.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=21082&amp;de=2024-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Inadimplência da carteira de crédito, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Inadimplência da carteira de crédito, total, em por cento do saldo, série 21082 do SGS
+do Banco Central. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página
+completa da série fica em <a href="../../indicadores/inadimplencia/">Indicador de inadimplência</a>.</figcaption>
+</figure>
+
+<h2>O juro subiu junto</h2>
+<p>A taxa média das novas operações de crédito livre chegou a <strong>50,4 por cento ao ano</strong> em novembro,
+contra 49,3 por cento em outubro. É a primeira vez acima de 50 por cento desde março de 2017. O
+spread desse segmento, a diferença entre o custo de captação do banco e a taxa cobrada de quem
+toma o empréstimo, ficou em 36,4 pontos percentuais, o maior desde agosto de 2017. Para as
+famílias no crédito livre, a taxa média chegou a 63,9 por cento ao ano. Nas empresas, ficou em
+25,0 por cento. Contando todas as operações, livres e direcionadas, o juro médio das famílias
+subiu de 38,4 para 39,2 por cento ao ano.</p>
+<p>O caso extremo continua sendo o rotativo do cartão de crédito. O juro dessa modalidade chegou a
+<strong>452,4 por cento ao ano</strong> em novembro, contra 446 por cento em outubro. E o uso cresceu. As
+contratações no rotativo somaram 425 bilhões de reais de janeiro a novembro, acima dos 404 bilhões
+de reais de todo o ano de 2025. Esse cenário se monta com a Selic em 13,75 por cento ao ano, o
+patamar que o Banco Central mantém para conter a inflação.</p>
+
+<h2>Crédito cresce, e a renda segue comprometida</h2>
+<p>Mesmo com juro recorde e atraso recorde, o crédito continuou crescendo. O saldo total das
+operações do sistema financeiro chegou a <strong>7,517 trilhões de reais</strong> em novembro, com alta de 0,8
+por cento no mês e de 7,3 por cento em 12 meses. As concessões, o crédito novo contratado, somaram
+717,6 bilhões de reais no mês, alta de 2,3 por cento sobre outubro.</p>
+<p>Os dados de orçamento das famílias têm um mês de defasagem na divulgação, e os desta nota são
+de outubro. O endividamento das famílias chegou a <strong>50,1 por cento</strong> da renda acumulada em 12
+meses, empatando com o recorde de agosto. O comprometimento de renda, a fatia do que a família
+recebe que vai para pagar dívida, ficou em 28,9 por cento. Na prática, de cada 100 reais de renda
+anual das famílias, o equivalente a pouco mais de 50 reais está comprometido com saldo de dívida, e
+quase 29 reais de cada 100 de renda do mês vão para o pagamento dessas dívidas.</p>
+
+<h2>O que isso faz com quem deve, renegocia ou vai tomar crédito</h2>
+<p>Inadimplência recorde e juro livre acima de 50 por cento ao ano se alimentam. Quando o atraso
+sobe, o banco embute o risco na taxa do crédito novo, e a taxa maior aperta o orçamento de quem
+contrata e de quem renegocia. Quem está com parcela atrasada precisa olhar a conta da renegociação
+com calma, porque trocar uma dívida por outra a 63,9 por cento ao ano, a média das famílias no
+crédito livre, pode só empurrar o problema. E quem atrasa precisa saber que o atraso também
+encarece a própria dívida, com multa e juros de mora sobre o valor vencido.</p>
+<p>Antes de assinar uma renegociação ou um crédito novo, vale comparar a taxa oferecida com o que
+cada banco cobra de fato em cada modalidade. A seção de juros do site reúne as taxas médias por
+instituição publicadas pelo Banco Central, em <a href="../../taxas-de-juros/">Juros por banco</a>. Para
+conferir quanto uma dívida corrigida por um índice vale hoje, a
+<a href="../../correcao/">Calculadora de correção monetária</a> mostra a conta aberta, e a
+<a href="../../reajuste/">Calculadora de reajuste</a> faz a mesma conta para contratos.</p>
+<p>Este texto é informativo e não é recomendação de crédito nem de renegociação. Os números são os
+da nota do Banco Central de 28 de dezembro, com referência a novembro de 2026, e os de endividamento
+são de outubro, pela defasagem da divulgação.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/inadimplencia/">Indicador de inadimplência</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../correcao/">Correção monetária</a> <a class="pill" href="../../reajuste/">Calculadora de reajuste</a> <a class="pill" href="../../indicadores/selic/">Indicador da Selic</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil. <a href="https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito">Estatísticas Monetárias e de Crédito</a>, nota para a imprensa de 28 de dezembro de 2026, com os dados de novembro de 2026 e os de endividamento de outubro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 21082, inadimplência da carteira de crédito, total, novembro de 2026 em 5,19 por cento, consultada na API pública do Banco Central e na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082/dados/ultimos/4?formato=json">Valores recentes da série 21082</a>.</li>
+<li>Banco Central do Brasil, SGS série 21112, inadimplência das pessoas físicas nos recursos livres, novembro de 2026 em 8,36 por cento, consultada na API pública do Banco Central em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.21112/dados/ultimos/5?formato=json">Valores recentes da série 21112</a>.</li>
+<li>Reuters. Inadimplência segue em alta no Brasil e atinge recorde em novembro, 28 de dezembro de 2026, com a taxa do crédito livre em 50,4 por cento ao ano, o spread de 36,4 pontos e o saldo total de 7,517 trilhões de reais.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
 CORPOS = {
+    "inadimplencia-recorde-novembro-2026-juros-50-por-cento": corpo_credito_novembro,
     "ataque-dos-eua-a-cuba-dolar-e-combustiveis": corpo_ataque_cuba,
     "ipca-15-dezembro-2026-fecha-2026-em-5-08": corpo_ipca15_dezembro,
     "focus-ipca-2027-5-38-pib-0-60": corpo_focus_21_12,

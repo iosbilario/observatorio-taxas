@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Gráfico de linha subindo até um recorde">
+<rect width="1200" height="675" fill="#0E1210"/>
+<g stroke="#2C3833" stroke-width="2">
+<line x1="120" y1="140" x2="1080" y2="140"/>
+<line x1="120" y1="260" x2="1080" y2="260"/>
+<line x1="120" y1="380" x2="1080" y2="380"/>
+<line x1="120" y1="500" x2="1080" y2="500"/>
+</g>
+<line x1="120" y1="540" x2="1080" y2="540" stroke="#5A625D" stroke-width="3"/>
+<polyline points="140,470 300,440 460,455 620,380 780,330 940,240 1060,170" fill="none" stroke="#D9B54A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#E9E6DC">
+<circle cx="140" cy="470" r="11"/>
+<circle cx="300" cy="440" r="11"/>
+<circle cx="460" cy="455" r="11"/>
+<circle cx="620" cy="380" r="11"/>
+<circle cx="780" cy="330" r="11"/>
+<circle cx="940" cy="240" r="11"/>
+</g>
+<circle cx="1060" cy="170" r="20" fill="#E4574F" stroke="#E9E6DC" stroke-width="5"/>
+<g font-family="Georgia, serif" fill="#E9E6DC">
+<text x="120" y="90" font-size="44" font-weight="bold">Inadimplência em recorde</text>
+<text x="880" y="120" font-size="40" fill="#E4574F" font-weight="bold">5,2%</text>
+<text x="120" y="610" font-size="26" fill="#9aa39d">série histórica desde 2011 · Banco Central</text>
+</g>
+</svg>
