@@ -1,0 +1,128 @@
+{
+ "familia": "renda-fixa",
+ "versoes": [
+  {
+   "fonte": {
+    "conferido_em": "2026-12-28",
+    "documento": "Lei nº 11.033/2004, art. 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm"
+   },
+   "parametros": {
+    "ir_rendimento_faixas": [
+     {
+      "aliquota": 0.225,
+      "ate_dias": 180
+     },
+     {
+      "aliquota": 0.2,
+      "ate_dias": 360
+     },
+     {
+      "aliquota": 0.175,
+      "ate_dias": 720
+     },
+     {
+      "aliquota": 0.15,
+      "ate_dias": null
+     }
+    ],
+    "produtos_tributados": [
+     "cdb",
+     "tesouro"
+    ]
+   },
+   "vigencia": {
+    "ate": null,
+    "de": "2005-01-01"
+   }
+  },
+  {
+   "fonte": {
+    "conferido_em": "2026-12-28",
+    "documento": "Decreto nº 6.306/2007, art. 32 e Anexo",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm"
+   },
+   "parametros": {
+    "iof_rendimento_observacao": "Percentual do rendimento por dia corrido de aplicação, do dia 1 ao dia 29. Do dia 30 em diante, zero.",
+    "iof_rendimento_percentuais": [
+     0,
+     96,
+     93,
+     90,
+     86,
+     83,
+     80,
+     76,
+     73,
+     70,
+     66,
+     63,
+     60,
+     56,
+     53,
+     50,
+     46,
+     43,
+     40,
+     36,
+     33,
+     30,
+     26,
+     23,
+     20,
+     16,
+     13,
+     10,
+     6,
+     3
+    ]
+   },
+   "vigencia": {
+    "ate": null,
+    "de": "2007-12-28"
+   }
+  },
+  {
+   "fonte": {
+    "conferido_em": "2026-12-28",
+    "documento": "Lei nº 15.588/2026, arts. 36, 38 e 40, IV",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm"
+   },
+   "parametros": {
+    "lci_lca_cri_cra_lig": {
+     "criterio": "data de emissão e integralização do título",
+     "irrf": 0.05,
+     "isentos_se_emitidos_ate": "2026-12-31",
+     "produtos": [
+      "lci",
+      "lca",
+      "cri",
+      "cra",
+      "lig"
+     ]
+    }
+   },
+   "vigencia": {
+    "ate": null,
+    "de": "2027-01-01"
+   }
+  },
+  {
+   "fonte": {
+    "conferido_em": "2026-12-28",
+    "documento": "Taxa de custódia da B3 para o Tesouro Direto, 0,20% ao ano desde 01/01/2022 (redução de 0,25%), página do Tesouro Direto",
+    "url": "https://www.tesourodireto.com.br/conheca/custos-e-tributos"
+   },
+   "parametros": {
+    "tesouro_custodia_b3": {
+     "aliquota_anual": 0.002,
+     "observacao": "Tarifa da B3, não é imposto. O comparador aproxima a cobrança de forma proporcional aos dias sobre o valor aplicado. A isenção de custódia do Tesouro Selic para saldos de até R$ 10 mil por CPF não é aplicada aqui, porque a peça simula título prefixado."
+    }
+   },
+   "vigencia": {
+    "ate": null,
+    "de": "2022-01-01"
+   }
+  }
+ ]
+}

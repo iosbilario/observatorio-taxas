@@ -58,6 +58,7 @@ jobs:
           python scripts/build_correcao.py
           python scripts/build_indicadores.py
           python scripts/build_ferramentas.py
+          python scripts/build_calculadoras.py
           python scripts/build_guias.py
           python scripts/build_mudancas.py
           python scripts/build_divulgacoes.py
