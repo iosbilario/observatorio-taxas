@@ -10,10 +10,10 @@
   },
   {
     "codigo": 1178,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Juros",
     "nome": "Selic anualizada (% a.a.)",
-    "pontos": 3005,
+    "pontos": 3006,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -23,8 +23,8 @@
     "grupo": "Juros",
     "nome": "Selic - acumulada no mês (%)",
     "pontos": 144,
-    "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.92"
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.97"
   },
   {
     "codigo": 226,
