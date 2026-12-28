@@ -16,7 +16,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/calculadoras/": {
-  "hash": "4d80357b34d65688",
+  "hash": "aeb273b640babc89",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
@@ -389,6 +389,10 @@
  },
  "https://observatoriodetaxas.tec.br/em-quanto-tempo-o-dinheiro-dobra/": {
   "hash": "d68c91192ae3c5f0",
+  "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/": {
+  "hash": "726acc78ce37468c",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/": {
