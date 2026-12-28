@@ -96,8 +96,8 @@ class PaginaInicial(unittest.TestCase):
 
     def test_titulo_animado_tem_rotulo_e_respeita_movimento_reduzido(self):
         html = home()
-        self.assertIn('<h1 class="titulo" aria-label="Indicadores do Brasil, hoje.">', html)
-        self.assertEqual(html.count('class="w" style="--i:'), 4)
+        self.assertIn('<h1 class="titulo" aria-label="Indicadores e preços do Brasil, hoje.">', html)
+        self.assertEqual(html.count('class="w" style="--i:'), 6)
         self.assertRegex(html, r"(?s)prefers-reduced-motion: reduce\)\{\s*html\{[^}]*\}\s*\.titulo \.w")
 
     def test_fontes_novas_existem(self):

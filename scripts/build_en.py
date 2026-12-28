@@ -517,9 +517,11 @@ def pagina_home() -> None:
     corpo = f"""
 <div class="bento-en">
 <div class="bento-hero">
-<h1>Brazil's indicators, today.</h1>
+<h1>Brazil's indicators and prices, today.</h1>
 <p class="lead">Selic, IPCA, the dollar and {len(SERIES_EN) - 3} more official series straight from the
 Central Bank of Brazil, with the source of every number and history since 2015.
+The full site, in Portuguese, also publishes bank credit rates averaged by the
+Central Bank and weekly fuel price averages surveyed by the ANP.
 Free, no sign-up, open code.</p>
 </div>
 <section class="card bento-numeros">
@@ -588,7 +590,7 @@ html[data-theme] .bento-en .bento-ferramentas{grid-column:span 4}
 </style>
 """
     escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
-                       f"Selic, IPCA, USD/BRL, CDI and {len(SERIES_EN) - 4} more official Brazilian series, with the source of every number and history since 2015. Free and open.",
+                       f"Selic, IPCA, USD/BRL, CDI and {len(SERIES_EN) - 4} more official Brazilian series, with the source of every number and history since 2015. Bank credit rates and fuel prices on the full Portuguese site. Free and open.",
                        corpo, ld, extra_head=estilo_bento))
 
 
