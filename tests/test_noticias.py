@@ -1194,7 +1194,7 @@ class Noticias(unittest.TestCase):
 
     def test_cuba_fato_atribuido_dois_canais_e_frase_honesta(self):
         for trecho in (
-            "Situação em 28 de dezembro de 2026, de manhã",
+            "Situação em 28 de dezembro de 2026, no fechamento",
             "bombardearam uma instalação militar e um estaleiro naval no\nporto de Havana",
             "programa ofensivo\ncubano de drones e mísseis",
             "caças F-35 executaram os ataques",
@@ -1206,9 +1206,14 @@ class Noticias(unittest.TestCase):
             "6,45 reais o\nlitro na média nacional",
             "4.289 postos",
             "5,6829 reais às 9h02",
-            "5,6779 reais na venda",
+            "5,6796 reais, alta de 0,57 por cento no dia",
+            "5,6691 reais na venda",
+            "5,6779 reais de 24 de dezembro",
+            "5.669,10 reais",
             "5.677,90 reais",
-            "nenhuma série coletada pelo Observatório mostra efeito do\nataque",
+            "8,80 reais a menos",
+            "Texto atualizado em 28 de dezembro de 2026, no fechamento",
+            "nenhuma série coletada pelo Observatório mostra\nefeito do ataque",
             "não é recomendação de investimento",
             "Fontes consultadas",
             "esta notícia não tem foto do evento",

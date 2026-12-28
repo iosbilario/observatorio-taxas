@@ -153,13 +153,13 @@ ARTIGOS = [
                  "de Havana na madrugada de 28 de dezembro. Veja os dois canais que ligam o ataque ao "
                  "Brasil, o petróleo e o câmbio, e o que as séries do Observatório já mostram e o que "
                  "ainda não mostram."),
-        "resumo": ("O petróleo oscilou de manhã e o dólar abriu em alta, mas nenhuma série coletada pelo "
-                   "site mostra efeito do ataque até aqui. A PTAX de hoje, no fechamento, é o primeiro "
-                   "número oficial dessa história para o Brasil."),
+        "resumo": ("O petróleo oscilou de manhã e o dólar à vista fechou em alta de 0,57 por cento, mas "
+                   "a PTAX oficial de 28 de dezembro caiu 0,15 por cento, para 5,6691 reais. Nenhuma "
+                   "série coletada pelo site mostra efeito do ataque até aqui."),
         "publicado": date(2026, 12, 28),
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
-        "audio_segundos": 438,
+        "audio_segundos": 463,
         "imagem": "ilustracao-cuba.jpg",
         "imagem_tipo": "ilustracao",
         "imagem_credito": ("Observatório de Taxas, gerada por inteligência artificial "
@@ -2498,11 +2498,12 @@ fechamento oficial do ano e a data de revisão.</p>
 def corpo_ataque_cuba() -> str:
     return """
 <div class="situacao">
-<p><strong>Situação em 28 de dezembro de 2026, de manhã.</strong> Os Estados Unidos atacaram alvos
-militares no porto de Havana nesta madrugada. Até a publicação deste texto, nenhuma série coletada
-pelo Observatório mostra efeito do ataque. O que houve até aqui foi oscilação de mercado dentro do
-dia, não dado oficial novo. A PTAX de hoje sai no fechamento da tarde e este texto será atualizado
-nesta mesma página com o número oficial.</p>
+<p><strong>Situação em 28 de dezembro de 2026, no fechamento.</strong> Os Estados Unidos atacaram
+alvos militares no porto de Havana nesta madrugada. O dia fechou com o primeiro número oficial desta
+história: a PTAX de 28 de dezembro ficou em 5,6691 reais na venda, queda de 0,15 por cento sobre os
+5,6779 reais de 24 de dezembro. No pregão, o dólar à vista fechou em alta de 0,57 por cento, a
+5,6796 reais. Leitura mista e movimento pequeno nos dois lados, sem efeito visível nas demais séries
+coletadas pelo Observatório.</p>
 </div>
 
 <figure class="foto">
@@ -2555,18 +2556,19 @@ completa, com a média de cada estado para gasolina e botijão, fica em
 <a href="../../combustiveis/">Combustíveis</a>.</p>
 
 <h2>Segundo canal: o câmbio e os contratos em dólar</h2>
-<p>O dólar comercial abriu a segunda em alta de 0,6 por cento, a 5,6829 reais às 9h02, e devolveu
-parte da alta ao longo da manhã. Cotação de tela é o humor do mercado na hora, e ela ainda não vale
-para nenhum contrato. A última PTAX oficial é a de 24 de dezembro, 5,6779 reais na venda, da série 1
-do SGS do Banco Central, que é a série que este site coleta.</p>
-<p>A PTAX de hoje é o primeiro número oficial desta história para o Brasil. Ela é a média das
-consultas do Banco Central ao mercado ao longo da manhã e sai no começo da tarde. É ela que está
-escrita em contrato de importação, fatura de serviço de fora, dívida em dólar e cláusula de
-reajuste cambial. Um compromisso de mil dólares convertido pela última PTAX custa 5.677,90 reais.
-Pela PTAX de hoje, vai custar o que o boletim do fechamento disser, e a diferença entre os dois
-números é o tamanho concreto, em reais, do que o ataque fez com o câmbio brasileiro neste primeiro
-dia. Os pregões de 29 e 30 de dezembro completam a conta, porque a PTAX de 30 de dezembro é a
-referência de fim de ano para contratos e balanços.</p>
+<p>O dólar comercial abriu a segunda em alta de 0,6 por cento, a 5,6829 reais às 9h02, devolveu
+parte da alta ao longo da manhã e fechou o pregão a 5,6796 reais, alta de 0,57 por cento no dia,
+segundo a Reuters. Cotação de tela é o humor do mercado na hora, e ela não vale para nenhum
+contrato.</p>
+<p>A PTAX oficial de 28 de dezembro, a primeira desta história para o Brasil, fechou a 5,6691 reais
+na venda, queda de 0,15 por cento sobre os 5,6779 reais de 24 de dezembro. É a série 1 do SGS do
+Banco Central, a que este site coleta, e é ela que está escrita em contrato de importação, fatura
+de serviço de fora, dívida em dólar e cláusula de reajuste cambial. Um compromisso de mil dólares
+convertido pela PTAX de hoje custa 5.669,10 reais, contra 5.677,90 reais pela taxa de 24 de
+dezembro: 8,80 reais a menos. No número que vale para contrato, o primeiro dia do ataque terminou
+com o dólar oficial um pouco mais barato, e não mais caro. Os pregões de 29 e 30 de dezembro
+completam a conta, porque a PTAX de 30 de dezembro é a referência de fim de ano para contratos e
+balanços.</p>
 
 <h2>O gráfico, com dados do próprio site</h2>
 <p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta
@@ -2583,18 +2585,15 @@ Observatório de Taxas, atualizado a cada coleta. A página completa da série f
 </figure>
 
 <h2>O que os dados mostram até agora</h2>
-<p><strong>Até a publicação deste texto, nenhuma série coletada pelo Observatório mostra efeito do
-ataque.</strong> A PTAX mais recente continua sendo a de 24 de dezembro e a semana mais recente da
-ANP terminou em 19 de dezembro, antes do ataque. O que existe por enquanto é preço de tela dentro do
-dia, no petróleo e no câmbio, e preço de tela é ponto de partida de conversa, não é o número que
-entra em contrato nem o que a ANP vai publicar. Efeito, se houver, vai ter data e fonte: o fechamento
-da PTAX de hoje, a sustentação ou não do Brent nos próximos dias e as próximas semanas da pesquisa
-da ANP.</p>
+<p><strong>Com o fechamento de 28 de dezembro, nenhuma série coletada pelo Observatório mostra
+efeito do ataque.</strong> O primeiro número oficial do dia, a PTAX, caiu 0,15 por cento, para
+5,6691 reais, movimento pequeno e no sentido contrário ao de um choque de câmbio. O dólar à vista
+fechou em alta de 0,57 por cento no pregão, e a semana mais recente da ANP terminou em 19 de
+dezembro, antes do ataque. Efeito, se houver, vai ter data e fonte: a sustentação ou não do Brent
+nos próximos dias, os pregões de 29 e 30 de dezembro e as próximas semanas da pesquisa da ANP.</p>
 
 <h2>O que observar</h2>
 <ul>
-<li><strong>PTAX de fechamento de hoje.</strong> Sai no começo da tarde e atualiza este texto, na mesma página,
-com a variação sobre os 5,6779 reais de 24 de dezembro.</li>
 <li><strong>Pregões de 29 e 30 de dezembro.</strong> São os últimos do ano. A PTAX de 30 de dezembro fecha a
 referência de 2026 para contratos e balanços.</li>
 <li><strong>Semanas da ANP de 27 de dezembro em diante.</strong> São as primeiras que podem trazer repasse de
@@ -2603,7 +2602,7 @@ petróleo para a bomba, se o Brent se sustentar em outro patamar.</li>
 câmbio e de inflação de 2027.</li>
 </ul>
 <p>Este texto é informativo e não é recomendação de investimento nem previsão de câmbio ou de preço
-de combustível. A conta aqui é a do que já aconteceu até a manhã de 28 de dezembro, com fonte e data.</p>
+de combustível. A conta aqui é a do que já aconteceu até o fechamento de 28 de dezembro, com fonte e data.</p>
 
 <h2>Para continuar a conta</h2>
 <p>
@@ -2618,17 +2617,17 @@ de combustível. A conta aqui é a do que já aconteceu até a manhã de 28 de d
 <ul class="fontes">
 <li>Reuters. <a href="https://www.reuters.com/world/americas/us-strikes-cuba-what-we-know-so-far-2026-12-28/">US strikes on Cuba: What we know so far</a>, com as declarações de Trump e de Hegseth, a posição do Ministério das Relações Exteriores de Cuba e a reação da Rússia. Publicado em 28 de dezembro de 2026.</li>
 <li>Reuters. Preços do petróleo se estabilizam após alta repentina causada por ataque dos EUA a Cuba, com o Brent a 90,97 dólares por volta das 9h de Brasília, alta de 0,19 por cento. Publicado em 28 de dezembro de 2026.</li>
+<li>Reuters. Fechamento do dólar à vista de 28 de dezembro de 2026 a 5,6796 reais, alta de 0,57 por cento no dia. Publicado em 28 de dezembro de 2026.</li>
 <li>Associated Press. Cobertura dos ataques a Havana e das reações internacionais, distribuída em 28 de dezembro de 2026, incluindo a informação do governo cubano de que uma pessoa ficou ferida.</li>
 <li>CNN. What we know about the US strikes on Cuba, 28 de dezembro de 2026, com a foto geolocalizada da fumaça sobre o porto de Havana e as informações de autoridades americanas à CBS News sobre o horário, os quatro galpões atingidos e a ausência de novos ataques previstos.</li>
 <li>Le Monde. World reacts to US strike on Cuba, 28 de dezembro de 2026, com as condenações da China, da Rússia, do Irã e do Brasil.</li>
-<li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda, fechamento de 24 de dezembro de 2026 a 5,6779 reais, consultado na coleta do Observatório em 28 de dezembro de 2026.</li>
+<li>Banco Central do Brasil, SGS série 1, dólar PTAX de venda: fechamento de 24 de dezembro de 2026 a 5,6779 reais e fechamento de 28 de dezembro de 2026 a 5,6691 reais, queda de 0,15 por cento, consultados na coleta do Observatório em 28 de dezembro de 2026.</li>
 <li>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de Combustíveis, semana de 13 a 19 de dezembro de 2026, consultado na coleta do Observatório em 27 de dezembro de 2026.</li>
 <li>Abertura do dólar comercial de 28 de dezembro de 2026, 5,6829 reais às 9h02, alta de 0,6 por cento, conferida na cobertura do mercado da mesma manhã. O dólar comercial não é série coletada pelo Observatório, e por isso o gráfico desta página mostra a PTAX, que é a série da casa.</li>
 <li>Imagem: esta notícia não tem foto do evento. Até a publicação, nenhuma imagem do ataque com licença livre e origem verificada estava disponível. As imagens de fumaça sobre o porto que circularam de manhã são de agências de notícias, sem licença de republicação, e um vídeo viral sobre o tema foi desmentido por checadores por ser de outro conflito, de 2024. A matéria é ilustrada pela imagem gerada por inteligência artificial que abre este texto, com o crédito junto a ela.</li>
 </ul>
-<p class="mut">Quando a PTAX de 28 de dezembro for publicada pelo Banco Central, este texto será
-atualizado na mesma página, com o fechamento oficial, a variação sobre 24 de dezembro e a data de
-revisão.</p>
+<p class="mut">Texto atualizado em 28 de dezembro de 2026, no fechamento, com a PTAX oficial do
+dia, a variação sobre 24 de dezembro e o fechamento do dólar à vista.</p>
 """
 
 def corpo_credito_novembro() -> str:
