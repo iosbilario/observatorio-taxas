@@ -42,17 +42,33 @@ Dois cuidados que a primeira publicação ensinou (28/12/2026):
   é o dono e responde 404 para visitantes. A publicação regarante os
   dois pontos a cada execução, em `preparar_metadata_kaggle` e no
   comando de criação de `scripts/publicar_datasets.py`.
-- **Subtítulo, descrição e descritores vivem no metadata, não na
-  página.** A CLI do Kaggle manda `subtitle` (validado entre 20 e 80
-  caracteres), `description` e `resources` (descrição por arquivo e
-  `schema.fields` com nome, descrição e tipo de cada coluna) na
-  criação e em cada nova versão, então o enriquecimento da página
-  persiste sozinho a cada republicação mensal. Proveniência
-  (`userSpecifiedSources`) e frequência de atualização
-  (`expectedUpdateFrequency`) a CLI só aplica pelo comando separado
-  de atualização de metadata, que o pipeline não usa: esses dois
-  campos, e a imagem de capa, são cuidados na interface web do
-  Kaggle, não aqui.
+- **Subtítulo e descrição sobem com a versão; descrição de arquivo
+  e descritores de coluna, não.** A criação e cada nova versão da
+  CLI mandam `subtitle` (validado entre 20 e 80 caracteres) e
+  `description`, mas o campo `resources` (descrição por arquivo e
+  `schema.fields` com nome, descrição e tipo de cada coluna) elas só
+  usam para validar os caminhos e escolher os arquivos do envio.
+  Quem aplica os dois é a atualização de metadados separada da CLI
+  (`kaggle datasets metadata <id> -p <pasta> --update`), que
+  converte os `resources` nas configurações do dataset. A primeira
+  republicação com os metadados ricos (28/12/2026) provou a
+  diferença em produção: o subtítulo entrou e as ações pendentes
+  "Add file information" e "Include column descriptors"
+  continuaram abertas, com a nota de usabilidade em 8,24. Por isso o
+  `publicar_datasets.py` roda a atualização de metadados logo depois
+  de cada subida bem-sucedida, e uma falha nela derruba a rodada: é
+  o que faz o enriquecimento persistir sozinho a cada republicação
+  mensal.
+- **A proveniência vai no metadata; a frequência e a capa ficam na
+  interface.** A atualização de metadados monta as configurações
+  inteiras a partir do arquivo e manda `userSpecifiedSources` mesmo
+  quando o campo falta (como texto vazio), então a publicação
+  regrava a proveniência em `preparar_metadata_kaggle`, com o mesmo
+  texto salvo no campo Sources da página, para a etapa não apagar o
+  que foi digitado na interface. Já `expectedUpdateFrequency` e a
+  imagem de capa a CLI só envia quando estão no arquivo: o pipeline
+  os deixa de fora de propósito, e os dois (frequência mensal e
+  capa) seguem cuidados na interface web do Kaggle.
 
 Rodar à mão, para conferir o pacote:
 
@@ -74,9 +90,12 @@ mês (14h17 UTC, 11h17 em Brasília) e sob demanda pela aba Actions:
 2. Roda `scripts/export_datasets.py` sobre o `docs/data/` do commit.
 3. Roda `scripts/publicar_datasets.py`, que publica onde houver secret:
    no Kaggle, cria o dataset `<usuario>/observatorio-de-taxas` na
-   primeira vez e publica uma nova versão nas seguintes; no Hugging
-   Face, cria `<usuario>/observatorio-de-taxas` se não existir e envia
-   a pasta do pacote (o nome do usuário sai do próprio token).
+   primeira vez e publica uma nova versão nas seguintes, sempre
+   seguida da atualização de metadados da CLI, que é quem aplica a
+   descrição dos arquivos e os descritores de colunas (ver a seção
+   1); no Hugging Face, cria `<usuario>/observatorio-de-taxas` se
+   não existir e envia a pasta do pacote (o nome do usuário sai do
+   próprio token).
 
 Sem os secrets de uma plataforma, a publicação dela é pulada com um
 `AVISO` no log e o job termina verde. Com os secrets, uma falha de
