@@ -31,6 +31,26 @@
     return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
   }
 
+  /* Textos que nascem do que o usuário digitou (código, datas) ou da
+     memória do motor entram na página como texto (textContent), nunca
+     como HTML: o innerHTML fica só para as tabelas, cujos valores são
+     números formatados pelo núcleo. */
+  function mostrarErro(texto) {
+    var p = document.createElement("p");
+    p.className = "erro";
+    p.textContent = texto;
+    res.textContent = "";
+    res.appendChild(p);
+    mem.textContent = "";
+  }
+
+  function paragrafoAviso(texto) {
+    var p = document.createElement("p");
+    p.className = "aviso";
+    p.textContent = texto;
+    return p;
+  }
+
   var regras = null, selic = null;
   Promise.all([
     fetch("/data/regras.json").then(function (r) { if (!r.ok) throw new Error("regras"); return r.json(); }),
@@ -41,7 +61,7 @@
     if (!regras) throw new Error("regras");
     calcular();
   }).catch(function () {
-    res.innerHTML = "<p class=\"erro\">Não foi possível carregar as regras e a série da Selic. Recarregue a página.</p>";
+    mostrarErro("Não foi possível carregar as regras e a série da Selic. Recarregue a página.");
   });
 
   function entrada() {
@@ -59,14 +79,25 @@
   function calcular() {
     if (!regras || !selic) return;
     var e = entrada();
-    if (e.erro) { res.innerHTML = "<p class=\"erro\">" + e.erro + "</p>"; mem.innerHTML = ""; return; }
+    if (e.erro) { mostrarErro(e.erro); return; }
+    e.selic = selic;
     var r = D.calcular(regras, e);
-    if (r.erro) { res.innerHTML = "<p class=\"erro\">" + r.erro + "</p>"; mem.innerHTML = ""; return; }
+    if (r.erro) { mostrarErro(r.erro); return; }
     var titulo = "DARF" + (e.codigo ? " código " + e.codigo : "") + " de " + N.moeda(r.valorCentavos) +
       ", vencido em " + brData(r.vencimento) + " e pago em " + brData(r.pagamento) + ":";
-    res.innerHTML =
-      "<p class=\"resultado\">" + titulo + " <strong>" + N.moeda(r.totalCentavos) + "</strong> no total.</p>" +
-      "<div class=\"rolagem\"><table><caption>Acréscimos da Lei nº 9.430/1996, art. 61, sobre o valor do tributo.</caption>" +
+    res.textContent = "";
+    var p = document.createElement("p");
+    p.className = "resultado";
+    p.appendChild(document.createTextNode(titulo + " "));
+    var forte = document.createElement("strong");
+    forte.textContent = N.moeda(r.totalCentavos);
+    p.appendChild(forte);
+    p.appendChild(document.createTextNode(" no total."));
+    res.appendChild(p);
+    var rol = document.createElement("div");
+    rol.className = "rolagem";
+    rol.innerHTML =
+      "<table><caption>Acréscimos da Lei nº 9.430/1996, art. 61, sobre o valor do tributo.</caption>" +
       "<thead><tr><th scope=\"col\">Parcela</th><th scope=\"col\">Percentual</th><th scope=\"col\">Valor</th></tr></thead><tbody>" +
       "<tr><td>Valor do tributo</td><td class=\"num\"></td><td class=\"num\">" + N.moeda(r.valorCentavos) + "</td></tr>" +
       "<tr><td>Multa de mora (" + r.diasAtraso + " dias de atraso)</td><td class=\"num\">" +
@@ -75,22 +106,41 @@
       "<td class=\"num\">" + N.br(r.jurosPercentual, 2) + "%</td><td class=\"num\">" + N.moeda(r.jurosCentavos) + "</td></tr>" +
       "<tr><td><strong>Total a pagar</strong></td><td class=\"num\"></td>" +
       "<td class=\"num\"><strong>" + N.moeda(r.totalCentavos) + "</strong></td></tr>" +
-      "</tbody></table></div>";
+      "</tbody></table>";
+    res.appendChild(rol);
 
-    var meses = "";
+    mem.textContent = "";
+    var det = document.createElement("details");
+    det.open = true;
+    var sum = document.createElement("summary");
+    sum.textContent = "Memória de cálculo";
+    det.appendChild(sum);
+    var ol = document.createElement("ol");
+    r.memoria.forEach(function (m) {
+      var li = document.createElement("li");
+      li.textContent = m;
+      ol.appendChild(li);
+    });
+    det.appendChild(ol);
+    det.appendChild(paragrafoAviso("Legislação aplicada: " + r.legislacao.join("; ") + "."));
+    r.avisos.forEach(function (a) { det.appendChild(paragrafoAviso(a)); });
+    mem.appendChild(det);
     if (r.jurosMeses.length) {
-      meses = "<details><summary>Selic mês a mês nesta conta</summary><div class=\"rolagem\"><table>" +
+      var detMeses = document.createElement("details");
+      var sumMeses = document.createElement("summary");
+      sumMeses.textContent = "Selic mês a mês nesta conta";
+      detMeses.appendChild(sumMeses);
+      var rolMeses = document.createElement("div");
+      rolMeses.className = "rolagem";
+      rolMeses.innerHTML = "<table>" +
         "<caption>Taxa acumulada no mês, série 4390 do SGS (Banco Central).</caption>" +
         "<thead><tr><th scope=\"col\">Mês</th><th scope=\"col\">Selic</th></tr></thead><tbody>" +
         r.jurosMeses.map(function (j) {
           return "<tr><td>" + j.rotulo + "</td><td class=\"num\">" + N.br(j.taxa, 2) + "%</td></tr>";
-        }).join("") + "</tbody></table></div></details>";
+        }).join("") + "</tbody></table>";
+      detMeses.appendChild(rolMeses);
+      mem.appendChild(detMeses);
     }
-    mem.innerHTML = "<details open><summary>Memória de cálculo</summary><ol>" +
-      r.memoria.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ol>" +
-      "<p class=\"aviso\">Legislação aplicada: " + r.legislacao.join("; ") + ".</p>" +
-      r.avisos.map(function (a) { return "<p class=\"aviso\">" + a + "</p>"; }).join("") +
-      "</details>" + meses;
     atualizarLink(e);
   }
 
