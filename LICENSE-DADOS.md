@@ -3,7 +3,8 @@
 O Observatório de Taxas **não é dono** da maior parte dos números que publica.
 Ele coleta as séries na API pública do SGS (Sistema Gerenciador de Séries
 Temporais) do Banco Central do Brasil, e o SGS redistribui séries que outros
-órgãos produzem. Por isso não existe uma licença única para os dados: cada
+órgãos produzem. As taxas de juros de crédito por instituição financeira vêm
+do serviço Olinda taxaJuros v2, do mesmo Banco Central (item 1.1 abaixo). Por isso não existe uma licença única para os dados: cada
 série segue os termos de quem a publica e de quem a produz.
 
 O código do repositório (scripts/, tests/, .github/, partials/ e o código HTML,
@@ -59,6 +60,17 @@ A cópia dessas séries em `data/` e `docs/data/` é redistribuída nos mesmos
 termos: **ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil (SGS)"**.
 A ODbL exige atribuição e que bases derivadas publicadas fiquem sob a mesma
 licença.
+
+### 1.1 Taxas de juros por instituição (serviço Olinda taxaJuros v2)
+
+O conjunto "Taxas de juros de operações de crédito por instituição
+financeira", que alimenta a seção /taxas-de-juros/, não é uma série do SGS:
+ele é servido pelo serviço Olinda taxaJuros v2 do Banco Central. O campo de
+licença do conjunto no Portal de Dados Abertos do BCB é a ODbL
+(`license_id: odc-odbl`), conferido pela API do portal em 27/12/2026. A
+cópia em `data/taxas_juros.json`, `docs/data/taxas-juros.json` e
+`docs/data/taxas-juros.csv` é redistribuída nos mesmos termos:
+**ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil"**.
 
 ## 2. Séries de outros produtores, redistribuídas pelo SGS
 

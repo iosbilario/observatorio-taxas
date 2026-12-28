@@ -105,8 +105,9 @@ taxaJuros v2, sob licença ODbL. A leitura das tabelas fica em
 def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None = None) -> str:
     title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
-            "com produtor, licença e último dado de cada uma. Séries oficiais do SGS do Banco Central, "
-            "conferidas em tentativas de hora em hora e versionadas em aberto.")
+            "com produtor, licença e último dado de cada uma. Séries oficiais do Banco Central, "
+            "conferidas em tentativas de hora em hora e versionadas em aberto, e as taxas de juros "
+            "de crédito por instituição, do serviço Olinda do mesmo Banco Central.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
     catalogo = {
         "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",

@@ -1,12 +1,15 @@
 """
 fontes.py — Procedência dos índices de preços usados em reajuste e correção.
 
-O Observatório coleta TODOS os números na API pública do SGS (Sistema
+O Observatório coleta as séries na API pública do SGS (Sistema
 Gerenciador de Séries Temporais) do Banco Central do Brasil. O SGS, porém,
 REDISTRIBUI índices que outros órgãos produzem: IPCA e INPC são do IBGE;
 IGP-M e IGP-DI são da FGV IBRE. As páginas devem dizer as duas coisas
 (quem produz e de onde o Observatório tirou o dado), sem atribuir ao BACEN a
-autoria de um índice que ele não calcula.
+autoria de um índice que ele não calcula. A exceção às séries do SGS são as
+taxas de juros de crédito por instituição (/taxas-de-juros/), que vêm do
+serviço Olinda taxaJuros v2 do mesmo Banco Central, também sob ODbL; a
+procedência delas é declarada nas próprias páginas e em LICENSE-DADOS.md.
 
 Fonte única para build_pages.py, build_correcao.py e os testes.
 """
