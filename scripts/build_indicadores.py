@@ -1219,6 +1219,11 @@ def main() -> None:
     # Poupança mês a mês: 195, 226 e 4391 já coletados, sem série nova.
     import build_poupanca
     build_poupanca.main([])
+    # Taxas de juros por banco: gera do retrato de data/taxas_juros.json,
+    # coletado semanalmente por fetch_juros.py (Olinda taxaJuros v2), sem
+    # rede aqui, como o IPCA por região.
+    import build_juros
+    build_juros.main([])
 
 
 if __name__ == "__main__":

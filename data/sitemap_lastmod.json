@@ -212,7 +212,7 @@
   "lastmod": "2026-12-19"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "3b5e51eb68cc5132",
+  "hash": "473761cc95aeb971",
   "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -4010,6 +4010,126 @@
  "https://observatoriodetaxas.tec.br/sobre/": {
   "hash": "133b97db0b71a424",
   "lastmod": "2026-12-19"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/": {
+  "hash": "80d868e92cceacfe",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/adiantamento-sobre-contratos-de-cambio/": {
+  "hash": "e00b45c93bdf5fba",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/antecipacao-de-faturas-de-cartao/": {
+  "hash": "c2b5247e68d61e30",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/aquisicao-de-outros-bens/": {
+  "hash": "b8d798204c0369db",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/arrendamento-mercantil-de-veiculos/": {
+  "hash": "b590ffe2399fe67d",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-acima-de-365-dias-pessoa-juridica/": {
+  "hash": "e0bf9f4cc368bfb3",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-acima-de-365-dias-pos-fixado-pessoa-juridica/": {
+  "hash": "08561caa4aa708d7",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-ate-365-dias-pessoa-juridica/": {
+  "hash": "0bae61e93ba42afd",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-ate-365-dias-pos-fixado-pessoa-juridica/": {
+  "hash": "398e8bfef4862ecc",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/cartao-de-credito-parcelado-pessoa-fisica/": {
+  "hash": "e4ae48bbfe5fe0fa",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/cartao-de-credito-rotativo-pessoa-fisica/": {
+  "hash": "269e55f7436d1978",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/cheque-especial-pessoa-fisica/": {
+  "hash": "d2a9d0475868c33b",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/cheque-especial-pessoa-juridica/": {
+  "hash": "98210d97dcd44283",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/conta-garantida-pessoa-juridica/": {
+  "hash": "1ca333fff4b80c2d",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/conta-garantida-pos-fixado-pessoa-juridica/": {
+  "hash": "704cb902a0a8eba4",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-inss/": {
+  "hash": "e0917a90c4ae580d",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-privado/": {
+  "hash": "c57714d771c29dd8",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-publico/": {
+  "hash": "f9e1efee3b01719f",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-pessoal-nao-consignado/": {
+  "hash": "0b0d1f6cc3170429",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-cheques-pessoa-fisica/": {
+  "hash": "87fb79bda34ee222",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-cheques-pessoa-juridica/": {
+  "hash": "effc74284463d9be",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-duplicatas/": {
+  "hash": "541ec6169a4f49c5",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-de-veiculos/": {
+  "hash": "1dd2929b01b8b5f3",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-ipca/": {
+  "hash": "95076e3f5eb3c68f",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-prefixado/": {
+  "hash": "91b42991fbf95383",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-tr/": {
+  "hash": "5c63807adcc6fee1",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-ipca/": {
+  "hash": "2ef4e7b53f594117",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-prefixado/": {
+  "hash": "6e2339b1853add5f",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-tr/": {
+  "hash": "9c54e8f3fee017d9",
+  "lastmod": "2026-12-27"
+ },
+ "https://observatoriodetaxas.tec.br/taxas-de-juros/vendor/": {
+  "hash": "8e4402b06eaf5dfe",
+  "lastmod": "2026-12-27"
  },
  "https://observatoriodetaxas.tec.br/termos/": {
   "hash": "d08a5ec5ebe4e5fc",
