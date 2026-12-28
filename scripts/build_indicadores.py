@@ -1224,6 +1224,13 @@ def main() -> None:
     # rede aqui, como o IPCA por região.
     import build_juros
     build_juros.main([])
+    # Preços de combustíveis: gera do retrato de data/combustiveis.json,
+    # coletado semanalmente por fetch_combustiveis.py (LPC da ANP), sem
+    # rede aqui, como os juros e o IPCA por região. Sem retrato (ambiente
+    # sem a coleta), a seção não é gerada e o restante segue.
+    if (DATA_DIR / "combustiveis.json").exists():
+        import build_combustiveis
+        build_combustiveis.main([])
 
 
 if __name__ == "__main__":
