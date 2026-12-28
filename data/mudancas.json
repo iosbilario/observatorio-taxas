@@ -1,6 +1,33 @@
 {
   "coletas": [
     {
+      "base": "482e86281137bfbe79656ff35924acf241c9b9a4",
+      "commit": "b2246fb9817d3c5194fa523d6b86ad1c6d367e45",
+      "gerado_em": "2026-12-28T11:18:09-03:00",
+      "novas": [
+        {
+          "codigo": 226,
+          "data": "24/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1392"
+        },
+        {
+          "codigo": 25,
+          "data": "24/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6399"
+        },
+        {
+          "codigo": 195,
+          "data": "24/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6399"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "6c097c2e8d3384c5e033d8382e27f68b4f8b972a",
       "commit": "482e86281137bfbe79656ff35924acf241c9b9a4",
       "gerado_em": "2026-12-28T10:18:09-03:00",
@@ -978,21 +1005,6 @@
           "nome": "CDI - acumulado no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "c350387e39ec2fc8c9bde3fd50e5092838cd4629",
-      "commit": "0cb09276b4375272d8b408293c1c4ff0fec30366",
-      "gerado_em": "2026-12-18T00:17:35-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "18/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]

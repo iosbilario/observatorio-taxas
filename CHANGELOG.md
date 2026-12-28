@@ -1745,3 +1745,9 @@
     ↳ Saldo do cheque especial - pessoas físicas (R$ milhões): subiu de 46247 para 46537.
 [2026-12-28 12:17:28 +0000] Inadimplência do cartão de crédito parcelado - pessoas físicas (%): 11.79 -> 12.05
     ↳ Inadimplência do cartão de crédito parcelado - pessoas físicas (%): subiu de 11,79 para 12,05.
+[2026-12-28 14:17:31 +0000] TR - Taxa Referencial (%): 0.1686 -> 0.1392
+    ↳ TR - Taxa Referencial (%): caiu de 0,1686 para 0,1392.
+[2026-12-28 14:17:31 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6694 -> 0.6399
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6694 para 0,6399.
+[2026-12-28 14:17:31 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6694 -> 0.6399
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6694 para 0,6399.
