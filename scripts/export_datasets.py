@@ -17,7 +17,12 @@
 #   README.md                cartão do dataset: front matter YAML no
 #                            formato do Hugging Face + texto completo
 #   dataset-metadata.json    metadados no formato do Kaggle, com
-#                            "isPrivate": false (dataset público)
+#                            "isPrivate": false (dataset público),
+#                            subtítulo, descrição e a lista de recursos
+#                            com a descrição de cada arquivo e os
+#                            descritores de colunas dos tabulares
+#                            (campo "resources", que a CLI envia na
+#                            criação e em cada nova versão)
 #
 # Por que os históricos ficam na raiz, e não numa subpasta: a CLI do
 # Kaggle ignora subdiretórios no envio por padrão (--dir-mode skip).
@@ -46,6 +51,205 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SLUG = "observatorio-de-taxas"
 TITULO_KAGGLE = "Brazilian Indicators — Observatório de Taxas"
+
+# A CLI do Kaggle (2.2.6) valida o subtítulo entre 20 e 80 caracteres,
+# na criação e em cada nova versão; fora disso a publicação falha.
+SUBTITULO_KAGGLE = (
+    "Brazilian economic indicators from official sources, updated monthly.")
+
+# Descrição do dataset no Kaggle: versão enxuta do README do pacote,
+# sem o front matter do Hugging Face e em inglês, que é o idioma do
+# título e da página na plataforma. A CLI manda a descrição na criação
+# e em cada nova versão, então o texto persiste sem edição manual.
+DESCRICAO_KAGGLE = """Brazilian economic indicators and prices from official sources, collected and republished by [Observatório de Taxas](https://observatoriodetaxas.tec.br), a free public website. No figure is produced by the Observatório: it collects from the official sources, records the collection date and republishes with attribution.
+
+## Contents
+
+- `series.json`: catalog of the {n_series} series in the package (SGS code, name, group, latest value, number of points and reference date).
+- `historicos-<codigo>_history.json` and `.csv`: full history of each series, one file per series at the package root. JSON points carry `data` (dd/mm/yyyy) and `valor`; the CSV uses `;` as separator and a decimal comma, as published on the site.
+- `taxas-juros.json` and `.csv`: credit interest rates by financial institution and modality, from the Central Bank of Brazil's Olinda taxaJuros v2 service.
+- `combustiveis.json` and `.csv`: weekly average fuel resale prices (gasoline, ethanol, diesel, CNG and LPG), national and by state, from ANP's Fuel Price Survey (LPC), with monthly history.
+- `LICENSE-DADOS.md`: full terms of use for each dataset (in Portuguese).
+
+Series include the Selic target and the annualized Selic rate, IPCA and its breakdowns, PTAX (dollar and euro), GDP and IBC-Br, public debt, credit, the minimum wage and the unemployment rate.
+
+## Sources and licenses
+
+There is no single license for this package; each dataset follows the terms of its producer (details in `LICENSE-DADOS.md`):
+
+- Central Bank of Brazil series (SGS) and bank credit rates (Olinda service): Open Database License (ODbL) 1.0, with attribution to the Banco Central do Brasil.
+- ANP fuel prices: free use with attribution to ANP (Levantamento de Preços de Combustíveis), under ANP's Open Data Plan 2026-2028 and Decree 8.777/2016.
+- Series produced by others and redistributed via SGS (IBGE, FGV IBRE, B3, MTE, among others) are not relicensed by the Observatório; cite the producer and the SGS channel.
+
+## Updates
+
+The site collects the series throughout the day and fuel prices every week. This package is republished monthly from the site's latest public data. For today's data, use the website or the data files described in the OpenAPI specification: https://observatoriodetaxas.tec.br/openapi.json
+
+## How to cite
+
+> Source: Observatório de Taxas (observatoriodetaxas.tec.br), with data from the Central Bank of Brazil (SGS and Olinda service) and ANP (Fuel Price Survey).
+"""
+
+# Descritores de colunas dos arquivos tabulares, no formato que a CLI
+# do Kaggle aceita em resources[].schema.fields: "name" (obrigatório),
+# "description" e "type" (string, numeric, boolean ou datetime; a CLI
+# converte sinônimos como number e year). As descrições vão em inglês,
+# como o resto da página do dataset na plataforma.
+COLUNAS_HISTORICO = [
+    {"name": "data", "type": "string",
+     "description": "Reference date of the observation (dd/mm/yyyy)."},
+    {"name": "valor", "type": "numeric",
+     "description": "Value of the series on the date, as published by "
+                    "the source (decimal comma in the CSV file)."},
+]
+
+COLUNAS_SERIES = [
+    {"name": "codigo", "type": "numeric",
+     "description": "SGS code of the series, in the Central Bank of "
+                    "Brazil time series system."},
+    {"name": "data_referencia", "type": "string",
+     "description": "Reference date of the latest value (dd/mm/yyyy)."},
+    {"name": "grupo", "type": "string",
+     "description": "Thematic group of the series on the site (for "
+                    "example Juros, Inflação, Câmbio or Atividade)."},
+    {"name": "nome", "type": "string",
+     "description": "Series name, in Portuguese."},
+    {"name": "pontos", "type": "numeric",
+     "description": "Number of points in the full history file of "
+                    "the series."},
+    {"name": "ultima_mudanca", "type": "string",
+     "description": "Date when the value last changed (dd/mm/yyyy)."},
+    {"name": "valor_atual", "type": "string",
+     "description": "Latest value of the series, as a string in the "
+                    "format published by the source."},
+]
+
+COLUNAS_JUROS = [
+    {"name": "modalidade", "type": "string",
+     "description": "Credit modality (for example revolving credit "
+                    "card, payroll-deducted loans or vehicle financing)."},
+    {"name": "segmento", "type": "string",
+     "description": "Borrower segment: Pessoa Física (individuals) or "
+                    "Pessoa Jurídica (companies)."},
+    {"name": "tipo", "type": "string",
+     "description": "Window type of the survey reported by the "
+                    "Central Bank: diaria (daily) or mensal (monthly)."},
+    {"name": "janela", "type": "string",
+     "description": "Reference window of the rates (dd/mm/yyyy to "
+                    "dd/mm/yyyy)."},
+    {"name": "instituicao", "type": "string",
+     "description": "Name of the financial institution."},
+    {"name": "cnpj8", "type": "string",
+     "description": "First eight digits of the institution's CNPJ "
+                    "(Brazilian company registration number)."},
+    {"name": "posicao", "type": "numeric",
+     "description": "Position of the institution in the source's "
+                    "ranking for the modality and window."},
+    {"name": "taxa_ao_mes", "type": "numeric",
+     "description": "Interest rate charged, in % per month (decimal "
+                    "comma in the CSV file)."},
+    {"name": "taxa_ao_ano", "type": "numeric",
+     "description": "Interest rate charged, in % per year (decimal "
+                    "comma in the CSV file)."},
+]
+
+COLUNAS_COMBUSTIVEIS = [
+    {"name": "granularidade", "type": "string",
+     "description": "Granularity of the row: semanal (weekly survey) "
+                    "or mensal (monthly history)."},
+    {"name": "abrangencia", "type": "string",
+     "description": "Coverage of the row: Brasil (national average) "
+                    "or the name of a state."},
+    {"name": "produto", "type": "string",
+     "description": "Fuel product: Gasolina comum, Etanol hidratado, "
+                    "Óleo diesel, GNV or Botijão de gás (GLP P13)."},
+    {"name": "referencia", "type": "string",
+     "description": "Reference period of the row (survey week or "
+                    "month)."},
+    {"name": "unidade", "type": "string",
+     "description": "Unit of the prices: R$/l, R$/m³ or R$ per 13 kg "
+                    "LPG cylinder."},
+    {"name": "preco_medio", "type": "numeric",
+     "description": "Average resale price (decimal comma in the CSV "
+                    "file)."},
+    {"name": "preco_minimo", "type": "numeric",
+     "description": "Lowest resale price found (decimal comma in the "
+                    "CSV file)."},
+    {"name": "preco_maximo", "type": "numeric",
+     "description": "Highest resale price found (decimal comma in the "
+                    "CSV file)."},
+    {"name": "postos_pesquisados", "type": "numeric",
+     "description": "Number of fuel stations surveyed in the period "
+                    "and coverage."},
+]
+
+
+def recursos_kaggle(catalogo):
+    """Monta o campo "resources" do dataset-metadata.json.
+
+    É a lista de arquivos do pacote com a descrição de cada um (a
+    "informação de arquivos" da página do dataset) e, nos tabulares,
+    o esquema de colunas. A CLI do Kaggle confere que todo caminho
+    listado existe no pacote e liga a descrição e as colunas ao
+    arquivo de mesmo nome no envio, na criação e em cada nova versão.
+    Os JSON com estrutura aninhada (taxas-juros.json e
+    combustiveis.json) entram só com a descrição: não há uma lista
+    plana de colunas para descrever.
+    """
+    recursos = [
+        {"path": "series.json",
+         "description": "Catalog of the series in the package: SGS "
+                        "code, name, group, latest value, number of "
+                        "points and reference date of each series.",
+         "schema": {"fields": COLUNAS_SERIES}},
+        {"path": "taxas-juros.json",
+         "description": "Credit interest rates by financial "
+                        "institution and modality, from the Central "
+                        "Bank of Brazil's Olinda taxaJuros v2 service "
+                        "(JSON document with source metadata and the "
+                        "modalities list).",
+         },
+        {"path": "taxas-juros.csv",
+         "description": "Credit interest rates by financial "
+                        "institution and modality, one row per "
+                        "institution, modality and survey window; "
+                        "separator `;` and decimal comma.",
+         "schema": {"fields": COLUNAS_JUROS}},
+        {"path": "combustiveis.json",
+         "description": "Weekly average fuel resale prices, national "
+                        "and by state, from ANP's Fuel Price Survey "
+                        "(LPC), with monthly history (JSON document "
+                        "with source metadata and the price rows).",
+         },
+        {"path": "combustiveis.csv",
+         "description": "Weekly average fuel resale prices, national "
+                        "and by state, from ANP's Fuel Price Survey "
+                        "(LPC), with monthly history; separator `;` "
+                        "and decimal comma.",
+         "schema": {"fields": COLUNAS_COMBUSTIVEIS}},
+        {"path": "LICENSE-DADOS.md",
+         "description": "Terms of use of each dataset in the package "
+                        "(in Portuguese), as published in the "
+                        "repository.",
+         },
+        {"path": "README.md",
+         "description": "Dataset card: contents, sources, licenses, "
+                        "update cadence and how to cite the package.",
+         },
+    ]
+    for item in catalogo:
+        codigo = item["codigo"]
+        nome = item["nome"]
+        for sufixo, formato in (("_history.json", "JSON"),
+                                ("_history.csv", "CSV")):
+            recursos.append({
+                "path": f"historicos-{codigo}{sufixo}",
+                "description": f"Full history of series {codigo} "
+                               f"({nome}) in {formato}: one point per "
+                               "date, with data (dd/mm/yyyy) and valor.",
+                "schema": {"fields": COLUNAS_HISTORICO},
+            })
+    return recursos
 
 README_MODELO = """---
 license: other
@@ -219,6 +423,8 @@ def montar_pacote(dados_dir, saida, kaggle_user):
         # visitantes), como aconteceu na primeira publicação, em
         # 28/12/2026. A publicação também passa --public na criação.
         "isPrivate": False,
+        "subtitle": SUBTITULO_KAGGLE,
+        "description": DESCRICAO_KAGGLE.format(n_series=len(catalogo)),
         "licenses": [{"name": "ODbL-1.0"}],
         "keywords": [
             "economics",
@@ -227,10 +433,16 @@ def montar_pacote(dados_dir, saida, kaggle_user):
             "interest rates",
             "open data",
             "banco central",
+            "central bank",
+            "fuel prices",
             "time series",
         ],
         "collaborators": [],
         "data": [],
+        # Descrição de cada arquivo e descritores de colunas dos
+        # tabulares; a CLI valida os caminhos contra o pacote e manda
+        # tudo na criação e em cada nova versão.
+        "resources": recursos_kaggle(catalogo),
     }
     (saida / "dataset-metadata.json").write_text(
         json.dumps(metadados, ensure_ascii=False, indent=2) + "\n",

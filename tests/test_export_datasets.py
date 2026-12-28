@@ -118,6 +118,85 @@ class TestExportDatasets(unittest.TestCase):
                 encoding="utf-8"))
         self.assertIs(meta["isPrivate"], False)
 
+    def _metadata(self):
+        return json.loads(
+            (self.pacote / "dataset-metadata.json").read_text(
+                encoding="utf-8"))
+
+    def test_subtitulo_do_kaggle_dentro_do_limite(self):
+        # A CLI do Kaggle (2.2.6) valida o subtítulo entre 20 e 80
+        # caracteres na criação e em cada nova versão; fora disso a
+        # publicação falha, como a do título em 28/12/2026.
+        subtitulo = self._metadata()["subtitle"]
+        self.assertGreaterEqual(len(subtitulo), 20, subtitulo)
+        self.assertLessEqual(len(subtitulo), 80, subtitulo)
+
+    def test_descricao_do_kaggle(self):
+        # Descrição enxuta do README, sem o front matter do Hugging
+        # Face: é o texto da página do dataset no Kaggle.
+        descricao = self._metadata()["description"]
+        self.assertNotIn("license: other", descricao)
+        self.assertNotIn("---", descricao)
+        self.assertIn("series.json", descricao)
+        self.assertIn("Banco Central do Brasil", descricao)
+        self.assertIn("ANP", descricao)
+        self.assertIn(f"the {len(self.catalogo)} series", descricao)
+
+    def test_resources_cobrem_o_pacote_inteiro(self):
+        # Todo arquivo do pacote (menos o próprio metadata, que a CLI
+        # não envia) tem uma entrada em resources, sem duplicar
+        # caminho: é a lista que a CLI confere antes de enviar.
+        meta = self._metadata()
+        caminhos = [r["path"] for r in meta["resources"]]
+        self.assertEqual(len(caminhos), len(set(caminhos)))
+        no_pacote = sorted(
+            p.name for p in self.pacote.iterdir()
+            if p.is_file() and p.name != "dataset-metadata.json")
+        self.assertEqual(sorted(caminhos), no_pacote)
+        for recurso in meta["resources"]:
+            self.assertTrue(recurso["description"].strip(),
+                            recurso["path"])
+
+    def test_descritores_de_colunas_conferem_com_os_arquivos(self):
+        # Os nomes de coluna do metadata precisam ser os cabeçalhos
+        # reais dos arquivos, na mesma ordem: descritor errado é pior
+        # que descritor nenhum, porque a página mostraria a coluna
+        # trocada.
+        meta = self._metadata()
+        por_caminho = {r["path"]: r for r in meta["resources"]}
+
+        def campos(caminho):
+            return [f["name"]
+                    for f in por_caminho[caminho]["schema"]["fields"]]
+
+        for nome in ("taxas-juros.csv", "combustiveis.csv"):
+            with open(self.pacote / nome, encoding="utf-8-sig") as f:
+                cabecalho = f.readline().strip().split(";")
+            self.assertEqual(campos(nome), cabecalho, nome)
+
+        codigo = self.catalogo[0]["codigo"]
+        for sufixo in ("_history.json", "_history.csv"):
+            self.assertEqual(
+                campos(f"historicos-{codigo}{sufixo}"), ["data", "valor"],
+                sufixo)
+        campos_historico = {
+            f["name"]: f for f in
+            por_caminho[f"historicos-{codigo}_history.csv"]
+            ["schema"]["fields"]}
+        self.assertEqual(campos_historico["data"]["type"], "string")
+        self.assertEqual(campos_historico["valor"]["type"], "numeric")
+
+        chaves = list(json.loads(
+            (self.pacote / "series.json").read_text(
+                encoding="utf-8"))[0].keys())
+        self.assertEqual(campos("series.json"), chaves)
+
+        # Os JSON de estrutura aninhada entram só com a descrição,
+        # sem esquema de colunas inventado.
+        for nome in ("taxas-juros.json", "combustiveis.json",
+                     "LICENSE-DADOS.md", "README.md"):
+            self.assertNotIn("schema", por_caminho[nome], nome)
+
     def test_titulo_do_kaggle_dentro_do_limite(self):
         # O Kaggle exige título entre 6 e 50 caracteres na criação do
         # dataset; fora disso a publicação falha (visto na primeira
