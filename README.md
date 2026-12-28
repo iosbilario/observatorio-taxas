@@ -66,7 +66,9 @@ O Observatório guarda esse caminho:
 
 - **Dados oficiais.** Os números vêm da API pública do SGS (Sistema
   Gerenciador de Séries Temporais) do Banco Central, que distribui séries
-  próprias e de outros órgãos. Cada página diz quem produz o índice.
+  próprias e de outros órgãos. Cada página diz quem produz o índice. A
+  exceção são as taxas de juros de crédito por instituição, que vêm do
+  serviço Olinda taxaJuros v2, do mesmo Banco Central, em coleta semanal.
 - **Histórico versionado.** Cada coleta que muda algum valor vira um commit.
   O histórico do Git é a linha do tempo de cada indicador, e qualquer número
   publicado pode ser conferido no ponto exato em que entrou.
@@ -108,6 +110,7 @@ O Observatório guarda esse caminho:
 | PTAX ano a ano | Dólar e euro PTAX mês a mês desde 1994: fechamento, média, máxima e mínima de cada mês, uma página por ano | [/ptax/](https://observatoriodetaxas.tec.br/ptax/?utm_source=github&utm_campaign=readme) |
 | IPCA-E | O IPCA-15 acumulado no trimestre, derivado da série oficial, com os três meses que formam cada trimestre | [/ipca-e/](https://observatoriodetaxas.tec.br/ipca-e/?utm_source=github&utm_campaign=readme) |
 | Poupança mês a mês | O rendimento da poupança dos últimos 24 meses, com a TR e o CDI do mesmo mês ao lado | [/poupanca-mes-a-mes/](https://observatoriodetaxas.tec.br/poupanca-mes-a-mes/?utm_source=github&utm_campaign=readme) |
+| Taxas de juros por banco | A taxa média de 29 modalidades de crédito por instituição financeira, nas janelas do Banco Central (Olinda taxaJuros v2), com a tabela completa por modalidade | [/taxas-de-juros/](https://observatoriodetaxas.tec.br/taxas-de-juros/?utm_source=github&utm_campaign=readme) |
 | O que mudou nesta coleta? | Observações novas e valores alterados na última coleta, separando período em andamento de período encerrado | [/mudancas/](https://observatoriodetaxas.tec.br/mudancas/?utm_source=github&utm_campaign=readme) |
 | Versão histórica | A série como o Observatório a registrou até uma data, comparada com a atual, com link para compartilhar | [/historico/](https://observatoriodetaxas.tec.br/historico/?utm_source=github&utm_campaign=readme) |
 | Retransmissora | Gera o código para incorporar um gráfico que se atualiza sozinho | [/retransmissora.html](https://observatoriodetaxas.tec.br/retransmissora.html?utm_source=github&utm_campaign=readme) |
@@ -234,7 +237,7 @@ Três camadas, com papéis diferentes:
 
 | Camada | Onde | O que é |
 | --- | --- | --- |
-| Origem oficial | API do SGS | O dado como o Banco Central distribui. O Observatório não altera os valores. |
+| Origem oficial | API do SGS e serviço Olinda taxaJuros v2 | O dado como o Banco Central distribui. O Observatório não altera os valores. |
 | Histórico versionado | `data/` | Um arquivo por série, fundido por data a cada coleta. É o armazenamento canônico. |
 | Arquivos gerados | `docs/` | Páginas HTML, espelho dos JSONs e sitemap, reescritos a partir de `data/`. É o que o GitHub Pages publica. |
 | Servidor MCP | `servidor_mcp/` | Lê os JSON publicados pelo site (cache de 10 min) e responde aos assistentes. Não consulta o SGS nem guarda estado. |
