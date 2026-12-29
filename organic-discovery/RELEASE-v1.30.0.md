@@ -1,6 +1,6 @@
 # v1.30.0: busca global, página de imprensa e a seção de dados ampliada
 
-Desde a v1.29.0, publicada em 29/12/2026, o Observatório ganhou uma busca global com paleta de comando no padrão das ferramentas de documentação, uma página de imprensa com a mesa de dados para jornalistas e uma seção de dados que passou a apontar os repositórios públicos onde o dataset está depositado com identificador permanente. A marca da navegação ganhou uma animação curta a cada carregamento, e um experimento de fundo animado nas homes entrou e saiu no mesmo dia, sem efeito líquido. O sitemap chegou a 1.078 endereços.
+Desde a v1.29.0, publicada em 29/12/2026, o Observatório ganhou uma busca global com paleta de comando no padrão das ferramentas de documentação, uma página de imprensa com a mesa de dados para jornalistas e uma seção de dados que passou a apontar os repositórios públicos onde o dataset está depositado com identificador permanente. A marca da navegação ganhou uma animação curta a cada carregamento, e um experimento de fundo animado nas homes entrou e saiu no mesmo dia, sem efeito líquido. O período teve ainda duas notícias, a do IGP-M de dezembro e a das nove análises com o dataset aberto, e estas notas resgatam a matéria da confiança da indústria, mergeada na janela da v1.29.0 e deixada fora das notas dela. O sitemap chegou a 1.078 endereços.
 
 ## Busca global com paleta de comando (PR #293)
 
@@ -22,6 +22,16 @@ A página /dados/ e o espelho /en/dados/ ganharam a seção do dataset das séri
 
 A linha dourada da marca na navegação passou a se desenhar da esquerda para a direita a cada carregamento de página, em pouco mais de um segundo, com um ponto dourado correndo na ponta e sumindo ao completar. É CSS puro, sem script novo, aplicado na fonte única da navegação e propagado pelo pipeline para todas as páginas; ao fim da animação, a marca fica no estado final idêntico ao de antes. Quem ativa movimento reduzido no sistema vê a marca completa e parada, sem animação. O favicon não mudou.
 
+## Notícias do período (PRs #285 e #286)
+
+A notícia do IGP-M de dezembro (PR #286) saiu da divulgação da FGV IBRE de 29/12/2026: o índice subiu 0,43% no mês, bem menos que os 1,24% de novembro, e fechou 2026 com alta de 6,73%. O alívio do mês veio do atacado, enquanto o preço ao consumidor acelerou, e a matéria traz a conta dos três componentes do índice, o gráfico da série na coleta do próprio site e o efeito do acumulado sobre o aluguel e os contratos reajustados por ele.
+
+A matéria das nove análises (PR #285) lê o dataset aberto do próprio Observatório, publicado no Kaggle e no Hugging Face, em nove análises públicas e reproduzíveis a partir do pacote. Entre os achados: cem reais de 2015 compram hoje 52 reais e 49 centavos, a mediana do rotativo do cartão passa de 500% ao ano e o dólar e a gasolina andam juntos no longo prazo, mas não mês a mês.
+
+## Resgate das notas da v1.29.0 (PR #280)
+
+A matéria da confiança da indústria entrou na main minutos antes do merge do PR da v1.29.0 e ficou fora das notas publicadas daquela release; ela entra aqui. O Índice de Confiança da Indústria, do FGV IBRE, caiu 0,3 ponto em dezembro de 2026, para 91,1 pontos, e fechou o ano em patamar de pessimismo. O indicador de estoques subiu para 110 pontos, acima do nível que a indústria considera adequado, e a matéria discute o que o estoque alto muda para crédito, contratos e prateleira.
+
 ## Verificação
 
-Cada PR do período entrou com CI verde e merge do mantenedor. A busca foi validada em produção pelo mantenedor depois do merge, e as páginas de imprensa e de dados foram conferidas no ar. O período inclui ainda o experimento do fundo de rampa nas homes, mergeado (PR #289) e revertido no mesmo dia (PR #290) por decisão do mantenedor, sem efeito líquido nesta release. A suíte completa fecha esta release com 842 testes.
+Cada PR do período entrou com CI verde e merge do mantenedor. A busca foi validada em produção pelo mantenedor depois do merge, e as páginas de imprensa e de dados foram conferidas no ar. O período inclui ainda o experimento do fundo de rampa nas homes, mergeado (PR #289) e revertido no mesmo dia (PR #290) por decisão do mantenedor, sem efeito líquido nesta release. A conferência destas notas cruzou todos os PRs mergeados desde a v1.28.0 com as notas publicadas da v1.29.0 e com estas: o único que tinha ficado sem cobertura era o PR #280, resgatado na seção acima, e nenhum PR mergeado ficou fora entre a v1.29.0 e esta release. A suíte completa fecha esta release com 842 testes.
