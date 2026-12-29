@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Gráfico com duas trajetórias projetadas da dívida bruta: pico de 87,9 por cento em 2029 na projeção de junho e pico de 92,1 por cento em 2031 na projeção de dezembro">
+<rect width="1200" height="675" fill="#0E1210"/>
+<g stroke="#2C3833" stroke-width="2">
+<line x1="120" y1="140" x2="1080" y2="140"/>
+<line x1="120" y1="260" x2="1080" y2="260"/>
+<line x1="120" y1="380" x2="1080" y2="380"/>
+<line x1="120" y1="500" x2="1080" y2="500"/>
+</g>
+<line x1="120" y1="540" x2="1080" y2="540" stroke="#5A625D" stroke-width="3"/>
+<polyline points="140,411 232,354 324,321 416,307 508,319 600,331 692,347 784,364 876,382 968,401 1060,420" fill="none" stroke="#9aa39d" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="140,404 600,208 1060,305" fill="none" stroke="#D9B54A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#9aa39d">
+<circle cx="232" cy="354" r="8"/>
+<circle cx="324" cy="321" r="8"/>
+<circle cx="508" cy="319" r="8"/>
+<circle cx="600" cy="331" r="8"/>
+<circle cx="692" cy="347" r="8"/>
+<circle cx="784" cy="364" r="8"/>
+<circle cx="876" cy="382" r="8"/>
+<circle cx="968" cy="401" r="8"/>
+<circle cx="1060" cy="420" r="8"/>
+</g>
+<circle cx="416" cy="307" r="12" fill="#9aa39d" stroke="#E9E6DC" stroke-width="4"/>
+<g fill="#E9E6DC">
+<circle cx="140" cy="404" r="11"/>
+<circle cx="1060" cy="305" r="11"/>
+</g>
+<circle cx="600" cy="208" r="20" fill="#E4574F" stroke="#E9E6DC" stroke-width="5"/>
+<g font-family="Georgia, serif" fill="#E9E6DC">
+<text x="120" y="90" font-size="44" font-weight="bold">O pico da dívida subiu e atrasou</text>
+<text x="636" y="196" font-size="40" fill="#E4574F" font-weight="bold">92,1% em 2031</text>
+<text x="440" y="298" font-size="30" fill="#9aa39d" font-weight="bold">87,9% em 2029</text>
+<text x="120" y="582" font-size="25" fill="#D9B54A">— projeção de dezembro de 2026</text>
+<text x="640" y="582" font-size="25" fill="#9aa39d">— projeção de junho de 2026</text>
+<text x="120" y="628" font-size="26" fill="#9aa39d">dívida bruta do governo geral, em por cento do PIB · Tesouro Nacional</text>
+</g>
+</svg>

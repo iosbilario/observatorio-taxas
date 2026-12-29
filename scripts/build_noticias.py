@@ -125,6 +125,30 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "divida-bruta-pico-92-1-por-cento-2031-tesouro",
+        "titulo": "Tesouro empurra pico da dívida bruta para 92,1% do PIB em 2031",
+        "h1": "Tesouro empurra o pico da dívida bruta para 92,1 por cento do PIB em 2031, dois anos depois do previsto em junho",
+        "desc": ("A 9ª edição do Relatório de Projeções Fiscais do Tesouro Nacional projeta a dívida "
+                 "bruta do governo geral fechando 2026 em 83,8 por cento do PIB e subindo até 92,1 "
+                 "por cento em 2031. Em junho, o pico era de 87,9 por cento em 2029. Veja o que "
+                 "mudou, por que mudou e o que a série do próprio site já mostra."),
+        "resumo": ("O pico ficou 4,2 pontos mais alto e chegou dois anos mais tarde. A revisão para "
+                   "cima, de 4,0 pontos em média na trajetória, veio do cenário novo de juros mais "
+                   "altos por mais tempo."),
+        "publicado": date(2026, 12, 28),
+        "revisado": date(2026, 12, 28),
+        "audio": "audio.mp3",
+        "audio_segundos": 467,
+        "imagem": "ilustracao-divida.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração de um gráfico com duas trajetórias projetadas da dívida bruta: "
+                       "a de junho de 2026, com pico de 87,9 por cento em 2029, e a de dezembro de "
+                       "2026, com pico de 92,1 por cento em 2031"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "inadimplencia-recorde-novembro-2026-juros-50-por-cento",
         "titulo": "Inadimplência bate recorde de 5,2% e juro livre passa de 50%",
         "h1": "Inadimplência sobe para 5,2 por cento em novembro, recorde da série, e o juro do crédito livre passa de 50 por cento",
@@ -2747,7 +2771,120 @@ são de outubro, pela defasagem da divulgação.</p>
 Febraban para o crescimento do crédito em novembro.</p>
 """
 
+def corpo_divida_bruta_proj() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 28 de dezembro de 2026.</strong> O Tesouro Nacional divulgou nesta segunda a
+9ª edição do Relatório de Projeções Fiscais, com os cenários do governo para o período de 2026 a
+2036. No cenário de referência, a Dívida Bruta do Governo Geral fecha 2026 em 83,8 por cento do
+PIB e segue subindo até 2031, quando chega a 92,1 por cento do PIB. A queda só começa em 2032, e
+2036 termina em 88,0 por cento do PIB. Na edição anterior, de junho de 2026, o pico era menor e
+chegava antes: 87,9 por cento em 2029.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-divida.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração de um gráfico com duas trajetórias projetadas da dívida bruta: a de junho de 2026, com pico de 87,9 por cento em 2029, e a de dezembro de 2026, com pico de 92,1 por cento em 2031"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, ligando os marcos
+publicados das duas edições do relatório. É a ilustração desta matéria, não uma foto.</figcaption>
+</figure>
+
+<p class="resposta">A dívida bruta do Brasil vai subir por mais tempo e até um nível mais alto do
+que o próprio Tesouro previa seis meses atrás. O pico projetado passou de <strong>87,9 por cento do
+PIB em 2029</strong>, na edição de junho do Relatório de Projeções Fiscais, para <strong>92,1 por cento do
+PIB em 2031</strong>, na edição divulgada nesta segunda, 28 de dezembro. São 4,2 pontos percentuais a
+mais no ponto mais alto, e o alívio empurrado dois anos para a frente. No fim do horizonte, em
+2036, a dívida projetada é de 88,0 por cento do PIB, contra 83,1 por cento na conta de junho.</p>
+
+<h2>O que mudou desde junho</h2>
+<p>O Tesouro resume a revisão em um número: a trajetória inteira da dívida foi revista para cima
+em <strong>aproximadamente 4,0 pontos percentuais do PIB, em média</strong>. Nos marcos principais, a
+mudança é esta:</p>
+<ul>
+<li><strong>Fechamento de 2026, de 83,5 para 83,8 por cento do PIB.</strong> Quase nada mudou no ano que
+termina, e o próprio relatório aponta o nível das despesas com juros como o principal motivo da
+alta de 2026.</li>
+<li><strong>Pico, de 87,9 por cento em 2029 para 92,1 por cento em 2031.</strong> A dívida agora cresce por
+cinco anos seguidos a partir de 2026, e não por três.</li>
+<li><strong>Fechamento de 2036, de 83,1 para 88,0 por cento do PIB.</strong> Mesmo depois de cinco anos de
+queda projetada, a dívida termina o horizonte 4,9 pontos acima do que a edição de junho
+mostrava.</li>
+<li><strong>Esforço fiscal pedido, de 1,2 para 1,0 ponto do PIB ao ano, em média.</strong> O esforço
+adicional médio projetado para o período de 2027 a 2036 caiu um pouco em relação a junho, porque
+a trajetória de receitas e despesas também foi refeita.</li>
+</ul>
+<p>O motivo da revisão, nas palavras do relatório, é a atualização do cenário macroeconômico,
+<strong>especialmente as projeções mais elevadas para as taxas de juros</strong>. O cenário novo é o da
+Secretaria de Política Econômica de novembro de 2026, combinado com as contas de 2026 do relatório
+de avaliação do 5º bimestre. Juro mais alto por mais tempo encarece o serviço da dívida, e é esse
+custo que empurra a trajetória para cima, ano após ano.</p>
+
+<h2>O gráfico, com dados do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta
+de gráficos do Observatório, mostrando a dívida bruta do governo geral em por cento do PIB, a
+série 13762 do SGS do Banco Central, que é a série que este site coleta. Ela é mensal e traz o
+realizado, não a projeção. O último ponto coletado é o de <strong>outubro de 2026, com 83,28 por
+cento</strong> do PIB. No fechamento de 2025, a série marcava 78,16 por cento. A projeção do Tesouro
+para o fechamento de 2026, 83,8 por cento, fica um pouco acima do último mês realizado, e a
+distância entre o nível atual da série e o pico projetado é de 8,8 pontos percentuais de alta
+ainda pela frente, se o cenário se confirmar.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13762&amp;de=2016-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Dívida bruta do governo geral, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Dívida bruta do governo geral, em por cento do PIB, série 13762 do SGS do Banco
+Central. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da
+série fica em <a href="../../indicadores/divida-bruta/">Indicador de dívida bruta</a>.</figcaption>
+</figure>
+
+<h2>O que a projeção supõe</h2>
+<p>Projeção não é destino, e a desta edição carrega as hipóteses no texto. A principal é que o
+governo cumpre os centros das metas de resultado primário do projeto da lei de diretrizes
+orçamentárias de 2027. Com isso, o resultado primário do Governo Central sai de um déficit de
+<strong>0,6 por cento do PIB em 2026</strong> para um superávit de <strong>1,5 por cento do PIB em 2036</strong>,
+com um esforço fiscal adicional médio de 1,0 ponto do PIB por ano entre 2027 e 2036, representado,
+por hipótese, por medidas novas de receita. A receita primária líquida sobe de 19,1 por cento do
+PIB em 2026 para 20,1 por cento entre 2030 e 2032, e depois recua até 18,5 por cento em 2036. A
+despesa primária total cai de 19,7 para 17,0 por cento do PIB no mesmo período.</p>
+<p>O próprio Tesouro lista as condições para a dívida cair no médio prazo: melhora dos resultados
+primários, redução das taxas de juros e crescimento econômico. As três precisam andar juntas. Se
+o juro ficar onde está por mais tempo, a mesma conta que piorou 4,0 pontos em seis meses pode
+piorar de novo na próxima edição, que sai em junho de 2027.</p>
+
+<h2>O que isso faz com juros, contratos e o bolso</h2>
+<p>Dívida subindo por mais tempo é um dos motivos que mantêm os juros longos do Brasil altos.
+Quem empresta ao governo por dez ou vinte anos cobra, na taxa, o risco de essa trajetória não se
+confirmar. É esse prêmio que aparece nos títulos longos do
+<a href="../../tesouro-direto/">Tesouro Direto</a> e, por tabela, no custo do crédito de prazo maior,
+como o financiamento imobiliário e o de veículos. Enquanto a curva de juros não cai, contratos
+atrelados à <a href="../../indicadores/meta-selic/">meta da Selic</a> e ao CDI seguem corrigindo pelo
+patamar atual, que o Banco Central mantém em 13,75 por cento ao ano.</p>
+<p>Traduzindo o pico para a escala do leitor: 92,1 por cento do PIB quer dizer que, no ponto mais
+alto da projeção, a dívida bruta do governo geral equivale a pouco mais de 92 reais para cada 100
+reais que o país produz em um ano. Isso não é a conta de nenhuma família, porque o governo rola a
+dívida e paga juros sobre ela, mas é o tamanho do estoque que o juro brasileiro precisa remunerar.
+O plano anual de financiamento da dívida federal de 2027, que este site acompanhou na matéria do
+<a href="../paf-2027-divida-federal-11-5-trilhoes/">PAF 2027</a>, trata da parte federal desse estoque,
+entre 10,9 e 11,5 trilhões de reais no fechamento de 2027.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Os números de projeção são os
+do cenário de referência da 9ª edição do Relatório de Projeções Fiscais, divulgada em 28 de
+dezembro de 2026, e os números realizados são os da série do Banco Central que o site coleta.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/divida-bruta/">Dívida bruta do governo geral</a> <a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a> <a class="pill" href="../../tesouro-direto/">Tesouro Direto</a> <a class="pill" href="../paf-2027-divida-federal-11-5-trilhoes/">PAF 2027: dívida federal entre R$ 10,9 e R$ 11,5 trilhões</a> <a class="pill" href="../../focus/">Focus</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Tesouro Nacional, Ministério da Fazenda. <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/tesouro-nacional-divulga-9a-edicao-do-relatorio-de-projecoes-fiscais">Tesouro Nacional divulga 9ª edição do Relatório de Projeções Fiscais</a>, 28 de dezembro de 2026: fechamento de 2026 em 83,8 por cento do PIB, pico de 92,1 por cento em 2031, 88,0 por cento em 2036, revisão média de 4,0 pontos sobre a edição de junho e o motivo da revisão, o cenário de juros mais altos.</li>
+<li>Tesouro Nacional. <a href="https://www.tesourotransparente.gov.br/publicacoes/relatorio-de-projecoes-fiscais/2026/21">Relatório de Projeções Fiscais, 2026, 2º semestre, 9ª edição</a>, publicado em 28 de dezembro de 2026: trajetória 2026 a 2036, resultado primário de déficit de 0,6 por cento do PIB em 2026 a superávit de 1,5 por cento em 2036, esforço adicional médio de 1,0 ponto do PIB e as trajetórias de receita e despesa.</li>
+<li>Tesouro Nacional. <a href="https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/54970_2485091/RPF-jun26%2002_07_2026.pdf">Relatório de Projeções Fiscais, 8ª edição, junho de 2026</a>: fechamento de 2026 em 83,5 por cento do PIB, pico de 87,9 por cento em 2029, 83,1 por cento em 2036 e esforço adicional médio de 1,2 ponto do PIB.</li>
+<li>Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB, outubro de 2026 em 83,28 por cento e dezembro de 2025 em 78,16 por cento, consultada na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/4?formato=json">Valores recentes da série 13762</a>.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
 CORPOS = {
+    "divida-bruta-pico-92-1-por-cento-2031-tesouro": corpo_divida_bruta_proj,
     "inadimplencia-recorde-novembro-2026-juros-50-por-cento": corpo_credito_novembro,
     "ataque-dos-eua-a-cuba-dolar-e-combustiveis": corpo_ataque_cuba,
     "ipca-15-dezembro-2026-fecha-2026-em-5-08": corpo_ipca15_dezembro,
