@@ -34,7 +34,15 @@ abstract: >-
   com uma página interativa de testes, as páginas de taxas de juros e de
   indicadores trazem marcação schema.org de conjunto de dados e o pacote
   completo de dados é republicado todo mês como dataset no Kaggle e no
-  Hugging Face.
+  Hugging Face. Uma família de calculadoras financeiras e tributárias roda
+  no navegador, sem cadastro e sem guardar os dados digitados, sobre regras
+  versionadas com vigência, fonte oficial e data de conferência: um
+  comparador de renda fixa (CDB, Tesouro Direto prefixado e LCI e LCA, com o
+  regime da Lei 15.588/2026 para as emissões a partir de 2027), o cálculo de
+  DARF em atraso com a Selic acumulada da própria coleta, um simulador de
+  empréstimos e financiamentos com IOF e custo efetivo total e a apuração
+  simplificada de ações com preço médio, compensação de prejuízos e DARF
+  6015.
 type: software
 authors:
   - given-names: "Leandro Borges"
@@ -66,7 +74,7 @@ identifiers:
 repository-code: "https://github.com/iosbilario/observatorio-taxas"
 url: "https://observatoriodetaxas.tec.br/"
 license: MIT
-version: "1.28.0"
+version: "1.29.0"
 date-released: "2026-12-28"
 keywords:
   - indicadores econômicos
@@ -89,3 +97,7 @@ keywords:
   - OpenAPI
   - Kaggle
   - Hugging Face
+  - calculadoras financeiras
+  - DARF em atraso
+  - preço médio
+  - custo efetivo total
