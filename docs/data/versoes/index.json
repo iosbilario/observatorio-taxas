@@ -40,13 +40,13 @@
    "codigo": 4389,
    "nome": "CDI (taxa DI)",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 29
+   "versoes": 30
   },
   {
    "codigo": 4391,
    "nome": "CDI acumulado no mês",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 29
+   "versoes": 30
   },
   {
    "codigo": 256,
@@ -268,7 +268,7 @@
    "codigo": 13621,
    "nome": "Reservas internacionais",
    "primeira": "2026-11-13T13:34:20-03:00",
-   "versoes": 29
+   "versoes": 30
   },
   {
    "codigo": 4513,
