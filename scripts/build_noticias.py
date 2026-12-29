@@ -125,6 +125,31 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "dataset-aberto-nove-analises",
+        "titulo": "Nove análises com o dataset aberto do Observatório",
+        "h1": "Nove análises com o dataset aberto do Observatório: inflação, juros, gasolina, aluguel e dívida nos números que o site coleta",
+        "desc": ("O Observatório publicou o próprio acervo como dataset aberto, no Kaggle e no "
+                 "Hugging Face, e rodou nove análises públicas sobre ele. Cem reais de 2015 "
+                 "compram hoje 52 reais e 49 centavos, a mediana do rotativo do cartão passa de "
+                 "500 por cento ao ano e o dólar e a gasolina andam juntos no longo prazo, mas "
+                 "não mês a mês. Cada conta pode ser reproduzida do pacote público."),
+        "resumo": ("Cem reais de janeiro de 2015 compram hoje 52 reais e 49 centavos. A mediana "
+                   "do rotativo do cartão passa de 500 por cento ao ano entre 63 instituições, e "
+                   "10 mil reais de 2015 renderam quase o dobro na Selic do que na poupança."),
+        "publicado": date(2026, 12, 29),
+        "revisado": date(2026, 12, 29),
+        "audio": "audio.mp3",
+        "audio_segundos": 631,
+        "imagem": "capa.jpg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": ("Observatório de Taxas, gráfico do notebook Quanto R$ 100 de 2015 "
+                           "compram hoje?, publicado no Kaggle"),
+        "imagem_alt": ("Gráfico de linha do poder de compra de 100 reais de janeiro de 2015, "
+                       "caindo mês a mês até 52 reais e 49 centavos em novembro de 2026"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "divida-bruta-pico-92-1-por-cento-2031-tesouro",
         "titulo": "Tesouro empurra pico da dívida bruta para 92,1% do PIB em 2031",
         "h1": "Tesouro empurra o pico da dívida bruta para 92,1 por cento do PIB em 2031, dois anos depois do previsto em junho",
@@ -3014,7 +3039,216 @@ defasagem da divulgação.</p>
 </ul>
 """
 
+def corpo_dataset_notebooks() -> str:
+    return """
+<figure class="foto">
+<img src="capa.jpg" width="1200" height="675" fetchpriority="high"
+alt="Gráfico de linha do poder de compra de 100 reais de janeiro de 2015, caindo mês a mês até 52 reais e 49 centavos em novembro de 2026"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/quanto-r-100-de-2015-compram-hoje">Quanto R$ 100 de 2015 compram hoje?</a>, publicado no Kaggle pelo Observatório de Taxas. É a saída do notebook, reproduzida como foi gerada.</figcaption>
+</figure>
+
+<p class="resposta">O Observatório coleta 49 séries de indicadores do Banco Central, as taxas de
+juros que cada instituição informa para o crédito e os preços de combustíveis da ANP. Esse
+acervo virou um pacote público, o dataset do site, publicado no Kaggle e no Hugging Face e
+republicado a cada mês. Sobre esse pacote, rodamos <strong>nove análises em notebooks
+públicos</strong>, com código aberto e as saídas à vista. Este artigo reúne o que elas mostram:
+a inflação comeu quase metade do poder de compra de 2015 para cá, o crédito mais caro do país
+passa de 500 por cento ao ano na mediana e o salário mínimo ganhou poder de compra por dentro,
+mas perdeu um pouco em dólares.</p>
+
+<p>Cada análise lê só os arquivos do pacote público, sem nenhuma planilha por fora. Quem quiser
+refazer qualquer conta deste texto baixa o mesmo pacote, abre o notebook correspondente e roda
+de novo. Os gráficos ao longo do artigo são as saídas dos próprios notebooks, reproduzidas como
+foram geradas, com o crédito e o link de cada um. A página de
+<a href="../../dados/">dados abertos</a> do site reúne o pacote, as licenças de cada fonte e os
+endereços de download.</p>
+
+<h2>Inflação e poder de compra</h2>
+<p>A primeira pergunta foi sobre a meta de inflação. Comparando o IPCA de dezembro de cada ano
+com o teto da meta vigente, o índice <strong>estourou o teto em 5 dos 11 anos completos</strong> entre
+2015 e 2025 (2015, 2016, 2021, 2022 e 2024). Em novembro de 2026, o IPCA acumulado em 12 meses
+está em <strong>4,82 por cento</strong>, acima do teto de 4,50 por cento da meta atual. O cálculo usa a
+série 13521, da meta de inflação, e a 13522, do IPCA em 12 meses, as duas do SGS do Banco
+Central.</p>
+<figure class="foto">
+<img src="graf-ipca-teto.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico de barras do IPCA de dezembro de cada ano, de 2015 a 2025, com a linha do teto da meta de inflação de cada ano e os anos de estouro destacados"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/em-quantos-anos-o-ipca-estourou-o-teto-da-meta-de">Em quantos anos o IPCA estourou o teto da meta de inflação?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<figure class="foto">
+<img src="graf-ipca-12-meses.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico de linha do IPCA acumulado em 12 meses, de janeiro de 2015 a novembro de 2026, com os picos de 2015 e de 2021 e 2022 acima de 10 por cento e o fim do período em 4,82 por cento"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/em-quantos-anos-o-ipca-estourou-o-teto-da-meta-de">Em quantos anos o IPCA estourou o teto da meta de inflação?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<p>A segunda pergunta traduz o índice para o bolso. Cem reais de janeiro de 2015, corrigidos
+pelo IPCA mês a mês, <strong>compram hoje 52 reais e 49 centavos</strong>. A inflação acumulada no
+período é de 90,51 por cento, e manter o poder de compra daqueles cem reais exigiria 190 reais
+e 51 centavos em novembro de 2026. A conta usa a série 433, o IPCA mensal do IBGE republicado
+pelo Banco Central.</p>
+<figure class="foto">
+<img src="graf-poder-de-compra.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico de linha do poder de compra de 100 reais de janeiro de 2015, caindo mês a mês até 52 reais e 49 centavos em novembro de 2026"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/quanto-r-100-de-2015-compram-hoje">Quanto R$ 100 de 2015 compram hoje?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<p>O salário mínimo conta a história pelo outro lado. O piso nacional saiu de 788 reais em 2015
+para 1.621 reais em 2026. Descontado o IPCA, o <strong>ganho real foi de 9,3 por cento</strong> no
+período, o que mostra que os reajustes repuseram a inflação e um pouco mais. Em dólares, pela
+PTAX média de cada mês, o caminho foi o inverso: o mínimo valia <strong>299 dólares em 2015 e
+vale 285 dólares em 2026</strong>. As séries são a 1619, do salário mínimo, a 1, da PTAX, e a 433,
+do IPCA, e a página do <a href="../../indicadores/salario-minimo/">indicador do salário
+mínimo</a> guarda o histórico completo.</p>
+<figure class="foto">
+<img src="graf-salario-real.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico com duas linhas, o salário mínimo nominal subindo de 788 para 1.621 reais e o salário mínimo real, em preços de janeiro de 2015, subindo com degraus menores no mesmo período"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/sal-rio-m-nimo-em-d-lares-e-em-poder-de-compra">Salário mínimo em dólares e em poder de compra: o que mudou desde 2015?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<figure class="foto">
+<img src="graf-salario-dolar.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico de linha do salário mínimo convertido em dólares pela PTAX média mensal, oscilando entre 2015 e 2026 e terminando em 285 dólares, abaixo dos 299 dólares do começo"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/sal-rio-m-nimo-em-d-lares-e-em-poder-de-compra">Salário mínimo em dólares e em poder de compra: o que mudou desde 2015?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+
+<h2>Juros na ponta e o rendimento de quem guardou</h2>
+<p>O mapa dos juros usa as taxas que as próprias instituições informam ao Banco Central, na
+janela de 4 a 10 de dezembro de 2026. No cheque especial para pessoa física, a <strong>mediana é
+de 155,2 por cento ao ano</strong> entre 27 instituições, com taxas de 29,5 a 223,0 por cento ao
+ano. No rotativo do cartão de crédito, a <strong>mediana é de 500,8 por cento ao ano</strong> entre
+63 instituições. Mediana é o valor do meio da lista ordenada: metade das instituições cobra
+acima dela e metade, abaixo. A seção de <a href="../../taxas-de-juros/">juros por banco</a> do
+site mostra a taxa de cada instituição, atualizada a cada coleta.</p>
+<figure class="foto">
+<img src="graf-cheque-especial.jpg" width="993" height="806" loading="lazy"
+alt="Gráfico de barras horizontais com a taxa anual do cheque especial para pessoa física de 27 instituições, da menor, de 29,5 por cento, à maior, de 223,0 por cento, com a linha da mediana em 155,2 por cento ao ano"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/o-mapa-dos-juros-cheque-especial-e-rotativo-por-b">O mapa dos juros: quanto cada banco cobra no cheque especial e no rotativo?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<figure class="foto">
+<img src="graf-rotativo.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico com a distribuição das taxas anuais do rotativo do cartão de crédito para pessoa física entre 63 instituições, com a mediana marcada em 500,8 por cento ao ano"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/o-mapa-dos-juros-cheque-especial-e-rotativo-por-b">O mapa dos juros: quanto cada banco cobra no cheque especial e no rotativo?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<p>Do outro lado do balcão, o notebook do rendimento aplicou 10 mil reais de janeiro de 2015,
+sem aportes, em três indexadores. Em dezembro de 2026, o saldo é de <strong>31.511 reais e 42
+centavos na Selic</strong> e de <strong>31.470 reais e 87 centavos no CDI</strong>, um empate técnico.
+Na poupança, o mesmo dinheiro virou <strong>20.929 reais e 29 centavos</strong>, mais de 10 mil reais
+atrás. As séries são a 4390, da Selic acumulada, a 4391, do CDI acumulado, e a 195, do
+rendimento da poupança. Para comparar produtos de verdade, com imposto e prazo, o site tem o
+<a href="../../comparador-renda-fixa/">comparador de renda fixa</a>.</p>
+<figure class="foto">
+<img src="graf-dez-mil.jpg" width="993" height="536" loading="lazy"
+alt="Gráfico de linhas do saldo de 10 mil reais aplicados em janeiro de 2015, sem aportes, com Selic e CDI subindo juntas até perto de 31,5 mil reais e a poupança terminando em 20.929 reais em dezembro de 2026"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/r-10-mil-desde-2015-selic-cdi-ou-poupan-a">R$ 10 mil desde 2015: Selic, CDI ou poupança?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+
+<h2>Combustíveis e câmbio</h2>
+<p>A ANP mede o preço dos combustíveis desde 2001, e o pacote guarda essa história. A média
+mensal nacional da gasolina comum saiu de <strong>1 real e 68 centavos por litro em julho de
+2001</strong> para <strong>6 reais e 47 centavos em novembro de 2026</strong>. No retrato por estado de
+novembro de 2026, o litro mais barato está no Rio Grande do Sul, a 6 reais e 11 centavos, e o
+mais caro em Roraima, a 7 reais e 57 centavos, uma diferença de 1 real e 46 centavos por litro
+dentro do mesmo mês. Na semana de 13 a 19 de dezembro de 2026, a média nacional ficou em 6
+reais e 45 centavos por litro, em 4.289 postos pesquisados. A seção de
+<a href="../../combustiveis/">combustíveis</a> do site traz a semana mais recente e o retrato de
+cada estado.</p>
+<figure class="foto">
+<img src="graf-gasolina-historia.jpg" width="993" height="516" loading="lazy"
+alt="Gráfico de linha da média mensal nacional do preço da gasolina comum, de 1 real e 68 centavos em julho de 2001 a 6 reais e 47 centavos em novembro de 2026"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/gasolina-por-estado-a-hist-ria-desde-2001">Gasolina por estado: a história dos preços desde 2001</a>, publicado no Kaggle pelo Observatório de Taxas, com dados da ANP.</figcaption>
+</figure>
+<figure class="foto">
+<img src="graf-gasolina-estados.jpg" width="993" height="756" loading="lazy"
+alt="Gráfico de barras horizontais com o preço médio da gasolina comum por estado em novembro de 2026, do Rio Grande do Sul, a 6 reais e 11 centavos, a Roraima, a 7 reais e 57 centavos por litro"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/gasolina-por-estado-a-hist-ria-desde-2001">Gasolina por estado: a história dos preços desde 2001</a>, publicado no Kaggle pelo Observatório de Taxas, com dados da ANP.</figcaption>
+</figure>
+<p>A pergunta seguinte é a que aparece em toda alta do dólar: a gasolina acompanha? Cruzando a
+PTAX média mensal com o preço médio da gasolina de janeiro de 2015 a novembro de 2026, a
+<strong>correlação entre os níveis das duas séries é de 0,81</strong>, bem alta. Mas a correlação
+entre as <strong>variações de um mês para o outro é de menos 0,09</strong>, ou seja, perto de zero.
+As duas sobem juntas ao longo dos anos, e no mês a mês a alta do dólar não vem acompanhada da
+gasolina no mesmo mês, porque entre o câmbio e a bomba moram reajustes escalonados, tributos e
+estoques. É a mesma leitura que a página do <a href="../../indicadores/dolar/">indicador do
+dólar</a> permite fazer com a série viva.</p>
+<figure class="foto">
+<img src="graf-dolar-gasolina-niveis.jpg" width="993" height="536" loading="lazy"
+alt="Gráfico com o dólar PTAX e o preço da gasolina desde 2015, os dois rebaseados para a mesma base, subindo juntos ao longo dos anos"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/d-lar-e-gasolina-andam-juntos">Dólar e gasolina andam juntos?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+<figure class="foto">
+<img src="graf-dolar-gasolina-variacoes.jpg" width="845" height="562" loading="lazy"
+alt="Gráfico de dispersão das variações mensais do dólar contra as variações mensais da gasolina, de 2015 a 2026, com os pontos espalhados sem uma linha clara, mostrando correlação perto de zero"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/d-lar-e-gasolina-andam-juntos">Dólar e gasolina andam juntos?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+
+<h2>O aluguel entre dois índices</h2>
+<p>Um aluguel de 2 mil reais de janeiro de 2020, reajustado mês a mês até novembro de 2026,
+chega a <strong>3.318 reais e 77 centavos pelo IGP-M</strong> e a <strong>2.907 reais e 50 centavos pelo
+IPCA</strong>. A diferença é de <strong>411 reais e 27 centavos por mês</strong>, ou 4.935 reais e 24
+centavos em um ano de contrato. O IGP-M, que carrega preços do atacado e do câmbio, disparou
+em 2020 e 2021 e puxou a diferença; o IPCA, que mede o consumo das famílias, subiu de forma
+mais espalhada. As séries são a 189, do IGP-M, e a 433, do IPCA. A conta do seu contrato está
+na página de <a href="../../reajuste/">reajuste</a> e no
+<a href="../../guias/reajuste-de-aluguel/">guia de reajuste de aluguel</a>.</p>
+<figure class="foto">
+<img src="graf-aluguel.jpg" width="991" height="536" loading="lazy"
+alt="Gráfico de linhas de um aluguel de 2 mil reais de janeiro de 2020 corrigido mês a mês, com a linha do IGP-M terminando em 3.318 reais e 77 centavos e a do IPCA em 2.907 reais e 50 centavos, em novembro de 2026"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/aluguel-de-r-2-000-em-2020-pelo-igp-m-e-pelo-ipca">Aluguel de R$ 2.000 em 2020: quanto seria hoje pelo IGP-M e pelo IPCA?</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+
+<h2>A dívida e o preço do dinheiro</h2>
+<p>A última análise junta as duas pontas da política econômica. A dívida bruta do governo
+geral, na série 13762 do Banco Central, saiu de <strong>57,16 por cento do PIB em janeiro de
+2015</strong> para <strong>83,28 por cento em outubro de 2026</strong>, com pico de <strong>87,66 por cento
+em outubro de 2020</strong>, no auge do gasto da pandemia. No mesmo período, a meta da Selic, a
+série 432, saiu de 11,75 por cento ao ano, desceu a 2 por cento em 2020 e 2021 e voltou a 13,75
+por cento, onde está desde setembro de 2026. Dívida maior com juro de volta ao topo é a
+combinação que encarece o serviço da dívida, e é o pano de fundo da projeção do Tesouro que
+este site acompanhou na matéria sobre o
+<a href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/">pico de 92,1 por cento do PIB em
+2031</a>. A série viva fica no <a href="../../indicadores/divida-bruta/">indicador da dívida
+bruta</a>.</p>
+<figure class="foto">
+<img src="graf-divida-selic.jpg" width="993" height="536" loading="lazy"
+alt="Gráfico com duas linhas, a dívida bruta do governo geral em por cento do PIB subindo de 57 para 83 por cento entre 2015 e 2026, com pico em 2020, e a meta da Selic descendo a 2 por cento em 2020 e voltando a 13,75 por cento no fim do período"/>
+<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/o-custo-da-d-vida-d-vida-bruta-contra-selic">O custo da dívida: a dívida bruta contra a Selic</a>, publicado no Kaggle pelo Observatório de Taxas.</figcaption>
+</figure>
+
+<h2>Como reproduzir cada conta</h2>
+<p>O pacote tem 105 arquivos em JSON e CSV, com os históricos das 49 séries, o catálogo de
+séries, as taxas de juros por instituição e os combustíveis por estado e por semana, perto de
+3,7 megabytes no total. Ele é republicado de forma automática no dia 5 de cada mês, a partir da
+coleta que o site já faz das fontes oficiais. Está em dois endereços públicos, o
+<a href="https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas">dataset no
+Kaggle</a> e o <a href="https://huggingface.co/datasets/iosbilario/observatorio-de-taxas">dataset
+no Hugging Face</a>, e cada um dos nove notebooks traz o dataset anexado como entrada, com o
+código que gerou cada gráfico e cada número deste artigo. Quem prefere consultar sem baixar
+nada tem a <a href="../../api/">API pública</a> do site e o servidor MCP, e quem quer conferir
+um número específico encontra a série, com fonte e data, nas páginas de indicadores.</p>
+<p>Este texto é informativo e não é recomendação de investimento nem de crédito. Os números
+são os da rodada de dezembro de 2026 do dataset, gerados da coleta do site sobre as fontes
+oficiais citadas nas fontes, e as taxas de juros são as informadas pelas instituições ao Banco
+Central na janela indicada.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../dados/">Dados abertos</a> <a class="pill" href="../../comparador-renda-fixa/">Comparador de renda fixa</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../combustiveis/">Combustíveis</a> <a class="pill" href="../../reajuste/">Reajuste de aluguel</a> <a class="pill" href="../../indicadores/salario-minimo/">Salário mínimo</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/em-quantos-anos-o-ipca-estourou-o-teto-da-meta-de">Em quantos anos o IPCA estourou o teto da meta de inflação?</a>, notebook público no Kaggle, dezembro de 2026: IPCA de dezembro contra o teto da meta de cada ano, com as séries 13521 e 13522 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/quanto-r-100-de-2015-compram-hoje">Quanto R$ 100 de 2015 compram hoje?</a>, notebook público no Kaggle, dezembro de 2026: poder de compra de 100 reais de janeiro de 2015 em 52 reais e 49 centavos em novembro de 2026 e inflação acumulada de 90,51 por cento, com a série 433 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/o-mapa-dos-juros-cheque-especial-e-rotativo-por-b">O mapa dos juros: quanto cada banco cobra no cheque especial e no rotativo?</a>, notebook público no Kaggle, dezembro de 2026: medianas de 155,2 por cento ao ano no cheque especial, entre 27 instituições, e de 500,8 por cento ao ano no rotativo, entre 63, na janela de 4 a 10 de dezembro de 2026.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/r-10-mil-desde-2015-selic-cdi-ou-poupan-a">R$ 10 mil desde 2015: Selic, CDI ou poupança?</a>, notebook público no Kaggle, dezembro de 2026: saldos de 31.511 reais e 42 centavos na Selic, 31.470 reais e 87 centavos no CDI e 20.929 reais e 29 centavos na poupança, com as séries 4390, 4391 e 195 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/gasolina-por-estado-a-hist-ria-desde-2001">Gasolina por estado: a história dos preços desde 2001</a>, notebook público no Kaggle, dezembro de 2026: gasolina comum de 1 real e 68 centavos em julho de 2001 a 6 reais e 47 centavos em novembro de 2026, estados entre 6 reais e 11 centavos e 7 reais e 57 centavos, e média nacional de 6 reais e 45 centavos na semana de 13 a 19 de dezembro de 2026, com dados da ANP.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/aluguel-de-r-2-000-em-2020-pelo-igp-m-e-pelo-ipca">Aluguel de R$ 2.000 em 2020: quanto seria hoje pelo IGP-M e pelo IPCA?</a>, notebook público no Kaggle, dezembro de 2026: aluguel de 2 mil reais a 3.318 reais e 77 centavos pelo IGP-M e a 2.907 reais e 50 centavos pelo IPCA, com as séries 189 e 433 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/sal-rio-m-nimo-em-d-lares-e-em-poder-de-compra">Salário mínimo em dólares e em poder de compra: o que mudou desde 2015?</a>, notebook público no Kaggle, dezembro de 2026: ganho real de 9,3 por cento e queda de 299 para 285 dólares, com as séries 1619, 1 e 433 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/d-lar-e-gasolina-andam-juntos">Dólar e gasolina andam juntos?</a>, notebook público no Kaggle, dezembro de 2026: correlação de 0,81 entre os níveis mensais da PTAX e do preço da gasolina e de menos 0,09 entre as variações mensais, de janeiro de 2015 a novembro de 2026.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/o-custo-da-d-vida-d-vida-bruta-contra-selic">O custo da dívida: a dívida bruta contra a Selic</a>, notebook público no Kaggle, dezembro de 2026: dívida bruta de 57,16 por cento do PIB em janeiro de 2015 a 83,28 por cento em outubro de 2026, pico de 87,66 por cento em outubro de 2020, com as séries 13762 e 432 do SGS.</li>
+<li>Observatório de Taxas. <a href="https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas">Brazilian Indicators, dataset público no Kaggle</a> e <a href="https://huggingface.co/datasets/iosbilario/observatorio-de-taxas">dataset público no Hugging Face</a>: o pacote com os históricos das 49 séries, as taxas de juros por instituição e os combustíveis, republicado mensalmente a partir da coleta do site.</li>
+<li>Banco Central do Brasil. Sistema Gerenciador de Séries Temporais, séries 1, 189, 195, 432, 433, 1619, 4390, 4391, 13521, 13522 e 13762, e o serviço de taxas de juros de crédito por instituição, tudo republicado no dataset citado acima. Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), levantamento semanal de preços de combustíveis, idem.</li>
+<li>Imagens: os gráficos deste artigo são as saídas dos notebooks citados nas fontes, geradas do dataset público e reproduzidas como foram publicadas no Kaggle, com o crédito junto a cada uma. Este artigo não usa foto.</li>
+</ul>
+"""
+
 CORPOS = {
+    "dataset-aberto-nove-analises": corpo_dataset_notebooks,
     "confianca-da-industria-dezembro-2026-estoques": corpo_confianca_industria,
     "divida-bruta-pico-92-1-por-cento-2031-tesouro": corpo_divida_bruta_proj,
     "inadimplencia-recorde-novembro-2026-juros-50-por-cento": corpo_credito_novembro,

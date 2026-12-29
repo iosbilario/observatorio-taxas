@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "aaa393c092d0acce",
+  "hash": "cf0e41c81b2cd483",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -300,8 +300,8 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
-  "hash": "efef4e9cc2a38f77",
-  "lastmod": "2026-12-28"
+  "hash": "917ff43161d2568b",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
   "hash": "d08f38cea845aa45",
@@ -1572,8 +1572,8 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "d423cf0fbf692078",
-  "lastmod": "2026-12-28"
+  "hash": "14f6577c3a71d0c0",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
   "hash": "1fcb665b0773d06b",
@@ -1582,6 +1582,10 @@
  "https://observatoriodetaxas.tec.br/noticias/confianca-da-industria-dezembro-2026-estoques/": {
   "hash": "678fa9f5fa8a7b68",
   "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/dataset-aberto-nove-analises/": {
+  "hash": "bbc442d06deb22df",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/divida-bruta-pico-92-1-por-cento-2031-tesouro/": {
   "hash": "304983333b71ce13",
