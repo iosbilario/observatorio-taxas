@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "d0e19901c9faca855abf21fbe11c8f4f4d0cd93f",
+      "commit": null,
+      "gerado_em": "2026-12-29T15:02:56-03:00",
+      "novas": [
+        {
+          "codigo": 24369,
+          "data": "01/11/2026",
+          "nome": "Taxa de desocupação - PNAD (%)",
+          "valor": "5.0"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "98968c8242cb7422fab3867ec6984e6e9ff6f60d",
       "commit": "d0e19901c9faca855abf21fbe11c8f4f4d0cd93f",
       "gerado_em": "2026-12-29T14:17:52-03:00",
@@ -992,29 +1007,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "5d9982fcdd3e3303dee80df59b0cf7061ca8ba76",
-      "commit": "51c4784fe95aa6541867f7954222e4d4a21eac29",
-      "gerado_em": "2026-12-21T19:17:58-03:00",
-      "novas": [
-        {
-          "codigo": 1178,
-          "data": "21/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.71",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.76",
-          "nome": "Selic - acumulada no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]

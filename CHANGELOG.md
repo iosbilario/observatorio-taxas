@@ -1791,3 +1791,5 @@
     ↳ Câmbio EUR/BRL - venda: subiu de 6,0529 para 6,0546.
 [2026-12-29 17:17:26 +0000] Câmbio USD/BRL - venda: 5.6691 -> 5.6797
     ↳ Câmbio USD/BRL - venda: subiu de 5,6691 para 5,6797.
+[2026-12-29 18:02:25 +0000] Taxa de desocupação - PNAD (%): 5.1 -> 5.0
+    ↳ Taxa de desocupação - PNAD (%): caiu de 5,1 para 5.
