@@ -1759,3 +1759,29 @@
     ↳ Câmbio USD/BRL - venda: caiu de 5,6779 para 5,6691.
 [2026-12-29 12:17:45 +0000] Reservas internacionais - conceito caixa (US$ milhões): 356002 -> 355828
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 356002 para 355828.
+[2026-12-29 13:17:29 +0000] TR - Taxa Referencial (%): 0.1392 -> 0.1072
+    ↳ TR - Taxa Referencial (%): caiu de 0,1392 para 0,1072.
+[2026-12-29 13:17:29 +0000] TR - Taxa Referencial (%): 0.1072 -> 0.1391
+    ↳ TR - Taxa Referencial (%): subiu de 0,1072 para 0,1391.
+[2026-12-29 13:17:29 +0000] TR - Taxa Referencial (%): 0.1391 -> 0.1687
+    ↳ TR - Taxa Referencial (%): subiu de 0,1391 para 0,1687.
+[2026-12-29 13:17:29 +0000] TR - Taxa Referencial (%): 0.1687 -> 0.1705
+    ↳ TR - Taxa Referencial (%): subiu de 0,1687 para 0,1705.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6399 -> 0.6077
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): caiu de 0,6399 para 0,6077.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6077 -> 0.6398
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6077 para 0,6398.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6398 -> 0.6695
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6398 para 0,6695.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos até 03/05/2012) - rentabilidade (%): 0.6695 -> 0.6714
+    ↳ Poupança (depósitos até 03/05/2012) - rentabilidade (%): subiu de 0,6695 para 0,6714.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6399 -> 0.6077
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): caiu de 0,6399 para 0,6077.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6077 -> 0.6398
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6077 para 0,6398.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6398 -> 0.6695
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6398 para 0,6695.
+[2026-12-29 13:17:29 +0000] Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): 0.6695 -> 0.6714
+    ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6695 para 0,6714.
+[2026-12-29 13:17:29 +0000] IGP-M - variação mensal (%): 1.24 -> 0.43
+    ↳ IGP-M - variação mensal (%): caiu de 1,24 para 0,43.
