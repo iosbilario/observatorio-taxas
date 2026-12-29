@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "646a4464bc1b0d5c",
+  "hash": "4a275279db30ab1e",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1576,7 +1576,7 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "a41da79c84d58afe",
+  "hash": "db10eaae423be02b",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
@@ -1589,6 +1589,10 @@
  },
  "https://observatoriodetaxas.tec.br/noticias/dataset-aberto-nove-analises/": {
   "hash": "bbc442d06deb22df",
+  "lastmod": "2026-12-29"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/deficit-governo-central-novembro-2026-cai-55-por-cento/": {
+  "hash": "035079eb2ef1a804",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/divida-bruta-pico-92-1-por-cento-2031-tesouro/": {
