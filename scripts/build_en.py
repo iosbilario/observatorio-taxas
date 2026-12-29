@@ -36,6 +36,10 @@ DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 EN = DOCS / "en"
 BASE = "https://observatoriodetaxas.tec.br"
+KAGGLE_URL = "https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas"
+HUGGINGFACE_URL = "https://huggingface.co/datasets/iosbilario/observatorio-de-taxas"
+NOTEBOOK_URL = "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset"
+DOI_CONCEITO_URL = "https://doi.org/10.5281/zenodo.24151062"
 
 MESES_EN = ["January", "February", "March", "April", "May", "June", "July",
             "August", "September", "October", "November", "December"]
@@ -622,6 +626,28 @@ Bank of Brazil's SGS and versioned in Git.</p>
 <p class="mut">Central Bank series are ODbL 1.0. IBGE, FGV IBRE and B3 series keep
 their producers' terms and are not relicensed. Full terms in
 <a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">LICENSE-DADOS.md</a>.</p>
+</section>
+<section class="card">
+<h2>The series as a dataset</h2>
+<p>The full collection on this page, the {len(SERIES_EN)} Central Bank series, bank credit
+rates by institution and ANP fuel prices, is republished every month as a single open dataset,
+with every series history in JSON and CSV, the series catalog and each source's terms of use.
+Republication is automatic, by the repository's own pipeline, on the 5th of each month. In the
+December 2026 round, the package held 105 data files and about 3.7 MB.</p>
+<p><a href="{KAGGLE_URL}">Dataset on Kaggle</a>: the dataset page on the platform, with a
+description of every file and of the table fields.</p>
+<p><a href="{HUGGINGFACE_URL}">Dataset on Hugging Face</a>: the same package, with the dataset
+card and the files to download or read from code.</p>
+<p><a href="{NOTEBOOK_URL}">Public notebook on Kaggle</a>: a Python notebook that opens the
+dataset and explores the Selic rate, the IPCA, the PTAX exchange rate and fuel prices, ready to
+run and adapt.</p>
+<p>Licenses follow each producer, as on the rest of this page: the SGS series and the credit
+rates are under the Central Bank of Brazil's ODbL 1.0, with attribution, and fuel prices are free
+to use with attribution to ANP under Decree 8,777/2016. Full terms are in LICENSE-DADOS.md,
+linked above. To cite the project, the repository carries CITATION.cff (GitHub's Cite this
+repository button) and the concept DOI
+<a href="{DOI_CONCEITO_URL}">10.5281/zenodo.24151062</a>, which always resolves to the latest
+version, alongside attribution to each producer.</p>
 </section>
 """
     escreve(rel, pagina(rel, "Open data: Brazilian series in CSV and JSON | Observatório de Taxas",
