@@ -125,6 +125,30 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "confianca-da-industria-dezembro-2026-estoques",
+        "titulo": "Confiança da indústria cai em dezembro e fecha 2026 em pessimismo",
+        "h1": "Confiança da indústria cai para 91,1 pontos em dezembro, fecha 2026 em pessimismo e os estoques sobem para 110 pontos",
+        "desc": ("O Índice de Confiança da Indústria, do FGV IBRE, caiu 0,3 ponto em dezembro de 2026, "
+                 "para 91,1 pontos, e fechou o ano em patamar de pessimismo. O indicador de estoques "
+                 "subiu para 110 pontos, acima do nível que a indústria considera adequado. Veja o que "
+                 "a sondagem diz e o que o estoque alto muda para crédito, contratos e prateleira."),
+        "resumo": ("A avaliação do presente piorou, com a situação atual em 92,6 pontos, e as "
+                   "expectativas melhoraram um pouco, para 89,7, sem sair do pessimismo. A demanda "
+                   "total caiu para 95,2 pontos, o menor nível desde novembro de 2025, e o uso da "
+                   "capacidade instalada subiu para 83,3 por cento."),
+        "publicado": date(2026, 12, 28),
+        "revisado": date(2026, 12, 28),
+        "audio": "audio.mp3",
+        "audio_segundos": 334,
+        "imagem": "ilustracao-estoques.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração com duas linhas: a confiança da indústria em 91,1 pontos, abaixo "
+                       "da linha de 100, e os estoques em 110 pontos, acima dela"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "inadimplencia-recorde-novembro-2026-juros-50-por-cento",
         "titulo": "Inadimplência bate recorde de 5,2% e juro livre passa de 50%",
         "h1": "Inadimplência sobe para 5,2 por cento em novembro, recorde da série, e o juro do crédito livre passa de 50 por cento",
@@ -2740,7 +2764,115 @@ são de outubro, pela defasagem da divulgação.</p>
 </ul>
 """
 
+def corpo_confianca_industria() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 28 de dezembro de 2026.</strong> O FGV IBRE divulgou nesta segunda a
+Sondagem da Indústria de dezembro. O Índice de Confiança da Indústria caiu 0,3 ponto, para 91,1
+pontos, e encerrou 2026 em patamar de pessimismo, abaixo dos 100 pontos que marcam a fronteira
+com o otimismo. O indicador de estoques subiu 1,6 ponto, para 110,0 pontos, acima do nível que os
+empresários consideram adequado. A coleta ouviu empresas entre 1º e 22 de dezembro, e a próxima
+divulgação está marcada para 27 de janeiro de 2027.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-estoques.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração com duas linhas: a confiança da indústria em 91,1 pontos, abaixo da linha de 100, e os estoques em 110 pontos, acima dela"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria. É a ilustração desta
+matéria, não uma foto.</figcaption>
+</figure>
+
+<p class="resposta">A confiança da indústria brasileira fechou 2026 em queda. O índice do FGV IBRE
+recuou de 91,4 para <strong>91,1 pontos</strong> em dezembro, interrompendo a melhora de 0,4 ponto de
+novembro. Na média móvel trimestral, o índice ficou estável em 91,2 pontos. A queda não foi
+geral. A confiança avançou em 10 dos 19 segmentos pesquisados, e o que puxou o resultado para
+baixo foi a avaliação do momento presente.</p>
+
+<h2>O presente piorou e o futuro aliviou um pouco</h2>
+<p>O Índice de Situação Atual caiu 1,4 ponto, para <strong>92,6 pontos</strong>. O Índice de Expectativas
+avançou 0,7 ponto, para <strong>89,7 pontos</strong>. O índice de confiança é a média dos dois, e a
+distância entre eles caiu para 2,9 pontos. Os dois seguem abaixo dos 100 pontos que separam o
+pessimismo do otimismo.</p>
+<p>Nas palavras de Stéfano Pacini, economista do FGV IBRE, "a confiança da indústria encerrou o
+ano com queda e em patamar de pessimismo. Na ótica sobre o presente, nota-se um ambiente de
+estoques indesejados disseminado entre os segmentos, sobretudo naqueles relacionados a bens de
+consumo". Sobre o futuro, ele lê a melhora das expectativas como um alívio momentâneo, mais uma
+atenuação do quadro do que um avanço do otimismo para o início do próximo ano. E aponta, na
+conjuntura, a perda de força dos estímulos setoriais, a piora das expectativas de inflação e juros
+e a intensificação dos debates sobre a trajetória das contas públicas.</p>
+
+<h2>Estoque parado</h2>
+<p>O indicador de estoques subiu 1,6 ponto, para <strong>110,0 pontos</strong>. Nesse indicador, 100 é o
+nível que os empresários consideram adequado. Acima disso, há mais mercadoria guardada do que a
+indústria gostaria. A demanda total caiu 1,6 ponto, para <strong>95,2 pontos</strong>, o menor nível desde
+novembro de 2025. Ao mesmo tempo, o uso da capacidade instalada subiu 1,1 ponto percentual, para
+<strong>83,3 por cento</strong>. A indústria usou mais a fábrica, vendeu menos do que esperava e a diferença
+ficou na prateleira.</p>
+<p>Nem tudo piorou. A produção prevista subiu 3,9 pontos, para 91,7 pontos, a terceira melhora
+mensal seguida. Já a tendência dos negócios caiu 2,6 pontos, para 84,4 pontos, o menor nível
+desde agosto de 2025.</p>
+<ul>
+<li><strong>Confiança, 91,1 pontos.</strong> Queda de 0,3 ponto no mês e média móvel trimestral estável em 91,2.</li>
+<li><strong>Situação atual, 92,6 pontos.</strong> Queda de 1,4 ponto, puxada pelos estoques indesejados.</li>
+<li><strong>Expectativas, 89,7 pontos.</strong> Alta de 0,7 ponto, ainda em pessimismo.</li>
+<li><strong>Estoques, 110,0 pontos.</strong> Alta de 1,6 ponto, acima do nível desejado.</li>
+<li><strong>Demanda total, 95,2 pontos.</strong> Queda de 1,6 ponto, o menor nível desde novembro de 2025.</li>
+<li><strong>Uso da capacidade instalada, 83,3 por cento.</strong> Alta de 1,1 ponto percentual no mês.</li>
+</ul>
+
+<h2>O gráfico, com dados do próprio site</h2>
+<p>O Observatório não coleta o Índice de Confiança da Indústria, e também não coleta a produção
+industrial física medida pelo IBGE. O gráfico abaixo é um embed da
+<a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de gráficos do Observatório,
+mostrando o IBC-Br com ajuste sazonal, a prévia mensal do PIB calculada pelo Banco Central, a
+série 24364 do SGS, que é uma série que este site coleta. O IBC-Br incorpora a produção da
+indústria, junto com agropecuária, serviços e impostos, então ele conversa com o tema sem medir
+a mesma coisa: é atividade realizada, e não percepção de empresário.</p>
+<p>Na coleta do site, o IBC-Br de outubro de 2026 ficou em 109,95, alta de 0,12 por cento sobre
+setembro. Desde maio, quando marcou 111,03, o índice recuou 0,97 por cento. A atividade andando
+de lado conversa com o quadro da sondagem: sem tração na demanda, o que a indústria produz a mais
+vira estoque.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=24364&amp;de=2024-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IBC-Br com ajuste sazonal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IBC-Br com ajuste sazonal, índice de atividade do Banco Central, série 24364 do SGS.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica
+em <a href="../../indicadores/ibc-br-ajustado/">Indicador IBC-Br com ajuste sazonal</a>.</figcaption>
+</figure>
+
+<h2>O que o estoque alto faz com crédito, contrato e prateleira</h2>
+<p>Estoque é dinheiro parado na prateleira. Com a Selic em 13,75 por cento ao ano e o juro médio
+do crédito livre acima de 50 por cento ao ano, carregar estoque financiado custa caro. A indústria
+com a prateleira cheia tende a segurar pedido novo, a alongar o prazo com o fornecedor e a pensar
+duas vezes antes de tomar crédito para produzir mais do mesmo. Quem quer comparar o custo do
+dinheiro para a indústria encontra as taxas médias por instituição e por modalidade na seção
+<a href="../../taxas-de-juros/">Juros por banco</a>, e a conta de uma operação de capital de giro pode
+ser simulada na calculadora de <a href="../../emprestimos-e-financiamentos/">Empréstimos e
+financiamentos</a>, com Price, SAC e o custo efetivo total aberto.</p>
+<p>Para quem compra da indústria, como o varejo e os distribuidores, estoque alto costuma abrir
+espaço para desconto e prazo melhor na negociação do começo do ano. A sondagem não mede preços,
+então esse efeito é uma leitura do quadro, e não um dado da pesquisa. Para o consumidor, se o
+desconto vier, ele aparece nas promoções de bens de consumo dos próximos meses, que é onde o
+excesso de estoque se concentra, segundo a FGV.</p>
+<p>Este texto é informativo e não é recomendação de crédito nem de compra. Os números da sondagem
+são os do FGV IBRE, divulgados em 28 de dezembro de 2026 e referentes a dezembro, com coleta entre
+1º e 22 de dezembro. Os do IBC-Br são do Banco Central, com referência a outubro de 2026, pela
+defasagem da divulgação.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/ibc-br-ajustado/">IBC-Br com ajuste sazonal</a> <a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../emprestimos-e-financiamentos/">Empréstimos e financiamentos</a> <a class="pill" href="../../correcao/">Correção monetária</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>FGV IBRE. Sondagem da Indústria, dezembro de 2026, divulgação de 28 de dezembro de 2026: índice de confiança em 91,1 pontos, situação atual em 92,6, expectativas em 89,7, estoques em 110,0, demanda total em 95,2, produção prevista em 91,7, tendência dos negócios em 84,4 e uso da capacidade instalada em 83,3 por cento, com coleta de 1º a 22 de dezembro de 2026 e declaração do economista Stéfano Pacini.</li>
+<li>Banco Central do Brasil, SGS série 24364, IBC-Br com ajuste sazonal, outubro de 2026 em 109,95 e maio de 2026 em 111,03, consultada na API pública do Banco Central e na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24364/dados/ultimos/4?formato=json">Valores recentes da série 24364</a>.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
 CORPOS = {
+    "confianca-da-industria-dezembro-2026-estoques": corpo_confianca_industria,
     "inadimplencia-recorde-novembro-2026-juros-50-por-cento": corpo_credito_novembro,
     "ataque-dos-eua-a-cuba-dolar-e-combustiveis": corpo_ataque_cuba,
     "ipca-15-dezembro-2026-fecha-2026-em-5-08": corpo_ipca15_dezembro,
