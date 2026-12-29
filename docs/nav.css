@@ -113,6 +113,30 @@ body.tema-radar {
 }
 
 .nav-marca-logo { flex: none; display: block; width: 30px; height: 30px; border-radius: 9px; }
+
+/* A linha da marca se desenha da esquerda para a direita a cada
+   carregamento de página, com o ponto dourado correndo na ponta e
+   sumindo ao completar. O traço usa pathLength="1" no SVG, então o
+   dasharray de 1 cobre a linha inteira em qualquer escala. */
+.nav-marca-traco {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nav-marca-desenha 1.1s cubic-bezier(.4,0,.2,1) .15s forwards;
+}
+@keyframes nav-marca-desenha { to { stroke-dashoffset: 0; } }
+.nav-marca-ponto {
+  opacity: 0;
+  animation: nav-marca-ponto 1.1s linear .15s forwards;
+}
+@keyframes nav-marca-ponto {
+  0% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nav-marca-traco { stroke-dashoffset: 0; animation: none; }
+  .nav-marca-ponto { display: none; animation: none; }
+}
 .nav-itens {
   display: flex;
   align-items: center;
