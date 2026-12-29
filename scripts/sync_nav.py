@@ -70,6 +70,7 @@ NOTA_RODAPE = ("<!-- Rodapé replicado de partials/rodape.html por scripts/sync_
                "Não edite aqui: edite o partial e rode o script. -->")
 SCRIPT_ESTRELAS = "estrelas.js"
 SCRIPT_NAV = "nav.js"   # menu compacto do header (botão Menu), mesma origem
+SCRIPT_BUSCA = "busca.js"   # busca global (paleta de comando), mesma origem
 
 # Ficam de fora, e por motivo — não por esquecimento.
 IGNORADAS = {
@@ -197,6 +198,18 @@ def garante_script_nav(html: str, prefixo: str) -> str:
     if re.search(r'src="(?:\.\./)*nav\.js', html):
         return html
     tag = f'  <script src="{prefixo}{SCRIPT_NAV}" defer></script>\n'
+    if "</head>" not in html:
+        raise SystemExit("página sem </head>")
+    return html.replace("</head>", tag + "</head>", 1)
+
+
+def garante_script_busca(html: str, prefixo: str) -> str:
+    """Script da busca global (paleta de comando). Sem ele, o botão da
+    lupa continua escondido e a paleta nunca abre: o header segue
+    usável, como sem o script do menu."""
+    if re.search(r'src="(?:\.\./)*busca\.js', html):
+        return html
+    tag = f'  <script src="{prefixo}{SCRIPT_BUSCA}" defer></script>\n'
     if "</head>" not in html:
         raise SystemExit("página sem </head>")
     return html.replace("</head>", tag + "</head>", 1)
@@ -503,7 +516,7 @@ def garante_icones(html: str, prefixo: str) -> str:
 # conteúdo>: quando o arquivo muda, a URL muda e o navegador não usa a cópia
 # velha do cache (o GitHub Pages manda max-age=600). Sem isso, uma página
 # nova pode carregar com o nav.css antigo por até 10 minutos.
-VERSIONADOS = ("nav.css", "nav.js", "tema.css", "tema.js", "acessibilidade.css", "acessibilidade.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
+VERSIONADOS = ("nav.css", "nav.js", "busca.js", "tema.css", "tema.js", "acessibilidade.css", "acessibilidade.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
 
 
 def _versao(nome: str) -> str:
@@ -575,6 +588,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_css(html, prefixo)
     html = garante_script_estrelas(html, prefixo)
     html = garante_script_nav(html, prefixo)
+    html = garante_script_busca(html, prefixo)
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)

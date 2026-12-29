@@ -116,6 +116,9 @@ jobs:
       # Depois dos geradores: build_pages.py e build_correcao.py reescrevem
       # as páginas de reajuste e correção do zero a cada coleta, então o
       # header precisa ser reaplicado aqui, senão some.
+      - name: Gerar o índice da busca global (docs/data/busca.json)
+        run: python scripts/build_busca.py
+
       - name: Replicar o header de navegação em todas as páginas
         run: python scripts/sync_nav.py
 
@@ -178,6 +181,7 @@ jobs:
           python scripts/build_historico.py
           python scripts/build_indicadores.py
           python scripts/render_index.py
+          python scripts/build_busca.py
           python scripts/sync_nav.py
           python scripts/csp_hashes.py
           git add data/ docs/

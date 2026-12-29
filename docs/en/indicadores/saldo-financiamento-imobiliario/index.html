@@ -68,7 +68,7 @@ footer a{color:var(--papel-70)}
 .faq h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 </style>
-<link rel="stylesheet" href="../../../nav.css?v=435ff2fec5" />
+<link rel="stylesheet" href="../../../nav.css?v=9d1fceec7a" />
   <link rel="stylesheet" href="../../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../../tema.css?v=404f9fb1f4" />
   <script src="../../../tema.js?v=02cb43da0a"></script>
@@ -76,6 +76,7 @@ footer a{color:var(--papel-70)}
   <script src="../../../acessibilidade.js?v=65a09633e8"></script>
   <script src="../../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../../nav.js?v=5fbc139293" defer></script>
+  <script src="../../../busca.js?v=23300f0aae" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
@@ -89,7 +90,7 @@ footer a{color:var(--papel-70)}
 <a class="skip-link" href="#conteudo">Skip to content</a>
 <!-- nav:start -->
 <!-- Header replicado de partials/nav.html por scripts/sync_nav.py. Não edite aqui: edite o partial e rode o script. -->
-<header class="nav-site" data-meta-url="../../../data/meta.json">
+<header class="nav-site" data-meta-url="../../../data/meta.json" data-busca-url="../../../data/busca.json">
   <div class="nav-caixa">
     <a class="nav-marca" href="../../../en/index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline class="nav-marca-traco" pathLength="1" points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="nav-marca-ponto" cx="6" cy="21" r="2.1" fill="#D9B54A"><animateMotion dur="1.1s" begin="0.15s" fill="freeze" path="M6,21 L12.5,14.5 L18,18 L26,8"/></circle></svg>Observatório de Taxas</a>
     <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
@@ -106,8 +107,22 @@ footer a{color:var(--papel-70)}
     </a>
     <span class="nav-idioma" role="group" aria-label="Idioma / Language"><a href="../../../indicadores/saldo-financiamento-imobiliario/index.html" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a><span class="nav-idioma-atual" aria-current="true">EN</span></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <button class="nav-busca" type="button" data-busca-botao hidden aria-haspopup="dialog" aria-label="Search the site (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg><span class="nav-busca-texto" aria-hidden="true">Search…</span></button>
   </div>
 </header>
+<div class="busca-fundo" data-busca-fundo hidden>
+  <div class="busca-paleta" role="dialog" aria-modal="true" aria-label="Search Observatório de Taxas">
+    <div class="busca-campo">
+      <svg class="busca-lupa" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg>
+      <input class="busca-entrada" type="text" data-busca-entrada role="combobox" aria-expanded="false" aria-controls="busca-resultados" aria-autocomplete="list" aria-label="Search the site" placeholder="Search indicators, calculators, pages…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button class="busca-fechar" type="button" data-busca-fechar aria-label="Close search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="busca-status" data-busca-status role="status" hidden></p>
+    <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Search results" data-busca-resultados></div>
+    <p class="busca-vazio" data-busca-vazio hidden><strong>No results.</strong> <span>Try another term.</span></p>
+    <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
 <button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Accessibility: open the settings panel"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
 <section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>
   <div class="a11y-topo">
