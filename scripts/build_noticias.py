@@ -136,7 +136,7 @@ ARTIGOS = [
         "publicado": date(2026, 12, 28),
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
-        "audio_segundos": 422,
+        "audio_segundos": 454,
         "imagem": "ilustracao-credito.svg",
         "imagem_tipo": "ilustracao",
         "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
@@ -2701,7 +2701,11 @@ patamar que o Banco Central mantém para conter a inflação.</p>
 <h2>Crédito cresce, e a renda segue comprometida</h2>
 <p>Mesmo com juro recorde e atraso recorde, o crédito continuou crescendo. O saldo total das
 operações do sistema financeiro chegou a <strong>7,517 trilhões de reais</strong> em novembro, com alta de 0,8
-por cento no mês e de 7,3 por cento em 12 meses. As concessões, o crédito novo contratado, somaram
+por cento no mês e de 7,3 por cento em 12 meses. O ritmo ficou abaixo do que a própria Febraban,
+a federação dos bancos, projetava. Na prévia da Pesquisa Especial de Crédito, divulgada em 21 de
+dezembro, a expectativa era de alta de 1,0 por cento no mês e de 7,7 por cento em 12 meses. O
+Banco Central confirmou 0,8 e 7,3 por cento. A prévia é projeção da federação, a partir de
+pesquisa com os bancos, e não um dado oficial. As concessões, o crédito novo contratado, somaram
 717,6 bilhões de reais no mês, alta de 2,3 por cento sobre outubro.</p>
 <p>Os dados de orçamento das famílias têm um mês de defasagem na divulgação, e os desta nota são
 de outubro. O endividamento das famílias chegou a <strong>50,1 por cento</strong> da renda acumulada em 12
@@ -2736,8 +2740,11 @@ são de outubro, pela defasagem da divulgação.</p>
 <li>Banco Central do Brasil, SGS série 21082, inadimplência da carteira de crédito, total, novembro de 2026 em 5,19 por cento, consultada na API pública do Banco Central e na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082/dados/ultimos/4?formato=json">Valores recentes da série 21082</a>.</li>
 <li>Banco Central do Brasil, SGS série 21112, inadimplência das pessoas físicas nos recursos livres, novembro de 2026 em 8,36 por cento, consultada na API pública do Banco Central em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.21112/dados/ultimos/5?formato=json">Valores recentes da série 21112</a>.</li>
 <li>Reuters. Inadimplência segue em alta no Brasil e atinge recorde em novembro, 28 de dezembro de 2026, com a taxa do crédito livre em 50,4 por cento ao ano, o spread de 36,4 pontos e o saldo total de 7,517 trilhões de reais.</li>
+<li>Febraban, Federação Brasileira de Bancos. <a href="https://portal.febraban.org.br/noticia/4543/pt-br/">Pesquisa Especial de Crédito</a>, prévia divulgada em 21 de dezembro de 2026, com a projeção de alta de 1,0 por cento no mês e de 7,7 por cento em 12 meses para o saldo total de crédito de novembro. É projeção da federação, a partir de pesquisa com os bancos, e não um dado oficial.</li>
 <li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
 </ul>
+<p class="mut">Texto atualizado em 28 de dezembro de 2026 com a comparação com a prévia da
+Febraban para o crescimento do crédito em novembro.</p>
 """
 
 CORPOS = {
