@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "aaa393c092d0acce",
+  "hash": "78ed323214bc8ff8",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -300,8 +300,8 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
-  "hash": "efef4e9cc2a38f77",
-  "lastmod": "2026-12-28"
+  "hash": "917ff43161d2568b",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
   "hash": "d08f38cea845aa45",
@@ -1572,8 +1572,8 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "d423cf0fbf692078",
-  "lastmod": "2026-12-28"
+  "hash": "4fe21ce7fbb42e3d",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
   "hash": "1fcb665b0773d06b",
@@ -1606,6 +1606,10 @@
  "https://observatoriodetaxas.tec.br/noticias/igp-10-dezembro-2026-atacado-alivia-consumo-nao/": {
   "hash": "2557c7109f04b85a",
   "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/igp-m-dezembro-2026-fecha-ano-6-73-por-cento/": {
+  "hash": "748ec44a36e964aa",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/inadimplencia-recorde-novembro-2026-juros-50-por-cento/": {
   "hash": "fa6c16a89a4980fe",

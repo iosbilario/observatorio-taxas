@@ -125,6 +125,31 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "igp-m-dezembro-2026-fecha-ano-6-73-por-cento",
+        "titulo": "IGP-M sobe 0,43% em dezembro e fecha 2026 em 6,73%",
+        "h1": "IGP-M sobe 0,43 por cento em dezembro, desacelera no mês e fecha 2026 em 6,73 por cento",
+        "desc": ("O IGP-M subiu 0,43 por cento em dezembro de 2026, bem menos que os 1,24 por cento de "
+                 "novembro, e fechou o ano em 6,73 por cento, segundo a FGV IBRE. O alívio do mês veio "
+                 "do atacado, enquanto o preço ao consumidor acelerou. Veja a conta dos três pedaços "
+                 "do índice, o gráfico da série na coleta do próprio site e o que o acumulado faz com "
+                 "o aluguel e com os contratos reajustados por ele."),
+        "resumo": ("Um aluguel de 2.000 reais reajustado pelo acumulado de 2026 vai a 2.134,60 reais. "
+                   "Pelo IPCA acumulado até novembro, em 4,82 por cento, o mesmo aluguel iria a "
+                   "2.096,40 reais, e a diferença entre os dois índices é de 38,20 reais por mês."),
+        "publicado": date(2026, 12, 29),
+        "revisado": date(2026, 12, 29),
+        "audio": "audio.mp3",
+        "audio_segundos": 438,
+        "imagem": "ilustracao-igpm.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração com as barras mensais do IGP-M em 2026, de janeiro a dezembro, "
+                       "com dezembro em 0,43 por cento em destaque e o acumulado do ano em "
+                       "6,73 por cento"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "divida-bruta-pico-92-1-por-cento-2031-tesouro",
         "titulo": "Tesouro empurra pico da dívida bruta para 92,1% do PIB em 2031",
         "h1": "Tesouro empurra o pico da dívida bruta para 92,1 por cento do PIB em 2031, dois anos depois do previsto em junho",
@@ -3014,7 +3039,111 @@ defasagem da divulgação.</p>
 </ul>
 """
 
+def corpo_igpm_dezembro() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 29 de dezembro de 2026.</strong> A FGV IBRE divulgou nesta terça o IGP-M de
+dezembro, com alta de 0,43 por cento no mês e de 6,73 por cento no acumulado de 2026. O índice
+desacelerou bastante em relação aos 1,24 por cento de novembro, e o alívio veio do atacado. O preço
+ao consumidor dentro do índice acelerou, de 0,39 para 0,74 por cento. Em dezembro de 2025, o
+acumulado de 12 meses do IGP-M era de queda de 1,05 por cento, então o fechamento de 2026 inverte o
+sinal do ano anterior. A próxima divulgação, a de janeiro, está marcada para 28 de janeiro de
+2027.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-igpm.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração com as barras mensais do IGP-M em 2026, de janeiro a dezembro, com dezembro em 0,43 por cento em destaque e o acumulado do ano em 6,73 por cento"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores mensais
+da série 189 do Banco Central. É a ilustração desta matéria, não uma foto.</figcaption>
+</figure>
+
+<p class="resposta">Quem tem contrato reajustado pelo IGP-M fecha 2026 com um número redondo para a
+conta do aniversário. O acumulado do ano é de <strong>6,73 por cento</strong>, e é esse percentual que entra
+nos contratos que usam o índice de dezembro como referência. O mês, sozinho, foi de desaceleração,
+porque as matérias-primas brutas caíram depois de uma alta forte em novembro. Mas o pedaço do índice
+que mede o consumo subiu quase o dobro do mês anterior, puxado por energia elétrica, passagem aérea
+e alimentos.</p>
+
+<h2>Os três pedaços do índice</h2>
+<p>O IGP-M junta três índices da FGV IBRE. O IPA, dos preços ao produtor, responde por cerca de 60
+por cento do índice. O IPC, dos preços ao consumidor, por cerca de 30 por cento. E o INCC, do custo
+da construção, por cerca de 10 por cento. A coleta vai do dia 21 do mês anterior ao dia 20 do mês de
+referência. Em dezembro, os três andaram em ritmos bem diferentes.</p>
+<ul>
+<li><strong>IPA, atacado.</strong> Alta de 0,37 por cento em dezembro, depois de 1,62 por cento em novembro, e
+7,23 por cento no ano. Dentro dele, as matérias-primas brutas caíram 0,94 por cento, depois de
+subirem 2,82 por cento em novembro, enquanto os bens intermediários e os bens finais aceleraram.</li>
+<li><strong>IPC, consumo.</strong> Alta de 0,74 por cento em dezembro, depois de 0,39 por cento em novembro, e
+4,89 por cento no ano. Cinco das oito classes de despesa aceleraram, e a habitação passou de queda
+de 0,09 por cento para alta de 1,31 por cento.</li>
+<li><strong>INCC, construção.</strong> Alta de 0,22 por cento em dezembro, abaixo dos 0,30 por cento de
+novembro, e 6,78 por cento no ano. A mão de obra subiu 7,59 por cento em 2026, acima dos 6,20 por
+cento de materiais, equipamentos e serviços.</li>
+</ul>
+<p>Segundo André Braz, economista do FGV IBRE, a desaceleração do mês refletiu principalmente a
+queda dos preços das matérias-primas brutas, com destaque para suínos, leite in natura e laranja. No
+ano, a leitura dele é a inversa, porque os preços ao produtor foram a principal fonte de pressão do
+IGP-M em 2026. A expectativa dos economistas ouvidos pela Reuters para dezembro era de alta de 0,38
+por cento, um pouco abaixo dos 0,43 por cento que saíram.</p>
+
+<h2>O ano inteiro na coleta do próprio site</h2>
+<p>Desta vez o índice da manchete é uma série que o Observatório coleta. O gráfico abaixo é um embed
+da <a href="../../retransmissora.html">Retransmissora</a> com o IGP-M mensal, série 189 do SGS do
+Banco Central, com dados da FGV IBRE. Na nossa coleta, dezembro já entrou com os mesmos 0,43 por
+cento divulgados, sem divergência. Recomputando o ano a partir dos 12 valores mensais da série, o
+produto das variações dá 6,7322 por cento, que arredonda para os 6,73 por cento da FGV.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=189&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IGP-M mensal, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IGP-M, variação mensal em por cento, série 189 do SGS do Banco Central, com dados da
+FGV IBRE. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da
+série fica em <a href="../../indicadores/igp-m/">IGP-M</a>.</figcaption>
+</figure>
+<p>O ano foi de sobe e desce. O IGP-M caiu em quatro meses de 2026, com o fundo em julho, em menos
+1,16 por cento, e teve o pico em abril, com 2,73 por cento. A sequência de janeiro a dezembro na
+nossa coleta é esta, em por cento: 0,41, menos 0,73, 0,52, 2,73, 0,84, menos 0,50, menos 1,16, menos
+0,22, 1,57, 1,47, 1,24 e 0,43. É esse caminho inteiro, e não o mês de dezembro sozinho, que produz o
+acumulado de 6,73 por cento.</p>
+
+<h2>O que muda para quem tem contrato</h2>
+<p>O IGP-M é o índice de reajuste anual de muitos contratos de aluguel e de prestação de serviços. O
+que vale no aniversário do contrato é o acumulado de 12 meses até o mês de referência escrito na
+cláusula, e não a variação do mês isolada. Para os contratos que usam o acumulado até dezembro de
+2026, a conta com a aplicação integral dos 6,73 por cento fica assim.</p>
+<ul>
+<li><strong>Aluguel de 1.000 reais.</strong> Vai a 1.067,30 reais, um aumento de 67,30 reais por mês.</li>
+<li><strong>Aluguel de 1.500 reais.</strong> Vai a 1.600,95 reais.</li>
+<li><strong>Aluguel de 2.000 reais.</strong> Vai a 2.134,60 reais.</li>
+<li><strong>Aluguel de 2.500 reais.</strong> Vai a 2.668,25 reais.</li>
+<li><strong>Aluguel de 3.000 reais.</strong> Vai a 3.201,90 reais.</li>
+</ul>
+<p>A comparação com o outro índice que aparece em contrato ajuda a dimensionar. Na nossa coleta, o
+IPCA acumulado em 12 meses até novembro de 2026 está em 4,82 por cento, na série 13522 do Banco
+Central. O IPCA de dezembro ainda não saiu, ele sai em janeiro, então a comparação é entre períodos
+vizinhos e não idênticos. Com esses números, um aluguel de 2.000 reais reajustado pelo IPCA iria a
+2.096,40 reais, e a diferença para o reajuste pelo IGP-M é de 38,20 reais por mês. Quem está
+negociando contrato novo encontra essa diferença aberta, mês a mês, na nossa
+<a href="../../reajuste/">calculadora de reajuste</a>.</p>
+<p>Este texto é informativo e não é recomendação financeira nem orientação jurídica. Para reajustar
+um contrato, confira o índice e o período escritos na cláusula.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/igp-m/">Indicador do IGP-M</a> <a class="pill" href="../../indicadores/igp-di/">Indicador do IGP-DI</a> <a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a> <a class="pill" href="../../reajuste/">Calculadora de reajuste</a> <a class="pill" href="../../correcao/">Correção monetária</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>FGV IBRE. IGP-M de dezembro de 2026, divulgação de 29 de dezembro de 2026: alta de 0,43 por cento no mês e de 6,73 por cento em 2026, IPA em 0,37 por cento no mês e 7,23 por cento no ano, matérias-primas brutas em menos 0,94 por cento, IPC em 0,74 por cento no mês e 4,89 por cento no ano, habitação de menos 0,09 para 1,31 por cento, INCC em 0,22 por cento no mês e 6,78 por cento no ano, mão de obra em 7,59 por cento no ano e declaração do economista André Braz. O portal da FGV não respondeu direto deste ambiente na manhã da divulgação, então a conferência foi feita sobre o release reproduzido na íntegra por Reuters, UOL e G1, com os mesmos números nos três veículos.</li>
+<li>Banco Central do Brasil, SGS série 189, IGP-M mensal, dezembro de 2026 em 0,43 por cento e os 12 valores mensais de 2026, consultada na API pública do Banco Central e na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação da FGV. O acumulado recomputado dos 12 meses é de 6,7322 por cento. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados/ultimos/14?formato=json">Valores recentes da série 189</a>.</li>
+<li>Banco Central do Brasil, SGS série 13522, IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
+
 CORPOS = {
+    "igp-m-dezembro-2026-fecha-ano-6-73-por-cento": corpo_igpm_dezembro,
     "confianca-da-industria-dezembro-2026-estoques": corpo_confianca_industria,
     "divida-bruta-pico-92-1-por-cento-2031-tesouro": corpo_divida_bruta_proj,
     "inadimplencia-recorde-novembro-2026-juros-50-por-cento": corpo_credito_novembro,
