@@ -28,30 +28,30 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4376,
-    "ultima_mudanca": "24/12/2026",
-    "valor_atual": "0.1392"
+    "pontos": 4380,
+    "ultima_mudanca": "28/12/2026",
+    "valor_atual": "0.1705"
   },
   {
     "codigo": 25,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-    "pontos": 4028,
-    "ultima_mudanca": "24/12/2026",
-    "valor_atual": "0.6399"
+    "pontos": 4032,
+    "ultima_mudanca": "28/12/2026",
+    "valor_atual": "0.6714"
   },
   {
     "codigo": 195,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Juros",
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-    "pontos": 4028,
-    "ultima_mudanca": "24/12/2026",
-    "valor_atual": "0.6399"
+    "pontos": 4032,
+    "ultima_mudanca": "28/12/2026",
+    "valor_atual": "0.6714"
   },
   {
     "codigo": 4389,
@@ -118,12 +118,12 @@
   },
   {
     "codigo": 189,
-    "data_referencia": "01/11/2026",
+    "data_referencia": "01/12/2026",
     "grupo": "Inflação",
     "nome": "IGP-M - variação mensal (%)",
-    "pontos": 143,
-    "ultima_mudanca": "01/11/2026",
-    "valor_atual": "1.24"
+    "pontos": 144,
+    "ultima_mudanca": "01/12/2026",
+    "valor_atual": "0.43"
   },
   {
     "codigo": 190,

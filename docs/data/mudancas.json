@@ -1,6 +1,93 @@
 {
   "coletas": [
     {
+      "base": "a8344fef8d0e5b397f9dd614f063044a3236697f",
+      "commit": null,
+      "gerado_em": "2026-12-29T10:18:12-03:00",
+      "novas": [
+        {
+          "codigo": 226,
+          "data": "25/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1072"
+        },
+        {
+          "codigo": 226,
+          "data": "26/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1391"
+        },
+        {
+          "codigo": 226,
+          "data": "27/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1687"
+        },
+        {
+          "codigo": 226,
+          "data": "28/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1705"
+        },
+        {
+          "codigo": 25,
+          "data": "25/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6077"
+        },
+        {
+          "codigo": 25,
+          "data": "26/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6398"
+        },
+        {
+          "codigo": 25,
+          "data": "27/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6695"
+        },
+        {
+          "codigo": 25,
+          "data": "28/12/2026",
+          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
+          "valor": "0.6714"
+        },
+        {
+          "codigo": 195,
+          "data": "25/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6077"
+        },
+        {
+          "codigo": 195,
+          "data": "26/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6398"
+        },
+        {
+          "codigo": 195,
+          "data": "27/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6695"
+        },
+        {
+          "codigo": 195,
+          "data": "28/12/2026",
+          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
+          "valor": "0.6714"
+        },
+        {
+          "codigo": 189,
+          "data": "01/12/2026",
+          "nome": "IGP-M - variação mensal (%)",
+          "valor": "0.43"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "a14ed2b4f25219a32a3b7be206753caba97464f1",
       "commit": "a8344fef8d0e5b397f9dd614f063044a3236697f",
       "gerado_em": "2026-12-29T09:18:23-03:00",
@@ -966,21 +1053,6 @@
           "nome": "CDI - acumulado no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "78c5175046c521ee1b1211a61b4fdb70c1deb4b0",
-      "commit": "27b27aa93232ba45946eacf843df640c67de7caa",
-      "gerado_em": "2026-12-21T00:18:24-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "21/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
