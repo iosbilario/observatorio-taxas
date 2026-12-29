@@ -127,6 +127,7 @@ SLUG_INDUSTRIA = "confianca-da-industria-dezembro-2026-estoques"
 SLUG_DATASET = "dataset-aberto-nove-analises"
 SLUG_IGPM = "igp-m-dezembro-2026-fecha-ano-6-73-por-cento"
 SLUG_FOCUSFIM = "focus-fim-de-ano-2026-acima-do-teto"
+SLUG_PNAD = "desocupacao-5-por-cento-novembro-2026-menor-serie"
 URL = f"https://observatoriodetaxas.tec.br/noticias/{SLUG}/"
 
 
@@ -158,6 +159,7 @@ class Noticias(unittest.TestCase):
         cls.dataset = cls.saida[f"noticias/{SLUG_DATASET}/index.html"]
         cls.igpm = cls.saida[f"noticias/{SLUG_IGPM}/index.html"]
         cls.focusfim = cls.saida[f"noticias/{SLUG_FOCUSFIM}/index.html"]
+        cls.pnad = cls.saida[f"noticias/{SLUG_PNAD}/index.html"]
 
     def test_gera_hub_texto_e_feed(self):
         self.assertEqual(set(self.saida), {
@@ -183,6 +185,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_DATASET}/index.html",
             f"noticias/{SLUG_IGPM}/index.html",
             f"noticias/{SLUG_FOCUSFIM}/index.html",
+            f"noticias/{SLUG_PNAD}/index.html",
             "noticias/feed.xml",
         })
         self.assertIn(f'href="{SLUG}/"', self.hub)
@@ -250,46 +253,50 @@ class Noticias(unittest.TestCase):
     def test_feed_proprio_valido(self):
         raiz = ET.fromstring(self.feed)
         itens = raiz.findall("./channel/item")
-        self.assertEqual(len(itens), 21)
+        self.assertEqual(len(itens), 22)
         self.assertEqual(itens[0].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUSFIM}/")
         self.assertEqual(itens[1].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_DATASET}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PNAD}/")
         self.assertEqual(itens[2].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_DATASET}/")
         self.assertEqual(itens[3].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_DIVIDA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGPM}/")
         self.assertEqual(itens[4].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_INDUSTRIA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_DIVIDA}/")
         self.assertEqual(itens[5].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CREDITO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_INDUSTRIA}/")
         self.assertEqual(itens[6].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CUBA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CREDITO}/")
         self.assertEqual(itens[7].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CUBA}/")
         self.assertEqual(itens[8].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCA15}/")
         self.assertEqual(itens[9].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS21}/")
         self.assertEqual(itens[10].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ELNINO}/")
         self.assertEqual(itens[11].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ONIBUS}/")
         self.assertEqual(itens[12].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PAF}/")
         self.assertEqual(itens[13].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_RPM}/")
         self.assertEqual(itens[14].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IPCS}/")
         self.assertEqual(itens[15].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/")
         self.assertEqual(itens[16].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_PTAX}/")
         self.assertEqual(itens[17].findtext("link"),
-                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_CESTA}/")
         self.assertEqual(itens[18].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_IGP10}/")
+        self.assertEqual(itens[19].findtext("link"),
                          f"https://observatoriodetaxas.tec.br/noticias/{SLUG_SALARIO}/")
-        self.assertEqual(itens[20].findtext("link"), URL)
+        self.assertEqual(itens[20].findtext("link"),
+                         f"https://observatoriodetaxas.tec.br/noticias/{SLUG_FOCUS}/")
+        self.assertEqual(itens[21].findtext("link"), URL)
         self.assertIn("29 Dec 2026", itens[0].findtext("pubDate"))
 
     def test_el_nino_com_embed_ipca_e_conta_corrigida(self):
@@ -1541,6 +1548,43 @@ class Noticias(unittest.TestCase):
         texto = texto_de(corpo)
         self.assertNotIn("—", texto)
         self.assertNotRegex(texto.lower(), r"\bciclo\b")
+    def test_pnad_novembro_menor_serie_embed_e_narracao(self):
+        for trecho in (
+            "Situação em 29 de dezembro de 2026",
+            "caiu para 5,0 por cento, a menor",
+            "5,3 por cento no trimestre encerrado em",
+            "103,8 milhões de pessoas",
+            "3.843 reais",
+            "2,8 por cento em um ano, mais 103 reais",
+            "394 bilhões de reais por mês",
+            "12,7 por cento",
+            "14,4 milhões",
+            "37,4 por cento",
+            "39,4 milhões",
+            "William Kratochwill",
+            "série 24369",
+            "novembro já",
+            "entrou com os mesmos 5,0 por cento divulgados pelo IBGE, sem divergência",
+            "13,75 por cento ao ano",
+            "série 432",
+            "4,82 por cento",
+            "série 13522",
+            "2,2 vezes o salário mínimo de 2027, de 1.743 reais",
+            "29 de janeiro de 2027",
+            "Fontes consultadas",
+            "não é recomendação financeira nem orientação jurídica",
+        ):
+            self.assertIn(trecho, self.pnad)
+        self.assertIn("../../embed.html?s=24369&amp;de=2020-01", self.pnad)
+        self.assertIn('href="../../indicadores/desemprego/"', self.pnad)
+        self.assertIn('href="../../emprestimos-e-financiamentos/"', self.pnad)
+        self.assertIn('class="foto"', self.pnad)
+        self.assertIn('src="ilustracao-pnad.svg"', self.pnad)
+        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.pnad)
+        self.assertTrue(
+            (DOCS / "noticias" / SLUG_PNAD / "audio.mp3").is_file())
+        self.assertTrue(
+            (DOCS / "noticias" / SLUG_PNAD / "ilustracao-pnad.svg").is_file())
 
     def test_hub_mostra_miniatura_de_todas_as_materias(self):
         # Desde o lote de fotos de 21/12/2026 todas as matérias têm imagem
@@ -1603,8 +1647,9 @@ class Noticias(unittest.TestCase):
         self.assertEqual(bloco.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
             self.assertIn(f'src="noticias/{a["slug"]}/{a["imagem"]}"', bloco)
-        self.assertIn("IGP-M sobe 0,43 por cento em dezembro, "
-                      "desacelera no mês e fecha 2026 em 6,73 por cento", bloco)
+        self.assertIn("Nove análises com o dataset aberto do Observatório: "
+                      "inflação, juros, gasolina, aluguel e dívida nos "
+                      "números que o site coleta", bloco)
         home = (DOCS / "index.html").read_text(encoding="utf-8")
         self.assertIn("a.guia-card.noticia-com-foto{display:grid;"
                       "grid-template-columns:88px minmax(0,1fr)", home)

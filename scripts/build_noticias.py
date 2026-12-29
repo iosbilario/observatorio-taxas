@@ -149,6 +149,32 @@ ARTIGOS = [
         "audio_segundos": 716,
     },
     {
+        "slug": "desocupacao-5-por-cento-novembro-2026-menor-serie",
+        "titulo": "Desocupação cai para 5,0%, a menor da série, e renda bate recorde",
+        "h1": "Desocupação cai para 5,0 por cento no trimestre até novembro, a menor da série histórica, com ocupação e renda em recorde",
+        "desc": ("A taxa de desocupação caiu para 5,0 por cento no trimestre de setembro a novembro "
+                 "de 2026, a menor da série histórica da PNAD Contínua, iniciada em 2012, segundo o "
+                 "IBGE. A população ocupada chegou ao recorde de 103,8 milhões de pessoas e o "
+                 "rendimento médio real, ao recorde de 3.843 reais. Veja o que a taxa mede, a "
+                 "sequência na série que o próprio site coleta e o que um mercado de trabalho "
+                 "apertado faz com juros, contratos e contas."),
+        "resumo": ("São 5,5 milhões de pessoas desocupadas e 103,8 milhões ocupadas. O rendimento "
+                   "médio real de 3.843 reais equivale a 2,2 vezes o salário mínimo de 2027, de "
+                   "1.743 reais, e a massa de rendimentos bateu recorde em 394 bilhões de reais."),
+        "publicado": date(2026, 12, 29),
+        "revisado": date(2026, 12, 29),
+        "audio": "audio.mp3",
+        "audio_segundos": 419,
+        "imagem": "ilustracao-pnad.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração com as barras da taxa de desocupação nos trimestres encerrados "
+                       "de março a novembro de 2026, caindo de 6,1 para 5,0 por cento, com "
+                       "novembro em destaque"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "dataset-aberto-nove-analises",
         "titulo": "Nove análises com o dataset aberto do Observatório",
         "h1": "Nove análises com o dataset aberto do Observatório: inflação, juros, gasolina, aluguel e dívida nos números que o site coleta",
@@ -3398,6 +3424,110 @@ um contrato, confira o índice e o período escritos na cláusula.</p>
 </ul>
 """
 
+def corpo_pnad_novembro() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 29 de dezembro de 2026.</strong> O IBGE divulgou nesta terça a PNAD Contínua
+do trimestre de setembro a novembro de 2026. A taxa de desocupação caiu para 5,0 por cento, a menor
+da série histórica da pesquisa, iniciada em 2012. Eram 5,3 por cento no trimestre encerrado em
+agosto e 5,2 por cento no mesmo trimestre de 2025, comparação que o IBGE trata como estabilidade.
+A população ocupada bateu recorde, com 103,8 milhões de pessoas, e o rendimento médio real também,
+com 3.843 reais. A próxima divulgação, a do trimestre encerrado em dezembro, está marcada para 29
+de janeiro de 2027.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-pnad.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração com as barras da taxa de desocupação nos trimestres encerrados de março a novembro de 2026, caindo de 6,1 para 5,0 por cento, com novembro em destaque"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores dos
+trimestres móveis de 2026 da série 24369 do Banco Central. É a ilustração desta matéria, não uma
+foto.</figcaption>
+</figure>
+
+<p class="resposta">O Brasil fechou o trimestre até novembro com o menor desemprego já medido pela
+PNAD Contínua. A taxa de desocupação ficou em <strong>5,0 por cento</strong>, com 5,5 milhões de pessoas
+procurando trabalho sem encontrar. Do outro lado, 103,8 milhões de pessoas estavam ocupadas, o maior
+contingente da série, e quem trabalha ganhou em média 3.843 reais por mês, já descontada a inflação,
+também um recorde. Segundo o analista da pesquisa no IBGE, William Kratochwill, o movimento reflete
+a sazonalidade típica do segundo semestre, que aquece a demanda por trabalho até novembro.</p>
+
+<h2>Os números da divulgação</h2>
+<ul>
+<li><strong>Desocupação em 5,0 por cento.</strong> Queda de 0,3 ponto percentual sobre os 5,3 por cento do
+trimestre encerrado em agosto. Os desocupados somam 5,5 milhões de pessoas, 279 mil a menos que no
+trimestre anterior, uma queda de 4,8 por cento.</li>
+<li><strong>Ocupação em recorde.</strong> São 103,8 milhões de ocupados, alta de 0,3 por cento no trimestre
+(mais 316 mil pessoas) e de 0,8 por cento em um ano (mais 775 mil). O nível da ocupação, que é a
+parcela das pessoas em idade de trabalhar que está ocupada, ficou em 59,0 por cento.</li>
+<li><strong>Renda em recorde.</strong> O rendimento médio real habitual de todos os trabalhos foi de 3.843
+reais, estável no trimestre e com alta real de 2,8 por cento em um ano, mais 103 reais sobre os 3.739
+reais do mesmo trimestre de 2025. A massa de rendimentos chegou a 394 bilhões de reais por mês,
+também recorde, com alta de 3,5 por cento em um ano.</li>
+<li><strong>Subutilização em 12,7 por cento.</strong> A taxa que soma desocupados, quem trabalha menos horas
+do que poderia e quem poderia trabalhar mas não procurou caiu 0,4 ponto no trimestre. São 14,4 milhões
+de pessoas subutilizadas, o menor contingente da série.</li>
+<li><strong>Informalidade em 37,4 por cento.</strong> São 38,8 milhões de trabalhadores informais entre os
+ocupados. Os empregados com carteira no setor privado somam 39,4 milhões, com estabilidade no
+trimestre e no ano, e os trabalhadores por conta própria, 26,1 milhões.</li>
+</ul>
+
+<h2>O que essa taxa mede, e o que ela não mede</h2>
+<p>A PNAD Contínua não mede um mês isolado. Cada divulgação traz um trimestre móvel, desta vez
+setembro, outubro e novembro de 2026, e a comparação oficial é com o trimestre encerrado três meses
+antes, o de junho a agosto. Conta como desocupada a pessoa de 14 anos ou mais que estava sem
+trabalho e procurou uma ocupação no período de referência. Quem está sem trabalho e não procurou,
+por achar que não encontraria, entra em outra conta, a dos desalentados, que somaram 2,4 milhões de
+pessoas. É por isso que a taxa de 5,0 por cento e a subutilização de 12,7 por cento contam histórias
+diferentes do mesmo mercado, e as duas saíram na mesma divulgação.</p>
+
+<h2>A sequência na coleta do próprio site</h2>
+<p>Desta vez o índice da manchete é uma série que o Observatório coleta. O gráfico abaixo é um embed
+da <a href="../../retransmissora.html">Retransmissora</a> com a taxa de desocupação, série 24369 do
+SGS do Banco Central, com dados do IBGE. Na nossa coleta, o trimestre encerrado em novembro já
+entrou com os mesmos 5,0 por cento divulgados pelo IBGE, sem divergência. A sequência de 2026 na
+série, trimestre encerrado em cada mês, em por cento, é esta: 5,4 em janeiro, 5,8 em fevereiro, 6,1
+em março, 5,8 em abril, 5,6 em maio, 5,4 em junho, 5,3 em julho, 5,3 em agosto, 5,2 em setembro, 5,1
+em outubro e 5,0 em novembro. Depois do pico de março, a taxa caiu em quase todos os trimestres do
+ano, e cada ponto novo empurrou o recorde um pouco mais para baixo.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=24369&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Taxa de desocupação, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Taxa de desocupação, em por cento, série 24369 do SGS do Banco Central, com dados do
+IBGE (PNAD Contínua, trimestres móveis). Gráfico vivo do Observatório de Taxas, atualizado a cada
+coleta, com revisão conferida em 29 de dezembro de 2026. A página completa da série fica em
+<a href="../../indicadores/desemprego/">Taxa de desemprego</a>.</figcaption>
+</figure>
+
+<h2>Emprego recorde com a Selic em 13,75 por cento</h2>
+<p>O recorde de emprego e de renda chega com o juro básico ainda alto. Na coleta do site, a meta da
+Selic está em 13,75 por cento ao ano, na série 432 do Banco Central, e o IPCA acumulado em 12 meses
+até novembro está em 4,82 por cento, na série 13522. Mercado de trabalho apertado costuma aparecer
+nas discussões do Banco Central porque renda crescendo acima da inflação sustenta o consumo e pode
+pressionar os preços de serviços, que dependem de mão de obra. É esse o pano de fundo que o leitor
+encontra nas páginas de juros do site, e é também o que liga esta notícia às contas de quem assina
+contrato.</p>
+<p>Na prática, a renda recorde muda o tamanho das contas que o site explica. O rendimento médio de
+3.843 reais equivale a 2,2 vezes o salário mínimo de 2027, de 1.743 reais, que vale a partir de 1º de
+janeiro. A massa de 394 bilhões de reais por mês é a renda que paga aluguel, prestação e fatura, e é
+sobre ela que incidem os reajustes e os juros que as calculadoras do site simulam. Quem vai comparar
+o peso de uma prestação nova no orçamento encontra a conta aberta em
+<a href="../../emprestimos-e-financiamentos/">empréstimos e financiamentos</a>, e quem quer ver o
+efeito do juro básico no próprio dinheiro encontra em <a href="../../simulador-cdi/">simulador de
+CDI</a>. Este texto é informativo e não é recomendação financeira nem orientação jurídica.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/desemprego/">Indicador do desemprego</a> <a class="pill" href="../../indicadores/meta-selic/">Indicador da Selic</a> <a class="pill" href="../../indicadores/salario-minimo/">Indicador do salário mínimo</a> <a class="pill" href="../../emprestimos-e-financiamentos/">Empréstimos e financiamentos</a> <a class="pill" href="../../simulador-cdi/">Simulador de CDI</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>IBGE, Agência IBGE Notícias. PNAD Contínua do trimestre encerrado em novembro de 2026, divulgação de 29 de dezembro de 2026: taxa de desocupação de 5,0 por cento, a menor da série histórica iniciada em 2012, queda de 0,3 ponto sobre os 5,3 por cento do trimestre encerrado em agosto e estabilidade ante os 5,2 por cento do mesmo trimestre de 2025, população desocupada de 5,5 milhões (queda de 4,8 por cento, menos 279 mil pessoas), população ocupada recorde de 103,8 milhões (alta de 0,3 por cento no trimestre e de 0,8 por cento no ano), nível da ocupação de 59,0 por cento, subutilização de 12,7 por cento e 14,4 milhões de pessoas, informalidade de 37,4 por cento (38,8 milhões), empregados com carteira de 39,4 milhões, conta própria de 26,1 milhões, desalentados de 2,4 milhões, rendimento real habitual recorde de 3.843 reais (estável no trimestre e alta de 2,8 por cento no ano, mais 103 reais), massa de rendimento recorde de 394 bilhões de reais (alta de 3,5 por cento no ano), declaração do analista William Kratochwill sobre a sazonalidade do segundo semestre e próxima divulgação em 29 de janeiro de 2027. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro">Release do IBGE</a>.</li>
+<li>Banco Central do Brasil, SGS série 24369, taxa de desocupação da PNAD, trimestre encerrado em novembro de 2026 em 5,0 por cento e a sequência mensal de 2026, consultada na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação do IBGE. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json">Valores recentes da série 24369</a>.</li>
+<li>Banco Central do Brasil, SGS séries 432 e 13522, meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
 
 def corpo_focus_fim_de_ano() -> str:
     return """
@@ -3550,6 +3680,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 CORPOS = {
     "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
+    "desocupacao-5-por-cento-novembro-2026-menor-serie": corpo_pnad_novembro,
     "igp-m-dezembro-2026-fecha-ano-6-73-por-cento": corpo_igpm_dezembro,
     "dataset-aberto-nove-analises": corpo_dataset_notebooks,
     "confianca-da-industria-dezembro-2026-estoques": corpo_confianca_industria,
