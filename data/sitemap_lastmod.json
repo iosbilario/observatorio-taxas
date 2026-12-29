@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "665bee5b6308d3cb",
+  "hash": "14ad41b43993c057",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1576,7 +1576,7 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "a98aa9bf1a6dea8b",
+  "hash": "2c68124858d477b8",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
@@ -1589,6 +1589,10 @@
  },
  "https://observatoriodetaxas.tec.br/noticias/dataset-aberto-nove-analises/": {
   "hash": "bbc442d06deb22df",
+  "lastmod": "2026-12-29"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/deficit-governo-central-novembro-2026-cai-55-por-cento/": {
+  "hash": "035079eb2ef1a804",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/desocupacao-5-por-cento-novembro-2026-menor-serie/": {

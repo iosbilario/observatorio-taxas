@@ -149,6 +149,33 @@ ARTIGOS = [
         "audio_segundos": 716,
     },
     {
+        "slug": "deficit-governo-central-novembro-2026-cai-55-por-cento",
+        "titulo": "Déficit do governo central cai 55% em novembro, a R$ 9,061 bilhões",
+        "h1": "Déficit primário do governo central cai para 9,061 bilhões de reais em novembro, queda de 55 por cento sobre novembro de 2025",
+        "desc": ("O governo central teve déficit primário de 9,061 bilhões de reais em novembro "
+                 "de 2026, queda de 55 por cento sobre os 20,148 bilhões de novembro de 2025, "
+                 "segundo o Tesouro Nacional. No acumulado do ano são dois números, o déficit de "
+                 "47 bilhões pelo resultado do período e o superávit de 13,8 bilhões pelo critério "
+                 "da meta fiscal, e esta matéria separa os dois e mostra a série fiscal que o "
+                 "próprio site coleta."),
+        "resumo": ("A receita líquida cresceu 10,5 por cento em termos reais e a despesa, 3,2 por "
+                   "cento. Pelo critério da meta, com 60,9 bilhões de reais de despesas fora da "
+                   "meta excluídos, o acumulado de janeiro a novembro é superávit de 13,8 bilhões "
+                   "de reais, acima do limite inferior da meta, que é resultado zero."),
+        "publicado": date(2026, 12, 29),
+        "revisado": date(2026, 12, 29),
+        "audio": "audio.mp3",
+        "audio_segundos": 317,
+        "imagem": "ilustracao-tesouro.svg",
+        "imagem_tipo": "ilustracao",
+        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
+        "imagem_alt": ("Ilustração com duas barras do déficit primário do governo central em "
+                       "novembro, 20,148 bilhões de reais em novembro de 2025 e 9,061 bilhões em "
+                       "novembro de 2026, com a queda de 55 por cento marcada"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "desocupacao-5-por-cento-novembro-2026-menor-serie",
         "titulo": "Desocupação cai para 5,0%, a menor da série, e renda bate recorde",
         "h1": "Desocupação cai para 5,0 por cento no trimestre até novembro, a menor da série histórica, com ocupação e renda em recorde",
@@ -3529,6 +3556,130 @@ CDI</a>. Este texto é informativo e não é recomendação financeira nem orien
 """
 
 
+def corpo_tesouro_novembro() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 29 de dezembro de 2026.</strong> A Secretaria do Tesouro Nacional divulgou
+nesta terça o Resultado do Tesouro Nacional de novembro. O governo central, que junta Tesouro
+Nacional, Previdência Social e Banco Central, teve déficit primário de <strong>9,061 bilhões de
+reais</strong> no mês, contra um déficit de 20,148 bilhões em novembro de 2025. Recomputando a partir
+dos dois valores, a queda é de 55,0 por cento. O resultado veio melhor que a mediana das
+expectativas do Prisma Fiscal, do Ministério da Fazenda, que apontava déficit de 11,9 bilhões de
+reais. O resultado fechado de 2026 sai no fim de janeiro.</p>
+</div>
+
+<figure class="foto">
+<img src="ilustracao-tesouro.svg" width="1200" height="675" fetchpriority="high"
+alt="Ilustração com duas barras do déficit primário do governo central em novembro, 20,148 bilhões de reais em novembro de 2025 e 9,061 bilhões em novembro de 2026, com a queda de 55 por cento marcada"/>
+<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores de
+novembro de 2025 e de novembro de 2026 do Resultado do Tesouro Nacional. É a ilustração desta
+matéria, não uma foto.</figcaption>
+</figure>
+
+<p class="resposta">O déficit de novembro caiu pela metade porque a arrecadação cresceu bem mais
+rápido que a despesa. E o acumulado do ano pede cuidado na leitura, porque o mesmo release traz
+dois resultados diferentes para janeiro a novembro. Pelo resultado do período, o acumulado é um
+<strong>déficit de 47,042 bilhões de reais</strong>. Pelo critério da meta fiscal, que exclui as despesas
+que a lei permite deixar fora da meta, o acumulado é um <strong>superávit de 13,8 bilhões de
+reais</strong>. Os dois estão certos, cada um no seu critério, e misturar os dois é o erro mais comum
+na leitura desta divulgação.</p>
+
+<h2>O mês em números</h2>
+<p>Déficit primário é a conta antes dos juros da dívida. Em novembro, o governo central arrecadou
+mais e gastou mais que no ano anterior, só que em velocidades bem diferentes.</p>
+<ul>
+<li><strong>Receita líquida de 193,3 bilhões de reais.</strong> Alta real de 10,5 por cento sobre novembro
+de 2025, um acréscimo de 18,3 bilhões de reais em termos reais, já descontadas as transferências
+para estados e municípios.</li>
+<li><strong>Despesa total de 202,4 bilhões de reais.</strong> Alta real de 3,2 por cento, um acréscimo de
+6,3 bilhões de reais em termos reais.</li>
+<li><strong>Resultado de menos 9,061 bilhões de reais.</strong> Em outubro o sinal tinha sido o contrário,
+com superávit de 52,268 bilhões de reais, o que mostra o tamanho da oscilação mensal desta conta,
+que concentra receitas e despesas em meses específicos do ano.</li>
+</ul>
+<p>A diferença entre as duas velocidades, receita subindo 10,5 por cento e despesa subindo 3,2 por
+cento em termos reais, é o que derruba o déficit de 20,148 bilhões para 9,061 bilhões em um ano.</p>
+
+<h2>Os dois acumulados, cada um no seu critério</h2>
+<p>Pelo <strong>resultado do período</strong>, com todas as despesas primárias dentro da conta, o governo
+central acumula déficit de 47,042 bilhões de reais de janeiro a novembro de 2026. No mesmo período
+de 2025 o déficit era de 83,8 bilhões de reais, então a redução é de cerca de 43,9 por cento em
+valores nominais. Em 12 meses até novembro, o déficit primário soma 23,8 bilhões de reais, o
+equivalente a 0,18 por cento do PIB.</p>
+<p>Pelo <strong>critério da meta fiscal</strong>, a conta exclui as despesas que a lei autoriza deixar fora
+da apuração da meta. Até novembro, essas despesas somavam 60,9 bilhões de reais, e elas incluem
+parte dos gastos com precatórios, saúde, educação e o subsídio ao diesel. Excluídas elas, o
+acumulado de janeiro a novembro vira superávit de 13,8 bilhões de reais. A meta de 2026 é de
+superávit de 0,25 por cento do PIB, cerca de 34,3 bilhões de reais, com faixa de tolerância de 0,25
+ponto percentual para mais ou para menos, o que coloca o limite inferior em resultado zero. É
+contra esse limite inferior, e não contra o centro da meta, que o superávit de 13,8 bilhões se
+compara neste momento do ano.</p>
+<p>Quem lê só um dos dois números perde metade da história. O déficit de 47 bilhões mede o caixa do
+período com tudo dentro. O superávit de 13,8 bilhões mede o cumprimento da regra que o governo se
+deu. São perguntas diferentes, e o release responde as duas.</p>
+
+<h2>O gráfico, com a série fiscal do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a
+ferramenta de gráficos do Observatório, com o resultado primário do setor público consolidado
+acumulado em 12 meses, em por cento do PIB, a série 5793 do SGS do Banco Central, que é a série que
+este site coleta. Dois avisos de leitura. O recorte da série é mais largo que o do Tesouro, porque
+ela junta estados, municípios e estatais ao governo central. E a convenção de sinal é a do Banco
+Central nesta série, em que valor positivo é déficit e valor negativo é superávit. Na nossa coleta,
+o último ponto é o de <strong>outubro de 2026, com 0,40 por cento do PIB</strong> de déficit acumulado em
+12 meses. Em dezembro de 2025, a série marcava 0,43 por cento. O ponto de novembro entra na série
+quando o Banco Central publicar as estatísticas fiscais do mês.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=5793&amp;de=2016-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Resultado primário do setor público consolidado, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Resultado primário do setor público consolidado, acumulado em 12 meses em por cento do
+PIB, série 5793 do SGS do Banco Central. Na convenção desta série, valor positivo é déficit. Gráfico
+vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/resultado-primario/">Indicador de resultado primário</a>.</figcaption>
+</figure>
+<p>Comparando os recortes com cuidado, o sentido é o mesmo nos dois. O déficit em 12 meses do
+governo central, de 0,18 por cento do PIB na conta do Tesouro, e o do setor público consolidado, de
+0,40 por cento do PIB em outubro na série do Banco Central, estão bem abaixo dos níveis que a
+própria série registrava no começo da década, e a melhora de 2026 aparece nas duas leituras.</p>
+
+<h2>O que isso faz com a dívida e com os juros</h2>
+<p>Déficit primário menor pede menos financiamento novo, e é por esse caminho que o resultado do mês
+conversa com a dívida. Só que a dívida bruta não depende só do primário, porque os juros entram na
+conta pelo resultado nominal, que este site acompanha na série do
+<a href="../../indicadores/resultado-nominal/">resultado nominal</a>. Na nossa coleta, a
+<a href="../../indicadores/divida-bruta/">dívida bruta do governo geral</a> estava em 83,28 por
+cento do PIB em outubro de 2026, na série 13762 do Banco Central, contra 78,16 por cento no
+fechamento de 2025. E o próprio Tesouro projetou, no Relatório de Projeções Fiscais publicado
+ontem, que ela segue subindo até 92,1 por cento do PIB em 2031, como mostramos na matéria das
+<a href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/">projeções fiscais do Tesouro</a>.</p>
+<p>Ou seja, o mês de novembro melhora a foto do primário sem mudar a trajetória que o Tesouro mesmo
+desenhou para a dívida, porque o peso maior nessa trajetória é o juro. Segundo o secretário do
+Tesouro Nacional, Daniel Leal, o governo central deve fechar 2026 com déficit primário efetivo
+entre 0,4 e 0,5 por cento do PIB. Para o encerramento do ano, o Tesouro trabalha com déficit de 77
+bilhões de reais no resultado do período, já considerada a limitação de empenho e movimentação
+financeira de 12,3 bilhões de reais. Dezembro concentra despesas fortes, como o restante do décimo
+terceiro, então a distância entre o acumulado de novembro e o fechamento do ano é parte normal
+desta conta. O número que fecha 2026 sai no fim de janeiro, e é ele que entra na comparação final
+com a meta.</p>
+<p>Este texto é informativo e não é recomendação financeira nem orientação jurídica. Os números do
+mês e dos acumulados são os do Resultado do Tesouro Nacional de novembro de 2026, e os números de
+série são os da coleta do próprio site.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/resultado-primario/">Resultado primário</a> <a class="pill" href="../../indicadores/divida-bruta/">Dívida bruta do governo geral</a> <a class="pill" href="../../indicadores/divida-liquida/">Dívida líquida do setor público</a> <a class="pill" href="../../indicadores/resultado-nominal/">Resultado nominal</a> <a class="pill" href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/">Projeções fiscais: pico da dívida em 92,1 por cento em 2031</a> <a class="pill" href="../../indicadores/meta-selic/">Meta Selic</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Secretaria do Tesouro Nacional, Ministério da Fazenda. <a href="https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/11">Boletim Resultado do Tesouro Nacional, novembro de 2026</a>, publicado em 29 de dezembro de 2026 no Tesouro Transparente, com o boletim, o sumário executivo, a apresentação e as tabelas anexas: déficit primário do governo central de 9,1 bilhões de reais em novembro, ante 20,1 bilhões em novembro de 2025, receita líquida com acréscimo real de 18,3 bilhões de reais (10,5 por cento) e despesa total com crescimento real de 6,3 bilhões de reais (3,2 por cento).</li>
+<li>Resultado do Tesouro Nacional de novembro de 2026, valores exatos reproduzidos da divulgação da STN: déficit de 9,061 bilhões de reais em novembro de 2026 contra 20,148 bilhões em novembro de 2025, superávit de 52,268 bilhões em outubro de 2026, mediana do Prisma Fiscal de déficit de 11,9 bilhões, acumulado de janeiro a novembro em déficit de 47,042 bilhões de reais pelo resultado do período (contra 83,8 bilhões no mesmo período de 2025), despesas fora da meta de 60,9 bilhões de reais e superávit de 13,8 bilhões pelo critério da meta, déficit de 23,8 bilhões em 12 meses (0,18 por cento do PIB), meta de superávit de 34,3 bilhões de reais (0,25 por cento do PIB) com limite inferior em zero e previsão de déficit de 77 bilhões no encerramento do ano, considerada a limitação de 12,3 bilhões. A queda de 55,0 por cento de novembro foi recomputada pelo Observatório a partir de 9,061 e 20,148 bilhões.</li>
+<li>Reuters. <a href="https://www.reuters.com/pt/economia/C2YN557ENZMNHM2OIR637VLIK4-2026-12-29/">Governo central tem déficit primário de R$ 9,061 bi em novembro</a>, 29 de dezembro de 2026: confirmação dos valores exatos do mês e a declaração do secretário do Tesouro Nacional, Daniel Leal, de que o governo central deve fechar 2026 com déficit primário efetivo entre 0,4 e 0,5 por cento do PIB.</li>
+<li>Banco Central do Brasil, SGS série 5793, resultado primário do setor público consolidado acumulado em 12 meses em por cento do PIB, outubro de 2026 em 0,40 por cento e dezembro de 2025 em 0,43 por cento, na convenção da série em que valor positivo é déficit, consultada na coleta do Observatório em 29 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/4?formato=json">Valores recentes da série 5793</a>.</li>
+<li>Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB, outubro de 2026 em 83,28 por cento e dezembro de 2025 em 78,16 por cento, consultada na coleta do Observatório em 29 de dezembro de 2026.</li>
+<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+</ul>
+"""
+
+
 def corpo_focus_fim_de_ano() -> str:
     return """
 <div class="situacao">
@@ -3680,6 +3831,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 CORPOS = {
     "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
+    "deficit-governo-central-novembro-2026-cai-55-por-cento": corpo_tesouro_novembro,
     "desocupacao-5-por-cento-novembro-2026-menor-serie": corpo_pnad_novembro,
     "igp-m-dezembro-2026-fecha-ano-6-73-por-cento": corpo_igpm_dezembro,
     "dataset-aberto-nove-analises": corpo_dataset_notebooks,
