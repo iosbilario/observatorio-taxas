@@ -34,6 +34,13 @@ def artigo() -> str:
     return html().split("<article>")[1].split("</article>")[0]
 
 
+def amostra() -> str:
+    """A seção de amostra do pacote (cartão com aria-labelledby="amostra-t")."""
+    corpo = artigo()
+    inicio = corpo.index('aria-labelledby="amostra-t"')
+    return corpo[inicio:corpo.index("</section>", inicio)]
+
+
 class TestPaginaImprensa(unittest.TestCase):
     def test_metadados_e_canonical(self):
         pg = seo_audit.analisar_pagina(PAGINA, DOCS)
@@ -94,6 +101,27 @@ class TestPaginaImprensa(unittest.TestCase):
         self.assertIn("Fonte: Observatório de Taxas (observatoriodetaxas.tec.br)", corpo)
         self.assertIn('href="mailto:leandro.data.eng@gmail.com"', corpo)
         self.assertIn("leandro.data.eng@gmail.com", corpo)
+
+    def test_amostra_do_pacote_com_a_divulgacao_de_hoje(self):
+        # Amostra datada e real (IGP-M de dezembro de 2026, FGV IBRE,
+        # conferido na série 189 do SGS): é um retrato da divulgação do
+        # dia em que a seção entrou, não uma promessa de atualização.
+        sec = amostra()
+        self.assertIn("Amostra: o pacote do IGP-M de hoje, 29 de dezembro de 2026", sec)
+        self.assertIn("chega por e-mail a quem está na lista da mesa de dados", sec)
+        for termo in ("+0,43%", "1,24%", "6,73%", "FGV IBRE", "série 189"):
+            self.assertIn(termo, sec)
+
+    def test_amostra_traz_o_grafico_vivo_e_a_linha_de_credito(self):
+        # O gráfico é o embed de verdade (embed.html da série 189, no
+        # padrão das páginas de indicador, com data-segue-tema), e a
+        # linha de crédito é a que a Retransmissora gera para a série.
+        sec = amostra()
+        self.assertIn('<iframe data-segue-tema src="/embed.html?s=189&amp;tema=claro&amp;h=320"', sec)
+        self.assertIn('title="IGP-M, variação mensal: gráfico dos últimos 24 meses"', sec)
+        self.assertIn('href="../indicadores/igp-m/"', sec)
+        self.assertIn("IGP-M no Observatório de Taxas</a>, com fonte oficial e histórico desde 2015", sec)
+        self.assertIn('href="../noticias/igp-m-dezembro-2026-fecha-ano-6-73-por-cento/"', sec)
 
     def test_voz_do_projeto(self):
         corpo = artigo()
