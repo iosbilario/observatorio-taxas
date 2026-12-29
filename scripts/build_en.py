@@ -39,6 +39,12 @@ BASE = "https://observatoriodetaxas.tec.br"
 KAGGLE_URL = "https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas"
 HUGGINGFACE_URL = "https://huggingface.co/datasets/iosbilario/observatorio-de-taxas"
 NOTEBOOK_URL = "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset"
+WRITEUP_URL = "https://www.kaggle.com/writeups/iosbilario/observatrio-de-taxas-an-open-dataset-of-brazilia"
+ZENODO_DATASET_URL = "https://zenodo.org/records/25758474"
+DOI_DATASET_ZENODO_URL = "https://doi.org/10.5281/zenodo.25758473"
+FIGSHARE_DATASET_URL = "https://doi.org/10.6084/m9.figshare.35510752"
+FIGSHARE_NOTEBOOKS_URL = "https://doi.org/10.6084/m9.figshare.35510770"
+FIGSHARE_COLECAO_URL = "https://doi.org/10.6084/m9.figshare.c.8945494"
 DOI_CONCEITO_URL = "https://doi.org/10.5281/zenodo.24151062"
 
 MESES_EN = ["January", "February", "March", "April", "May", "June", "July",
@@ -641,6 +647,16 @@ card and the files to download or read from code.</p>
 <p><a href="{NOTEBOOK_URL}">Public notebook on Kaggle</a>: a Python notebook that opens the
 dataset and explores the Selic rate, the IPCA, the PTAX exchange rate and fuel prices, ready to
 run and adapt.</p>
+<p><a href="{WRITEUP_URL}">Writeup on Kaggle</a>: an article that presents the dataset and
+reads it through ten notebooks, each one answering a question with the package alone, from what
+R$ 100 from January 2015 buy today to the median overdraft and revolving credit card rates
+across institutions.</p>
+<p><a href="{ZENODO_DATASET_URL}">Dataset on Zenodo</a>: the same package archived under the
+concept DOI <a href="{DOI_DATASET_ZENODO_URL}">10.5281/zenodo.25758473</a>, which always
+resolves to the latest monthly version of the dataset.</p>
+<p><a href="{FIGSHARE_DATASET_URL}">Dataset on Figshare</a>: the same package under CC BY 4.0,
+with the <a href="{FIGSHARE_NOTEBOOKS_URL}">analysis notebooks</a> as a companion item and both
+gathered in a <a href="{FIGSHARE_COLECAO_URL}">collection</a>, each record with its own DOI.</p>
 <p>Licenses follow each producer, as on the rest of this page: the SGS series and the credit
 rates are under the Central Bank of Brazil's ODbL 1.0, with attribution, and fuel prices are free
 to use with attribution to ANP under Decree 8,777/2016. Full terms are in LICENSE-DADOS.md,

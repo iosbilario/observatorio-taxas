@@ -56,6 +56,16 @@ class TestCsv(unittest.TestCase):
         self.assertIn(
             "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset",
             html)
+        self.assertIn(
+            "https://www.kaggle.com/writeups/iosbilario/observatrio-de-taxas-an-open-dataset-of-brazilia",
+            html)
+        self.assertIn("https://zenodo.org/records/25758474", html)
+        self.assertIn("10.5281/zenodo.25758473", html)
+        self.assertIn("10.6084/m9.figshare.35510752", html)
+        self.assertIn("10.6084/m9.figshare.35510770", html)
+        self.assertIn("10.6084/m9.figshare.c.8945494", html)
+        # Mendeley segue em moderação, sem DOI ativo: não pode ser listado.
+        self.assertNotIn("10.17632", html)
         self.assertIn("105 arquivos de dados", html)
         self.assertIn("Decreto nº 8.777/2016", html)
         self.assertIn("10.5281/zenodo.24151062", html)
@@ -68,6 +78,17 @@ class TestCsv(unittest.TestCase):
         self.assertIn(
             "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset",
             html)
+        self.assertIn(
+            "https://www.kaggle.com/writeups/iosbilario/observatrio-de-taxas-an-open-dataset-of-brazilia",
+            html)
+        self.assertIn("Writeup on Kaggle", html)
+        self.assertIn("https://zenodo.org/records/25758474", html)
+        self.assertIn("10.5281/zenodo.25758473", html)
+        self.assertIn("10.6084/m9.figshare.35510752", html)
+        self.assertIn("10.6084/m9.figshare.35510770", html)
+        self.assertIn("10.6084/m9.figshare.c.8945494", html)
+        # Mendeley is still in moderation, with no active DOI: not listed.
+        self.assertNotIn("10.17632", html)
 
     def test_pagina_do_indicador_liga_o_csv(self):
         html = (DOCS / "indicadores" / "meta-selic" / "index.html").read_text(encoding="utf-8")

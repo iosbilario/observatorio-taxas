@@ -21,6 +21,12 @@ DOI_VERSAO_190 = "10.5281/zenodo.24517515"   # conferido em /api/records/2451751
 DOI_VERSAO_1100 = "10.5281/zenodo.24593722"  # conferido em /api/records/24593722
 DOI_VERSAO_1110 = "10.5281/zenodo.25076309"  # conferido em /api/records/25076309
 DOIS_REAIS = {DOI_CONCEITO, DOI_VERSAO_160, DOI_VERSAO_170, DOI_VERSAO_180, DOI_VERSAO_190, DOI_VERSAO_1100, DOI_VERSAO_1110}
+# DOIs do dataset aberto (não do software), dos depósitos de 29/12/2026,
+# conferidos nas páginas públicas de cada registro na data do depósito.
+DOI_DATASET_ZENODO = "10.5281/zenodo.25758473"        # conceito do dataset (registro 25758474)
+DOI_DATASET_FIGSHARE = "10.6084/m9.figshare.35510752"
+DOI_COLECAO_FIGSHARE = "10.6084/m9.figshare.c.8945494"
+DOIS_DATASET = {DOI_DATASET_ZENODO, DOI_DATASET_FIGSHARE, DOI_COLECAO_FIGSHARE}
 REGISTROS_REAIS = {"24151063", "24195784", "24208300", "24517515", "24593722", "25076309"}
 FORA = ("data/", "docs/data/", "docs/reajuste/", "docs/correcao/", "docs/indicadores/", "docs/guias/",
         "docs/divulgacoes/", "docs/mudancas/", "docs/feed.xml", "CHANGELOG.md",
@@ -125,8 +131,8 @@ class TestReleasePreparada(unittest.TestCase):
     def test_so_os_dois_reais_conferidos_no_zenodo(self):
         for rel in DOCS_MD + ["CITATION.cff", "docs/sobre/index.html"]:
             t = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertTrue(set(re.findall(r"10\.5281/zenodo\.\d+", t)) <= DOIS_REAIS, rel)
-            self.assertNotRegex(t, r"(?i)doi\.org/10\.(?!5281/zenodo\.(?:2415106[23]|24195784|24208300|24517515|24593722|25076309)\b)", rel)
+            self.assertTrue(set(re.findall(r"10\.5281/zenodo\.\d+", t)) <= DOIS_REAIS | {DOI_DATASET_ZENODO}, rel)
+            self.assertNotRegex(t, r"(?i)doi\.org/10\.(?!5281/zenodo\.(?:2415106[23]|24195784|24208300|24517515|24593722|25076309|25758473)\b|6084/m9\.figshare\.(?:35510752|c\.8945494)\b)", rel)
             for rec in re.findall(r"zenodo\.org/records?/(\d+)", t):
                 self.assertIn(rec, REGISTROS_REAIS, rel)
 
