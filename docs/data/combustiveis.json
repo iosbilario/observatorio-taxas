@@ -7,7 +7,7 @@
   "base_legal": "Decreto nº 8.777/2016 (Política de Dados Abertos do Poder Executivo federal)",
   "termos": "Dados abertos, com reutilização livre e atribuição à ANP. A agência não nomeia uma licença fechada para a série; o Plano de Dados Abertos da ANP 2026-2028 tem por objetivo ampliar a reutilização dos dados públicos."
  },
- "coletado_em": "2026-12-27",
+ "coletado_em": "2026-12-29",
  "semanas": {
   "2026-11-08": {
    "inicio": "2026-11-08",
@@ -3371,6 +3371,567 @@
       "desvio": 5.324,
       "minimo": 120.0,
       "maximo": 145.0
+     }
+    }
+   }
+  },
+  "2026-12-20": {
+   "inicio": "2026-12-20",
+   "fim": "2026-12-26",
+   "brasil": {
+    "etanol": {
+     "postos": 3555,
+     "unidade": "R$/l",
+     "medio": 4.38,
+     "desvio": 0.421,
+     "minimo": 3.24,
+     "maximo": 6.6
+    },
+    "gasolina-comum": {
+     "postos": 4205,
+     "unidade": "R$/l",
+     "medio": 6.44,
+     "desvio": 0.399,
+     "minimo": 5.19,
+     "maximo": 8.99
+    },
+    "glp": {
+     "postos": 3050,
+     "unidade": "R$/13kg",
+     "medio": 116.0,
+     "desvio": 12.812,
+     "minimo": 79.99,
+     "maximo": 161.0
+    },
+    "gnv": {
+     "postos": 309,
+     "unidade": "R$/m³",
+     "medio": 4.87,
+     "desvio": 0.575,
+     "minimo": 3.99,
+     "maximo": 6.69
+    },
+    "diesel": {
+     "postos": 1675,
+     "unidade": "R$/l",
+     "medio": 6.73,
+     "desvio": 0.456,
+     "minimo": 5.64,
+     "maximo": 8.89
+    }
+   },
+   "estados": {
+    "AC": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 15,
+      "unidade": "R$/l",
+      "medio": 7.39,
+      "desvio": 0.473,
+      "minimo": 6.76,
+      "maximo": 8.26
+     },
+     "glp": {
+      "postos": 28,
+      "unidade": "R$/13kg",
+      "medio": 127.8,
+      "desvio": 7.483,
+      "minimo": 115.0,
+      "maximo": 140.0
+     }
+    },
+    "AL": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 59,
+      "unidade": "R$/l",
+      "medio": 6.43,
+      "desvio": 0.513,
+      "minimo": 5.79,
+      "maximo": 7.67
+     },
+     "glp": {
+      "postos": 48,
+      "unidade": "R$/13kg",
+      "medio": 107.69,
+      "desvio": 6.497,
+      "minimo": 87.99,
+      "maximo": 120.0
+     }
+    },
+    "AP": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 18,
+      "unidade": "R$/l",
+      "medio": 6.24,
+      "desvio": 0.194,
+      "minimo": 6.04,
+      "maximo": 6.54
+     },
+     "glp": {
+      "postos": 9,
+      "unidade": "R$/13kg",
+      "medio": 134.29,
+      "desvio": 4.5,
+      "minimo": 125.0,
+      "maximo": 139.0
+     }
+    },
+    "AM": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 54,
+      "unidade": "R$/l",
+      "medio": 6.3,
+      "desvio": 0.992,
+      "minimo": 5.67,
+      "maximo": 8.99
+     },
+     "glp": {
+      "postos": 78,
+      "unidade": "R$/13kg",
+      "medio": 132.41,
+      "desvio": 6.505,
+      "minimo": 118.0,
+      "maximo": 150.0
+     }
+    },
+    "BA": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 239,
+      "unidade": "R$/l",
+      "medio": 6.41,
+      "desvio": 0.333,
+      "minimo": 5.78,
+      "maximo": 7.39
+     },
+     "glp": {
+      "postos": 161,
+      "unidade": "R$/13kg",
+      "medio": 123.82,
+      "desvio": 13.206,
+      "minimo": 87.99,
+      "maximo": 155.0
+     }
+    },
+    "CE": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 134,
+      "unidade": "R$/l",
+      "medio": 6.66,
+      "desvio": 0.245,
+      "minimo": 5.72,
+      "maximo": 6.99
+     },
+     "glp": {
+      "postos": 84,
+      "unidade": "R$/13kg",
+      "medio": 117.87,
+      "desvio": 8.71,
+      "minimo": 100.0,
+      "maximo": 135.0
+     }
+    },
+    "DF": {
+     "regiao": "Centro-Oeste",
+     "gasolina-comum": {
+      "postos": 50,
+      "unidade": "R$/l",
+      "medio": 6.46,
+      "desvio": 0.14,
+      "minimo": 6.15,
+      "maximo": 6.69
+     },
+     "glp": {
+      "postos": 33,
+      "unidade": "R$/13kg",
+      "medio": 108.77,
+      "desvio": 4.521,
+      "minimo": 100.0,
+      "maximo": 119.99
+     }
+    },
+    "ES": {
+     "regiao": "Sudeste",
+     "gasolina-comum": {
+      "postos": 76,
+      "unidade": "R$/l",
+      "medio": 6.51,
+      "desvio": 0.191,
+      "minimo": 6.12,
+      "maximo": 7.29
+     },
+     "glp": {
+      "postos": 60,
+      "unidade": "R$/13kg",
+      "medio": 106.51,
+      "desvio": 6.969,
+      "minimo": 94.99,
+      "maximo": 120.0
+     }
+    },
+    "GO": {
+     "regiao": "Centro-Oeste",
+     "gasolina-comum": {
+      "postos": 157,
+      "unidade": "R$/l",
+      "medio": 6.25,
+      "desvio": 0.309,
+      "minimo": 5.19,
+      "maximo": 6.84
+     },
+     "glp": {
+      "postos": 143,
+      "unidade": "R$/13kg",
+      "medio": 113.31,
+      "desvio": 10.665,
+      "minimo": 84.0,
+      "maximo": 138.0
+     }
+    },
+    "MA": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 110,
+      "unidade": "R$/l",
+      "medio": 6.12,
+      "desvio": 0.42,
+      "minimo": 5.73,
+      "maximo": 7.54
+     },
+     "glp": {
+      "postos": 89,
+      "unidade": "R$/13kg",
+      "medio": 131.95,
+      "desvio": 7.596,
+      "minimo": 110.0,
+      "maximo": 140.0
+     }
+    },
+    "MT": {
+     "regiao": "Centro-Oeste",
+     "gasolina-comum": {
+      "postos": 86,
+      "unidade": "R$/l",
+      "medio": 6.69,
+      "desvio": 0.273,
+      "minimo": 5.73,
+      "maximo": 7.07
+     },
+     "glp": {
+      "postos": 85,
+      "unidade": "R$/13kg",
+      "medio": 128.84,
+      "desvio": 12.137,
+      "minimo": 95.0,
+      "maximo": 145.0
+     }
+    },
+    "MS": {
+     "regiao": "Centro-Oeste",
+     "gasolina-comum": {
+      "postos": 61,
+      "unidade": "R$/l",
+      "medio": 6.42,
+      "desvio": 0.269,
+      "minimo": 6.05,
+      "maximo": 7.29
+     },
+     "glp": {
+      "postos": 68,
+      "unidade": "R$/13kg",
+      "medio": 120.19,
+      "desvio": 11.67,
+      "minimo": 100.0,
+      "maximo": 145.0
+     }
+    },
+    "MG": {
+     "regiao": "Sudeste",
+     "gasolina-comum": {
+      "postos": 418,
+      "unidade": "R$/l",
+      "medio": 6.36,
+      "desvio": 0.276,
+      "minimo": 5.67,
+      "maximo": 7.19
+     },
+     "glp": {
+      "postos": 328,
+      "unidade": "R$/13kg",
+      "medio": 111.81,
+      "desvio": 11.909,
+      "minimo": 83.0,
+      "maximo": 148.0
+     }
+    },
+    "PA": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 77,
+      "unidade": "R$/l",
+      "medio": 6.26,
+      "desvio": 0.525,
+      "minimo": 5.57,
+      "maximo": 7.49
+     },
+     "glp": {
+      "postos": 72,
+      "unidade": "R$/13kg",
+      "medio": 118.71,
+      "desvio": 11.4,
+      "minimo": 99.0,
+      "maximo": 145.0
+     }
+    },
+    "PB": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 66,
+      "unidade": "R$/l",
+      "medio": 6.22,
+      "desvio": 0.116,
+      "minimo": 5.95,
+      "maximo": 6.49
+     },
+     "glp": {
+      "postos": 57,
+      "unidade": "R$/13kg",
+      "medio": 109.1,
+      "desvio": 8.434,
+      "minimo": 92.99,
+      "maximo": 125.0
+     }
+    },
+    "PR": {
+     "regiao": "Sul",
+     "gasolina-comum": {
+      "postos": 261,
+      "unidade": "R$/l",
+      "medio": 6.67,
+      "desvio": 0.364,
+      "minimo": 5.54,
+      "maximo": 7.38
+     },
+     "glp": {
+      "postos": 222,
+      "unidade": "R$/13kg",
+      "medio": 114.5,
+      "desvio": 9.019,
+      "minimo": 95.0,
+      "maximo": 135.0
+     }
+    },
+    "PE": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 175,
+      "unidade": "R$/l",
+      "medio": 6.6,
+      "desvio": 0.295,
+      "minimo": 5.75,
+      "maximo": 7.29
+     },
+     "glp": {
+      "postos": 105,
+      "unidade": "R$/13kg",
+      "medio": 105.77,
+      "desvio": 9.392,
+      "minimo": 90.0,
+      "maximo": 130.0
+     }
+    },
+    "PI": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 55,
+      "unidade": "R$/l",
+      "medio": 6.43,
+      "desvio": 0.25,
+      "minimo": 5.85,
+      "maximo": 6.89
+     },
+     "glp": {
+      "postos": 24,
+      "unidade": "R$/13kg",
+      "medio": 113.12,
+      "desvio": 7.506,
+      "minimo": 100.0,
+      "maximo": 130.0
+     }
+    },
+    "RJ": {
+     "regiao": "Sudeste",
+     "gasolina-comum": {
+      "postos": 283,
+      "unidade": "R$/l",
+      "medio": 6.62,
+      "desvio": 0.273,
+      "minimo": 6.08,
+      "maximo": 7.59
+     },
+     "glp": {
+      "postos": 154,
+      "unidade": "R$/13kg",
+      "medio": 103.06,
+      "desvio": 15.147,
+      "minimo": 87.0,
+      "maximo": 151.99
+     }
+    },
+    "RN": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 22,
+      "unidade": "R$/l",
+      "medio": 5.97,
+      "desvio": 0.207,
+      "minimo": 5.78,
+      "maximo": 6.49
+     },
+     "glp": {
+      "postos": 24,
+      "unidade": "R$/13kg",
+      "medio": 115.37,
+      "desvio": 8.46,
+      "minimo": 95.0,
+      "maximo": 125.0
+     }
+    },
+    "RS": {
+     "regiao": "Sul",
+     "gasolina-comum": {
+      "postos": 331,
+      "unidade": "R$/l",
+      "medio": 6.37,
+      "desvio": 0.281,
+      "minimo": 5.78,
+      "maximo": 7.44
+     },
+     "glp": {
+      "postos": 280,
+      "unidade": "R$/13kg",
+      "medio": 119.08,
+      "desvio": 10.721,
+      "minimo": 95.0,
+      "maximo": 161.0
+     }
+    },
+    "RO": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 63,
+      "unidade": "R$/l",
+      "medio": 7.39,
+      "desvio": 0.164,
+      "minimo": 7.11,
+      "maximo": 8.29
+     },
+     "glp": {
+      "postos": 57,
+      "unidade": "R$/13kg",
+      "medio": 130.89,
+      "desvio": 8.55,
+      "minimo": 115.0,
+      "maximo": 150.0
+     }
+    },
+    "RR": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 14,
+      "unidade": "R$/l",
+      "medio": 7.57,
+      "desvio": 0.0,
+      "minimo": 7.57,
+      "maximo": 7.57
+     },
+     "glp": {
+      "postos": 21,
+      "unidade": "R$/13kg",
+      "medio": 145.04,
+      "desvio": 6.103,
+      "minimo": 135.0,
+      "maximo": 156.0
+     }
+    },
+    "SC": {
+     "regiao": "Sul",
+     "gasolina-comum": {
+      "postos": 165,
+      "unidade": "R$/l",
+      "medio": 6.31,
+      "desvio": 0.265,
+      "minimo": 5.67,
+      "maximo": 6.99
+     },
+     "glp": {
+      "postos": 97,
+      "unidade": "R$/13kg",
+      "medio": 121.73,
+      "desvio": 12.116,
+      "minimo": 94.99,
+      "maximo": 145.0
+     }
+    },
+    "SP": {
+     "regiao": "Sudeste",
+     "gasolina-comum": {
+      "postos": 1140,
+      "unidade": "R$/l",
+      "medio": 6.36,
+      "desvio": 0.397,
+      "minimo": 5.39,
+      "maximo": 8.97
+     },
+     "glp": {
+      "postos": 663,
+      "unidade": "R$/13kg",
+      "medio": 117.76,
+      "desvio": 11.535,
+      "minimo": 79.99,
+      "maximo": 150.0
+     }
+    },
+    "SE": {
+     "regiao": "Nordeste",
+     "gasolina-comum": {
+      "postos": 37,
+      "unidade": "R$/l",
+      "medio": 6.81,
+      "desvio": 0.078,
+      "minimo": 6.7,
+      "maximo": 6.89
+     },
+     "glp": {
+      "postos": 34,
+      "unidade": "R$/13kg",
+      "medio": 112.88,
+      "desvio": 3.908,
+      "minimo": 100.0,
+      "maximo": 120.0
+     }
+    },
+    "TO": {
+     "regiao": "Norte",
+     "gasolina-comum": {
+      "postos": 39,
+      "unidade": "R$/l",
+      "medio": 6.95,
+      "desvio": 0.218,
+      "minimo": 6.38,
+      "maximo": 7.29
+     },
+     "glp": {
+      "postos": 26,
+      "unidade": "R$/13kg",
+      "medio": 133.65,
+      "desvio": 6.493,
+      "minimo": 125.0,
+      "maximo": 146.0
      }
     }
    }

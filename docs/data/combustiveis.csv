@@ -1,63 +1,63 @@
 ﻿granularidade;abrangencia;produto;referencia;unidade;preco_medio;preco_minimo;preco_maximo;postos_pesquisados
-semanal;Brasil;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,45;5,19;8,99;4289
-semanal;Brasil;Etanol hidratado;13/12/2026 a 19/12/2026;R$/l;4,38;3,59;6,6;3661
-semanal;Brasil;Óleo diesel;13/12/2026 a 19/12/2026;R$/l;6,8;5,75;8,89;1726
-semanal;Brasil;GNV;13/12/2026 a 19/12/2026;R$/m³;4,84;3,99;6,55;318
-semanal;Brasil;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;116,06;79,99;161,0;3134
-semanal;Acre;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,37;6,99;8,26;15
-semanal;Acre;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;127,65;115,0;140,0;28
-semanal;Alagoas;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;6,22;7,67;59
-semanal;Alagoas;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;107,72;87,99;120,0;48
-semanal;Amapá;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,44;6,15;6,6;6
-semanal;Amapá;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;136,66;135,0;138,0;3
-semanal;Amazonas;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,45;5,97;8,99;54
-semanal;Amazonas;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;132,43;118,0;150,0;78
-semanal;Bahia;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;5,88;7,39;212
-semanal;Bahia;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;123,22;85,99;150,0;157
-semanal;Ceará;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,73;5,62;7,2;133
-semanal;Ceará;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;117,28;100,0;135,0;78
-semanal;Distrito Federal;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,5;6,18;6,69;50
-semanal;Distrito Federal;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;107,39;100,0;119,99;32
-semanal;Espírito Santo;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,44;6,09;7,19;86
-semanal;Espírito Santo;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;106,71;96,99;120,0;62
-semanal;Goiás;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,46;5,19;6,87;177
-semanal;Goiás;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,91;84,0;138,0;138
-semanal;Maranhão;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,17;5,59;7,54;108
-semanal;Maranhão;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;132,32;110,0;140,0;88
-semanal;Mato Grosso;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,7;5,73;7,07;83
-semanal;Mato Grosso;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;127,77;95,0;145,0;84
-semanal;Mato Grosso do Sul;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,41;6,05;7,29;58
-semanal;Mato Grosso do Sul;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;119,39;100,0;160,0;63
-semanal;Minas Gerais;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,36;5,67;6,99;436
-semanal;Minas Gerais;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,42;80,0;148,0;354
-semanal;Pará;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,34;5,57;7,42;90
-semanal;Pará;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;116,68;89,5;145,0;96
-semanal;Paraíba;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,23;5,99;6,55;67
-semanal;Paraíba;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;109,81;92,99;125,0;52
-semanal;Paraná;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,67;5,57;7,38;257
-semanal;Paraná;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;114,8;95,0;135,0;216
-semanal;Pernambuco;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,64;5,79;7,29;175
-semanal;Pernambuco;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;105,06;90,0;130,0;127
-semanal;Piauí;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,47;5,85;6,89;54
-semanal;Piauí;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,64;99,99;130,0;22
-semanal;Rio de Janeiro;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,6;6,08;7,59;285
-semanal;Rio de Janeiro;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;105,0;85,0;151,99;147
-semanal;Rio Grande do Norte;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;5,99;5,78;6,79;28
-semanal;Rio Grande do Norte;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;118,17;97,0;135,0;29
-semanal;Rio Grande do Sul;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,32;5,85;7,43;333
-semanal;Rio Grande do Sul;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;119,24;95,0;161,0;273
-semanal;Rondônia;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,4;6,99;8,29;63
-semanal;Rondônia;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;130,91;115,0;150,0;57
-semanal;Roraima;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;7,57;7,57;7,57;15
-semanal;Roraima;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;145,04;135,0;156,0;21
-semanal;Santa Catarina;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,33;5,75;6,99;167
-semanal;Santa Catarina;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;121,58;94,99;145,0;91
-semanal;São Paulo;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,37;5,29;8,97;1201
-semanal;São Paulo;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;117,68;79,99;150,0;718
-semanal;Sergipe;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,83;6,7;6,92;32
-semanal;Sergipe;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;112,69;100,0;120,0;35
-semanal;Tocantins;Gasolina comum;13/12/2026 a 19/12/2026;R$/l;6,79;5,85;7,29;45
-semanal;Tocantins;Botijão de gás (GLP P13);13/12/2026 a 19/12/2026;R$/13kg;134,1;120,0;145,0;37
+semanal;Brasil;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,44;5,19;8,99;4205
+semanal;Brasil;Etanol hidratado;20/12/2026 a 26/12/2026;R$/l;4,38;3,24;6,6;3555
+semanal;Brasil;Óleo diesel;20/12/2026 a 26/12/2026;R$/l;6,73;5,64;8,89;1675
+semanal;Brasil;GNV;20/12/2026 a 26/12/2026;R$/m³;4,87;3,99;6,69;309
+semanal;Brasil;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;116,0;79,99;161,0;3050
+semanal;Acre;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;7,39;6,76;8,26;15
+semanal;Acre;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;127,8;115,0;140,0;28
+semanal;Alagoas;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,43;5,79;7,67;59
+semanal;Alagoas;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;107,69;87,99;120,0;48
+semanal;Amapá;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,24;6,04;6,54;18
+semanal;Amapá;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;134,29;125,0;139,0;9
+semanal;Amazonas;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,3;5,67;8,99;54
+semanal;Amazonas;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;132,41;118,0;150,0;78
+semanal;Bahia;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,41;5,78;7,39;239
+semanal;Bahia;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;123,82;87,99;155,0;161
+semanal;Ceará;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,66;5,72;6,99;134
+semanal;Ceará;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;117,87;100,0;135,0;84
+semanal;Distrito Federal;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,46;6,15;6,69;50
+semanal;Distrito Federal;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;108,77;100,0;119,99;33
+semanal;Espírito Santo;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,51;6,12;7,29;76
+semanal;Espírito Santo;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;106,51;94,99;120,0;60
+semanal;Goiás;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,25;5,19;6,84;157
+semanal;Goiás;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;113,31;84,0;138,0;143
+semanal;Maranhão;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,12;5,73;7,54;110
+semanal;Maranhão;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;131,95;110,0;140,0;89
+semanal;Mato Grosso;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,69;5,73;7,07;86
+semanal;Mato Grosso;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;128,84;95,0;145,0;85
+semanal;Mato Grosso do Sul;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,42;6,05;7,29;61
+semanal;Mato Grosso do Sul;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;120,19;100,0;145,0;68
+semanal;Minas Gerais;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,36;5,67;7,19;418
+semanal;Minas Gerais;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;111,81;83,0;148,0;328
+semanal;Pará;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,26;5,57;7,49;77
+semanal;Pará;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;118,71;99,0;145,0;72
+semanal;Paraíba;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,22;5,95;6,49;66
+semanal;Paraíba;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;109,1;92,99;125,0;57
+semanal;Paraná;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,67;5,54;7,38;261
+semanal;Paraná;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;114,5;95,0;135,0;222
+semanal;Pernambuco;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,6;5,75;7,29;175
+semanal;Pernambuco;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;105,77;90,0;130,0;105
+semanal;Piauí;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,43;5,85;6,89;55
+semanal;Piauí;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;113,12;100,0;130,0;24
+semanal;Rio de Janeiro;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,62;6,08;7,59;283
+semanal;Rio de Janeiro;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;103,06;87,0;151,99;154
+semanal;Rio Grande do Norte;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;5,97;5,78;6,49;22
+semanal;Rio Grande do Norte;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;115,37;95,0;125,0;24
+semanal;Rio Grande do Sul;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,37;5,78;7,44;331
+semanal;Rio Grande do Sul;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;119,08;95,0;161,0;280
+semanal;Rondônia;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;7,39;7,11;8,29;63
+semanal;Rondônia;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;130,89;115,0;150,0;57
+semanal;Roraima;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;7,57;7,57;7,57;14
+semanal;Roraima;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;145,04;135,0;156,0;21
+semanal;Santa Catarina;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,31;5,67;6,99;165
+semanal;Santa Catarina;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;121,73;94,99;145,0;97
+semanal;São Paulo;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,36;5,39;8,97;1140
+semanal;São Paulo;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;117,76;79,99;150,0;663
+semanal;Sergipe;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,81;6,7;6,89;37
+semanal;Sergipe;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;112,88;100,0;120,0;34
+semanal;Tocantins;Gasolina comum;20/12/2026 a 26/12/2026;R$/l;6,95;6,38;7,29;39
+semanal;Tocantins;Botijão de gás (GLP P13);20/12/2026 a 26/12/2026;R$/13kg;133,65;125,0;146,0;26
 mensal;Brasil;Gasolina comum;07/2001;R$/l;1,6814;;;18708
 mensal;Brasil;Gasolina comum;08/2001;R$/l;1,711;;;29950
 mensal;Brasil;Gasolina comum;09/2001;R$/l;1,718;;;34530
