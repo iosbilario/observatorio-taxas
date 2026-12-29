@@ -234,23 +234,39 @@ class Pagina(unittest.TestCase):
 
 class Menu(unittest.TestCase):
 
-    def test_calculadoras_e_conferir_uma_afirmacao(self):
+    def test_menu_do_estudo_de_navegacao(self):
+        # Composição do estudo de 28/12/2026: Calculadoras aponta para o hub
+        # /calculadoras/ (não mais para o reajuste), juros e combustíveis
+        # entram, Rebobinador e VAR saem do menu (seguem no Explore da home
+        # e no rodapé).
         nav = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
         itens = re.findall(r'data-nav="([a-z]+)"[^>]*>([^<]+)</a>', nav)
         self.assertLessEqual(len(itens), 6)
         self.assertIn(("calculadoras", "Calculadoras"), itens)
-        self.assertIn(("var", "Conferir uma afirmação"), itens)
-        self.assertIn('href="{{P}}reajuste/index.html" data-nav="calculadoras"', nav)
-        self.assertIn('title="VAR da Economia"', nav)
+        self.assertIn(("juros", "Juros por banco"), itens)
+        self.assertIn(("combustiveis", "Combustíveis"), itens)
+        self.assertNotIn(("var", "Conferir uma afirmação"), itens)
+        self.assertNotIn(("rebobinador", "Rebobinador"), itens)
+        self.assertIn('href="{{P}}calculadoras/" data-nav="calculadoras"', nav)
+        self.assertNotIn('href="{{P}}reajuste/index.html" data-nav="calculadoras"', nav)
 
     def test_item_ativo_nas_calculadoras(self):
         for rel in ("reajuste/index.html", "correcao/ipca/index.html", "comparador/index.html",
-                    "simulador-cdi/index.html"):
+                    "simulador-cdi/index.html", "calculadoras/index.html",
+                    "comparador-renda-fixa/index.html", "darf-em-atraso/index.html",
+                    "emprestimos-e-financiamentos/index.html", "preco-medio/index.html"):
             html = (DOCS / rel).read_text(encoding="utf-8")
             self.assertIn('data-nav="calculadoras" aria-current="page">Calculadoras', html, rel)
+        for rel, chave, rotulo in (("taxas-de-juros/index.html", "juros", "Juros por banco"),
+                                   ("combustiveis/index.html", "combustiveis", "Combustíveis")):
+            html = (DOCS / rel).read_text(encoding="utf-8")
+            self.assertIn(f'data-nav="{chave}" aria-current="page">{rotulo}', html, rel)
+        # Sem item no menu, sem aria-current: a página segue no ar e no Explore.
         var = (DOCS / "var.html").read_text(encoding="utf-8")
         self.assertIn("<h1 class=\"titulo\">VAR da Economia</h1>", var)
-        self.assertIn('data-nav="var" aria-current="page" title="VAR da Economia">Conferir uma afirmação', var)
+        self.assertNotIn('data-nav="var"', var)
+        rebobinar = (DOCS / "rebobinar.html").read_text(encoding="utf-8")
+        self.assertNotIn('data-nav="rebobinador"', rebobinar)
 
 
 if __name__ == "__main__":
