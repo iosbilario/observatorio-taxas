@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "cf0e41c81b2cd483",
+  "hash": "f7d12f914d883661",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1572,7 +1572,7 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "14f6577c3a71d0c0",
+  "hash": "a41da79c84d58afe",
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
@@ -1610,6 +1610,10 @@
  "https://observatoriodetaxas.tec.br/noticias/igp-10-dezembro-2026-atacado-alivia-consumo-nao/": {
   "hash": "2557c7109f04b85a",
   "lastmod": "2026-12-28"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/igp-m-dezembro-2026-fecha-ano-6-73-por-cento/": {
+  "hash": "748ec44a36e964aa",
+  "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/inadimplencia-recorde-novembro-2026-juros-50-por-cento/": {
   "hash": "fa6c16a89a4980fe",
