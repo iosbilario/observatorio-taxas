@@ -14,9 +14,12 @@ HOME = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 HOME_EN = (ROOT / "docs" / "en" / "index.html").read_text(encoding="utf-8")
 
 SECOES = [
-    "divulgacoes-sec", "novidades-sec", "noticias-sec", "guias-sec",
-    "catalogo", "reajuste-sec", "rebobinar-sec", "retransmissora-sec",
-    "faq-sec", "redacoes",
+    # Ordem do estudo de navegação de 28/12/2026: Notícias (com o par
+    # Guias, 8+4 colunas) e Indicadores por tema sobem para logo depois
+    # das respostas rápidas e da lateral; o restante mantém a ordem.
+    "noticias-sec", "guias-sec", "catalogo",
+    "divulgacoes-sec", "novidades-sec", "reajuste-sec", "rebobinar-sec",
+    "retransmissora-sec", "faq-sec", "redacoes",
 ]
 
 TITULOS = [
