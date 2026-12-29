@@ -45,8 +45,26 @@
   VLibras carrega com a página: o acessibilidade.js só busca o script
   oficial no primeiro toque no botão (a CSP das páginas em português
   libera as origens do serviço, via garante_csp_vlibras do sync_nav).
+
+  A busca global (paleta de comando no padrão do Refy Design) mora
+  neste partial: o botão da lupa no header e a paleta logo depois do
+  </header>, nos dois idiomas. Os dois nascem `hidden`: quem desoculta
+  o botão e dá vida à paleta é o docs/busca.js (inserido pelo
+  garante_script_busca do sync_nav), que só busca o índice
+  (docs/data/busca.json, gerado por scripts/build_busca.py) na
+  primeira abertura. O endereço do índice vai no atributo
+  data-busca-url do header, absoluto a partir da raiz e igual em
+  toda página, para o cabeçalho não mudar com a profundidade; o
+  prefixo relativo dos destinos vem do data-meta-url, o mecanismo
+  que a navegação já usa. Sem JavaScript, nada aparece e o site segue como
+  está. Na barra a pílula de 1120px já está cheia (a conta está junto
+  do .nav-caixa no nav.css), então o gatilho é a lupa de 44px; a
+  forma de campo aparece no celular estreito, onde a barra empilha e
+  ele ocupa uma linha inteira. A teclinha "Ctrl K" do padrão original
+  não coube na pílula: o atalho vive no aria-label, no
+  aria-keyshortcuts e nas dicas do rodapé da paleta.
 -->
-<header class="nav-site" data-meta-url="{{P}}data/meta.json">
+<header class="nav-site" data-meta-url="{{P}}data/meta.json" data-busca-url="/data/busca.json">
   <div class="nav-caixa">
     <a class="nav-marca" href="{{P}}index.html"><svg class="nav-marca-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#161B18" stroke="#2C3833"/><polyline class="nav-marca-traco" pathLength="1" points="6,21 12.5,14.5 18,18 26,8" fill="none" stroke="#D9B54A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="nav-marca-ponto" cx="6" cy="21" r="2.1" fill="#D9B54A"><animateMotion dur="1.1s" begin="0.15s" fill="freeze" path="M6,21 L12.5,14.5 L18,18 L26,8"/></circle></svg>Observatório de Taxas</a>
     <button class="nav-menu" type="button" data-nav-menu aria-expanded="false" aria-controls="nav-principal" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-menu-abrir" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-fechar" d="M6 6l12 12M18 6L6 18"/></svg><span class="nav-menu-rotulo">Menu</span></button>
@@ -63,8 +81,22 @@
     </a>
     <span class="nav-idioma" role="group" aria-label="Idioma / Language"><span class="nav-idioma-atual" aria-current="true">PT</span><a href="{{LANG_HREF}}" hreflang="en" lang="en" aria-label="EN, English version">EN</a></span>
     <button class="nav-tema" type="button" data-tema-botao hidden aria-label="Mudar para o modo escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-tema-lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="nav-tema-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <button class="nav-busca" type="button" data-busca-botao hidden aria-haspopup="dialog" aria-label="Buscar no site (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg><span class="nav-busca-texto" aria-hidden="true">Buscar…</span></button>
   </div>
 </header>
+<div class="busca-fundo" data-busca-fundo hidden>
+  <div class="busca-paleta" role="dialog" aria-modal="true" aria-label="Buscar no Observatório de Taxas">
+    <div class="busca-campo">
+      <svg class="busca-lupa" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg>
+      <input class="busca-entrada" type="text" data-busca-entrada role="combobox" aria-expanded="false" aria-controls="busca-resultados" aria-autocomplete="list" aria-label="Buscar no site" placeholder="Buscar indicadores, calculadoras, páginas…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button class="busca-fechar" type="button" data-busca-fechar aria-label="Fechar a busca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="busca-status" data-busca-status role="status" hidden></p>
+    <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
+    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
+  </div>
+</div>
 <button class="a11y-botao" type="button" data-a11y-botao hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Acessibilidade: abrir o painel de ajustes"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></button>
 <button class="a11y-libras-botao" type="button" data-a11y-libras hidden aria-pressed="false" aria-label="Libras: abrir o tradutor VLibras"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.9 12.8v1.8a5.3 5.3 0 0 0 10.6 0v-1.8"/><path d="M8.6 11.8V5.4"/><path d="M11.2 11.8V4.2"/><path d="M13.8 11.8V5.4"/><path d="M16.3 11.8V7.2"/><path d="M7.1 15.4L5.0 12.2"/></svg></button>
 <section class="a11y-painel" id="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="a11y-titulo" hidden data-a11y-painel>

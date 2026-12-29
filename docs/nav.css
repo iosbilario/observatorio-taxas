@@ -216,7 +216,7 @@ body.tema-radar {
      quebrar o nome em duas linhas) + GitHub + tema + Menu. Linha 2: links. */
   .nav-caixa {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto auto;
     align-items: center;
     column-gap: .6rem;
     row-gap: 0;
@@ -224,10 +224,11 @@ body.tema-radar {
     min-height: var(--altura-nav);
   }
   .nav-marca { grid-column: 1; grid-row: 1; min-width: 0; white-space: normal; line-height: 1.25; padding: .5rem 0; }
-  .nav-github { grid-column: 2; grid-row: 1; margin-left: 0; }
-  .nav-idioma { grid-column: 3; grid-row: 1; }
-  .nav-site .nav-tema { grid-column: 4; grid-row: 1; margin-left: 0; }
-  .nav-site .nav-menu:not([hidden]) { grid-column: 5; grid-row: 1; }
+  .nav-site .nav-busca { grid-column: 2; grid-row: 1; }
+  .nav-github { grid-column: 3; grid-row: 1; margin-left: 0; }
+  .nav-idioma { grid-column: 4; grid-row: 1; }
+  .nav-site .nav-tema { grid-column: 5; grid-row: 1; margin-left: 0; }
+  .nav-site .nav-menu:not([hidden]) { grid-column: 6; grid-row: 1; }
   .nav-itens {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -292,6 +293,14 @@ body.tema-radar {
      nos controles de 44px em 390px de largura. */
   .nav-marca { font-size: 15px; gap: .45rem; }
   .nav-marca-logo { width: 22px; height: 22px; border-radius: 7px; }
+  /* Com a busca em linha própria neste tamanho (bloco da busca
+     global, mais abaixo), GitHub e idioma voltam às colunas 2 e 3 da
+     primeira linha. As regras moram aqui, junto dos demais ajustes
+     da barra em 480px, e não no bloco da busca: a regra base de cada
+     controle continua sendo a última regra simples dele no arquivo,
+     que é a invariante que os testes da pílula leem. */
+  .nav-github { grid-column: 2; }
+  .nav-idioma { grid-column: 3; }
 }
 @media (max-width: 400px) {
   .nav-menu-rotulo { display: none; }
@@ -396,6 +405,213 @@ html[data-theme] .nav-site a:focus-visible, html[data-theme] .rodape-site a:focu
 .nav-tema .nav-tema-sol { display: none; }
 html[data-theme="dark"] .nav-tema .nav-tema-sol { display: inline; }
 html[data-theme="dark"] .nav-tema .nav-tema-lua { display: none; }
+
+/* -------------------------------------------------------------------------
+   Busca global (paleta de comando, padrão do Refy Design; docs/busca.js
+   e o índice de scripts/build_busca.py). O botão nasce `hidden` nos
+   partials e só o busca.js o mostra.
+
+   Na barra, o gatilho é a lupa de 44px, como o GitHub e o tema: a
+   pílula tem largura fixa de 1120px e a conta dela (junto do
+   .nav-caixa) já soma ~1016px medidos com as fontes do site; um campo
+   de ~148px (lupa, "Buscar…" e a teclinha) passaria dos 1086px úteis
+   e empurraria o botão de tema para fora, o defeito que o header
+   compacto nasceu para corrigir. A teclinha "Ctrl K" fica no
+   aria-label, no aria-keyshortcuts e nas dicas da paleta. No celular
+   estreito (até 480px) a barra empilha e o gatilho vira o campo: uma
+   linha inteira só para ele, acima dos links.
+   ------------------------------------------------------------------------- */
+.nav-site .nav-busca {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nav-linha);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nav-texto);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.nav-site .nav-busca[hidden] { display: none; }
+.nav-site .nav-busca:hover { color: var(--nav-texto-ativo); border-color: var(--nav-texto); }
+.nav-busca:focus-visible { outline: 2px solid var(--nav-texto-ativo); outline-offset: 2px; }
+html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
+.nav-busca-texto { display: none; }
+
+@media (max-width: 480px) {
+  /* Linha própria para a busca, em forma de campo; os controles da
+     primeira linha voltam às colunas 2 a 5 (GitHub e idioma no bloco
+     de 480px junto dos demais ajustes da barra, acima; tema e menu
+     aqui) e os links descem para a terceira linha. Sem JS o botão
+     some (hidden) e nada muda. */
+  .nav-site .nav-busca:not([hidden]) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 1rem;
+    margin: .55rem 0 .6rem;
+    color: var(--nav-texto);
+  }
+  .nav-busca-texto { display: inline; }
+  .nav-site .nav-tema { grid-column: 4; }
+  .nav-site .nav-menu:not([hidden]) { grid-column: 5; }
+  .nav-site .nav-itens { grid-row: 3; }
+}
+
+/* A paleta em si. As cores vêm dos tokens do tema da página (--surface,
+   --ink-*, --line-soft, --primary), com os tokens do header como
+   reserva para as páginas sem tema (Radar). O campo tem 16px de fonte
+   de propósito: abaixo disso o Safari do iOS dá zoom automático ao
+   focar. A paleta ancora no topo (não no centro) para o teclado
+   virtual do celular não a empurrar para fora da tela. */
+.busca-fundo {
+  --busca-bg: var(--surface, #171C19);
+  --busca-bg-ativa: var(--surface-2, #232A26);
+  --busca-ink: var(--ink-1, var(--nav-texto-ativo, #E9E6DC));
+  --busca-ink-2: var(--ink-2, var(--nav-texto, rgba(233, 230, 220, .78)));
+  --busca-ink-3: var(--ink-3, var(--nav-texto, rgba(233, 230, 220, .62)));
+  --busca-linha: var(--line-soft, var(--nav-linha, rgba(233, 230, 220, .14)));
+  --busca-acento: var(--primary, #F0A32F);
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(4, 6, 5, .55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  font-family: "Source Sans 3", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.busca-fundo[hidden] { display: none; }
+.busca-fundo .busca-paleta {
+  box-sizing: border-box;
+  width: min(640px, calc(100% - 2rem));
+  margin: clamp(.75rem, 8vh, 5rem) auto 0;
+  background: var(--busca-bg);
+  color: var(--busca-ink);
+  border: 1px solid var(--busca-linha);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+  overflow: hidden;
+  animation: busca-entra .16s ease-out;
+}
+@keyframes busca-entra {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busca-fundo .busca-paleta { animation: none; }
+}
+.busca-fundo .busca-campo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--busca-linha);
+}
+.busca-fundo .busca-lupa { flex: none; color: var(--busca-ink-3); }
+.busca-fundo .busca-entrada {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--busca-ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.busca-fundo .busca-entrada::placeholder { color: var(--busca-ink-3); }
+.busca-fundo .busca-fechar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--busca-linha);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--busca-ink-2);
+  cursor: pointer;
+}
+.busca-fundo .busca-fechar:hover { color: var(--busca-ink); }
+.busca-fundo .busca-fechar:focus-visible { outline: 2px solid var(--busca-acento); outline-offset: 2px; }
+.busca-fundo .busca-resultados {
+  max-height: min(46vh, 380px);
+  overflow-y: auto;
+  padding: .4rem;
+}
+.busca-fundo .busca-grupo {
+  padding: .55rem .6rem .25rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--busca-ink-3);
+}
+.busca-fundo .busca-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .45rem .6rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.busca-fundo .busca-item.busca-ativo {
+  background: var(--busca-bg-ativa);
+  box-shadow: inset 2px 0 0 var(--busca-acento);
+}
+.busca-fundo .busca-item-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.busca-fundo .busca-item-nome {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--busca-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.busca-fundo .busca-item-ref { font-size: 12px; color: var(--busca-ink-3); }
+.busca-fundo .busca-item-valor {
+  margin-left: auto;
+  flex: none;
+  font-size: 13px;
+  color: var(--busca-ink-2);
+  white-space: nowrap;
+}
+.busca-fundo .busca-vazio,
+.busca-fundo .busca-status {
+  margin: 0;
+  padding: 1rem;
+  font-size: 14px;
+  color: var(--busca-ink-2);
+}
+.busca-fundo .busca-vazio strong { display: block; font-size: 15px; color: var(--busca-ink); }
+.busca-fundo .busca-rodape {
+  display: flex;
+  gap: 1.1rem;
+  padding: .55rem 1rem;
+  border-top: 1px solid var(--busca-linha);
+  font-size: 12px;
+  color: var(--busca-ink-3);
+}
+.busca-fundo .busca-rodape kbd { font: inherit; font-weight: 600; color: var(--busca-ink-2); }
+@media (max-width: 480px) {
+  .busca-fundo .busca-paleta { margin-top: .75rem; }
+  .busca-fundo .busca-resultados { max-height: 52vh; }
+}
 
 /* -------------------------------------------------------------------------
    Rodapé do site (partials/rodape.html), no fim do <footer> de cada página.

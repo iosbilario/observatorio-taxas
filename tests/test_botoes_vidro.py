@@ -81,6 +81,10 @@ class BotoesVidro(unittest.TestCase):
         # Se uma classe nova aparecer, ela precisa entrar na camada ou
         # nesta lista de exceções deliberadas.
         excecoes = {"nav-menu", "nav-tema", "nav-marca", "nav-github",
+                    # Botão da busca global: controle da barra em
+                    # pílula, com o vidro próprio do nav.css, fora da
+                    # camada como os demais controles da barra.
+                    "nav-busca",
                     "carro-pontos", "slot", "slot${sub ? ", "opt",
                     "blip", "active",
                     # Botões flutuantes do painel de acessibilidade

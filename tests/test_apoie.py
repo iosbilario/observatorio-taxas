@@ -73,7 +73,19 @@ class TestPayloadPix(unittest.TestCase):
         for attr in re.findall(r'(?:href|src|action)="([^"]*)"', h):
             self.assertNotIn("br.gov.bcb.pix", attr)
         self.assertNotRegex(h, r"<form\b")
-        self.assertNotRegex(h, r'<input\b')
+        # Exceção estreita e deliberada: o campo da paleta de busca
+        # global (classe busca-entrada) mora na navegação de todas as
+        # páginas, esta incluída. A guarda existe para barrar
+        # formulário e coleta de dados nesta página, e o campo da
+        # busca não faz nenhum dos dois: não fica dentro de form
+        # nenhum (a guarda acima continua valendo), não envia nada e
+        # só filtra no próprio navegador o índice estático da busca.
+        # Só esse input, identificado pela classe, é retirado antes
+        # da checagem; qualquer outro <input> segue barrado.
+        self.assertEqual(h.count('class="busca-entrada"'), 1)
+        sem_a_busca = re.sub(
+            r'<input\b[^>]*class="busca-entrada"[^>]*>', "", h)
+        self.assertNotRegex(sem_a_busca, r'<input\b')
         self.assertNotRegex(h.lower(), r"\bcpf\b|comprovante")
 
 
