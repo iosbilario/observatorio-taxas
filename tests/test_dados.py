@@ -48,6 +48,27 @@ class TestCsv(unittest.TestCase):
         self.assertIn("ODbL 1.0", html)
         self.assertIn("Como citar", html)
 
+    def test_pagina_dados_tem_secao_dataset_das_series(self):
+        html = (DOCS / "dados" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Dataset das séries", html)
+        self.assertIn("https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas", html)
+        self.assertIn("https://huggingface.co/datasets/iosbilario/observatorio-de-taxas", html)
+        self.assertIn(
+            "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset",
+            html)
+        self.assertIn("105 arquivos de dados", html)
+        self.assertIn("Decreto nº 8.777/2016", html)
+        self.assertIn("10.5281/zenodo.24151062", html)
+
+    def test_pagina_dados_en_tem_secao_dataset(self):
+        html = (DOCS / "en" / "dados" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("The series as a dataset", html)
+        self.assertIn("https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas", html)
+        self.assertIn("https://huggingface.co/datasets/iosbilario/observatorio-de-taxas", html)
+        self.assertIn(
+            "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset",
+            html)
+
     def test_pagina_do_indicador_liga_o_csv(self):
         html = (DOCS / "indicadores" / "meta-selic" / "index.html").read_text(encoding="utf-8")
         self.assertIn("/data/432_history.csv", html)

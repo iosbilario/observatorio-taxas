@@ -37,6 +37,11 @@ DOCS_DATA = ROOT / "docs" / "data"
 OUT_DIR = ROOT / "docs" / "dados"
 BASE_URL = bi.BASE_URL
 DADOS_URL = f"{BASE_URL}/dados/"
+KAGGLE_URL = "https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas"
+HUGGINGFACE_URL = "https://huggingface.co/datasets/iosbilario/observatorio-de-taxas"
+NOTEBOOK_URL = "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset"
+LICENCA_DADOS_URL = "https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md"
+DOI_CONCEITO_URL = "https://doi.org/10.5281/zenodo.24151062"
 
 
 def csv_da_serie(codigo: int) -> str:
@@ -160,14 +165,53 @@ recálculo. Os dados abertos da seção ficam separados dos arquivos do SGS, e a
     return html_bloco, dataset
 
 
+def bloco_dataset(n_series: int) -> str:
+    """A seção do dataset das séries: o mesmo acervo desta página republicado
+    todo mês como dataset aberto no Kaggle e no Hugging Face, com o notebook
+    público que explora o pacote.
+
+    Os números do pacote (105 arquivos de dados, cerca de 3,7 MB) são os da
+    rodada de dezembro de 2026: conferem com a página pública do dataset e
+    com a saída do exportador (scripts/export_datasets.py, que monta 49
+    séries, 98 arquivos de histórico e os arquivos de juros, combustíveis,
+    catálogo, licença e cartão). A republicação é mensal (workflow
+    datasets-mensal.yml, dia 5) e a contagem anda com o acervo, por isso o
+    texto amarra o retrato à rodada em vez de prometer um número fixo.
+    """
+    return f"""
+<section class="card" aria-labelledby="dataset-t"><h2 id="dataset-t">Dataset das séries</h2>
+<p>O acervo completo desta página, as {n_series} séries do Banco Central, as taxas de juros de crédito
+por instituição e os preços de combustíveis da ANP, é republicado todo mês como um dataset aberto
+único, com o histórico de cada série em JSON e em CSV, o catálogo das séries e os termos de uso de
+cada fonte. A republicação é automática, pelo pipeline do próprio repositório, e sai no dia 5 de
+cada mês. Na rodada de dezembro de 2026, o pacote somava 105 arquivos de dados e cerca de 3,7 MB.</p>
+<p><a class="alvo" href="{KAGGLE_URL}">Dataset no Kaggle</a>: a página do dataset na plataforma, com
+a descrição de cada arquivo e dos campos das tabelas.</p>
+<p><a class="alvo" href="{HUGGINGFACE_URL}">Dataset no Hugging Face</a>: o mesmo pacote, com o
+cartão do dataset e os arquivos para baixar ou ler por programa.</p>
+<p><a class="alvo" href="{NOTEBOOK_URL}">Notebook público no Kaggle</a>: um caderno em Python que
+abre o dataset e explora a Selic, o IPCA, a PTAX e os preços de combustíveis, pronto para rodar e
+adaptar.</p>
+<p>As licenças são as de cada produtor, como no restante desta página: as séries do SGS e as taxas de
+juros seguem a ODbL 1.0 do Banco Central do Brasil, com atribuição, e os preços de combustíveis são
+de uso livre com atribuição à ANP, nos termos do Decreto nº 8.777/2016. Os termos completos de cada
+conjunto estão em <a href="{LICENCA_DADOS_URL}">LICENSE-DADOS.md</a>. Para citar o projeto, o
+repositório traz o CITATION.cff (o botão Cite this repository do GitHub) e o DOI de conceito
+<a href="{DOI_CONCEITO_URL}">10.5281/zenodo.24151062</a>, que resolve sempre para a versão mais
+recente, junto da atribuição a cada produtor.</p></section>"""
+
+
 def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None = None,
-           comb_html: str = "", comb_dataset: dict | None = None) -> str:
+           comb_html: str = "", comb_dataset: dict | None = None,
+           dataset_html: str = "") -> str:
     title = "Dados abertos em CSV e JSON | Observatório de Taxas"
     desc = (f"Baixe as {len(linhas)} séries do Observatório de Taxas em CSV pronto para o Excel e em JSON, "
             "com produtor, licença e último dado de cada uma. Séries oficiais do Banco Central, "
             "conferidas em tentativas de hora em hora e versionadas em aberto, as taxas de juros "
             "de crédito por instituição, do serviço Olinda do mesmo Banco Central, e os preços de "
-            "combustíveis do Levantamento de Preços de Combustíveis da ANP.")
+            "combustíveis do Levantamento de Preços de Combustíveis da ANP. O acervo completo "
+            "também é republicado todo mês como dataset aberto no Kaggle e no Hugging Face, com "
+            "um notebook público em Python.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
     catalogo = {
         "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",
@@ -230,7 +274,7 @@ assistentes de IA podem consultar as séries do Banco Central pelo <a href="{BAS
 Quem integra por programa tem a descrição formal de cada arquivo na
 <a href="{BASE_URL}/openapi.json">especificação OpenAPI</a>, que dá para navegar e testar na
 <a href="{BASE_URL}/api/">página da API</a>.</p>
-{"".join(blocos)}{juros_html}{comb_html}
+{"".join(blocos)}{juros_html}{comb_html}{dataset_html}
 <section class="card" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2>
 <p>Para as séries do Banco Central, a licença ODbL pede atribuição. Um formato que resolve: fonte, Banco Central
 do Brasil (SGS, série correspondente); dados via Observatório de Taxas ({DADOS_URL}). Para os preços de
@@ -266,9 +310,11 @@ def main() -> None:
                        "desde": pts[0]["dt"].strftime("%d/%m/%Y")})
     juros_html, juros_dataset = bloco_juros()
     comb_html, comb_dataset = bloco_combustiveis()
+    dataset_html = bloco_dataset(len(linhas))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "index.html").write_text(
-        pagina(linhas, juros_html, juros_dataset, comb_html, comb_dataset), encoding="utf-8")
+        pagina(linhas, juros_html, juros_dataset, comb_html, comb_dataset, dataset_html),
+        encoding="utf-8")
     print(f"Gerados {len(linhas)} CSV em docs/data/ + página em docs/dados/.")
 
 
