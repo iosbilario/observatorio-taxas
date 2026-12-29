@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Barras da taxa de desocupação nos trimestres encerrados de março a novembro de 2026, caindo de 6,1 para 5,0 por cento, com novembro em destaque">
+<rect width="1200" height="675" fill="#0E1210"/>
+<g font-family="Georgia, serif" fill="#E9E6DC">
+<text x="110" y="88" font-size="42" font-weight="bold">Desocupação em 5,0%, a menor da série</text>
+<text x="110" y="128" font-size="25" fill="#9aa39d">Trimestres móveis encerrados em 2026, em por cento. Novembro, em dourado.</text>
+</g>
+<line x1="110" y1="560" x2="1090" y2="560" stroke="#9aa39d" stroke-width="3"/>
+<g>
+<rect x="110" y="224" width="58" height="336" fill="#3FD68F"/>
+<rect x="218" y="272" width="58" height="288" fill="#3FD68F"/>
+<rect x="326" y="304" width="58" height="256" fill="#3FD68F"/>
+<rect x="434" y="336" width="58" height="224" fill="#3FD68F"/>
+<rect x="542" y="352" width="58" height="208" fill="#3FD68F"/>
+<rect x="650" y="352" width="58" height="208" fill="#3FD68F"/>
+<rect x="758" y="368" width="58" height="192" fill="#3FD68F"/>
+<rect x="866" y="384" width="58" height="176" fill="#3FD68F"/>
+<rect x="974" y="400" width="58" height="160" fill="#D9B54A"/>
+</g>
+<g font-family="Georgia, serif" font-size="24" text-anchor="middle">
+<text x="139.0" y="208" fill="#E9E6DC">6,1</text>
+<text x="139.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">mar</text>
+<text x="247.0" y="256" fill="#E9E6DC">5,8</text>
+<text x="247.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">abr</text>
+<text x="355.0" y="288" fill="#E9E6DC">5,6</text>
+<text x="355.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">mai</text>
+<text x="463.0" y="320" fill="#E9E6DC">5,4</text>
+<text x="463.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">jun</text>
+<text x="571.0" y="336" fill="#E9E6DC">5,3</text>
+<text x="571.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">jul</text>
+<text x="679.0" y="336" fill="#E9E6DC">5,3</text>
+<text x="679.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">ago</text>
+<text x="787.0" y="352" fill="#E9E6DC">5,2</text>
+<text x="787.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">set</text>
+<text x="895.0" y="368" fill="#E9E6DC">5,1</text>
+<text x="895.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">out</text>
+<text x="1003.0" y="384" font-weight="bold" fill="#D9B54A">5,0</text>
+<text x="1003.0" y="610" fill="#9aa39d" font-family="monospace" font-size="21">nov</text>
+</g>
+<text x="110" y="655" font-family="Georgia, serif" font-size="23" fill="#9aa39d">Série 24369 do SGS do Banco Central, com dados do IBGE (PNAD Contínua)</text>
+</svg>
