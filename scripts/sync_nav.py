@@ -101,19 +101,23 @@ def chave_ativa(rel: str) -> str | None:
         return None
     if rel == "index.html":
         return "painel"
-    if rel == "rebobinar.html":
-        return "rebobinador"
-    if rel == "var.html":
-        return "var"
     if rel.startswith("noticias/"):
         return "noticias"
-    if rel.startswith(("reajuste/", "correcao/", "comparador/", "simulador-cdi/")):
+    if rel.startswith(("calculadoras/", "comparador-renda-fixa/", "darf-em-atraso/",
+                       "emprestimos-e-financiamentos/", "preco-medio/",
+                       "reajuste/", "correcao/", "comparador/", "simulador-cdi/")):
         return "calculadoras"
+    if rel.startswith("taxas-de-juros/"):
+        return "juros"
+    if rel.startswith("combustiveis/"):
+        return "combustiveis"
     if rel.startswith("indicadores/"):
         return "indicadores"
-    # radar/** e mudancas/: sem item próprio no menu. O Radar saiu do menu
-    # enquanto o coletor não está no ar; /mudancas/ é alcançada pelo carimbo
-    # da capa. Sem item, sem aria-current — mentir seria pior.
+    # radar/**, mudancas/, rebobinar.html e var.html: sem item próprio no
+    # menu. O Radar saiu do menu enquanto o coletor não está no ar;
+    # /mudancas/ é alcançada pelo carimbo da capa; Rebobinador e VAR saíram
+    # do menu no estudo de navegação de 28/12/2026 e seguem no bloco Explore
+    # da home e no rodapé. Sem item, sem aria-current — mentir seria pior.
     return None
 
 

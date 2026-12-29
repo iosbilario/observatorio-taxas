@@ -1,7 +1,10 @@
 <!--
   English header, counterpart of partials/nav.html. Replicated into every
   docs/en/ page by scripts/sync_nav.py. Only core sections that exist in
-  English are linked here. {{P}} is the relative prefix back to docs/ root,
+  English are linked here. One exception, from the navigation study of
+  28/12/2026: "Calculators" points at the calculators hub (/calculadoras/),
+  which has no English version yet, instead of the old EN reajuste page.
+  {{P}} is the relative prefix back to docs/ root,
   {{LANG_HREF}} the equivalent Portuguese page (or the Portuguese home).
 -->
 <header class="nav-site" data-meta-url="{{P}}data/meta.json">
@@ -11,7 +14,7 @@
     <nav class="nav-itens" id="nav-principal" aria-label="Main navigation">
       <a href="{{P}}en/index.html" data-nav="painel">Dashboard</a>
       <a href="{{P}}en/indicadores/" data-nav="indicadores">Indicators</a>
-      <a href="{{P}}en/reajuste/index.html" data-nav="calculadoras">Calculators</a>
+      <a href="{{P}}calculadoras/" data-nav="calculadoras">Calculators</a>
       <a href="{{P}}en/focus/" data-nav="focus">Focus survey</a>
       <a href="{{P}}en/dados/" data-nav="dados">Open data</a>
       <a href="{{P}}en/mcp/" data-nav="mcp">MCP</a>

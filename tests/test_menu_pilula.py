@@ -49,23 +49,27 @@ class Cobertura(unittest.TestCase):
 
 
 class Inventario(unittest.TestCase):
-    """Itens e controles de antes da pílula, intactos."""
+    """Itens e controles da pílula. O inventário de itens foi atualizado
+    pelo estudo de navegação de 28/12/2026 (ver test_itens_pt)."""
 
     def test_itens_pt(self):
+        # Ordem do estudo de navegação de 28/12/2026: o que traz visita ou é
+        # aposta declarada nos 6 lugares; Rebobinador e VAR ficam no bloco
+        # Explore da home e no rodapé.
         self.assertEqual(itens(PARTIAL), [
-            ("{{P}}index.html", "Painel"),
-            ("{{P}}rebobinar.html", "Rebobinador"),
-            ("{{P}}var.html", "Conferir uma afirmação"),
             ("{{P}}indicadores/", "Indicadores"),
-            ("{{P}}reajuste/index.html", "Calculadoras"),
+            ("{{P}}calculadoras/", "Calculadoras"),
             ("{{P}}noticias/", "Notícias"),
+            ("{{P}}taxas-de-juros/", "Juros por banco"),
+            ("{{P}}combustiveis/", "Combustíveis"),
+            ("{{P}}index.html", "Painel"),
         ])
 
     def test_itens_en(self):
         self.assertEqual(itens(PARTIAL_EN), [
             ("{{P}}en/index.html", "Dashboard"),
             ("{{P}}en/indicadores/", "Indicators"),
-            ("{{P}}en/reajuste/index.html", "Calculators"),
+            ("{{P}}calculadoras/", "Calculators"),
             ("{{P}}en/focus/", "Focus survey"),
             ("{{P}}en/dados/", "Open data"),
             ("{{P}}en/mcp/", "MCP"),
