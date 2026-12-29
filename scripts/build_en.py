@@ -525,6 +525,7 @@ def pagina_home() -> None:
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
     coletado = meta.get("gerado_em_fmt", "")
     corpo = f"""
+<canvas id="fundo-rampa" class="fundo-rampa" aria-hidden="true"></canvas>
 <div class="bento-en">
 <div class="bento-hero">
 <h1>Brazil's indicators and prices, today.</h1>
@@ -597,11 +598,17 @@ html[data-theme] .bento-en .bento-ferramentas{grid-column:span 4}
   html[data-theme] .bento-en{gap:14px}
   html[data-theme] .bento-en .bento-numeros,
   html[data-theme] .bento-en .bento-ferramentas{grid-column:span 12}}
+/* Fundo do hero: a rampa de barrinhas (fundo-rampa.js), como na home PT.
+   Faixas nos azuis do site, tripletos RGB para o canvas montar o rgba()
+   com o alfa de cada célula; o canvas fica atrás de tudo (z-index:-1). */
+html:root[data-theme]{--rampa-1:168,200,232;--rampa-2:110,164,224;--rampa-3:47,123,214;--rampa-4:27,111,216}
+html:root[data-theme="dark"]{--rampa-1:52,84,116;--rampa-2:70,120,180;--rampa-3:94,162,239;--rampa-4:138,184,238}
+.fundo-rampa{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 </style>
 """
     escreve("", pagina("", "Brazil indicators today: Selic, IPCA, dollar",
                        f"Selic, IPCA, USD/BRL, CDI and {len(SERIES_EN) - 4} more official Brazilian series, with the source of every number and history since 2015. Bank credit rates and fuel prices on the full Portuguese site. Free and open.",
-                       corpo, ld, extra_head=estilo_bento))
+                       corpo, ld, extra_head=estilo_bento + '<script src="../fundo-rampa.js" defer></script>'))
 
 
 def pagina_dados() -> None:

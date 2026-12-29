@@ -51,8 +51,14 @@ html[data-theme] .bento-en .bento-ferramentas{grid-column:span 4}
   html[data-theme] .bento-en{gap:14px}
   html[data-theme] .bento-en .bento-numeros,
   html[data-theme] .bento-en .bento-ferramentas{grid-column:span 12}}
+/* Fundo do hero: a rampa de barrinhas (fundo-rampa.js), como na home PT.
+   Faixas nos azuis do site, tripletos RGB para o canvas montar o rgba()
+   com o alfa de cada célula; o canvas fica atrás de tudo (z-index:-1). */
+html:root[data-theme]{--rampa-1:168,200,232;--rampa-2:110,164,224;--rampa-3:47,123,214;--rampa-4:27,111,216}
+html:root[data-theme="dark"]{--rampa-1:52,84,116;--rampa-2:70,120,180;--rampa-3:94,162,239;--rampa-4:138,184,238}
+.fundo-rampa{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 </style>
-<style>
+<script src="../fundo-rampa.js?v=a2d7a58edc" defer></script><style>
 /* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -232,6 +238,7 @@ footer a{color:var(--papel-70)}
 <!-- nav:end -->
 <main class="wrap" id="conteudo">
 
+<canvas id="fundo-rampa" class="fundo-rampa" aria-hidden="true"></canvas>
 <div class="bento-en">
 <div class="bento-hero">
 <h1>Brazil's indicators and prices, today.</h1>
