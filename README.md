@@ -401,6 +401,23 @@ O status de cada execução fica na aba [Actions](https://github.com/iosbilario/
   resume ferramentas, dados, licenças e como citar.
 - **Segurança:** veja [`SECURITY.md`](SECURITY.md).
 
+## Dataset aberto
+
+O acervo completo das séries, as taxas de juros de crédito por instituição e
+os preços de combustíveis da ANP são republicados todo mês como um dataset
+aberto único, com o histórico de cada série em JSON e em CSV, o catálogo das
+séries e os termos de uso de cada fonte. Para citar o dataset, use os DOIs de
+conceito, que resolvem sempre para a versão mensal mais recente:
+
+- **Zenodo:** [10.5281/zenodo.25758473](https://doi.org/10.5281/zenodo.25758473)
+- **Figshare:** [10.6084/m9.figshare.35510752](https://doi.org/10.6084/m9.figshare.35510752) e a
+  [coleção](https://doi.org/10.6084/m9.figshare.c.8945494) que reúne o dataset e os notebooks de análise
+- **Kaggle:** [observatorio-de-taxas](https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas)
+- **Hugging Face:** [observatorio-de-taxas](https://huggingface.co/datasets/iosbilario/observatorio-de-taxas)
+
+Esses DOIs são do dataset. Os da seção [Citação acadêmica](#citação-acadêmica)
+são do software, que é o que o [`CITATION.cff`](CITATION.cff) descreve.
+
 ## Como citar e reutilizar
 
 - **Citação:** botão *Cite this repository* do GitHub, a partir do [`CITATION.cff`](CITATION.cff).

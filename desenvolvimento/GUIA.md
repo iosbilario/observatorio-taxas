@@ -9,6 +9,7 @@ Detalhes operacionais do Observatório de Taxas. A visão geral está no
 - [Arquivos gerados em `data/`](#arquivos-gerados-em-data)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Pipeline de geração](#pipeline-de-geração)
+- [Dataset aberto](#dataset-aberto)
 - [Navegação do site](#navegação-do-site)
 - [Configuração das séries](#configuração-das-séries)
 - [Página inicial](#página-inicial)
@@ -117,6 +118,22 @@ python scripts/csp_hashes.py --conferir
 python -m unittest discover -s tests -v
 python scripts/seo_audit.py
 ```
+
+## Dataset aberto
+
+O pacote que `export_datasets.py` monta sai todo mês no Kaggle e no Hugging
+Face pelo `datasets-mensal.yml`. A rodada de dezembro de 2026 foi também
+depositada à mão no Zenodo e no Figshare, fora do workflow. Os DOIs de
+conceito do dataset, que resolvem sempre para a versão mensal mais recente:
+
+- Zenodo: [10.5281/zenodo.25758473](https://doi.org/10.5281/zenodo.25758473)
+- Figshare: [10.6084/m9.figshare.35510752](https://doi.org/10.6084/m9.figshare.35510752) (dataset) e
+  [10.6084/m9.figshare.c.8945494](https://doi.org/10.6084/m9.figshare.c.8945494) (coleção com os notebooks)
+
+Esses DOIs são do dataset, não do software: os DOIs do `CITATION.cff` e da
+seção de citação do README são do registro do software no Zenodo. O depósito
+no Mendeley Data está em moderação e sem DOI ativo, por isso ainda não entra
+na documentação nem no site.
 
 ## Navegação do site
 

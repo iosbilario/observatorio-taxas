@@ -399,6 +399,23 @@ Each run's status is on the [Actions](https://github.com/iosbilario/observatorio
   sums up tools, data, licenses and how to cite.
 - **Security:** see [`SECURITY.md`](SECURITY.md).
 
+## Open dataset
+
+The full collection of series, bank credit interest rates by institution and
+ANP fuel prices is republished every month as a single open dataset, with
+every series history in JSON and CSV, the series catalog and each source's
+terms of use. To cite the dataset, use the concept DOIs, which always resolve
+to the latest monthly version:
+
+- **Zenodo:** [10.5281/zenodo.25758473](https://doi.org/10.5281/zenodo.25758473)
+- **Figshare:** [10.6084/m9.figshare.35510752](https://doi.org/10.6084/m9.figshare.35510752) and the
+  [collection](https://doi.org/10.6084/m9.figshare.c.8945494) that gathers the dataset and the analysis notebooks
+- **Kaggle:** [observatorio-de-taxas](https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas)
+- **Hugging Face:** [observatorio-de-taxas](https://huggingface.co/datasets/iosbilario/observatorio-de-taxas)
+
+These DOIs belong to the dataset. The ones in the [Academic citation](#academic-citation)
+section belong to the software, which is what [`CITATION.cff`](CITATION.cff) describes.
+
 ## How to cite and reuse
 
 - **Citation:** GitHub's *Cite this repository* button, from [`CITATION.cff`](CITATION.cff).

@@ -40,6 +40,12 @@ DADOS_URL = f"{BASE_URL}/dados/"
 KAGGLE_URL = "https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas"
 HUGGINGFACE_URL = "https://huggingface.co/datasets/iosbilario/observatorio-de-taxas"
 NOTEBOOK_URL = "https://www.kaggle.com/code/iosbilario/brazilian-indicators-explorando-o-dataset"
+WRITEUP_URL = "https://www.kaggle.com/writeups/iosbilario/observatrio-de-taxas-an-open-dataset-of-brazilia"
+ZENODO_DATASET_URL = "https://zenodo.org/records/25758474"
+DOI_DATASET_ZENODO_URL = "https://doi.org/10.5281/zenodo.25758473"
+FIGSHARE_DATASET_URL = "https://doi.org/10.6084/m9.figshare.35510752"
+FIGSHARE_NOTEBOOKS_URL = "https://doi.org/10.6084/m9.figshare.35510770"
+FIGSHARE_COLECAO_URL = "https://doi.org/10.6084/m9.figshare.c.8945494"
 LICENCA_DADOS_URL = "https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md"
 DOI_CONCEITO_URL = "https://doi.org/10.5281/zenodo.24151062"
 
@@ -168,7 +174,11 @@ recálculo. Os dados abertos da seção ficam separados dos arquivos do SGS, e a
 def bloco_dataset(n_series: int) -> str:
     """A seção do dataset das séries: o mesmo acervo desta página republicado
     todo mês como dataset aberto no Kaggle e no Hugging Face, com o notebook
-    público que explora o pacote.
+    público que explora o pacote e o artigo (Writeup) que o apresenta. A
+    rodada de dezembro de 2026 foi também arquivada no Zenodo e no Figshare,
+    depósitos manuais daquela rodada, cada um com DOI próprio. O depósito no
+    Mendeley Data segue em moderação e sem DOI ativo, por isso não entra
+    aqui até ser aprovado.
 
     Os números do pacote (105 arquivos de dados, cerca de 3,7 MB) são os da
     rodada de dezembro de 2026: conferem com a página pública do dataset e
@@ -192,6 +202,17 @@ cartão do dataset e os arquivos para baixar ou ler por programa.</p>
 <p><a class="alvo" href="{NOTEBOOK_URL}">Notebook público no Kaggle</a>: um caderno em Python que
 abre o dataset e explora a Selic, o IPCA, a PTAX e os preços de combustíveis, pronto para rodar e
 adaptar.</p>
+<p><a class="alvo" href="{WRITEUP_URL}">Artigo no Kaggle</a>: um texto que apresenta o dataset e o
+lê por meio de dez notebooks, cada um respondendo a uma pergunta só com o pacote, do que R$ 100 de
+janeiro de 2015 compram hoje às taxas medianas do cheque especial e do rotativo do cartão de
+crédito entre as instituições.</p>
+<p><a class="alvo" href="{ZENODO_DATASET_URL}">Dataset no Zenodo</a>: o mesmo pacote arquivado
+sob o DOI de conceito <a href="{DOI_DATASET_ZENODO_URL}">10.5281/zenodo.25758473</a>, que resolve
+sempre para a versão mensal mais recente do dataset.</p>
+<p><a class="alvo" href="{FIGSHARE_DATASET_URL}">Dataset no Figshare</a>: o mesmo pacote sob
+CC BY 4.0, com os <a href="{FIGSHARE_NOTEBOOKS_URL}">notebooks de análise</a> como item
+companheiro e os dois reunidos numa <a href="{FIGSHARE_COLECAO_URL}">coleção</a>, cada registro
+com seu DOI.</p>
 <p>As licenças são as de cada produtor, como no restante desta página: as séries do SGS e as taxas de
 juros seguem a ODbL 1.0 do Banco Central do Brasil, com atribuição, e os preços de combustíveis são
 de uso livre com atribuição à ANP, nos termos do Decreto nº 8.777/2016. Os termos completos de cada
@@ -211,7 +232,7 @@ def pagina(linhas: list[dict], juros_html: str = "", juros_dataset: dict | None 
             "de crédito por instituição, do serviço Olinda do mesmo Banco Central, e os preços de "
             "combustíveis do Levantamento de Preços de Combustíveis da ANP. O acervo completo "
             "também é republicado todo mês como dataset aberto no Kaggle e no Hugging Face, com "
-            "um notebook público em Python.")
+            "um notebook público em Python, e arquivado no Zenodo e no Figshare.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Dados abertos", DADOS_URL)])
     catalogo = {
         "@context": "https://schema.org", "@type": "DataCatalog", "@id": f"{DADOS_URL}#catalogo",
