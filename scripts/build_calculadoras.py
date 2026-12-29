@@ -4,15 +4,17 @@ build_calculadoras.py — Família de calculadoras tributárias e financeiras.
 
 Gera o hub /calculadoras/, o Comparador de renda fixa
 (/comparador-renda-fixa/), a calculadora de DARF em atraso
-(/darf-em-atraso/) e o simulador de empréstimos e financiamentos
-(/emprestimos-e-financiamentos/), e assa as regras de regras/*.json em
+(/darf-em-atraso/), o simulador de empréstimos e financiamentos
+(/emprestimos-e-financiamentos/) e a apuração simplificada de ações
+(/preco-medio/), e assa as regras de regras/*.json em
 docs/data/regras.json.
 
 As regras fiscais moram em regras/ (fonte única, com vigência e fonte
 oficial por versão; ver regras/FONTES.md). O cálculo interativo roda no
 navegador (docs/calc-nucleo.js + docs/calc-renda-fixa.js +
 docs/comparador-renda-fixa.js, docs/calc-darf.js + docs/darf-em-atraso.js,
-e docs/calc-credito.js + docs/emprestimos-e-financiamentos.js).
+docs/calc-credito.js + docs/emprestimos-e-financiamentos.js e
+docs/calc-bolsa.js + docs/preco-medio.js).
 Os exemplos assados das páginas são calculados aqui, em Decimal, lendo as
 mesmas regras e as mesmas séries, e o teste cruzado garante que o Python
 e o JS concordam.
@@ -22,6 +24,7 @@ e o JS concordam.
 
 from __future__ import annotations
 
+import calendar
 import html
 import json
 import sys
@@ -45,6 +48,7 @@ URL_HUB = f"{BASE_URL}/calculadoras/"
 URL_RF = f"{BASE_URL}/comparador-renda-fixa/"
 URL_DARF = f"{BASE_URL}/darf-em-atraso/"
 URL_CREDITO = f"{BASE_URL}/emprestimos-e-financiamentos/"
+URL_BOLSA = f"{BASE_URL}/preco-medio/"
 CENT = Decimal("0.01")
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
          "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -195,6 +199,162 @@ def padrao_darf(selic: dict) -> dict:
     ano_v, mes_v = total_meses // 12, total_meses % 12 + 1
     vencimento = date(ano_v, mes_v, 28 if mes_v == 2 else 30)
     return {"valor_cent": 100_000, "vencimento": vencimento, "pagamento": pagamento}
+
+
+# ------------------------------------------------- apuração de ações
+def _ultimo_dia_util_estimado(competencia: str) -> date:
+    ano, mes = int(competencia[:4]), int(competencia[5:7])
+    mes += 1
+    if mes > 12:
+        mes, ano = 1, ano + 1
+    d = date(ano, mes, calendar.monthrange(ano, mes)[1])
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def _meio_para_cima(x: Decimal) -> int:
+    return int(x.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def apuracao_bolsa_espelho(regras_familia: dict, entrada: dict) -> dict:
+    """Mesma conta de docs/calc-bolsa.js, em Decimal, para o exemplo assado.
+
+    Entrada: {"competencia": "AAAA-MM", "operacoes": [{"tipo", "ativo",
+    "quantidade", "preco" (Decimal, em reais), "custos" (centavos),
+    "day_trade"}], "prejuizo": {"comum", "day_trade"} em centavos,
+    "irrf": {"comum", "day_trade"} em centavos}. Devolve centavos
+    inteiros, nos mesmos campos do núcleo JS."""
+    comp = entrada["competencia"]
+    data_ref = comp + "-01"
+    aliq = _param(regras_familia, data_ref, "aliquotas")
+    limite = _centavos(Decimal(str(_param(regras_familia, data_ref,
+                                           "isencao_vendas_acoes_mes"))))
+    dedo = _param(regras_familia, data_ref, "irrf_dedo_duro")
+    codigo = str(_param(regras_familia, data_ref, "darf_codigo"))
+    posicoes: dict = {}
+    resultado_comum = 0
+    total_vendas = 0
+
+    def posicao(ativo):
+        return posicoes.setdefault(ativo, {"quantidade": 0, "custo": 0})
+
+    for op in entrada["operacoes"]:
+        if op["day_trade"]:
+            continue
+        pos = posicao(op["ativo"])
+        bruto = _centavos(Decimal(op["quantidade"]) * op["preco"])
+        if op["tipo"] == "compra":
+            pos["quantidade"] += op["quantidade"]
+            pos["custo"] += bruto + op["custos"]
+        else:
+            baixado = _meio_para_cima(Decimal(pos["custo"] * op["quantidade"])
+                                      / pos["quantidade"])
+            resultado_comum += bruto - op["custos"] - baixado
+            total_vendas += bruto
+            pos["quantidade"] -= op["quantidade"]
+            pos["custo"] -= baixado
+
+    dt_compra: dict = {}
+    dt_venda: dict = {}
+    for op in entrada["operacoes"]:
+        if not op["day_trade"]:
+            continue
+        bruto = _centavos(Decimal(op["quantidade"]) * op["preco"])
+        if op["tipo"] == "compra":
+            d = dt_compra.setdefault(op["ativo"], {"quantidade": 0, "custo": 0})
+            d["quantidade"] += op["quantidade"]
+            d["custo"] += bruto + op["custos"]
+        else:
+            d = dt_venda.setdefault(op["ativo"], {"quantidade": 0, "bruto": 0, "custos": 0})
+            d["quantidade"] += op["quantidade"]
+            d["bruto"] += bruto
+            d["custos"] += op["custos"]
+    resultado_dt = 0
+    for ativo in sorted(dt_compra):
+        c = dt_compra[ativo]
+        v = dt_venda.get(ativo, {"quantidade": 0, "bruto": 0, "custos": 0})
+        baixado = (_meio_para_cima(Decimal(c["custo"] * v["quantidade"]) / c["quantidade"])
+                   if v["quantidade"] else 0)
+        if v["quantidade"]:
+            resultado_dt += v["bruto"] - v["custos"] - baixado
+        sobra = c["quantidade"] - v["quantidade"]
+        if sobra > 0:
+            pos = posicao(ativo)
+            pos["quantidade"] += sobra
+            pos["custo"] += c["custo"] - baixado
+
+    dedo_comum = _centavos(Decimal(total_vendas) / 100 * Decimal(str(dedo["comum"])))
+    if dedo_comum <= 100:
+        dedo_comum = 0
+    dedo_dt = (_centavos(Decimal(resultado_dt) / 100 * Decimal(str(dedo["day_trade"])))
+               if resultado_dt > 0 else 0)
+
+    def apurar_caixa(resultado, prej_ant, irrf_in, aliquota, isento):
+        ap = {"resultado": resultado, "prejuizo_anterior": prej_ant, "prejuizo_usado": 0,
+              "base": 0, "aliquota": aliquota, "imposto": 0, "irrf": irrf_in,
+              "devido": 0, "prejuizo_restante": prej_ant, "isento": False}
+        if resultado < 0:
+            ap["prejuizo_restante"] = prej_ant - resultado
+        elif resultado > 0 and isento:
+            ap["isento"] = True
+        elif resultado > 0:
+            ap["prejuizo_usado"] = min(prej_ant, resultado)
+            ap["base"] = resultado - ap["prejuizo_usado"]
+            ap["imposto"] = _centavos(Decimal(ap["base"]) / 100 * Decimal(str(aliquota)))
+            ap["devido"] = max(ap["imposto"] - irrf_in, 0)
+            ap["prejuizo_restante"] = prej_ant - ap["prejuizo_usado"]
+        return ap
+
+    isencao = 0 < total_vendas <= limite
+    ap_comum = apurar_caixa(resultado_comum, entrada["prejuizo"]["comum"],
+                            entrada["irrf"]["comum"], Decimal(str(aliq["comum"])),
+                            isencao and resultado_comum > 0)
+    ap_comum["isento"] = bool(isencao and resultado_comum > 0)
+    ap_dt = apurar_caixa(resultado_dt, entrada["prejuizo"]["day_trade"],
+                         entrada["irrf"]["day_trade"], Decimal(str(aliq["day_trade"])), False)
+    pos_saida = {a: {"quantidade": p["quantidade"], "custo": p["custo"],
+                     "preco_medio": _meio_para_cima(Decimal(p["custo"]) / p["quantidade"])}
+                 for a, p in sorted(posicoes.items()) if p["quantidade"] > 0}
+    return {"posicoes": pos_saida,
+            "resultado": {"comum": resultado_comum, "day_trade": resultado_dt},
+            "total_vendas": total_vendas,
+            "isencao": {"aplicada": ap_comum["isento"], "limite": limite},
+            "apuracao": {"comum": ap_comum, "day_trade": ap_dt},
+            "irrf_estimado": {"comum": dedo_comum, "day_trade": dedo_dt},
+            "darf": {"codigo": codigo,
+                     "valor": ap_comum["devido"] + ap_dt["devido"],
+                     "vencimento": _ultimo_dia_util_estimado(comp)}}
+
+
+def exemplo_bolsa() -> dict:
+    """O caso de ouro da Receita (seção 3.2 do plano): venda de
+    R$ 60.000,00 com ganho líquido de R$ 9.967,00. A compra que forma o
+    ganho é de 1.000 ações a R$ 50,033, sem custos, e o ativo é
+    ilustrativo."""
+    return {"competencia": "2026-11",
+            "operacoes": [
+                {"tipo": "compra", "ativo": "XXXX3", "quantidade": 1000,
+                 "preco": Decimal("50.033"), "custos": 0, "day_trade": False},
+                {"tipo": "venda", "ativo": "XXXX3", "quantidade": 1000,
+                 "preco": Decimal("60.00"), "custos": 0, "day_trade": False}],
+            "prejuizo": {"comum": 0, "day_trade": 0},
+            "irrf": {"comum": 300, "day_trade": 0}}
+
+
+def exemplo_preco_medio() -> dict:
+    """Preço médio com custos (caso T6 do plano): duas compras com custos
+    e uma venda parcial."""
+    return {"competencia": "2026-11",
+            "operacoes": [
+                {"tipo": "compra", "ativo": "XXXX3", "quantidade": 100,
+                 "preco": Decimal("20.00"), "custos": 1000, "day_trade": False},
+                {"tipo": "compra", "ativo": "XXXX3", "quantidade": 100,
+                 "preco": Decimal("30.00"), "custos": 1000, "day_trade": False},
+                {"tipo": "venda", "ativo": "XXXX3", "quantidade": 100,
+                 "preco": Decimal("34.00"), "custos": 1000, "day_trade": False}],
+            "prejuizo": {"comum": 0, "day_trade": 0},
+            "irrf": {"comum": 0, "day_trade": 0}}
 
 
 def e(s: str) -> str:
@@ -799,12 +959,184 @@ seguinte. Regras conferidas em {conferido_br}, com vigência e fonte em
                 ["calc-nucleo.js", "calc-credito.js", "emprestimos-e-financiamentos.js"]) + corpo + RODAPE
 
 
+def _preco_br(preco: Decimal) -> str:
+    casas = 3 if -preco.as_tuple().exponent > 2 else 2
+    return fmt_num(float(preco), casas)
+
+
+def _linha_op_html(op: dict) -> str:
+    sel_c = " selected" if op["tipo"] == "compra" else ""
+    sel_v = " selected" if op["tipo"] == "venda" else ""
+    dt = " checked" if op["day_trade"] else ""
+    return (
+        f'<tr><td><select class="op-tipo" aria-label="Tipo da operação">'
+        f'<option value="compra"{sel_c}>Compra</option><option value="venda"{sel_v}>Venda</option></select></td>'
+        f'<td><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="{op["ativo"]}"/></td>'
+        f'<td><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="{op["quantidade"]}"/></td>'
+        f'<td><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário (R$)" autocomplete="off" value="{_preco_br(op["preco"])}"/></td>'
+        f'<td><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação (R$)" autocomplete="off" value="{fmt_num(op["custos"] / 100, 2)}"/></td>'
+        f'<td><input class="op-dt" type="checkbox" aria-label="Day trade"{dt}/></td>'
+        f'<td><button type="button" class="op-remover">Remover</button></td></tr>')
+
+
+def _linha_caixa_html(nome: str, ap: dict) -> str:
+    return (f'<tr><td>{nome}</td><td class="num">{reais(ap["resultado"])}</td>'
+            f'<td class="num">{reais(ap["prejuizo_usado"])}</td>'
+            f'<td class="num">{reais(ap["base"])}</td>'
+            f'<td class="num">{reais(ap["imposto"])}</td>'
+            f'<td class="num">{reais(ap["irrf"])}</td>'
+            f'<td class="num">{reais(ap["devido"])}</td>'
+            f'<td class="num">{reais(ap["prejuizo_restante"])}</td></tr>')
+
+
+def pagina_preco_medio(regras: dict) -> str:
+    fam = regras["familias"]["bolsa"]
+    ex = exemplo_bolsa()
+    r = apuracao_bolsa_espelho(fam, ex)
+    t6 = apuracao_bolsa_espelho(fam, exemplo_preco_medio())
+    so_compras = exemplo_preco_medio()
+    so_compras["operacoes"] = so_compras["operacoes"][:2]
+    pos6 = apuracao_bolsa_espelho(fam, so_compras)["posicoes"]["XXXX3"]
+    conferido = max(v["fonte"]["conferido_em"] for v in fam["versoes"])
+    dia, mes, ano = conferido.split("-")[2], conferido.split("-")[1], conferido.split("-")[0]
+    conferido_br = f"{dia}/{mes}/{ano}"
+    venc = r["darf"]["vencimento"]
+    venc_rotulo = f"{venc.day} de {MESES[venc.month - 1]} de {venc.year}"
+    frase = (f"No exemplo da própria Receita Federal, a venda de {reais(r['total_vendas'])} com ganho "
+             f"líquido de {reais(r['resultado']['comum'])} gera imposto de "
+             f"{reais(r['apuracao']['comum']['imposto'])} e, menos o IRRF de "
+             f"{reais(r['apuracao']['comum']['irrf'])}, um DARF 6015 de {reais(r['darf']['valor'])}, "
+             f"com vencimento em {venc_rotulo}.")
+    linhas_ops = "".join(_linha_op_html(op) for op in ex["operacoes"])
+    perguntas = [
+        ("Como o preço médio é calculado?",
+         "É o custo total da posição dividido pela quantidade: soma de quantidade vezes preço de cada "
+         "compra, mais os custos das compras (corretagem e emolumentos), dividido pelo total de ações. "
+         "A venda não muda o preço médio; ela baixa a posição pelo custo médio e apura o resultado "
+         "contra o preço de venda, já descontados os custos da venda."),
+        ("Quando a venda de ações é isenta de imposto?",
+         "Quando o total de vendas de ações no mercado à vista no mês não passa de R$ 20.000,00, o ganho "
+         "da caixa comum é isento (Lei 11.033/2004, art. 3º, I). Passou do limite, o ganho inteiro do "
+         "mês é tributado, e não só a parte que excede. A isenção não vale para day trade, nem para "
+         "FII, Fiagro, ETF ou BDR."),
+        ("Prejuízo de um mês compensa o ganho de outro?",
+         "Compensa, dentro da mesma caixa e nos meses seguintes: prejuízo de operação comum com ganho "
+         "de operação comum, e prejuízo de day trade só com ganho de day trade. Prejuízo não compensa "
+         "ganho de mês anterior. É o que a página de compensações da Receita Federal descreve, e é por "
+         "isso que a calculadora pede o prejuízo acumulado de cada caixa em separado."),
+        ("O que é o IRRF dedo-duro?",
+         "É a retenção na fonte sobre as operações: 0,005% sobre o valor das alienações nas operações "
+         "comuns (dispensada quando o total do mês não passa de R$ 1,00) e 1% sobre o resultado do "
+         "day trade. Ele é compensado com o imposto do mês, então entra como crédito na apuração. "
+         "Informe o valor retido no mês; o botão de estimativa calcula o esperado pelas operações "
+         "para você conferir."),
+        ("Esta calculadora substitui o ReVar?",
+         "Não. A apuração oficial de renda variável é o ReVar, da Receita Federal com a B3, que recebe "
+         "os dados da bolsa e emite o DARF. Esta página é uma simulação simplificada, com a memória de "
+         "cálculo aberta, para conferir a conta e entender de onde vem cada número."),
+        ("O que fica fora desta apuração?",
+         "Eventos corporativos (desdobramentos, bonificações e subscrições), opções e futuros, FII, "
+         "Fiagro, ETF e BDR, venda a descoberto e importação de notas de corretagem. Quem tem operação "
+         "desses tipos precisa da apuração oficial, porque as regras e as caixas de prejuízo mudam."),
+    ]
+    title = "Preço médio e apuração de ações: DARF 6015 estimado"
+    desc = (f"Preço médio com custos, resultado do mês por caixa (comum e day trade), isenção de "
+            f"R$ 20 mil, compensação de prejuízos e o DARF 6015 estimado, com a memória de cálculo "
+            f"aberta. No exemplo assado, o caso da própria Receita: {frase}")
+    crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"),
+                                     ("Calculadoras", URL_HUB),
+                                     ("Preço médio e apuração de ações", URL_BOLSA)])
+    jsonld = (jsonld_script(app_ld("Preço médio e apuração de ações", URL_BOLSA, desc)) + "\n"
+              + faq_ld(URL_BOLSA, title, crumb_ld, perguntas) + "\n"
+              + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
+    corpo = f"""<article id="preco-medio">
+<h1>Preço médio e apuração de ações</h1>
+<p class="lead">As compras e as vendas do mês, com os custos de cada operação. A página devolve o
+preço médio por ativo, o resultado de cada caixa (comum e day trade), a isenção de R$ 20 mil quando
+ela se aplica, a compensação de prejuízos e o DARF 6015 estimado, com a memória de cálculo aberta.</p>
+<p class="aviso">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
+fiscal. A apuração oficial de renda variável é o ReVar, da Receita Federal com a B3.</p>
+<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Operações do mês</h2>
+<form id="form-bolsa" class="ctrl" novalidate>
+<div><label for="competencia">Competência (mês da apuração)</label><input id="competencia" name="competencia" type="month" value="{ex['competencia']}"/></div>
+<div class="rolagem"><table><caption>Uma linha por operação, na ordem em que aconteceram. Se vendeu ação comprada em mês
+anterior, inclua a compra original na lista, como operação comum, para o preço médio sair certo.</caption>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Ativo</th><th scope="col">Quantidade</th><th scope="col">Preço (R$)</th><th scope="col">Custos (R$)</th><th scope="col">Day trade</th><th scope="col"></th></tr></thead>
+<tbody id="ops-corpo">{linhas_ops}</tbody></table></div>
+<p class="enviar"><button type="button" id="add-op">Adicionar operação</button></p>
+<div><label for="lista">Ou cole a lista de operações</label><textarea id="lista" name="lista" rows="4" autocomplete="off"
+placeholder="compra PETR4 100 38,50 5,00"></textarea>
+<p class="aviso">Uma operação por linha: tipo (compra ou venda), ativo, quantidade, preço e custos (opcionais),
+com dt no fim da linha quando for day trade. A importação troca as linhas da tabela pelas da lista.</p>
+<p class="enviar"><button type="button" id="importar-lista">Importar a lista</button></p></div>
+<div><label for="prejuizo-comum">Prejuízo acumulado de operações comuns (R$)</label><input id="prejuizo-comum" name="prejuizo-comum" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
+<div><label for="prejuizo-dt">Prejuízo acumulado de day trade (R$)</label><input id="prejuizo-dt" name="prejuizo-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
+<div><label for="irrf-comum">IRRF do mês nas operações comuns (R$)</label><input id="irrf-comum" name="irrf-comum" type="text" inputmode="decimal" value="{fmt_num(ex['irrf']['comum'] / 100, 2)}" autocomplete="off"/></div>
+<div><label for="irrf-dt">IRRF do mês no day trade (R$)</label><input id="irrf-dt" name="irrf-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/>
+<p class="aviso">É o dedo-duro retido pela corretora no mês. Se não souber, estime pelas operações e confira com o informe da corretora.</p>
+<p class="enviar"><button type="button" id="estimar-irrf">Preencher o IRRF com a estimativa</button></p></div>
+<p class="enviar"><button type="submit">Apurar o mês</button></p>
+</form>
+<div class="acoes"><button type="button" id="copiar-bolsa">Copiar link desta apuração</button><a id="link-bolsa" href="?">link desta apuração</a></div>
+<noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
+</section>
+<section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
+<div id="resultado-bolsa" aria-live="polite">
+<p class="resultado">{frase}</p>
+<div class="rolagem"><table><caption>Exemplo calculado na geração da página: o caso de ouro da Receita Federal (venda de
+R$ 60.000,00 e ganho de R$ 9.967,00), com a compra de 1.000 ações a R$ 50,033 que forma esse ganho.
+O código do ativo é ilustrativo.</caption>
+<thead><tr><th scope="col">Caixa</th><th scope="col">Resultado do mês</th><th scope="col">Prejuízo usado</th><th scope="col">Base</th><th scope="col">Imposto</th><th scope="col">IRRF</th><th scope="col">A recolher</th><th scope="col">Prejuízo que fica</th></tr></thead>
+<tbody>{_linha_caixa_html("Comum (15%)", r['apuracao']['comum'])}{_linha_caixa_html("Day trade (20%)", r['apuracao']['day_trade'])}</tbody></table></div>
+</div>
+<div id="memoria-bolsa"></div>
+</section>
+<section class="card" aria-labelledby="met-t"><h2 id="met-t">Como a conta é feita</h2>
+<p>Preço médio: <span class="num">soma(quantidade × preço + custos de compra) / soma(quantidade)</span>,
+recalculado a cada compra e sem mudar nas vendas. O resultado de cada venda é
+<span class="num">quantidade × preço de venda − custos da venda − quantidade × preço médio</span>.
+Exemplo com custos: compras de 100 a R$ 20,00 com R$ 10,00 de custos e de 100 a R$ 30,00 com
+R$ 10,00 de custos somam {reais(pos6['custo'])} de custo para 200 ações, com preço médio de
+{reais(pos6['preco_medio'])}; a venda de 100 a R$ 34,00 com R$ 10,00 de custos dá
+{reais(t6['resultado']['comum'])} de resultado.</p>
+<p>A apuração do mês roda por caixa, e as caixas não se misturam:</p>
+<ul>
+<li>Caixa comum: se o total de vendas de ações no mês não passa de R$ 20.000,00, o ganho é isento
+(Lei 11.033/2004, art. 3º, I) e não consome prejuízo acumulado. Acima do limite, a base é
+<span class="num">resultado do mês − prejuízo acumulado da caixa</span>, com imposto de 15% menos
+o IRRF do mês.</li>
+<li>Day trade: sem isenção. A base é o resultado do mês menos o prejuízo acumulado só de day
+trade, com imposto de 20% menos o IRRF do mês. No day trade, a calculadora soma as compras e as
+vendas do mês por ativo; compra de day trade não vendida no mês entra na posição comum ao fim do
+mês, pelo custo.</li>
+</ul>
+<p>O DARF é o código 6015, soma do que as duas caixas têm a recolher, com vencimento no último
+dia útil do mês seguinte ao da apuração. A data mostrada conta os dias de semana, sem o
+calendário de feriados: se o último dia cair em feriado, vale o dia útil anterior. Regras
+conferidas em {conferido_br}, com vigência e fonte em <a href="/data/regras.json">/data/regras.json</a>.</p>
+</section>
+{faq_html(perguntas)}
+<section class="card" aria-labelledby="fontes-t"><h2 id="fontes-t">Fontes oficiais</h2>
+<ul>
+<li>Lei nº 11.033/2004, arts. 2º e 3º, I (alíquotas e isenção): <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm">texto no Planalto</a></li>
+<li>Receita Federal, cálculo e pagamento do imposto em bolsa: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/calculo-e-pagamento-do-imposto">página do cálculo e pagamento</a></li>
+<li>Receita Federal, compensação de prejuízos: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/compensacoes">página de compensações</a></li>
+<li>Receita Federal, retenções (o dedo-duro): <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/retencoes">página de retenções</a></li>
+</ul></section>
+<section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
+<p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/darf-em-atraso/">DARF em atraso</a>
+<a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a><a class="pill" href="/correcao-monetaria-com-multa-e-juros/">Correção com multa e juros</a></p></section>
+</article>"""
+    return head(title, desc, URL_BOLSA, jsonld, crumb_html,
+                ["calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"]) + corpo + RODAPE
+
+
 def pagina_hub() -> str:
     title = "Calculadoras financeiras e tributárias"
     desc = ("Calculadoras públicas e gratuitas do Observatório de Taxas, sem cadastro e com a memória de "
             "cálculo aberta: renda fixa líquida de impostos, DARF em atraso, empréstimos e "
-            "financiamentos com IOF e CET, correção monetária, reajuste de contratos, multa e juros "
-            "e rendimento do CDI.")
+            "financiamentos com IOF e CET, preço médio e apuração de ações, correção "
+            "monetária, reajuste de contratos, multa e juros e rendimento do CDI.")
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"),
                                      ("Calculadoras", URL_HUB)])
     jsonld = (jsonld_script(app_ld("Calculadoras do Observatório de Taxas", URL_HUB, desc)) + "\n"
@@ -816,6 +1148,8 @@ def pagina_hub() -> str:
          "Multa de mora de 0,33% ao dia até 20% e juros pela Selic mensal mais 1% no mês do pagamento, pela Lei 9.430/1996, com a memória aberta e a conferência no Sicalc."),
         ("/emprestimos-e-financiamentos/", "Empréstimos e financiamentos",
          "Price e SAC com o IOF do crédito à pessoa física embutido e o CET pela fórmula oficial, tabela de amortização completa, amortização antecipada nos dois modos e comparação de duas ofertas, com a taxa inicial nas medianas da seção de juros por banco."),
+        ("/preco-medio/", "Preço médio e apuração de ações",
+         "Preço médio com custos, resultado do mês por caixa (comum e day trade), isenção de R$ 20 mil nas vendas, compensação de prejuízos e o DARF 6015 estimado, pela Lei 11.033/2004, com a memória aberta e a conferência no ReVar."),
         ("/correcao/", "Correção monetária", "Atualize um valor entre datas por IPCA, IGP-M, INPC ou IGP-DI."),
         ("/reajuste/", "Reajuste de contratos", "Reajuste anual de aluguel e contratos pelo índice e pelo mês do contrato."),
         ("/correcao-monetaria-com-multa-e-juros/", "Correção com multa e juros de mora",
@@ -848,11 +1182,13 @@ def main() -> None:
                         ("comparador-renda-fixa", pagina_comparador(regras, pad)),
                         ("darf-em-atraso", pagina_darf(regras, selic)),
                         ("emprestimos-e-financiamentos",
-                         pagina_credito(regras, modalidades, coletado_em))):
+                         pagina_credito(regras, modalidades, coletado_em)),
+                        ("preco-medio", pagina_preco_medio(regras))):
         out = DOCS / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(texto, encoding="utf-8")
-    print(f"Hub de calculadoras, comparador de renda fixa, DARF em atraso e empréstimos gerados "
+    print(f"Hub de calculadoras, comparador de renda fixa, DARF em atraso, empréstimos e "
+          f"apuração de ações gerados "
           f"(padrão: {pad['data']}, CDI {pad['cdi_anual']}, IPCA 12m {pad['inflacao_pct']:.2f}%).")
 
 
