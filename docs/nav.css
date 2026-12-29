@@ -293,6 +293,14 @@ body.tema-radar {
      nos controles de 44px em 390px de largura. */
   .nav-marca { font-size: 15px; gap: .45rem; }
   .nav-marca-logo { width: 22px; height: 22px; border-radius: 7px; }
+  /* Com a busca em linha própria neste tamanho (bloco da busca
+     global, mais abaixo), GitHub e idioma voltam às colunas 2 e 3 da
+     primeira linha. As regras moram aqui, junto dos demais ajustes
+     da barra em 480px, e não no bloco da busca: a regra base de cada
+     controle continua sendo a última regra simples dele no arquivo,
+     que é a invariante que os testes da pílula leem. */
+  .nav-github { grid-column: 2; }
+  .nav-idioma { grid-column: 3; }
 }
 @media (max-width: 400px) {
   .nav-menu-rotulo { display: none; }
@@ -440,8 +448,10 @@ html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
 
 @media (max-width: 480px) {
   /* Linha própria para a busca, em forma de campo; os controles da
-     primeira linha voltam às colunas 2 a 5 e os links descem para a
-     terceira linha. Sem JS o botão some (hidden) e nada muda. */
+     primeira linha voltam às colunas 2 a 5 (GitHub e idioma no bloco
+     de 480px junto dos demais ajustes da barra, acima; tema e menu
+     aqui) e os links descem para a terceira linha. Sem JS o botão
+     some (hidden) e nada muda. */
   .nav-site .nav-busca:not([hidden]) {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -452,8 +462,6 @@ html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
     color: var(--nav-texto);
   }
   .nav-busca-texto { display: inline; }
-  .nav-github { grid-column: 2; }
-  .nav-idioma { grid-column: 3; }
   .nav-site .nav-tema { grid-column: 4; }
   .nav-site .nav-menu:not([hidden]) { grid-column: 5; }
   .nav-site .nav-itens { grid-row: 3; }

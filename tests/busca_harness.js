@@ -130,7 +130,7 @@ function montarPagina() {
   });
   const header = new El("header", {
     class: "nav-site", "data-meta-url": "data/meta.json",
-    "data-busca-url": "data/busca.json",
+    "data-busca-url": "/data/busca.json",
   }, [new El("div", { class: "nav-caixa" }, [botao])]);
 
   const entrada = new El("input", {

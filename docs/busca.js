@@ -12,8 +12,10 @@
      primeira abertura da paleta: página nenhuma paga o custo de
      carregar a busca que talvez nunca seja aberta.
    - O endereço do índice vem do atributo data-busca-url do header,
-     que já carrega o prefixo relativo da página ("", "../", ...):
-     o mesmo prefixo resolve os destinos dos resultados.
+     absoluto a partir da raiz e igual em toda página, para o
+     cabeçalho não mudar com a profundidade da página. O prefixo
+     relativo dos destinos vem do data-meta-url, o mecanismo que a
+     navegação já usa para os recursos por página.
    - Sem JavaScript, o botão continua escondido (como o botão de tema
      e o de menu) e o site segue como está.
    - Teclado: Ctrl+K (Cmd+K no Mac) abre e fecha de qualquer lugar;
@@ -46,7 +48,8 @@
   var url = site.getAttribute("data-busca-url");
   if (!entrada || !resultados || !vazio || !url) return;
 
-  var prefixo = url.slice(0, url.length - "data/busca.json".length);
+  var meta = site.getAttribute("data-meta-url") || "";
+  var prefixo = meta.slice(0, meta.length - "data/meta.json".length);
   var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
 
   var TXT = en ? {

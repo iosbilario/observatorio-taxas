@@ -166,7 +166,7 @@ class TestFonteUnica(unittest.TestCase):
 
     def test_header_aponta_o_indice(self):
         for parcial in (self.pt, self.en):
-            self.assertIn('data-busca-url="{{P}}data/busca.json"', parcial)
+            self.assertIn('data-busca-url="/data/busca.json"', parcial)
 
 
 class TestPropagacao(unittest.TestCase):
@@ -179,7 +179,8 @@ class TestPropagacao(unittest.TestCase):
                 continue
             html = caminho.read_text(encoding="utf-8")
             for marco in ("data-busca-botao", "data-busca-fundo",
-                          'data-busca-url="', "data-busca-entrada"):
+                          'data-busca-url="/data/busca.json"',
+                          "data-busca-entrada"):
                 if marco not in html:
                     faltando.append(f"{rel}: falta {marco}")
             if not re.search(r'src="(?:\.\./)*busca\.js\?v=[0-9a-f]{10}"', html):
