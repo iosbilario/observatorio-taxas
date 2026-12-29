@@ -1,6 +1,27 @@
 {
   "coletas": [
     {
+      "base": "99497fd69845d86b9fe80cb89c6fbcbb0e6efc67",
+      "commit": "98968c8242cb7422fab3867ec6984e6e9ff6f60d",
+      "gerado_em": "2026-12-29T13:18:01-03:00",
+      "novas": [
+        {
+          "codigo": 10813,
+          "data": "29/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6791"
+        },
+        {
+          "codigo": 21619,
+          "data": "29/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.0546000"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "a8344fef8d0e5b397f9dd614f063044a3236697f",
       "commit": "cc6be64a33db064b5bf63238e2ef3335390505da",
       "gerado_em": "2026-12-29T10:18:12-03:00",
@@ -1006,53 +1027,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "83cbe9bd3230c9e4bbc69326551bca4e0253bdc1",
-      "commit": "933cb84bb9decc303b9044c7b7e88c7924988e27",
-      "gerado_em": "2026-12-21T09:18:02-03:00",
-      "novas": [
-        {
-          "codigo": 226,
-          "data": "18/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1105"
-        },
-        {
-          "codigo": 25,
-          "data": "18/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6111"
-        },
-        {
-          "codigo": 195,
-          "data": "18/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6111"
-        },
-        {
-          "codigo": 4389,
-          "data": "18/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 13621,
-          "data": "18/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "355960"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.66",
-          "codigo": 4391,
-          "data": "01/12/2026",
-          "depois": "0.71",
-          "nome": "CDI - acumulado no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]

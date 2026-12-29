@@ -1785,3 +1785,7 @@
     ↳ Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%): subiu de 0,6695 para 0,6714.
 [2026-12-29 13:17:29 +0000] IGP-M - variação mensal (%): 1.24 -> 0.43
     ↳ IGP-M - variação mensal (%): caiu de 1,24 para 0,43.
+[2026-12-29 16:17:33 +0000] Câmbio USD/BRL - compra: 5.6685 -> 5.6791
+    ↳ Câmbio USD/BRL - compra: subiu de 5,6685 para 5,6791.
+[2026-12-29 16:17:33 +0000] Câmbio EUR/BRL - venda: 6.0529000 -> 6.0546000
+    ↳ Câmbio EUR/BRL - venda: subiu de 6,0529 para 6,0546.
