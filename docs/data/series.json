@@ -55,10 +55,10 @@
   },
   {
     "codigo": 4389,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 3005,
+    "pontos": 3006,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -68,8 +68,8 @@
     "grupo": "Juros",
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
-    "ultima_mudanca": "01/12/2026",
-    "valor_atual": "0.92"
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.97"
   },
   {
     "codigo": 256,
@@ -397,12 +397,12 @@
   },
   {
     "codigo": 13621,
-    "data_referencia": "24/12/2026",
+    "data_referencia": "28/12/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-    "pontos": 3005,
-    "ultima_mudanca": "24/12/2026",
-    "valor_atual": "356002"
+    "pontos": 3006,
+    "ultima_mudanca": "28/12/2026",
+    "valor_atual": "355828"
   },
   {
     "codigo": 4513,

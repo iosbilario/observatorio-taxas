@@ -1,6 +1,35 @@
 {
   "coletas": [
     {
+      "base": "a14ed2b4f25219a32a3b7be206753caba97464f1",
+      "commit": null,
+      "gerado_em": "2026-12-29T09:18:23-03:00",
+      "novas": [
+        {
+          "codigo": 4389,
+          "data": "28/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 13621,
+          "data": "28/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "355828"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.92",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "0.97",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "5488df2e4a827422656cea6e760550f6b8765a13",
       "commit": "bfaf6efbb86bb305e616020e86c9a8e01dbd870f",
       "gerado_em": "2026-12-29T00:17:50-03:00",
@@ -947,21 +976,6 @@
         {
           "codigo": 432,
           "data": "21/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "14296f79bd54d8eb93017029a72864bb8eeabddb",
-      "commit": "0ba22668e787b3ebce86209a9ffbacbbefc89222",
-      "gerado_em": "2026-12-20T00:18:06-03:00",
-      "novas": [
-        {
-          "codigo": 432,
-          "data": "20/12/2026",
           "nome": "Meta Selic (% a.a.)",
           "valor": "13.75"
         }
