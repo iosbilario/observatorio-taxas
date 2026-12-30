@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "5110f34b1a9b3f0b",
+  "hash": "a4280e1f07fda4dd",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -1628,12 +1628,16 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "246310f3434b209d",
+  "hash": "3446730ef0f816a6",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
   "hash": "84d4590056700634",
   "lastmod": "2026-12-29"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/caged-novembro-2026-fecha-12751-vagas-formais/": {
+  "hash": "fc323c514b2205ef",
+  "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/noticias/confianca-da-industria-dezembro-2026-estoques/": {
   "hash": "4ee849df7fee6e1d",
@@ -1720,11 +1724,11 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/pagina/2/": {
-  "hash": "53094c756468ae1f",
+  "hash": "ef8cdece97c82f45",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/noticias/pagina/3/": {
-  "hash": "c459077856b04b74",
+  "hash": "cc2da86daef7b7e7",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/noticias/ptax-dezembro-2026-dolar-do-contrato/": {
