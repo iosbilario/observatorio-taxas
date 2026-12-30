@@ -97,7 +97,12 @@ class BotoesVidro(unittest.TestCase):
                     # notícia": vidro próprio do cartão, no CSS do
                     # gerador de notícias, fora da camada por ser um
                     # controle único de componente.
-                    "velocidade-botao"}
+                    "velocidade-botao",
+                    # Botões do player no padrão AudioPlayer do Refy
+                    # (tocar e pausar, voltar e avançar 15 segundos):
+                    # o mesmo caso da pílula de velocidade, vidro
+                    # próprio do cartão no CSS do gerador de notícias.
+                    "ouvir-botao", "ouvir-botao ouvir-play"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",

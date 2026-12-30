@@ -2,13 +2,18 @@
 //
 // Uso: node tests/ouvir_harness.js <caminho-do-ouvir.js>
 //
-// Monta o cartão com a pílula única de velocidade e o menu suspenso
-// num DOM mínimo, carrega o docs/ouvir.js de verdade e exercita o
-// comportamento: tocar na pílula abre o menu, escolher 1,5× ou 2× no
-// menu tem que mudar o playbackRate do elemento de áudio, trocar o
-// rótulo da pílula e fechar o menu; tocar fora do cartão ou apertar
-// Escape também fecha. E a taxa tem que SOBREVIVER ao começo da
-// reprodução.
+// Monta o cartão com o player no padrão AudioPlayer do Refy (botão de
+// tocar e pausar, linha do tempo, saltos de 15 segundos) e com a pílula
+// única de velocidade e o menu suspenso, num DOM mínimo, carrega o
+// docs/ouvir.js de verdade e exercita o comportamento: tocar e pausar
+// trocam o ícone e o aria-pressed, o timeupdate move a linha e o tempo
+// decorrido, arrastar a linha busca o ponto, os saltos andam 15
+// segundos e travam nas pontas, o fim da narração devolve o botão ao
+// estado de tocar e os metadados refinam o total. Da velocidade: tocar
+// na pílula abre o menu, escolher 1,5× ou 2× no menu tem que mudar o
+// playbackRate do elemento de áudio, trocar o rótulo da pílula e fechar
+// o menu; tocar fora do cartão ou apertar Escape também fecha. E a taxa
+// tem que SOBREVIVER ao começo da reprodução.
 //
 // O passo darPlayComoNoSafari() reproduz o comportamento do WebKit do
 // iPhone com preload="none": o motor de mídia é criado na hora do play
@@ -142,15 +147,72 @@ function montarCartao() {
     hidden: "",
   }, opcoes);
   const audio = new El("audio", {
-    controls: "", preload: "none", src: "audio.mp3", "data-ouvir": "slug-teste",
+    preload: "none", src: "audio.mp3", "data-ouvir": "slug-teste",
   });
-  const cartao = new El("section", { class: "ouvir" }, [
-    new El("span", { class: "ouvir-rotulo" }),
-    audio,
-    new El("span", { class: "ouvir-duracao" }),
+  // Motor de mídia falso: a duração declarada da matéria de teste é
+  // 697 segundos ("11:37"), como o max da linha do tempo gerada.
+  audio.currentTime = 0;
+  audio.duration = 697;
+  audio.paused = true;
+  audio.ended = false;
+  audio.play = function () {
+    this.paused = false;
+    this.ended = false;
+    this.dispatchEvent("play");
+    this.dispatchEvent("playing");
+  };
+  audio.pause = function () {
+    this.paused = true;
+    this.dispatchEvent("pause");
+  };
+  const iconePlay = new El("svg", { "data-player-icone-play": "" });
+  const iconePausa = new El("svg", { "data-player-icone-pausa": "", hidden: "" });
+  const play = new El("button", {
+    type: "button", class: "ouvir-botao ouvir-play", "data-player-play": "",
+    "aria-label": "Ouvir a narração", "aria-pressed": "false",
+  }, [iconePlay, iconePausa]);
+  const voltar = new El("button", {
+    type: "button", class: "ouvir-botao", "data-player-voltar": "",
+    "aria-label": "Voltar 15 segundos",
+  });
+  const avancar = new El("button", {
+    type: "button", class: "ouvir-botao", "data-player-avancar": "",
+    "aria-label": "Avançar 15 segundos",
+  });
+  const decorrido = new El("span", {
+    class: "ouvir-tempo", "data-player-decorrido": "", "aria-hidden": "true",
+  });
+  decorrido.textContent = "0:00";
+  const linha = new El("input", {
+    type: "range", class: "ouvir-linha", "data-player-linha": "",
+    min: "0", max: "697", step: "1", value: "0",
+    "aria-label": "Linha do tempo da narração",
+    "aria-valuetext": "0:00 de 11:37",
+  });
+  linha.style = {
+    valores: {},
+    setProperty: function (nome, valor) { this.valores[nome] = valor; },
+  };
+  const total = new El("span", {
+    class: "ouvir-tempo", "data-player-total": "", "aria-hidden": "true",
+  });
+  total.textContent = "11:37";
+  const topo = new El("div", { class: "ouvir-topo" }, [
+    new El("img", { class: "ouvir-capa" }),
+    new El("div", { class: "ouvir-textos" }, [
+      new El("span", { class: "ouvir-rotulo" }),
+      new El("span", { class: "ouvir-descricao" }),
+    ]),
     new El("div", { class: "ouvir-velocidade" }, [botao, menu]),
   ]);
-  return { cartao, audio, botao, menu, opcoes };
+  const controles = new El("div", { class: "ouvir-controles" }, [
+    voltar, play, avancar, decorrido, linha, total,
+  ]);
+  const cartao = new El("section", { class: "ouvir" }, [topo, controles, audio]);
+  return {
+    cartao, audio, botao, menu, opcoes,
+    play, voltar, avancar, linha, decorrido, total, iconePlay, iconePausa,
+  };
 }
 
 function carregarOuvirJs(caminho, raiz) {
@@ -191,7 +253,10 @@ if (!caminho) {
   process.exit(2);
 }
 
-const { cartao, audio, botao, menu, opcoes } = montarCartao();
+const {
+  cartao, audio, botao, menu, opcoes,
+  play, voltar, avancar, linha, decorrido, total, iconePlay, iconePausa,
+} = montarCartao();
 const fora = new El("p");
 const raiz = new El("body", {}, [cartao, fora]);
 const documento = carregarOuvirJs(caminho, raiz);
@@ -242,5 +307,69 @@ opcao("1").dispatchEvent("click");
 cenario("opção 1× volta a velocidade ao normal e limpa o destaque da pílula",
   audio.playbackRate === 1 && botao.textContent === "1×" &&
   !botao.classList.contains("diferente"));
+
+// Player no padrão AudioPlayer: tocar, pausar, linha do tempo, saltos.
+cenario("player começa pausado, com ícone de tocar e o total declarado",
+  iconePlay.hidden === false && iconePausa.hidden === true &&
+  play.getAttribute("aria-pressed") === "false" &&
+  play.getAttribute("aria-label") === "Ouvir a narração" &&
+  total.textContent === "11:37" && decorrido.textContent === "0:00");
+
+play.dispatchEvent("click");
+cenario("tocar chama o play e troca o botão para pausar",
+  audio.paused === false && iconePlay.hidden === true &&
+  iconePausa.hidden === false &&
+  play.getAttribute("aria-pressed") === "true" &&
+  play.getAttribute("aria-label") === "Pausar a narração");
+
+play.dispatchEvent("click");
+cenario("tocar de novo pausa e devolve o botão para tocar",
+  audio.paused === true && iconePlay.hidden === false &&
+  iconePausa.hidden === true &&
+  play.getAttribute("aria-pressed") === "false" &&
+  play.getAttribute("aria-label") === "Ouvir a narração");
+
+audio.currentTime = 200;
+audio.dispatchEvent("timeupdate");
+cenario("timeupdate move a linha, o decorrido e o aria-valuetext",
+  String(linha.value) === "200" && decorrido.textContent === "3:20" &&
+  linha.getAttribute("aria-valuetext") === "3:20 de 11:37" &&
+  linha.style.valores["--progresso"].indexOf("28.69") === 0);
+
+linha.value = "120";
+linha.dispatchEvent("input");
+cenario("arrastar a linha busca o ponto no áudio",
+  audio.currentTime === 120 && decorrido.textContent === "2:00");
+linha.dispatchEvent("change");
+audio.currentTime = 130;
+audio.dispatchEvent("timeupdate");
+cenario("depois da busca, o timeupdate volta a mover a linha",
+  String(linha.value) === "130" && decorrido.textContent === "2:10");
+
+avancar.dispatchEvent("click");
+cenario("avançar salta 15 segundos", audio.currentTime === 145);
+voltar.dispatchEvent("click");
+cenario("voltar salta 15 segundos", audio.currentTime === 130);
+audio.currentTime = 690;
+avancar.dispatchEvent("click");
+cenario("avançar perto do fim trava na duração total",
+  audio.currentTime === 697);
+audio.currentTime = 5;
+voltar.dispatchEvent("click");
+cenario("voltar perto do começo trava no zero", audio.currentTime === 0);
+
+play.dispatchEvent("click");
+audio.currentTime = 697;
+audio.ended = true;
+audio.paused = true;
+audio.dispatchEvent("ended");
+cenario("ao terminar a narração, o botão volta a mostrar tocar",
+  iconePlay.hidden === false && iconePausa.hidden === true &&
+  play.getAttribute("aria-pressed") === "false");
+
+audio.duration = 700;
+audio.dispatchEvent("loadedmetadata");
+cenario("metadados refinam o total e o máximo da linha",
+  total.textContent === "11:40" && linha.getAttribute("max") === "700");
 
 process.exit(falhas ? 1 : 0);
