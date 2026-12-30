@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import app_ld, e, head  # noqa: E402
 from build_indicadores import load_history  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
@@ -171,7 +171,7 @@ informativa e não substitui o boletim oficial para fins de contrato.
 </footer>
 </div></body></html>
 """
-    return head(title, desc, URL_PAGINA, jsonld, crumb_html, ["ptax.js"]) + corpo + rodape
+    return com_acordeao(head(title, desc, URL_PAGINA, jsonld, crumb_html, ["ptax.js"]) + corpo + rodape)
 
 
 def main() -> None:

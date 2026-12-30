@@ -150,19 +150,29 @@ def data_extenso() -> str:
 
 
 # --------------------------------------------------------------------------- #
-def _delta(pts: list[dict], dec: int, pref: str, unidade_delta: str = " p.p.") -> tuple[str, str]:
-    """Direcionador do mês: (classe, texto). Compara o último valor com o último
-    do mês anterior. ▲ subiu, ▼ caiu, ■ igual."""
+def _delta_partes(pts: list[dict], dec: int, pref: str, unidade_delta: str = " p.p.") -> tuple[str, str, str, str]:
+    """Direcionador do mês em partes: (classe, seta, valor, base). Compara o
+    último valor com o último do mês anterior. ▲ subiu, ▼ caiu, ■ igual.
+    Sem base de comparação, seta e valor vêm vazios e a base carrega o
+    aviso. As partes são o delta do contrato Stat (PR 6): seta, valor em
+    destaque e a base ("no mês") em texto miúdo."""
     ml = mensal_ultimo(pts)
     if len(ml) < 2:
-        return "flat", "sem base de comparação"
+        return "flat", "", "", "sem base de comparação"
     d = pts[-1]["v"] - ml[-2][1]
     if abs(d) < 0.5 * 10 ** -dec:
         d = 0.0
     cls = "up" if d > 0 else "down" if d < 0 else "flat"
     seta = "▲" if cls == "up" else "▼" if cls == "down" else "■"
     unidade = ("R$ " + fmt_num(abs(d), dec)) if pref == "R$ " else (fmt_num(abs(d), dec) + unidade_delta)
-    return cls, f'{seta} {"+" if d > 0 else "-" if d < 0 else ""}{unidade} no mês'
+    valor = f'{"+" if d > 0 else "-" if d < 0 else ""}{unidade}'
+    return cls, seta, valor, "no mês"
+
+
+def _delta(pts: list[dict], dec: int, pref: str, unidade_delta: str = " p.p.") -> tuple[str, str]:
+    """Direcionador do mês: (classe, texto), a composição de _delta_partes."""
+    cls, seta, valor, base = _delta_partes(pts, dec, pref, unidade_delta)
+    return cls, (f"{seta} {valor} {base}" if seta else base)
 
 
 def _mes(dt: datetime) -> str:
@@ -239,18 +249,33 @@ def bloco_boletim() -> str:
         if not pts:
             continue
         pref, suf, dec = b.get("pref", ""), b.get("suf", ""), b["casas"]
-        cls, delta = _delta(pts, dec, pref)
+        cls, d_seta, d_valor, d_base = _delta_partes(pts, dec, pref)
+        if d_seta:
+            delta_html = (f'<p class="stat-delta {cls}"><span class="stat-seta" aria-hidden="true">{d_seta}</span> '
+                          f'<strong>{esc(d_valor)}</strong> '
+                          f'<span class="stat-delta-base">{esc(d_base)}</span></p>')
+        else:
+            delta_html = (f'<p class="stat-delta {cls}">'
+                          f'<span class="stat-delta-base">{esc(d_base)}</span></p>')
         ref = pts[-1]["dt"]
         link = b["link"].replace("{mes}", f"{MESC[ref.month - 1]}-{ref.year}")
         itens.append(
             f'<article class="resp" id="{b["anchor"]}">'
             f'<div class="resp-texto"><h2>{esc(b["pergunta"])}</h2>'
             f'<p>{_frase(b, pts)} <a class="resp-link" href="{link}">{esc(b["link_txt"])} →</a></p></div>'
-            f'<div class="resp-lado"><p class="resp-rot">{esc(b["rot"])}</p>'
-            f'<p class="resp-val"><span class="v">{esc(pref + fmt_num(pts[-1]["v"], dec))}</span>'
-            + (f'<span class="suf">{esc(suf)}</span>' if suf else "")
-            + f'</p><p class="num-delta {cls}">{esc(delta)}</p>'
-            f'<p class="num-ref">{esc(rotulo_card(b["cod"], pts))}</p>'
+            # O número no contrato da família Stat do Refy (PR 6): rótulo,
+            # valor com unidade, delta em partes e a referência como
+            # descrição — o mesmo dialeto de classes do PR #306 nas séries
+            # (stat-rotulo, stat-valor, stat-unidade, stat-delta, stat-seta,
+            # stat-delta-base, stat-desc), com o estilo da home na folha
+            # dela. A classe de direção (up/down/flat) fica no delta: a
+            # família prevê cor semântica no delta e a home já tinha as
+            # cores medidas do cartão da Selic (PR #195).
+            f'<div class="resp-lado stat"><span class="stat-rotulo">{esc(b["rot"])}</span>'
+            f'<p class="stat-valor"><strong>{esc(pref + fmt_num(pts[-1]["v"], dec))}</strong>'
+            + (f'<span class="stat-unidade">{esc(suf)}</span>' if suf else "")
+            + f'</p>{delta_html}'
+            f'<p class="stat-desc">{esc(rotulo_card(b["cod"], pts))}</p>'
             f'<div class="spark" data-cod="{b["cod"]}" data-casas="{dec}" aria-hidden="true"></div></div>'
             f'</article>'
         )

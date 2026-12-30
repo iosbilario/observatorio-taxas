@@ -515,7 +515,7 @@ class TestAccessMonitorRestos20261219(unittest.TestCase):
         home = ler("index.html")
         for classe, cor in (("up", "#5fd49b"), ("down", "#ff8a80"),
                             ("flat", "#b9bcb4")):
-            regra = (r"#selic \.num-delta\." + classe + r"\{color:"
+            regra = (r"#selic \.stat-delta\." + classe + r"\{color:"
                      + cor + r"\}")
             self.assertRegex(home, regra)
             self.assertGreaterEqual(_contraste(cor, "#353836"), 4.5, classe)

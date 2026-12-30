@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_indicadores as bi  # noqa: E402
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_pages import fmt_num, migalhas  # noqa: E402
 
 BASE_URL = bi.BASE_URL
@@ -111,7 +111,7 @@ def pagina(slug: str, title: str, desc: str, h1: str, lead: str, corpo: str,
 <a href="{BASE_URL}/juro-real-hoje/">juro real hoje</a> e
 <a href="{BASE_URL}/quanto-custa-o-credito/">quanto custa o crédito</a>.</p>
 </article>"""
-    return bi.head(title, desc, url, jsonld, crumb_html) + html + bi.rodape(fontes)
+    return com_acordeao(bi.head(title, desc, url, jsonld, crumb_html) + html + bi.rodape(fontes))
 
 
 def serie(cod: int) -> list[dict]:

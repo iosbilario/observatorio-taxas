@@ -96,6 +96,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .proximos p{margin:.3rem 0 0;font-size:.92rem}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/acordeao.css"/>
   <link rel="stylesheet" href="../nav.css?v=e40bbb2729" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
@@ -276,7 +277,7 @@ mostra a conta, não recomenda compra.</p>
 <p>Fontes: Tesouro Nacional, arquivo de taxas e preços do Tesouro Transparente, data-base 28/12/2026;
 Selic efetiva do Banco Central, série 1178 do SGS, na página da
 <a href="https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/">Selic efetiva</a>.</p></section>
-<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>Quanto rende R$ 1.000 no Tesouro Selic em 12 meses?</h3><p>Com a Selic efetiva de 13,65% ao ano e a taxa do vencimento 01/03/2027 mantidas constantes, cerca de R$ 1.137,20 antes de imposto e custódia, e R$ 1.113,19 depois do IR de 17,5% de 12 meses.</p><h3>Tesouro Selic é o mesmo que a meta Selic?</h3><p>Não exatamente. O título rende a Selic efetiva, a taxa que o Banco Central apura nas operações de um dia, hoje 13,65% ao ano, um pouco abaixo da meta de 13,75% ao ano. Por cima entra a taxa do vencimento, que pode ser ágio ou deságio.</p><h3>Posso vender antes do vencimento?</h3><p>Pode, pelo preço de venda do dia. No Tesouro Selic esse preço acompanha a Selic acumulada de perto, e a diferença para o preço de compra aparece na tabela desta página.</p></section>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><div class="acordeao" data-acordeao><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">Quanto rende R$ 1.000 no Tesouro Selic em 12 meses?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>Com a Selic efetiva de 13,65% ao ano e a taxa do vencimento 01/03/2027 mantidas constantes, cerca de R$ 1.137,20 antes de imposto e custódia, e R$ 1.113,19 depois do IR de 17,5% de 12 meses.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b2" aria-expanded="true" aria-controls="faq-p2">Tesouro Selic é o mesmo que a meta Selic?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>Não exatamente. O título rende a Selic efetiva, a taxa que o Banco Central apura nas operações de um dia, hoje 13,65% ao ano, um pouco abaixo da meta de 13,75% ao ano. Por cima entra a taxa do vencimento, que pode ser ágio ou deságio.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b3" aria-expanded="true" aria-controls="faq-p3">Posso vender antes do vencimento?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p3" role="region" aria-labelledby="faq-b3"><p>Pode, pelo preço de venda do dia. No Tesouro Selic esse preço acompanha a Selic acumulada de perto, e a diferença para o preço de compra aparece na tabela desta página.</p></div></div></div></section>
 <p class="mut">Outras respostas com os números de hoje: <a href="https://observatoriodetaxas.tec.br/qual-a-selic-hoje/">qual a Selic hoje</a>,
 <a href="https://observatoriodetaxas.tec.br/copom/">Copom, próxima reunião e última decisão</a>,
 <a href="https://observatoriodetaxas.tec.br/qual-o-ipca-acumulado/">qual o IPCA acumulado</a>,
@@ -391,4 +392,5 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
 </div>
 <!-- rodape:end -->
 </footer>
-</div></body></html>
+</div><script src="/acordeao.js?v=1" defer></script>
+</body></html>

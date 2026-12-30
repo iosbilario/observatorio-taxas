@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
 import build_ptax  # noqa: E402
@@ -127,7 +127,7 @@ use a <a href="/ptax-por-data/">consulta da PTAX por data</a>.</p>
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
 <p>{''.join(nav)}</p></section>
 </article>"""
-    return head(title, desc, url, jsonld, crumb_html, []) + corpo + RODAPE
+    return com_acordeao(head(title, desc, url, jsonld, crumb_html, []) + corpo + RODAPE)
 
 
 def pagina_hub(anos: list[int], dolar: dict) -> str:

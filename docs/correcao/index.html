@@ -70,6 +70,7 @@ footer a{color:var(--papel-70)}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/acordeao.css"/>
   <link rel="stylesheet" href="../nav.css?v=e40bbb2729" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
@@ -243,7 +244,7 @@ percentual acumulado. Dados coletados automaticamente do SGS do Banco Central e
 <p class="mut">A correção aplica, de forma composta, a variação mensal do índice dos meses posteriores ao inicial até o final.</p>
 </div>
 <div class="card"><h2>Páginas por índice</h2><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/ipca/">IPCA</a><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/igpm/">IGP-M</a><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/inpc/">INPC</a><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/igpdi/">IGP-DI</a></div>
-<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>O que é correção monetária?</h3><p>É a atualização de um valor ao longo do tempo pela variação de um índice de preços (como IPCA ou IGP-M), preservando o poder de compra entre a data original e a data atual.</p><h3>Qual índice devo usar para corrigir um valor?</h3><p>O que estiver previsto no contrato, na lei ou na decisão aplicável. Como referência de uso: IPCA para atualização geral e muitas condenações judiciais, IGP-M em aluguéis, INPC para verbas ligadas a salário, e IGP-DI em contratos públicos e de fornecimento.</p><h3>Como a calculadora faz a conta?</h3><p>Ela multiplica, de forma composta, (1 + variação mensal ÷ 100) de cada mês posterior ao mês inicial até o mês final, e aplica esse fator ao valor informado. As variações mensais são as publicadas pelo IBGE (IPCA, INPC) e pela FGV IBRE (IGP-M, IGP-DI), obtidas no SGS do Banco Central.</p></section>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><div class="acordeao" data-acordeao><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">O que é correção monetária?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>É a atualização de um valor ao longo do tempo pela variação de um índice de preços (como IPCA ou IGP-M), preservando o poder de compra entre a data original e a data atual.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b2" aria-expanded="true" aria-controls="faq-p2">Qual índice devo usar para corrigir um valor?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>O que estiver previsto no contrato, na lei ou na decisão aplicável. Como referência de uso: IPCA para atualização geral e muitas condenações judiciais, IGP-M em aluguéis, INPC para verbas ligadas a salário, e IGP-DI em contratos públicos e de fornecimento.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b3" aria-expanded="true" aria-controls="faq-p3">Como a calculadora faz a conta?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p3" role="region" aria-labelledby="faq-b3"><p>Ela multiplica, de forma composta, (1 + variação mensal ÷ 100) de cada mês posterior ao mês inicial até o mês final, e aplica esse fator ao valor informado. As variações mensais são as publicadas pelo IBGE (IPCA, INPC) e pela FGV IBRE (IGP-M, IGP-DI), obtidas no SGS do Banco Central.</p></div></div></div></section>
 <!-- anuncio:correcao-hub:inicio --><!-- anuncio:correcao-hub:fim -->
 <div class="card"><h2>Reajuste anual de contrato</h2>
 <p class="mut">Para o reajuste fechado de 12 meses (aluguel, mensalidades), use a
@@ -402,4 +403,5 @@ convenção de correção previstos no seu contrato ou decisão.
 </div>
 <!-- rodape:end -->
 </footer>
-</div></body></html>
+</div><script src="/acordeao.js?v=1" defer></script>
+</body></html>
