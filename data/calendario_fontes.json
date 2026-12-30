@@ -956,6 +956,90 @@
     "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
    },
    {
+    "competencia": "2027-01",
+    "data_divulgacao": "12/02/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4598,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-02",
+    "data_divulgacao": "12/03/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4610,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-03",
+    "data_divulgacao": "13/04/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4619,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-04",
+    "data_divulgacao": "12/05/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4629,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-05",
+    "data_divulgacao": "11/06/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4647,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-06",
+    "data_divulgacao": "08/07/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4657,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-07",
+    "data_divulgacao": "10/08/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4668,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-08",
+    "data_divulgacao": "10/09/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4683,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-09",
+    "data_divulgacao": "08/10/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4695,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-10",
+    "data_divulgacao": "12/11/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4712,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-11",
+    "data_divulgacao": "10/12/2027 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4726,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
+    "competencia": "2027-12",
+    "data_divulgacao": "12/01/2028 12:00:00",
+    "familia": "ipca",
+    "id_ibge": 4736,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo"
+   },
+   {
     "competencia": "2017-01",
     "data_divulgacao": "19/01/2017 11:00:00",
     "familia": "ipca15",
@@ -1793,6 +1877,90 @@
     "data_divulgacao": "23/12/2026 12:00:00",
     "familia": "ipca15",
     "id_ibge": 4343,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-01",
+    "data_divulgacao": "27/01/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4597,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-02",
+    "data_divulgacao": "26/02/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4602,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-03",
+    "data_divulgacao": "25/03/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4613,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-04",
+    "data_divulgacao": "28/04/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4625,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-05",
+    "data_divulgacao": "25/05/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4638,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-06",
+    "data_divulgacao": "25/06/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4652,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-07",
+    "data_divulgacao": "27/07/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4664,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-08",
+    "data_divulgacao": "24/08/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4677,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-09",
+    "data_divulgacao": "24/09/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4690,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-10",
+    "data_divulgacao": "26/10/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4702,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-11",
+    "data_divulgacao": "26/11/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4717,
+    "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
+   },
+   {
+    "competencia": "2027-12",
+    "data_divulgacao": "23/12/2027 12:00:00",
+    "familia": "ipca15",
+    "id_ibge": 4731,
     "titulo": "Índice Nacional de Preços ao Consumidor Amplo 15"
    }
   ],
