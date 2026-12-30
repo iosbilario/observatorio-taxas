@@ -190,12 +190,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 29),
         "audio": "audio.mp3",
         "audio_segundos": 317,
-        "imagem": "ilustracao-tesouro.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração com duas barras do déficit primário do governo central em "
-                       "novembro, 20,148 bilhões de reais em novembro de 2025 e 9,061 bilhões em "
-                       "novembro de 2026, com a queda de 55 por cento marcada"),
+        "imagem": "foto-congresso.jpg",
+        "imagem_credito": "Pedro França/Agência Senado, via Wikimedia Commons",
+        "imagem_alt": ("Congresso Nacional ao amanhecer, em Brasília, com as torres e as "
+                       "cúpulas refletidas no espelho de água"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -216,12 +214,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 29),
         "audio": "audio.mp3",
         "audio_segundos": 419,
-        "imagem": "ilustracao-pnad.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração com as barras da taxa de desocupação nos trimestres encerrados "
-                       "de março a novembro de 2026, caindo de 6,1 para 5,0 por cento, com "
-                       "novembro em destaque"),
+        "imagem": "foto-trabalhador.jpg",
+        "imagem_credito": "Wilfredo Rodríguez, via Wikimedia Commons",
+        "imagem_alt": ("Trabalhador eletricista trabalhando em um motor na porta da oficina, "
+                       "em São Paulo"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -241,12 +237,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 29),
         "audio": "audio.mp3",
         "audio_segundos": 631,
-        "imagem": "capa.jpg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": ("Observatório de Taxas, gráfico do notebook Quanto R$ 100 de 2015 "
-                           "compram hoje?, publicado no Kaggle"),
-        "imagem_alt": ("Gráfico de linha do poder de compra de 100 reais de janeiro de 2015, "
-                       "caindo mês a mês até 52 reais e 49 centavos em novembro de 2026"),
+        "imagem": "foto-servidores.jpg",
+        "imagem_credito": "Victor Grigas, via Wikimedia Commons",
+        "imagem_alt": ("Cabos de rede numerados ligados a servidores em um centro de dados, "
+                       "com luzes azuis e verdes ao fundo"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -266,12 +260,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 29),
         "audio": "audio.mp3",
         "audio_segundos": 438,
-        "imagem": "ilustracao-igpm.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração com as barras mensais do IGP-M em 2026, de janeiro a dezembro, "
-                       "com dezembro em 0,43 por cento em destaque e o acumulado do ano em "
-                       "6,73 por cento"),
+        "imagem": "foto-temperos.jpg",
+        "imagem_credito": "Wilfredo Rodríguez, via Wikimedia Commons",
+        "imagem_alt": ("Temperos e especiarias em banca de feira livre no bairro da Saúde, "
+                       "em São Paulo"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -290,12 +282,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
         "audio_segundos": 467,
-        "imagem": "ilustracao-divida.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração de um gráfico com duas trajetórias projetadas da dívida bruta: "
-                       "a de junho de 2026, com pico de 87,9 por cento em 2029, e a de dezembro de "
-                       "2026, com pico de 92,1 por cento em 2031"),
+        "imagem": "foto-brasilia-aerea.jpg",
+        "imagem_credito": "Agência Brasil, via Wikimedia Commons",
+        "imagem_alt": ("Vista aérea da Esplanada dos Ministérios, em Brasília, com o Congresso "
+                       "Nacional em primeiro plano à direita"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -315,11 +305,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
         "audio_segundos": 334,
-        "imagem": "ilustracao-estoques.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração com duas linhas: a confiança da indústria em 91,1 pontos, abaixo "
-                       "da linha de 100, e os estoques em 110 pontos, acima dela"),
+        "imagem": "foto-fabrica.jpg",
+        "imagem_credito": "Paulo RS Menezes, via Wikimedia Commons",
+        "imagem_alt": ("Fábrica de celulose em Guaíba, no Rio Grande do Sul, vista do rio, com "
+                       "duas chaminés e fumaça"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -336,11 +325,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 28),
         "audio": "audio.mp3",
         "audio_segundos": 454,
-        "imagem": "ilustracao-credito.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração de um gráfico de linha subindo em degraus até um ponto marcado como recorde, "
-                       "com uma etiqueta de juros ao lado"),
+        "imagem": "foto-cartao.jpg",
+        "imagem_credito": "Nenad Stojković, via Wikimedia Commons",
+        "imagem_alt": ("Mão segurando o verso de um cartão de crédito diante de um notebook, "
+                       "em uma compra pela internet"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -2841,10 +2829,12 @@ março de 2017.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-credito.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração de um gráfico de linha subindo em degraus até um ponto marcado como recorde, com uma etiqueta de juros ao lado"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria. É a ilustração desta
-matéria, não uma foto.</figcaption>
+<img src="foto-cartao.jpg" width="1200" height="675" fetchpriority="high"
+alt="Mão segurando o verso de um cartão de crédito diante de um notebook, em uma compra pela internet"/>
+<figcaption>Verso de um cartão de crédito em uma compra pela internet, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Woman_holding_credit_card_closeup.jpg">Nenad Stojković, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso.</figcaption>
 </figure>
 
 <p class="resposta">A inadimplência do crédito brasileiro bateu recorde em novembro de 2026. A
@@ -2940,7 +2930,7 @@ são de outubro, pela defasagem da divulgação.</p>
 <li>Banco Central do Brasil, SGS série 21112, inadimplência das pessoas físicas nos recursos livres, novembro de 2026 em 8,36 por cento, consultada na API pública do Banco Central em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.21112/dados/ultimos/5?formato=json">Valores recentes da série 21112</a>.</li>
 <li>Reuters. Inadimplência segue em alta no Brasil e atinge recorde em novembro, 28 de dezembro de 2026, com a taxa do crédito livre em 50,4 por cento ao ano, o spread de 36,4 pontos e o saldo total de 7,517 trilhões de reais.</li>
 <li>Febraban, Federação Brasileira de Bancos. <a href="https://portal.febraban.org.br/noticia/4543/pt-br/">Pesquisa Especial de Crédito</a>, prévia divulgada em 21 de dezembro de 2026, com a projeção de alta de 1,0 por cento no mês e de 7,7 por cento em 12 meses para o saldo total de crédito de novembro. É projeção da federação, a partir de pesquisa com os bancos, e não um dado oficial.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa do verso de um cartão de crédito em compra pela internet, de Nenad Stojković, via Wikimedia Commons, sob a licença Creative Commons Atribuição 2.0, com o crédito junto a ela.</li>
 </ul>
 <p class="mut">Texto atualizado em 28 de dezembro de 2026 com a comparação com a prévia da
 Febraban para o crescimento do crédito em novembro.</p>
@@ -2958,10 +2948,12 @@ chegava antes: 87,9 por cento em 2029.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-divida.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração de um gráfico com duas trajetórias projetadas da dívida bruta: a de junho de 2026, com pico de 87,9 por cento em 2029, e a de dezembro de 2026, com pico de 92,1 por cento em 2031"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, ligando os marcos
-publicados das duas edições do relatório. É a ilustração desta matéria, não uma foto.</figcaption>
+<img src="foto-brasilia-aerea.jpg" width="1200" height="675" fetchpriority="high"
+alt="Vista aérea da Esplanada dos Ministérios, em Brasília, com o Congresso Nacional em primeiro plano à direita"/>
+<figcaption>Vista aérea da Esplanada dos Ministérios, em Brasília, em foto ilustrativa. Foto da
+<a href="https://commons.wikimedia.org/wiki/File:Arquivo_da_Ag%C3%AAncia_Brasil_-_Bras%C3%ADlia_15.jpg">Agência Brasil, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/3.0/br/deed.pt">licença Creative Commons Atribuição 3.0 Brasil</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso.</figcaption>
 </figure>
 
 <p class="resposta">A dívida bruta do Brasil vai subir por mais tempo e até um nível mais alto do
@@ -3054,7 +3046,7 @@ dezembro de 2026, e os números realizados são os da série do Banco Central qu
 <li>Tesouro Nacional. <a href="https://www.tesourotransparente.gov.br/publicacoes/relatorio-de-projecoes-fiscais/2026/21">Relatório de Projeções Fiscais, 2026, 2º semestre, 9ª edição</a>, publicado em 28 de dezembro de 2026: trajetória 2026 a 2036, resultado primário de déficit de 0,6 por cento do PIB em 2026 a superávit de 1,5 por cento em 2036, esforço adicional médio de 1,0 ponto do PIB e as trajetórias de receita e despesa.</li>
 <li>Tesouro Nacional. <a href="https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/54970_2485091/RPF-jun26%2002_07_2026.pdf">Relatório de Projeções Fiscais, 8ª edição, junho de 2026</a>: fechamento de 2026 em 83,5 por cento do PIB, pico de 87,9 por cento em 2029, 83,1 por cento em 2036 e esforço adicional médio de 1,2 ponto do PIB.</li>
 <li>Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB, outubro de 2026 em 83,28 por cento e dezembro de 2025 em 78,16 por cento, consultada na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/4?formato=json">Valores recentes da série 13762</a>.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa aérea da Esplanada dos Ministérios, em Brasília, da Agência Brasil, via Wikimedia Commons, sob a licença Creative Commons Atribuição 3.0 Brasil, com o crédito junto a ela.</li>
 </ul>
 """
 
@@ -3070,10 +3062,12 @@ divulgação está marcada para 27 de janeiro de 2027.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-estoques.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração com duas linhas: a confiança da indústria em 91,1 pontos, abaixo da linha de 100, e os estoques em 110 pontos, acima dela"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria. É a ilustração desta
-matéria, não uma foto.</figcaption>
+<img src="foto-fabrica.jpg" width="1200" height="675" fetchpriority="high"
+alt="Fábrica de celulose em Guaíba, no Rio Grande do Sul, vista do rio, com duas chaminés e fumaça"/>
+<figcaption>Fábrica de celulose em Guaíba, no Rio Grande do Sul, vista do rio, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:F%C3%A1brica_de_celulose_em_Gua%C3%ADba.JPG">Paulo RS Menezes, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/3.0/br/deed.pt">licença Creative Commons Atribuição-CompartilhaIgual 3.0 Brasil</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é em 4 por 3.</figcaption>
 </figure>
 
 <p class="resposta">A confiança da indústria brasileira fechou 2026 em queda. O índice do FGV IBRE
@@ -3161,16 +3155,19 @@ defasagem da divulgação.</p>
 <ul class="fontes">
 <li>FGV IBRE. Sondagem da Indústria, dezembro de 2026, divulgação de 28 de dezembro de 2026: índice de confiança em 91,1 pontos, situação atual em 92,6, expectativas em 89,7, estoques em 110,0, demanda total em 95,2, produção prevista em 91,7, tendência dos negócios em 84,4 e uso da capacidade instalada em 83,3 por cento, com coleta de 1º a 22 de dezembro de 2026 e declaração do economista Stéfano Pacini.</li>
 <li>Banco Central do Brasil, SGS série 24364, IBC-Br com ajuste sazonal, outubro de 2026 em 109,95 e maio de 2026 em 111,03, consultada na API pública do Banco Central e na coleta do Observatório em 28 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24364/dados/ultimos/4?formato=json">Valores recentes da série 24364</a>.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa da fábrica de celulose de Guaíba, no Rio Grande do Sul, de Paulo RS Menezes, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 3.0 Brasil, com o crédito junto a ela.</li>
 </ul>
 """
 
 def corpo_dataset_notebooks() -> str:
     return """
 <figure class="foto">
-<img src="capa.jpg" width="1200" height="675" fetchpriority="high"
-alt="Gráfico de linha do poder de compra de 100 reais de janeiro de 2015, caindo mês a mês até 52 reais e 49 centavos em novembro de 2026"/>
-<figcaption>Gráfico do notebook <a href="https://www.kaggle.com/code/iosbilario/quanto-r-100-de-2015-compram-hoje">Quanto R$ 100 de 2015 compram hoje?</a>, publicado no Kaggle pelo Observatório de Taxas. É a saída do notebook, reproduzida como foi gerada.</figcaption>
+<img src="foto-servidores.jpg" width="1200" height="675" fetchpriority="high"
+alt="Cabos de rede numerados ligados a servidores em um centro de dados, com luzes azuis e verdes ao fundo"/>
+<figcaption>Cabos de rede em servidores de um centro de dados, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers_2015-88.jpg">Victor Grigas, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt">licença Creative Commons Atribuição-CompartilhaIgual 3.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é em 3 por 2.</figcaption>
 </figure>
 
 <p class="resposta">O Observatório coleta 49 séries de indicadores do Banco Central, as taxas de
@@ -3369,7 +3366,7 @@ Central na janela indicada.</p>
 <li>Observatório de Taxas. <a href="https://www.kaggle.com/code/iosbilario/o-custo-da-d-vida-d-vida-bruta-contra-selic">O custo da dívida: a dívida bruta contra a Selic</a>, notebook público no Kaggle, dezembro de 2026: dívida bruta de 57,16 por cento do PIB em janeiro de 2015 a 83,28 por cento em outubro de 2026, pico de 87,66 por cento em outubro de 2020, com as séries 13762 e 432 do SGS.</li>
 <li>Observatório de Taxas. <a href="https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas">Brazilian Indicators, dataset público no Kaggle</a> e <a href="https://huggingface.co/datasets/iosbilario/observatorio-de-taxas">dataset público no Hugging Face</a>: o pacote com os históricos das 49 séries, as taxas de juros por instituição e os combustíveis, republicado mensalmente a partir da coleta do site.</li>
 <li>Banco Central do Brasil. Sistema Gerenciador de Séries Temporais, séries 1, 189, 195, 432, 433, 1619, 4390, 4391, 13521, 13522 e 13762, e o serviço de taxas de juros de crédito por instituição, tudo republicado no dataset citado acima. Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), levantamento semanal de preços de combustíveis, idem.</li>
-<li>Imagens: os gráficos deste artigo são as saídas dos notebooks citados nas fontes, geradas do dataset público e reproduzidas como foram publicadas no Kaggle, com o crédito junto a cada uma. Este artigo não usa foto.</li>
+<li>Imagens: a foto que abre este artigo é de Victor Grigas, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 3.0, com o crédito junto a ela. Os gráficos ao longo do artigo são as saídas dos notebooks citados nas fontes, geradas do dataset público e reproduzidas como foram publicadas no Kaggle, com o crédito junto a cada uma.</li>
 </ul>
 """
 
@@ -3513,10 +3510,12 @@ sinal do ano anterior. A próxima divulgação, a de janeiro, está marcada para
 </div>
 
 <figure class="foto">
-<img src="ilustracao-igpm.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração com as barras mensais do IGP-M em 2026, de janeiro a dezembro, com dezembro em 0,43 por cento em destaque e o acumulado do ano em 6,73 por cento"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores mensais
-da série 189 do Banco Central. É a ilustração desta matéria, não uma foto.</figcaption>
+<img src="foto-temperos.jpg" width="1200" height="675" fetchpriority="high"
+alt="Temperos e especiarias em banca de feira livre no bairro da Saúde, em São Paulo"/>
+<figcaption>Temperos em banca da feira livre do bairro da Saúde, em São Paulo, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Spices_of_Sa%C3%BAde_flea_market,_S%C3%A3o_Paulo,_Brazil.jpg">Wilfredo Rodríguez, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt">licença Creative Commons Atribuição-CompartilhaIgual 4.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso.</figcaption>
 </figure>
 
 <p class="resposta">Quem tem contrato reajustado pelo IGP-M fecha 2026 com um número redondo para a
@@ -3598,7 +3597,7 @@ um contrato, confira o índice e o período escritos na cláusula.</p>
 <li>FGV IBRE. IGP-M de dezembro de 2026, divulgação de 29 de dezembro de 2026: alta de 0,43 por cento no mês e de 6,73 por cento em 2026, IPA em 0,37 por cento no mês e 7,23 por cento no ano, matérias-primas brutas em menos 0,94 por cento, IPC em 0,74 por cento no mês e 4,89 por cento no ano, habitação de menos 0,09 para 1,31 por cento, INCC em 0,22 por cento no mês e 6,78 por cento no ano, mão de obra em 7,59 por cento no ano e declaração do economista André Braz. O portal da FGV não respondeu direto deste ambiente na manhã da divulgação, então a conferência foi feita sobre o release reproduzido na íntegra por Reuters, UOL e G1, com os mesmos números nos três veículos.</li>
 <li>Banco Central do Brasil, SGS série 189, IGP-M mensal, dezembro de 2026 em 0,43 por cento e os 12 valores mensais de 2026, consultada na API pública do Banco Central e na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação da FGV. O acumulado recomputado dos 12 meses é de 6,7322 por cento. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados/ultimos/14?formato=json">Valores recentes da série 189</a>.</li>
 <li>Banco Central do Brasil, SGS série 13522, IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa de temperos em banca de feira livre no bairro da Saúde, em São Paulo, de Wilfredo Rodríguez, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0, com o crédito junto a ela.</li>
 </ul>
 """
 
@@ -3615,11 +3614,13 @@ de janeiro de 2027.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-pnad.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração com as barras da taxa de desocupação nos trimestres encerrados de março a novembro de 2026, caindo de 6,1 para 5,0 por cento, com novembro em destaque"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores dos
-trimestres móveis de 2026 da série 24369 do Banco Central. É a ilustração desta matéria, não uma
-foto.</figcaption>
+<img src="foto-trabalhador.jpg" width="1200" height="675" fetchpriority="high"
+alt="Trabalhador eletricista trabalhando em um motor na porta da oficina, em São Paulo"/>
+<figcaption>Trabalhador eletricista em oficina de São Paulo, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Electrician_at_the_Eletrotecnica_Bene_workshop,_Sao_Paulo.jpg">Wilfredo Rodríguez, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt">licença Creative Commons Atribuição-CompartilhaIgual 4.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso e deixa de fora a placa da oficina, que
+tinha telefone; a foto original é quase quadrada.</figcaption>
 </figure>
 
 <p class="resposta">O Brasil fechou o trimestre até novembro com o menor desemprego já medido pela
@@ -3702,7 +3703,7 @@ CDI</a>. Este texto é informativo e não é recomendação financeira nem orien
 <li>IBGE, Agência IBGE Notícias. PNAD Contínua do trimestre encerrado em novembro de 2026, divulgação de 29 de dezembro de 2026: taxa de desocupação de 5,0 por cento, a menor da série histórica iniciada em 2012, queda de 0,3 ponto sobre os 5,3 por cento do trimestre encerrado em agosto e estabilidade ante os 5,2 por cento do mesmo trimestre de 2025, população desocupada de 5,5 milhões (queda de 4,8 por cento, menos 279 mil pessoas), população ocupada recorde de 103,8 milhões (alta de 0,3 por cento no trimestre e de 0,8 por cento no ano), nível da ocupação de 59,0 por cento, subutilização de 12,7 por cento e 14,4 milhões de pessoas, informalidade de 37,4 por cento (38,8 milhões), empregados com carteira de 39,4 milhões, conta própria de 26,1 milhões, desalentados de 2,4 milhões, rendimento real habitual recorde de 3.843 reais (estável no trimestre e alta de 2,8 por cento no ano, mais 103 reais), massa de rendimento recorde de 394 bilhões de reais (alta de 3,5 por cento no ano), declaração do analista William Kratochwill sobre a sazonalidade do segundo semestre e próxima divulgação em 29 de janeiro de 2027. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro">Release do IBGE</a>.</li>
 <li>Banco Central do Brasil, SGS série 24369, taxa de desocupação da PNAD, trimestre encerrado em novembro de 2026 em 5,0 por cento e a sequência mensal de 2026, consultada na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação do IBGE. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json">Valores recentes da série 24369</a>.</li>
 <li>Banco Central do Brasil, SGS séries 432 e 13522, meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa de um trabalhador eletricista em oficina de São Paulo, de Wilfredo Rodríguez, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0, com o crédito junto a ela.</li>
 </ul>
 """
 
@@ -3720,11 +3721,12 @@ reais. O resultado fechado de 2026 sai no fim de janeiro.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-tesouro.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração com duas barras do déficit primário do governo central em novembro, 20,148 bilhões de reais em novembro de 2025 e 9,061 bilhões em novembro de 2026, com a queda de 55 por cento marcada"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores de
-novembro de 2025 e de novembro de 2026 do Resultado do Tesouro Nacional. É a ilustração desta
-matéria, não uma foto.</figcaption>
+<img src="foto-congresso.jpg" width="1200" height="675" fetchpriority="high"
+alt="Congresso Nacional ao amanhecer, em Brasília, com as torres e as cúpulas refletidas no espelho de água"/>
+<figcaption>Congresso Nacional ao amanhecer, em Brasília, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Congresso_Nacional_(39856414471).jpg">Pedro França/Agência Senado, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é em 3 por 2.</figcaption>
 </figure>
 
 <p class="resposta">O déficit de novembro caiu pela metade porque a arrecadação cresceu bem mais
@@ -3826,7 +3828,7 @@ série são os da coleta do próprio site.</p>
 <li>Reuters. <a href="https://www.reuters.com/pt/economia/C2YN557ENZMNHM2OIR637VLIK4-2026-12-29/">Governo central tem déficit primário de R$ 9,061 bi em novembro</a>, 29 de dezembro de 2026: confirmação dos valores exatos do mês e a declaração do secretário do Tesouro Nacional, Daniel Leal, de que o governo central deve fechar 2026 com déficit primário efetivo entre 0,4 e 0,5 por cento do PIB.</li>
 <li>Banco Central do Brasil, SGS série 5793, resultado primário do setor público consolidado acumulado em 12 meses em por cento do PIB, outubro de 2026 em 0,40 por cento e dezembro de 2025 em 0,43 por cento, na convenção da série em que valor positivo é déficit, consultada na coleta do Observatório em 29 de dezembro de 2026. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/4?formato=json">Valores recentes da série 5793</a>.</li>
 <li>Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB, outubro de 2026 em 83,28 por cento e dezembro de 2025 em 78,16 por cento, consultada na coleta do Observatório em 29 de dezembro de 2026.</li>
-<li>Imagem: esta notícia não tem foto do fato. Até a publicação, nenhuma imagem com licença livre e origem verificada tratava desta divulgação. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa do Congresso Nacional ao amanhecer, de Pedro França/Agência Senado, via Wikimedia Commons, sob a licença Creative Commons Atribuição 2.0, com o crédito junto a ela.</li>
 </ul>
 """
 

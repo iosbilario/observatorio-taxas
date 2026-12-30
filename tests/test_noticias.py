@@ -1318,7 +1318,10 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../taxas-de-juros/"', self.credito)
         self.assertIn('href="../../correcao/"', self.credito)
         self.assertIn('class="foto"', self.credito)
-        self.assertIn('src="ilustracao-credito.svg"', self.credito)
+        self.assertIn('src="foto-cartao.jpg"', self.credito)
+        self.assertIn("Nenad Stojković, via Wikimedia Commons", self.credito)
+        self.assertIn("creativecommons.org/licenses/by/2.0", self.credito)
+        self.assertNotIn("ilustracao-credito.svg", self.credito)
         # Narração presente, como nas demais notícias: a matéria saiu
         # sem áudio no PR #270 e a narração entrou na correção do mesmo
         # dia, com o player e o audio.mp3 na pasta da matéria.
@@ -1326,7 +1329,7 @@ class Noticias(unittest.TestCase):
         self.assertTrue(
             (DOCS / "noticias" / SLUG_CREDITO / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_CREDITO / "ilustracao-credito.svg").is_file())
+            (DOCS / "noticias" / SLUG_CREDITO / "foto-cartao.jpg").is_file())
 
     def test_divida_bruta_proj_embed_e_narracao(self):
         for trecho in (
@@ -1349,13 +1352,16 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../paf-2027-divida-federal-11-5-trilhoes/"',
                       self.divida)
         self.assertIn('class="foto"', self.divida)
-        self.assertIn('src="ilustracao-divida.svg"', self.divida)
+        self.assertIn('src="foto-brasilia-aerea.jpg"', self.divida)
+        self.assertIn("Agência Brasil, via Wikimedia Commons", self.divida)
+        self.assertIn("creativecommons.org/licenses/by/3.0/br", self.divida)
+        self.assertNotIn("ilustracao-divida.svg", self.divida)
         self.assertIn('<audio controls preload="none" src="audio.mp3"',
                       self.divida)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_DIVIDA / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_DIVIDA / "ilustracao-divida.svg").is_file())
+            (DOCS / "noticias" / SLUG_DIVIDA / "foto-brasilia-aerea.jpg").is_file())
 
 
     def test_industria_confianca_estoques_embed_e_narracao(self):
@@ -1384,12 +1390,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../taxas-de-juros/"', self.industria)
         self.assertIn('href="../../emprestimos-e-financiamentos/"', self.industria)
         self.assertIn('class="foto"', self.industria)
-        self.assertIn('src="ilustracao-estoques.svg"', self.industria)
+        self.assertIn('src="foto-fabrica.jpg"', self.industria)
+        self.assertIn("Paulo RS Menezes, via Wikimedia Commons", self.industria)
+        self.assertIn("creativecommons.org/licenses/by-sa/3.0/br", self.industria)
+        self.assertNotIn("ilustracao-estoques.svg", self.industria)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.industria)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_INDUSTRIA / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_INDUSTRIA / "ilustracao-estoques.svg").is_file())
+            (DOCS / "noticias" / SLUG_INDUSTRIA / "foto-fabrica.jpg").is_file())
 
     def test_dataset_notebooks_analise_graficos_e_narracao(self):
         # Artigo de análise de 29/12/2026, por pedido direto: formato de
@@ -1442,9 +1451,10 @@ class Noticias(unittest.TestCase):
             "https://huggingface.co/datasets/iosbilario/observatorio-de-taxas",
         ):
             self.assertIn(endereco, self.dataset)
-        # Capa e os 14 gráficos dos notebooks, todos na pasta do artigo.
+        # Capa (foto editorial, correção de 29/12/2026) e os 14 gráficos
+        # dos notebooks, todos na pasta do artigo.
         graficos = (
-            "capa.jpg", "graf-ipca-teto.jpg", "graf-ipca-12-meses.jpg",
+            "foto-servidores.jpg", "graf-ipca-teto.jpg", "graf-ipca-12-meses.jpg",
             "graf-poder-de-compra.jpg", "graf-salario-real.jpg",
             "graf-salario-dolar.jpg", "graf-cheque-especial.jpg",
             "graf-rotativo.jpg", "graf-dez-mil.jpg",
@@ -1507,12 +1517,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../indicadores/igp-m/"', self.igpm)
         self.assertIn('href="../../reajuste/"', self.igpm)
         self.assertIn('class="foto"', self.igpm)
-        self.assertIn('src="ilustracao-igpm.svg"', self.igpm)
+        self.assertIn('src="foto-temperos.jpg"', self.igpm)
+        self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.igpm)
+        self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.igpm)
+        self.assertNotIn("ilustracao-igpm.svg", self.igpm)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.igpm)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_IGPM / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_IGPM / "ilustracao-igpm.svg").is_file())
+            (DOCS / "noticias" / SLUG_IGPM / "foto-temperos.jpg").is_file())
 
     def test_icms_combustiveis_fevereiro_2027_embed_e_narracao(self):
         for trecho in (
@@ -1589,12 +1602,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../indicadores/divida-bruta/"', self.tesouro)
         self.assertIn('href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/"', self.tesouro)
         self.assertIn('class="foto"', self.tesouro)
-        self.assertIn('src="ilustracao-tesouro.svg"', self.tesouro)
+        self.assertIn('src="foto-congresso.jpg"', self.tesouro)
+        self.assertIn("Pedro França/Agência Senado, via Wikimedia Commons", self.tesouro)
+        self.assertIn("creativecommons.org/licenses/by/2.0", self.tesouro)
+        self.assertNotIn("ilustracao-tesouro.svg", self.tesouro)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.tesouro)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_TESOURO / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_TESOURO / "ilustracao-tesouro.svg").is_file())
+            (DOCS / "noticias" / SLUG_TESOURO / "foto-congresso.jpg").is_file())
     def test_pnad_novembro_menor_serie_embed_e_narracao(self):
         for trecho in (
             "Situação em 29 de dezembro de 2026",
@@ -1626,12 +1642,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../indicadores/desemprego/"', self.pnad)
         self.assertIn('href="../../emprestimos-e-financiamentos/"', self.pnad)
         self.assertIn('class="foto"', self.pnad)
-        self.assertIn('src="ilustracao-pnad.svg"', self.pnad)
+        self.assertIn('src="foto-trabalhador.jpg"', self.pnad)
+        self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.pnad)
+        self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.pnad)
+        self.assertNotIn("ilustracao-pnad.svg", self.pnad)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.pnad)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_PNAD / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_PNAD / "ilustracao-pnad.svg").is_file())
+            (DOCS / "noticias" / SLUG_PNAD / "foto-trabalhador.jpg").is_file())
 
     def test_focus_fim_de_ano_fecha_acima_do_teto_embed_e_narracao(self):
         for trecho in (
@@ -1708,12 +1727,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../indicadores/desemprego/"', self.pnad)
         self.assertIn('href="../../emprestimos-e-financiamentos/"', self.pnad)
         self.assertIn('class="foto"', self.pnad)
-        self.assertIn('src="ilustracao-pnad.svg"', self.pnad)
+        self.assertIn('src="foto-trabalhador.jpg"', self.pnad)
+        self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.pnad)
+        self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.pnad)
+        self.assertNotIn("ilustracao-pnad.svg", self.pnad)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.pnad)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_PNAD / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_PNAD / "ilustracao-pnad.svg").is_file())
+            (DOCS / "noticias" / SLUG_PNAD / "foto-trabalhador.jpg").is_file())
 
     def test_hub_mostra_miniatura_de_todas_as_materias(self):
         # Desde o lote de fotos de 21/12/2026 todas as matérias têm imagem
