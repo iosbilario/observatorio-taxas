@@ -33,7 +33,7 @@ from __future__ import annotations
 import html
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -465,6 +465,49 @@ def ultima_mudanca(pts: list[dict]) -> tuple[dict, dict] | None:
     return None
 
 
+BRT = timezone(timedelta(hours=-3))
+_MANIFESTO: dict | None = None
+
+
+def manifesto_series() -> dict:
+    """Manifesto data/series.json por código ({} se ausente ou ilegível)."""
+    global _MANIFESTO
+    if _MANIFESTO is None:
+        try:
+            lista = json.loads((DATA_DIR / "series.json").read_text(encoding="utf-8"))
+            _MANIFESTO = {item["codigo"]: item for item in lista}
+        except (OSError, ValueError, KeyError, TypeError):
+            _MANIFESTO = {}
+    return _MANIFESTO
+
+
+def hora_ultima_mudanca(codigo: int, nov: dict) -> str | None:
+    """'às 14h17' da coleta que observou a mudança exibida, ou None.
+
+    O carimbo (ultima_mudanca_em do manifesto, gravado pelo fetch.py) só
+    vale para a mudança que a página está mostrando: a data da última
+    mudança do manifesto precisa ser a do ponto novo. Sem carimbo, com
+    carimbo de outra mudança ou em série mensal (cuja referência é o
+    mês, não o dia), a página mostra só a data, como sempre mostrou.
+    A Referência nunca ganha hora: ela é o dia a que o valor se refere
+    na fonte."""
+    if mensal(codigo):
+        return None
+    entrada = manifesto_series().get(codigo) or {}
+    if entrada.get("ultima_mudanca") != nov["dt"].strftime("%d/%m/%Y"):
+        return None
+    bruto = entrada.get("ultima_mudanca_em")
+    if not bruto:
+        return None
+    try:
+        instante = datetime.fromisoformat(str(bruto))
+    except ValueError:
+        return None
+    if instante.tzinfo is not None:
+        instante = instante.astimezone(BRT)
+    return f"às {instante:%H:%M}"
+
+
 def ponto_ha_um_ano(pts: list[dict]) -> dict | None:
     ref = pts[-1]["dt"]
     alvo = ref.replace(year=ref.year - 1)
@@ -630,8 +673,12 @@ def contexto(codigo: int, pts: list[dict]) -> tuple[list[tuple[str, str, str | N
         mud = ultima_mudanca(pts)
         if mud:
             ant, nov = mud
-            kpis.append(("Última mudança", data_ref(codigo, nov["dt"]), None))
-            frases.append(f"A última mudança foi em {data_ref(codigo, nov['dt'])}: de {valor(codigo, ant['valor'])} "
+            quando = data_ref(codigo, nov["dt"])
+            hora = hora_ultima_mudanca(codigo, nov)
+            if hora:
+                quando = f"{quando} {hora}"
+            kpis.append(("Última mudança", quando, None))
+            frases.append(f"A última mudança foi em {quando}: de {valor(codigo, ant['valor'])} "
                           f"para {valor(codigo, nov['valor'])} ({variacao(codigo, ant['valor'], nov['valor'])}).")
         um_ano = ponto_ha_um_ano(pts)
         if um_ano:

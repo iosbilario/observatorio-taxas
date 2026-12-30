@@ -6,6 +6,7 @@
     "nome": "Meta Selic (% a.a.)",
     "pontos": 4382,
     "ultima_mudanca": "17/09/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "13.75"
   },
   {
@@ -15,6 +16,7 @@
     "nome": "Selic anualizada (% a.a.)",
     "pontos": 3007,
     "ultima_mudanca": "17/09/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "13.65"
   },
   {
@@ -24,6 +26,7 @@
     "nome": "Selic - acumulada no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "1.02"
   },
   {
@@ -33,6 +36,7 @@
     "nome": "TR - Taxa Referencial (%)",
     "pontos": 4381,
     "ultima_mudanca": "29/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.1707"
   },
   {
@@ -42,6 +46,7 @@
     "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
     "pontos": 4032,
     "ultima_mudanca": "28/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.6714"
   },
   {
@@ -51,6 +56,7 @@
     "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
     "pontos": 4032,
     "ultima_mudanca": "28/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.6714"
   },
   {
@@ -60,6 +66,7 @@
     "nome": "CDI anualizado base 252 (% a.a.)",
     "pontos": 3007,
     "ultima_mudanca": "17/09/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "13.65"
   },
   {
@@ -69,6 +76,7 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "1.02"
   },
   {
@@ -78,6 +86,7 @@
     "nome": "TJLP - Taxa de Juros de Longo Prazo (% a.a.)",
     "pontos": 144,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "9.29"
   },
   {
@@ -87,6 +96,7 @@
     "nome": "Taxa Legal - mensal (%)",
     "pontos": 13,
     "ultima_mudanca": "01/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.747751"
   },
   {
@@ -96,6 +106,7 @@
     "nome": "IPCA - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.36"
   },
   {
@@ -105,6 +116,7 @@
     "nome": "IPCA - acumulado 12 meses (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "4.82"
   },
   {
@@ -114,6 +126,7 @@
     "nome": "INPC - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.41"
   },
   {
@@ -123,6 +136,7 @@
     "nome": "IGP-M - variação mensal (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.43"
   },
   {
@@ -132,6 +146,7 @@
     "nome": "IGP-DI - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "1.70"
   },
   {
@@ -141,6 +156,7 @@
     "nome": "IPCA-15 - variação mensal (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.67"
   },
   {
@@ -150,6 +166,7 @@
     "nome": "IPCA - preços administrados - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.06"
   },
   {
@@ -159,6 +176,7 @@
     "nome": "IPCA - itens livres - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.47"
   },
   {
@@ -168,6 +186,7 @@
     "nome": "IPCA - serviços - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.37"
   },
   {
@@ -177,6 +196,7 @@
     "nome": "IPCA - índice de difusão (% dos subitens)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "58.36"
   },
   {
@@ -186,6 +206,7 @@
     "nome": "IPCA - núcleo médias aparadas com suavização - variação mensal (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.24"
   },
   {
@@ -195,6 +216,7 @@
     "nome": "Meta para a inflação - centro (% a.a.)",
     "pontos": 12,
     "ultima_mudanca": "01/01/2024",
+    "ultima_mudanca_em": null,
     "valor_atual": "3.00"
   },
   {
@@ -204,6 +226,7 @@
     "nome": "Câmbio USD/BRL - venda",
     "pontos": 3007,
     "ultima_mudanca": "29/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "5.6797"
   },
   {
@@ -213,6 +236,7 @@
     "nome": "Câmbio USD/BRL - compra",
     "pontos": 3008,
     "ultima_mudanca": "30/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "5.6762"
   },
   {
@@ -222,6 +246,7 @@
     "nome": "Câmbio EUR/BRL - venda",
     "pontos": 3006,
     "ultima_mudanca": "30/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "6.0288000"
   },
   {
@@ -231,6 +256,7 @@
     "nome": "IBC-Br - índice (proxy do PIB)",
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "109.21477"
   },
   {
@@ -240,6 +266,7 @@
     "nome": "IBC-Br - índice com ajuste sazonal (proxy do PIB)",
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "109.94936"
   },
   {
@@ -249,6 +276,7 @@
     "nome": "PIB - índice de volume trimestral com ajuste sazonal (média de 1995 = 100)",
     "pontos": 123,
     "ultima_mudanca": "01/07/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "198.03"
   },
   {
@@ -258,6 +286,7 @@
     "nome": "Estoque de empregos formais - Novo CAGED (vínculos)",
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "48374598.00"
   },
   {
@@ -267,6 +296,7 @@
     "nome": "Taxa de desocupação - PNAD (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "5.0"
   },
   {
@@ -276,6 +306,7 @@
     "nome": "Salário mínimo nacional (R$)",
     "pontos": 144,
     "ultima_mudanca": "01/01/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "1621.00"
   },
   {
@@ -285,6 +316,7 @@
     "nome": "Saldo da carteira de crédito - total (R$ milhões)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "7516601"
   },
   {
@@ -294,6 +326,7 @@
     "nome": "Taxa média de juros das operações de crédito - total (% a.a.)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "33.23"
   },
   {
@@ -303,6 +336,7 @@
     "nome": "Inadimplência da carteira de crédito - total (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "5.19"
   },
   {
@@ -312,6 +346,7 @@
     "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)",
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "50.14"
   },
   {
@@ -321,6 +356,7 @@
     "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)",
     "pontos": 142,
     "ultima_mudanca": "01/10/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "28.92"
   },
   {
@@ -330,6 +366,7 @@
     "nome": "Spread médio das operações de crédito - total (p.p.)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "21.98"
   },
   {
@@ -339,6 +376,7 @@
     "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "63.88"
   },
   {
@@ -348,6 +386,7 @@
     "nome": "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "14.45"
   },
   {
@@ -357,6 +396,7 @@
     "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "1475985"
   },
   {
@@ -366,6 +406,7 @@
     "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "811145"
   },
   {
@@ -375,6 +416,7 @@
     "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "100997"
   },
   {
@@ -384,6 +426,7 @@
     "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "46537"
   },
   {
@@ -393,6 +436,7 @@
     "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "12.05"
   },
   {
@@ -402,6 +446,7 @@
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
     "pontos": 3007,
     "ultima_mudanca": "29/12/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "355482"
   },
   {
@@ -411,6 +456,7 @@
     "nome": "Dívida líquida do setor público (% do PIB)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "69.64"
   },
   {
@@ -420,6 +466,7 @@
     "nome": "Dívida bruta do governo geral (% do PIB)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "83.61"
   },
   {
@@ -429,6 +476,7 @@
     "nome": "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "0.38"
   },
   {
@@ -438,6 +486,7 @@
     "nome": "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)",
     "pontos": 143,
     "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": null,
     "valor_atual": "9.41"
   }
 ]
