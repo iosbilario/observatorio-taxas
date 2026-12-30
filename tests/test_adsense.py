@@ -199,9 +199,15 @@ class TestAtivacaoSimulada(unittest.TestCase):
             adsense.main(["--config", str(self.cfg_on), "--docs", str(self.docs)])
 
     def test_peso_adicional_pequeno(self):
+        # O peso de ligar é o carregador do AdSense mais a conversão de
+        # cada script externo da página em carregador inline. O PR 6
+        # (Accordion do Refy) somou um script externo às páginas com
+        # perguntas (acordeao.js), e a conversão dele custa ~99 bytes
+        # nesta página: o teto sobe de 3000 para 3200 por essa conta, e
+        # qualquer crescimento além dela volta a falhar aqui.
         h_on = self.ler("reajuste/igpm-julho-2026/index.html")
         h_off = self.antes["reajuste/igpm-julho-2026/index.html"]
-        self.assertLess(len(h_on.encode()) - len(h_off.encode()), 3000)
+        self.assertLess(len(h_on.encode()) - len(h_off.encode()), 3200)
 
 
 if __name__ == "__main__":

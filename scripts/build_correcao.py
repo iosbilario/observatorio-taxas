@@ -145,10 +145,47 @@ def faq_ld(url: str, title: str, crumb_ld: dict, perguntas: list[tuple[str, str]
     })
 
 
+def acordeao_html(perguntas: list[tuple[str, str]]) -> str:
+    """Itens do acordeão de perguntas no contrato da família Accordion do
+    Refy Design (especificação lida pelo MCP do Refy, @refy-design/web
+    1.43.0): título em <button> com aria-expanded, painel em role="region"
+    ligado por aria-controls/aria-labelledby, variante `plain` dentro do
+    cartão (sem caixa própria, só divisórias) e tipo `multiple` com o
+    primeiro item aberto, como a família orienta para partes que se
+    comparam e para abrir o item mais lido de saída. Sem JavaScript,
+    todos os painéis nascem visíveis e os botões com aria-expanded="true",
+    que é o estado estático verdadeiro; o docs/acordeao.js aplica o
+    estado inicial e o teclado (setas, Home/End, Enter/Espaço pelo clique
+    nativo do botão). O estilo mora em docs/acordeao.css. Pergunta e
+    resposta são o MESMO texto do FAQPage (faq_ld), sem mudar uma letra.
+    """
+    itens = []
+    for i, (q, a) in enumerate(perguntas, 1):
+        itens.append(
+            f'<div class="acordeao-item">'
+            f'<h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" '
+            f'id="faq-b{i}" aria-expanded="true" aria-controls="faq-p{i}">{q}'
+            f'<span class="acordeao-icone" aria-hidden="true"></span></button></h3>'
+            f'<div class="acordeao-painel" id="faq-p{i}" role="region" '
+            f'aria-labelledby="faq-b{i}"><p>{a}</p></div>'
+            f"</div>")
+    return f'<div class="acordeao" data-acordeao>{"".join(itens)}</div>'
+
+
 def faq_html(perguntas: list[tuple[str, str]]) -> str:
-    itens = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in perguntas)
     return (f'<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2>'
-            f"{itens}</section>")
+            f"{acordeao_html(perguntas)}</section>")
+
+
+def com_acordeao(html: str) -> str:
+    """Liga docs/acordeao.css e docs/acordeao.js (defer) numa página que
+    usa faq_html/acordeao_html: folha e script próprios, ligados só onde
+    há acordeão, como citacao.css (PR #302) e serie.css (PR #306), para
+    não mudar o hash de cache das páginas sem perguntas. Idempotente."""
+    if "acordeao.css" in html:
+        return html
+    return (html.replace("</head>", '<link rel="stylesheet" href="/acordeao.css"/>\n</head>', 1)
+                .replace("</body>", '<script src="/acordeao.js?v=1" defer></script>\n</body>', 1))
 
 
 def parse_date(d: str) -> datetime:
@@ -578,7 +615,7 @@ def build_index_page(key: str, info: dict, pts: list[dict]) -> tuple[str, str]:
 <div class="card"><h2>Outros índices</h2>{outros}</div>
 {js}
 """ + FOOTER
-    return f"correcao/{slug}/index.html", html
+    return f"correcao/{slug}/index.html", com_acordeao(html)
 
 
 def build_hub(series_all: dict) -> str:
@@ -643,7 +680,7 @@ percentual acumulado. Dados coletados automaticamente do SGS do Banco Central e
 <a href="{BASE_URL}/reajuste/">calculadora de reajuste</a>.</p></div>
 {js}
 """ + FOOTER
-    return html
+    return com_acordeao(html)
 
 
 def main() -> None:

@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_indicadores as bi  # noqa: E402
 import juros_modalidades as jm  # noqa: E402
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
 
@@ -405,8 +405,8 @@ omitir instituição e sem alterar valores. Esta página não é recomendação 
 </footer>
 </div></body></html>
 """
-    return head(title, desc, url, jsonld, crumb_html, ["tabela.js?v=1"],
-                css_extra=TABELA_CSS) + corpo + rodape
+    return com_acordeao(head(title, desc, url, jsonld, crumb_html, ["tabela.js?v=1"],
+                             css_extra=TABELA_CSS) + corpo + rodape)
 
 
 def pagina_indice(retrato: dict) -> str:

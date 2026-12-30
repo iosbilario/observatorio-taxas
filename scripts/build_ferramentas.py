@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from build_correcao import CSS, faq_html, faq_ld  # noqa: E402
+from build_correcao import CSS, com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_indicadores import EXTRA_CSS, completos, load_history  # noqa: E402
 from build_pages import FAVICON, WEBSITE_ID, fmt_num, goatcounter_beacon, jsonld_script, migalhas  # noqa: E402
 
@@ -420,8 +420,8 @@ número representa quanto custaria, no fim do período, o que custava R$ 1.000 n
 <p><a class="pill" href="/simulador-cdi/">Simulador de rendimento do CDI</a><a class="pill" href="/correcao/ipca/">Correção monetária pelo IPCA</a>
 <a class="pill" href="/indicadores/">Todos os indicadores</a><a class="pill" href="/var.html">VAR da Economia</a></p></section>
 </article>"""
-    return head(title + " | Observatório de Taxas" if len(title) < 50 else title, desc, URL_COMP, jsonld, crumb_html,
-                ["calculos.js", "comparador.js"], CSS_COMPARADOR) + corpo + RODAPE
+    return com_acordeao(head(title + " | Observatório de Taxas" if len(title) < 50 else title, desc, URL_COMP, jsonld, crumb_html,
+                             ["calculos.js", "comparador.js"], CSS_COMPARADOR) + corpo + RODAPE)
 
 
 def pagina_simulador(s: dict) -> str:
@@ -522,7 +522,7 @@ em centavos, porque as instituições truncam fatores diários conforme regras p
 <p><a class="pill" href="/comparador/">Comparador Selic, CDI e IPCA</a><a class="pill" href="/indicadores/cdi/">CDI hoje</a>
 <a class="pill" href="/indicadores/poupanca/">Rendimento da poupança</a><a class="pill" href="/indicadores/">Todos os indicadores</a></p></section>
 </article>"""
-    return head(title, desc, URL_SIM, jsonld, crumb_html, ["calculos.js", "simulador-cdi.js"]) + corpo + RODAPE
+    return com_acordeao(head(title, desc, URL_SIM, jsonld, crumb_html, ["calculos.js", "simulador-cdi.js"]) + corpo + RODAPE)
 
 
 def main() -> None:

@@ -65,6 +65,7 @@ footer a{color:var(--papel-70)}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/acordeao.css"/>
   <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
@@ -241,7 +242,7 @@ footer a{color:var(--papel-70)}
 <p class="res" id="res" aria-live="polite"></p>
 <p class="mut">A correção aplica, de forma composta, a variação mensal do índice dos meses posteriores ao inicial até o final.</p>
 </div>
-<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>Como corrigir um valor pelo INPC entre duas datas?</h3><p>Multiplique o valor pelo fator de correção do período, que é o produto composto das variações mensais do INPC dos meses posteriores ao mês inicial até o mês final: fator = (1 + i₁ ÷ 100) × (1 + i₂ ÷ 100) × … × (1 + iₙ ÷ 100). A calculadora acima faz a conta com a série 188 do SGS do Banco Central.</p><h3>Quanto o INPC acumulou nos 12 meses até novembro de 2026?</h3><p>Do mês seguinte a novembro de 2025 até novembro de 2026 (12 variações mensais), o INPC acumulou 4,89% (fator 1,0488868111). Exemplo: R$ 1.000,00 corrigidos passam a R$ 1.048,89.</p><h3>Quem calcula o INPC?</h3><p>O INPC (Índice Nacional de Preços ao Consumidor) é produzido pelo IBGE. O Banco Central redistribui a série no SGS, de onde o Observatório coleta as variações mensais.</p></section>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><div class="acordeao" data-acordeao><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">Como corrigir um valor pelo INPC entre duas datas?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>Multiplique o valor pelo fator de correção do período, que é o produto composto das variações mensais do INPC dos meses posteriores ao mês inicial até o mês final: fator = (1 + i₁ ÷ 100) × (1 + i₂ ÷ 100) × … × (1 + iₙ ÷ 100). A calculadora acima faz a conta com a série 188 do SGS do Banco Central.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b2" aria-expanded="true" aria-controls="faq-p2">Quanto o INPC acumulou nos 12 meses até novembro de 2026?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>Do mês seguinte a novembro de 2025 até novembro de 2026 (12 variações mensais), o INPC acumulou 4,89% (fator 1,0488868111). Exemplo: R$ 1.000,00 corrigidos passam a R$ 1.048,89.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b3" aria-expanded="true" aria-controls="faq-p3">Quem calcula o INPC?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p3" role="region" aria-labelledby="faq-b3"><p>O INPC (Índice Nacional de Preços ao Consumidor) é produzido pelo IBGE. O Banco Central redistribui a série no SGS, de onde o Observatório coleta as variações mensais.</p></div></div></div></section>
 <!-- anuncio:correcao-indice:inicio --><!-- anuncio:correcao-indice:fim -->
 <div class="card"><h2>Precisa reajustar um contrato de 12 meses?</h2>
 <p class="mut">Para o reajuste anual fechado (aluguel, mensalidades), veja a
@@ -401,4 +402,5 @@ convenção de correção previstos no seu contrato ou decisão.
 </div>
 <!-- rodape:end -->
 </footer>
-</div></body></html>
+</div><script src="/acordeao.js?v=1" defer></script>
+</body></html>

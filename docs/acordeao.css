@@ -1,0 +1,49 @@
+/* =========================================================================
+   Acordeão de perguntas frequentes (padrão da família Accordion do Refy
+   Design, especificação lida pelo MCP do Refy, @refy-design/web 1.43.0:
+   itens com título em botão, painel revelado pelo título, variante `plain`
+   dentro de cartões — sem caixa própria, só as divisórias entre itens — e
+   `defaultValue` abrindo o item mais lido).
+
+   Folha própria, ligada só nas páginas com seção de perguntas (as que usam
+   faq_html de scripts/build_correcao.py, a home e a correção em inglês):
+   entrar na folha compartilhada mudaria o hash de cache de todas as
+   páginas do site, como nos PRs #302 (citacao.css), #306 (serie.css) e
+   #307 (comparacao.css).
+
+   Escolhas da portagem, registradas: tipo `multiple` (a família orienta
+   multiple quando as partes se comparam; na home os <details> antigos já
+   permitiam vários abertos) com o primeiro item aberto no estado inicial
+   que o docs/acordeao.js aplica. Cor, fundo e divisória vêm dos tokens do
+   tema (--papel, --papel-70, --linha, --carimbo), nunca de valores soltos:
+   nas páginas de cartão os tokens são os da sala-cofre; nas páginas com
+   tema claro/escuro, docs/tema.css aponta os mesmos nomes para os tokens
+   da página. O preenchimento do título é vertical (a variante plain alinha
+   o título com o texto do cartão); o do conteúdo segue o token da família
+   (--accordion-content-padding: 0 até embaixo).
+   ========================================================================= */
+.acordeao { border-top: 1px solid var(--linha); }
+.acordeao-item { border-bottom: 1px solid var(--linha); }
+.acordeao .acordeao-titulo { margin: 0; font-size: 1rem; }
+.acordeao-botao {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; margin: 0; padding: .8rem 0;
+  background: none; border: 0; border-radius: 0; cursor: pointer; text-align: left;
+  font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1rem;
+  letter-spacing: normal; color: var(--papel);
+}
+.acordeao-botao:hover { color: var(--carimbo); }
+.acordeao-botao:focus-visible { outline: 2px solid var(--carimbo); outline-offset: 2px; }
+.acordeao-icone {
+  flex: none; width: .55rem; height: .55rem; margin-right: .15rem;
+  border-right: 2px solid var(--carimbo); border-bottom: 2px solid var(--carimbo);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.acordeao-botao[aria-expanded="true"] .acordeao-icone { transform: rotate(-135deg); }
+.acordeao-painel { padding: 0 0 .9rem; color: var(--papel-70); }
+.acordeao-painel[hidden] { display: none; }
+.acordeao-painel p { margin: 0 0 .4rem; }
+.acordeao-painel p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .acordeao-icone { transition: none; }
+}

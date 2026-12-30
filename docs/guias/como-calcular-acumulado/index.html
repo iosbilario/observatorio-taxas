@@ -135,6 +135,7 @@ svg.grafico{width:100%;height:auto;display:block}
 </style>
 
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/acordeao.css"/>
   <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
@@ -324,7 +325,7 @@ coleta tenta rodar de hora em hora e o histórico fica versionado no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório do projeto</a>, onde dá para refazer
 qualquer conta.</p>
 
-<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><h3>Como calcular a inflação acumulada em 12 meses?</h3><p>Multiplique (1 + variação do mês ÷ 100) dos 12 meses e subtraia 1. O resultado vezes 100 é o acumulado em porcentagem.</p><h3>Posso somar as taxas mensais?</h3><p>Não. A soma ignora que cada mês incide sobre o valor já corrigido. Nos três últimos meses do IPCA, a soma dá 1,32% e o acumulado correto, 1,32%.</p><h3>Por que o acumulado do site difere do divulgado?</h3><p>O produtor calcula com números-índice de várias casas decimais; a série mensal do SGS tem duas. A diferença costuma ser de um ou dois centésimos de ponto percentual.</p></section>
+<section class="card faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas e respostas</h2><div class="acordeao" data-acordeao><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">Como calcular a inflação acumulada em 12 meses?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>Multiplique (1 + variação do mês ÷ 100) dos 12 meses e subtraia 1. O resultado vezes 100 é o acumulado em porcentagem.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b2" aria-expanded="true" aria-controls="faq-p2">Posso somar as taxas mensais?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>Não. A soma ignora que cada mês incide sobre o valor já corrigido. Nos três últimos meses do IPCA, a soma dá 1,32% e o acumulado correto, 1,32%.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b3" aria-expanded="true" aria-controls="faq-p3">Por que o acumulado do site difere do divulgado?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p3" role="region" aria-labelledby="faq-b3"><p>O produtor calcula com números-índice de várias casas decimais; a série mensal do SGS tem duas. A diferença costuma ser de um ou dois centésimos de ponto percentual.</p></div></div></div></section>
 <p class="mut"><a href="../">Todos os guias</a></p>
 </article>
 
@@ -431,4 +432,5 @@ produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE. Não é recomendação finan
 </div>
 <!-- rodape:end -->
 </footer>
-</div></body></html>
+</div><script src="/acordeao.js?v=1" defer></script>
+</body></html>

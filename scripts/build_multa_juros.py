@@ -19,7 +19,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 
-from build_correcao import FOOTER, head, load_history, mes_ano, serie_js
+from build_correcao import FOOTER, acordeao_html, com_acordeao, head, load_history, mes_ano, serie_js
 from build_pages import WEBSITE_ID, jsonld_script, migalhas
 from fontes import FONTES
 
@@ -249,7 +249,7 @@ def build(series: dict) -> str:
         + exemplo("Exemplo de contrato com multa maior", 20000.0, "igpm",
                   meses_antes(9, 1), pag, 10.0, 1.0, series)
     )
-    faq = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in perguntas)
+    faq = acordeao_html(perguntas)
     series_js = {
         k: {"nome": INDICES[k]["nome"],
             "fonte": (f"{FONTES[INDICES[k]['codigo']]['nome_completo']}, série {INDICES[k]['codigo']} do SGS do Banco Central"
@@ -312,7 +312,7 @@ datas livres, ou a <a href="{BASE_URL}/reajuste/">calculadora de reajuste</a> pa
 anual fechado de contrato.</p></div>
 {js}
 """ + FOOTER
-    return html
+    return com_acordeao(html)
 
 
 def main() -> None:
