@@ -1,6 +1,31 @@
 {
   "coletas": [
     {
+      "base": "105c53dd7f2d783b4672bc64c80f641da1f329bc",
+      "commit": null,
+      "gerado_em": "2026-12-30T19:18:05-03:00",
+      "novas": [
+        {
+          "antes": "13.65",
+          "antes_data": "29/12/2026",
+          "codigo": 1178,
+          "data": "30/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "1.02",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "1.07",
+          "nome": "Selic - acumulada no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "df11f4dbd365ee53201c5807500e2a0872ce1b9d",
       "commit": "9f979f7a48a990ebd6370636e91253cf2db0e6bd",
       "gerado_em": "2026-12-30T14:18:00-03:00",
@@ -1084,55 +1109,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "9c4a8379b0afe706c059b300b134c68d09f549e6",
-      "commit": "0881bcb2fe3ee1134ad01c6b44ef6f9823f0649b",
-      "gerado_em": "2026-12-23T09:18:11-03:00",
-      "novas": [
-        {
-          "antes": "0.1688",
-          "antes_data": "21/12/2026",
-          "codigo": 226,
-          "data": "22/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1688"
-        },
-        {
-          "antes": "0.6696",
-          "antes_data": "21/12/2026",
-          "codigo": 25,
-          "data": "22/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "antes": "0.6696",
-          "antes_data": "21/12/2026",
-          "codigo": 195,
-          "data": "22/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "antes": "13.65",
-          "antes_data": "21/12/2026",
-          "codigo": 4389,
-          "data": "22/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.76",
-          "codigo": 4391,
-          "data": "01/12/2026",
-          "depois": "0.82",
-          "nome": "CDI - acumulado no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
