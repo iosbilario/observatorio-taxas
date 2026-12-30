@@ -1062,10 +1062,13 @@ def _linha_caixa_html(nome: str, ap: dict) -> str:
             f'<td class="num">{reais(ap["prejuizo_restante"])}</td></tr>')
 
 
-# O seletor de tipo da tabela de operações: sem largura mínima, a coluna
-# é dimensionada pela medida interna do <select> e o rótulo ("Compra")
-# fica cortado pela seta, mesmo com a tabela na largura toda do cartão.
-BOLSA_CSS = "#form-bolsa .op-tipo{min-width:6.5rem}\n"
+# O seletor de tipo da tabela de operações: a largura mínima tem de
+# caber o rótulo ("Compra", 53px na Archivo de 16px), os 32px de
+# padding horizontal e a faixa da seta nativa do <select>. Com 6.5rem
+# (104px) sobravam só ~37px depois do texto e a seta dos navegadores
+# do macOS, mais larga, escondia o fim do rótulo ("Compr"). Com 8.5rem
+# (136px) sobram ~67px depois do texto: a seta e uma folga de verdade.
+BOLSA_CSS = "#form-bolsa .op-tipo{min-width:8.5rem}\n"
 
 
 def pagina_preco_medio(regras: dict) -> str:

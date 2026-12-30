@@ -202,8 +202,11 @@ class TestPrecoMedio(unittest.TestCase):
         # cai numa coluna estreita da grade e as colunas somem da vista.
         self.assertIn(".ctrl>.rolagem{grid-column:1/-1;min-width:0}", self.html)
         # E o seletor de tipo tem largura mínima para o rótulo ("Compra")
-        # não ficar cortado pela seta dentro da própria coluna.
-        self.assertIn("#form-bolsa .op-tipo{min-width:6.5rem}", self.html)
+        # não ficar cortado pela seta dentro da própria coluna: 8.5rem
+        # cabem o texto (53px), o padding (32px) e a faixa da seta
+        # nativa com folga; com 6.5rem a seta do macOS comia o fim do
+        # rótulo em produção.
+        self.assertIn("#form-bolsa .op-tipo{min-width:8.5rem}", self.html)
 
     def test_posicao_usa_o_formatador_do_preco_medio(self):
         # A coluna "Preço médio" da posição usa o formatador de preço
