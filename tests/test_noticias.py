@@ -165,8 +165,18 @@ class Noticias(unittest.TestCase):
         cls.tesouro = cls.saida[f"noticias/{SLUG_TESOURO}/index.html"]
         cls.pnad = cls.saida[f"noticias/{SLUG_PNAD}/index.html"]
 
+    def paginas_do_arquivo(self):
+        """As páginas do arquivo paginado (30/12/2026): a página 1 em
+        noticias/index.html e as demais em noticias/pagina/N/."""
+        paginas = {1: self.saida["noticias/index.html"]}
+        for chave, html in self.saida.items():
+            m = re.fullmatch(r"noticias/pagina/(\d+)/index\.html", chave)
+            if m:
+                paginas[int(m.group(1))] = html
+        return paginas
+
     def test_gera_hub_texto_e_feed(self):
-        self.assertEqual(set(self.saida), {
+        esperado = {
             "noticias/index.html",
             f"noticias/{SLUG}/index.html",
             f"noticias/{SLUG_FOCUS}/index.html",
@@ -193,9 +203,79 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_TESOURO}/index.html",
             f"noticias/{SLUG_PNAD}/index.html",
             "noticias/feed.xml",
-        })
-        self.assertIn(f'href="{SLUG}/"', self.hub)
+        }
+        # O arquivo paginado (30/12/2026): uma página nova a cada
+        # POR_PAGINA matérias, a primeira no próprio hub.
+        total = build_noticias._total_paginas()
+        esperado.update(
+            f"noticias/pagina/{n}/index.html"
+            for n in range(2, total + 1))
+        self.assertEqual(set(self.saida), esperado)
+        # A matéria mais recente abre a página 1 do arquivo.
+        recente = build_noticias.ARTIGOS[0]
+        self.assertIn(f'href="{recente["slug"]}/"', self.hub)
         self.assertIn('href="feed.xml"', self.hub)
+
+    def test_arquivo_paginado_contrato(self):
+        # Paginação de 30/12/2026: 10 matérias por página, página 1 em
+        # /noticias/, as demais em /noticias/pagina/N/, canonical
+        # própria por página, rel prev/next no cabeçalho, navegação
+        # numerada sob a lista e cada matéria em uma página só.
+        por = build_noticias.POR_PAGINA
+        self.assertEqual(por, 10)
+        total = build_noticias._total_paginas()
+        paginas = self.paginas_do_arquivo()
+        self.assertEqual(sorted(paginas), list(range(1, total + 1)))
+        # Página 1: só as mais recentes, com os hrefs relativos de
+        # sempre; nada das páginas seguintes vaza para ela.
+        for a in build_noticias.ARTIGOS[:por]:
+            self.assertIn(f'href="{a["slug"]}/"', paginas[1])
+        for a in build_noticias.ARTIGOS[por:]:
+            self.assertNotIn(f'href="{a["slug"]}/"', paginas[1])
+        self.assertIn(
+            f'<link rel="canonical" href="{build_noticias.URL_HUB}"/>',
+            paginas[1])
+        self.assertIn(
+            f'<link rel="next" href="{build_noticias.URL_HUB}pagina/2/"/>',
+            paginas[1])
+        self.assertNotIn('rel="prev"', paginas[1])
+        self.assertIn('href="pagina/2/"', paginas[1])
+        self.assertIn('aria-current="page">1</span>', paginas[1])
+        # Página do meio: prev e next, nos dois formatos (absoluto no
+        # cabeçalho, relativo na navegação).
+        meio = paginas[2]
+        self.assertIn(
+            f'<link rel="canonical" '
+            f'href="{build_noticias.URL_HUB}pagina/2/"/>', meio)
+        self.assertIn(
+            f'<link rel="prev" href="{build_noticias.URL_HUB}"/>', meio)
+        self.assertIn(
+            f'<link rel="next" '
+            f'href="{build_noticias.URL_HUB}pagina/3/"/>', meio)
+        self.assertIn('href="../../"', meio)
+        self.assertIn('href="../3/"', meio)
+        self.assertIn('aria-current="page">2</span>', meio)
+        self.assertIn(f"Página 2 de {total}", meio)
+        # Última página: prev sem next, canonical própria.
+        ultima = paginas[total]
+        self.assertIn(
+            f'<link rel="canonical" '
+            f'href="{build_noticias.URL_HUB}pagina/{total}/"/>', ultima)
+        self.assertIn('rel="prev"', ultima)
+        self.assertNotIn('rel="next"', ultima)
+        # Cada matéria aparece em exatamente uma página do arquivo.
+        for a in build_noticias.ARTIGOS:
+            links = 0
+            for n, html in paginas.items():
+                prefixo = "" if n == 1 else "../../"
+                links += html.count(f'href="{prefixo}{a["slug"]}/"')
+            self.assertEqual(links, 1, a["slug"])
+        # O sitemap publicado lista as páginas do arquivo.
+        sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        for n in range(2, total + 1):
+            self.assertIn(f"{build_noticias.URL_HUB}pagina/{n}/", sitemap)
+        # O estilo da navegação mora no CSS da notícia.
+        self.assertIn(".noticia .paginacao{", build_noticias.NOTICIA_CSS)
 
     def test_metadados_do_texto(self):
         titulo = re.search(r"<title>([^<]+)</title>", self.artigo).group(1)
@@ -344,13 +424,15 @@ class Noticias(unittest.TestCase):
         ):
             self.assertIn(trecho, self.elnino)
         # Foto licenciada da seca de Sobradinho: figura com crédito e link
-        # da licença na página, e miniatura no cartão do hub.
+        # da licença na página, e miniatura no cartão dela no arquivo
+        # paginado (a matéria é de 20/12 e mora além da página 1).
         self.assertIn('class="foto"', self.elnino)
         self.assertIn('src="foto-seca.jpg"', self.elnino)
         self.assertIn("Marcello Casal Jr, da Agência Brasil", self.elnino)
         self.assertIn("https://creativecommons.org/licenses/by/3.0/br/deed.pt",
                       self.elnino)
-        self.assertIn(f'{SLUG_ELNINO}/foto-seca.jpg', self.hub)
+        arquivo = "".join(self.paginas_do_arquivo().values())
+        self.assertIn(f'{SLUG_ELNINO}/foto-seca.jpg', arquivo)
 
     def test_onibus_sptrans_com_embed_e_pedido(self):
         for trecho in (
@@ -1019,7 +1101,7 @@ class Noticias(unittest.TestCase):
         # pílulas) agora é do botão de tocar e pausar do padrão
         # AudioPlayer, e só dele dentro da seção.
         self.assertEqual(secao.count("aria-pressed"), 1)
-        self.assertIn('<script src="../../ouvir.js?v=5" defer></script>',
+        self.assertIn('<script src="../../ouvir.js?v=6" defer></script>',
                       self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
@@ -1056,7 +1138,7 @@ class Noticias(unittest.TestCase):
                                  artigo["slug"])
                 self.assertNotIn("<audio controls", html, artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
-                self.assertIn('<script src="../../ouvir.js?v=5" defer></script>',
+                self.assertIn('<script src="../../ouvir.js?v=6" defer></script>',
                               html, artigo["slug"])
                 self.assertTrue(
                     (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
@@ -1782,22 +1864,33 @@ class Noticias(unittest.TestCase):
 
     def test_hub_mostra_miniatura_de_todas_as_materias(self):
         # Desde o lote de fotos de 21/12/2026 todas as matérias têm imagem
-        # e todos os cartões do hub levam miniatura. A matéria do ataque a
-        # Cuba, de 28/12/2026, saiu sem foto do evento (nenhuma com licença
-        # livre e origem verificada) e fechou a conta no mesmo dia com a
-        # ilustração gerada por IA. O comportamento de cartão sem foto
-        # segue coberto pelo contrato da home em
+        # e todos os cartões do arquivo levam miniatura. A matéria do
+        # ataque a Cuba, de 28/12/2026, saiu sem foto do evento (nenhuma
+        # com licença livre e origem verificada) e fechou a conta no
+        # mesmo dia com a ilustração gerada por IA. O comportamento de
+        # cartão sem foto segue coberto pelo contrato da home em
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual.
+        # Desde a paginação de 30/12/2026 os cartões se espalham pelas
+        # páginas do arquivo: a conta fecha na soma das páginas, e em
+        # cada página o cartão usa o prefixo da profundidade dela.
         com_foto = [a for a in build_noticias.ARTIGOS if a.get("imagem")]
         self.assertEqual(len(com_foto), len(build_noticias.ARTIGOS))
-        self.assertEqual(self.hub.count('class="com-foto"'), len(com_foto))
-        self.assertEqual(self.hub.count('class="miniatura"'), len(com_foto))
+        paginas = self.paginas_do_arquivo()
+        tudo = "".join(paginas.values())
+        self.assertEqual(tudo.count('class="com-foto"'), len(com_foto))
+        self.assertEqual(tudo.count('class="miniatura"'), len(com_foto))
         for a in com_foto:
+            numero = next(
+                n for n, html in paginas.items()
+                if f'href="{"" if n == 1 else "../../"}{a["slug"]}/"'
+                in html)
+            prefixo = "" if numero == 1 else "../../"
             self.assertIn(
-                f'<a class="com-foto" href="{a["slug"]}/">'
-                f'<img class="miniatura" src="{a["slug"]}/{a["imagem"]}"', self.hub)
+                f'<a class="com-foto" href="{prefixo}{a["slug"]}/">'
+                f'<img class="miniatura" src="{prefixo}{a["slug"]}/{a["imagem"]}"',
+                paginas[numero])
             self.assertIn(f'alt="{a["imagem_alt"]}" loading="lazy" decoding="async"/>',
-                          self.hub)
+                          tudo)
             self.assertTrue(
                 (DOCS / "noticias" / a["slug"] / a["imagem"]).is_file(), a["slug"])
         css = build_noticias.NOTICIA_CSS
