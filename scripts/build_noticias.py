@@ -141,11 +141,10 @@ ARTIGOS = [
         "revisado": date(2026, 12, 29),
         "audio": "audio.mp3",
         "audio_segundos": 340,
-        "imagem": "ilustracao-icms.svg",
-        "imagem_tipo": "ilustracao",
-        "imagem_credito": "Observatório de Taxas, ilustração vetorial própria",
-        "imagem_alt": ("Ilustração com pares de barras do ICMS atual e do ICMS de fevereiro de 2027 "
-                       "para gasolina, diesel e gás de cozinha, com os valores por litro e por quilo"),
+        "imagem": "foto-bomba.jpg",
+        "imagem_credito": "Harry Wood, via Wikimedia Commons",
+        "imagem_alt": ("Bomba de combustível em posto no Brasil, com os bicos de etanol comum, "
+                       "gasolina aditivada e gasolina comum lado a lado"),
         "imagem_largura": 1200,
         "imagem_altura": 675,
     },
@@ -3365,10 +3364,13 @@ matéria será atualizada.</p>
 </div>
 
 <figure class="foto">
-<img src="ilustracao-icms.svg" width="1200" height="675" fetchpriority="high"
-alt="Ilustração com pares de barras do ICMS atual e do ICMS de fevereiro de 2027 para gasolina, diesel e gás de cozinha, com os valores por litro e por quilo"/>
-<figcaption>Ilustração: Observatório de Taxas, ilustração vetorial própria, com os valores dos
-Convênios ICMS nº 127 e nº 128 de 2026. É a ilustração desta matéria, não uma foto.</figcaption>
+<img src="foto-bomba.jpg" width="1200" height="675" fetchpriority="high"
+alt="Bomba de combustível em posto no Brasil, com os bicos de etanol comum, gasolina aditivada e gasolina comum lado a lado"/>
+<figcaption>Bomba de combustível em posto no Brasil, com os bicos de etanol, gasolina aditivada e
+gasolina comum lado a lado, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Ethanol_fuel_pump_Brazil.jpg">Harry Wood, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/2.0/">licença Creative Commons Atribuição-CompartilhaIgual 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é em 4 por 3.</figcaption>
 </figure>
 
 <p class="resposta">O imposto estadual sobre combustíveis é um valor fixo por litro ou por quilo,
@@ -3469,7 +3471,7 @@ motivos além do imposto, e a média nacional não é o preço do posto da sua r
 <li>Agência SP, Governo de São Paulo. <a href="https://www.agenciasp.sp.gov.br/governo/entenda-como-e-tomada-a-decisao-da-atualizacao-do-icms-dos-combustiveis/">Entenda como é tomada a decisão da atualização do ICMS dos combustíveis</a>, com a deliberação unânime do Confaz e a aplicação igual em todos os estados a partir de 1º de fevereiro de 2027.</li>
 <li>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de Combustíveis, semana de 20 a 26 de dezembro de 2026 e histórico mensal até novembro de 2026, na coleta do Observatório de Taxas de 29 de dezembro de 2026, publicada em <a href="../../combustiveis/">Combustíveis</a>. Médias do Brasil de 6,44 reais por litro de gasolina comum, 6,73 reais por litro de diesel e 116,00 reais no botijão de 13 quilos.</li>
 <li>UOL, coluna de Paula Gama, com apuração de Jéssica Sant'Ana. <a href="https://www.uol.com.br/carros/colunas/paula-gama/2026/12/29/gasolina-e-diesel-por-que-abastecer-pode-ficar-mais-caro-em-2027.htm">Gasolina e diesel, por que abastecer pode ficar mais caro em 2027</a>, publicada em 29 de dezembro de 2026, com a redução esperada da desoneração federal de 0,89 para 0,79 real por litro de gasolina pura e o efeito potencial de cerca de 7 centavos por litro na bomba. Apuração de imprensa, sem decreto publicado até 29 de dezembro de 2026.</li>
-<li>Imagem: esta notícia não tem foto do fato. Os convênios são de outubro de 2026 e o fato novo é a proximidade da vigência, sem evento fotográfico próprio. A matéria é ilustrada pela ilustração vetorial própria que abre este texto, com o crédito junto a ela.</li>
+<li>Imagem: esta notícia não tem foto do fato. Os convênios são de outubro de 2026 e o fato novo é a proximidade da vigência, sem evento fotográfico próprio. A matéria abre com foto ilustrativa de bomba de combustível em posto no Brasil, de Harry Wood, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 2.0, com o crédito junto a ela.</li>
 </ul>
 """
 

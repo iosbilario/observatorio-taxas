@@ -1537,12 +1537,15 @@ class Noticias(unittest.TestCase):
         self.assertIn('href="../../combustiveis/"', self.icms)
         self.assertIn('href="../../combustiveis/sp/"', self.icms)
         self.assertIn('class="foto"', self.icms)
-        self.assertIn('src="ilustracao-icms.svg"', self.icms)
+        self.assertIn('src="foto-bomba.jpg"', self.icms)
+        self.assertIn("Harry Wood, via Wikimedia Commons", self.icms)
+        self.assertIn("creativecommons.org/licenses/by-sa/2.0", self.icms)
+        self.assertNotIn("ilustracao-icms.svg", self.icms)
         self.assertIn('<audio controls preload="none" src="audio.mp3"', self.icms)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_ICMS / "audio.mp3").is_file())
         self.assertTrue(
-            (DOCS / "noticias" / SLUG_ICMS / "ilustracao-icms.svg").is_file())
+            (DOCS / "noticias" / SLUG_ICMS / "foto-bomba.jpg").is_file())
     def test_tesouro_novembro_dois_criterios_embed_e_narracao(self):
         for trecho in (
             "Situação em 29 de dezembro de 2026",
@@ -1659,8 +1662,9 @@ class Noticias(unittest.TestCase):
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
         # A mais recente é a do ICMS dos combustíveis (29/12/2026),
-        # ilustrada pela ilustração vetorial própria dos valores novos,
-        # então ela vira o destaque de vidro sobre a ilustração. O
+        # com a foto editorial da bomba de combustível (correção de
+        # capa de 29/12/2026), então ela vira o destaque de vidro
+        # sobre a foto. O
         # formato sem imagem na mais recente segue coberto por
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual, e a
         # geometria do destaque segue conferida abaixo.
@@ -1676,8 +1680,8 @@ class Noticias(unittest.TestCase):
         self.assertIn("ICMS da gasolina, do diesel e do gás de cozinha "
                       "sobe em 1º de fevereiro de 2027, e a maior alta é "
                       "a do diesel", bloco)
-        self.assertIn(f'Ilustração de {recentes[0]["imagem_credito"]}', bloco)
-        self.assertNotIn("Foto de Observatório de Taxas", bloco)
+        self.assertIn(f'Foto de {recentes[0]["imagem_credito"]}', bloco)
+        self.assertNotIn("Ilustração de Harry Wood", bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.
         seguintes = recentes[1:]
         com_foto = [a for a in seguintes if a.get("imagem")]
