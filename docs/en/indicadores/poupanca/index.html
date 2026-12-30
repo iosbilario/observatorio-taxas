@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://observatoriodetaxas.tec.br/en/indicadores/poupanca/"/>
 <meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://observatoriodetaxas.tec.br/en/indicadores/poupanca/#dataset", "name": "Savings yield (deposits from May 4, 2012) — historical series (SGS 195)", "description": "Yield on savings deposits made from May 4, 2012 under the current rule linked to the Selic target plus TR, for the one-month period starting on the reference date. SGS series 195 from the Central Bank of Brazil, collected and versioned by Observatório de Taxas since 2015.", "url": "https://observatoriodetaxas.tec.br/en/indicadores/poupanca/", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Central Bank of Brazil"}, "provider": {"@type": "Organization", "name": "Central Bank of Brazil"}, "license": "https://opendatacommons.org/licenses/odbl/1-0/", "spatialCoverage": "Brazil", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://observatoriodetaxas.tec.br/data/195_history.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://observatoriodetaxas.tec.br/data/195_history.csv"}], "temporalCoverage": "2015-01-01/.."}</script>
-<style>
+<link rel="stylesheet" href="../../../serie.css"/><style>
 /* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -222,9 +222,12 @@ footer a{color:var(--papel-70)}
 <h1>Savings yield (deposits from May 4, 2012)</h1>
 <p class="lead">Yield on savings deposits made from May 4, 2012 under the current rule linked to the Selic target plus TR, for the one-month period starting on the reference date.</p>
 <section class="card" aria-label="Latest value">
-<p class="big">0.6714%</p>
-<p>Reference date: <strong>December 28, 2026</strong> · Producer: Central Bank of Brazil ·
+<div class="stat">
+<span class="stat-rotulo">Latest value</span>
+<p class="stat-valor"><strong>0.6714</strong><span class="stat-unidade">%</span></p>
+<p class="stat-desc">Reference date: <strong>December 28, 2026</strong> · Producer: Central Bank of Brazil ·
 Source: SGS series 195 from the Central Bank of Brazil.</p>
+</div>
 <p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 <section class="card"><h2>What to do with this number</h2><ul><li><a href="https://observatoriodetaxas.tec.br/en/comparador/">Compare Selic, CDI and IPCA</a><p>Savings against the main rates.</p></li><li><a href="https://observatoriodetaxas.tec.br/en/simulador-cdi/">CDI simulator</a><p>What a percentage of the CDI returns.</p></li></ul></section>
@@ -238,14 +241,14 @@ Source: SGS series 195 from the Central Bank of Brazil.</p>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><caption>Technical sheet of Savings yield (deposits from May 4, 2012)</caption><tbody>
-<tr><td>Producer</td><td>Central Bank of Brazil</td></tr>
-<tr><td>Source series</td><td>SGS 195 (Central Bank of Brazil)</td></tr>
-<tr><td>Unit</td><td>% in the period</td></tr>
-<tr><td>License</td><td><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></td></tr>
-<tr><td>Open data</td><td><a href="https://observatoriodetaxas.tec.br/data/195_history.json">JSON</a> ·
-<a href="https://observatoriodetaxas.tec.br/data/195_history.csv">CSV</a></td></tr>
-</tbody></table>
+<dl class="kv kv-cols">
+<div class="kv-item"><dt>Producer</dt><dd>Central Bank of Brazil</dd></div>
+<div class="kv-item"><dt>Source series</dt><dd>SGS 195 (Central Bank of Brazil)</dd></div>
+<div class="kv-item"><dt>Unit</dt><dd>% in the period</dd></div>
+<div class="kv-item"><dt>License</dt><dd><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></dd></div>
+<div class="kv-item"><dt>Open data</dt><dd><a href="https://observatoriodetaxas.tec.br/data/195_history.json">JSON</a> ·
+<a href="https://observatoriodetaxas.tec.br/data/195_history.csv">CSV</a></dd></div>
+</dl>
 </section>
 <p class="mut">Portuguese version with chart and full history:
 <a href="https://observatoriodetaxas.tec.br/indicadores/poupanca/">observatoriodetaxas.tec.br/indicadores/poupanca/</a></p>

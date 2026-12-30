@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://observatoriodetaxas.tec.br/en/indicadores/empregos-formais/"/>
 <meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://observatoriodetaxas.tec.br/en/indicadores/empregos-formais/#dataset", "name": "Formal employment stock (CAGED) — historical series (SGS 28763)", "description": "Total stock of formal employment contracts at month-end, from the Labor Ministry's Novo CAGED registry, distributed by the central bank. SGS series 28763 from the Central Bank of Brazil, collected and versioned by Observatório de Taxas since 2015.", "url": "https://observatoriodetaxas.tec.br/en/indicadores/empregos-formais/", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Ministry of Labor and Employment (Novo CAGED)"}, "provider": {"@type": "Organization", "name": "Central Bank of Brazil"}, "license": "https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md", "spatialCoverage": "Brazil", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://observatoriodetaxas.tec.br/data/28763_history.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://observatoriodetaxas.tec.br/data/28763_history.csv"}], "temporalCoverage": "2015-01-01/.."}</script>
-<style>
+<link rel="stylesheet" href="../../../serie.css"/><style>
 /* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -222,9 +222,12 @@ footer a{color:var(--papel-70)}
 <h1>Formal employment stock (CAGED)</h1>
 <p class="lead">Total stock of formal employment contracts at month-end, from the Labor Ministry&#x27;s Novo CAGED registry, distributed by the central bank.</p>
 <section class="card" aria-label="Latest value">
-<p class="big">48,374,598  vínculos</p>
-<p>Reference date: <strong>October 1, 2026</strong> · Producer: Ministry of Labor and Employment (Novo CAGED) ·
+<div class="stat">
+<span class="stat-rotulo">Latest value</span>
+<p class="stat-valor"><strong>48,374,598</strong> <span class="stat-unidade">vínculos</span></p>
+<p class="stat-desc">Reference date: <strong>October 1, 2026</strong> · Producer: Ministry of Labor and Employment (Novo CAGED) ·
 Source: SGS series 28763 from the Central Bank of Brazil.</p>
+</div>
 <p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 <section class="card"><h2>What to do with this number</h2><ul><li><a href="https://observatoriodetaxas.tec.br/en/indicadores/desemprego/">Unemployment rate</a><p>The formal-jobs stock next to unemployment.</p></li><li><a href="https://observatoriodetaxas.tec.br/en/indicadores/salario-minimo/">National minimum wage</a><p>The floor for formal workers.</p></li></ul></section>
@@ -238,14 +241,14 @@ Source: SGS series 28763 from the Central Bank of Brazil.</p>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><caption>Technical sheet of Formal employment stock (CAGED)</caption><tbody>
-<tr><td>Producer</td><td>Ministry of Labor and Employment (Novo CAGED)</td></tr>
-<tr><td>Source series</td><td>SGS 28763 (Central Bank of Brazil)</td></tr>
-<tr><td>Unit</td><td>formal jobs</td></tr>
-<tr><td>License</td><td><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Producer&#x27;s terms, not relicensed</a></td></tr>
-<tr><td>Open data</td><td><a href="https://observatoriodetaxas.tec.br/data/28763_history.json">JSON</a> ·
-<a href="https://observatoriodetaxas.tec.br/data/28763_history.csv">CSV</a></td></tr>
-</tbody></table>
+<dl class="kv kv-cols">
+<div class="kv-item"><dt>Producer</dt><dd>Ministry of Labor and Employment (Novo CAGED)</dd></div>
+<div class="kv-item"><dt>Source series</dt><dd>SGS 28763 (Central Bank of Brazil)</dd></div>
+<div class="kv-item"><dt>Unit</dt><dd>formal jobs</dd></div>
+<div class="kv-item"><dt>License</dt><dd><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Producer&#x27;s terms, not relicensed</a></dd></div>
+<div class="kv-item"><dt>Open data</dt><dd><a href="https://observatoriodetaxas.tec.br/data/28763_history.json">JSON</a> ·
+<a href="https://observatoriodetaxas.tec.br/data/28763_history.csv">CSV</a></dd></div>
+</dl>
 </section>
 <p class="mut">Portuguese version with chart and full history:
 <a href="https://observatoriodetaxas.tec.br/indicadores/empregos-formais/">observatoriodetaxas.tec.br/indicadores/empregos-formais/</a></p>

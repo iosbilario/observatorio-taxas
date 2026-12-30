@@ -1,0 +1,40 @@
+/* Páginas de série: contrato das famílias Stat e KeyValueList do Refy
+   Design (PR 4), portado para o HTML/CSS estático do site com os tokens
+   do Tema Vidro. A especificação veio do MCP do Refy (refy_component de
+   Stat e KeyValueList, @refy-design/web 1.43.0). Folha própria, ligada
+   só nas páginas de série (PT e EN), para não mudar a folha
+   compartilhada das demais páginas, como nos PRs #302 e #305.
+
+   Stat: rótulo mono em caixa alta, valor grande tabular, unidade em
+   corpo menor, delta com seta e sentimento neutro, mini tendência.
+   KeyValueList: pares rótulo/valor com divisória; layout em linhas
+   (.kv-linhas, resposta rápida, e .kv-ficha, ficha técnica em duas
+   colunas) e em colunas (.kv-cols, ficha técnica EN). A dica
+   (.kv-dica) é o `hint` da família: a condição do par, sob o valor. */
+.stat{border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem}
+.stat-rotulo{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45)}
+.stat-valor{margin:.2rem 0 0;font-family:"Fraunces",Georgia,serif;font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat-unidade{font-size:1.05rem;color:var(--papel-70)}
+.stat-delta{margin:.4rem 0 0;font-size:.92rem;color:var(--papel-70)}
+.stat-delta strong{color:var(--papel);font-variant-numeric:tabular-nums}
+.stat-seta{color:var(--carimbo)}
+.stat-desc{margin:.45rem 0 0;color:var(--papel-70)}
+.stat .cat-spark{display:block;margin-top:.55rem;color:var(--carimbo);max-width:100%;height:auto}
+.stat .cat-spark path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.stat .cat-spark circle{fill:currentColor}
+.kv{margin:0}
+.kv-linhas{border:1px solid var(--linha);border-radius:10px;padding:.15rem 1rem}
+.kv-item{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0}
+.kv-item + .kv-item{border-top:1px solid var(--linha)}
+.kv dt{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.15rem}
+.kv dd{margin:0;text-align:right}
+.kv-linhas dd strong{font-family:"Fraunces",Georgia,serif;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.kv-dica{display:block;font-size:.78rem;color:var(--papel-45);margin-top:.1rem}
+.kv-ficha .kv-item{display:grid;grid-template-columns:minmax(140px,30%) 1fr;justify-content:stretch}
+.kv-ficha dd{text-align:left}
+.kv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.2rem 1.2rem}
+.kv-cols .kv-item{display:block;padding:.5rem 0}
+.kv-cols dt{margin-bottom:.2rem;padding-top:0}
+.kv-cols dd{text-align:left}
+@media(max-width:560px){.kpis:has(> .stat){grid-template-columns:1fr}}
+@media(max-width:520px){.kv-ficha .kv-item{grid-template-columns:1fr}.kv-ficha dd{margin-bottom:.2rem}}

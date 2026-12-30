@@ -598,18 +598,31 @@ def completos(codigo: int, pts: list[dict]) -> tuple[list[dict], dict | None]:
     return pts, None
 
 
-def contexto(codigo: int, pts: list[dict]) -> tuple[list[tuple[str, str]], list[str]]:
-    """KPIs (rótulo, valor) e frases de contexto, conforme a natureza da série."""
+def contexto(codigo: int, pts: list[dict]) -> tuple[list[tuple[str, str, str | None]], list[str], dict | None]:
+    """KPIs (rótulo, valor, dica), frases de contexto e o delta do Stat.
+
+    O KPI que mede a mudança de manchete (acumulado ou variação em 12
+    meses) sai da lista e vira o `delta` do Stat (família Stat do Refy);
+    os demais pares alimentam a KeyValueList da resposta rápida. A dica é
+    a condição do par (o `hint` da família KeyValueList), quando há uma.
+    """
     m = cat.SERIES[codigo]
     ult = pts[-1]
-    kpis = [("Valor atual", valor(codigo, ult["valor"])), ("Referência", data_ref(codigo, ult["dt"]))]
+    kpis: list[tuple[str, str, str | None]] = [("Valor atual", valor(codigo, ult["valor"]), None),
+                                              ("Referência", data_ref(codigo, ult["dt"]), None)]
     frases: list[str] = []
+    delta: dict | None = None
     if m["natureza"] == "variacao_mensal" and mensal(codigo) and len(pts) >= 12:
         ac12 = acumulado(pts[-12:])
-        kpis.append(("Acumulado em 12 meses", f"{fmt_num(ac12, 2)}%"))
+        if ac12 != 0:
+            delta = {"texto": f"{fmt_num(ac12, 2)}%", "direcao": "alta" if ac12 > 0 else "queda",
+                     "base": "acumulado em 12 meses"}
+        else:
+            kpis.append(("Acumulado em 12 meses", f"{fmt_num(ac12, 2)}%", None))
         do_ano = [p for p in pts if p["dt"].year == ult["dt"].year]
         ac_ano = acumulado(do_ano)
-        kpis.append((f"Acumulado em {ult['dt'].year}", f"{fmt_num(ac_ano, 2)}%"))
+        dica_ano = "ano em andamento" if ult["dt"].month != 12 else None
+        kpis.append((f"Acumulado em {ult['dt'].year}", f"{fmt_num(ac_ano, 2)}%", dica_ano))
         frases.append(f"Nos 12 meses até {data_ref(codigo, ult['dt'])}, a variação acumulada foi de "
                       f"{fmt_num(ac12, 2)}% (produto de 1 + variação mensal ÷ 100, menos 1). Em {ult['dt'].year}, "
                       f"até {MESES[ult['dt'].month - 1]}, o acumulado é de {fmt_num(ac_ano, 2)}%.")
@@ -617,12 +630,17 @@ def contexto(codigo: int, pts: list[dict]) -> tuple[list[tuple[str, str]], list[
         mud = ultima_mudanca(pts)
         if mud:
             ant, nov = mud
-            kpis.append(("Última mudança", data_ref(codigo, nov["dt"])))
+            kpis.append(("Última mudança", data_ref(codigo, nov["dt"]), None))
             frases.append(f"A última mudança foi em {data_ref(codigo, nov['dt'])}: de {valor(codigo, ant['valor'])} "
                           f"para {valor(codigo, nov['valor'])} ({variacao(codigo, ant['valor'], nov['valor'])}).")
         um_ano = ponto_ha_um_ano(pts)
         if um_ano:
-            kpis.append(("Em 12 meses", variacao(codigo, um_ano["valor"], ult["valor"])))
+            var12 = variacao(codigo, um_ano["valor"], ult["valor"])
+            dif = float(ult["valor"]) - float(um_ano["valor"])
+            if dif != 0:
+                delta = {"texto": var12, "direcao": "alta" if dif > 0 else "queda", "base": "em 12 meses"}
+            else:
+                kpis.append(("Em 12 meses", var12, None))
             frases.append(f"Há um ano, em {data_ref(codigo, um_ano['dt'])}, o valor era {valor(codigo, um_ano['valor'])} "
                           f"({variacao(codigo, um_ano['valor'], ult['valor'])} até agora).")
         janela = [p for p in pts if p["dt"] > ult["dt"].replace(year=ult["dt"].year - 1)]
@@ -632,7 +650,45 @@ def contexto(codigo: int, pts: list[dict]) -> tuple[list[tuple[str, str]], list[
             frases.append(f"Nos últimos 12 meses, o maior valor foi {valor(codigo, mx['valor'])} "
                           f"({data_ref(codigo, mx['dt'])}) e o menor, {valor(codigo, mn['valor'])} "
                           f"({data_ref(codigo, mn['dt'])}).")
-    return kpis, frases
+    return kpis, frases, delta
+
+
+def stat_serie(codigo: int, pts: list[dict], delta: dict | None) -> str:
+    """Valor atual no contrato da família Stat do Refy Design: rótulo mono
+    em caixa alta, valor grande tabular com a unidade em corpo menor, o
+    delta com seta e a mini tendência dos últimos 12 meses (o mesmo
+    minigráfico do catálogo da home). O sentimento do delta é sempre
+    neutro, como a família manda quando subir não é bom nem ruim por si:
+    o Observatório mostra a direção e o número, sem julgar a alta ou a
+    queda. Sem mudança no período (delta None), o cartão sai sem delta,
+    porque a família só tem seta de alta e de queda."""
+    import catalogo_home as CH   # aqui: catalogo_home importa este módulo
+    p = PAGINAS[codigo]
+    ult = pts[-1]
+    numero = f"{p.get('pref', '')}{fmt_num(ult['valor'], p['casas'])}"
+    unidade = f'<span class="stat-unidade">{e(p["suf"])}</span>' if p.get("suf") else ""
+    delta_html = ""
+    if delta:
+        seta = "▲" if delta["direcao"] == "alta" else "▼"
+        delta_html = (f'<p class="stat-delta"><span class="stat-seta" aria-hidden="true">{seta}</span> '
+                      f'<strong>{e(delta["texto"])}</strong> '
+                      f'<span class="stat-delta-base">{e(delta["base"])}</span></p>')
+    return (f'<div class="stat"><span class="stat-rotulo">Valor atual</span>'
+            f'<p class="stat-valor"><strong>{e(numero)}</strong>{unidade}</p>'
+            f'{delta_html}{CH.minigrafico(codigo, pts, w=176, h=40)}</div>')
+
+
+def kv_lista(itens: list[dict], classe: str) -> str:
+    """Lista chave e valor no contrato da família KeyValueList do Refy
+    Design: pares rótulo/valor com divisória entre eles e, quando o par
+    tem condição, a dica (`hint` da família) sob o valor. `valor` entra
+    como HTML pronto (o chamador escapa o texto); `rotulo` e `dica` são
+    texto puro, escapados aqui."""
+    linhas = []
+    for it in itens:
+        dica = f'<span class="kv-dica">{e(it["dica"])}</span>' if it.get("dica") else ""
+        linhas.append(f'<div class="kv-item"><dt>{e(it["rotulo"])}</dt><dd>{it["valor"]}{dica}</dd></div>')
+    return f'<dl class="kv {classe}">{"".join(linhas)}</dl>'
 
 
 def tabela(codigo: int, pts: list[dict]) -> str:
@@ -953,7 +1009,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
                 f"série {codigo} do SGS do Banco Central.")
     resposta_txt = (f"{m['nome']}: {v_txt}, referência {ref_txt}. Fonte: {prod['nome']} ({prod['sigla']}), "
                     f"série {codigo} do SGS do Banco Central.")
-    kpis, frases = contexto(codigo, pts)
+    kpis, frases, delta = contexto(codigo, pts)
 
     crumb_html, crumb_ld = migalhas([("Observatório de Taxas", f"{BASE_URL}/"), ("Indicadores", HUB_URL),
                                      (nome_curto, url)])
@@ -1005,9 +1061,30 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     jsonld = (jsonld_script(dataset) + "\n" + faq_ld(url, title, crumb_ld, perguntas) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
 
-    kpi_html = "".join(f'<div class="kpi"><span>{e(r)}</span><strong>{e(v)}</strong></div>' for r, v in kpis)
+    # Resposta rápida no contrato Refy (PR 4): o valor atual vira o Stat e
+    # os demais pares viram a KeyValueList em linhas. O primeiro KPI é o
+    # "Valor atual", consumido pelo Stat; o restante vai para a lista.
+    kpi_html = (stat_serie(codigo, pts, delta)
+                + kv_lista([{"rotulo": r, "valor": f"<strong>{e(v)}</strong>", "dica": d}
+                            for r, v, d in kpis[1:]], "kv-linhas"))
     lic = ("ODbL 1.0, com atribuição ao Banco Central do Brasil" if prod is cat.BCB
            else f"termos do produtor ({prod['sigla']}); o Observatório não relicencia a série")
+    # Ficha técnica na mesma KeyValueList, em linhas de duas colunas
+    # (rótulo à esquerda, valor à direita), porque vários valores são
+    # longos (o "Como citar" é uma frase inteira).
+    ficha_html = kv_lista([
+        {"rotulo": "Indicador", "valor": e(m["nome"])},
+        {"rotulo": "Produzido por", "valor": f'<a href="{prod["url"]}">{e(prod["nome"])}</a>'},
+        {"rotulo": "Obtido em", "valor": f'SGS do Banco Central do Brasil, '
+                                         f'<a href="{cat.SGS_API.format(codigo=codigo)}">série {codigo}</a>'},
+        {"rotulo": "Unidade", "valor": e(m["unidade"])},
+        {"rotulo": "Periodicidade", "valor": e(m["periodicidade"])},
+        {"rotulo": "Grupo", "valor": e(grupo)},
+        {"rotulo": "Histórico", "valor": f"{pts[0]['dt']:%d/%m/%Y} a {ult['dt']:%d/%m/%Y} "
+                                         f"({len(pts)} observações)"},
+        {"rotulo": "Licença dos dados", "valor": f'{e(lic)} (<a href="{licenca_url(codigo)}">termos</a>)'},
+        {"rotulo": "Como citar", "valor": f"{e(resposta_txt)} Dados via Observatório de Taxas ({url})."},
+    ], "kv-ficha")
     relacionados = [f'<a class="pill" href="{BASE_URL}/embed.html?s={codigo}">Gráfico para incorporar</a>',
                     f'<a class="pill" href="{BASE_URL}/retransmissora.html">Retransmissora</a>']
     if codigo in COM_FERRAMENTAS:
@@ -1063,17 +1140,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 <p>O que o Observatório tinha registrado desta série numa data passada, comparado com o valor atual de cada observação.</p>
 <p><a class="pill" href="{BASE_URL}/historico/?serie={codigo}">Consultar versão histórica</a></p></section>
 <section class="card" aria-labelledby="ficha-t"><h2 id="ficha-t">Ficha técnica</h2>
-<dl class="ficha">
-<dt>Indicador</dt><dd>{e(m['nome'])}</dd>
-<dt>Produzido por</dt><dd><a href="{prod['url']}">{e(prod['nome'])}</a></dd>
-<dt>Obtido em</dt><dd>SGS do Banco Central do Brasil, <a href="{cat.SGS_API.format(codigo=codigo)}">série {codigo}</a></dd>
-<dt>Unidade</dt><dd>{e(m['unidade'])}</dd>
-<dt>Periodicidade</dt><dd>{e(m['periodicidade'])}</dd>
-<dt>Grupo</dt><dd>{e(grupo)}</dd>
-<dt>Histórico</dt><dd>{pts[0]['dt']:%d/%m/%Y} a {ult['dt']:%d/%m/%Y} ({len(pts)} observações)</dd>
-<dt>Licença dos dados</dt><dd>{e(lic)} (<a href="{licenca_url(codigo)}">termos</a>)</dd>
-<dt>Como citar</dt><dd>{e(resposta_txt)} Dados via Observatório de Taxas ({url}).</dd>
-</dl></section>
+{ficha_html}</section>
 {faq_html(perguntas)}
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Ferramentas e dados</h2>
 <p>{"".join(relacionados)}<a class="pill" href="{BASE_URL}/data/{codigo}_history.csv" download>Série em CSV (Excel)</a><a class="pill" href="{BASE_URL}/data/{codigo}_history.json">Série em JSON</a><a class="pill" href="{BASE_URL}/dados/">Dados abertos</a><a class="pill" href="{HUB_URL}">Todos os indicadores</a></p>
@@ -1082,7 +1149,12 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     produtores = f"{m['nome']} produzido por {prod['nome']} ({prod['sigla']})"
     if convite:   # CSS do convite só nas fichas que o têm, para não mexer nas outras páginas
         corpo = CSS_CONVITE + corpo
-    return head(title, desc, url, jsonld, crumb_html) + corpo + rodape(produtores)
+    # O CSS do contrato Stat/KeyValueList mora em docs/serie.css, ligado só
+    # nas páginas de série, para não mudar a folha compartilhada das
+    # demais (mesma decisão dos PRs #302 e #305).
+    return (head(title, desc, url, jsonld, crumb_html,
+                 extra='<link rel="stylesheet" href="/serie.css"/>\n')
+            + corpo + rodape(produtores))
 
 
 def hub(linhas: list[dict]) -> str:

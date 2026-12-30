@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://observatoriodetaxas.tec.br/en/indicadores/igp-m/"/>
 <meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://observatoriodetaxas.tec.br/en/indicadores/igp-m/#dataset", "name": "IGP-M inflation (monthly) — historical series (SGS 189)", "description": "Broad price index from FGV IBRE combining producer, consumer and construction prices, traditionally used to adjust rent contracts. SGS series 189 from the Central Bank of Brazil, collected and versioned by Observatório de Taxas since 2015.", "url": "https://observatoriodetaxas.tec.br/en/indicadores/igp-m/", "inLanguage": "en", "creator": {"@type": "Organization", "name": "FGV IBRE"}, "provider": {"@type": "Organization", "name": "Central Bank of Brazil"}, "license": "https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md", "spatialCoverage": "Brazil", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://observatoriodetaxas.tec.br/data/189_history.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://observatoriodetaxas.tec.br/data/189_history.csv"}], "temporalCoverage": "2015-01-01/.."}</script>
-<style>
+<link rel="stylesheet" href="../../../serie.css"/><style>
 /* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -222,9 +222,12 @@ footer a{color:var(--papel-70)}
 <h1>IGP-M inflation (monthly)</h1>
 <p class="lead">Broad price index from FGV IBRE combining producer, consumer and construction prices, traditionally used to adjust rent contracts.</p>
 <section class="card" aria-label="Latest value">
-<p class="big">0.43%</p>
-<p>Reference date: <strong>December 1, 2026</strong> · Producer: FGV IBRE ·
+<div class="stat">
+<span class="stat-rotulo">Latest value</span>
+<p class="stat-valor"><strong>0.43</strong><span class="stat-unidade">%</span></p>
+<p class="stat-desc">Reference date: <strong>December 1, 2026</strong> · Producer: FGV IBRE ·
 Source: SGS series 189 from the Central Bank of Brazil.</p>
+</div>
 <p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 <section class="card"><h2>What to do with this number</h2><ul><li><a href="https://observatoriodetaxas.tec.br/en/reajuste/">Contract readjustment</a><p>IGP-M against IPCA in your anniversary month.</p></li><li><a href="https://observatoriodetaxas.tec.br/en/correcao/">Monetary correction</a><p>Bring an old amount to today by the index.</p></li></ul></section>
@@ -238,14 +241,14 @@ Source: SGS series 189 from the Central Bank of Brazil.</p>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><caption>Technical sheet of IGP-M inflation (monthly)</caption><tbody>
-<tr><td>Producer</td><td>FGV IBRE</td></tr>
-<tr><td>Source series</td><td>SGS 189 (Central Bank of Brazil)</td></tr>
-<tr><td>Unit</td><td>% in the month</td></tr>
-<tr><td>License</td><td><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Producer&#x27;s terms, not relicensed</a></td></tr>
-<tr><td>Open data</td><td><a href="https://observatoriodetaxas.tec.br/data/189_history.json">JSON</a> ·
-<a href="https://observatoriodetaxas.tec.br/data/189_history.csv">CSV</a></td></tr>
-</tbody></table>
+<dl class="kv kv-cols">
+<div class="kv-item"><dt>Producer</dt><dd>FGV IBRE</dd></div>
+<div class="kv-item"><dt>Source series</dt><dd>SGS 189 (Central Bank of Brazil)</dd></div>
+<div class="kv-item"><dt>Unit</dt><dd>% in the month</dd></div>
+<div class="kv-item"><dt>License</dt><dd><a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">Producer&#x27;s terms, not relicensed</a></dd></div>
+<div class="kv-item"><dt>Open data</dt><dd><a href="https://observatoriodetaxas.tec.br/data/189_history.json">JSON</a> ·
+<a href="https://observatoriodetaxas.tec.br/data/189_history.csv">CSV</a></dd></div>
+</dl>
 </section>
 <p class="mut">Portuguese version with chart and full history:
 <a href="https://observatoriodetaxas.tec.br/indicadores/igp-m/">observatoriodetaxas.tec.br/indicadores/igp-m/</a></p>

@@ -172,6 +172,23 @@ def valor_fmt(codigo: int, valor: float) -> str:
     return fmt(valor, casas) + (f" {suf_en}" if suf_en and not suf_en.startswith("%") else suf_en)
 
 
+def valor_stat_en(codigo: int, valor: float) -> tuple[str, str | None]:
+    """(valor, unidade) do Stat EN: o mesmo texto de `valor_fmt`, separado
+    no ponto em que a unidade vira o sufixo menor do contrato da família
+    Stat. Sem unidade separável, devolve (texto completo, None)."""
+    pagina = PAGINAS[codigo]
+    casas = pagina.get("casas", 2)
+    pre = pagina.get("pref", "")
+    suf = pagina.get("suf", "")
+    suf_en = {"% a.a.": "% per year", "%": "%", " milhões": "million"}.get(suf, suf).strip()
+    num = fmt(valor, casas)
+    if pre == "R$ ":
+        return f"BRL {num}", suf_en or None
+    if pre == "US$ ":
+        return f"USD {num}", suf_en or None
+    return num, suf_en or None
+
+
 def produtor_en(codigo: int) -> str:
     produtor = cat.SERIES[codigo]["produtor"]
     nome = produtor["nome"] if isinstance(produtor, dict) else produtor
@@ -429,6 +446,12 @@ def pagina_indicador(codigo: int) -> None:
         f'<tr><td>{esc(data_en(p["data"]))}</td>'
         f'<td>{esc(valor_fmt(codigo, float(p["valor"])))}</td></tr>'
         for p in recentes)
+    v_stat, u_stat = valor_stat_en(codigo, valor)
+    if u_stat:
+        unidade_html = (f'<span class="stat-unidade">{esc(u_stat)}</span>' if u_stat.startswith("%")
+                        else f' <span class="stat-unidade">{esc(u_stat)}</span>')
+    else:
+        unidade_html = ""
     titulo = f"{nome} today: {valor_fmt(codigo, valor)} ({data_en(a['data'])})"
     descricao = (f"{nome}: {valor_fmt(codigo, valor)} as of {data_en(a['data'])}, "
                  f"according to {produtor_en(codigo)} (SGS series {codigo}). "
@@ -442,9 +465,12 @@ def pagina_indicador(codigo: int) -> None:
 <h1>{esc(nome)}</h1>
 <p class="lead">{esc(desc)}</p>
 <section class="card" aria-label="Latest value">
-<p class="big">{esc(valor_fmt(codigo, valor))}</p>
-<p>Reference date: <strong>{esc(data_en(a['data']))}</strong> · Producer: {esc(produtor_en(codigo))} ·
+<div class="stat">
+<span class="stat-rotulo">Latest value</span>
+<p class="stat-valor"><strong>{esc(v_stat)}</strong>{unidade_html}</p>
+<p class="stat-desc">Reference date: <strong>{esc(data_en(a['data']))}</strong> · Producer: {esc(produtor_en(codigo))} ·
 Source: SGS series {codigo} from the Central Bank of Brazil.</p>
+</div>
 {nota_revisao_en(codigo)}<p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 {bloco_next_en(codigo)}
@@ -458,19 +484,24 @@ Source: SGS series {codigo} from the Central Bank of Brazil.</p>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><caption>Technical sheet of {esc(nome)}</caption><tbody>
-<tr><td>Producer</td><td>{esc(produtor_en(codigo))}</td></tr>
-<tr><td>Source series</td><td>SGS {codigo} (Central Bank of Brazil)</td></tr>
-<tr><td>Unit</td><td>{esc(unidade)}</td></tr>
-<tr><td>License</td><td><a href="{esc(lic['licenca_url'])}">{esc(licenca_txt)}</a></td></tr>
-<tr><td>Open data</td><td><a href="{BASE}/data/{codigo}_history.json">JSON</a> ·
-<a href="{BASE}/data/{codigo}_history.csv">CSV</a></td></tr>
-</tbody></table>
+<dl class="kv kv-cols">
+<div class="kv-item"><dt>Producer</dt><dd>{esc(produtor_en(codigo))}</dd></div>
+<div class="kv-item"><dt>Source series</dt><dd>SGS {codigo} (Central Bank of Brazil)</dd></div>
+<div class="kv-item"><dt>Unit</dt><dd>{esc(unidade)}</dd></div>
+<div class="kv-item"><dt>License</dt><dd><a href="{esc(lic['licenca_url'])}">{esc(licenca_txt)}</a></dd></div>
+<div class="kv-item"><dt>Open data</dt><dd><a href="{BASE}/data/{codigo}_history.json">JSON</a> ·
+<a href="{BASE}/data/{codigo}_history.csv">CSV</a></dd></div>
+</dl>
 </section>
 <p class="mut">Portuguese version with chart and full history:
 <a href="{BASE}/indicadores/{slug}/">observatoriodetaxas.tec.br/indicadores/{slug}/</a></p>
 """
-    escreve(rel, pagina(rel, titulo, descricao, corpo, dataset_ld(codigo, f"{BASE}/en/{rel}")))
+    # O CSS do contrato Stat/KeyValueList é o mesmo das páginas PT
+    # (docs/serie.css), ligado com o prefixo de profundidade da página,
+    # como o nav.css.
+    prefixo = "../" * (1 + rel.count("/"))
+    escreve(rel, pagina(rel, titulo, descricao, corpo, dataset_ld(codigo, f"{BASE}/en/{rel}"),
+                        extra_head=f'<link rel="stylesheet" href="{prefixo}serie.css"/>'))
 
 
 GRUPOS_EN = {"Juros": "Interest rates", "Inflação": "Inflation", "Câmbio": "Exchange rates",
