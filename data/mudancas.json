@@ -1,6 +1,65 @@
 {
   "coletas": [
     {
+      "base": "f882a11acbf88a5692afe1b10c8779b9c18baeea",
+      "commit": null,
+      "gerado_em": "2026-12-30T09:18:34-03:00",
+      "novas": [
+        {
+          "codigo": 226,
+          "data": "29/12/2026",
+          "nome": "TR - Taxa Referencial (%)",
+          "valor": "0.1707"
+        },
+        {
+          "codigo": 4389,
+          "data": "29/12/2026",
+          "nome": "CDI anualizado base 252 (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "codigo": 13621,
+          "data": "29/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "355482"
+        },
+        {
+          "codigo": 4513,
+          "data": "01/11/2026",
+          "nome": "Dívida líquida do setor público (% do PIB)",
+          "valor": "69.64"
+        },
+        {
+          "codigo": 13762,
+          "data": "01/11/2026",
+          "nome": "Dívida bruta do governo geral (% do PIB)",
+          "valor": "83.61"
+        },
+        {
+          "codigo": 5793,
+          "data": "01/11/2026",
+          "nome": "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)",
+          "valor": "0.38"
+        },
+        {
+          "codigo": 5727,
+          "data": "01/11/2026",
+          "nome": "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)",
+          "valor": "9.41"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "0.97",
+          "codigo": 4391,
+          "data": "01/12/2026",
+          "depois": "1.02",
+          "nome": "CDI - acumulado no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "ad02be877635236ada5344f033fd013753818a2b",
       "commit": "6de997418fa2491bcc0e348c02beeee3366354b4",
       "gerado_em": "2026-12-30T00:18:04-03:00",
@@ -920,33 +979,6 @@
           "nome": "Selic - acumulada no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "02bf6d7f9aba928d6071e710f78ee12428f9cc9a",
-      "commit": "07375b544f1e505b6ae0e1e98fa1ee6b8b674e86",
-      "gerado_em": "2026-12-22T14:18:02-03:00",
-      "novas": [
-        {
-          "codigo": 1,
-          "data": "22/12/2026",
-          "nome": "Câmbio USD/BRL - venda",
-          "valor": "5.6635"
-        },
-        {
-          "codigo": 10813,
-          "data": "22/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.6629"
-        },
-        {
-          "codigo": 21619,
-          "data": "22/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.0622000"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]

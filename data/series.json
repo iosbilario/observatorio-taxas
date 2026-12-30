@@ -28,12 +28,12 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "28/12/2026",
+    "data_referencia": "29/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4380,
-    "ultima_mudanca": "28/12/2026",
-    "valor_atual": "0.1705"
+    "pontos": 4381,
+    "ultima_mudanca": "29/12/2026",
+    "valor_atual": "0.1707"
   },
   {
     "codigo": 25,
@@ -55,10 +55,10 @@
   },
   {
     "codigo": 4389,
-    "data_referencia": "28/12/2026",
+    "data_referencia": "29/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 3006,
+    "pontos": 3007,
     "ultima_mudanca": "17/09/2026",
     "valor_atual": "13.65"
   },
@@ -68,8 +68,8 @@
     "grupo": "Juros",
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
-    "ultima_mudanca": "01/11/2026",
-    "valor_atual": "0.97"
+    "ultima_mudanca": "01/12/2026",
+    "valor_atual": "1.02"
   },
   {
     "codigo": 256,
@@ -397,47 +397,47 @@
   },
   {
     "codigo": 13621,
-    "data_referencia": "28/12/2026",
+    "data_referencia": "29/12/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-    "pontos": 3006,
-    "ultima_mudanca": "28/12/2026",
-    "valor_atual": "355828"
+    "pontos": 3007,
+    "ultima_mudanca": "29/12/2026",
+    "valor_atual": "355482"
   },
   {
     "codigo": 4513,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Dívida líquida do setor público (% do PIB)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "69.34"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "69.64"
   },
   {
     "codigo": 13762,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Dívida bruta do governo geral (% do PIB)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "83.28"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "83.61"
   },
   {
     "codigo": 5793,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "0.40"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "0.38"
   },
   {
     "codigo": 5727,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Setor externo e fiscal",
     "nome": "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "valor_atual": "9.38"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "valor_atual": "9.41"
   }
 ]
