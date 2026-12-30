@@ -121,6 +121,10 @@ COLUNAS_SERIES = [
                     "the series."},
     {"name": "ultima_mudanca", "type": "string",
      "description": "Date when the value last changed (dd/mm/yyyy)."},
+    {"name": "ultima_mudanca_em", "type": "string",
+     "description": "Timestamp (ISO 8601, America/Sao_Paulo) of the "
+                    "collection that observed the last change; null "
+                    "until a change is observed by the collector."},
     {"name": "valor_atual", "type": "string",
      "description": "Latest value of the series, as a string in the "
                     "format published by the source."},

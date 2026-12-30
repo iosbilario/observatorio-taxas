@@ -240,7 +240,47 @@ def data_ultima_mudanca(history: list[dict]):
     return ultima
 
 
-def manifest_entry(codigo, nome: str, history: list[dict], grupo: str = None) -> dict:
+def identidade_ultima_mudanca(history: list[dict]):
+    """(data, valor) do ponto mais recente cujo valor diferiu do anterior.
+
+    É a identidade da mudança que a página da série exibe: se ela muda
+    entre o histórico anterior e o fundido, foi esta coleta que observou
+    a mudança."""
+    data = data_ultima_mudanca(history)
+    if data is None:
+        return None
+    valor = next(p["valor"] for p in reversed(history) if p["data"] == data)
+    return (data, valor)
+
+
+def _mesma_mudanca(a, b) -> bool:
+    """Compara identidades com o valor como número: '5.6797' e '5.67970'
+    são a mesma mudança, embora o texto difira."""
+    if a is None or b is None:
+        return a is b
+    return a[0] == b[0] and mesmo_valor(a[1], b[1])
+
+
+def carimbo_ultima_mudanca(anterior: dict | None, existing: list[dict],
+                           merged: list[dict], agora: datetime) -> str | None:
+    """Instante (ISO, horário de Brasília) em que a coleta observou a
+    última mudança da série, para o campo ultima_mudanca_em do manifesto.
+
+    Carimbo novo quando a identidade da mudança difere da que o histórico
+    anterior produzia; preserva o carimbo guardado quando a mudança é a
+    mesma. Sem retroativo: mudança que o histórico já trazia antes deste
+    registro existir fica sem carimbo (None), e a página segue mostrando
+    só a data até a próxima mudança observada."""
+    identidade = identidade_ultima_mudanca(merged)
+    if identidade is None:
+        return None
+    if _mesma_mudanca(identidade_ultima_mudanca(existing), identidade):
+        return (anterior or {}).get("ultima_mudanca_em")
+    return agora.isoformat(timespec="seconds")
+
+
+def manifest_entry(codigo, nome: str, history: list[dict], grupo: str = None,
+                   ultima_mudanca_em: str | None = None) -> dict:
     ultimo = history[-1] if history else {}
     return {
         "codigo": codigo,
@@ -249,6 +289,7 @@ def manifest_entry(codigo, nome: str, history: list[dict], grupo: str = None) ->
         "valor_atual": ultimo.get("valor"),
         "data_referencia": ultimo.get("data"),
         "ultima_mudanca": data_ultima_mudanca(history),
+        "ultima_mudanca_em": ultima_mudanca_em,
         "pontos": len(history),
     }
 
@@ -334,12 +375,31 @@ def compara(codigo, nome: str, existing: list[dict], novos: list[dict]) -> tuple
     """(observações novas, revisões) de uma série nesta coleta.
 
     Nova = data que não existia. Revisão = data que já existia com outro valor
-    (o SGS reescreve o ponto e merge_history fica com o novo)."""
+    (o SGS reescreve o ponto e merge_history fica com o novo).
+
+    A observação nova guarda a comparação com a referência imediatamente
+    anterior da mesma série ("antes" e "antes_data"): a última data antes
+    dela no histórico fundido, já com os valores desta coleta, de modo que
+    duas novas seguidas se encadeiam. É a mesma noção de anterior que a
+    página da série usa para a última mudança (data_ultima_mudanca): a
+    virada do dia ou do mês com valor diferente é mudança nos dois lugares.
+    Sem referência anterior (a nova é a primeira da história), a entrada
+    fica sem "antes" e a página mostra "—"."""
     antigos = {p["data"]: str(p["valor"]) for p in existing}
+    conhecidos = dict(antigos)
+    for p in novos:
+        conhecidos[p["data"]] = str(p["valor"])
+    ordenadas = sorted(conhecidos, key=_chave_data)
+    anterior_de = {d: (ordenadas[i - 1] if i else None) for i, d in enumerate(ordenadas)}
     obs, rev = [], []
     for p in sorted(novos, key=lambda p: _chave_data(p["data"])):
         if p["data"] not in antigos:
-            obs.append({"codigo": codigo, "nome": nome, "data": p["data"], "valor": str(p["valor"])})
+            entrada = {"codigo": codigo, "nome": nome, "data": p["data"], "valor": str(p["valor"])}
+            anterior = anterior_de[p["data"]]
+            if anterior is not None:
+                entrada["antes_data"] = anterior
+                entrada["antes"] = conhecidos[anterior]
+            obs.append(entrada)
         elif not mesmo_valor(antigos[p["data"]], p["valor"]):
             rev.append({"codigo": codigo, "nome": nome, "data": p["data"],
                         "antes": antigos[p["data"]], "depois": str(p["valor"])})
@@ -428,7 +488,8 @@ def main() -> None:
     timestamp = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
     # Descarta pontos com data de referência futura (ex.: Meta Selic vem com a
     # vigência até o próximo COPOM). O corte é "hoje" no fuso de Brasília.
-    hoje = datetime.now(timezone.utc).astimezone(BRT).date()
+    agora_coleta = datetime.now(timezone.utc).astimezone(BRT)
+    hoje = agora_coleta.date()
     corte_hoje = (hoje.year, hoje.month, hoje.day)
 
     eventos: list[str] = []
@@ -453,7 +514,9 @@ def main() -> None:
             falhas += 1
             print(f"[ERRO] série {codigo} ({nome}): {exc}", file=sys.stderr)
             if codigo in prev_manifesto:
-                manifesto.append(prev_manifesto[codigo])
+                preservada = dict(prev_manifesto[codigo])
+                preservada.setdefault("ultima_mudanca_em", None)
+                manifesto.append(preservada)
             continue
 
         novos = [p for p in novos if _chave_data(p["data"]) <= corte_hoje]
@@ -489,7 +552,10 @@ def main() -> None:
                 print(f"[MUDOU] {nome}: {antigo} -> {novo} (ref. {nd})")
 
         write_series_files(codigo, nome, merged)
-        manifesto.append(manifest_entry(codigo, nome, merged, item.get("grupo")))
+        carimbo = carimbo_ultima_mudanca(prev_manifesto.get(codigo), existing,
+                                         merged, agora_coleta)
+        manifesto.append(manifest_entry(codigo, nome, merged, item.get("grupo"),
+                                        ultima_mudanca_em=carimbo))
         ok += 1
         if not novas_datas:
             print(f"[OK] {nome}: {merged[-1]['valor']} (sem ponto novo)")
