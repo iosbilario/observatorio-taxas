@@ -125,6 +125,30 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "focus-fim-de-ano-2026-acima-do-teto",
+        "titulo": "Último Focus do ano fecha 2026 com inflação acima do teto da meta",
+        "h1": "Último Focus do ano fecha 2026 com a inflação esperada em 5,21 por cento, acima do teto da meta, e o crescimento em 1,67 por cento",
+        "desc": ("O último Boletim Focus de 2026, divulgado pelo Banco Central em 28 de dezembro, "
+                 "subiu a mediana do IPCA de 2026 de 5,20 para 5,21 por cento e cortou a do PIB de "
+                 "1,69 para 1,67 por cento. Para 2027, nada mudou, e é aí que mora a notícia, porque "
+                 "o mercado fecha o ano esperando inflação acima do teto da meta nos dois anos, com "
+                 "a Selic do fim de 2027 em 12,75 por cento. Veja a tabela completa do fechamento, "
+                 "o que o Focus acertou e errou em 2026 e a conta para contratos e para o bolso."),
+        "resumo": ("O mercado fecha 2026 esperando o IPCA em 5,21 por cento neste ano e em 5,38 por "
+                   "cento em 2027, os dois acima do teto de 4,50 por cento da meta. A Selic do fim "
+                   "de 2027 segue esperada em 12,75 por cento e o dólar do fim de 2026, em 5,68 reais, "
+                   "praticamente o nível da PTAX de hoje."),
+        "publicado": date(2026, 12, 29),
+        "revisado": date(2026, 12, 29),
+        "imagem": "foto-bcb.jpg",
+        "imagem_credito": "Banco Central do Brasil, via Wikimedia Commons",
+        "imagem_alt": "Topo do edifício-sede do Banco Central do Brasil em Brasília, com as torres de concreto e vidro contra o céu",
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+        "audio": "audio.mp3",
+        "audio_segundos": 716,
+    },
+    {
         "slug": "icms-gasolina-diesel-glp-sobe-fevereiro-2027",
         "titulo": "ICMS de gasolina, diesel e GLP sobe em fevereiro de 2027",
         "h1": "ICMS da gasolina, do diesel e do gás de cozinha sobe em 1º de fevereiro de 2027, e a maior alta é a do diesel",
@@ -3805,7 +3829,157 @@ série são os da coleta do próprio site.</p>
 """
 
 
+def corpo_focus_fim_de_ano() -> str:
+    return """
+<div class="situacao">
+<p><strong>Situação em 29 de dezembro de 2026.</strong> O Banco Central divulgou ontem, segunda-feira, o último
+Boletim Focus de 2026, com as estatísticas de 24 de dezembro. A mediana do IPCA de 2026 subiu de 5,20 para
+5,21 por cento e a do PIB de 2026 caiu de 1,69 para 1,67 por cento. Para 2027, o boletim não mexeu em nada.
+A notícia do fechamento do ano não é a mexida de um centésimo, e sim o retrato que ela confirma, porque o
+mercado termina 2026 esperando a inflação acima do teto da meta neste ano e no ano que vem.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-bcb.jpg" width="1200" height="675" fetchpriority="high"
+alt="Topo do edifício-sede do Banco Central do Brasil em Brasília, com as torres de concreto e vidro contra o céu"/>
+<figcaption>Edifício-sede do Banco Central do Brasil em Brasília, em recorte da parte superior da torre. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia.jpg">Banco Central do Brasil, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte é nosso, a foto original é vertical.</figcaption>
+</figure>
+
+<p class="resposta">O ano das expectativas fecha com a inflação esperada acima do teto nos dois anos que
+importam para o contrato de hoje. A mediana do IPCA de 2026 ficou em <strong>5,21 por cento</strong> e a de 2027, em
+<strong>5,38 por cento</strong>, contra um teto de 4,50 por cento e um centro de meta de 3 por cento. Ao mesmo tempo, o
+mercado espera o PIB de 2027 crescendo só 0,60 por cento e a Selic terminando o ano que vem em 12,75 por
+cento ao ano. São 151 instituições respondentes na projeção do IPCA, 124 na do PIB e 149 na da Selic, na
+estatística de 24 de dezembro consultada na API do Banco Central e conferida na coleta do próprio
+Observatório, que republica a mesma fonte na página do <a href="../../focus/">Boletim Focus</a>.</p>
+
+<h2>A tabela do fechamento do ano</h2>
+<p>O Focus é a mediana das projeções das instituições que respondem à pesquisa do Banco Central, que só
+calcula as estatísticas. A tabela abaixo é a do relatório de 28 de dezembro, conferida registro a registro
+na coleta do site, que busca a mesma fonte na API Olinda do Banco Central, serviço Expectativas, recurso
+ExpectativasMercadoAnuais, com baseCalculo 0 e data de estatística de 24 de dezembro de 2026. Não houve
+divergência entre a tabela do relatório e a nossa coleta em nenhum dos indicadores abaixo.</p>
+<ul>
+<li><strong>IPCA.</strong> 5,21 por cento em 2026 (era 5,20), 5,38 por cento em 2027 (mantido), 4,10 por cento em
+2028 (era 4,07) e 4,00 por cento em 2029 (mantido). A alta de 2028 é a segunda seguida.</li>
+<li><strong>PIB.</strong> 1,67 por cento em 2026 (era 1,69, na segunda queda semanal seguida), 0,60 por cento em
+2027 (mantido), 1,60 por cento em 2028 (mantido) e 1,94 por cento em 2029 (era 1,97).</li>
+<li><strong>Selic no fim do ano.</strong> A taxa de hoje é de 13,75 por cento ao ano. Para o fim de 2027, a mediana
+ficou em 12,75 por cento, e para o fim de 2028, em 11,00 por cento, as duas mantidas.</li>
+<li><strong>Câmbio no fim do ano.</strong> 5,68 reais por dólar em 2026, 5,55 reais em 2027 e 5,60 reais em 2028,
+tudo mantido. Na coleta do site, a mediana exata do fim de 2026 é de 5,675 reais, que a tabela do relatório
+arredonda para 5,68.</li>
+<li><strong>IGP-M.</strong> 6,77 por cento em 2026 e 4,77 por cento em 2027, nas medianas da coleta do site.</li>
+</ul>
+<p>Para o mês de dezembro, a mediana do IPCA subiu de 0,70 para 0,71 por cento no relatório. A conta fecha
+com o ano, porque o IPCA acumulado de janeiro a novembro está em 4,47 por cento, e 4,47 com mais 0,71 no mês
+dá 5,21 por cento no ano. É esse dezembro forte que o mercado embutiu no fechamento.</p>
+<p>Projeção não é resultado. O que já foi medido é o IPCA de novembro, que subiu 0,36 por cento no mês e
+acumula 4,82 por cento em 12 meses, e a prévia de dezembro, o IPCA-15, que
+<a href="../ipca-15-dezembro-2026-fecha-2026-em-5-08/">fechou 2026 em 5,08 por cento</a>. O IPCA cheio de
+dezembro sai em janeiro e diz se o ano terminou onde o mercado projetou.</p>
+
+<h2>A inflação medida, no gráfico do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a ferramenta de
+gráficos do Observatório, mostrando a série 13522 do Banco Central, que é o IPCA acumulado em 12 meses. Ele
+se atualiza sozinho a cada coleta, então este texto continua mostrando o número mais recente sem ninguém
+precisar trocar a imagem.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13522&amp;de=2023-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="IPCA acumulado em 12 meses, série histórica do Observatório de Taxas"></iframe>
+<figcaption>IPCA acumulado em 12 meses, série 13522 do SGS do Banco Central, com o IPCA calculado pelo IBGE.
+Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>. As expectativas do Focus, com fonte, recurso
+da API e data de estatística, ficam na página do <a href="../../focus/">Boletim Focus</a>.</figcaption>
+</figure>
+<p>O que a série mostra é a régua medida contra a régua projetada. O acumulado de 12 meses está em 4,82 por
+cento em novembro, acima do teto de 4,50 por cento pelo terceiro mês seguido. O Focus projeta o fechamento
+de 2026 acima disso, em 5,21 por cento, e o de 2027 ainda em 5,38 por cento. Na leitura do mercado, a
+inflação não volta para dentro do intervalo da meta nem no ano que vem, e a mediana de 2028, em 4,10 por
+cento, só entra no intervalo no ano seguinte ao próximo.</p>
+
+<h2>Onde o Focus acertou e onde errou em 2026</h2>
+<p>O fechamento do ano permite conferir o boletim contra o que já saiu, e o placar é misto.</p>
+<ul>
+<li><strong>Câmbio, quase cravado.</strong> A mediana do dólar no fim de 2026 ficou em 5,68 reais. A PTAX de venda
+de hoje, 29 de dezembro, fechou em 5,6797 reais na série 1 da nossa coleta, praticamente o número do
+boletim. Falta o fechamento de amanhã, 30 de dezembro, para a palavra final do ano.</li>
+<li><strong>IGP-M, erro pequeno para cima.</strong> O Focus esperava o IGP-M de 2026 em 6,77 por cento. Hoje de manhã,
+a FGV IBRE divulgou o fechamento em 6,73 por cento, como mostramos na
+<a href="../igp-m-dezembro-2026-fecha-ano-6-73-por-cento/">notícia do IGP-M de dezembro</a>. O mercado
+passou 0,04 ponto acima do resultado.</li>
+<li><strong>IPCA, correndo atrás no fim do ano.</strong> Na estatística de 13 de novembro, a mediana do IPCA de 2026
+estava em 5,11 por cento. Depois ela passou por 5,18 por cento em 4 de dezembro e 5,20 por cento em 11 e em
+18 de dezembro, até os 5,21 por cento de agora. A prévia oficial do mês, o IPCA-15, fechou o ano em 5,08 por
+cento, abaixo da projeção do ano cheio, e o teste final é o IPCA de dezembro, em janeiro.</li>
+<li><strong>PIB de 2027, a maior revisão do ano.</strong> A mediana estava em 1,41 por cento no fim de setembro. No
+retrato de quatro semanas atrás, na estatística de 26 de novembro, o IPCA de 2027 estava em 5,19 por cento
+e o PIB de 2027, em 0,90 por cento. De lá para cá, a inflação esperada de 2027 subiu 0,19 ponto e o
+crescimento esperado caiu 0,30 ponto, até os 5,38 e os 0,60 por cento de hoje, como contamos no
+<a href="../focus-ipca-2027-5-38-pib-0-60/">boletim de 21 de dezembro</a>.</li>
+</ul>
+<p>Vale lembrar o que o boletim é. Ele mede expectativa, e expectativa é insumo de preço, de contrato e de
+decisão, mesmo quando erra. Quem reajusta, financia ou precifica em 2027 está usando estes números agora,
+e não o resultado que só sai depois.</p>
+
+<h2>A conta que muda para contratos e para o bolso</h2>
+<p><strong>Juro real esperado de 2027.</strong> Com a Selic esperada em 12,75 por cento e o IPCA esperado em 5,38
+por cento, o juro real embutido nas duas medianas é de 6,99 por cento. A conta é 1,1275 dividido por 1,0538,
+menos 1. É esse número que separa o rendimento nominal do ganho de poder de compra em aplicações atreladas
+à Selic e ao CDI, e a nossa página de <a href="../../juro-real-hoje/">juro real hoje</a> faz essa conta com os
+valores medidos.</p>
+<p><strong>Reajuste pelo IGP-M ou pelo IPCA.</strong> Para 2027, o Focus espera o IPCA em 5,38 por cento e o IGP-M
+em 4,77 por cento. Quem tem contrato pelo IPCA carrega uma expectativa de reajuste maior que a de quem está
+no IGP-M, na leitura de hoje. Vale o índice do contrato e o acumulado de 12 meses no aniversário dele, e a
+nossa <a href="../../reajuste/">calculadora de reajuste</a> faz essa conta com as séries coletadas. Para o
+fechamento de 2026, o que entra nos contratos de aniversário em dezembro é o IGP-M medido, de 6,73 por
+cento, e não a projeção de 6,77.</p>
+<p><strong>Câmbio de contrato.</strong> A mediana do dólar no fim de 2026, de 5,68 reais, ficou no nível da PTAX de
+hoje, de 5,6797 reais na venda. Contrato que liquida pela PTAX fecha o ano olhando para uma taxa perto da
+atual, e a mediana do fim de 2027, de 5,55 reais, embute um alívio pequeno no ano que vem. É uma expectativa,
+não uma promessa, e a nossa página <a href="../../quanto-vale-o-dolar-hoje/">quanto vale o dólar hoje</a>
+acompanha a taxa medida.</p>
+<p><strong>Crédito.</strong> Com a Selic de hoje em 13,75 por cento e o corte esperado concentrado ao longo de 2027,
+o desenho do boletim é de juro alto por mais tempo. Quem financia ou renegocia agora precifica nesse
+patamar, e a expectativa de inflação acima do teto é parte do motivo de o corte esperado ser tão gradual.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Projeção de mercado não é promessa de
+resultado, e os números aqui têm data porque eles mudam.</p>
+
+<h2>O que observar nas próximas semanas</h2>
+<p>Amanhã, 30 de dezembro, sai a PTAX de fechamento do ano, que confirma ou desmente o quase acerto do
+câmbio. Na segunda-feira que vem, 4 de janeiro de 2027, sai o primeiro Focus do ano novo, e as medianas de
+2027 passam a ser o ano corrente do boletim. E em janeiro o IBGE divulga o IPCA de dezembro, que fecha a
+conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou ou em outro número.</p>
+
+<h2>Para continuar a conta</h2>
+<p>
+<a class="pill" href="../../focus/">Boletim Focus no site</a>
+<a class="pill" href="../../indicadores/ipca-12-meses/">IPCA de 12 meses</a>
+<a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a>
+<a class="pill" href="../../copom/">Página do Copom</a>
+<a class="pill" href="../../juro-real-hoje/">Juro real hoje</a>
+<a class="pill" href="../../quanto-vale-o-dolar-hoje/">Quanto vale o dólar hoje</a>
+<a class="pill" href="../../reajuste/">Calculadora de reajuste</a>
+<a class="pill" href="../../retransmissora.html">Retransmissora de gráficos</a>
+</p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>Banco Central do Brasil, Relatório Focus de Mercado divulgado em 28 de dezembro de 2026, o último de 2026, com estatísticas de 24 de dezembro de 2026. Medianas de IPCA, PIB, Selic e câmbio para 2026, 2027, 2028 e 2029 e a mediana mensal do IPCA de dezembro, de 0,71 por cento, lidas na tabela do relatório e conferidas na coleta abaixo.</li>
+<li>Banco Central do Brasil, API Olinda, serviço Expectativas, recurso ExpectativasMercadoAnuais com baseCalculo 0. Estatísticas de 24 de dezembro e de 26 de novembro de 2026 para IPCA, PIB Total, Selic, Câmbio e IGP-M, consultadas em 29 de dezembro de 2026 na coleta do Observatório (arquivo data/focus.json), sem divergência com a tabela do relatório. A página do <a href="../../focus/">Boletim Focus no site</a> usa a mesma fonte e já traz a estatística de 24 de dezembro.</li>
+<li>Banco Central do Brasil, SGS série 13522, IPCA acumulado em 12 meses, série 433, IPCA variação mensal, série 432, meta da taxa Selic, e série 1, PTAX de venda. Valores de novembro de 2026 e de 29 de dezembro de 2026 consultados na coleta do Observatório em 29 de dezembro de 2026. A PTAX de venda de 29 de dezembro fechou em 5,6797 reais.</li>
+<li>FGV IBRE, IGP-M de dezembro de 2026, divulgado em 29 de dezembro de 2026, com o acumulado do ano em 6,73 por cento, tratado na <a href="../igp-m-dezembro-2026-fecha-ano-6-73-por-cento/">notícia do Observatório sobre o IGP-M</a>. IBGE, IPCA-15 de dezembro de 2026, com o acumulado do ano em 5,08 por cento, tratado na <a href="../ipca-15-dezembro-2026-fecha-2026-em-5-08/">notícia do Observatório sobre o IPCA-15</a>.</li>
+<li>Imagem: foto do edifício-sede do Banco Central do Brasil, de Banco Central do Brasil via Wikimedia Commons, sob a licença Creative Commons Atribuição 2.0, com o crédito junto à foto no corpo do texto. Nenhuma foto específica desta divulgação foi usada.</li>
+</ul>
+"""
+
+
 CORPOS = {
+    "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
     "icms-gasolina-diesel-glp-sobe-fevereiro-2027": corpo_icms_combustiveis,
     "deficit-governo-central-novembro-2026-cai-55-por-cento": corpo_tesouro_novembro,
     "desocupacao-5-por-cento-novembro-2026-menor-serie": corpo_pnad_novembro,
