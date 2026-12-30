@@ -83,11 +83,14 @@
 
   /* Linhas de operação do formulário. A mesma estrutura sai do gerador
      (linhas do exemplo assado) e daqui (botão de adicionar e importação
-     da lista colada). */
+     da lista colada): cada célula carrega o rótulo em data-rotulo para
+     o layout empilhado do celular, e Preço e Custos levam o prefixo
+     R$ dentro do campo. */
   function criarLinha(op) {
     op = op || { tipo: "compra", ativo: "", quantidade: "", preco: "", custosCentavos: 0, dayTrade: false };
     var tr = document.createElement("tr");
     var tdTipo = document.createElement("td");
+    tdTipo.setAttribute("data-rotulo", "Tipo");
     var sel = document.createElement("select");
     sel.className = "op-tipo";
     sel.setAttribute("aria-label", "Tipo da operação");
@@ -100,26 +103,41 @@
     });
     tdTipo.appendChild(sel);
     tr.appendChild(tdTipo);
-    function tdInput(classe, rotulo, valor, attrs) {
+    function tdInput(classe, rotulo, aria, valor, attrs, prefixo) {
       var td = document.createElement("td");
+      td.setAttribute("data-rotulo", rotulo);
       var inp = document.createElement("input");
       inp.className = classe;
       inp.type = "text";
-      inp.setAttribute("aria-label", rotulo);
+      inp.setAttribute("aria-label", aria);
       inp.setAttribute("autocomplete", "off");
       if (attrs) Object.keys(attrs).forEach(function (k) { inp.setAttribute(k, attrs[k]); });
       inp.value = valor;
-      td.appendChild(inp);
+      if (prefixo) {
+        var moldura = document.createElement("span");
+        moldura.className = "campo-rs";
+        var pref = document.createElement("span");
+        pref.className = "prefixo";
+        pref.setAttribute("aria-hidden", "true");
+        pref.textContent = "R$";
+        moldura.appendChild(pref);
+        moldura.appendChild(inp);
+        td.appendChild(moldura);
+      } else {
+        td.appendChild(inp);
+      }
       return td;
     }
-    tr.appendChild(tdInput("op-ativo", "Ativo", op.ativo || "", { maxlength: "6" }));
-    tr.appendChild(tdInput("op-qtd", "Quantidade", op.quantidade === "" ? "" : String(op.quantidade),
-                           { inputmode: "numeric" }));
-    tr.appendChild(tdInput("op-preco", "Preço unitário (R$)",
-                           op.preco === "" ? "" : String(op.preco).replace(".", ","), { inputmode: "decimal" }));
-    tr.appendChild(tdInput("op-custos", "Custos da operação (R$)",
-                           op.custosCentavos ? fmtBR(op.custosCentavos) : "0,00", { inputmode: "decimal" }));
+    tr.appendChild(tdInput("op-ativo", "Ativo", "Ativo", op.ativo || "", { maxlength: "6" }));
+    tr.appendChild(tdInput("op-qtd", "Quantidade", "Quantidade",
+                           op.quantidade === "" ? "" : String(op.quantidade), { inputmode: "numeric" }));
+    tr.appendChild(tdInput("op-preco", "Preço", "Preço unitário",
+                           op.preco === "" ? "" : String(op.preco).replace(".", ","), { inputmode: "decimal" }, true));
+    tr.appendChild(tdInput("op-custos", "Custos", "Custos da operação",
+                           op.custosCentavos ? fmtBR(op.custosCentavos) : "0,00", { inputmode: "decimal" }, true));
     var tdDt = document.createElement("td");
+    tdDt.setAttribute("data-rotulo", "Day trade");
+    tdDt.className = "op-dt-cel";
     var dt = document.createElement("input");
     dt.className = "op-dt";
     dt.type = "checkbox";
@@ -128,13 +146,22 @@
     tdDt.appendChild(dt);
     tr.appendChild(tdDt);
     var tdRem = document.createElement("td");
+    tdRem.className = "op-rem-cel";
     var rem = document.createElement("button");
     rem.type = "button";
     rem.className = "op-remover";
-    rem.textContent = "Remover";
+    rem.textContent = "×";
+    rem.setAttribute("aria-label", "Remover operação");
     rem.addEventListener("click", function () {
+      /* O foco nunca se perde quando uma linha sai (régua do editor
+         de linhas): ele vai para o remover da linha que tomou o lugar
+         desta, ou para o botão de adicionar se não sobrar linha. */
+      var indice = Array.prototype.indexOf.call(corpo.children, tr);
       tr.remove();
       if (!corpo.children.length) corpo.appendChild(criarLinha());
+      var alvo = corpo.children[Math.min(Math.max(indice, 0), corpo.children.length - 1)];
+      var botao = alvo ? alvo.querySelector(".op-remover") : null;
+      (botao || campo("add-op")).focus();
     });
     tdRem.appendChild(rem);
     tr.appendChild(tdRem);
@@ -317,7 +344,20 @@
   }
 
   form.addEventListener("submit", function (ev) { ev.preventDefault(); calcular(); });
-  campo("add-op").addEventListener("click", function () { corpo.appendChild(criarLinha()); });
+  campo("add-op").addEventListener("click", function () {
+    var linha = criarLinha();
+    corpo.appendChild(linha);
+    var sel = linha.querySelector(".op-tipo");
+    if (sel) sel.focus();
+  });
+  var colarToggle = campo("colar-toggle");
+  var colarBox = campo("colar-box");
+  if (colarToggle && colarBox) colarToggle.addEventListener("click", function () {
+    var abrir = colarBox.hidden;
+    colarBox.hidden = !abrir;
+    colarToggle.setAttribute("aria-expanded", String(abrir));
+    if (abrir) campo("lista").focus();
+  });
   campo("importar-lista").addEventListener("click", function () {
     var lida = B.interpretarLista(campo("lista").value);
     if (lida.erro) { mostrarErro(lida.erro); return; }

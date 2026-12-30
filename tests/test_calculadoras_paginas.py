@@ -57,6 +57,19 @@ class TestComparadorRendaFixa(unittest.TestCase):
         self.assertIn("31/12/2026", self.html)
         self.assertIn("memória de cálculo", self.html.lower())
 
+    def test_formulario_na_regua_das_calculadoras(self):
+        # A mesma régua do redesenho de 30/12/2026: classe .fcalc, o
+        # "(R$)" fora do rótulo e o R$ como prefixo dentro do campo,
+        # um primário só e o copiar secundário ao lado dele, no rodapé
+        # do próprio formulário.
+        form = self.html.split('<form id="form-rf"', 1)[1].split("</form>", 1)[0]
+        self.assertIn('class="ctrl fcalc"', self.html)
+        self.assertIn('<label for="valor">Valor inicial</label>', form)
+        self.assertIn('class="prefixo" aria-hidden="true">R$</span><input id="valor"', form)
+        self.assertEqual(form.count('type="submit"'), 1)
+        self.assertIn('id="copiar-rf" class="copiar"', form)
+        self.assertIn('inputmode="numeric"', form)
+
     def test_faq_visivel_igual_ao_jsonld(self):
         self.assertIn('"@type": "FAQPage"', self.html.replace('"@type":"FAQPage"', '"@type": "FAQPage"') or self.html)
         self.assertIn("LCI e LCA vão ser tributadas a partir de 2027?", self.html)
@@ -90,6 +103,14 @@ class TestDarfEmAtraso(unittest.TestCase):
         self.assertIn("Sicalc", self.html)
         self.assertIn("Lei 9.430/1996, art. 61", self.html)
         self.assertIn("série 4390", self.html)
+
+    def test_formulario_na_regua_das_calculadoras(self):
+        form = self.html.split('<form id="form-darf"', 1)[1].split("</form>", 1)[0]
+        self.assertIn('class="ctrl fcalc"', self.html)
+        self.assertIn('<label for="valor">Valor do tributo</label>', form)
+        self.assertIn('class="prefixo" aria-hidden="true">R$</span><input id="valor"', form)
+        self.assertEqual(form.count('type="submit"'), 1)
+        self.assertIn('id="copiar-darf" class="copiar"', form)
 
     def test_faq_visivel_igual_ao_jsonld(self):
         self.assertIn('"@type": "FAQPage"', self.html.replace('"@type":"FAQPage"', '"@type": "FAQPage"') or self.html)
@@ -138,6 +159,21 @@ class TestEmprestimosEFinanciamentos(unittest.TestCase):
         pessoal = next(m for m in self.modalidades
                        if m["slug"] == "credito-pessoal-nao-consignado")
         self.assertGreater(pessoal["mediana"], 0)
+
+    def test_formularios_na_regua_das_calculadoras(self):
+        # Os três formulários da página (simulação, antecipação e
+        # comparação) seguem a mesma régua: classe .fcalc, prefixo R$
+        # nos campos de dinheiro e inputmode numérico nos de número.
+        self.assertEqual(self.html.count('class="ctrl fcalc"'), 3)
+        self.assertEqual(self.html.count('class="prefixo"'), 5)
+        for rotulo in ("Valor do empréstimo", "Tarifa inicial (opcional)",
+                       "Seguro mensal (opcional)", "Valor do aporte", "Valor da oferta B"):
+            self.assertIn(f">{rotulo}</label>", self.html)
+        self.assertNotIn("(R$)</label>", self.html)
+        form = self.html.split('<form id="form-credito"', 1)[1].split("</form>", 1)[0]
+        self.assertEqual(form.count('type="submit"'), 1)
+        self.assertIn('id="copiar-credito" class="copiar"', form)
+        self.assertIn('id="parcelas" name="parcelas" type="number" inputmode="numeric"', form)
 
     def test_apresentacao_sem_cara_de_oferta(self):
         self.assertIn("Não é oferta", self.html)
@@ -207,6 +243,74 @@ class TestPrecoMedio(unittest.TestCase):
         # nativa com folga; com 6.5rem a seta do macOS comia o fim do
         # rótulo em produção.
         self.assertIn("#form-bolsa .op-tipo{min-width:8.5rem}", self.html)
+
+    def formulario(self) -> str:
+        return self.html.split('<form id="form-bolsa"', 1)[1].split("</form>", 1)[0]
+
+    def test_formulario_no_redesenho_refy_v2(self):
+        # Redesenho aprovado em 30/12/2026 (protótipo v2, régua do Refy):
+        # competência como campo no topo, operações como editor de
+        # linhas, bloco de prejuízos e IRRF com ajuda por campo e um
+        # único botão primário.
+        form = self.formulario()
+        self.assertIn('class="ctrl fcalc"', self.html)
+        self.assertIn('<label for="competencia">Competência</label>', form)
+        self.assertNotIn("Competência (mês da apuração)", form)
+        self.assertIn('>Operações do mês</h3>', form)
+        self.assertIn('class="form-desc">Uma linha por operação, na ordem em que aconteceram.', form)
+        self.assertIn('>Prejuízos acumulados e IRRF</h3>', form)
+        # A estimativa é a ação leve do cabeçalho do bloco, antes dos
+        # campos, e não um botão solto no meio do formulário.
+        self.assertLess(form.index('id="estimar-irrf"'), form.index('id="prejuizo-comum"'))
+        self.assertIn('id="estimar-irrf" class="btn-leve"', form)
+        # Colar a lista é ação do editor: o botão leve abre a caixa
+        # dentro do editor, com o Importar secundário.
+        self.assertIn('id="colar-toggle" class="btn-leve"', form)
+        self.assertIn('id="colar-box" hidden', form)
+        self.assertIn('id="importar-lista">Importar</button>', form)
+        # Um único primário no formulário, com o copiar ao lado.
+        self.assertEqual(form.count('type="submit"'), 1)
+        self.assertIn('<button type="submit">Apurar o mês</button>', form)
+        self.assertIn('id="copiar-bolsa" class="copiar"', form)
+
+    def test_campos_com_prefixo_e_ajuda_do_irrf(self):
+        form = self.formulario()
+        # O "(R$)" saiu dos rótulos e o R$ virou prefixo dentro do
+        # campo: 2 por linha assada (preço e custos) + 4 do bloco.
+        self.assertNotIn("(R$)</label>", form)
+        self.assertEqual(form.count('class="prefixo"'), 8)
+        for rotulo in ("Prejuízo comum", "Prejuízo day trade"):
+            self.assertIn(f">{rotulo}</label>", form)
+        self.assertEqual(form.count("Saldo acumulado de meses anteriores."), 2)
+        # HelpField: marcador no rótulo e a explicação do dedo-duro
+        # como ajuda do próprio campo, uma frase por caixa.
+        self.assertIn('IRRF comum <span class="ajuda"', form)
+        self.assertIn('IRRF day trade <span class="ajuda"', form)
+        self.assertIn("dedo-duro de 0,005%", form)
+        self.assertIn("dedo-duro de 1%", form)
+        self.assertIn('aria-describedby="ajuda-irrf-comum"', form)
+        self.assertIn('aria-describedby="ajuda-irrf-dt"', form)
+
+    def test_editor_empilhado_e_remover_discreto(self):
+        form = self.formulario()
+        # Cada célula assada carrega o rótulo do layout empilhado e o
+        # remover é o × discreto com nome acessível.
+        for rotulo in ("Tipo", "Ativo", "Quantidade", "Preço", "Custos", "Day trade"):
+            self.assertEqual(form.count(f'data-rotulo="{rotulo}"'), 2, rotulo)
+        self.assertEqual(form.count('aria-label="Remover operação">×</button>'), 2)
+        # Abaixo de 860px o editor empilha (nada de grade espremida) e
+        # os rótulos aparecem de data-rotulo.
+        self.assertIn("@media(max-width:860px)", self.html)
+        self.assertIn("content:attr(data-rotulo)", self.html)
+        # O JS cria as linhas novas com a mesma estrutura e cuida do
+        # foco ao remover e ao abrir a caixa de colagem.
+        script = ler("preco-medio.js")
+        self.assertIn('setAttribute("data-rotulo"', script)
+        self.assertIn('rem.textContent = "×"', script)
+        self.assertIn('rem.setAttribute("aria-label", "Remover operação")', script)
+        self.assertIn('(botao || campo("add-op")).focus()', script)
+        self.assertIn('campo("colar-toggle")', script)
+        self.assertIn('colarBox.hidden = !abrir', script)
 
     def test_posicao_usa_o_formatador_do_preco_medio(self):
         # A coluna "Preço médio" da posição usa o formatador de preço

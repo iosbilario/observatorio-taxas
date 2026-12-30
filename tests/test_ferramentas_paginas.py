@@ -26,6 +26,23 @@ from build_pages import fmt_num  # noqa: E402
 PAGINAS = {"comparador/index.html": bf.URL_COMP, "simulador-cdi/index.html": bf.URL_SIM}
 
 
+class TestReguaDeFormularioDasCalculadoras(unittest.TestCase):
+    """A folha compartilhada carrega a régua de campo, botão e dica do
+    redesenho das calculadoras aprovado em 30/12/2026 (protótipo v2,
+    famílias Input, HelpField e Button do Refy). Se a régua sair da
+    folha, os formulários voltam ao desenho antigo."""
+
+    def test_regua_presente_na_folha_compartilhada(self):
+        css = bf.FERR_CSS
+        self.assertIn(".fcalc .campo-rs .prefixo{position:absolute", css)
+        self.assertIn(".fcalc .btn-leve{background:transparent", css)
+        self.assertIn(".fcalc .ajuda{display:inline-flex", css)
+        self.assertIn(".fcalc .form-rodape{display:flex", css)
+        self.assertIn("grid-column:1/-1", css)
+        # A dica dentro do formulário é texto pequeno, não Callout.
+        self.assertIn(".fcalc .aviso{margin:.35rem 0 0;border:0", css)
+
+
 def ler(rel: str) -> str:
     return (DOCS / rel).read_text(encoding="utf-8")
 

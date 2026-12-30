@@ -105,6 +105,41 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .ctrl .enviar{grid-column:1/-1;margin:0}
 .ctrl .enviar button{margin-top:0}
 .ctrl>.rolagem{grid-column:1/-1;min-width:0}
+/* Régua de formulário das calculadoras (redesenho de 30/12/2026, protótipo
+   v2 com a régua do Refy Design): campo como unidade de rótulo, controle e
+   dica curta sob o campo; dinheiro com o prefixo R$ dentro do campo (régua
+   Input: prefixo para a parte fixa do valor, e o "(R$)" fora dos rótulos);
+   um único botão primário por área, na largura do botão, com os demais em
+   secundário (.acoes) ou ação leve (.btn-leve). Vale para os formulários
+   com a classe .fcalc (comparador de renda fixa, DARF em atraso,
+   empréstimos e preço médio); as ferramentas desta folha não usam a
+   classe e não mudam. */
+/* Dentro do formulário, .aviso é dica de campo (texto pequeno sob o
+   controle, régua Input/HelpField do Refy), não o Callout de docs/
+   callout.css: a folha do Callout, que carrega depois, transforma todo
+   .aviso em caixa com borda e fundo, e a especificidade maior desta
+   regra devolve a dica ao texto corrido. Os avisos de página (fora de
+   .fcalc) seguem Callout. */
+.fcalc .aviso{margin:.35rem 0 0;border:0;border-radius:0;background:none;padding:0;color:var(--papel-45);font-size:.84rem;line-height:1.45}
+.fcalc .campo-rs{position:relative;display:block}
+.fcalc .campo-rs .prefixo{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--papel-45);font-size:.95rem;pointer-events:none}
+.fcalc .campo-rs input{padding-left:2.8rem}
+html[data-theme] main .fcalc .campo-rs input{padding-left:2.8rem}
+.fcalc .btn-leve{background:transparent;border:0;color:var(--carimbo);width:auto;margin:0;padding:.5rem .55rem;font-size:.86rem;min-height:44px}
+.fcalc .btn-leve:hover{filter:none;text-decoration:underline}
+.fcalc .ajuda{display:inline-flex;align-items:center;justify-content:center;width:1.05rem;height:1.05rem;border:1px solid var(--linha);border-radius:50%;color:var(--papel-45);font-size:.66rem;letter-spacing:0;margin-left:.4rem;vertical-align:middle}
+.fcalc .acoes{align-items:center}
+.fcalc .acoes button{margin-top:0}
+/* Rodapé do formulário: o primário (submit, que o tema pinta) e o
+   secundário lado a lado, na largura dos botões. Não é .acoes de
+   propósito: na folha do tema, .acoes button cai na receita do
+   secundário com a mesma especificidade da do primário e vem depois,
+   então um submit dentro de .acoes perderia a cara de primário. O
+   copiar usa a classe .copiar, que o tema já pinta de secundário. */
+.fcalc .form-rodape{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:1.1rem;grid-column:1/-1}
+.fcalc .form-rodape button{width:auto;margin-top:0}
+.fcalc .enviar button{width:auto;min-width:11rem;margin-top:0}
+@media(max-width:640px){.fcalc .enviar button{width:100%}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
@@ -137,7 +172,6 @@ svg.grafico{width:100%;height:auto;display:block}
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <script src="../busca.js?v=a998f46174" defer></script>
-  <link rel="stylesheet" href="../callout.css" />
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -287,15 +321,14 @@ mora e os juros pela Selic mensal, com a memória de cálculo aberta e a lei de 
 <p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em 28/12/2026. Não é consultoria
 fiscal. O cálculo oficial é o do Sicalc, da Receita Federal, e é lá que o DARF é emitido.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Cálculo</h2>
-<form id="form-darf" class="ctrl" novalidate>
-<div><label for="valor">Valor do tributo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="1.000,00" autocomplete="off"/></div>
+<form id="form-darf" class="ctrl fcalc" novalidate>
+<div><label for="valor">Valor do tributo</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor" name="valor" type="text" inputmode="decimal" value="1.000,00" autocomplete="off"/></span></div>
 <div><label for="codigo">Código da receita (opcional)</label><input id="codigo" name="codigo" type="text" inputmode="numeric" maxlength="4" value="" autocomplete="off"/>
 <p class="aviso">Só identifica o seu DARF no resultado. A conta é a mesma para qualquer código de receita federal.</p></div>
 <div><label for="vencimento">Data de vencimento</label><input id="vencimento" name="vencimento" type="date" value="2026-10-30"/></div>
 <div><label for="pagamento">Data de pagamento</label><input id="pagamento" name="pagamento" type="date" value="2026-12-20"/></div>
-<p class="enviar"><button type="submit">Calcular</button></p>
+<div class="form-rodape"><button type="submit">Calcular</button><button type="button" id="copiar-darf" class="copiar">Copiar link deste cálculo</button><a id="link-darf" href="?">link deste cálculo</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-darf">Copiar link deste cálculo</button><a id="link-darf" href="?">link deste cálculo</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>

@@ -105,6 +105,41 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .ctrl .enviar{grid-column:1/-1;margin:0}
 .ctrl .enviar button{margin-top:0}
 .ctrl>.rolagem{grid-column:1/-1;min-width:0}
+/* Régua de formulário das calculadoras (redesenho de 30/12/2026, protótipo
+   v2 com a régua do Refy Design): campo como unidade de rótulo, controle e
+   dica curta sob o campo; dinheiro com o prefixo R$ dentro do campo (régua
+   Input: prefixo para a parte fixa do valor, e o "(R$)" fora dos rótulos);
+   um único botão primário por área, na largura do botão, com os demais em
+   secundário (.acoes) ou ação leve (.btn-leve). Vale para os formulários
+   com a classe .fcalc (comparador de renda fixa, DARF em atraso,
+   empréstimos e preço médio); as ferramentas desta folha não usam a
+   classe e não mudam. */
+/* Dentro do formulário, .aviso é dica de campo (texto pequeno sob o
+   controle, régua Input/HelpField do Refy), não o Callout de docs/
+   callout.css: a folha do Callout, que carrega depois, transforma todo
+   .aviso em caixa com borda e fundo, e a especificidade maior desta
+   regra devolve a dica ao texto corrido. Os avisos de página (fora de
+   .fcalc) seguem Callout. */
+.fcalc .aviso{margin:.35rem 0 0;border:0;border-radius:0;background:none;padding:0;color:var(--papel-45);font-size:.84rem;line-height:1.45}
+.fcalc .campo-rs{position:relative;display:block}
+.fcalc .campo-rs .prefixo{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--papel-45);font-size:.95rem;pointer-events:none}
+.fcalc .campo-rs input{padding-left:2.8rem}
+html[data-theme] main .fcalc .campo-rs input{padding-left:2.8rem}
+.fcalc .btn-leve{background:transparent;border:0;color:var(--carimbo);width:auto;margin:0;padding:.5rem .55rem;font-size:.86rem;min-height:44px}
+.fcalc .btn-leve:hover{filter:none;text-decoration:underline}
+.fcalc .ajuda{display:inline-flex;align-items:center;justify-content:center;width:1.05rem;height:1.05rem;border:1px solid var(--linha);border-radius:50%;color:var(--papel-45);font-size:.66rem;letter-spacing:0;margin-left:.4rem;vertical-align:middle}
+.fcalc .acoes{align-items:center}
+.fcalc .acoes button{margin-top:0}
+/* Rodapé do formulário: o primário (submit, que o tema pinta) e o
+   secundário lado a lado, na largura dos botões. Não é .acoes de
+   propósito: na folha do tema, .acoes button cai na receita do
+   secundário com a mesma especificidade da do primário e vem depois,
+   então um submit dentro de .acoes perderia a cara de primário. O
+   copiar usa a classe .copiar, que o tema já pinta de secundário. */
+.fcalc .form-rodape{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:1.1rem;grid-column:1/-1}
+.fcalc .form-rodape button{width:auto;margin-top:0}
+.fcalc .enviar button{width:auto;min-width:11rem;margin-top:0}
+@media(max-width:640px){.fcalc .enviar button{width:100%}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
@@ -122,7 +157,36 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .legenda i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 svg.grafico{width:100%;height:auto;display:block}
 .alta{color:var(--alta)}.queda{color:var(--queda)}
+#form-bolsa{display:block}
 #form-bolsa .op-tipo{min-width:8.5rem}
+#form-bolsa .campo-comp{max-width:16rem}
+#form-bolsa .form-bloco{margin-top:1.5rem}
+#form-bolsa .form-bloco-t{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;letter-spacing:-.01em;margin:0}
+#form-bolsa .form-desc{color:var(--papel-45);font-size:.86rem;margin:.35rem 0 .8rem;max-width:72ch}
+#form-bolsa .form-bloco-cab{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+#form-bolsa .form-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.4rem 1rem;margin-top:.4rem}
+#form-bolsa .ops-tabela{min-width:0}
+#form-bolsa .ops-tabela th{text-align:left}
+#form-bolsa .ops-tabela th.dt{text-align:center}
+#form-bolsa .ops-tabela td{vertical-align:middle}
+#form-bolsa .op-dt-cel{text-align:center}
+#form-bolsa .op-remover{width:2.75rem;min-width:2.75rem;height:2.75rem;min-height:2.75rem;padding:0;margin:0;background:transparent;border:1px solid var(--linha);border-radius:50%;color:var(--papel-70);font-size:1.1rem;line-height:1}
+#form-bolsa .op-remover:hover{filter:none;color:var(--papel);border-color:var(--papel-45)}
+#form-bolsa textarea{background:var(--campo);border:1px solid var(--linha);border-radius:8px;color:var(--papel);padding:.6rem .7rem;font:inherit;font-size:1rem;width:100%}
+#form-bolsa .colar-box{margin-top:.8rem}
+#form-bolsa .so{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:860px){
+#form-bolsa .ops-rolagem{overflow-x:visible}
+#form-bolsa .ops-tabela,#form-bolsa .ops-tabela tbody,#form-bolsa .ops-tabela tr,#form-bolsa .ops-tabela td{display:block;width:100%}
+#form-bolsa .ops-tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#form-bolsa .ops-tabela tr{border:1px solid var(--linha);border-radius:10px;padding:.55rem .8rem .7rem;margin:0 0 .7rem}
+#form-bolsa .ops-tabela td{border-bottom:0;padding:.22rem 0;text-align:left}
+#form-bolsa .ops-tabela td::before{content:attr(data-rotulo);display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin:0 0 .25rem}
+#form-bolsa .ops-tabela td.op-dt-cel{text-align:left}
+#form-bolsa .ops-tabela td.op-rem-cel{text-align:right}
+#form-bolsa .ops-tabela td.op-rem-cel::before{content:none}
+#form-bolsa .op-tipo{min-width:0}
+}
 </style>
 <script src="/calc-nucleo.js" defer></script>
 <script src="/calc-bolsa.js" defer></script>
@@ -138,7 +202,6 @@ svg.grafico{width:100%;height:auto;display:block}
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <script src="../busca.js?v=a998f46174" defer></script>
-  <link rel="stylesheet" href="../callout.css" />
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -288,28 +351,42 @@ preço médio por ativo, o resultado de cada caixa (comum e day trade), a isenç
 ela se aplica, a compensação de prejuízos e o DARF 6015 estimado, com a memória de cálculo aberta.</p>
 <p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em 28/12/2026. Não é consultoria
 fiscal. A apuração oficial de renda variável é o ReVar, da Receita Federal com a B3.</p>
-<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Operações do mês</h2>
-<form id="form-bolsa" class="ctrl" novalidate>
-<div><label for="competencia">Competência (mês da apuração)</label><input id="competencia" name="competencia" type="month" value="2026-11"/></div>
-<div class="rolagem"><table><caption>Uma linha por operação, na ordem em que aconteceram. Se vendeu ação comprada em mês
-anterior, inclua a compra original na lista, como operação comum, para o preço médio sair certo.</caption>
-<thead><tr><th scope="col">Tipo</th><th scope="col">Ativo</th><th scope="col">Quantidade</th><th scope="col">Preço (R$)</th><th scope="col">Custos (R$)</th><th scope="col">Day trade</th><th scope="col"></th></tr></thead>
-<tbody id="ops-corpo"><tr><td><select class="op-tipo" aria-label="Tipo da operação"><option value="compra" selected>Compra</option><option value="venda">Venda</option></select></td><td><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="XXXX3"/></td><td><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="1000"/></td><td><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário (R$)" autocomplete="off" value="50,033"/></td><td><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação (R$)" autocomplete="off" value="0,00"/></td><td><input class="op-dt" type="checkbox" aria-label="Day trade"/></td><td><button type="button" class="op-remover">Remover</button></td></tr><tr><td><select class="op-tipo" aria-label="Tipo da operação"><option value="compra">Compra</option><option value="venda" selected>Venda</option></select></td><td><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="XXXX3"/></td><td><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="1000"/></td><td><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário (R$)" autocomplete="off" value="60,00"/></td><td><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação (R$)" autocomplete="off" value="0,00"/></td><td><input class="op-dt" type="checkbox" aria-label="Day trade"/></td><td><button type="button" class="op-remover">Remover</button></td></tr></tbody></table></div>
-<p class="enviar"><button type="button" id="add-op">Adicionar operação</button></p>
-<div><label for="lista">Ou cole a lista de operações</label><textarea id="lista" name="lista" rows="4" autocomplete="off"
+<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Apuração</h2>
+<form id="form-bolsa" class="ctrl fcalc" novalidate>
+<div class="campo-comp"><label for="competencia">Competência</label><input id="competencia" name="competencia" type="month" value="2026-11"/></div>
+<section class="form-bloco" aria-labelledby="ops-t">
+<h3 id="ops-t" class="form-bloco-t">Operações do mês</h3>
+<p class="form-desc">Uma linha por operação, na ordem em que aconteceram. Se vendeu ação comprada em mês
+anterior, inclua a compra original na lista, como operação comum, para o preço médio sair certo.</p>
+<div class="rolagem ops-rolagem"><table class="ops-tabela"><caption class="so">Operações do mês, uma linha por operação</caption>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Ativo</th><th scope="col">Quantidade</th><th scope="col">Preço</th><th scope="col">Custos</th><th scope="col" class="dt">Day trade</th><th scope="col"><span class="so">Remover</span></th></tr></thead>
+<tbody id="ops-corpo"><tr><td data-rotulo="Tipo"><select class="op-tipo" aria-label="Tipo da operação"><option value="compra" selected>Compra</option><option value="venda">Venda</option></select></td><td data-rotulo="Ativo"><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="XXXX3"/></td><td data-rotulo="Quantidade"><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="1000"/></td><td data-rotulo="Preço"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário" autocomplete="off" value="50,033"/></span></td><td data-rotulo="Custos"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação" autocomplete="off" value="0,00"/></span></td><td data-rotulo="Day trade" class="op-dt-cel"><input class="op-dt" type="checkbox" aria-label="Day trade"/></td><td class="op-rem-cel"><button type="button" class="op-remover" aria-label="Remover operação">×</button></td></tr><tr><td data-rotulo="Tipo"><select class="op-tipo" aria-label="Tipo da operação"><option value="compra">Compra</option><option value="venda" selected>Venda</option></select></td><td data-rotulo="Ativo"><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="XXXX3"/></td><td data-rotulo="Quantidade"><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="1000"/></td><td data-rotulo="Preço"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário" autocomplete="off" value="60,00"/></span></td><td data-rotulo="Custos"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação" autocomplete="off" value="0,00"/></span></td><td data-rotulo="Day trade" class="op-dt-cel"><input class="op-dt" type="checkbox" aria-label="Day trade"/></td><td class="op-rem-cel"><button type="button" class="op-remover" aria-label="Remover operação">×</button></td></tr></tbody></table></div>
+<div class="acoes form-acoes"><button type="button" id="add-op">Adicionar operação</button>
+<button type="button" id="colar-toggle" class="btn-leve" aria-expanded="false" aria-controls="colar-box">Colar uma lista</button></div>
+<div class="colar-box" id="colar-box" hidden>
+<label for="lista">Lista de operações</label><textarea id="lista" name="lista" rows="4" autocomplete="off"
 placeholder="compra PETR4 100 38,50 5,00"></textarea>
 <p class="aviso">Uma operação por linha: tipo (compra ou venda), ativo, quantidade, preço e custos (opcionais),
-com dt no fim da linha quando for day trade. A importação troca as linhas da tabela pelas da lista.</p>
-<p class="enviar"><button type="button" id="importar-lista">Importar a lista</button></p></div>
-<div><label for="prejuizo-comum">Prejuízo acumulado de operações comuns (R$)</label><input id="prejuizo-comum" name="prejuizo-comum" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
-<div><label for="prejuizo-dt">Prejuízo acumulado de day trade (R$)</label><input id="prejuizo-dt" name="prejuizo-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
-<div><label for="irrf-comum">IRRF do mês nas operações comuns (R$)</label><input id="irrf-comum" name="irrf-comum" type="text" inputmode="decimal" value="3,00" autocomplete="off"/></div>
-<div><label for="irrf-dt">IRRF do mês no day trade (R$)</label><input id="irrf-dt" name="irrf-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/>
-<p class="aviso">É o dedo-duro retido pela corretora no mês. Se não souber, estime pelas operações e confira com o informe da corretora.</p>
-<p class="enviar"><button type="button" id="estimar-irrf">Preencher o IRRF com a estimativa</button></p></div>
-<p class="enviar"><button type="submit">Apurar o mês</button></p>
+com dt no fim da linha quando for day trade. Cada linha vira uma operação da lista acima, no lugar das atuais.</p>
+<p class="acoes form-acoes"><button type="button" id="importar-lista">Importar</button></p>
+</div>
+</section>
+<section class="form-bloco" aria-labelledby="saldos-t">
+<div class="form-bloco-cab"><h3 id="saldos-t" class="form-bloco-t">Prejuízos acumulados e IRRF</h3>
+<button type="button" id="estimar-irrf" class="btn-leve">Preencher o IRRF com a estimativa</button></div>
+<div class="form-grade">
+<div><label for="prejuizo-comum">Prejuízo comum</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="prejuizo-comum" name="prejuizo-comum" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></span>
+<p class="aviso">Saldo acumulado de meses anteriores.</p></div>
+<div><label for="prejuizo-dt">Prejuízo day trade</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="prejuizo-dt" name="prejuizo-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></span>
+<p class="aviso">Saldo acumulado de meses anteriores.</p></div>
+<div><label for="irrf-comum">IRRF comum <span class="ajuda" aria-hidden="true">?</span></label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="irrf-comum" name="irrf-comum" type="text" inputmode="decimal" value="3,00" autocomplete="off" aria-describedby="ajuda-irrf-comum"/></span>
+<p class="aviso" id="ajuda-irrf-comum">É o dedo-duro de 0,005% que a corretora reteve nas vendas do mês. Se não souber, use a estimativa e confira com o informe da corretora.</p></div>
+<div><label for="irrf-dt">IRRF day trade <span class="ajuda" aria-hidden="true">?</span></label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="irrf-dt" name="irrf-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off" aria-describedby="ajuda-irrf-dt"/></span>
+<p class="aviso" id="ajuda-irrf-dt">É o dedo-duro de 1% que a corretora reteve nas operações day trade do mês. Se não souber, use a estimativa e confira com o informe da corretora.</p></div>
+</div>
+</section>
+<div class="form-rodape"><button type="submit">Apurar o mês</button><button type="button" id="copiar-bolsa" class="copiar">Copiar link desta apuração</button><a id="link-bolsa" href="?">link desta apuração</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-bolsa">Copiar link desta apuração</button><a id="link-bolsa" href="?">link desta apuração</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>

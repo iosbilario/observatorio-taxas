@@ -108,7 +108,14 @@ class BotoesVidro(unittest.TestCase):
                     # com chevron, estilo próprio em acordeao.css,
                     # fora da camada por ser o cabeçalho do
                     # componente e não um botão de ação.
-                    "acordeao-botao"}
+                    "acordeao-botao",
+                    # Ação leve dos formulários das calculadoras
+                    # (redesenho de 30/12/2026, régua do Refy): texto
+                    # puro na cor de destaque, sem vidro nem borda,
+                    # estilo próprio na régua .fcalc da folha
+                    # compartilhada das ferramentas, fora da camada
+                    # por ser ação terciária e não botão de vidro.
+                    "btn-leve"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",
