@@ -1,8 +1,8 @@
 {
  "cobertura": {
   "copom": "2027-12-08",
-  "ipca": "2027-01-12",
-  "ipca15": "2026-12-23"
+  "ipca": "2028-01-12",
+  "ipca15": "2027-12-23"
  },
  "eventos": [
   {
@@ -831,6 +831,90 @@
   },
   {
    "analise": null,
+   "competencia": "2027-01",
+   "data_prevista": "2027-01-27",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4597,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-01",
+   "publicado": false,
+   "titulo": "IPCA-15 de janeiro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-01",
+   "data_prevista": "2027-02-12",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4598,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-01",
+   "publicado": false,
+   "titulo": "IPCA de janeiro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-02",
+   "data_prevista": "2027-02-26",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4602,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-02",
+   "publicado": false,
+   "titulo": "IPCA-15 de fevereiro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-02",
+   "data_prevista": "2027-03-12",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4610,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-02",
+   "publicado": false,
+   "titulo": "IPCA de fevereiro de 2027"
+  },
+  {
+   "analise": null,
    "data_prevista": "2027-03-17",
    "datas_anteriores": [],
    "decisao": null,
@@ -860,6 +944,48 @@
    },
    "titulo": "Copom, 2ª reunião de 2027",
    "vigencia": null
+  },
+  {
+   "analise": null,
+   "competencia": "2027-03",
+   "data_prevista": "2027-03-25",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4613,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-03",
+   "publicado": false,
+   "titulo": "IPCA-15 de março de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-03",
+   "data_prevista": "2027-04-13",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4619,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-03",
+   "publicado": false,
+   "titulo": "IPCA de março de 2027"
   },
   {
    "analise": null,
@@ -895,6 +1021,90 @@
   },
   {
    "analise": null,
+   "competencia": "2027-04",
+   "data_prevista": "2027-04-28",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4625,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-04",
+   "publicado": false,
+   "titulo": "IPCA-15 de abril de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-04",
+   "data_prevista": "2027-05-12",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4629,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-04",
+   "publicado": false,
+   "titulo": "IPCA de abril de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-05",
+   "data_prevista": "2027-05-25",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4638,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-05",
+   "publicado": false,
+   "titulo": "IPCA-15 de maio de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-05",
+   "data_prevista": "2027-06-11",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4647,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-05",
+   "publicado": false,
+   "titulo": "IPCA de maio de 2027"
+  },
+  {
+   "analise": null,
    "data_prevista": "2027-06-16",
    "datas_anteriores": [],
    "decisao": null,
@@ -924,6 +1134,69 @@
    },
    "titulo": "Copom, 4ª reunião de 2027",
    "vigencia": null
+  },
+  {
+   "analise": null,
+   "competencia": "2027-06",
+   "data_prevista": "2027-06-25",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4652,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-06",
+   "publicado": false,
+   "titulo": "IPCA-15 de junho de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-06",
+   "data_prevista": "2027-07-08",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4657,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-06",
+   "publicado": false,
+   "titulo": "IPCA de junho de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-07",
+   "data_prevista": "2027-07-27",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4664,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-07",
+   "publicado": false,
+   "titulo": "IPCA-15 de julho de 2027"
   },
   {
    "analise": null,
@@ -959,6 +1232,69 @@
   },
   {
    "analise": null,
+   "competencia": "2027-07",
+   "data_prevista": "2027-08-10",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4668,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-07",
+   "publicado": false,
+   "titulo": "IPCA de julho de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-08",
+   "data_prevista": "2027-08-24",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4677,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-08",
+   "publicado": false,
+   "titulo": "IPCA-15 de agosto de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-08",
+   "data_prevista": "2027-09-10",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4683,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-08",
+   "publicado": false,
+   "titulo": "IPCA de agosto de 2027"
+  },
+  {
+   "analise": null,
    "data_prevista": "2027-09-22",
    "datas_anteriores": [],
    "decisao": null,
@@ -988,6 +1324,69 @@
    },
    "titulo": "Copom, 6ª reunião de 2027",
    "vigencia": null
+  },
+  {
+   "analise": null,
+   "competencia": "2027-09",
+   "data_prevista": "2027-09-24",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4690,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-09",
+   "publicado": false,
+   "titulo": "IPCA-15 de setembro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-09",
+   "data_prevista": "2027-10-08",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4695,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-09",
+   "publicado": false,
+   "titulo": "IPCA de setembro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-10",
+   "data_prevista": "2027-10-26",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4702,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-10",
+   "publicado": false,
+   "titulo": "IPCA-15 de outubro de 2027"
   },
   {
    "analise": null,
@@ -1023,6 +1422,48 @@
   },
   {
    "analise": null,
+   "competencia": "2027-10",
+   "data_prevista": "2027-11-12",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4712,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-10",
+   "publicado": false,
+   "titulo": "IPCA de outubro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-11",
+   "data_prevista": "2027-11-26",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4717,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-11",
+   "publicado": false,
+   "titulo": "IPCA-15 de novembro de 2027"
+  },
+  {
+   "analise": null,
    "data_prevista": "2027-12-08",
    "datas_anteriores": [],
    "decisao": null,
@@ -1052,6 +1493,69 @@
    },
    "titulo": "Copom, 8ª reunião de 2027",
    "vigencia": null
+  },
+  {
+   "analise": null,
+   "competencia": "2027-11",
+   "data_prevista": "2027-12-10",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4726,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-11",
+   "publicado": false,
+   "titulo": "IPCA de novembro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-12",
+   "data_prevista": "2027-12-23",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca15",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4731,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca15-2027-12",
+   "publicado": false,
+   "titulo": "IPCA-15 de dezembro de 2027"
+  },
+  {
+   "analise": null,
+   "competencia": "2027-12",
+   "data_prevista": "2028-01-12",
+   "datas_anteriores": [],
+   "detectado_em": null,
+   "divulgacao_oficial": null,
+   "estado": "previsto",
+   "familia": "ipca",
+   "fonte": {
+    "conferido_em": "2026-12-30",
+    "id_fonte": 4736,
+    "nome": "Calendário de divulgações do IBGE (API)",
+    "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
+   },
+   "horario": null,
+   "horario_nota": "A agenda do IBGE traz 12:00:00 em todos os itens; o horário não é tratado como confirmado.",
+   "id": "ipca-2027-12",
+   "publicado": false,
+   "titulo": "IPCA de dezembro de 2027"
   }
  ]
 }

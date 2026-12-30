@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "8ac2087f59ff5ca1",
+  "hash": "aba008b2fcc2eb19",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -20,7 +20,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
-  "hash": "1a62eb71c3f6eae8",
+  "hash": "edfe99b0f92f1f32",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/copom-2026-1/": {
@@ -135,56 +135,152 @@
   "hash": "cea547a61b39af41",
   "lastmod": "2026-12-30"
  },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-01/": {
+  "hash": "495f1d578ca44678",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-02/": {
+  "hash": "d15371f3a4a0830e",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-03/": {
+  "hash": "58e94673a2fea901",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-04/": {
+  "hash": "73f417e3d51f1c75",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-05/": {
+  "hash": "e107674613a7a38a",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-06/": {
+  "hash": "7dae59f2feb3ea4d",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-07/": {
+  "hash": "68b497b951bc7073",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-08/": {
+  "hash": "9adb339aea0d204d",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-09/": {
+  "hash": "3ffc5d2894287833",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-10/": {
+  "hash": "28c4c937d1ac35a2",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-11/": {
+  "hash": "83e98d4b48f25e66",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca-2027-12/": {
+  "hash": "9342d011f2f2295a",
+  "lastmod": "2026-12-30"
+ },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-01/": {
-  "hash": "2e22524df4e92fcf",
+  "hash": "e9573e0b5e7e7331",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-02/": {
-  "hash": "6515e5d46c3575fd",
+  "hash": "7d4f921692cb0b8d",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-03/": {
-  "hash": "66c54d5c2730a6d6",
+  "hash": "bde3711757322cc7",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-04/": {
-  "hash": "69c2d8d72cf9bb41",
+  "hash": "6fb27f1d3a98f335",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-05/": {
-  "hash": "d22d345ef1398382",
+  "hash": "3bf467ed70791b38",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-06/": {
-  "hash": "07450b194f5606cf",
+  "hash": "ad7a2ced718f878e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-07/": {
-  "hash": "cf36d0a96063ab9f",
+  "hash": "3e455f281b4d9790",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-08/": {
-  "hash": "6e0db9435a71c3b7",
+  "hash": "b6b1b65eb8abdf3d",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-09/": {
-  "hash": "779c06101a672fe1",
+  "hash": "79cb56c8d43f5268",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-10/": {
-  "hash": "1a95feed4bb6e0c2",
+  "hash": "a1d5555abe3986f9",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-11/": {
-  "hash": "ec2af491ba3dc16f",
+  "hash": "8d5204bb33fb5de3",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/ipca15-2026-12/": {
-  "hash": "5da514cf0907c90c",
+  "hash": "d91dc4bdc36eb821",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-01/": {
+  "hash": "5c8be1389438f216",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-02/": {
+  "hash": "48ed65d020c1eec2",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-03/": {
+  "hash": "6e2ab4bba9e18c09",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-04/": {
+  "hash": "b48a44e31a08b69f",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-05/": {
+  "hash": "8effaa4096c9d861",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-06/": {
+  "hash": "8197be7a24181b12",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-07/": {
+  "hash": "c8a9f96a34c0bfa5",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-08/": {
+  "hash": "4e7ad00aae83167e",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-09/": {
+  "hash": "deee75dc93dab120",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-10/": {
+  "hash": "2582ac8f4984e3f8",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-11/": {
+  "hash": "0eca33b938f53aed",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/calendario/ipca15-2027-12/": {
+  "hash": "65f099e0bda7e58b",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/semana/": {
-  "hash": "06ef0615943c4a26",
+  "hash": "d25c3d42a536f30e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/": {
@@ -1036,7 +1132,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-15/": {
-  "hash": "7c751a727c7f4c4d",
+  "hash": "da841f6bce03c708",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/ipca-administrados/": {
