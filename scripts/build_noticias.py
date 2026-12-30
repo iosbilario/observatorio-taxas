@@ -155,6 +155,32 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "divida-bruta-novembro-2026-83-6-por-cento",
+        "titulo": "Dívida bruta sobe a 83,6% do PIB em novembro, maior nível desde 2021",
+        "h1": "Dívida bruta do governo geral sobe para 83,6 por cento do PIB em novembro, o maior nível desde março de 2021, puxada pelos juros",
+        "desc": ("A dívida bruta do governo geral chegou a 83,6 por cento do PIB em novembro "
+                 "de 2026, 11,378 trilhões de reais, o maior nível desde março de 2021, segundo "
+                 "as estatísticas fiscais do Banco Central. O déficit primário do mês foi menor "
+                 "que o de um ano antes, mas os juros de um único mês somaram 101 bilhões de "
+                 "reais, mais de oito vezes o déficit. Veja a conta da alta, a revisão de "
+                 "outubro e o encontro do dado realizado com a projeção do Tesouro de pico de "
+                 "92,1 por cento em 2031."),
+        "resumo": ("Os juros apropriados no mês adicionaram 0,7 ponto do PIB à dívida e o "
+                   "câmbio, 0,1, enquanto o crescimento do PIB nominal tirou 0,5. Em 12 meses, "
+                   "os juros nominais somam 1.229,8 bilhões de reais, 9,04 por cento do PIB, "
+                   "contra um déficit primário de 51,4 bilhões."),
+        "publicado": date(2026, 12, 30),
+        "revisado": date(2026, 12, 30),
+        "audio": "audio.mp3",
+        "audio_segundos": 374,
+        "imagem": "foto-planalto.jpg",
+        "imagem_credito": "Leandro Neumann Ciuffo, via Wikimedia Commons",
+        "imagem_alt": ("Palácio do Planalto iluminado à noite, em Brasília, com as colunas "
+                       "brancas e o espelho de água à frente"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "focus-fim-de-ano-2026-acima-do-teto",
         "titulo": "Último Focus do ano fecha 2026 com inflação acima do teto da meta",
         "h1": "Último Focus do ano fecha 2026 com a inflação esperada em 5,21 por cento, acima do teto da meta, e o crescimento em 1,67 por cento",
@@ -3884,6 +3910,151 @@ série são os da coleta do próprio site.</p>
 """
 
 
+def corpo_divida_bruta_novembro() -> str:
+    cit1 = marca_citacao(
+        1,
+        "Nota para a Imprensa: Estatísticas Fiscais de novembro de 2026",
+        "Dívida bruta do governo geral em 83,6 por cento do PIB (11,378 trilhões de reais), "
+        "dívida líquida em 69,6 por cento e déficit primário consolidado de 12,4 bilhões de "
+        "reais em novembro de 2026.",
+        "https://www.bcb.gov.br/estatisticas/estatisticasfiscais",
+        "Banco Central do Brasil")
+    cit2 = marca_citacao(
+        2,
+        "SGS, série 13762: dívida bruta do governo geral em por cento do PIB",
+        "Novembro de 2026 em 83,61 por cento, outubro revisado para 83,28 e dezembro de 2025 "
+        "em 78,16. Para um nível maior que o de novembro é preciso voltar a março de 2021, "
+        "com 85,10 por cento.",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/14?formato=json",
+        "Banco Central do Brasil")
+    cit3 = marca_citacao(
+        3,
+        "SGS, séries 5793 e 4513: resultado primário e dívida líquida",
+        "Resultado primário do setor público consolidado acumulado em 12 meses em 0,38 por "
+        "cento do PIB em novembro de 2026 e dívida líquida em 69,64 por cento, na coleta do "
+        "Observatório.")
+    return f"""
+<div class="situacao">
+<p><strong>Situação em 30 de dezembro de 2026.</strong> O Banco Central divulgou nesta quarta as
+estatísticas fiscais de novembro. A dívida bruta do governo geral chegou a <strong>83,6 por cento
+do PIB</strong>, 11,378 trilhões de reais, alta de 0,3 ponto sobre outubro, que foi revisado de
+83,7 para 83,3 por cento. É o maior nível da série desde março de 2021. O déficit primário do
+setor público consolidado no mês foi de 12,4 bilhões de reais, menor que os 14,4 bilhões de
+novembro de 2025, e mesmo assim a dívida subiu, porque a conta que a empurra é a dos juros. O
+fechamento de 2026 sai no fim de janeiro.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-planalto.jpg" width="1200" height="675" fetchpriority="high"
+alt="Palácio do Planalto iluminado à noite, em Brasília, com as colunas brancas e o espelho de água à frente"/>
+<figcaption>Palácio do Planalto à noite, em Brasília, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_do_Planalto_(8721928846).jpg">Leandro Neumann Ciuffo, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é quase em 16 por 9.</figcaption>
+</figure>
+
+<p class="resposta">A dívida subiu em um mês de primário melhor que o do ano anterior porque o
+primário é só uma das forças da conta. Em novembro, os juros nominais apropriados somaram
+<strong>101,0 bilhões de reais</strong>, mais de oito vezes o déficit primário do mês, de 12,4 bilhões.
+Enquanto o resultado antes dos juros não virar superávit suficiente para cobrir essa fatura, o
+estoque continua crescendo, e é isso que a série que o próprio site coleta mostra mês após mês.</p>
+
+<h2>O mês em números</h2>
+<ul>
+<li><strong>Dívida bruta do governo geral em 83,6 por cento do PIB.</strong> São 11,378 trilhões de
+reais. A alta é de 0,3 ponto no mês e de 5,4 pontos no ano, sobre os 78,16 por cento do fechamento
+de 2025. Para encontrar um nível maior é preciso voltar a março de 2021, quando a série marcou
+85,10 por cento, ainda no rescaldo dos gastos da pandemia.</li>
+<li><strong>Dívida líquida do setor público em 69,6 por cento do PIB.</strong> Cerca de 9,5 trilhões de
+reais, alta de 0,3 ponto no mês. A dívida líquida desconta os ativos do setor público, como as
+reservas internacionais, e por isso anda abaixo da bruta.</li>
+<li><strong>Déficit primário consolidado de 12,4 bilhões de reais.</strong> O governo central respondeu
+por 10,2 bilhões do déficit, as empresas estatais por 2,4 bilhões, e os governos regionais tiveram
+superávit de 148 milhões de reais. Em novembro de 2025, o déficit consolidado tinha sido de 14,4
+bilhões.</li>
+<li><strong>Juros nominais de 101,0 bilhões de reais no mês.</strong> Dentro deles, a perda com as
+operações de swap cambial foi de 8,8 bilhões de reais, contra um ganho de 5,4 bilhões em novembro
+de 2025.</li>
+</ul>
+
+<h2>A conta da alta de novembro</h2>
+<p>O Banco Central decompõe a variação mensal da dívida bruta, e a conta fecha. Os juros nominais
+incorporados adicionaram 0,7 ponto do PIB ao estoque e a desvalorização do câmbio, 0,1 ponto. Do
+outro lado, o crescimento do PIB nominal tirou 0,5 ponto, porque o denominador maior dilui a
+relação. Somando os três efeitos, 0,7 mais 0,1 menos 0,5, chega-se aos 0,3 ponto de alta do mês.
+Sem o crescimento do PIB nominal, a alta teria sido de 0,8 ponto em um único mês.</p>
+<p>Tem também uma revisão no retrovisor. O nível de outubro, divulgado no fim de novembro como
+83,7 por cento, foi revisado para 83,3 por cento nesta divulgação, e é contra esse nível
+revisado que a alta de 0,3 ponto se mede. Quem guardou o 83,7 da divulgação anterior pode estranhar
+a aritmética, e a diferença é a revisão, não um erro de conta.</p>
+
+<h2>O gráfico, com a série da dívida do próprio site</h2>
+<p>O gráfico abaixo é um embed da <a href="../../retransmissora.html">Retransmissora</a>, a
+ferramenta de gráficos do Observatório, com a dívida bruta do governo geral em por cento do PIB,
+a série 13762 do SGS do Banco Central, que é a série que este site coleta. Na nossa coleta, o
+ponto de novembro já entrou com os mesmos <strong>83,61 por cento</strong> da divulgação, sem
+divergência. A sequência de 2026 na série sobe sem interrupção, de 78,20 por cento em janeiro a
+83,61 em novembro, e o trecho de 2021 no gráfico mostra o último período em que a dívida esteve
+acima do nível de hoje.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13762&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Dívida bruta do governo geral, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Dívida bruta do governo geral, em por cento do PIB, série 13762 do SGS do Banco
+Central. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da
+série fica em <a href="../../indicadores/divida-bruta/">Indicador de dívida bruta</a>.</figcaption>
+</figure>
+
+<h2>Em 12 meses, a fatura é a dos juros</h2>
+<p>No acumulado de 12 meses até novembro, o déficit primário do setor público consolidado soma
+51,4 bilhões de reais, 0,38 por cento do PIB, na mesma série que este site coleta. Os juros
+nominais do mesmo período somam <strong>1.229,8 bilhões de reais</strong>, 9,04 por cento do PIB, e o
+déficit nominal, que junta as duas contas, chega a 1.281,3 bilhões de reais, 9,41 por cento do
+PIB. A proporção é a do mês, ampliada. Para cada real de déficit primário em 12 meses, o setor
+público pagou quase 24 reais de juros.</p>
+<p>É essa proporção que explica a aparente contradição das notícias fiscais recentes. Ontem,
+mostramos que o <a href="../deficit-governo-central-novembro-2026-cai-55-por-cento/">déficit do
+governo central caiu 55 por cento em novembro</a> na conta do Tesouro, e a melhora do primário é
+real. Só que ela atua sobre a menor das duas parcelas. A trajetória da dívida é decidida na
+parcela maior, a dos juros, que por sua vez responde à Selic de 13,75 por cento ao ano e ao
+tamanho do estoque já acumulado.</p>
+
+<h2>O dado realizado encontra a projeção do Tesouro</h2>
+<p>Na segunda-feira, o Tesouro Nacional projetou, no Relatório de Projeções Fiscais, a dívida
+bruta fechando 2026 em 83,8 por cento do PIB e subindo até o pico de 92,1 por cento em 2031, como
+mostramos na matéria das <a href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/">projeções
+fiscais do Tesouro</a>. O dado realizado de novembro, de 83,6 por cento, já encosta nesse
+fechamento projetado, a 0,2 ponto dele, com dezembro ainda por vir. Dezembro é um mês que costuma
+adicionar despesa e emissão à conta, então o fechamento do ano, que sai no fim de janeiro, é o
+primeiro teste da trajetória que o Tesouro desenhou.</p>
+<p>Para quem assina contrato, a leitura prática é a do juro. Uma dívida bruta nesse nível, e
+crescendo pela parcela dos juros, é parte do motivo de o juro básico seguir alto por mais tempo,
+e é nesse patamar que financiamentos, renegociações e aplicações atreladas à Selic e ao CDI estão
+sendo precificados agora. As páginas do site que acompanham essa conta são as da
+<a href="../../indicadores/divida-bruta/">dívida bruta</a>, da
+<a href="../../indicadores/divida-liquida/">dívida líquida</a>, do
+<a href="../../indicadores/resultado-nominal/">resultado nominal</a> e da
+<a href="../../indicadores/meta-selic/">meta da Selic</a>.</p>
+<p>Este texto é informativo e não é recomendação financeira nem orientação jurídica. Os números
+do mês e dos acumulados são os das Estatísticas Fiscais do Banco Central de novembro de 2026, e
+os números de série são os da coleta do próprio site.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/divida-bruta/">Dívida bruta do governo geral</a> <a class="pill" href="../../indicadores/divida-liquida/">Dívida líquida do setor público</a> <a class="pill" href="../../indicadores/resultado-primario/">Resultado primário</a> <a class="pill" href="../../indicadores/resultado-nominal/">Resultado nominal</a> <a class="pill" href="../divida-bruta-pico-92-1-por-cento-2031-tesouro/">Projeções fiscais: pico da dívida em 92,1 por cento em 2031</a> <a class="pill" href="../deficit-governo-central-novembro-2026-cai-55-por-cento/">Déficit do governo central em novembro</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>{cit1}Banco Central do Brasil. Nota para a Imprensa, Estatísticas Fiscais, publicada em 30 de dezembro de 2026, com os dados de novembro de 2026: dívida bruta do governo geral de 83,6 por cento do PIB (11,378 trilhões de reais), alta de 0,3 ponto no mês e de 5,4 pontos no ano, dívida líquida do setor público de 69,6 por cento do PIB (cerca de 9,5 trilhões de reais), déficit primário consolidado de 12,4 bilhões de reais em novembro (governo central com déficit de 10,2 bilhões, empresas estatais com déficit de 2,4 bilhões e governos regionais com superávit de 148 milhões de reais), contra 14,4 bilhões em novembro de 2025, juros nominais de 101,0 bilhões de reais no mês, com perda de 8,8 bilhões nas operações de swap cambial, e, em 12 meses, déficit primário de 51,4 bilhões de reais (0,38 por cento do PIB), juros nominais de 1.229,8 bilhões (9,04 por cento do PIB) e déficit nominal de 1.281,3 bilhões (9,41 por cento do PIB). A decomposição da alta mensal, juros com mais 0,7 ponto, câmbio com mais 0,1 e PIB nominal com menos 0,5, somando 0,3 ponto, é a da própria nota e foi recomputada pelo Observatório.</li>
+<li>{cit2}Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB: novembro de 2026 em 83,61 por cento, outubro de 2026 revisado para 83,28, dezembro de 2025 em 78,16 e março de 2021 em 85,10, consultada na coleta do Observatório em 30 de dezembro de 2026, sem divergência com a divulgação. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/14?formato=json">Valores recentes da série 13762</a>.</li>
+<li>{cit3}Banco Central do Brasil, SGS série 5793, resultado primário do setor público consolidado acumulado em 12 meses em por cento do PIB, novembro de 2026 em 0,38 por cento, e série 4513, dívida líquida do setor público em por cento do PIB, novembro de 2026 em 69,64 por cento e outubro em 69,34, consultadas na coleta do Observatório em 30 de dezembro de 2026.</li>
+<li>Reuters. <a href="https://www.reuters.com/pt/economia/F5NM57I4DZN5NNZ5BQI3VUXBOU-2026-12-30/">Dívida bruta brasileira sobe a 83,6% do PIB em novembro, maior nível desde março de 2021</a>, 30 de dezembro de 2026: confirmação do nível de novembro, da revisão de outubro de 83,7 para 83,3 por cento e da dívida líquida de 69,6 por cento.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa do Palácio do Planalto à noite, em Brasília, de Leandro Neumann Ciuffo, via Wikimedia Commons, sob a licença Creative Commons Atribuição 2.0, com o crédito junto a ela.</li>
+</ul>
+"""
+
+
+
+
 def corpo_focus_fim_de_ano() -> str:
     return """
 <div class="situacao">
@@ -4034,6 +4205,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 
 CORPOS = {
+    "divida-bruta-novembro-2026-83-6-por-cento": corpo_divida_bruta_novembro,
     "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
     "icms-gasolina-diesel-glp-sobe-fevereiro-2027": corpo_icms_combustiveis,
     "deficit-governo-central-novembro-2026-cai-55-por-cento": corpo_tesouro_novembro,
