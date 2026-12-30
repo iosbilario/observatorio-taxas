@@ -354,6 +354,33 @@ RE_META_CSP = re.compile(
     r'(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]*)(")', re.I)
 
 
+def garante_callout(html: str, rel: str, prefixo: str) -> str:
+    """Folha do padrão Callout (docs/callout.css), só onde há aviso.
+
+    O padrão (família Callout do Refy, portada no estudo do item 7 do
+    mapa) mora numa folha própria, ligada só nas páginas que têm o
+    componente (.callout, a ressalva dos juros) ou o gancho que ele
+    estiliza (.aviso, das calculadoras, da PTAX, do calendário e afins):
+    entrar na folha compartilhada mudaria o hash de cache de todas as
+    páginas do site, como acordeao.css e citacao.css. A condição é o
+    conteúdo da página, não uma lista de caminhos: página nova que emitir
+    .aviso ganha a folha sozinha, e quem perder o aviso perde o link na
+    regeneração seguinte. Idempotente.
+
+    A 404 fica de fora por motivo, não por esquecimento: é página manual
+    e o único .aviso dela é uma região de status oculta com estilo
+    próprio deliberado (borda dourada no <style> da página), não um aviso
+    metodológico invisível."""
+    if rel == "404.html" or "callout.css" in html:
+        return html
+    if 'class="aviso"' not in html and 'class="callout' not in html:
+        return html
+    if "</head>" not in html:
+        raise SystemExit(f"{rel} sem </head>")
+    link = f'  <link rel="stylesheet" href="{prefixo}callout.css" />\n'
+    return html.replace("</head>", link + "</head>", 1)
+
+
 def garante_csp_vlibras(html: str, rel: str) -> str:
     """CSP das páginas PT com painel libera as origens do VLibras.
 
@@ -593,6 +620,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_script_busca(html, prefixo)
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
+    html = garante_callout(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
     html = garante_csp_face(html, rel)
     html = garante_fita(html, rel)
