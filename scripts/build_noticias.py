@@ -65,11 +65,28 @@ NOTICIA_CSS = """
 .noticia .compartilhar .confirmacao:empty{display:none}
 @media (max-width:420px){.noticia .compartilhar{gap:.2rem}.noticia .compartilhar a,.noticia .compartilhar button{gap:.22rem;padding:.35rem .45rem;font-size:.72rem}.noticia .compartilhar svg{width:12px;height:12px}}
 @media (prefers-reduced-transparency:reduce){.noticia .compartilhar a,.noticia .compartilhar button{background:var(--surface,#fff);box-shadow:none}}
-.noticia .ouvir{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;border:1px solid var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.9rem 0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
-.noticia .ouvir .ouvir-foto{width:44px;height:44px;max-height:44px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:1px solid var(--linha)}
+.noticia .ouvir{position:relative;border:1px solid var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.9rem 0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent)}
+.noticia .ouvir .ouvir-topo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.noticia .ouvir .ouvir-capa{width:56px;height:56px;max-height:56px;flex:0 0 auto;border-radius:10px;object-fit:cover;border:1px solid var(--linha)}
+.noticia .ouvir .ouvir-textos{display:flex;flex-direction:column;gap:.08rem;min-width:0}
 .noticia .ouvir .ouvir-rotulo{color:var(--papel);font-weight:600;font-size:.95rem}
-.noticia .ouvir .ouvir-duracao{color:var(--papel-70);font-size:.85rem}
-.noticia .ouvir audio{flex:1 1 260px;width:100%;max-width:520px;height:44px}
+.noticia .ouvir .ouvir-descricao{color:var(--papel-70);font-size:.85rem}
+.noticia .ouvir audio{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0}
+.noticia .ouvir .ouvir-controles{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
+.noticia .ouvir .ouvir-botao{width:40px;height:40px;max-width:40px;flex:0 0 auto;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--linha);background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 82%,transparent),color-mix(in srgb,var(--surface-2,#f4f4f4) 88%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent);color:var(--papel);cursor:pointer}
+.noticia .ouvir .ouvir-botao svg{width:20px;height:20px;flex:0 0 auto;fill:currentColor}
+.noticia .ouvir .ouvir-botao svg[hidden]{display:none}
+.noticia .ouvir .ouvir-botao:hover{border-color:color-mix(in srgb,var(--ouvir-ouro) 55%,var(--linha))}
+.noticia .ouvir .ouvir-botao:focus-visible{outline:2px solid var(--ouvir-ouro);outline-offset:2px}
+.noticia .ouvir .ouvir-play{width:44px;height:44px;max-width:44px}
+.noticia .ouvir .ouvir-play svg{width:22px;height:22px}
+.noticia .ouvir .ouvir-tempo{color:var(--papel-70);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.noticia .ouvir .ouvir-linha{flex:1 1 auto;min-width:56px;width:auto;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:9999px;background:linear-gradient(90deg,var(--ouvir-ouro) var(--progresso,0%),color-mix(in srgb,var(--papel) 18%,transparent) var(--progresso,0%));cursor:pointer}
+.noticia .ouvir .ouvir-linha::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--surface,#fff);border:2px solid var(--ouvir-ouro);box-shadow:0 1px 3px rgb(0 0 0/.3);cursor:pointer}
+.noticia .ouvir .ouvir-linha::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--surface,#fff);border:2px solid var(--ouvir-ouro);box-shadow:0 1px 3px rgb(0 0 0/.3);cursor:pointer}
+.noticia .ouvir .ouvir-linha::-moz-range-track{height:6px;border-radius:9999px;background:color-mix(in srgb,var(--papel) 18%,transparent)}
+.noticia .ouvir .ouvir-linha::-moz-range-progress{height:6px;border-radius:9999px;background:var(--ouvir-ouro)}
+.noticia .ouvir .ouvir-linha:focus-visible{outline:2px solid var(--ouvir-ouro);outline-offset:4px}
 .noticia .ouvir{--ouvir-ouro:#D9B54A;--ouvir-azul:#0058B8}
 html[data-theme="light"] .noticia .ouvir{--ouvir-ouro:#8a5a00;--ouvir-azul:#0058B8}
 html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8ff}
@@ -88,8 +105,10 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 .noticia .ouvir .velocidade-menu button[aria-selected="true"]{background:color-mix(in srgb,var(--ouvir-ouro) 22%,transparent);color:var(--papel);font-weight:600}
 .noticia .ouvir .velocidade-menu button[aria-selected="true"]::after{content:"✓";margin-left:auto;padding-left:.6rem;color:var(--ouvir-ouro);font-weight:700}
 .noticia .ouvir .velocidade-menu button:focus-visible{outline:2px solid var(--ouvir-ouro);outline-offset:-2px}
-@media (prefers-reduced-transparency:reduce){.noticia .ouvir .velocidade-botao,.noticia .ouvir .velocidade-menu{background:var(--surface,#fff);box-shadow:none}}
+@media (prefers-reduced-transparency:reduce){.noticia .ouvir .velocidade-botao,.noticia .ouvir .velocidade-menu,.noticia .ouvir .ouvir-botao{background:var(--surface,#fff);box-shadow:none}}
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
+@media (max-width:420px){.noticia .ouvir .ouvir-capa{width:48px;height:48px;max-height:48px}.noticia .ouvir .ouvir-controles{gap:.35rem}.noticia .ouvir .ouvir-tempo{font-size:.76rem}}
+@media (max-width:360px){.noticia .ouvir .ouvir-controles{gap:.25rem}.noticia .ouvir .ouvir-botao{width:36px;height:36px;max-width:36px}.noticia .ouvir .ouvir-play{width:40px;height:40px;max-width:40px}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
 .noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -4098,6 +4117,12 @@ def duracao_iso(segundos: int) -> str:
     return saida
 
 
+def tempo_relogio(segundos: int) -> str:
+    """Tempo no formato do relógio do player: 754 vira '12:34'."""
+    minutos, resto = divmod(int(segundos), 60)
+    return f"{minutos}:{resto:02d}"
+
+
 TAXAS_OUVIR = [
     ("0.5", "0,5×"),
     ("0.75", "0,75×"),
@@ -4112,62 +4137,107 @@ TAXAS_OUVIR = [
 def ouvir(artigo: dict) -> str:
     """Player 'Ouvir esta notícia', só quando a notícia tem narração.
 
+    O desenho é o porte estático da família AudioPlayer do Refy Design
+    (@refy-design/web 1.43.0, especificação lida pelo MCP do Refy em
+    29/12/2026, PR 2 do mapa de ajustes): título, descrição, capa
+    (artwork), duração conhecida antes de carregar, arquivo que só
+    baixa no play (preload="none"), linha do tempo com tempo decorrido
+    e total, saltos de 15 segundos para trás e para frente e o contrato
+    de teclado da família (Tab anda entre tocar, voltar, linha do tempo
+    e avançar; Enter ou Espaço toca ou pausa; as setas na linha do
+    tempo movem um segundo, que é o step="1" do input range).
+
     O áudio mora na pasta da própria notícia (campo "audio" do artigo) e
-    a página sem áudio não mostra nada: sem buraco e sem peso extra. O
-    contador de reproduções vive em docs/ouvir.js, que só entra na página
-    de quem tem áudio, e conta o primeiro play de cada carregamento no
-    mesmo Worker público das reações, sem bloquear a reprodução. O mesmo
-    script cuida da velocidade: uma pílula única no canto direito da
-    linha do player mostra a taxa atual (padrão 1×) e abre um menu
-    suspenso compacto com as taxas de TAXAS_OUVIR. À esquerda do
-    título vai a foto redonda do autor (docs/noticias/foto-autor.jpg,
-    a foto pública do GitHub dele guardada no repositório, sem
-    hotlink), como no player do UOL. Escolher uma opção do menu
-    fecha o menu, troca o rótulo da pílula e aplica o playbackRate,
-    reaplicado a cada começo de reprodução, porque o Safari do iPhone
-    descarta a taxa gravada antes do play. Pílula e menu são de vidro,
-    nos tokens do cartão, e a opção atual ganha destaque em dourado
-    suave (--ouvir-ouro, token próprio do componente: o --carimbo das
+    a página sem áudio não mostra nada: sem buraco e sem peso extra. A
+    capa do player é a foto da própria matéria (campo "imagem"), em
+    recorte quadrado de 56px com object-fit:cover; o alt vai vazio
+    porque a mesma foto aparece no corpo com o alt completo e o
+    crédito, e repetir a descrição anunciaria a imagem duas vezes. Ela
+    substitui a foto redonda do autor do cartão anterior. A descrição
+    sob o título junta o que a narração é e a duração por extenso
+    ("Narração por voz sintetizada · 11 min 37 s"); o total da linha do
+    tempo sai de "audio_segundos" no formato de relógio (tempo_relogio)
+    antes de qualquer byte do MP3, como manda a prop duration da
+    família, e o script refina com a duração real dos metadados se ela
+    divergir.
+
+    O elemento <audio> perde os controles nativos e fica visualmente
+    oculto (o mesmo recorte do span .ouvir-oculto): quem dirige a
+    reprodução é docs/ouvir.js, que só entra na página de quem tem
+    áudio. O script também mantém o que o cartão anterior já fazia: o
+    contador de reproduções (primeiro play de cada carregamento, no
+    mesmo Worker público das reações, sem bloquear a reprodução) e a
+    velocidade, uma pílula única no canto direito da linha do topo que
+    mostra a taxa atual (padrão 1×) e abre um menu suspenso compacto
+    com as taxas de TAXAS_OUVIR. A família oferece as taxas num botão
+    que gira (playbackRates); aqui fica o menu da casa, que já cobre as
+    sete taxas e reaplica a escolhida a cada começo de reprodução,
+    porque o Safari do iPhone descarta a taxa gravada antes do play.
+    Escolher uma opção do menu fecha o menu, troca o rótulo da pílula e
+    aplica o playbackRate. Pílula e menu são de vidro, nos tokens do
+    cartão, e a opção atual ganha destaque em dourado suave
+    (--ouvir-ouro, token próprio do componente: o --carimbo das
     páginas é reapontado pelo tema Vidro para o azul de destaque, então
     var(--carimbo) pintaria o destaque de azul, como aconteceu com a
-    fileira de pílulas do PR #188). Os botões do controle declaram
-    width:auto e margin:0 porque a regra genérica de button da base das
+    fileira de pílulas do PR #188). Os botões do player declaram a
+    largura e margin:0 porque a regra genérica de button da base das
     páginas (width:100%, margin-top:14px) vazava para a fileira antiga
-    e empilhava as pílulas em largura total. Ao lado do título vai o
+    e empilhava as pílulas em largura total. Ao lado do título segue o
     símbolo universal de acessibilidade em SVG inline, pequeno (19px),
     no azul do símbolo (--ouvir-azul, token próprio do componente pelo
     mesmo motivo do --ouvir-ouro), para deixar claro que a narração é
-    um recurso de acessibilidade com voz sintetizada, e não a voz do
-    autor da foto. O ícone é decorativo para tecnologia assistiva
-    (aria-hidden), o significado vai num span visualmente oculto
-    junto dele e a dica visual é o atributo title do próprio SVG:
-    um elemento <title> filho do SVG vazaria para o título da
-    página na auditoria de SEO (scripts/seo_audit.py concatena o
-    texto de todo <title> do documento).
+    um recurso de acessibilidade com voz sintetizada. O ícone é
+    decorativo para tecnologia assistiva (aria-hidden), o significado
+    vai num span visualmente oculto junto dele e a dica visual é o
+    atributo title do próprio SVG: um elemento <title> filho do SVG
+    vazaria para o título da página na auditoria de SEO
+    (scripts/seo_audit.py concatena o texto de todo <title> do
+    documento). Os ícones dos botões de controle seguem o mesmo par
+    aria-hidden/focusable, porque o nome acessível deles é o aria-label
+    do botão; os tempos escritos (decorrido e total) são aria-hidden
+    porque a posição já é anunciada pelo aria-valuetext da linha do
+    tempo, atualizado pelo script no formato "2:34 de 11:37".
     """
     if not artigo.get("audio"):
         return ""
-    duracao = duracao_texto(artigo.get("audio_segundos") or 0)
+    segundos = int(artigo.get("audio_segundos") or 0)
+    duracao = duracao_texto(segundos)
+    total = tempo_relogio(segundos)
     opcoes = "\n".join(
         f'<button type="button" role="option" data-ouvir-taxa="{valor}" '
         f'aria-selected="{"true" if valor == "1" else "false"}">{rotulo}</button>'
         for valor, rotulo in TAXAS_OUVIR
     )
+    capa = ""
+    if artigo.get("imagem"):
+        capa = (f'<img class="ouvir-capa" src="{e(artigo["imagem"])}" alt="" '
+                f'width="56" height="56" loading="lazy">\n')
     return f"""
 <section class="ouvir" aria-label="Ouvir esta notícia">
-<img class="ouvir-foto" src="../foto-autor.jpg" alt="Foto de Leandro Borges Pereira" width="44" height="44" loading="lazy">
+<div class="ouvir-topo">
+{capa}<div class="ouvir-textos">
 <span class="ouvir-rotulo">Ouvir esta notícia</span>
+<span class="ouvir-descricao">Narração por voz sintetizada · {e(duracao)}</span>
+</div>
 <svg class="ouvir-icone" width="19" height="19" viewBox="0 0 24 24" title="Recurso de acessibilidade" aria-hidden="true" focusable="false"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
 <span class="ouvir-oculto">Recurso de acessibilidade, narração por voz sintetizada</span>
-<audio controls preload="none" src="{e(artigo['audio'])}" data-ouvir="{e(artigo['slug'])}"
- aria-label="Narração desta notícia"></audio>
-<span class="ouvir-duracao">{e(duracao)}</span>
 <div class="ouvir-velocidade">
 <button type="button" class="velocidade-botao" data-ouvir-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade da narração: 1×">1×</button>
 <div class="velocidade-menu" role="listbox" aria-label="Velocidade da narração" hidden>
 {opcoes}
 </div>
 </div>
+</div>
+<div class="ouvir-controles">
+<button type="button" class="ouvir-botao" data-player-voltar aria-label="Voltar 15 segundos"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6L2.5 12 11 18V6zM20 6L11.5 12 20 18V6z"/></svg></button>
+<button type="button" class="ouvir-botao ouvir-play" data-player-play aria-label="Ouvir a narração" aria-pressed="false"><svg data-player-icone-play width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><svg data-player-icone-pausa width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+<button type="button" class="ouvir-botao" data-player-avancar aria-label="Avançar 15 segundos"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 6l8.5 6-8.5 6V6zM4 6l8.5 6L4 18V6z"/></svg></button>
+<span class="ouvir-tempo" data-player-decorrido aria-hidden="true">0:00</span>
+<input type="range" class="ouvir-linha" data-player-linha min="0" max="{segundos}" step="1" value="0" aria-label="Linha do tempo da narração" aria-valuetext="0:00 de {e(total)}">
+<span class="ouvir-tempo" data-player-total aria-hidden="true">{e(total)}</span>
+</div>
+<audio preload="none" src="{e(artigo['audio'])}" data-ouvir="{e(artigo['slug'])}"
+ aria-label="Narração desta notícia"></audio>
 </section>
 """
 
@@ -4301,7 +4371,7 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-{f'<script src="../../ouvir.js?v=4" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
+{f'<script src="../../ouvir.js?v=5" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
 </article>
 """ + RODAPE)
 

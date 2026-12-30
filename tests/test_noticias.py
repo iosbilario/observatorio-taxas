@@ -924,15 +924,49 @@ class Noticias(unittest.TestCase):
     def test_ouvir_no_paf_com_player_duracao_e_arquivo(self):
         self.assertIn('class="ouvir"', self.paf)
         self.assertIn("Ouvir esta notícia", self.paf)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.paf)
+        # Player no padrão AudioPlayer do Refy: o <audio> não tem
+        # controles nativos; quem dirige a reprodução é o ouvir.js.
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.paf)
+        self.assertNotIn("<audio controls", self.paf)
         self.assertIn(f'data-ouvir="{SLUG_PAF}"', self.paf)
         self.assertIn("11 min 37 s", self.paf)
-        # Foto redonda do autor à esquerda do título, asset local do
-        # repositório (a foto pública do GitHub dele), sem hotlink.
+        # Capa da matéria (o artwork da família) à esquerda do título,
+        # no recorte quadrado do player; alt vazio porque a mesma foto
+        # aparece no corpo com o alt completo e o crédito.
         self.assertIn(
-            '<img class="ouvir-foto" src="../foto-autor.jpg" '
-            'alt="Foto de Leandro Borges Pereira" width="44" '
-            'height="44" loading="lazy">', self.paf)
+            '<img class="ouvir-capa" src="foto-esplanada.jpg" alt="" '
+            'width="56" height="56" loading="lazy">', self.paf)
+        # Descrição da família: o que a narração é e a duração por
+        # extenso, sob o título.
+        self.assertIn(
+            '<span class="ouvir-descricao">Narração por voz '
+            'sintetizada · 11 min 37 s</span>', self.paf)
+        # Controles do padrão: voltar e avançar 15 segundos, tocar e
+        # pausar, e a linha do tempo com o total conhecido antes de
+        # carregar (697 segundos do audio_segundos, "11:37").
+        self.assertIn(
+            '<button type="button" class="ouvir-botao" '
+            'data-player-voltar aria-label="Voltar 15 segundos">',
+            self.paf)
+        self.assertIn(
+            '<button type="button" class="ouvir-botao ouvir-play" '
+            'data-player-play aria-label="Ouvir a narração" '
+            'aria-pressed="false">', self.paf)
+        self.assertIn(
+            '<button type="button" class="ouvir-botao" '
+            'data-player-avancar aria-label="Avançar 15 segundos">',
+            self.paf)
+        self.assertIn(
+            '<input type="range" class="ouvir-linha" data-player-linha '
+            'min="0" max="697" step="1" value="0" '
+            'aria-label="Linha do tempo da narração" '
+            'aria-valuetext="0:00 de 11:37">', self.paf)
+        self.assertIn(
+            '<span class="ouvir-tempo" data-player-decorrido '
+            'aria-hidden="true">0:00</span>', self.paf)
+        self.assertIn(
+            '<span class="ouvir-tempo" data-player-total '
+            'aria-hidden="true">11:37</span>', self.paf)
         # Símbolo universal de acessibilidade ao lado do título, para
         # deixar claro que a narração é recurso de acessibilidade com
         # voz sintetizada, e não a voz do autor da foto. Ícone
@@ -950,11 +984,8 @@ class Noticias(unittest.TestCase):
         self.assertIn(
             '<span class="ouvir-oculto">Recurso de acessibilidade, '
             'narração por voz sintetizada</span>', self.paf)
-        foto = DOCS / "noticias" / "foto-autor.jpg"
-        self.assertTrue(foto.is_file())
-        with foto.open("rb") as fh:
-            self.assertEqual(fh.read(2), b"\xff\xd8")  # JPEG de verdade
-        self.assertLess(foto.stat().st_size, 30_000)
+        capa = DOCS / "noticias" / SLUG_PAF / "foto-esplanada.jpg"
+        self.assertTrue(capa.is_file())
         self.assertIn("data-ouvir-taxa", self.paf)
         self.assertNotIn("<select", self.paf)
         self.assertNotIn("data-ouvir-velocidade", self.paf)
@@ -982,8 +1013,13 @@ class Noticias(unittest.TestCase):
         secao = self.paf[inicio:self.paf.index("</section>", inicio)]
         self.assertNotIn('class="pilulas"', secao)
         self.assertNotIn("velocidade-rotulo", secao)
-        self.assertNotIn("aria-pressed", secao)
-        self.assertIn('<script src="../../ouvir.js?v=4" defer></script>',
+        self.assertNotIn("ouvir-foto", secao)
+        self.assertNotIn("ouvir-duracao", secao)
+        # O aria-pressed que a guarda antiga proibia (era da fileira de
+        # pílulas) agora é do botão de tocar e pausar do padrão
+        # AudioPlayer, e só dele dentro da seção.
+        self.assertEqual(secao.count("aria-pressed"), 1)
+        self.assertIn('<script src="../../ouvir.js?v=5" defer></script>',
                       self.paf)
         self.assertIn('"@type": "AudioObject"', self.paf)
         self.assertIn('"duration": "PT11M37S"', self.paf)
@@ -1007,15 +1043,20 @@ class Noticias(unittest.TestCase):
             html = self.saida[f"noticias/{artigo['slug']}/index.html"]
             if artigo.get("audio"):
                 self.assertIn('class="ouvir"', html, artigo["slug"])
-                self.assertIn('class="ouvir-foto"', html, artigo["slug"])
+                self.assertIn('class="ouvir-capa"', html, artigo["slug"])
                 self.assertIn('class="ouvir-icone"', html, artigo["slug"])
                 self.assertIn('class="ouvir-oculto"', html, artigo["slug"])
+                self.assertIn("data-player-play", html, artigo["slug"])
+                self.assertIn("data-player-linha", html, artigo["slug"])
+                self.assertIn("data-player-voltar", html, artigo["slug"])
+                self.assertIn("data-player-avancar", html, artigo["slug"])
                 self.assertIn("data-ouvir-taxa", html, artigo["slug"])
                 self.assertIn('class="velocidade-menu"', html, artigo["slug"])
                 self.assertNotIn("data-ouvir-velocidade", html,
                                  artigo["slug"])
+                self.assertNotIn("<audio controls", html, artigo["slug"])
                 self.assertIn(f'src="{artigo["audio"]}"', html, artigo["slug"])
-                self.assertIn('<script src="../../ouvir.js?v=4" defer></script>',
+                self.assertIn('<script src="../../ouvir.js?v=5" defer></script>',
                               html, artigo["slug"])
                 self.assertTrue(
                     (DOCS / "noticias" / artigo["slug"] / artigo["audio"]).is_file(),
@@ -1084,10 +1125,12 @@ class Noticias(unittest.TestCase):
         # A fileira de pílulas antiga não pode voltar.
         self.assertNotIn(".ouvir-velocidade .pilulas{", css)
         self.assertNotIn(".velocidade-rotulo{", css)
-        # Foto do autor: caixa fixa e redonda, sem esticar.
+        # Capa da matéria: caixa quadrada fixa, com altura máxima
+        # declarada e recorte por object-fit, sem esticar.
         self.assertIn(
-            ".noticia .ouvir .ouvir-foto{width:44px;height:44px;", css)
-        self.assertIn("border-radius:50%;object-fit:cover", css)
+            ".noticia .ouvir .ouvir-capa{width:56px;height:56px;", css)
+        self.assertIn("max-height:56px", css)
+        self.assertIn("border-radius:10px;object-fit:cover", css)
         # Ícone de acessibilidade: pequeno, no azul do símbolo, com
         # token próprio do componente (o tema Vidro reaponta tokens
         # genéricos) e variante clara no tema escuro. O span oculto
@@ -1166,12 +1209,12 @@ class Noticias(unittest.TestCase):
                 self.assertEqual(html.count(rotulo), 2, rotulo)
             self.assertNotIn('<span class="rotulo">Compartilhar</span>', html)
             # 10 ícones de compartilhar (5 redes x 2 barras) + 1
-            # símbolo de acessibilidade do player "Ouvir esta
-            # notícia" quando a notícia tem narração, todos
-            # decorativos com o mesmo par de atributos. A notícia
-            # do crédito de novembro de 2026 saiu sem narração
-            # (pendente) e tem só os 10 do compartilhamento.
-            esperado = 11 if artigo.get("audio") else 10
+            # símbolo de acessibilidade + 4 ícones dos controles do
+            # player "Ouvir esta notícia" (tocar, pausar, voltar e
+            # avançar) quando a notícia tem narração, todos
+            # decorativos com o mesmo par de atributos. Sem narração,
+            # são só os 10 do compartilhamento.
+            esperado = 15 if artigo.get("audio") else 10
             self.assertEqual(html.count('aria-hidden="true" focusable="false"'),
                              esperado, artigo["slug"])
         css = build_noticias.NOTICIA_CSS
@@ -1288,7 +1331,7 @@ class Noticias(unittest.TestCase):
         self.assertTrue(
             (DOCS / "noticias" / SLUG_CUBA / "ilustracao-cuba.jpg").is_file())
         # Narração presente e metadados do dia.
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.cuba)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.cuba)
         self.assertTrue((DOCS / "noticias" / SLUG_CUBA / "audio.mp3").is_file())
         self.assertIn('<meta property="article:published_time" content="2026-12-28"/>',
                       self.cuba)
@@ -1325,7 +1368,7 @@ class Noticias(unittest.TestCase):
         # Narração presente, como nas demais notícias: a matéria saiu
         # sem áudio no PR #270 e a narração entrou na correção do mesmo
         # dia, com o player e o audio.mp3 na pasta da matéria.
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.credito)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.credito)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_CREDITO / "audio.mp3").is_file())
         self.assertTrue(
@@ -1356,7 +1399,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Agência Brasil, via Wikimedia Commons", self.divida)
         self.assertIn("creativecommons.org/licenses/by/3.0/br", self.divida)
         self.assertNotIn("ilustracao-divida.svg", self.divida)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"',
+        self.assertIn('<audio preload="none" src="audio.mp3"',
                       self.divida)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_DIVIDA / "audio.mp3").is_file())
@@ -1394,7 +1437,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Paulo RS Menezes, via Wikimedia Commons", self.industria)
         self.assertIn("creativecommons.org/licenses/by-sa/3.0/br", self.industria)
         self.assertNotIn("ilustracao-estoques.svg", self.industria)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.industria)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.industria)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_INDUSTRIA / "audio.mp3").is_file())
         self.assertTrue(
@@ -1482,7 +1525,7 @@ class Noticias(unittest.TestCase):
             "../divida-bruta-pico-92-1-por-cento-2031-tesouro/",
         ):
             self.assertIn(f'href="{href}"', self.dataset)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"',
+        self.assertIn('<audio preload="none" src="audio.mp3"',
                       self.dataset)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_DATASET / "audio.mp3").is_file())
@@ -1521,7 +1564,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.igpm)
         self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.igpm)
         self.assertNotIn("ilustracao-igpm.svg", self.igpm)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.igpm)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.igpm)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_IGPM / "audio.mp3").is_file())
         self.assertTrue(
@@ -1559,7 +1602,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Harry Wood, via Wikimedia Commons", self.icms)
         self.assertIn("creativecommons.org/licenses/by-sa/2.0", self.icms)
         self.assertNotIn("ilustracao-icms.svg", self.icms)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.icms)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.icms)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_ICMS / "audio.mp3").is_file())
         self.assertTrue(
@@ -1606,7 +1649,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Pedro França/Agência Senado, via Wikimedia Commons", self.tesouro)
         self.assertIn("creativecommons.org/licenses/by/2.0", self.tesouro)
         self.assertNotIn("ilustracao-tesouro.svg", self.tesouro)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.tesouro)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.tesouro)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_TESOURO / "audio.mp3").is_file())
         self.assertTrue(
@@ -1646,7 +1689,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.pnad)
         self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.pnad)
         self.assertNotIn("ilustracao-pnad.svg", self.pnad)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.pnad)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.pnad)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_PNAD / "audio.mp3").is_file())
         self.assertTrue(
@@ -1687,7 +1730,7 @@ class Noticias(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.focusfim)
             alvo = (DOCS / "noticias" / SLUG_FOCUSFIM / href).resolve()
             self.assertTrue((alvo / "index.html").is_file(), href)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.focusfim)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.focusfim)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_FOCUSFIM / "audio.mp3").is_file())
         self.assertTrue(
@@ -1731,7 +1774,7 @@ class Noticias(unittest.TestCase):
         self.assertIn("Wilfredo Rodríguez, via Wikimedia Commons", self.pnad)
         self.assertIn("creativecommons.org/licenses/by-sa/4.0", self.pnad)
         self.assertNotIn("ilustracao-pnad.svg", self.pnad)
-        self.assertIn('<audio controls preload="none" src="audio.mp3"', self.pnad)
+        self.assertIn('<audio preload="none" src="audio.mp3"', self.pnad)
         self.assertTrue(
             (DOCS / "noticias" / SLUG_PNAD / "audio.mp3").is_file())
         self.assertTrue(
