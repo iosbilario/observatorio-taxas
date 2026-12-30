@@ -1,0 +1,44 @@
+/* =========================================================================
+   Tabela comparativa (padrão da família ComparisonTable do Refy Design,
+   especificação lida pelo MCP do Refy, @refy-design/web 1.43.0: opções
+   lado a lado nas colunas, um critério por linha com dica opcional sob o
+   nome, caption como título acessível da tabela; em tela estreita a
+   tabela rola de lado e a coluna do critério fica fixa; Tab foca a região
+   rolável e as setas ← e → rolam as colunas).
+
+   Folha própria, ligada só no comparador de renda fixa: entrar na folha
+   compartilhada mudaria o hash de cache de todas as páginas do site por
+   uma página só, como nos PRs #302 (citacao.css) e #306 (serie.css).
+
+   A família prevê `highlight` com selo de "Recommended" para a opção
+   recomendada. O site não recomenda produto: aqui o destaque tingue a
+   coluna de maior valor líquido e o selo escreve o critério ("Maior valor
+   líquido nesta simulação"); empate no maior líquido tingue as colunas
+   empatadas. Cor, fundo e raio vêm dos tokens do tema (--surface,
+   --linha, --carimbo, --papel-45), nunca de valores soltos. O teclado da
+   região rolável é do docs/comparacao.js.
+   ========================================================================= */
+.comp-rolagem:focus-visible { outline: 2px solid var(--carimbo); outline-offset: 2px; }
+.comp thead th:first-child, .comp tbody th {
+  position: sticky; left: 0; background: var(--surface);
+}
+.comp thead th:first-child { z-index: 2; }
+.comp tbody th { z-index: 1; }
+.comp td.comp-destaque, .comp th.comp-destaque {
+  background: color-mix(in srgb, var(--carimbo) 8%, transparent);
+}
+.comp-selo {
+  display: block; width: fit-content; margin-top: .35rem; padding: .18rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--carimbo) 55%, var(--linha));
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--carimbo) 12%, transparent);
+  color: var(--carimbo); font-size: .72rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: normal; white-space: normal;
+}
+.comp-dica { display: block; margin-top: .2rem; font-size: .78rem; color: var(--papel-45); }
+.comp-erro { color: var(--papel-70); }
+@media (prefers-reduced-transparency: reduce) {
+  .comp td.comp-destaque, .comp th.comp-destaque {
+    background: color-mix(in srgb, var(--carimbo) 14%, var(--surface));
+  }
+}

@@ -382,19 +382,47 @@ vigência e fonte de cada versão, e são servidas em <a href="/data/regras.json
 
 def pagina_comparador(regras: dict, pad: dict) -> str:
     rf = regras["familias"]["renda-fixa"]
-    linhas = []
+    produtos = ("cdb", "tesouro", "lci", "lca")
     resultados = {}
-    for produto in ("cdb", "tesouro", "lci", "lca"):
-        r = comparar_espelho(rf, produto, pad["valor_cent"], pad["dias"], pad["taxa"],
-                             pad["data"], pad["data"])
-        resultados[produto] = r
-        liq_pct = (r["liquido"] - pad["valor_cent"]) / pad["valor_cent"] * 100
-        linhas.append(
-            f'<tr><td>{NOMES[produto]}</td><td class="num">{reais(r["bruto"])}</td>'
-            f'<td class="num">{reais(r["iof"])}</td><td class="num">{reais(r["ir"])}</td>'
-            f'<td class="num">{reais(r["custodia"])}</td>'
-            f'<td class="num"><strong>{reais(r["liquido"])}</strong></td>'
-            f'<td class="num">{pct_br(liq_pct)}</td></tr>')
+    for produto in produtos:
+        resultados[produto] = comparar_espelho(rf, produto, pad["valor_cent"], pad["dias"],
+                                               pad["taxa"], pad["data"], pad["data"])
+    # Tabela do resultado no padrão da família ComparisonTable do Refy
+    # Design (refy_component, @refy-design/web 1.43.0): opções lado a lado
+    # nas colunas, um critério por linha, caption como título acessível e,
+    # em tela estreita, rolagem lateral com a coluna do critério fixa
+    # (docs/comparacao.css) e setas ←/→ rolando a região focada
+    # (docs/comparacao.js). A família prevê um `highlight` para a opção
+    # recomendada, com selo; aqui o site não recomenda produto, então o
+    # destaque marca só quem tem o maior valor líquido, com o critério
+    # escrito no selo, e empates no maior líquido destacam juntos (no
+    # exemplo assado, LCI e LCA empatam). O JavaScript da página
+    # (docs/comparador-renda-fixa.js) reconstrói a mesma estrutura.
+    maior = max(resultados[p]["liquido"] for p in produtos)
+    selo = '<span class="comp-selo">Maior valor líquido nesta simulação</span>'
+    cab = ['<th scope="col">Critério</th>']
+    for p in produtos:
+        if resultados[p]["liquido"] == maior:
+            cab.append(f'<th scope="col" class="comp-destaque">{NOMES[p]}{selo}</th>')
+        else:
+            cab.append(f'<th scope="col">{NOMES[p]}</th>')
+    criterios = [
+        ("Rendimento bruto", "", lambda r: reais(r["bruto"])),
+        ("IOF", "", lambda r: reais(r["iof"])),
+        ("IR", "", lambda r: reais(r["ir"])),
+        ("Custódia B3", "Cobrada só no Tesouro Direto", lambda r: reais(r["custodia"])),
+        ("Valor líquido", "", lambda r: f"<strong>{reais(r['liquido'])}</strong>"),
+        ("Rendimento líquido", "",
+         lambda r: pct_br((r["liquido"] - pad["valor_cent"]) / pad["valor_cent"] * 100)),
+    ]
+    linhas = []
+    for rotulo, dica, valor in criterios:
+        dica_html = f'<span class="comp-dica">{dica}</span>' if dica else ""
+        celulas = []
+        for p in produtos:
+            cls = "num comp-destaque" if resultados[p]["liquido"] == maior else "num"
+            celulas.append(f'<td class="{cls}">{valor(resultados[p])}</td>')
+        linhas.append(f'<tr><th scope="row">{rotulo}{dica_html}</th>{"".join(celulas)}</tr>')
     cdb, lci = resultados["cdb"], resultados["lci"]
     frase = (f"Com R$ 10.000,00 a 12% ao ano por 365 dias, o CDB entrega {reais(cdb['liquido'])} líquidos "
              f"e a LCI emitida até 31/12/2026, {reais(lci['liquido'])}: a diferença é o IR de "
@@ -441,6 +469,7 @@ def pagina_comparador(regras: dict, pad: dict) -> str:
     dados = e(json.dumps({"cdiAnual": pad["cdi_anual"], "inflacaoPct": round(pad["inflacao_pct"], 4)},
                          separators=(",", ":")))
     tabela = "".join(linhas)
+    cabecalho = "".join(cab)
     cit1 = marca_citacao(
         1, "Lei nº 11.033/2004, art. 1º: tabela regressiva do IR",
         "Sobre o rendimento de aplicações financeiras: 22,5 por cento até 180 dias, 20 por "
@@ -507,8 +536,8 @@ nem recomendação de investimento.</p>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
 <div id="resultado-rf" aria-live="polite">
 <p class="resultado">{frase}</p>
-<div class="rolagem"><table><caption>Exemplo calculado na geração da página: R$ 10.000,00 a 12% ao ano, 365 dias, letra emitida em {pad['data']}.</caption>
-<thead><tr><th scope="col">Produto</th><th scope="col">Rendimento bruto</th><th scope="col">IOF</th><th scope="col">IR</th><th scope="col">Custódia B3</th><th scope="col">Valor líquido</th><th scope="col">Rendimento líquido</th></tr></thead>
+<div class="rolagem comp-rolagem" tabindex="0" role="region" aria-label="Resultado da comparação"><table class="comp"><caption>Exemplo calculado na geração da página: R$ 10.000,00 a 12% ao ano, 365 dias, letra emitida em {pad['data']}.</caption>
+<thead><tr>{cabecalho}</tr></thead>
 <tbody>{tabela}</tbody></table></div>
 </div>
 <div id="equivalencia-rf"></div>
@@ -548,10 +577,13 @@ com a inflação que você informar. Regras conferidas em {conferido_br}, com vi
 </article>"""
     pagina = head(title, desc, URL_RF, jsonld, crumb_html,
                   ["calc-nucleo.js", "calc-renda-fixa.js", "comparador-renda-fixa.js",
-                   "citacao.js"])
-    # Piloto do padrão Citation (Refy): a folha da citação entra só aqui.
+                   "comparacao.js", "citacao.js"])
+    # Padrões do Refy que vivem só nesta página: a folha da citação (PR
+    # piloto) e a folha da tabela comparativa (ComparisonTable) entram só
+    # aqui, para não mudar a folha compartilhada do site inteiro.
     pagina = pagina.replace(
-        "</head>", '<link rel="stylesheet" href="/citacao.css"/>\n</head>', 1)
+        "</head>", '<link rel="stylesheet" href="/citacao.css"/>\n'
+                   '<link rel="stylesheet" href="/comparacao.css"/>\n</head>', 1)
     return pagina + corpo + RODAPE
 
 
