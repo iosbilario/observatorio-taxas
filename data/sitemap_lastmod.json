@@ -188,115 +188,167 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/": {
-  "hash": "541222853f8f9f17",
+  "hash": "76ab58c5fe89a534",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ac/": {
-  "hash": "6d22ad76c656aa8c",
+  "hash": "f919eff1f5c29e69",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/al/": {
-  "hash": "edf57611bbd802ec",
+  "hash": "bda2b8c6680d3fb2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/am/": {
-  "hash": "6805f29d1289e695",
+  "hash": "7417e0e2f2bdfc52",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ap/": {
-  "hash": "f331961bdf6137c6",
+  "hash": "f832b46f09db03d1",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ba/": {
-  "hash": "a10af4be965c16b5",
+  "hash": "a2e8f309ca558973",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ce/": {
-  "hash": "2ff616c4c67f6baf",
+  "hash": "8662b29523672b8e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/df/": {
-  "hash": "627c22d179c2ad10",
+  "hash": "d0fdecb4a904b6a4",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/es/": {
-  "hash": "dde1e2daaca02010",
+  "hash": "181e34696e9f6844",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/go/": {
-  "hash": "3476cdc10142da68",
+  "hash": "74de118981e378eb",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/": {
+  "hash": "8e41ebfb2a66b0e0",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2025-11/": {
+  "hash": "bebfbd2216b18edb",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2025-12/": {
+  "hash": "f6a25d6da17d696f",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-01/": {
+  "hash": "e2135fe4da472f44",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-02/": {
+  "hash": "7c70467474df05c8",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-03/": {
+  "hash": "0c50731b1e0011ba",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-04/": {
+  "hash": "e023c6a7fdc78b7d",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-05/": {
+  "hash": "68169254ce3b9e91",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-06/": {
+  "hash": "388f2fed741c795e",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-07/": {
+  "hash": "82f196e98e77ff9c",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-08/": {
+  "hash": "e887e153c730504a",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-09/": {
+  "hash": "6f772da6b0c03d3c",
+  "lastmod": "2026-12-30"
+ },
+ "https://observatoriodetaxas.tec.br/combustiveis/indice/2026-10/": {
+  "hash": "f5cacbd50eb350f6",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ma/": {
-  "hash": "d48baf51abbc9e64",
+  "hash": "d5759ddefb1e5635",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/mg/": {
-  "hash": "b1afbf9766431fff",
+  "hash": "47159b928932badf",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ms/": {
-  "hash": "f6c2956c1d31c6db",
+  "hash": "60ad89f952da286a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/mt/": {
-  "hash": "382668205af9b13d",
+  "hash": "761a8ca759778a84",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/pa/": {
-  "hash": "2fe0c2b5de436333",
+  "hash": "0a1bd7b89b171c17",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/pb/": {
-  "hash": "39d4394864abbe35",
+  "hash": "2087f651ba0f16ed",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/pe/": {
-  "hash": "bae897ef749957f6",
+  "hash": "59b6fe218b4ffd02",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/pi/": {
-  "hash": "5299a2cb3df0d484",
+  "hash": "c798fcc8f4822c2f",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/pr/": {
-  "hash": "c018b55b30be2026",
+  "hash": "61acb416a6ca1149",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/rj/": {
-  "hash": "7ed89247b013379a",
+  "hash": "0030851c2f40cdb2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/rn/": {
-  "hash": "b854c82086f4c8ff",
+  "hash": "18f12d13ba3cce4a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/ro/": {
-  "hash": "5084de1186eb5037",
+  "hash": "3a19873452172bb2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/rr/": {
-  "hash": "22836b9f56ec34f1",
+  "hash": "c86ee333af8ff315",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/rs/": {
-  "hash": "d4024cb0275eefe3",
+  "hash": "c22e889c1fe6de0e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/sc/": {
-  "hash": "b22163c42d204719",
+  "hash": "b7a9246ce7adca30",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/se/": {
-  "hash": "0a2f10a90bc16ea9",
+  "hash": "0c4998d910705678",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/sp/": {
-  "hash": "fe6f9248456312b1",
+  "hash": "478de8ca89240cc2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/combustiveis/to/": {
-  "hash": "b3edc6bb4aa8e527",
+  "hash": "15744f569751c39c",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
@@ -664,8 +716,8 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/imprensa/": {
-  "hash": "76bde0892170dae8",
-  "lastmod": "2026-12-29"
+  "hash": "6df9d213a6eff9de",
+  "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
   "hash": "a174c8bdff0ff1e9",

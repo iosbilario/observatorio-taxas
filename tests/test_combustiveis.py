@@ -51,12 +51,18 @@ class TestFuncoes(unittest.TestCase):
 
 
 class TestPaginasGeradas(unittest.TestCase):
-    def test_28_paginas_e_nenhuma_de_municipio(self):
-        paginas = sorted(SECAO.rglob("index.html"))
-        self.assertEqual(len(paginas), 28)
-        self.assertTrue((SECAO / "index.html").exists())
-        for est in cc.ESTADOS:
-            self.assertTrue((SECAO / cc.slug_estado(est["uf"]) / "index.html").exists(), est["uf"])
+    def test_paginas_da_secao_e_nenhuma_de_municipio(self):
+        # O conjunto esperado deriva do catálogo e do arquivo do índice:
+        # a nacional, uma página por estado de ESTADOS, a página do
+        # ICE-UF (PAGINA_INDICE) e uma arquivada por edição antiga.
+        indice = json.loads((ROOT / "data" / "indices-uf.json").read_text(encoding="utf-8"))
+        esperadas = {SECAO / "index.html",
+                     SECAO / cc.PAGINA_INDICE["slug"] / "index.html"}
+        esperadas |= {SECAO / cc.slug_estado(est["uf"]) / "index.html" for est in cc.ESTADOS}
+        esperadas |= {SECAO / cc.PAGINA_INDICE["slug"] / ed["mes"] / "index.html"
+                      for ed in indice["edicoes"][:-1]}
+        paginas = set(SECAO.rglob("index.html"))
+        self.assertEqual(paginas, esperadas)
 
     def test_nacional_tem_os_cinco_produtos_e_a_semana(self):
         html = (SECAO / "index.html").read_text(encoding="utf-8")

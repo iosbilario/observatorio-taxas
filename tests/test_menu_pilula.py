@@ -43,7 +43,7 @@ class Cobertura(unittest.TestCase):
                 sem.append(rel)
         # Fora de propósito: os embeds (o header vazaria para o site de
         # terceiros) e a admin antiga (só redirecionamento).
-        self.assertEqual(sorted(sem), ["admin/index.html", "embed-correcao.html", "embed.html"])
+        self.assertEqual(sorted(sem), ["admin/index.html", "embed-correcao.html", "embed-indice.html", "embed.html"])
         self.assertGreaterEqual(len(com_header), 900)
         self.assertTrue(any(r.startswith("en/") for r in com_header))
 

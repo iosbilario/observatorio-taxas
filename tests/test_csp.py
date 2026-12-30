@@ -109,7 +109,7 @@ class CspVlibras(unittest.TestCase):
             rel = p.relative_to(DOCS).as_posix()
             if rel.startswith(("en/", "radar/")):
                 continue
-            if rel in ("embed.html", "embed-correcao.html", "admin/index.html"):
+            if rel in ("embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html"):
                 continue
             n += 1
             d = self._csp(rel)

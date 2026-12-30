@@ -195,6 +195,19 @@ def itens_calculadoras() -> list[dict]:
 
 
 # --------------------------------------------------------------------- páginas
+def _valor_indice_combustiveis() -> str:
+    """A maior nota da edição mais recente do ICE-UF, para a paleta."""
+    try:
+        dados = json.loads((DOCS / "data" / "indices-uf.json").read_text(encoding="utf-8"))
+        edicao = dados["edicoes"][-1]
+        ufs = [r for r in edicao["resultados"] if r["uf"] != "BR"]
+        maior = max(ufs, key=lambda r: r["nota"])
+        nota = f"{maior['nota']:.1f}".replace(".", ",")
+        return f"{maior['nome']} com {nota} (Brasil = 100)"
+    except (KeyError, TypeError, ValueError, OSError, IndexError):
+        return "quanto o combustível pesa em cada estado (Brasil = 100)"
+
+
 def _valor_combustiveis() -> str:
     """Preço nacional da gasolina comum na semana mais recente da ANP."""
     try:
@@ -223,6 +236,9 @@ PAGINAS_FIXAS = [
     {"t": "pagina", "n": "Combustíveis", "u": "combustiveis/",
      "x": _valor_combustiveis(),
      "k": "combustiveis gasolina etanol diesel gnv glp botijao posto anp precos combustivel"},
+    {"t": "pagina", "n": "Índice de Combustíveis por Estado (ICE-UF)", "u": "combustiveis/indice/",
+     "x": _valor_indice_combustiveis(),
+     "k": "indice combustiveis estado uf ice-uf ranking gasolina botijao glp mais caro barato anp"},
     {"t": "pagina", "n": "Notícias", "u": "noticias/",
      "x": "análises com os dados do site",
      "k": "noticias materias analises explicadas jornal"},

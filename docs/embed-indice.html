@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+
+<!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
+     produto desta página, como no embed.html do gráfico. O CSP abaixo só
+     tranca o resto (self + inline próprio, que o csp_hashes.py troca por
+     hashes no pipeline). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-85fotIYqe0yzlx7r4W2lLQ2aNBpnJgJinguO2mL1v2A='; connect-src 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Índice de Combustíveis por Estado (ICE-UF) — Observatório de Taxas</title>
+<style>
+  :root {
+    --bg: #0E1210; --tx: #E9E6DC; --mut: rgba(233,230,220,.55);
+    --line: rgba(233,230,220,.14); --foco: #D9B54A;
+    --plaq-bg: rgba(233,230,220,.08); --destaque-bg: rgba(217,181,74,.16);
+  }
+  body.claro {
+    --bg: #FFFFFF; --tx: #1A1A1A; --mut: rgba(26,26,26,.66);
+    --line: rgba(26,26,26,.12); --foco: #8A6D1F;
+    --plaq-bg: rgba(26,26,26,.06); --destaque-bg: rgba(217,181,74,.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--tx);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; padding: 12px 14px 10px;
+    -webkit-font-smoothing: antialiased; line-height: 1.45;
+  }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .titulo { font-size: 14px; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.25; }
+  .ref { font-size: 11px; color: var(--mut); white-space: nowrap; }
+  .rolagem { overflow: auto; flex: 1 1 auto; min-height: 40px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding: 4px 0; }
+  th, td { padding: 3px 8px 3px 0; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; position: sticky; top: 0; background: var(--bg); }
+  .num { text-align: right; }
+  tr.destaque td { background: var(--destaque-bg); }
+  .sem { font-size: 11px; color: var(--mut); margin: 6px 0 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+  .fonte { font-size: 10px; color: var(--mut); }
+  .plaq {
+    font-size: 10px; font-weight: 600; letter-spacing: .02em; text-decoration: none; color: var(--tx);
+    background: var(--plaq-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+    white-space: nowrap; opacity: .9;
+  }
+  .plaq:hover { opacity: 1; }
+  .plaq strong { font-weight: 700; }
+  .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
+  .nojs a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <p class="titulo">Índice de Combustíveis por Estado (ICE-UF)</p>
+    <span class="ref" id="ref"></span>
+  </div>
+  <div class="rolagem">
+    <table>
+      <caption id="cap">ICE-UF por estado</caption>
+      <thead><tr><th scope="col" class="num">Posição</th><th scope="col">Estado</th>
+      <th scope="col" class="num">ICE-UF</th><th scope="col" class="num">Gasolina (A)</th>
+      <th scope="col" class="num">Botijão (B)</th><th scope="col" class="num">Variação 12m (D)</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <p class="sem" id="sem"></p>
+  </div>
+  <div class="foot">
+    <span class="fonte">Fonte: ANP, Levantamento de Preços de Combustíveis; cálculo do Observatório de Taxas</span>
+    <a class="plaq" href="https://observatoriodetaxas.tec.br/combustiveis/indice/" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
+  </div>
+
+  <noscript>
+    <div class="nojs">
+      Quadro do ICE-UF, do Observatório de Taxas.<br />
+      Ative o JavaScript ou veja o ranking em
+      <a href="https://observatoriodetaxas.tec.br/combustiveis/indice/" target="_blank" rel="noopener noreferrer">observatoriodetaxas.tec.br/combustiveis/indice</a>.
+    </div>
+  </noscript>
+
+<script>
+"use strict";
+(function () {
+  var DADOS = {"mes": "2026-11", "mes_extenso": "novembro de 2026", "resultados": [{"uf": "AC", "nome": "Acre", "nota": 108.9, "componentes": {"a_gasolina": 114.4, "b_glp": 108.9, "d_variacao_12m": 96.5}}, {"uf": "AL", "nome": "Alagoas", "nota": 98.0, "componentes": {"a_gasolina": 101.1, "b_glp": 93.5, "d_variacao_12m": 98.9}}, {"uf": "AP", "nome": "Amapá", "nota": 103.2, "componentes": {"a_gasolina": 98.1, "b_glp": 112.1, "d_variacao_12m": 99.1}}, {"uf": "AM", "nome": "Amazonas", "nota": 106.8, "componentes": {"a_gasolina": 106.3, "b_glp": 113.3, "d_variacao_12m": 96.7}}, {"uf": "BA", "nome": "Bahia", "nota": 102.3, "componentes": {"a_gasolina": 102.2, "b_glp": 103.7, "d_variacao_12m": 100.3}}, {"uf": "CE", "nome": "Ceará", "nota": 103.3, "componentes": {"a_gasolina": 106.5, "b_glp": 100.2, "d_variacao_12m": 101.4}}, {"uf": "DF", "nome": "Distrito Federal", "nota": 97.7, "componentes": {"a_gasolina": 100.9, "b_glp": 93.0, "d_variacao_12m": 98.4}}, {"uf": "ES", "nome": "Espírito Santo", "nota": 97.3, "componentes": {"a_gasolina": 99.7, "b_glp": 92.4, "d_variacao_12m": 100.4}}, {"uf": "GO", "nome": "Goiás", "nota": 99.0, "componentes": {"a_gasolina": 100.6, "b_glp": 98.2, "d_variacao_12m": 97.0}}, {"uf": "MA", "nome": "Maranhão", "nota": 105.1, "componentes": {"a_gasolina": 98.3, "b_glp": 114.2, "d_variacao_12m": 104.5}}, {"uf": "MT", "nome": "Mato Grosso", "nota": 105.7, "componentes": {"a_gasolina": 104.0, "b_glp": 110.7, "d_variacao_12m": 101.0}}, {"uf": "MS", "nome": "Mato Grosso do Sul", "nota": 101.2, "componentes": {"a_gasolina": 98.9, "b_glp": 103.6, "d_variacao_12m": 102.2}}, {"uf": "MG", "nome": "Minas Gerais", "nota": 98.3, "componentes": {"a_gasolina": 98.3, "b_glp": 97.1, "d_variacao_12m": 100.1}}, {"uf": "PA", "nome": "Pará", "nota": 100.7, "componentes": {"a_gasolina": 100.9, "b_glp": 101.2, "d_variacao_12m": 99.4}}, {"uf": "PB", "nome": "Paraíba", "nota": 96.8, "componentes": {"a_gasolina": 96.8, "b_glp": 94.9, "d_variacao_12m": 100.2}}, {"uf": "PR", "nome": "Paraná", "nota": 100.3, "componentes": {"a_gasolina": 101.7, "b_glp": 99.0, "d_variacao_12m": 99.6}}, {"uf": "PE", "nome": "Pernambuco", "nota": 98.9, "componentes": {"a_gasolina": 103.7, "b_glp": 91.2, "d_variacao_12m": 101.8}}, {"uf": "PI", "nome": "Piauí", "nota": 101.6, "componentes": {"a_gasolina": 102.0, "b_glp": 98.8, "d_variacao_12m": 105.3}}, {"uf": "RJ", "nome": "Rio de Janeiro", "nota": 98.0, "componentes": {"a_gasolina": 102.0, "b_glp": 90.6, "d_variacao_12m": 102.1}}, {"uf": "RN", "nome": "Rio Grande do Norte", "nota": 100.6, "componentes": {"a_gasolina": 98.6, "b_glp": 101.3, "d_variacao_12m": 103.7}}, {"uf": "RS", "nome": "Rio Grande do Sul", "nota": 97.8, "componentes": {"a_gasolina": 94.4, "b_glp": 102.9, "d_variacao_12m": 96.6}}, {"uf": "RO", "nome": "Rondônia", "nota": 111.5, "componentes": {"a_gasolina": 114.7, "b_glp": 112.3, "d_variacao_12m": 102.9}}, {"uf": "RR", "nome": "Roraima", "nota": 116.4, "componentes": {"a_gasolina": 117.0, "b_glp": 124.3, "d_variacao_12m": 100.9}}, {"uf": "SC", "nome": "Santa Catarina", "nota": 100.4, "componentes": {"a_gasolina": 97.4, "b_glp": 106.3, "d_variacao_12m": 96.9}}, {"uf": "SP", "nome": "São Paulo", "nota": 99.7, "componentes": {"a_gasolina": 98.3, "b_glp": 101.2, "d_variacao_12m": 100.3}}, {"uf": "SE", "nome": "Sergipe", "nota": 102.5, "componentes": {"a_gasolina": 106.6, "b_glp": 98.3, "d_variacao_12m": 100.6}}, {"uf": "TO", "nome": "Tocantins", "nota": 108.9, "componentes": {"a_gasolina": 106.0, "b_glp": 117.2, "d_variacao_12m": 100.7}}], "sem_dados": []};
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("tema") === "claro") document.body.classList.add("claro");
+  var destaque = (qs.get("uf") || "").toUpperCase();
+  function fmt(v) {
+    return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  document.getElementById("ref").textContent = DADOS.mes_extenso + " · Brasil = 100";
+  document.getElementById("cap").textContent =
+    "ICE-UF por estado em " + DADOS.mes_extenso + ": nota e componentes";
+  var linhas = DADOS.resultados.slice().sort(function (a, b) {
+    return b.nota - a.nota || (a.nome < b.nome ? -1 : 1);
+  });
+  var html = "";
+  linhas.forEach(function (r, i) {
+    html += "<tr" + (r.uf === destaque ? ' class="destaque"' : "") + ">" +
+      '<td class="num">' + (i + 1) + "</td><td>" + r.nome + "</td>" +
+      '<td class="num"><strong>' + fmt(r.nota) + "</strong></td>" +
+      '<td class="num">' + fmt(r.componentes.a_gasolina) + "</td>" +
+      '<td class="num">' + fmt(r.componentes.b_glp) + "</td>" +
+      '<td class="num">' + fmt(r.componentes.d_variacao_12m) + "</td></tr>";
+  });
+  document.getElementById("linhas").innerHTML = html;
+  if (DADOS.sem_dados && DADOS.sem_dados.length) {
+    document.getElementById("sem").textContent =
+      "Sem dados nesta edição: " + DADOS.sem_dados.join(", ") + ".";
+  }
+})();
+</script>
+
+</body>
+</html>

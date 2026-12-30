@@ -98,6 +98,14 @@ ESTADOS: list[dict] = [
 POR_UF = {e["uf"]: e for e in ESTADOS}
 POR_NOME_FONTE_ESTADO = {e["nome_fonte"]: e for e in ESTADOS}
 
+# A página do índice da seção (ICE-UF, desenho aprovado pelo Leandro em
+# 30/12/2026): nasce neste catálogo, como as páginas de estado nascem de
+# ESTADOS. O gerador deriva dela a página atual, uma página por edição
+# arquivada e os links da seção; o sitemap recolhe as páginas do disco,
+# pelo glob de render_index.py. A conta do índice mora em
+# scripts/indice_combustiveis.py e o dado, em data/indices-uf.json.
+PAGINA_INDICE = dict(slug="indice", nome="Índice de Combustíveis por Estado (ICE-UF)")
+
 
 def slug_estado(uf: str) -> str:
     return uf.lower()
