@@ -375,12 +375,31 @@ def compara(codigo, nome: str, existing: list[dict], novos: list[dict]) -> tuple
     """(observações novas, revisões) de uma série nesta coleta.
 
     Nova = data que não existia. Revisão = data que já existia com outro valor
-    (o SGS reescreve o ponto e merge_history fica com o novo)."""
+    (o SGS reescreve o ponto e merge_history fica com o novo).
+
+    A observação nova guarda a comparação com a referência imediatamente
+    anterior da mesma série ("antes" e "antes_data"): a última data antes
+    dela no histórico fundido, já com os valores desta coleta, de modo que
+    duas novas seguidas se encadeiam. É a mesma noção de anterior que a
+    página da série usa para a última mudança (data_ultima_mudanca): a
+    virada do dia ou do mês com valor diferente é mudança nos dois lugares.
+    Sem referência anterior (a nova é a primeira da história), a entrada
+    fica sem "antes" e a página mostra "—"."""
     antigos = {p["data"]: str(p["valor"]) for p in existing}
+    conhecidos = dict(antigos)
+    for p in novos:
+        conhecidos[p["data"]] = str(p["valor"])
+    ordenadas = sorted(conhecidos, key=_chave_data)
+    anterior_de = {d: (ordenadas[i - 1] if i else None) for i, d in enumerate(ordenadas)}
     obs, rev = [], []
     for p in sorted(novos, key=lambda p: _chave_data(p["data"])):
         if p["data"] not in antigos:
-            obs.append({"codigo": codigo, "nome": nome, "data": p["data"], "valor": str(p["valor"])})
+            entrada = {"codigo": codigo, "nome": nome, "data": p["data"], "valor": str(p["valor"])}
+            anterior = anterior_de[p["data"]]
+            if anterior is not None:
+                entrada["antes_data"] = anterior
+                entrada["antes"] = conhecidos[anterior]
+            obs.append(entrada)
         elif not mesmo_valor(antigos[p["data"]], p["valor"]):
             rev.append({"codigo": codigo, "nome": nome, "data": p["data"],
                         "antes": antigos[p["data"]], "depois": str(p["valor"])})

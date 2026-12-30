@@ -6,6 +6,8 @@
       "gerado_em": "2026-12-30T14:18:00-03:00",
       "novas": [
         {
+          "antes": "5.6797",
+          "antes_data": "29/12/2026",
           "codigo": 1,
           "data": "30/12/2026",
           "nome": "Câmbio USD/BRL - venda",
@@ -21,12 +23,16 @@
       "gerado_em": "2026-12-30T13:18:00-03:00",
       "novas": [
         {
+          "antes": "5.6791",
+          "antes_data": "29/12/2026",
           "codigo": 10813,
           "data": "30/12/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.6762"
         },
         {
+          "antes": "6.0546000",
+          "antes_data": "29/12/2026",
           "codigo": 21619,
           "data": "30/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
@@ -42,42 +48,56 @@
       "gerado_em": "2026-12-30T09:18:34-03:00",
       "novas": [
         {
+          "antes": "0.1705",
+          "antes_data": "28/12/2026",
           "codigo": 226,
           "data": "29/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1707"
         },
         {
+          "antes": "13.65",
+          "antes_data": "28/12/2026",
           "codigo": 4389,
           "data": "29/12/2026",
           "nome": "CDI anualizado base 252 (% a.a.)",
           "valor": "13.65"
         },
         {
+          "antes": "355828",
+          "antes_data": "28/12/2026",
           "codigo": 13621,
           "data": "29/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
           "valor": "355482"
         },
         {
+          "antes": "69.34",
+          "antes_data": "01/10/2026",
           "codigo": 4513,
           "data": "01/11/2026",
           "nome": "Dívida líquida do setor público (% do PIB)",
           "valor": "69.64"
         },
         {
+          "antes": "83.28",
+          "antes_data": "01/10/2026",
           "codigo": 13762,
           "data": "01/11/2026",
           "nome": "Dívida bruta do governo geral (% do PIB)",
           "valor": "83.61"
         },
         {
+          "antes": "0.40",
+          "antes_data": "01/10/2026",
           "codigo": 5793,
           "data": "01/11/2026",
           "nome": "Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB)",
           "valor": "0.38"
         },
         {
+          "antes": "9.38",
+          "antes_data": "01/10/2026",
           "codigo": 5727,
           "data": "01/11/2026",
           "nome": "Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB)",
@@ -101,6 +121,8 @@
       "gerado_em": "2026-12-30T00:18:04-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "29/12/2026",
           "codigo": 432,
           "data": "30/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -116,6 +138,8 @@
       "gerado_em": "2026-12-29T19:18:03-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "28/12/2026",
           "codigo": 1178,
           "data": "29/12/2026",
           "nome": "Selic anualizada (% a.a.)",
@@ -139,6 +163,8 @@
       "gerado_em": "2026-12-29T15:02:56-03:00",
       "novas": [
         {
+          "antes": "5.1",
+          "antes_data": "01/10/2026",
           "codigo": 24369,
           "data": "01/11/2026",
           "nome": "Taxa de desocupação - PNAD (%)",
@@ -154,6 +180,8 @@
       "gerado_em": "2026-12-29T14:17:52-03:00",
       "novas": [
         {
+          "antes": "5.6691",
+          "antes_data": "28/12/2026",
           "codigo": 1,
           "data": "29/12/2026",
           "nome": "Câmbio USD/BRL - venda",
@@ -169,12 +197,16 @@
       "gerado_em": "2026-12-29T13:18:01-03:00",
       "novas": [
         {
+          "antes": "5.6685",
+          "antes_data": "28/12/2026",
           "codigo": 10813,
           "data": "29/12/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.6791"
         },
         {
+          "antes": "6.0529000",
+          "antes_data": "28/12/2026",
           "codigo": 21619,
           "data": "29/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
@@ -190,78 +222,104 @@
       "gerado_em": "2026-12-29T10:18:12-03:00",
       "novas": [
         {
+          "antes": "0.1392",
+          "antes_data": "24/12/2026",
           "codigo": 226,
           "data": "25/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1072"
         },
         {
+          "antes": "0.1072",
+          "antes_data": "25/12/2026",
           "codigo": 226,
           "data": "26/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1391"
         },
         {
+          "antes": "0.1391",
+          "antes_data": "26/12/2026",
           "codigo": 226,
           "data": "27/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1687"
         },
         {
+          "antes": "0.1687",
+          "antes_data": "27/12/2026",
           "codigo": 226,
           "data": "28/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1705"
         },
         {
+          "antes": "0.6399",
+          "antes_data": "24/12/2026",
           "codigo": 25,
           "data": "25/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6077"
         },
         {
+          "antes": "0.6077",
+          "antes_data": "25/12/2026",
           "codigo": 25,
           "data": "26/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6398"
         },
         {
+          "antes": "0.6398",
+          "antes_data": "26/12/2026",
           "codigo": 25,
           "data": "27/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6695"
         },
         {
+          "antes": "0.6695",
+          "antes_data": "27/12/2026",
           "codigo": 25,
           "data": "28/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6714"
         },
         {
+          "antes": "0.6399",
+          "antes_data": "24/12/2026",
           "codigo": 195,
           "data": "25/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6077"
         },
         {
+          "antes": "0.6077",
+          "antes_data": "25/12/2026",
           "codigo": 195,
           "data": "26/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6398"
         },
         {
+          "antes": "0.6398",
+          "antes_data": "26/12/2026",
           "codigo": 195,
           "data": "27/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6695"
         },
         {
+          "antes": "0.6695",
+          "antes_data": "27/12/2026",
           "codigo": 195,
           "data": "28/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6714"
         },
         {
+          "antes": "1.24",
+          "antes_data": "01/11/2026",
           "codigo": 189,
           "data": "01/12/2026",
           "nome": "IGP-M - variação mensal (%)",
@@ -277,12 +335,16 @@
       "gerado_em": "2026-12-29T09:18:23-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "24/12/2026",
           "codigo": 4389,
           "data": "28/12/2026",
           "nome": "CDI anualizado base 252 (% a.a.)",
           "valor": "13.65"
         },
         {
+          "antes": "356002",
+          "antes_data": "24/12/2026",
           "codigo": 13621,
           "data": "28/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
@@ -306,6 +368,8 @@
       "gerado_em": "2026-12-29T00:17:50-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "28/12/2026",
           "codigo": 432,
           "data": "29/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -321,6 +385,8 @@
       "gerado_em": "2026-12-28T19:18:14-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "24/12/2026",
           "codigo": 1178,
           "data": "28/12/2026",
           "nome": "Selic anualizada (% a.a.)",
@@ -344,6 +410,8 @@
       "gerado_em": "2026-12-28T14:18:07-03:00",
       "novas": [
         {
+          "antes": "5.6779",
+          "antes_data": "24/12/2026",
           "codigo": 1,
           "data": "28/12/2026",
           "nome": "Câmbio USD/BRL - venda",
@@ -359,12 +427,16 @@
       "gerado_em": "2026-12-28T13:18:04-03:00",
       "novas": [
         {
+          "antes": "5.6772",
+          "antes_data": "24/12/2026",
           "codigo": 10813,
           "data": "28/12/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.6685"
         },
         {
+          "antes": "6.0765000",
+          "antes_data": "24/12/2026",
           "codigo": 21619,
           "data": "28/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
@@ -380,18 +452,24 @@
       "gerado_em": "2026-12-28T11:18:09-03:00",
       "novas": [
         {
+          "antes": "0.1686",
+          "antes_data": "23/12/2026",
           "codigo": 226,
           "data": "24/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1392"
         },
         {
+          "antes": "0.6694",
+          "antes_data": "23/12/2026",
           "codigo": 25,
           "data": "24/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6399"
         },
         {
+          "antes": "0.6694",
+          "antes_data": "23/12/2026",
           "codigo": 195,
           "data": "24/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
@@ -407,6 +485,8 @@
       "gerado_em": "2026-12-28T10:18:09-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "23/12/2026",
           "codigo": 4389,
           "data": "24/12/2026",
           "nome": "CDI anualizado base 252 (% a.a.)",
@@ -430,78 +510,104 @@
       "gerado_em": "2026-12-28T09:18:03-03:00",
       "novas": [
         {
+          "antes": "7459078",
+          "antes_data": "01/10/2026",
           "codigo": 20539,
           "data": "01/11/2026",
           "nome": "Saldo da carteira de crédito - total (R$ milhões)",
           "valor": "7516601"
         },
         {
+          "antes": "32.86",
+          "antes_data": "01/10/2026",
           "codigo": 20714,
           "data": "01/11/2026",
           "nome": "Taxa média de juros das operações de crédito - total (% a.a.)",
           "valor": "33.23"
         },
         {
+          "antes": "5.10",
+          "antes_data": "01/10/2026",
           "codigo": 21082,
           "data": "01/11/2026",
           "nome": "Inadimplência da carteira de crédito - total (%)",
           "valor": "5.19"
         },
         {
+          "antes": "50.01",
+          "antes_data": "01/09/2026",
           "codigo": 29037,
           "data": "01/10/2026",
           "nome": "Endividamento das famílias em relação à renda acumulada em 12 meses (%)",
           "valor": "50.14"
         },
         {
+          "antes": "28.99",
+          "antes_data": "01/09/2026",
           "codigo": 29034,
           "data": "01/10/2026",
           "nome": "Comprometimento de renda das famílias com o serviço da dívida - com ajuste sazonal (%)",
           "valor": "28.92"
         },
         {
+          "antes": "22.08",
+          "antes_data": "01/10/2026",
           "codigo": 20783,
           "data": "01/11/2026",
           "nome": "Spread médio das operações de crédito - total (p.p.)",
           "valor": "21.98"
         },
         {
+          "antes": "62.57",
+          "antes_data": "01/10/2026",
           "codigo": 20740,
           "data": "01/11/2026",
           "nome": "Taxa média de juros do crédito com recursos livres - pessoas físicas (% a.a.)",
           "valor": "63.88"
         },
         {
+          "antes": "14.05",
+          "antes_data": "01/10/2026",
           "codigo": 20772,
           "data": "01/11/2026",
           "nome": "Taxa média de juros do financiamento imobiliário com taxas de mercado - pessoas físicas (% a.a.)",
           "valor": "14.45"
         },
         {
+          "antes": "1459512",
+          "antes_data": "01/10/2026",
           "codigo": 20612,
           "data": "01/11/2026",
           "nome": "Saldo do financiamento imobiliário - pessoas físicas (R$ milhões)",
           "valor": "1475985"
         },
         {
+          "antes": "804660",
+          "antes_data": "01/10/2026",
           "codigo": 20579,
           "data": "01/11/2026",
           "nome": "Saldo do crédito pessoal consignado - total (R$ milhões)",
           "valor": "811145"
         },
         {
+          "antes": "97638",
+          "antes_data": "01/10/2026",
           "codigo": 20587,
           "data": "01/11/2026",
           "nome": "Saldo do cartão de crédito rotativo - pessoas físicas (R$ milhões)",
           "valor": "100997"
         },
         {
+          "antes": "46247",
+          "antes_data": "01/10/2026",
           "codigo": 20573,
           "data": "01/11/2026",
           "nome": "Saldo do cheque especial - pessoas físicas (R$ milhões)",
           "valor": "46537"
         },
         {
+          "antes": "11.79",
+          "antes_data": "01/10/2026",
           "codigo": 21128,
           "data": "01/11/2026",
           "nome": "Inadimplência do cartão de crédito parcelado - pessoas físicas (%)",
@@ -686,6 +792,8 @@
       "gerado_em": "2026-12-28T08:17:56-03:00",
       "novas": [
         {
+          "antes": "355324",
+          "antes_data": "23/12/2026",
           "codigo": 13621,
           "data": "24/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
@@ -701,6 +809,8 @@
       "gerado_em": "2026-12-28T00:18:09-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "27/12/2026",
           "codigo": 432,
           "data": "28/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -716,6 +826,8 @@
       "gerado_em": "2026-12-27T00:18:16-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "26/12/2026",
           "codigo": 432,
           "data": "27/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -731,6 +843,8 @@
       "gerado_em": "2026-12-26T00:02:29-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "25/12/2026",
           "codigo": 432,
           "data": "26/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -746,6 +860,8 @@
       "gerado_em": "2026-12-25T00:17:55-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "24/12/2026",
           "codigo": 432,
           "data": "25/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -761,24 +877,32 @@
       "gerado_em": "2026-12-24T13:31:26-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "23/12/2026",
           "codigo": 1178,
           "data": "24/12/2026",
           "nome": "Selic anualizada (% a.a.)",
           "valor": "13.65"
         },
         {
+          "antes": "5.6568",
+          "antes_data": "23/12/2026",
           "codigo": 1,
           "data": "24/12/2026",
           "nome": "Câmbio USD/BRL - venda",
           "valor": "5.6779"
         },
         {
+          "antes": "5.6562",
+          "antes_data": "23/12/2026",
           "codigo": 10813,
           "data": "24/12/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.6772"
         },
         {
+          "antes": "6.0358000",
+          "antes_data": "23/12/2026",
           "codigo": 21619,
           "data": "24/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
@@ -802,24 +926,32 @@
       "gerado_em": "2026-12-24T09:18:06-03:00",
       "novas": [
         {
+          "antes": "0.1688",
+          "antes_data": "22/12/2026",
           "codigo": 226,
           "data": "23/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1686"
         },
         {
+          "antes": "0.6696",
+          "antes_data": "22/12/2026",
           "codigo": 25,
           "data": "23/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6694"
         },
         {
+          "antes": "0.6696",
+          "antes_data": "22/12/2026",
           "codigo": 195,
           "data": "23/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6694"
         },
         {
+          "antes": "13.65",
+          "antes_data": "22/12/2026",
           "codigo": 4389,
           "data": "23/12/2026",
           "nome": "CDI anualizado base 252 (% a.a.)",
@@ -843,6 +975,8 @@
       "gerado_em": "2026-12-24T08:17:59-03:00",
       "novas": [
         {
+          "antes": "355728",
+          "antes_data": "22/12/2026",
           "codigo": 13621,
           "data": "23/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
@@ -858,6 +992,8 @@
       "gerado_em": "2026-12-24T00:17:54-03:00",
       "novas": [
         {
+          "antes": "13.75",
+          "antes_data": "23/12/2026",
           "codigo": 432,
           "data": "24/12/2026",
           "nome": "Meta Selic (% a.a.)",
@@ -873,6 +1009,8 @@
       "gerado_em": "2026-12-23T19:18:03-03:00",
       "novas": [
         {
+          "antes": "13.65",
+          "antes_data": "22/12/2026",
           "codigo": 1178,
           "data": "23/12/2026",
           "nome": "Selic anualizada (% a.a.)",
@@ -896,18 +1034,24 @@
       "gerado_em": "2026-12-23T13:18:00-03:00",
       "novas": [
         {
+          "antes": "5.6635",
+          "antes_data": "22/12/2026",
           "codigo": 1,
           "data": "23/12/2026",
           "nome": "Câmbio USD/BRL - venda",
           "valor": "5.6568"
         },
         {
+          "antes": "5.6629",
+          "antes_data": "22/12/2026",
           "codigo": 10813,
           "data": "23/12/2026",
           "nome": "Câmbio USD/BRL - compra",
           "valor": "5.6562"
         },
         {
+          "antes": "6.0622000",
+          "antes_data": "22/12/2026",
           "codigo": 21619,
           "data": "23/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
@@ -923,12 +1067,16 @@
       "gerado_em": "2026-12-23T10:17:59-03:00",
       "novas": [
         {
+          "antes": "0.22",
+          "antes_data": "01/11/2026",
           "codigo": 7478,
           "data": "01/12/2026",
           "nome": "IPCA-15 - variação mensal (%)",
           "valor": "0.67"
         },
         {
+          "antes": "355811",
+          "antes_data": "21/12/2026",
           "codigo": 13621,
           "data": "22/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
@@ -944,24 +1092,32 @@
       "gerado_em": "2026-12-23T09:18:11-03:00",
       "novas": [
         {
+          "antes": "0.1688",
+          "antes_data": "21/12/2026",
           "codigo": 226,
           "data": "22/12/2026",
           "nome": "TR - Taxa Referencial (%)",
           "valor": "0.1688"
         },
         {
+          "antes": "0.6696",
+          "antes_data": "21/12/2026",
           "codigo": 25,
           "data": "22/12/2026",
           "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
           "valor": "0.6696"
         },
         {
+          "antes": "0.6696",
+          "antes_data": "21/12/2026",
           "codigo": 195,
           "data": "22/12/2026",
           "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
           "valor": "0.6696"
         },
         {
+          "antes": "13.65",
+          "antes_data": "21/12/2026",
           "codigo": 4389,
           "data": "22/12/2026",
           "nome": "CDI anualizado base 252 (% a.a.)",

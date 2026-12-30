@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_ferramentas import CSP, e, head  # noqa: E402
+from build_indicadores import variacao as variacao_serie  # noqa: E402
 from build_pages import jsonld_script, migalhas  # noqa: E402
 from tempo_series import classificar, explicacao_tipo, referencia, rotulo_tipo  # noqa: E402
 
@@ -111,23 +112,45 @@ def secao_revisoes(c: dict) -> str:
     legenda = "".join(f"<li><strong>{e(rotulo_tipo(t))}.</strong> {e(explicacao_tipo(t))}</li>"
                       for t in dict.fromkeys(tipos))
     return (f'<h2 id="rev-t">Valores alterados ({len(rev)})</h2>\n'
-            '<p>Datas que já estavam no histórico e voltaram do Banco Central com outro valor.</p>\n'
+            '<p>Datas que já estavam no histórico e voltaram do Banco Central com outro valor: '
+            'é a mesma referência, com o valor anterior e o novo lado a lado.</p>\n'
             f'<ul class="mut">{legenda}</ul>\n'
             + tabela("rev-t", "Valores alterados, com o estado do período na hora da coleta",
                      ["Indicador", "Referência", "O que mudou", "Valor anterior", "Valor novo", "Registrado em",
                       "Mudança"], linhas))
 
 
+def variacao_obs(o: dict) -> str:
+    """Variação da referência nova contra a anterior, na mesma régua da
+    página da série (build_indicadores.variacao): percentual para cotação,
+    estoque e índice; pontos percentuais para as demais naturezas. Sem
+    referência anterior registrada, "—"."""
+    if o.get("antes") is None:
+        return "—"
+    try:
+        a = float(str(o["antes"]).replace(",", "."))
+        b = float(str(o["valor"]).replace(",", "."))
+    except ValueError:
+        return "—"
+    return variacao_serie(o["codigo"], a, b)
+
+
 def secao_novas(c: dict) -> str:
     obs = c.get("novas", [])
     if not obs:
         return '<h2 id="novas-t">Observações novas</h2>\n<p>Nenhuma observação nova nesta coleta.</p>'
-    linhas = [[e(o["nome"]), e(referencia(o["codigo"], o["data"])), "—", e(valor(o["valor"])),
+    linhas = [[e(o["nome"]), e(referencia(o["codigo"], o["data"])),
+               e(valor(o["antes"])) if o.get("antes") is not None else "—",
+               e(valor(o["valor"])), e(variacao_obs(o)),
                f'<a href="{link_diff(c, o["codigo"])}">ver no GitHub</a>'] for o in obs]
     return (f'<h2 id="novas-t">Observações novas ({len(obs)})</h2>\n'
-            '<p>Datas que ainda não existiam no site. O valor anterior não se aplica.</p>\n'
+            '<p>Datas que ainda não existiam no site. O valor anterior é o da referência anterior '
+            'da mesma série (o dia ou o mês anterior, conforme a série), e a variação compara as '
+            'duas referências. Quando a observação é a primeira da série, não há anterior e a '
+            'linha fica com "—".</p>\n'
             + tabela("novas-t", "Observações novas",
-                     ["Indicador", "Referência", "Valor anterior", "Valor novo", "Mudança"], linhas))
+                     ["Indicador", "Referência", "Valor anterior", "Valor novo", "Variação",
+                      "Mudança"], linhas))
 
 
 def secao_series_novas(c: dict) -> str:

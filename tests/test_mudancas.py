@@ -85,8 +85,32 @@ class Coleta(unittest.TestCase):
         novos = [{"data": "01/08/2026", "valor": "0.10"}, {"data": "01/09/2026", "valor": "0.25"},
                  {"data": "01/10/2026", "valor": "0.30"}]
         obs, rev = fetch.compara(433, "IPCA", antes, novos)
-        self.assertEqual(obs, [{"codigo": 433, "nome": "IPCA", "data": "01/10/2026", "valor": "0.30"}])
+        # O anterior da nova é o valor da referência anterior no histórico
+        # fundido: nesta coleta 01/09 foi revisado para 0,25 (a revisão sai
+        # na seção própria), então é 0,25 que a linha da nova compara.
+        self.assertEqual(obs, [{"codigo": 433, "nome": "IPCA", "data": "01/10/2026", "valor": "0.30",
+                                "antes_data": "01/09/2026", "antes": "0.25"}])
         self.assertEqual(rev, [{"codigo": 433, "nome": "IPCA", "data": "01/09/2026", "antes": "0.20", "depois": "0.25"}])
+
+    def test_compara_nova_compara_com_a_referencia_anterior(self):
+        # A virada do dia do dólar (caso de 30/12/2026): a cotação nova tem
+        # anterior, o de ontem, e duas novas seguidas se encadeiam.
+        antes = [{"data": "28/12/2026", "valor": "5.6691"}, {"data": "29/12/2026", "valor": "5.6797"}]
+        novos = [{"data": "29/12/2026", "valor": "5.6797"}, {"data": "30/12/2026", "valor": "5.6768"},
+                 {"data": "31/12/2026", "valor": "5.6800"}]
+        obs, rev = fetch.compara(1, "Câmbio USD/BRL - venda", antes, novos)
+        self.assertEqual(rev, [])
+        self.assertEqual([(o["data"], o["antes_data"], o["antes"]) for o in obs],
+                         [("30/12/2026", "29/12/2026", "5.6797"),
+                          ("31/12/2026", "30/12/2026", "5.6768")])
+
+    def test_compara_nova_sem_anterior_quando_e_a_primeira_da_historia(self):
+        antes = [{"data": "01/10/2026", "valor": "0.30"}]
+        novos = [{"data": "01/09/2026", "valor": "0.20"}, {"data": "01/10/2026", "valor": "0.30"}]
+        obs, rev = fetch.compara(433, "IPCA", antes, novos)
+        self.assertEqual(len(obs), 1)
+        self.assertNotIn("antes", obs[0])
+        self.assertNotIn("antes_data", obs[0])
 
     def test_mesmo_numero_com_outra_formatacao_nao_e_revisao(self):
         # O SGS devolveu o salário mínimo como 1621.00 onde o histórico tinha
@@ -119,6 +143,7 @@ class Coleta(unittest.TestCase):
             self.assertEqual(c["base"], SHA_A)
             self.assertIsNone(c["commit"])
             self.assertEqual([o["data"] for o in c["novas"]], ["01/10/2026"])
+            self.assertEqual((c["novas"][0]["antes_data"], c["novas"][0]["antes"]), ("01/09/2026", "0.25"))
             self.assertEqual([(x["antes"], x["depois"]) for x in c["revisoes"]], [("0.20", "0.25")])
             self.assertEqual(len(m["coletas"]), 2)
             self.assertEqual(json.loads((r / "docs/data/mudancas.json").read_text()), m)
@@ -186,6 +211,21 @@ class Pagina(unittest.TestCase):
         self.assertIn(f'{REPO_URL}/commit/{SHA_B}#diff-{ancora}', html)
         self.assertIn(f'{REPO_URL}/compare/{SHA_A}...{SHA_B}', html)
         self.assertIn("25/11/2026 às 13:26 (horário de Brasília)", html)
+
+    def test_nova_com_anterior_mostra_valor_anterior_e_variacao(self):
+        c = dict(self.COLETA,
+                 novas=[{"codigo": 1, "nome": "Câmbio USD/BRL - venda", "data": "25/11/2026",
+                         "valor": "5.8825", "antes_data": "24/11/2026", "antes": "5.8691"},
+                        {"codigo": 433, "nome": "IPCA - variação mensal (%)", "data": "01/10/2026",
+                         "valor": "0.30", "antes_data": "01/09/2026", "antes": "0.20"}],
+                 revisoes=[])
+        html = bm.pagina({"coletas": [c]}, {})
+        self.assertIn("<td>Câmbio USD/BRL - venda</td><td>cotação de 25/11/2026</td>"
+                      "<td>5,8691</td><td>5,8825</td><td>+0,23%</td>", html)
+        self.assertIn("<td>IPCA - variação mensal (%)</td><td>competência outubro de 2026</td>"
+                      "<td>0,2</td><td>0,3</td><td>+0,10 p.p.</td>", html)
+        self.assertIn("O valor anterior é o da referência anterior da mesma série", html)
+        self.assertNotIn("O valor anterior não se aplica", html)
 
     def test_sem_mudanca_de_um_tipo_diz_isso(self):
         c = dict(self.COLETA, revisoes=[])
