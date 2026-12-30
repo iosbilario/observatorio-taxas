@@ -133,6 +133,7 @@ svg.grafico{width:100%;height:auto;display:block}
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <script src="../busca.js?v=a998f46174" defer></script>
+  <link rel="stylesheet" href="../callout.css" />
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -281,9 +282,10 @@ svg.grafico{width:100%;height:auto;display:block}
 janela mais recente publicada pelo Banco Central do Brasil. As modalidades de crédito andam em janelas
 de cinco dias úteis (a mais recente vai de 4 de dezembro de 2026 a
 10 de dezembro de 2026) e o financiamento imobiliário sai em médias mensais.</p>
-<section class="card" aria-labelledby="aviso-t"><h2 id="aviso-t">Antes de ler a tabela</h2>
+<div class="callout callout-warn" role="note">
+<p class="callout-titulo">Antes de ler a tabela</p>
 <p>A ordem é só numérica, da menor para a maior taxa média, e não avalia atendimento, prazo, tarifas ou segurança de nenhuma instituição. A taxa de cada linha é a média dos contratos fechados na janela indicada, ponderada pelo valor contratado: ela não é oferta nem cotação para um contrato novo, e mistura clientes de perfis de risco diferentes, que pagam taxas diferentes na mesma instituição. Para contratar, a comparação é pelo Custo Efetivo Total (CET), que a instituição é obrigada a informar antes da assinatura. O Observatório não recomenda instituição nem operação de crédito.</p>
-</section>
+</div>
 <p class="mut">Cada modalidade tem uma página com a tabela completa de instituições, ordenada da menor
 para a maior taxa média, e a janela de apuração em destaque. Os dados também estão em
 <a href="/dados/">dados abertos</a>, em JSON e CSV. Para estimar o custo de rolar uma dívida com as

@@ -298,28 +298,28 @@ com as séries do Banco Central.</p>
 <p class="resposta">O acumulado de vários meses é a <strong>multiplicação</strong> dos fatores de cada mês, menos 1. Não é a
 soma das taxas. Em 12 meses: acumulado = (1 + t₁ ÷ 100) × (1 + t₂ ÷ 100) × … × (1 + t₁₂ ÷ 100) − 1.</p>
 
-<h2>Exemplo com o IPCA</h2>
+<h2 id="exemplo-com-o-ipca">Exemplo com o IPCA</h2>
 <p>Os três últimos meses do IPCA disponíveis no Observatório:</p>
 <ol><li>Setembro de 2026: 0,82% → fator acumulado 1,0082000000</li><li>Outubro de 2026: 0,14% → fator acumulado 1,0096114800</li><li>Novembro de 2026: 0,36% → fator acumulado 1,0132460813</li></ol>
 <p>O acumulado dos três meses é 1,32%. A soma simples daria 1,32%. A diferença é
 pequena em três meses de inflação baixa, mas cresce com o tempo e com taxas maiores, porque cada mês incide
 sobre o valor já corrigido pelos anteriores.</p>
 
-<h2>Fator e acumulado são a mesma informação</h2>
+<h2 id="fator-e-acumulado-sao-a-mesma-informacao">Fator e acumulado são a mesma informação</h2>
 <p>O fator é 1 + acumulado ÷ 100. Um acumulado de 4,82% é um fator de 1,0481635338.
 Para corrigir ou reajustar um valor, basta multiplicá-lo pelo fator.</p>
 
-<h2>Por que o Observatório pode diferir do número oficial em centésimos</h2>
+<h2 id="por-que-o-observatorio-pode-diferir-do-numero-oficial-em-centesimos">Por que o Observatório pode diferir do número oficial em centésimos</h2>
 <p>O IBGE e a FGV IBRE calculam o acumulado com números-índice, que têm várias casas decimais. A série mensal
 publicada no SGS do Banco Central vem com duas casas. Compor as variações arredondadas pode dar uma diferença de
 um ou dois centésimos de ponto percentual em relação ao acumulado divulgado pelo produtor. Para um contrato, vale
 o número que o contrato manda usar.</p>
 
-<h2>Acumulado negativo</h2>
+<h2 id="acumulado-negativo">Acumulado negativo</h2>
 <p>Quando o índice teve deflação suficiente no período, o fator fica abaixo de 1 e o acumulado é negativo.
 Matematicamente o valor diminuiria. Em contratos, aplicar ou não a redução depende da cláusula.</p>
 
-<h2>De onde vêm os números</h2>
+<h2 id="de-onde-vem-os-numeros">De onde vêm os números</h2>
 <p>As variações mensais saem da API pública do SGS: série 433 (IPCA), 188 (INPC), 189 (IGP-M) e 190 (IGP-DI). A
 coleta tenta rodar de hora em hora e o histórico fica versionado no
 <a href="https://github.com/iosbilario/observatorio-taxas">repositório do projeto</a>, onde dá para refazer

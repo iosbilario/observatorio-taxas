@@ -1,0 +1,59 @@
+/* =========================================================================
+   Aviso metodológico (padrão da família Callout do Refy Design,
+   especificação lida pelo MCP do Refy, @refy-design/web 1.45.1: mensagem
+   contextual com tom semântico, título opcional em negrito, corpo e
+   role="note" padrão; a família é a única estável das três do item 7 do
+   mapa).
+
+   Folha própria, ligada só nas páginas com aviso (quem garante o link é o
+   garante_callout de scripts/sync_nav.py), como acordeao.css (PR #308) e
+   citacao.css (PR #302): entrar na folha compartilhada mudaria o hash de
+   cache de todas as páginas do site.
+
+   Recorte da portagem, registrado no estudo do item 7: dois tons apenas.
+   `note` é o tom de trabalho (metodologia e proveniência com
+   consequência); `warn` é a ressalva que protege o leitor de uma leitura
+   errada do número. Sem `dismissible` (metodologia não é ignorável, e a
+   especificação só permite fechar o que pode ser ignorado), sem `action`,
+   e sem os tons success, danger e upsell, que não têm uso honesto num
+   aviso metodológico deste site.
+
+   Duas formas de uso, um contrato só:
+   - o componente emitido, .callout com .callout-note ou .callout-warn e
+     .callout-titulo opcional (a ressalva das páginas de juros por banco);
+   - o gancho que já existia no HTML, .aviso, que nasce `note` e ganha
+     `warn` com a classe a mais (as ressalvas das calculadoras). Antes
+     desta folha, .aviso não tinha regra em nenhuma folha do site e o
+     aviso saía como parágrafo comum.
+
+   Cor e fundo vêm dos tokens do Tema Vidro (--papel, --papel-70, --linha,
+   --carimbo), nunca de valores soltos: o tom entra pela variável
+   --callout-cor de cada tom, e o fundo é a mistura dela sobre a página,
+   no espírito dos tokens da família (--callout-note-background e afins,
+   que a folha de tokens vendorizada declara sem valor de tema). Sem
+   JavaScript o aviso é só HTML e CSS: nasce visível e legível.
+   ========================================================================= */
+.callout, .aviso {
+  --callout-cor: var(--papel-70);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--callout-cor);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--callout-cor) 7%, transparent);
+  padding: .8rem 1rem;
+  margin: 0 0 1rem;
+  color: var(--papel-70);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.callout-warn, .aviso.warn {
+  --callout-cor: var(--carimbo);
+  background: color-mix(in srgb, var(--callout-cor) 10%, transparent);
+}
+.callout p, .aviso p { margin: 0 0 .4rem; }
+.callout p:last-child, .aviso p:last-child { margin-bottom: 0; }
+.callout strong, .aviso strong { color: var(--papel); }
+.callout-titulo {
+  color: var(--papel); font-weight: 600; font-size: .95rem;
+  margin: 0 0 .3rem;
+}
+.callout a, .aviso a { color: var(--carimbo); }

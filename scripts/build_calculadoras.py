@@ -510,7 +510,7 @@ def pagina_comparador(regras: dict, pad: dict) -> str:
 <h1>Comparador de renda fixa: CDB, Tesouro, LCI e LCA líquidos</h1>
 <p class="lead">A mesma taxa e o mesmo prazo nos quatro produtos. A diferença que aparece é o imposto
 e a custódia, com a memória de cálculo aberta e a lei de cada número.</p>
-<p class="aviso">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria fiscal
+<p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria fiscal
 nem recomendação de investimento.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Comparação</h2>
 <form id="form-rf" class="ctrl" novalidate>
@@ -641,7 +641,7 @@ def pagina_darf(regras: dict, selic: dict) -> str:
 <h1>DARF em atraso: multa e juros</h1>
 <p class="lead">O valor do tributo, o vencimento e a data do pagamento. A página devolve a multa de
 mora e os juros pela Selic mensal, com a memória de cálculo aberta e a lei de cada número.</p>
-<p class="aviso">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
+<p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
 fiscal. O cálculo oficial é o do Sicalc, da Receita Federal, e é lá que o DARF é emitido.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Cálculo</h2>
 <form id="form-darf" class="ctrl" novalidate>
@@ -920,7 +920,7 @@ def pagina_credito(regras: dict, modalidades: list, coletado_em: str) -> str:
 <p class="lead">O valor, a taxa e o prazo. A página devolve a parcela nos dois sistemas, o IOF do
 crédito à pessoa física aberto nas duas partes, o CET pela fórmula oficial e a tabela de
 amortização completa, com a memória de cálculo aberta.</p>
-<p class="aviso">Simulação de custo com as regras citadas, conferidas em {conferido_br}. Não é oferta
+<p class="aviso warn" role="note">Simulação de custo com as regras citadas, conferidas em {conferido_br}. Não é oferta
 de crédito, não é análise de crédito e não recomenda instituição nem operação. O CET que vale é o
 do demonstrativo da instituição na proposta real.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Simulação</h2>
@@ -1127,7 +1127,7 @@ def pagina_preco_medio(regras: dict) -> str:
 <p class="lead">As compras e as vendas do mês, com os custos de cada operação. A página devolve o
 preço médio por ativo, o resultado de cada caixa (comum e day trade), a isenção de R$ 20 mil quando
 ela se aplica, a compensação de prejuízos e o DARF 6015 estimado, com a memória de cálculo aberta.</p>
-<p class="aviso">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
+<p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
 fiscal. A apuração oficial de renda variável é o ReVar, da Receita Federal com a B3.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Operações do mês</h2>
 <form id="form-bolsa" class="ctrl" novalidate>
@@ -1239,7 +1239,7 @@ def pagina_hub() -> str:
 <h1>Calculadoras</h1>
 <p class="lead">Ferramentas públicas e gratuitas, sem cadastro, que rodam no seu navegador e mostram a
 memória de cálculo. Nada do que você digita é guardado.</p>
-<p class="aviso">As calculadoras tributárias são simulações com as regras citadas em cada página, e não
+<p class="aviso warn" role="note">As calculadoras tributárias são simulações com as regras citadas em cada página, e não
 consultoria fiscal nem apuração oficial.</p>
 {cards}
 </article>"""

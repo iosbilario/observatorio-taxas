@@ -16,8 +16,8 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/calculadoras/": {
-  "hash": "f1d855b835a38604",
-  "lastmod": "2026-12-28"
+  "hash": "9e2ed4360099286c",
+  "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/calendario/": {
   "hash": "1a62eb71c3f6eae8",
@@ -352,7 +352,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
-  "hash": "5e4f4446e852b1f2",
+  "hash": "a5000d2ae97d58dc",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
@@ -392,7 +392,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/darf-em-atraso/": {
-  "hash": "d3c8f6f94979fe41",
+  "hash": "5207feec5ee60932",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/divulgacoes/": {
@@ -444,7 +444,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/": {
-  "hash": "7c22c69489e3af29",
+  "hash": "a34d6c1886a752da",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/en/": {
@@ -692,27 +692,27 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/guias/como-calcular-acumulado/": {
-  "hash": "f05b8a5b13a80359",
+  "hash": "8807901942a42d84",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/guias/correcao-monetaria/": {
-  "hash": "e6c839d1ec0446a1",
+  "hash": "be72f094e19dd315",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/guias/dolar-ptax/": {
-  "hash": "1a7e86a31f2772e0",
+  "hash": "f0e8b07572a5113d",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/guias/ipca-igpm-inpc-igpdi/": {
-  "hash": "22ce6e14fc91aa9f",
+  "hash": "f87802cc449c0fa8",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/guias/reajuste-de-aluguel/": {
-  "hash": "ed033070990a4e78",
+  "hash": "1016868a23688e39",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/guias/selic/": {
-  "hash": "a689a332e7559c68",
+  "hash": "c650b3f108eaa6ea",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/imprensa/": {
@@ -1744,7 +1744,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/preco-medio/": {
-  "hash": "ada02602fa72a591",
+  "hash": "e0b735899e8869fb",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/privacidade/": {
@@ -4260,123 +4260,123 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/": {
-  "hash": "80d868e92cceacfe",
-  "lastmod": "2026-12-28"
+  "hash": "a16e71ea3068a616",
+  "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/adiantamento-sobre-contratos-de-cambio/": {
-  "hash": "c809e3cbbbade369",
+  "hash": "fa57847525a59f8c",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/antecipacao-de-faturas-de-cartao/": {
-  "hash": "29f9bdbd441c7bce",
+  "hash": "ab3b9af305b3d986",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/aquisicao-de-outros-bens/": {
-  "hash": "f7b4fa30fffaa235",
+  "hash": "eadf946750c7622e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/arrendamento-mercantil-de-veiculos/": {
-  "hash": "3251b58789ea6213",
+  "hash": "0aa3b27085fbe414",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-acima-de-365-dias-pessoa-juridica/": {
-  "hash": "a3313c1da3df87a2",
+  "hash": "7ebf2b82aed6d269",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-acima-de-365-dias-pos-fixado-pessoa-juridica/": {
-  "hash": "f0b4af84a5a42ccf",
+  "hash": "80a8dbfbc11c82bf",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-ate-365-dias-pessoa-juridica/": {
-  "hash": "8f2f6580772670fb",
+  "hash": "ac7e2b0ff5e86f29",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/capital-de-giro-ate-365-dias-pos-fixado-pessoa-juridica/": {
-  "hash": "3d4e3b0726bb176a",
+  "hash": "ec1ad194324cd3b9",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/cartao-de-credito-parcelado-pessoa-fisica/": {
-  "hash": "c739f7ff59bb68b0",
+  "hash": "8e022e1df5c35dc5",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/cartao-de-credito-rotativo-pessoa-fisica/": {
-  "hash": "9bd0c8b911903683",
+  "hash": "8156f5091ecfdb5c",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/cheque-especial-pessoa-fisica/": {
-  "hash": "dc27b19db479e45b",
+  "hash": "d2a91ec3d2dfc85a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/cheque-especial-pessoa-juridica/": {
-  "hash": "cc7f53168474054c",
+  "hash": "ee6174b665726680",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/conta-garantida-pessoa-juridica/": {
-  "hash": "d72c8dc08cfc0d63",
+  "hash": "bbe3f17b5fa48290",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/conta-garantida-pos-fixado-pessoa-juridica/": {
-  "hash": "af50009a97018edc",
+  "hash": "a1c0b32efcf4d44e",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-inss/": {
-  "hash": "c380d02e5b536f63",
+  "hash": "898b85419d27dfbe",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-privado/": {
-  "hash": "8caec33429dc94e6",
+  "hash": "c414e68e6273a94a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-consignado-publico/": {
-  "hash": "bb742f0ccbaed37c",
+  "hash": "92e2990cbf6996ba",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/credito-pessoal-nao-consignado/": {
-  "hash": "9eefbeef73eaa76d",
+  "hash": "7751ec5fb2923d81",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-cheques-pessoa-fisica/": {
-  "hash": "189a4c251b56461f",
+  "hash": "c83bee22ddd6ccac",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-cheques-pessoa-juridica/": {
-  "hash": "7e5e8c9b31efab32",
+  "hash": "921bacee57b1ce51",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/desconto-de-duplicatas/": {
-  "hash": "c975f4202432d779",
+  "hash": "10ed2b3de0c466d2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-de-veiculos/": {
-  "hash": "7121438bdfc4a229",
+  "hash": "bca30581229e0181",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-ipca/": {
-  "hash": "e6f7eda4a4b86095",
+  "hash": "ff0ef631ee2905f9",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-prefixado/": {
-  "hash": "eb6940326eccba57",
+  "hash": "ef4d9f94262a2416",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-de-mercado-tr/": {
-  "hash": "13cfcb93151b45c8",
+  "hash": "e331f254a1a7b916",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-ipca/": {
-  "hash": "2b4a43402a026173",
+  "hash": "471057bfa4dcda42",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-prefixado/": {
-  "hash": "a59145b7b41860e6",
+  "hash": "8cad618ce696f0ae",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/financiamento-imobiliario-taxas-reguladas-tr/": {
-  "hash": "ef2dcba0417d02c5",
+  "hash": "d6606dd2baf0655a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/taxas-de-juros/vendor/": {
-  "hash": "3a213d2e75b97073",
+  "hash": "d7ebb8ab77fbc1e2",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/termos/": {

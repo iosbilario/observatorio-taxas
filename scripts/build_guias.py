@@ -17,7 +17,9 @@ sync_nav.py.
 
 from __future__ import annotations
 
+import re
 import sys
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -114,6 +116,42 @@ produzidos pelo IBGE; IGP-M e IGP-DI pela FGV IBRE. Não é recomendação finan
 """
 
 
+def _slug_secao(titulo_html: str) -> str:
+    """Slug da âncora de uma seção, derivado do título dela: sem a numeração
+    inicial ("1. ", "2. "…), sem acento, com o resto virando hífen. Derivar
+    do título é o que mantém a âncora estável entre coletas: o texto da
+    seção não muda quando os números de exemplo mudam."""
+    texto = re.sub(r"<[^>]+>", "", titulo_html)
+    texto = re.sub(r"^\s*\d+\.\s*", "", texto)
+    texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", texto.lower()).strip("-")
+
+
+def ancorar_secoes(corpo: str) -> str:
+    """id âncora nos <h2> de conteúdo do corpo de um guia.
+
+    É a adoção parcial do template article-01 do Refy (estudo do item 7
+    do mapa): os guias têm de 400 a 515 palavras e 5 a 6 seções, tamanho
+    em que a trilha lateral com scrollspy do template é cerimônia. O que
+    vale agora é o substrato que ele pressupõe: com âncora, as páginas de
+    série, os FAQs e as calculadoras linkam a seção exata de um guia, e
+    um sumário futuro nasce pronto. O template inteiro (Prose +
+    TableOfContents) volta à mesa se nascer um guia longo, acima de
+    1.200 palavras ou de 8 seções: esse é o gatilho registrado no estudo.
+    Sem sumário visível, sem JavaScript novo, sem mudança de layout.
+    Título repetido na mesma página ganha sufixo -2, -3… por segurança."""
+    vistos: dict[str, int] = {}
+
+    def troca(m: re.Match) -> str:
+        base = _slug_secao(m.group(1))
+        n = vistos.get(base, 0) + 1
+        vistos[base] = n
+        slug = base if n == 1 else f"{base}-{n}"
+        return f'<h2 id="{slug}">{m.group(1)}</h2>'
+
+    return re.sub(r"<h2>(.*?)</h2>", troca, corpo, flags=re.S)
+
+
 def pagina(slug: str, titulo: str, h1: str, desc: str, corpo: str, perguntas: list[tuple[str, str]],
            atualizado: date) -> str:
     url = f"{URL_HUB}{slug}/"
@@ -135,7 +173,7 @@ def pagina(slug: str, titulo: str, h1: str, desc: str, corpo: str, perguntas: li
 <p class="mut">Por Leandro Borges Pereira, do Observatório de Taxas. Números de exemplo atualizados em <time datetime="{atualizado.isoformat()}">{dia(atualizado)}</time>
 com as séries do Banco Central.</p>
 </header>
-{corpo}
+{ancorar_secoes(corpo)}
 {faq_html(perguntas)}
 <p class="mut"><a href="../">Todos os guias</a></p>
 </article>

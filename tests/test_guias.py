@@ -141,5 +141,75 @@ class Guias(unittest.TestCase):
             self.assertIn(f"<loc>https://observatoriodetaxas.tec.br/guias/{s}/</loc>", sitemap)
 
 
+class AncorasDasSecoes(unittest.TestCase):
+    """Adoção parcial do article-01 do Refy (estudo do item 7 do mapa):
+    os h2 de conteúdo dos guias ganham id âncora derivado do título, para
+    séries, FAQs e calculadoras linkarem a seção exata. Sem sumário
+    visível e sem JavaScript: a âncora é o substrato, e o template
+    inteiro só volta à mesa num guia longo (gatilho no estudo)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.saida = build_guias.gerar()
+
+    def test_slug_derivado_do_titulo(self):
+        casos = {
+            "1. Ache o índice e a data no contrato": "ache-o-indice-e-a-data-no-contrato",
+            "2. Pegue o acumulado de 12 meses certo": "pegue-o-acumulado-de-12-meses-certo",
+            "3. Faça a conta": "faca-a-conta",
+            "E se o acumulado for negativo?": "e-se-o-acumulado-for-negativo",
+            "Correção não é juros": "correcao-nao-e-juros",
+            "De onde vêm os números": "de-onde-vem-os-numeros",
+        }
+        for titulo, esperado in casos.items():
+            with self.subTest(titulo=titulo):
+                self.assertEqual(build_guias._slug_secao(titulo), esperado)
+
+    def test_ancorar_repetido_ganha_sufixo(self):
+        corpo = "<h2>Qual usar</h2><p>x</p><h2>Qual usar</h2>"
+        saida = build_guias.ancorar_secoes(corpo)
+        self.assertIn('<h2 id="qual-usar">Qual usar</h2>', saida)
+        self.assertIn('<h2 id="qual-usar-2">Qual usar</h2>', saida)
+
+    def test_ids_travados_do_guia_do_aluguel(self):
+        html = self.saida["guias/reajuste-de-aluguel/index.html"]
+        for ancora in ("ache-o-indice-e-a-data-no-contrato",
+                       "pegue-o-acumulado-de-12-meses-certo",
+                       "faca-a-conta",
+                       "igp-m-ou-ipca-quanto-muda",
+                       "e-se-o-acumulado-for-negativo"):
+            with self.subTest(ancora=ancora):
+                self.assertIn(f'<h2 id="{ancora}">', html)
+
+    def test_ids_travados_do_guia_do_acumulado(self):
+        html = self.saida["guias/como-calcular-acumulado/index.html"]
+        for ancora in ("exemplo-com-o-ipca",
+                       "fator-e-acumulado-sao-a-mesma-informacao",
+                       "por-que-o-observatorio-pode-diferir-do-numero-oficial-em-centesimos",
+                       "acumulado-negativo",
+                       "de-onde-vem-os-numeros"):
+            with self.subTest(ancora=ancora):
+                self.assertIn(f'<h2 id="{ancora}">', html)
+
+    def test_todo_h2_de_conteudo_tem_id_e_os_ids_sao_unicos(self):
+        for s in SLUGS:
+            html = self.saida[f"guias/{s}/index.html"]
+            with self.subTest(guia=s):
+                self.assertNotIn("<h2>", html)
+                ids = re.findall(r'<h2 id="([^"]+)">', html)
+                # O h2 do FAQ (faq-t) já tinha id e continua lá; os de
+                # conteúdo são os demais, sempre em slug puro.
+                self.assertIn("faq-t", ids)
+                conteudo = [i for i in ids if i != "faq-t"]
+                self.assertGreaterEqual(len(conteudo), 4, s)
+                self.assertEqual(len(ids), len(set(ids)), s)
+                for ancora in conteudo:
+                    self.assertRegex(ancora, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+    def test_hub_nao_ganha_ancora(self):
+        # O hub não tem h2 de conteúdo: nada muda nele.
+        self.assertNotIn("<h2", self.saida["guias/index.html"])
+
+
 if __name__ == "__main__":
     unittest.main()

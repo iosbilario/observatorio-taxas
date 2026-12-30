@@ -92,6 +92,10 @@ CURTOS = {
     "financiamento-imobiliario-taxas-reguladas-ipca": "Imobiliário regulado (IPCA)",
 }
 
+# A ressalva sai no padrão Callout do Refy (estudo do item 7 do mapa):
+# tom warn, título curto e role="note", na folha docs/callout.css. É o
+# aviso que protege o leitor de ler a média como oferta; o texto é o
+# mesmo de antes, só a estrutura e a apresentação mudaram.
 AVISO_TITULO = "Antes de ler a tabela"
 AVISO = (
     "A ordem é só numérica, da menor para a maior taxa média, e não avalia atendimento, prazo, "
@@ -365,9 +369,10 @@ Mediana das instituições: <strong>{fmt_pct(r['mediana'])}</strong> ao mês.
 Maior: <strong>{fmt_pct(r['maior'])}</strong> ao mês. Instituições na janela: <strong>{r['n']}</strong>.</p>
 <p><a class="pill" href="/taxas-de-juros/">Todas as modalidades</a>
 <a class="pill" href="/dados/">Baixar os dados</a></p></section>
-<section class="card" aria-labelledby="aviso-t"><h2 id="aviso-t">{AVISO_TITULO}</h2>
+<div class="callout callout-warn" role="note">
+<p class="callout-titulo">{AVISO_TITULO}</p>
 <p>{AVISO}</p>
-</section>
+</div>
 <section class="card" aria-labelledby="tab-t"><h2 id="tab-t">As instituições, da menor para a maior taxa média</h2>
 <div class="tabela-controles" data-tabela-controles hidden>
 <p class="tabela-dica">Ordene por qualquer coluna nos cabeçalhos, ou busque a instituição pelo nome.
@@ -456,9 +461,10 @@ def pagina_indice(retrato: dict) -> str:
 janela mais recente publicada pelo Banco Central do Brasil. As modalidades de crédito andam em janelas
 de cinco dias úteis (a mais recente vai de {e(data_extensa(janela_diaria['inicio']))} a
 {e(data_extensa(janela_diaria['fim']))}) e o financiamento imobiliário sai em médias mensais.</p>
-<section class="card" aria-labelledby="aviso-t"><h2 id="aviso-t">{AVISO_TITULO}</h2>
+<div class="callout callout-warn" role="note">
+<p class="callout-titulo">{AVISO_TITULO}</p>
 <p>{AVISO}</p>
-</section>
+</div>
 <p class="mut">Cada modalidade tem uma página com a tabela completa de instituições, ordenada da menor
 para a maior taxa média, e a janela de apuração em destaque. Os dados também estão em
 <a href="/dados/">dados abertos</a>, em JSON e CSV. Para estimar o custo de rolar uma dívida com as
