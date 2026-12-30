@@ -1811,3 +1811,5 @@
     ↳ Câmbio EUR/BRL - venda: caiu de 6,0546 para 6,0288.
 [2026-12-30 17:17:28 +0000] Câmbio USD/BRL - venda: 5.6797 -> 5.6768
     ↳ Câmbio USD/BRL - venda: caiu de 5,6797 para 5,6768.
+[2026-12-30 23:17:34 +0000] Estoque de empregos formais - Novo CAGED (vínculos): 48371798.00 -> 48359047.00
+    ↳ Estoque de empregos formais - Novo CAGED (vínculos): caiu de 48371798 para 48359047.

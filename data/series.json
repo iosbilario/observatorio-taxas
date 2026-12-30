@@ -281,13 +281,13 @@
   },
   {
     "codigo": 28763,
-    "data_referencia": "01/10/2026",
+    "data_referencia": "01/11/2026",
     "grupo": "Atividade & Emprego",
     "nome": "Estoque de empregos formais - Novo CAGED (vínculos)",
-    "pontos": 142,
-    "ultima_mudanca": "01/10/2026",
-    "ultima_mudanca_em": null,
-    "valor_atual": "48374598.00"
+    "pontos": 143,
+    "ultima_mudanca": "01/11/2026",
+    "ultima_mudanca_em": "2026-12-30T20:17:34-03:00",
+    "valor_atual": "48359047.00"
   },
   {
     "codigo": 24369,

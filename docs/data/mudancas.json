@@ -1,6 +1,73 @@
 {
   "coletas": [
     {
+      "base": "9a2c716df498158a1999066309d21165931fb511",
+      "commit": null,
+      "gerado_em": "2026-12-30T20:18:09-03:00",
+      "novas": [
+        {
+          "antes": "48371798.00",
+          "antes_data": "01/10/2026",
+          "codigo": 28763,
+          "data": "01/11/2026",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)",
+          "valor": "48359047.00"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "47803024.00",
+          "codigo": 28763,
+          "data": "01/04/2026",
+          "depois": "47801167.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "47885501.00",
+          "codigo": 28763,
+          "data": "01/05/2026",
+          "depois": "47882588.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "48023603.00",
+          "codigo": 28763,
+          "data": "01/06/2026",
+          "depois": "48018771.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "48081122.00",
+          "codigo": 28763,
+          "data": "01/07/2026",
+          "depois": "48076449.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "48247525.00",
+          "codigo": 28763,
+          "data": "01/08/2026",
+          "depois": "48243591.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "48371327.00",
+          "codigo": 28763,
+          "data": "01/09/2026",
+          "depois": "48371087.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        },
+        {
+          "antes": "48374598.00",
+          "codigo": 28763,
+          "data": "01/10/2026",
+          "depois": "48371798.00",
+          "nome": "Estoque de empregos formais - Novo CAGED (vínculos)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "105c53dd7f2d783b4672bc64c80f641da1f329bc",
       "commit": "9a2c716df498158a1999066309d21165931fb511",
       "gerado_em": "2026-12-30T19:18:05-03:00",
@@ -1081,31 +1148,6 @@
           "data": "23/12/2026",
           "nome": "Câmbio EUR/BRL - venda",
           "valor": "6.0358000"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "0881bcb2fe3ee1134ad01c6b44ef6f9823f0649b",
-      "commit": "8d0e1dd83c7970e2ad52afe2fdc4207e0c14e337",
-      "gerado_em": "2026-12-23T10:17:59-03:00",
-      "novas": [
-        {
-          "antes": "0.22",
-          "antes_data": "01/11/2026",
-          "codigo": 7478,
-          "data": "01/12/2026",
-          "nome": "IPCA-15 - variação mensal (%)",
-          "valor": "0.67"
-        },
-        {
-          "antes": "355811",
-          "antes_data": "21/12/2026",
-          "codigo": 13621,
-          "data": "22/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "355728"
         }
       ],
       "revisoes": [],

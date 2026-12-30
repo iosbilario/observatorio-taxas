@@ -760,7 +760,7 @@
    "competencia": "2026-12",
    "data_prevista": "2026-12-23",
    "datas_anteriores": [],
-   "detectado_em": "2026-12-23T10:17:59-03:00",
+   "detectado_em": null,
    "divulgacao_oficial": null,
    "estado": "publicado",
    "familia": "ipca15",
