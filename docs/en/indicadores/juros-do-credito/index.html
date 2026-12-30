@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://observatoriodetaxas.tec.br/en/indicadores/juros-do-credito/"/>
 <meta property="og:image" content="https://observatoriodetaxas.tec.br/og-image.png"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://observatoriodetaxas.tec.br/en/indicadores/juros-do-credito/#dataset", "name": "Average credit interest rate — historical series (SGS 20714)", "description": "Volume-weighted average interest rate on new credit operations contracted in the month across the financial system. SGS series 20714 from the Central Bank of Brazil, collected and versioned by Observatório de Taxas since 2015.", "url": "https://observatoriodetaxas.tec.br/en/indicadores/juros-do-credito/", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Central Bank of Brazil"}, "provider": {"@type": "Organization", "name": "Central Bank of Brazil"}, "license": "https://opendatacommons.org/licenses/odbl/1-0/", "spatialCoverage": "Brazil", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://observatoriodetaxas.tec.br/data/20714_history.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://observatoriodetaxas.tec.br/data/20714_history.csv"}], "temporalCoverage": "2015-01-01/.."}</script>
-<style>
+<link rel="stylesheet" href="../../../serie.css"/><style>
 /* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -222,9 +222,12 @@ footer a{color:var(--papel-70)}
 <h1>Average credit interest rate</h1>
 <p class="lead">Volume-weighted average interest rate on new credit operations contracted in the month across the financial system.</p>
 <section class="card" aria-label="Latest value">
-<p class="big">33.23% per year</p>
-<p>Reference date: <strong>November 1, 2026</strong> · Producer: Central Bank of Brazil ·
+<div class="stat">
+<span class="stat-rotulo">Latest value</span>
+<p class="stat-valor"><strong>33.23</strong><span class="stat-unidade">% per year</span></p>
+<p class="stat-desc">Reference date: <strong>November 1, 2026</strong> · Producer: Central Bank of Brazil ·
 Source: SGS series 20714 from the Central Bank of Brazil.</p>
+</div>
 <p class="mut"><strong>Revised on December 28, 2026:</strong> the value for August 1, 2026 changed from 32.22% per year to 32.21% per year at the source. <a href="https://observatoriodetaxas.tec.br/mudancas/">What changed in each collection</a> (in Portuguese).</p><p class="mut">Collection is attempted every hour and versioned in Git since 2015. Every change is an auditable commit.</p>
 </section>
 <section class="card"><h2>What to do with this number</h2><ul><li><a href="https://observatoriodetaxas.tec.br/en/indicadores/inadimplencia/">Credit delinquency rate</a><p>The overdue share of the portfolio.</p></li><li><a href="https://observatoriodetaxas.tec.br/en/indicadores/saldo-de-credito/">Total credit balance</a><p>The size of the credit portfolio.</p></li></ul></section>
@@ -238,14 +241,14 @@ Source: SGS series 20714 from the Central Bank of Brazil.</p>
 </section>
 <section class="card">
 <h2>Technical sheet</h2>
-<table><caption>Technical sheet of Average credit interest rate</caption><tbody>
-<tr><td>Producer</td><td>Central Bank of Brazil</td></tr>
-<tr><td>Source series</td><td>SGS 20714 (Central Bank of Brazil)</td></tr>
-<tr><td>Unit</td><td>% per year</td></tr>
-<tr><td>License</td><td><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></td></tr>
-<tr><td>Open data</td><td><a href="https://observatoriodetaxas.tec.br/data/20714_history.json">JSON</a> ·
-<a href="https://observatoriodetaxas.tec.br/data/20714_history.csv">CSV</a></td></tr>
-</tbody></table>
+<dl class="kv kv-cols">
+<div class="kv-item"><dt>Producer</dt><dd>Central Bank of Brazil</dd></div>
+<div class="kv-item"><dt>Source series</dt><dd>SGS 20714 (Central Bank of Brazil)</dd></div>
+<div class="kv-item"><dt>Unit</dt><dd>% per year</dd></div>
+<div class="kv-item"><dt>License</dt><dd><a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></dd></div>
+<div class="kv-item"><dt>Open data</dt><dd><a href="https://observatoriodetaxas.tec.br/data/20714_history.json">JSON</a> ·
+<a href="https://observatoriodetaxas.tec.br/data/20714_history.csv">CSV</a></dd></div>
+</dl>
 </section>
 <p class="mut">Portuguese version with chart and full history:
 <a href="https://observatoriodetaxas.tec.br/indicadores/juros-do-credito/">observatoriodetaxas.tec.br/indicadores/juros-do-credito/</a></p>
