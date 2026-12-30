@@ -714,6 +714,13 @@
   },
   {
    "t": "pagina",
+   "n": "Índice de Combustíveis por Estado (ICE-UF)",
+   "u": "combustiveis/indice/",
+   "x": "Roraima com 116,4 (Brasil = 100)",
+   "k": "indice combustiveis estado uf ice-uf ranking gasolina botijao glp mais caro barato anp"
+  },
+  {
+   "t": "pagina",
    "n": "Notícias",
    "u": "noticias/",
    "x": "análises com os dados do site",

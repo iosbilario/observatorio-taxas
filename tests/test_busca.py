@@ -46,7 +46,7 @@ import build_indicadores as bi  # noqa: E402
 
 INDICE = json.loads((DOCS / "data" / "busca.json").read_text(encoding="utf-8"))
 ITENS = INDICE["itens"]
-FORA = {"embed.html", "embed-correcao.html", "admin/index.html"}
+FORA = {"embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html"}
 
 
 def normaliza(s: str) -> str:

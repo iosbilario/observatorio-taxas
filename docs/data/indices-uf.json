@@ -1,0 +1,7409 @@
+{
+ "indice": "ICE-UF",
+ "nome": "Índice de Combustíveis por Estado (ICE-UF)",
+ "descricao": "Quanto os combustíveis pesam em cada estado em relação ao Brasil (Brasil = 100), no recorte gasolina comum e botijão de gás (GLP P13), calculado das médias mensais oficiais do Levantamento de Preços de Combustíveis da ANP.",
+ "fonte": {
+  "nome": "Levantamento de Preços de Combustíveis (LPC)",
+  "publicador": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+  "pagina_semanas": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
+  "pagina_historica": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/serie-historica-do-levantamento-de-precos",
+  "base_legal": "Decreto nº 8.777/2016 (Política de Dados Abertos do Poder Executivo federal)",
+  "termos": "Dados abertos, com reutilização livre e atribuição à ANP. A agência não nomeia uma licença fechada para a série; o Plano de Dados Abertos da ANP 2026-2028 tem por objetivo ampliar a reutilização dos dados públicos."
+ },
+ "gerado_de": "data/combustiveis.json",
+ "metodologia": {
+  "versao": 1,
+  "formula": "ICE-UF = 0,45 × A + 0,35 × B + 0,20 × D",
+  "base": "Brasil = 100",
+  "granularidade": "mensal",
+  "recorte": [
+   "gasolina-comum",
+   "glp"
+  ],
+  "componentes": {
+   "a_gasolina": {
+    "peso": 0.45,
+    "descricao": "Preço médio mensal da gasolina comum na UF dividido pelo preço médio mensal do Brasil, vezes 100."
+   },
+   "b_glp": {
+    "peso": 0.35,
+    "descricao": "Preço médio mensal do botijão de gás (GLP P13) na UF dividido pelo preço médio mensal do Brasil, vezes 100."
+   },
+   "d_variacao_12m": {
+    "peso": 0.2,
+    "descricao": "Média, dos dois produtos, de (1 + variação de 12 meses da UF) dividido por (1 + variação de 12 meses do Brasil), vezes 100."
+   }
+  },
+  "fora_da_nota": "A dispersão interna de preços da UF (coeficiente de variação dos preços semanais dentro do estado) não entra na nota: nas UFs de amostra semanal curta ela é ruidosa demais para pontuar. Ela aparece como informação na ficha do estado, com o número de postos pesquisados.",
+  "regra_de_revisao": "A edição publicada de um mês nunca é reescrita. Se a ANP revisar preços mensais de um mês já publicado, a edição fica como saiu, a revisão é anotada no registro de mudanças deste arquivo e entra no cálculo das edições seguintes."
+ },
+ "edicoes": [
+  {
+   "mes": "2025-11",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.17,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 110.34,
+      "glp_uf_12m": 106.84,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 112.6,
+     "componentes": {
+      "a_gasolina": 120.1,
+      "b_glp": 111.5,
+      "d_variacao_12m": 97.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.41,
+      "gasolina_uf_12m": 7.47,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 122.98,
+      "glp_uf_12m": 121.95,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 99.3,
+     "componentes": {
+      "a_gasolina": 101.0,
+      "b_glp": 95.7,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.23,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 105.56,
+      "glp_uf_12m": 99.8,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 104.3,
+     "componentes": {
+      "a_gasolina": 98.1,
+      "b_glp": 114.3,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.05,
+      "gasolina_uf_12m": 5.91,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 126.12,
+      "glp_uf_12m": 121.12,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 110.3,
+     "componentes": {
+      "a_gasolina": 113.6,
+      "b_glp": 113.5,
+      "d_variacao_12m": 97.4
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 7.01,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 125.19,
+      "glp_uf_12m": 126.28,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 101.6,
+      "b_glp": 103.6,
+      "d_variacao_12m": 96.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.27,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 114.35,
+      "glp_uf_12m": 119.06,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 102.1,
+     "componentes": {
+      "a_gasolina": 100.2,
+      "b_glp": 103.9,
+      "d_variacao_12m": 103.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.18,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 114.65,
+      "glp_uf_12m": 104.81,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 99.5,
+     "componentes": {
+      "a_gasolina": 102.9,
+      "b_glp": 94.2,
+      "d_variacao_12m": 101.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.13,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 103.91,
+      "glp_uf_12m": 100.91,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.0,
+     "componentes": {
+      "a_gasolina": 101.0,
+      "b_glp": 90.6,
+      "d_variacao_12m": 99.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.23,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 99.96,
+      "glp_uf_12m": 96.93,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 102.6,
+     "componentes": {
+      "a_gasolina": 103.1,
+      "b_glp": 101.8,
+      "d_variacao_12m": 102.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 6.03,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 112.32,
+      "glp_uf_12m": 107.05,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 95.0,
+      "b_glp": 108.3,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 5.86,
+      "gasolina_uf_12m": 5.82,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 119.45,
+      "glp_uf_12m": 109.6,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 105.1,
+     "componentes": {
+      "a_gasolina": 102.3,
+      "b_glp": 110.5,
+      "d_variacao_12m": 102.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.31,
+      "gasolina_uf_12m": 6.11,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 121.9,
+      "glp_uf_12m": 115.33,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 98.9,
+     "componentes": {
+      "a_gasolina": 96.1,
+      "b_glp": 102.1,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 5.93,
+      "gasolina_uf_12m": 5.93,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 112.71,
+      "glp_uf_12m": 109.14,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 97.9,
+     "componentes": {
+      "a_gasolina": 96.9,
+      "b_glp": 98.3,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 5.98,
+      "gasolina_uf_12m": 6.09,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 108.48,
+      "glp_uf_12m": 103.49,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 101.0,
+      "b_glp": 102.3,
+      "d_variacao_12m": 99.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.23,
+      "gasolina_uf_12m": 6.17,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 112.9,
+      "glp_uf_12m": 110.98,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.1,
+     "componentes": {
+      "a_gasolina": 95.1,
+      "b_glp": 96.1,
+      "d_variacao_12m": 98.0
+     },
+     "insumos": {
+      "gasolina_uf": 5.87,
+      "gasolina_uf_12m": 5.91,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 106.09,
+      "glp_uf_12m": 104.93,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 104.7,
+      "b_glp": 96.9,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.46,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 106.96,
+      "glp_uf_12m": 103.71,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 97.7,
+     "componentes": {
+      "a_gasolina": 101.6,
+      "b_glp": 89.7,
+      "d_variacao_12m": 102.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.27,
+      "gasolina_uf_12m": 6.12,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 99.03,
+      "glp_uf_12m": 92.35,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 95.9,
+     "componentes": {
+      "a_gasolina": 93.4,
+      "b_glp": 97.6,
+      "d_variacao_12m": 98.7
+     },
+     "insumos": {
+      "gasolina_uf": 5.76,
+      "gasolina_uf_12m": 5.88,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 107.74,
+      "glp_uf_12m": 103.74,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 95.8,
+     "componentes": {
+      "a_gasolina": 98.9,
+      "b_glp": 89.7,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.1,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 98.93,
+      "glp_uf_12m": 96.55,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 96.8,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 94.7,
+      "d_variacao_12m": 97.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.06,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 104.54,
+      "glp_uf_12m": 102.31,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 101.9,
+     "componentes": {
+      "a_gasolina": 99.8,
+      "b_glp": 104.5,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.16,
+      "gasolina_uf_12m": 6.03,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 115.3,
+      "glp_uf_12m": 108.82,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 107.5,
+     "componentes": {
+      "a_gasolina": 110.4,
+      "b_glp": 110.2,
+      "d_variacao_12m": 96.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.81,
+      "gasolina_uf_12m": 7.16,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 121.56,
+      "glp_uf_12m": 118.86,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.1,
+     "componentes": {
+      "a_gasolina": 112.6,
+      "b_glp": 126.9,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.95,
+      "gasolina_uf_12m": 6.83,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 140.04,
+      "glp_uf_12m": 136.06,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 103.4,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 108.3,
+      "d_variacao_12m": 98.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.28,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 119.51,
+      "glp_uf_12m": 117.95,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.4,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 101.1,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.04,
+      "gasolina_uf_12m": 5.94,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 111.5,
+      "glp_uf_12m": 108.61,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 102.6,
+     "componentes": {
+      "a_gasolina": 105.5,
+      "b_glp": 98.1,
+      "d_variacao_12m": 103.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.08,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 108.27,
+      "glp_uf_12m": 103.35,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.0,
+     "componentes": {
+      "a_gasolina": 105.2,
+      "b_glp": 116.6,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.49,
+      "gasolina_uf_12m": 6.49,
+      "gasolina_brasil": 6.17,
+      "gasolina_brasil_12m": 6.1,
+      "glp_uf": 128.62,
+      "glp_uf_12m": 124.85,
+      "glp_brasil": 110.34,
+      "glp_brasil_12m": 106.84
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2025-12",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.19,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 110.22,
+      "glp_uf_12m": 107.41,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 112.8,
+     "componentes": {
+      "a_gasolina": 119.2,
+      "b_glp": 112.6,
+      "d_variacao_12m": 98.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.38,
+      "gasolina_uf_12m": 7.49,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 124.16,
+      "glp_uf_12m": 121.05,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.7,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 94.4,
+      "d_variacao_12m": 101.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.24,
+      "gasolina_uf_12m": 6.15,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 104.07,
+      "glp_uf_12m": 99.58,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.0,
+     "componentes": {
+      "a_gasolina": 97.7,
+      "b_glp": 111.4,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.05,
+      "gasolina_uf_12m": 5.9,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 122.84,
+      "glp_uf_12m": 122.22,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 110.2,
+     "componentes": {
+      "a_gasolina": 113.2,
+      "b_glp": 113.4,
+      "d_variacao_12m": 97.7
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 7.01,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 124.99,
+      "glp_uf_12m": 126.69,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 100.4,
+     "componentes": {
+      "a_gasolina": 101.3,
+      "b_glp": 103.0,
+      "d_variacao_12m": 93.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.27,
+      "gasolina_uf_12m": 6.35,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 113.49,
+      "glp_uf_12m": 123.09,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 99.2,
+      "b_glp": 104.2,
+      "d_variacao_12m": 101.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.14,
+      "gasolina_uf_12m": 6.38,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 114.81,
+      "glp_uf_12m": 104.67,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 99.5,
+     "componentes": {
+      "a_gasolina": 102.7,
+      "b_glp": 93.8,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 103.36,
+      "glp_uf_12m": 100.6,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.9,
+     "componentes": {
+      "a_gasolina": 101.3,
+      "b_glp": 91.7,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.27,
+      "gasolina_uf_12m": 6.17,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 101.05,
+      "glp_uf_12m": 96.56,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 102.1,
+     "componentes": {
+      "a_gasolina": 102.7,
+      "b_glp": 101.6,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 111.94,
+      "glp_uf_12m": 107.12,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 101.4,
+     "componentes": {
+      "a_gasolina": 95.2,
+      "b_glp": 108.9,
+      "d_variacao_12m": 102.4
+     },
+     "insumos": {
+      "gasolina_uf": 5.89,
+      "gasolina_uf_12m": 5.96,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 120.0,
+      "glp_uf_12m": 109.48,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 105.0,
+     "componentes": {
+      "a_gasolina": 102.3,
+      "b_glp": 110.1,
+      "d_variacao_12m": 102.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.33,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 121.34,
+      "glp_uf_12m": 115.09,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 99.4,
+     "componentes": {
+      "a_gasolina": 96.3,
+      "b_glp": 102.7,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 5.96,
+      "gasolina_uf_12m": 5.96,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 113.24,
+      "glp_uf_12m": 108.71,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 98.3,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 98.1,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.06,
+      "gasolina_uf_12m": 6.07,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 108.11,
+      "glp_uf_12m": 105.65,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 100.6,
+     "componentes": {
+      "a_gasolina": 100.5,
+      "b_glp": 102.0,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.22,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 112.44,
+      "glp_uf_12m": 111.59,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.1,
+     "componentes": {
+      "a_gasolina": 95.2,
+      "b_glp": 96.0,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 5.89,
+      "gasolina_uf_12m": 5.88,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 105.84,
+      "glp_uf_12m": 105.44,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 101.5,
+     "componentes": {
+      "a_gasolina": 104.5,
+      "b_glp": 97.6,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.47,
+      "gasolina_uf_12m": 6.26,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 107.53,
+      "glp_uf_12m": 103.83,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 98.1,
+     "componentes": {
+      "a_gasolina": 101.9,
+      "b_glp": 90.1,
+      "d_variacao_12m": 103.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.31,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 99.31,
+      "glp_uf_12m": 91.6,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 93.9,
+      "b_glp": 97.9,
+      "d_variacao_12m": 99.6
+     },
+     "insumos": {
+      "gasolina_uf": 5.81,
+      "gasolina_uf_12m": 5.92,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 107.89,
+      "glp_uf_12m": 103.24,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 96.3,
+     "componentes": {
+      "a_gasolina": 98.7,
+      "b_glp": 90.5,
+      "d_variacao_12m": 100.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.11,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 99.78,
+      "glp_uf_12m": 96.14,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 95.8,
+     "componentes": {
+      "a_gasolina": 94.8,
+      "b_glp": 97.5,
+      "d_variacao_12m": 95.1
+     },
+     "insumos": {
+      "gasolina_uf": 5.87,
+      "gasolina_uf_12m": 6.46,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 107.45,
+      "glp_uf_12m": 104.61,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 103.8,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.19,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 114.42,
+      "glp_uf_12m": 109.33,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 109.1,
+     "componentes": {
+      "a_gasolina": 110.3,
+      "b_glp": 113.5,
+      "d_variacao_12m": 98.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 7.15,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 125.1,
+      "glp_uf_12m": 118.82,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 112.8,
+     "componentes": {
+      "a_gasolina": 108.2,
+      "b_glp": 127.2,
+      "d_variacao_12m": 98.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.7,
+      "gasolina_uf_12m": 6.89,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 140.16,
+      "glp_uf_12m": 136.91,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 103.1,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 107.0,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.32,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 117.94,
+      "glp_uf_12m": 117.78,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.3,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 100.7,
+      "d_variacao_12m": 100.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.06,
+      "gasolina_uf_12m": 5.96,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 110.97,
+      "glp_uf_12m": 108.62,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 102.7,
+     "componentes": {
+      "a_gasolina": 105.2,
+      "b_glp": 99.5,
+      "d_variacao_12m": 102.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 109.65,
+      "glp_uf_12m": 103.56,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.0,
+     "componentes": {
+      "a_gasolina": 105.7,
+      "b_glp": 115.9,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.52,
+      "gasolina_brasil": 6.19,
+      "gasolina_brasil_12m": 6.14,
+      "glp_uf": 127.75,
+      "glp_uf_12m": 125.35,
+      "glp_brasil": 110.22,
+      "glp_brasil_12m": 107.41
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-01",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.32,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 110.31,
+      "glp_uf_12m": 107.21,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 111.2,
+     "componentes": {
+      "a_gasolina": 116.5,
+      "b_glp": 112.1,
+      "d_variacao_12m": 97.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 7.47,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 123.71,
+      "glp_uf_12m": 121.13,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 95.8,
+     "componentes": {
+      "a_gasolina": 95.4,
+      "b_glp": 94.8,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.03,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 104.53,
+      "glp_uf_12m": 99.34,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 109.3,
+     "componentes": {
+      "a_gasolina": 110.9,
+      "b_glp": 114.1,
+      "d_variacao_12m": 97.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 7.01,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 125.87,
+      "glp_uf_12m": 126.66,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 101.2,
+     "componentes": {
+      "a_gasolina": 102.2,
+      "b_glp": 103.3,
+      "d_variacao_12m": 95.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.46,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 113.93,
+      "glp_uf_12m": 121.35,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 98.9,
+      "b_glp": 102.0,
+      "d_variacao_12m": 99.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.25,
+      "gasolina_uf_12m": 6.37,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 112.57,
+      "glp_uf_12m": 106.21,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 98.8,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 93.6,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 103.21,
+      "glp_uf_12m": 101.35,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.6,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 91.8,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.37,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 101.27,
+      "glp_uf_12m": 97.81,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 101.5,
+     "componentes": {
+      "a_gasolina": 101.7,
+      "b_glp": 101.4,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.43,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 111.83,
+      "glp_uf_12m": 106.51,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 100.3,
+     "componentes": {
+      "a_gasolina": 93.5,
+      "b_glp": 108.5,
+      "d_variacao_12m": 101.1
+     },
+     "insumos": {
+      "gasolina_uf": 5.91,
+      "gasolina_uf_12m": 6.0,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 119.71,
+      "glp_uf_12m": 109.81,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 104.6,
+     "componentes": {
+      "a_gasolina": 101.7,
+      "b_glp": 110.3,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.43,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 121.68,
+      "glp_uf_12m": 117.64,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 96.2,
+      "b_glp": 104.4,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.08,
+      "gasolina_uf_12m": 5.98,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 115.2,
+      "glp_uf_12m": 109.44,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 98.7,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 98.4,
+      "d_variacao_12m": 99.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.21,
+      "gasolina_uf_12m": 6.09,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 108.6,
+      "glp_uf_12m": 105.47,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 100.3,
+     "componentes": {
+      "a_gasolina": 99.1,
+      "b_glp": 102.4,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.26,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 112.95,
+      "glp_uf_12m": 108.51,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 95.9,
+     "componentes": {
+      "a_gasolina": 94.9,
+      "b_glp": 96.0,
+      "d_variacao_12m": 97.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.0,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 105.95,
+      "glp_uf_12m": 104.79,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 104.6,
+      "b_glp": 97.6,
+      "d_variacao_12m": 102.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 107.62,
+      "glp_uf_12m": 102.17,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 98.7,
+     "componentes": {
+      "a_gasolina": 103.0,
+      "b_glp": 90.2,
+      "d_variacao_12m": 103.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.22,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 99.5,
+      "glp_uf_12m": 92.11,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 96.3,
+     "componentes": {
+      "a_gasolina": 93.7,
+      "b_glp": 97.8,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 5.92,
+      "gasolina_uf_12m": 5.96,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 107.93,
+      "glp_uf_12m": 103.4,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 96.2,
+     "componentes": {
+      "a_gasolina": 98.7,
+      "b_glp": 90.4,
+      "d_variacao_12m": 100.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.24,
+      "gasolina_uf_12m": 6.07,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 99.68,
+      "glp_uf_12m": 95.86,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 100.8,
+     "componentes": {
+      "a_gasolina": 103.0,
+      "b_glp": 98.2,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 108.34,
+      "glp_uf_12m": 105.96,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 101.8,
+     "componentes": {
+      "a_gasolina": 100.2,
+      "b_glp": 103.8,
+      "d_variacao_12m": 102.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.33,
+      "gasolina_uf_12m": 6.03,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 114.54,
+      "glp_uf_12m": 109.82,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 109.3,
+     "componentes": {
+      "a_gasolina": 110.1,
+      "b_glp": 113.7,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.96,
+      "gasolina_uf_12m": 7.01,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 125.43,
+      "glp_uf_12m": 118.87,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 113.6,
+     "componentes": {
+      "a_gasolina": 108.5,
+      "b_glp": 128.4,
+      "d_variacao_12m": 98.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.86,
+      "gasolina_uf_12m": 6.89,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 141.63,
+      "glp_uf_12m": 137.05,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 104.0,
+     "componentes": {
+      "a_gasolina": 103.6,
+      "b_glp": 106.9,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.55,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 117.9,
+      "glp_uf_12m": 116.98,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 97.5,
+      "b_glp": 100.7,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.16,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 111.03,
+      "glp_uf_12m": 108.48,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 103.0,
+      "b_glp": 99.0,
+      "d_variacao_12m": 101.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.37,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 109.23,
+      "glp_uf_12m": 103.37,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 107.0,
+     "componentes": {
+      "a_gasolina": 103.6,
+      "b_glp": 116.5,
+      "d_variacao_12m": 97.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.55,
+      "gasolina_uf_12m": 6.49,
+      "gasolina_brasil": 6.32,
+      "gasolina_brasil_12m": 6.18,
+      "glp_uf": 128.47,
+      "glp_uf_12m": 128.5,
+      "glp_brasil": 110.31,
+      "glp_brasil_12m": 107.21
+     }
+    }
+   ],
+   "sem_dados": [
+    "AP"
+   ]
+  },
+  {
+   "mes": "2026-02",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.3,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 110.0,
+      "glp_uf_12m": 107.24,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 111.3,
+     "componentes": {
+      "a_gasolina": 116.3,
+      "b_glp": 112.6,
+      "d_variacao_12m": 97.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.33,
+      "gasolina_uf_12m": 7.66,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 123.83,
+      "glp_uf_12m": 122.74,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 97.1,
+     "componentes": {
+      "a_gasolina": 97.6,
+      "b_glp": 95.0,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.15,
+      "gasolina_uf_12m": 6.39,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 104.46,
+      "glp_uf_12m": 99.63,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.0,
+     "componentes": {
+      "a_gasolina": 96.5,
+      "b_glp": 112.3,
+      "d_variacao_12m": 101.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.08,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 123.48,
+      "glp_uf_12m": 119.08,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 109.6,
+     "componentes": {
+      "a_gasolina": 111.1,
+      "b_glp": 114.6,
+      "d_variacao_12m": 97.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.0,
+      "gasolina_uf_12m": 7.23,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 126.04,
+      "glp_uf_12m": 127.01,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 100.3,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 102.8,
+      "d_variacao_12m": 94.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 113.09,
+      "glp_uf_12m": 121.39,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.5,
+     "componentes": {
+      "a_gasolina": 102.2,
+      "b_glp": 104.4,
+      "d_variacao_12m": 104.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.44,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 114.81,
+      "glp_uf_12m": 106.56,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 99.8,
+      "b_glp": 93.6,
+      "d_variacao_12m": 98.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.29,
+      "gasolina_uf_12m": 6.54,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 102.99,
+      "glp_uf_12m": 101.61,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.9,
+     "componentes": {
+      "a_gasolina": 99.7,
+      "b_glp": 94.4,
+      "d_variacao_12m": 99.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.28,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 103.82,
+      "glp_uf_12m": 99.26,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 101.2,
+     "componentes": {
+      "a_gasolina": 101.3,
+      "b_glp": 101.3,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.38,
+      "gasolina_uf_12m": 6.41,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 111.48,
+      "glp_uf_12m": 107.11,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 93.5,
+      "b_glp": 105.9,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 5.89,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 116.47,
+      "glp_uf_12m": 110.41,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 104.9,
+     "componentes": {
+      "a_gasolina": 101.9,
+      "b_glp": 110.7,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 121.74,
+      "glp_uf_12m": 116.92,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 100.5,
+     "componentes": {
+      "a_gasolina": 96.8,
+      "b_glp": 105.1,
+      "d_variacao_12m": 100.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.1,
+      "gasolina_uf_12m": 6.15,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 115.63,
+      "glp_uf_12m": 111.4,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 97.9,
+     "componentes": {
+      "a_gasolina": 97.3,
+      "b_glp": 97.8,
+      "d_variacao_12m": 99.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.13,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 107.58,
+      "glp_uf_12m": 104.84,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 98.4,
+      "b_glp": 102.7,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.2,
+      "gasolina_uf_12m": 6.4,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 113.0,
+      "glp_uf_12m": 109.14,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 95.3,
+     "componentes": {
+      "a_gasolina": 94.3,
+      "b_glp": 95.8,
+      "d_variacao_12m": 96.9
+     },
+     "insumos": {
+      "gasolina_uf": 5.94,
+      "gasolina_uf_12m": 6.26,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 105.37,
+      "glp_uf_12m": 104.87,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 104.4,
+      "b_glp": 97.3,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.63,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 106.99,
+      "glp_uf_12m": 101.68,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 98.6,
+     "componentes": {
+      "a_gasolina": 103.5,
+      "b_glp": 90.2,
+      "d_variacao_12m": 102.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.52,
+      "gasolina_uf_12m": 6.47,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 99.24,
+      "glp_uf_12m": 94.27,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 94.3,
+      "b_glp": 97.5,
+      "d_variacao_12m": 99.5
+     },
+     "insumos": {
+      "gasolina_uf": 5.94,
+      "gasolina_uf_12m": 6.08,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 107.24,
+      "glp_uf_12m": 104.2,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 99.2,
+      "b_glp": 90.1,
+      "d_variacao_12m": 101.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.25,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 99.14,
+      "glp_uf_12m": 96.03,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 101.6,
+     "componentes": {
+      "a_gasolina": 104.3,
+      "b_glp": 99.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.57,
+      "gasolina_uf_12m": 6.72,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 108.87,
+      "glp_uf_12m": 104.73,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 101.2,
+     "componentes": {
+      "a_gasolina": 99.4,
+      "b_glp": 104.0,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.26,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 114.41,
+      "glp_uf_12m": 111.0,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 108.6,
+     "componentes": {
+      "a_gasolina": 110.2,
+      "b_glp": 112.5,
+      "d_variacao_12m": 98.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.94,
+      "gasolina_uf_12m": 7.16,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 123.74,
+      "glp_uf_12m": 122.3,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 114.2,
+     "componentes": {
+      "a_gasolina": 110.2,
+      "b_glp": 127.8,
+      "d_variacao_12m": 99.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.94,
+      "gasolina_uf_12m": 7.07,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 140.58,
+      "glp_uf_12m": 136.83,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 104.2,
+     "componentes": {
+      "a_gasolina": 103.5,
+      "b_glp": 107.8,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.52,
+      "gasolina_uf_12m": 6.56,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 118.55,
+      "glp_uf_12m": 116.51,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.4,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 100.6,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.17,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 110.64,
+      "glp_uf_12m": 107.45,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 103.3,
+      "b_glp": 98.2,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.57,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 108.07,
+      "glp_uf_12m": 103.4,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 107.2,
+     "componentes": {
+      "a_gasolina": 103.8,
+      "b_glp": 116.1,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.6,
+      "gasolina_brasil": 6.3,
+      "gasolina_brasil_12m": 6.36,
+      "glp_uf": 127.7,
+      "glp_uf_12m": 125.96,
+      "glp_brasil": 110.0,
+      "glp_brasil_12m": 107.24
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-03",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.59,
+      "gasolina_uf_12m": 6.34,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 110.15,
+      "glp_uf_12m": 107.31,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 109.8,
+     "componentes": {
+      "a_gasolina": 113.5,
+      "b_glp": 112.9,
+      "d_variacao_12m": 96.0
+     },
+     "insumos": {
+      "gasolina_uf": 7.48,
+      "gasolina_uf_12m": 7.72,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 124.36,
+      "glp_uf_12m": 122.63,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.9,
+     "componentes": {
+      "a_gasolina": 100.6,
+      "b_glp": 94.7,
+      "d_variacao_12m": 102.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.63,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 104.29,
+      "glp_uf_12m": 98.85,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 95.3,
+      "b_glp": 111.0,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.28,
+      "gasolina_uf_12m": 6.07,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 122.26,
+      "glp_uf_12m": 118.98,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 109.4,
+     "componentes": {
+      "a_gasolina": 111.7,
+      "b_glp": 114.0,
+      "d_variacao_12m": 96.3
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 7.32,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 125.55,
+      "glp_uf_12m": 127.46,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 103.7,
+     "componentes": {
+      "a_gasolina": 107.4,
+      "b_glp": 102.3,
+      "d_variacao_12m": 97.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.08,
+      "gasolina_uf_12m": 6.47,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 112.68,
+      "glp_uf_12m": 121.36,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 104.8,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 107.5,
+      "d_variacao_12m": 105.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.73,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 118.39,
+      "glp_uf_12m": 106.86,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 98.6,
+      "b_glp": 93.3,
+      "d_variacao_12m": 96.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.59,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 102.76,
+      "glp_uf_12m": 101.29,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 96.6,
+     "componentes": {
+      "a_gasolina": 98.6,
+      "b_glp": 92.5,
+      "d_variacao_12m": 99.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.37,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 101.9,
+      "glp_uf_12m": 99.16,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 98.2,
+     "componentes": {
+      "a_gasolina": 96.1,
+      "b_glp": 100.9,
+      "d_variacao_12m": 98.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.33,
+      "gasolina_uf_12m": 6.33,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 111.14,
+      "glp_uf_12m": 107.32,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 97.4,
+      "b_glp": 105.9,
+      "d_variacao_12m": 101.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 116.6,
+      "glp_uf_12m": 111.86,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 104.5,
+     "componentes": {
+      "a_gasolina": 100.9,
+      "b_glp": 110.9,
+      "d_variacao_12m": 101.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.65,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 122.15,
+      "glp_uf_12m": 117.66,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 99.9,
+     "componentes": {
+      "a_gasolina": 96.2,
+      "b_glp": 104.7,
+      "d_variacao_12m": 99.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.34,
+      "gasolina_uf_12m": 6.15,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 115.34,
+      "glp_uf_12m": 111.69,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 97.6,
+     "componentes": {
+      "a_gasolina": 96.4,
+      "b_glp": 97.9,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.17,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 107.84,
+      "glp_uf_12m": 104.52,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.4,
+     "componentes": {
+      "a_gasolina": 100.5,
+      "b_glp": 103.1,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.62,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 113.58,
+      "glp_uf_12m": 110.13,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.2,
+     "componentes": {
+      "a_gasolina": 95.4,
+      "b_glp": 96.0,
+      "d_variacao_12m": 98.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.29,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 105.71,
+      "glp_uf_12m": 103.44,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 99.7,
+     "componentes": {
+      "a_gasolina": 102.4,
+      "b_glp": 96.3,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.75,
+      "gasolina_uf_12m": 6.65,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 106.12,
+      "glp_uf_12m": 102.37,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 106.4,
+      "b_glp": 89.9,
+      "d_variacao_12m": 103.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 6.44,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 99.06,
+      "glp_uf_12m": 94.86,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 98.9,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 98.5,
+      "d_variacao_12m": 101.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 108.47,
+      "glp_uf_12m": 104.48,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 95.9,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 89.5,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 98.54,
+      "glp_uf_12m": 95.95,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 103.0,
+     "componentes": {
+      "a_gasolina": 106.2,
+      "b_glp": 99.3,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.0,
+      "gasolina_uf_12m": 6.58,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 109.43,
+      "glp_uf_12m": 104.65,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 100.2,
+     "componentes": {
+      "a_gasolina": 98.0,
+      "b_glp": 103.5,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.46,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 114.06,
+      "glp_uf_12m": 110.81,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 109.3,
+     "componentes": {
+      "a_gasolina": 109.9,
+      "b_glp": 114.4,
+      "d_variacao_12m": 99.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.24,
+      "gasolina_uf_12m": 6.99,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 126.04,
+      "glp_uf_12m": 124.7,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 116.5,
+     "componentes": {
+      "a_gasolina": 113.7,
+      "b_glp": 128.7,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.49,
+      "gasolina_uf_12m": 7.05,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 141.78,
+      "glp_uf_12m": 136.92,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 102.6,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 107.7,
+      "d_variacao_12m": 98.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.64,
+      "gasolina_uf_12m": 6.56,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 118.6,
+      "glp_uf_12m": 117.14,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.6,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 100.8,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.47,
+      "gasolina_uf_12m": 6.17,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 111.03,
+      "glp_uf_12m": 107.11,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 102.4,
+     "componentes": {
+      "a_gasolina": 105.8,
+      "b_glp": 98.4,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.97,
+      "gasolina_uf_12m": 6.61,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 108.41,
+      "glp_uf_12m": 103.72,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.7,
+     "componentes": {
+      "a_gasolina": 106.2,
+      "b_glp": 116.4,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.0,
+      "gasolina_uf_12m": 6.57,
+      "gasolina_brasil": 6.59,
+      "gasolina_brasil_12m": 6.34,
+      "glp_uf": 128.23,
+      "glp_uf_12m": 125.73,
+      "glp_brasil": 110.15,
+      "glp_brasil_12m": 107.31
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-04",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 113.69,
+      "glp_uf_12m": 107.5,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 107.4,
+     "componentes": {
+      "a_gasolina": 112.2,
+      "b_glp": 109.1,
+      "d_variacao_12m": 93.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.56,
+      "gasolina_uf_12m": 7.7,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 124.05,
+      "glp_uf_12m": 122.76,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.8,
+     "componentes": {
+      "a_gasolina": 101.2,
+      "b_glp": 94.1,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.82,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 106.94,
+      "glp_uf_12m": 99.47,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.1,
+     "componentes": {
+      "a_gasolina": 97.2,
+      "b_glp": 111.7,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.55,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 127.03,
+      "glp_uf_12m": 118.41,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 106.8,
+     "componentes": {
+      "a_gasolina": 109.2,
+      "b_glp": 110.7,
+      "d_variacao_12m": 94.6
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 7.23,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 125.86,
+      "glp_uf_12m": 127.07,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 104.5,
+     "componentes": {
+      "a_gasolina": 108.3,
+      "b_glp": 102.3,
+      "d_variacao_12m": 99.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.3,
+      "gasolina_uf_12m": 6.37,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 116.35,
+      "glp_uf_12m": 119.18,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 104.1,
+     "componentes": {
+      "a_gasolina": 103.4,
+      "b_glp": 105.5,
+      "d_variacao_12m": 103.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.97,
+      "gasolina_uf_12m": 6.45,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 119.9,
+      "glp_uf_12m": 107.34,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 95.0,
+     "componentes": {
+      "a_gasolina": 95.4,
+      "b_glp": 93.8,
+      "d_variacao_12m": 96.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.43,
+      "gasolina_uf_12m": 6.5,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 106.61,
+      "glp_uf_12m": 101.23,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 95.5,
+     "componentes": {
+      "a_gasolina": 97.6,
+      "b_glp": 91.3,
+      "d_variacao_12m": 98.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 103.8,
+      "glp_uf_12m": 99.72,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 97.6,
+      "b_glp": 100.8,
+      "d_variacao_12m": 99.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 114.59,
+      "glp_uf_12m": 107.62,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 101.9,
+     "componentes": {
+      "a_gasolina": 97.5,
+      "b_glp": 107.7,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.57,
+      "gasolina_uf_12m": 6.01,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 122.47,
+      "glp_uf_12m": 115.19,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 104.2,
+     "componentes": {
+      "a_gasolina": 100.4,
+      "b_glp": 110.6,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.77,
+      "gasolina_uf_12m": 6.22,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 125.7,
+      "glp_uf_12m": 118.08,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 100.4,
+     "componentes": {
+      "a_gasolina": 97.2,
+      "b_glp": 104.5,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.55,
+      "gasolina_uf_12m": 6.11,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 118.83,
+      "glp_uf_12m": 111.98,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 96.6,
+     "componentes": {
+      "a_gasolina": 95.1,
+      "b_glp": 97.3,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.41,
+      "gasolina_uf_12m": 6.22,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 110.6,
+      "glp_uf_12m": 103.89,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 101.6,
+      "b_glp": 102.5,
+      "d_variacao_12m": 100.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.85,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 116.49,
+      "glp_uf_12m": 111.01,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.7,
+     "componentes": {
+      "a_gasolina": 96.6,
+      "b_glp": 95.5,
+      "d_variacao_12m": 98.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.19,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 108.58,
+      "glp_uf_12m": 103.6,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 102.4,
+      "b_glp": 97.2,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.9,
+      "gasolina_uf_12m": 6.62,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 110.5,
+      "glp_uf_12m": 102.86,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 100.4,
+     "componentes": {
+      "a_gasolina": 106.1,
+      "b_glp": 91.3,
+      "d_variacao_12m": 103.6
+     },
+     "insumos": {
+      "gasolina_uf": 7.15,
+      "gasolina_uf_12m": 6.38,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 103.84,
+      "glp_uf_12m": 96.15,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 99.2,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 97.8,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 5.96,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 111.22,
+      "glp_uf_12m": 104.94,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 96.7,
+     "componentes": {
+      "a_gasolina": 99.9,
+      "b_glp": 90.1,
+      "d_variacao_12m": 101.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.73,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 102.45,
+      "glp_uf_12m": 96.52,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 99.1,
+     "componentes": {
+      "a_gasolina": 99.3,
+      "b_glp": 98.6,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.69,
+      "gasolina_uf_12m": 6.4,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 112.07,
+      "glp_uf_12m": 104.5,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 99.6,
+     "componentes": {
+      "a_gasolina": 97.3,
+      "b_glp": 103.1,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.56,
+      "gasolina_uf_12m": 6.31,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 117.26,
+      "glp_uf_12m": 111.09,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 107.6,
+     "componentes": {
+      "a_gasolina": 109.2,
+      "b_glp": 111.3,
+      "d_variacao_12m": 97.7
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 7.0,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 126.59,
+      "glp_uf_12m": 123.68,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 116.2,
+     "componentes": {
+      "a_gasolina": 116.0,
+      "b_glp": 124.9,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.82,
+      "gasolina_uf_12m": 6.97,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 142.0,
+      "glp_uf_12m": 137.21,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 102.0,
+     "componentes": {
+      "a_gasolina": 100.1,
+      "b_glp": 107.1,
+      "d_variacao_12m": 97.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.75,
+      "gasolina_uf_12m": 6.54,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 121.71,
+      "glp_uf_12m": 117.67,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 100.3,
+     "componentes": {
+      "a_gasolina": 98.7,
+      "b_glp": 101.6,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.65,
+      "gasolina_uf_12m": 6.15,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 115.56,
+      "glp_uf_12m": 107.42,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 103.4,
+     "componentes": {
+      "a_gasolina": 107.1,
+      "b_glp": 99.0,
+      "d_variacao_12m": 102.7
+     },
+     "insumos": {
+      "gasolina_uf": 7.22,
+      "gasolina_uf_12m": 6.56,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 112.59,
+      "glp_uf_12m": 104.15,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.5,
+     "componentes": {
+      "a_gasolina": 105.5,
+      "b_glp": 116.8,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.11,
+      "gasolina_uf_12m": 6.53,
+      "gasolina_brasil": 6.74,
+      "gasolina_brasil_12m": 6.32,
+      "glp_uf": 132.79,
+      "glp_uf_12m": 126.0,
+      "glp_brasil": 113.69,
+      "glp_brasil_12m": 107.5
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-05",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.64,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 114.71,
+      "glp_uf_12m": 108.59,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 107.9,
+     "componentes": {
+      "a_gasolina": 113.6,
+      "b_glp": 108.6,
+      "d_variacao_12m": 94.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.54,
+      "gasolina_uf_12m": 7.72,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 124.55,
+      "glp_uf_12m": 123.05,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 97.7,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 93.2,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.64,
+      "gasolina_uf_12m": 6.24,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 106.87,
+      "glp_uf_12m": 101.0,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.6,
+     "componentes": {
+      "a_gasolina": 98.5,
+      "b_glp": 111.7,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 128.16,
+      "glp_uf_12m": 121.42,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 106.0,
+     "componentes": {
+      "a_gasolina": 106.9,
+      "b_glp": 111.2,
+      "d_variacao_12m": 94.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.1,
+      "gasolina_uf_12m": 7.12,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 127.51,
+      "glp_uf_12m": 126.62,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 104.1,
+     "componentes": {
+      "a_gasolina": 107.5,
+      "b_glp": 101.9,
+      "d_variacao_12m": 100.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.14,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 116.85,
+      "glp_uf_12m": 118.16,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.7,
+     "componentes": {
+      "a_gasolina": 103.3,
+      "b_glp": 104.9,
+      "d_variacao_12m": 102.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.86,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 120.33,
+      "glp_uf_12m": 108.76,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 95.5,
+     "componentes": {
+      "a_gasolina": 96.7,
+      "b_glp": 94.0,
+      "d_variacao_12m": 95.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.61,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 107.79,
+      "glp_uf_12m": 102.42,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.1,
+     "componentes": {
+      "a_gasolina": 99.4,
+      "b_glp": 92.1,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.6,
+      "gasolina_uf_12m": 6.16,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 105.63,
+      "glp_uf_12m": 100.22,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 102.7,
+      "b_glp": 100.7,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.82,
+      "gasolina_uf_12m": 6.35,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 115.49,
+      "glp_uf_12m": 108.79,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 102.7,
+     "componentes": {
+      "a_gasolina": 98.0,
+      "b_glp": 109.4,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 5.95,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 125.49,
+      "glp_uf_12m": 119.23,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 105.2,
+     "componentes": {
+      "a_gasolina": 101.1,
+      "b_glp": 112.2,
+      "d_variacao_12m": 102.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.71,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 128.65,
+      "glp_uf_12m": 119.41,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 105.0,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.52,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 120.47,
+      "glp_uf_12m": 112.43,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 96.2,
+     "componentes": {
+      "a_gasolina": 94.3,
+      "b_glp": 97.2,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.26,
+      "gasolina_uf_12m": 6.12,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 111.54,
+      "glp_uf_12m": 105.15,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.8,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 102.1,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.78,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 117.17,
+      "glp_uf_12m": 112.47,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.9,
+     "componentes": {
+      "a_gasolina": 97.0,
+      "b_glp": 95.2,
+      "d_variacao_12m": 99.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.44,
+      "gasolina_uf_12m": 6.11,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 109.26,
+      "glp_uf_12m": 104.07,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 97.6,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.78,
+      "gasolina_uf_12m": 6.59,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 111.96,
+      "glp_uf_12m": 104.34,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 105.7,
+      "b_glp": 91.1,
+      "d_variacao_12m": 103.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.02,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 104.54,
+      "glp_uf_12m": 97.84,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 100.6,
+     "componentes": {
+      "a_gasolina": 100.3,
+      "b_glp": 99.0,
+      "d_variacao_12m": 104.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 5.86,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 113.55,
+      "glp_uf_12m": 106.61,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 96.6,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 89.9,
+      "d_variacao_12m": 100.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.64,
+      "gasolina_uf_12m": 6.16,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 103.07,
+      "glp_uf_12m": 97.95,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 102.4,
+      "b_glp": 99.1,
+      "d_variacao_12m": 102.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.8,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 113.68,
+      "glp_uf_12m": 104.4,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 99.3,
+     "componentes": {
+      "a_gasolina": 97.0,
+      "b_glp": 102.6,
+      "d_variacao_12m": 98.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.44,
+      "gasolina_uf_12m": 6.19,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 117.66,
+      "glp_uf_12m": 112.41,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 108.8,
+     "componentes": {
+      "a_gasolina": 111.3,
+      "b_glp": 111.1,
+      "d_variacao_12m": 99.0
+     },
+     "insumos": {
+      "gasolina_uf": 7.39,
+      "gasolina_uf_12m": 6.96,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 127.49,
+      "glp_uf_12m": 123.71,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.9,
+     "componentes": {
+      "a_gasolina": 116.0,
+      "b_glp": 124.1,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 7.7,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 142.32,
+      "glp_uf_12m": 137.01,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 102.2,
+     "componentes": {
+      "a_gasolina": 100.6,
+      "b_glp": 107.1,
+      "d_variacao_12m": 97.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.68,
+      "gasolina_uf_12m": 6.52,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 122.89,
+      "glp_uf_12m": 118.88,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.8,
+     "componentes": {
+      "a_gasolina": 97.9,
+      "b_glp": 101.7,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 116.64,
+      "glp_uf_12m": 108.68,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 105.2,
+     "componentes": {
+      "a_gasolina": 110.4,
+      "b_glp": 99.2,
+      "d_variacao_12m": 104.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.33,
+      "gasolina_uf_12m": 6.61,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 113.79,
+      "glp_uf_12m": 104.34,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.4,
+     "componentes": {
+      "a_gasolina": 105.6,
+      "b_glp": 116.3,
+      "d_variacao_12m": 100.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 6.51,
+      "gasolina_brasil": 6.64,
+      "gasolina_brasil_12m": 6.28,
+      "glp_uf": 133.41,
+      "glp_uf_12m": 126.5,
+      "glp_brasil": 114.71,
+      "glp_brasil_12m": 108.59
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-06",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.62,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 114.52,
+      "glp_uf_12m": 108.63,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 108.3,
+     "componentes": {
+      "a_gasolina": 113.3,
+      "b_glp": 109.6,
+      "d_variacao_12m": 94.7
+     },
+     "insumos": {
+      "gasolina_uf": 7.5,
+      "gasolina_uf_12m": 7.65,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 125.52,
+      "glp_uf_12m": 122.68,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.1,
+     "componentes": {
+      "a_gasolina": 100.9,
+      "b_glp": 93.3,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.68,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 106.9,
+      "glp_uf_12m": 101.71,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.8,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 112.4,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 128.73,
+      "glp_uf_12m": 120.91,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 105.0,
+     "componentes": {
+      "a_gasolina": 104.5,
+      "b_glp": 111.9,
+      "d_variacao_12m": 94.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.92,
+      "gasolina_uf_12m": 7.12,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 128.13,
+      "glp_uf_12m": 125.74,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 104.0,
+     "componentes": {
+      "a_gasolina": 106.9,
+      "b_glp": 102.5,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.08,
+      "gasolina_uf_12m": 6.35,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 117.39,
+      "glp_uf_12m": 116.98,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.1,
+     "componentes": {
+      "a_gasolina": 103.3,
+      "b_glp": 103.6,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.84,
+      "gasolina_uf_12m": 6.41,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 118.59,
+      "glp_uf_12m": 109.27,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 95.8,
+     "componentes": {
+      "a_gasolina": 97.4,
+      "b_glp": 93.7,
+      "d_variacao_12m": 95.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 6.55,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 107.34,
+      "glp_uf_12m": 102.81,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 99.8,
+      "b_glp": 91.8,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.03,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 105.09,
+      "glp_uf_12m": 100.09,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 102.3,
+      "b_glp": 99.9,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.77,
+      "gasolina_uf_12m": 6.26,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 114.35,
+      "glp_uf_12m": 109.17,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 104.8,
+     "componentes": {
+      "a_gasolina": 102.0,
+      "b_glp": 109.5,
+      "d_variacao_12m": 103.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.75,
+      "gasolina_uf_12m": 5.94,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 125.42,
+      "glp_uf_12m": 119.79,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 105.4,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 111.7,
+      "d_variacao_12m": 102.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.11,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 127.93,
+      "glp_uf_12m": 119.7,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 104.6,
+      "d_variacao_12m": 101.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.0,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 119.81,
+      "glp_uf_12m": 112.95,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 94.9,
+      "b_glp": 97.2,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.28,
+      "gasolina_uf_12m": 6.12,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 111.33,
+      "glp_uf_12m": 104.89,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.5,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 102.2,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 117.03,
+      "glp_uf_12m": 112.82,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 97.6,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 95.3,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 109.14,
+      "glp_uf_12m": 104.58,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 98.2,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.52,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 112.41,
+      "glp_uf_12m": 104.24,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 99.6,
+     "componentes": {
+      "a_gasolina": 105.6,
+      "b_glp": 90.7,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.99,
+      "gasolina_uf_12m": 6.4,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 103.89,
+      "glp_uf_12m": 97.95,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 102.0,
+     "componentes": {
+      "a_gasolina": 102.4,
+      "b_glp": 99.7,
+      "d_variacao_12m": 105.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.78,
+      "gasolina_uf_12m": 5.86,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 114.17,
+      "glp_uf_12m": 106.72,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 97.4,
+     "componentes": {
+      "a_gasolina": 100.6,
+      "b_glp": 90.6,
+      "d_variacao_12m": 102.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 6.09,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 103.72,
+      "glp_uf_12m": 97.34,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 102.2,
+     "componentes": {
+      "a_gasolina": 103.2,
+      "b_glp": 99.8,
+      "d_variacao_12m": 104.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 114.27,
+      "glp_uf_12m": 102.44,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 96.4,
+      "b_glp": 102.5,
+      "d_variacao_12m": 98.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.38,
+      "gasolina_uf_12m": 6.09,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 117.42,
+      "glp_uf_12m": 112.74,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 108.8,
+     "componentes": {
+      "a_gasolina": 111.5,
+      "b_glp": 110.9,
+      "d_variacao_12m": 99.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.38,
+      "gasolina_uf_12m": 6.86,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 126.97,
+      "glp_uf_12m": 123.89,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 116.0,
+     "componentes": {
+      "a_gasolina": 115.9,
+      "b_glp": 124.6,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 7.67,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 142.67,
+      "glp_uf_12m": 137.76,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 98.9,
+      "b_glp": 107.2,
+      "d_variacao_12m": 96.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.55,
+      "gasolina_uf_12m": 6.43,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 122.78,
+      "glp_uf_12m": 119.91,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.4,
+     "componentes": {
+      "a_gasolina": 97.4,
+      "b_glp": 101.4,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 6.08,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 116.16,
+      "glp_uf_12m": 109.15,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 103.3,
+     "componentes": {
+      "a_gasolina": 107.6,
+      "b_glp": 98.7,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.12,
+      "gasolina_uf_12m": 6.6,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 113.04,
+      "glp_uf_12m": 104.95,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.9,
+     "componentes": {
+      "a_gasolina": 106.3,
+      "b_glp": 116.6,
+      "d_variacao_12m": 101.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.04,
+      "gasolina_uf_12m": 6.49,
+      "gasolina_brasil": 6.62,
+      "gasolina_brasil_12m": 6.23,
+      "glp_uf": 133.53,
+      "glp_uf_12m": 126.57,
+      "glp_brasil": 114.52,
+      "glp_brasil_12m": 108.63
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-07",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.57,
+      "gasolina_uf_12m": 6.21,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 114.22,
+      "glp_uf_12m": 108.45,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 108.9,
+     "componentes": {
+      "a_gasolina": 113.9,
+      "b_glp": 110.3,
+      "d_variacao_12m": 95.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.48,
+      "gasolina_uf_12m": 7.62,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 125.94,
+      "glp_uf_12m": 121.71,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 102.9,
+      "b_glp": 93.2,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.76,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 106.49,
+      "glp_uf_12m": 101.76,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 104.3,
+     "componentes": {
+      "a_gasolina": 99.4,
+      "b_glp": 112.3,
+      "d_variacao_12m": 101.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.53,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 128.3,
+      "glp_uf_12m": 121.2,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 108.4,
+     "componentes": {
+      "a_gasolina": 110.0,
+      "b_glp": 112.4,
+      "d_variacao_12m": 97.6
+     },
+     "insumos": {
+      "gasolina_uf": 7.23,
+      "gasolina_uf_12m": 7.05,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 128.36,
+      "glp_uf_12m": 124.11,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 103.2,
+     "componentes": {
+      "a_gasolina": 105.8,
+      "b_glp": 102.1,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.95,
+      "gasolina_uf_12m": 6.26,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 116.67,
+      "glp_uf_12m": 118.09,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 101.9,
+     "componentes": {
+      "a_gasolina": 102.6,
+      "b_glp": 102.0,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.42,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 116.5,
+      "glp_uf_12m": 109.18,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 94.5,
+     "componentes": {
+      "a_gasolina": 95.3,
+      "b_glp": 93.3,
+      "d_variacao_12m": 94.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.26,
+      "gasolina_uf_12m": 6.44,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 106.54,
+      "glp_uf_12m": 103.38,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.8,
+     "componentes": {
+      "a_gasolina": 100.3,
+      "b_glp": 92.6,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.59,
+      "gasolina_uf_12m": 6.08,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 105.73,
+      "glp_uf_12m": 99.89,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 100.8,
+     "componentes": {
+      "a_gasolina": 101.4,
+      "b_glp": 100.3,
+      "d_variacao_12m": 100.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 6.19,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 114.6,
+      "glp_uf_12m": 110.33,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 106.0,
+     "componentes": {
+      "a_gasolina": 103.5,
+      "b_glp": 109.8,
+      "d_variacao_12m": 104.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.8,
+      "gasolina_uf_12m": 6.0,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 125.46,
+      "glp_uf_12m": 116.43,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 106.4,
+     "componentes": {
+      "a_gasolina": 103.3,
+      "b_glp": 111.5,
+      "d_variacao_12m": 104.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.79,
+      "gasolina_uf_12m": 6.13,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 127.3,
+      "glp_uf_12m": 116.47,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.1,
+     "componentes": {
+      "a_gasolina": 98.0,
+      "b_glp": 104.5,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.44,
+      "gasolina_uf_12m": 5.95,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 119.39,
+      "glp_uf_12m": 111.19,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 96.4,
+     "componentes": {
+      "a_gasolina": 95.1,
+      "b_glp": 97.4,
+      "d_variacao_12m": 97.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.25,
+      "gasolina_uf_12m": 6.15,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 111.26,
+      "glp_uf_12m": 106.68,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 100.6,
+      "b_glp": 102.6,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.22,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 117.2,
+      "glp_uf_12m": 110.79,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 98.3,
+     "componentes": {
+      "a_gasolina": 98.6,
+      "b_glp": 95.8,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.48,
+      "gasolina_uf_12m": 5.99,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 109.43,
+      "glp_uf_12m": 102.72,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 101.7,
+      "b_glp": 97.9,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.68,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 111.82,
+      "glp_uf_12m": 103.83,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 99.9,
+     "componentes": {
+      "a_gasolina": 105.8,
+      "b_glp": 90.7,
+      "d_variacao_12m": 103.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.95,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 103.6,
+      "glp_uf_12m": 96.75,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 103.1,
+     "componentes": {
+      "a_gasolina": 104.9,
+      "b_glp": 99.2,
+      "d_variacao_12m": 106.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.89,
+      "gasolina_uf_12m": 5.88,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 113.29,
+      "glp_uf_12m": 105.83,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 100.9,
+      "b_glp": 90.1,
+      "d_variacao_12m": 102.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.63,
+      "gasolina_uf_12m": 6.07,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 102.9,
+      "glp_uf_12m": 96.94,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 103.2,
+     "componentes": {
+      "a_gasolina": 104.9,
+      "b_glp": 99.7,
+      "d_variacao_12m": 105.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.89,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 113.9,
+      "glp_uf_12m": 102.74,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 98.2,
+     "componentes": {
+      "a_gasolina": 95.0,
+      "b_glp": 102.6,
+      "d_variacao_12m": 97.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.24,
+      "gasolina_uf_12m": 6.13,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 117.24,
+      "glp_uf_12m": 112.07,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 110.0,
+     "componentes": {
+      "a_gasolina": 112.0,
+      "b_glp": 112.0,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 6.83,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 127.92,
+      "glp_uf_12m": 118.66,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.8,
+     "componentes": {
+      "a_gasolina": 115.2,
+      "b_glp": 125.0,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.57,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 142.73,
+      "glp_uf_12m": 137.14,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 101.5,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 107.5,
+      "d_variacao_12m": 97.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.49,
+      "gasolina_uf_12m": 6.38,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 122.78,
+      "glp_uf_12m": 118.78,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.7,
+     "componentes": {
+      "a_gasolina": 97.7,
+      "b_glp": 101.7,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 116.15,
+      "glp_uf_12m": 109.61,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 103.9,
+     "componentes": {
+      "a_gasolina": 108.4,
+      "b_glp": 99.0,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.12,
+      "gasolina_uf_12m": 6.6,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 113.11,
+      "glp_uf_12m": 104.16,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 109.6,
+     "componentes": {
+      "a_gasolina": 106.8,
+      "b_glp": 117.7,
+      "d_variacao_12m": 101.7
+     },
+     "insumos": {
+      "gasolina_uf": 7.02,
+      "gasolina_uf_12m": 6.49,
+      "gasolina_brasil": 6.57,
+      "gasolina_brasil_12m": 6.21,
+      "glp_uf": 134.49,
+      "glp_uf_12m": 126.16,
+      "glp_brasil": 114.22,
+      "glp_brasil_12m": 108.45
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-08",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.53,
+      "gasolina_uf_12m": 6.19,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 113.9,
+      "glp_uf_12m": 108.1,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 109.4,
+     "componentes": {
+      "a_gasolina": 114.4,
+      "b_glp": 110.8,
+      "d_variacao_12m": 95.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.47,
+      "gasolina_uf_12m": 7.57,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 126.2,
+      "glp_uf_12m": 121.88,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 99.2,
+     "componentes": {
+      "a_gasolina": 103.2,
+      "b_glp": 93.2,
+      "d_variacao_12m": 100.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.74,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 106.15,
+      "glp_uf_12m": 101.84,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 105.1,
+     "componentes": {
+      "a_gasolina": 100.5,
+      "b_glp": 112.9,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.56,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 128.64,
+      "glp_uf_12m": 121.07,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 109.5,
+     "componentes": {
+      "a_gasolina": 111.6,
+      "b_glp": 112.9,
+      "d_variacao_12m": 98.4
+     },
+     "insumos": {
+      "gasolina_uf": 7.29,
+      "gasolina_uf_12m": 7.03,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 128.63,
+      "glp_uf_12m": 123.84,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 103.7,
+      "b_glp": 101.0,
+      "d_variacao_12m": 98.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.77,
+      "gasolina_uf_12m": 6.24,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.07,
+      "glp_uf_12m": 116.19,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.2,
+     "componentes": {
+      "a_gasolina": 104.9,
+      "b_glp": 101.8,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.85,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.95,
+      "glp_uf_12m": 107.84,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 97.5,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 93.3,
+      "d_variacao_12m": 97.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 106.28,
+      "glp_uf_12m": 102.62,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.9,
+     "componentes": {
+      "a_gasolina": 99.7,
+      "b_glp": 92.9,
+      "d_variacao_12m": 102.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.03,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 105.76,
+      "glp_uf_12m": 97.33,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 100.4,
+     "componentes": {
+      "a_gasolina": 100.8,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.16,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 113.92,
+      "glp_uf_12m": 108.61,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 105.6,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 111.2,
+      "d_variacao_12m": 103.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.67,
+      "gasolina_uf_12m": 5.95,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 126.62,
+      "glp_uf_12m": 118.64,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 106.3,
+     "componentes": {
+      "a_gasolina": 103.4,
+      "b_glp": 111.9,
+      "d_variacao_12m": 103.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.75,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 127.47,
+      "glp_uf_12m": 116.28,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.3,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 104.6,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 5.95,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 119.14,
+      "glp_uf_12m": 110.88,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 96.8,
+     "componentes": {
+      "a_gasolina": 95.4,
+      "b_glp": 97.5,
+      "d_variacao_12m": 98.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.23,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 111.07,
+      "glp_uf_12m": 105.32,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.8,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 102.4,
+      "d_variacao_12m": 99.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.67,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 116.58,
+      "glp_uf_12m": 112.51,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 98.2,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 95.6,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 5.98,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 108.87,
+      "glp_uf_12m": 102.42,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 99.9,
+     "componentes": {
+      "a_gasolina": 101.5,
+      "b_glp": 98.2,
+      "d_variacao_12m": 99.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.63,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 111.8,
+      "glp_uf_12m": 104.95,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 99.5,
+     "componentes": {
+      "a_gasolina": 104.6,
+      "b_glp": 91.3,
+      "d_variacao_12m": 102.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 103.98,
+      "glp_uf_12m": 95.99,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 102.9,
+     "componentes": {
+      "a_gasolina": 104.6,
+      "b_glp": 98.6,
+      "d_variacao_12m": 106.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 5.82,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 112.29,
+      "glp_uf_12m": 104.57,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 101.2,
+      "b_glp": 89.6,
+      "d_variacao_12m": 102.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 102.0,
+      "glp_uf_12m": 96.03,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 101.9,
+     "componentes": {
+      "a_gasolina": 102.1,
+      "b_glp": 100.7,
+      "d_variacao_12m": 103.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.67,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 114.75,
+      "glp_uf_12m": 103.55,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 98.8,
+     "componentes": {
+      "a_gasolina": 95.6,
+      "b_glp": 103.2,
+      "d_variacao_12m": 98.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.24,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 117.59,
+      "glp_uf_12m": 112.17,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 110.5,
+     "componentes": {
+      "a_gasolina": 112.7,
+      "b_glp": 111.9,
+      "d_variacao_12m": 103.2
+     },
+     "insumos": {
+      "gasolina_uf": 7.36,
+      "gasolina_uf_12m": 6.68,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 127.43,
+      "glp_uf_12m": 118.7,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.8,
+     "componentes": {
+      "a_gasolina": 115.8,
+      "b_glp": 124.7,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 7.56,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 142.06,
+      "glp_uf_12m": 138.28,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 102.0,
+     "componentes": {
+      "a_gasolina": 99.5,
+      "b_glp": 107.9,
+      "d_variacao_12m": 97.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.35,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 122.87,
+      "glp_uf_12m": 119.29,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.3,
+     "componentes": {
+      "a_gasolina": 97.2,
+      "b_glp": 101.7,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.84,
+      "glp_uf_12m": 110.03,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 103.5,
+     "componentes": {
+      "a_gasolina": 107.5,
+      "b_glp": 99.4,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.02,
+      "gasolina_uf_12m": 6.64,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 113.22,
+      "glp_uf_12m": 103.96,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 109.3,
+     "componentes": {
+      "a_gasolina": 107.4,
+      "b_glp": 116.4,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.01,
+      "gasolina_uf_12m": 6.53,
+      "gasolina_brasil": 6.53,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 132.63,
+      "glp_uf_12m": 125.71,
+      "glp_brasil": 113.9,
+      "glp_brasil_12m": 108.1
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-09",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.19,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 114.33,
+      "glp_uf_12m": 109.1,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 108.8,
+     "componentes": {
+      "a_gasolina": 114.2,
+      "b_glp": 109.3,
+      "d_variacao_12m": 95.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.47,
+      "gasolina_uf_12m": 7.53,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 124.97,
+      "glp_uf_12m": 121.76,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.7,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 92.8,
+      "d_variacao_12m": 101.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 5.98,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 106.08,
+      "glp_uf_12m": 102.89,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 104.7,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 112.6,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 128.73,
+      "glp_uf_12m": 122.57,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 109.0,
+     "componentes": {
+      "a_gasolina": 111.0,
+      "b_glp": 112.6,
+      "d_variacao_12m": 98.3
+     },
+     "insumos": {
+      "gasolina_uf": 7.26,
+      "gasolina_uf_12m": 7.02,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 128.7,
+      "glp_uf_12m": 124.3,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 100.6,
+     "componentes": {
+      "a_gasolina": 102.0,
+      "b_glp": 100.5,
+      "d_variacao_12m": 97.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.67,
+      "gasolina_uf_12m": 6.22,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 114.89,
+      "glp_uf_12m": 116.27,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.8,
+     "componentes": {
+      "a_gasolina": 106.7,
+      "b_glp": 101.0,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.98,
+      "gasolina_uf_12m": 6.3,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.51,
+      "glp_uf_12m": 111.07,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 98.4,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 93.3,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 106.69,
+      "glp_uf_12m": 102.28,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 93.1,
+      "d_variacao_12m": 101.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.46,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 106.43,
+      "glp_uf_12m": 98.55,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 100.8,
+     "componentes": {
+      "a_gasolina": 101.8,
+      "b_glp": 99.8,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.66,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 114.15,
+      "glp_uf_12m": 110.25,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 105.8,
+     "componentes": {
+      "a_gasolina": 101.1,
+      "b_glp": 112.6,
+      "d_variacao_12m": 104.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 5.9,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 128.76,
+      "glp_uf_12m": 119.45,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 106.6,
+     "componentes": {
+      "a_gasolina": 104.4,
+      "b_glp": 111.7,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 6.31,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 127.75,
+      "glp_uf_12m": 118.97,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.2,
+     "componentes": {
+      "a_gasolina": 98.0,
+      "b_glp": 104.5,
+      "d_variacao_12m": 102.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.41,
+      "gasolina_uf_12m": 5.93,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 119.53,
+      "glp_uf_12m": 110.66,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 97.5,
+     "componentes": {
+      "a_gasolina": 96.6,
+      "b_glp": 97.5,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.32,
+      "gasolina_uf_12m": 6.09,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 111.45,
+      "glp_uf_12m": 105.91,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 102.0,
+     "componentes": {
+      "a_gasolina": 102.6,
+      "b_glp": 102.2,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.71,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 116.85,
+      "glp_uf_12m": 112.48,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 97.8,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 95.3,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 5.92,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 108.91,
+      "glp_uf_12m": 103.36,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 101.2,
+      "b_glp": 99.2,
+      "d_variacao_12m": 99.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.62,
+      "gasolina_uf_12m": 6.46,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 113.37,
+      "glp_uf_12m": 106.55,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 99.4,
+     "componentes": {
+      "a_gasolina": 104.6,
+      "b_glp": 91.4,
+      "d_variacao_12m": 101.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.84,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 104.51,
+      "glp_uf_12m": 98.58,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 102.6,
+     "componentes": {
+      "a_gasolina": 104.1,
+      "b_glp": 98.7,
+      "d_variacao_12m": 105.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.81,
+      "gasolina_uf_12m": 5.8,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 112.82,
+      "glp_uf_12m": 107.07,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 97.8,
+     "componentes": {
+      "a_gasolina": 101.1,
+      "b_glp": 90.8,
+      "d_variacao_12m": 102.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 103.79,
+      "glp_uf_12m": 97.43,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 103.5,
+     "componentes": {
+      "a_gasolina": 104.4,
+      "b_glp": 100.8,
+      "d_variacao_12m": 106.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.83,
+      "gasolina_uf_12m": 6.14,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.27,
+      "glp_uf_12m": 103.1,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 98.6,
+     "componentes": {
+      "a_gasolina": 95.1,
+      "b_glp": 103.3,
+      "d_variacao_12m": 98.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.22,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 118.16,
+      "glp_uf_12m": 112.9,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 110.4,
+     "componentes": {
+      "a_gasolina": 113.3,
+      "b_glp": 111.6,
+      "d_variacao_12m": 101.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.41,
+      "gasolina_uf_12m": 6.82,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 127.56,
+      "glp_uf_12m": 120.64,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.9,
+     "componentes": {
+      "a_gasolina": 115.6,
+      "b_glp": 124.9,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 7.56,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 142.81,
+      "glp_uf_12m": 138.58,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 101.0,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 107.0,
+      "d_variacao_12m": 96.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.33,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 122.34,
+      "glp_uf_12m": 120.01,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.1,
+     "componentes": {
+      "a_gasolina": 97.1,
+      "b_glp": 101.3,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 115.82,
+      "glp_uf_12m": 110.29,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 103.0,
+     "componentes": {
+      "a_gasolina": 107.0,
+      "b_glp": 99.1,
+      "d_variacao_12m": 100.8
+     },
+     "insumos": {
+      "gasolina_uf": 7.0,
+      "gasolina_uf_12m": 6.62,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 113.28,
+      "glp_uf_12m": 106.52,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 109.0,
+     "componentes": {
+      "a_gasolina": 106.3,
+      "b_glp": 117.6,
+      "d_variacao_12m": 100.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.95,
+      "gasolina_uf_12m": 6.53,
+      "gasolina_brasil": 6.54,
+      "gasolina_brasil_12m": 6.19,
+      "glp_uf": 134.45,
+      "glp_uf_12m": 128.75,
+      "glp_brasil": 114.33,
+      "glp_brasil_12m": 109.1
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-10",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 114.73,
+      "glp_uf_12m": 110.3,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 108.5,
+     "componentes": {
+      "a_gasolina": 114.1,
+      "b_glp": 108.4,
+      "d_variacao_12m": 96.0
+     },
+     "insumos": {
+      "gasolina_uf": 7.43,
+      "gasolina_uf_12m": 7.49,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 124.41,
+      "glp_uf_12m": 122.62,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.5,
+     "componentes": {
+      "a_gasolina": 102.0,
+      "b_glp": 93.3,
+      "d_variacao_12m": 99.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.64,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 107.05,
+      "glp_uf_12m": 105.21,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 104.0,
+     "componentes": {
+      "a_gasolina": 98.8,
+      "b_glp": 112.7,
+      "d_variacao_12m": 100.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.43,
+      "gasolina_uf_12m": 6.02,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 129.31,
+      "glp_uf_12m": 124.56,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 108.3,
+     "componentes": {
+      "a_gasolina": 109.8,
+      "b_glp": 112.3,
+      "d_variacao_12m": 97.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.15,
+      "gasolina_uf_12m": 7.02,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 128.84,
+      "glp_uf_12m": 125.3,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 101.7,
+     "componentes": {
+      "a_gasolina": 103.2,
+      "b_glp": 101.1,
+      "d_variacao_12m": 99.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.72,
+      "gasolina_uf_12m": 6.29,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 115.98,
+      "glp_uf_12m": 115.49,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 102.5,
+     "componentes": {
+      "a_gasolina": 106.8,
+      "b_glp": 98.2,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.95,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 112.65,
+      "glp_uf_12m": 113.75,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 97.7,
+     "componentes": {
+      "a_gasolina": 99.8,
+      "b_glp": 94.1,
+      "d_variacao_12m": 99.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.5,
+      "gasolina_uf_12m": 6.31,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 107.96,
+      "glp_uf_12m": 103.46,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 96.8,
+     "componentes": {
+      "a_gasolina": 98.6,
+      "b_glp": 92.9,
+      "d_variacao_12m": 99.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.42,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 106.57,
+      "glp_uf_12m": 100.46,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 98.8,
+     "componentes": {
+      "a_gasolina": 99.4,
+      "b_glp": 99.1,
+      "d_variacao_12m": 97.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.47,
+      "gasolina_uf_12m": 6.39,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 113.65,
+      "glp_uf_12m": 111.41,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 106.6,
+     "componentes": {
+      "a_gasolina": 100.5,
+      "b_glp": 114.6,
+      "d_variacao_12m": 106.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 5.83,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 131.48,
+      "glp_uf_12m": 119.78,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 106.5,
+     "componentes": {
+      "a_gasolina": 104.8,
+      "b_glp": 111.2,
+      "d_variacao_12m": 102.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.82,
+      "gasolina_uf_12m": 6.32,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 127.63,
+      "glp_uf_12m": 120.64,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.5,
+     "componentes": {
+      "a_gasolina": 98.5,
+      "b_glp": 104.5,
+      "d_variacao_12m": 103.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.41,
+      "gasolina_uf_12m": 5.93,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 119.89,
+      "glp_uf_12m": 111.32,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 98.0,
+     "componentes": {
+      "a_gasolina": 97.2,
+      "b_glp": 97.5,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.33,
+      "gasolina_uf_12m": 5.97,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 111.82,
+      "glp_uf_12m": 107.61,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 101.6,
+     "componentes": {
+      "a_gasolina": 101.5,
+      "b_glp": 102.4,
+      "d_variacao_12m": 100.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.25,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 117.49,
+      "glp_uf_12m": 112.72,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 97.5,
+     "componentes": {
+      "a_gasolina": 97.5,
+      "b_glp": 95.1,
+      "d_variacao_12m": 101.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 5.9,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 109.1,
+      "glp_uf_12m": 104.21,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.1,
+     "componentes": {
+      "a_gasolina": 101.1,
+      "b_glp": 99.5,
+      "d_variacao_12m": 99.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.48,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 114.18,
+      "glp_uf_12m": 108.37,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 99.9,
+     "componentes": {
+      "a_gasolina": 105.7,
+      "b_glp": 91.4,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.88,
+      "gasolina_uf_12m": 6.42,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 104.92,
+      "glp_uf_12m": 99.28,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 102.0,
+     "componentes": {
+      "a_gasolina": 103.4,
+      "b_glp": 98.2,
+      "d_variacao_12m": 105.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.73,
+      "gasolina_uf_12m": 5.77,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 112.68,
+      "glp_uf_12m": 108.15,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 98.1,
+     "componentes": {
+      "a_gasolina": 101.5,
+      "b_glp": 91.1,
+      "d_variacao_12m": 102.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 104.5,
+      "glp_uf_12m": 98.2,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 101.6,
+     "componentes": {
+      "a_gasolina": 101.7,
+      "b_glp": 100.4,
+      "d_variacao_12m": 103.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.62,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 115.22,
+      "glp_uf_12m": 104.21,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 98.3,
+     "componentes": {
+      "a_gasolina": 94.9,
+      "b_glp": 103.3,
+      "d_variacao_12m": 97.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.18,
+      "gasolina_uf_12m": 6.2,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 118.57,
+      "glp_uf_12m": 114.81,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 110.8,
+     "componentes": {
+      "a_gasolina": 114.0,
+      "b_glp": 111.5,
+      "d_variacao_12m": 102.4
+     },
+     "insumos": {
+      "gasolina_uf": 7.42,
+      "gasolina_uf_12m": 6.83,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 127.92,
+      "glp_uf_12m": 121.25,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 115.5,
+     "componentes": {
+      "a_gasolina": 116.1,
+      "b_glp": 123.2,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 7.56,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 141.4,
+      "glp_uf_12m": 140.08,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 100.9,
+     "componentes": {
+      "a_gasolina": 98.2,
+      "b_glp": 106.7,
+      "d_variacao_12m": 97.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.39,
+      "gasolina_uf_12m": 6.34,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 122.39,
+      "glp_uf_12m": 120.15,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.5,
+     "componentes": {
+      "a_gasolina": 97.7,
+      "b_glp": 101.6,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 116.57,
+      "glp_uf_12m": 112.0,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 102.5,
+     "componentes": {
+      "a_gasolina": 106.6,
+      "b_glp": 98.6,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.94,
+      "gasolina_uf_12m": 6.6,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 113.15,
+      "glp_uf_12m": 108.69,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 109.3,
+     "componentes": {
+      "a_gasolina": 106.6,
+      "b_glp": 117.4,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.94,
+      "gasolina_uf_12m": 6.5,
+      "gasolina_brasil": 6.51,
+      "gasolina_brasil_12m": 6.2,
+      "glp_uf": 134.68,
+      "glp_uf_12m": 129.1,
+      "glp_brasil": 114.73,
+      "glp_brasil_12m": 110.3
+     }
+    }
+   ],
+   "sem_dados": []
+  },
+  {
+   "mes": "2026-11",
+   "metodologia_versao": 1,
+   "coletado_em": "2026-12-29",
+   "resultados": [
+    {
+     "uf": "BR",
+     "nome": "Brasil",
+     "nota": 100.0,
+     "componentes": {
+      "a_gasolina": 100.0,
+      "b_glp": 100.0,
+      "d_variacao_12m": 100.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.47,
+      "gasolina_uf_12m": 6.17,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 115.23,
+      "glp_uf_12m": 110.34,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "AC",
+     "nome": "Acre",
+     "nota": 108.9,
+     "componentes": {
+      "a_gasolina": 114.4,
+      "b_glp": 108.9,
+      "d_variacao_12m": 96.5
+     },
+     "insumos": {
+      "gasolina_uf": 7.4,
+      "gasolina_uf_12m": 7.41,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 125.47,
+      "glp_uf_12m": 122.98,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "AL",
+     "nome": "Alagoas",
+     "nota": 98.0,
+     "componentes": {
+      "a_gasolina": 101.1,
+      "b_glp": 93.5,
+      "d_variacao_12m": 98.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.54,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 107.75,
+      "glp_uf_12m": 105.56,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "AP",
+     "nome": "Amapá",
+     "nota": 103.2,
+     "componentes": {
+      "a_gasolina": 98.1,
+      "b_glp": 112.1,
+      "d_variacao_12m": 99.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.35,
+      "gasolina_uf_12m": 6.05,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 129.2,
+      "glp_uf_12m": 126.12,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "AM",
+     "nome": "Amazonas",
+     "nota": 106.8,
+     "componentes": {
+      "a_gasolina": 106.3,
+      "b_glp": 113.3,
+      "d_variacao_12m": 96.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.88,
+      "gasolina_uf_12m": 7.01,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 130.54,
+      "glp_uf_12m": 125.19,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "BA",
+     "nome": "Bahia",
+     "nota": 102.3,
+     "componentes": {
+      "a_gasolina": 102.2,
+      "b_glp": 103.7,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.61,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 119.52,
+      "glp_uf_12m": 114.35,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "CE",
+     "nome": "Ceará",
+     "nota": 103.3,
+     "componentes": {
+      "a_gasolina": 106.5,
+      "b_glp": 100.2,
+      "d_variacao_12m": 101.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.89,
+      "gasolina_uf_12m": 6.18,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 115.51,
+      "glp_uf_12m": 114.65,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "DF",
+     "nome": "Distrito Federal",
+     "nota": 97.7,
+     "componentes": {
+      "a_gasolina": 100.9,
+      "b_glp": 93.0,
+      "d_variacao_12m": 98.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.53,
+      "gasolina_uf_12m": 6.35,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 107.18,
+      "glp_uf_12m": 103.91,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "ES",
+     "nome": "Espírito Santo",
+     "nota": 97.3,
+     "componentes": {
+      "a_gasolina": 99.7,
+      "b_glp": 92.4,
+      "d_variacao_12m": 100.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.45,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 106.47,
+      "glp_uf_12m": 99.96,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "GO",
+     "nome": "Goiás",
+     "nota": 99.0,
+     "componentes": {
+      "a_gasolina": 100.6,
+      "b_glp": 98.2,
+      "d_variacao_12m": 97.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.51,
+      "gasolina_uf_12m": 6.36,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 113.13,
+      "glp_uf_12m": 112.32,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "MA",
+     "nome": "Maranhão",
+     "nota": 105.1,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 114.2,
+      "d_variacao_12m": 104.5
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 5.86,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 131.55,
+      "glp_uf_12m": 119.45,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "MT",
+     "nome": "Mato Grosso",
+     "nota": 105.7,
+     "componentes": {
+      "a_gasolina": 104.0,
+      "b_glp": 110.7,
+      "d_variacao_12m": 101.0
+     },
+     "insumos": {
+      "gasolina_uf": 6.73,
+      "gasolina_uf_12m": 6.31,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 127.55,
+      "glp_uf_12m": 121.9,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "MS",
+     "nome": "Mato Grosso do Sul",
+     "nota": 101.2,
+     "componentes": {
+      "a_gasolina": 98.9,
+      "b_glp": 103.6,
+      "d_variacao_12m": 102.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.4,
+      "gasolina_uf_12m": 5.93,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 119.43,
+      "glp_uf_12m": 112.71,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "MG",
+     "nome": "Minas Gerais",
+     "nota": 98.3,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 97.1,
+      "d_variacao_12m": 100.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 5.98,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 111.93,
+      "glp_uf_12m": 108.48,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "PA",
+     "nome": "Pará",
+     "nota": 100.7,
+     "componentes": {
+      "a_gasolina": 100.9,
+      "b_glp": 101.2,
+      "d_variacao_12m": 99.4
+     },
+     "insumos": {
+      "gasolina_uf": 6.53,
+      "gasolina_uf_12m": 6.23,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 116.63,
+      "glp_uf_12m": 112.9,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "PB",
+     "nome": "Paraíba",
+     "nota": 96.8,
+     "componentes": {
+      "a_gasolina": 96.8,
+      "b_glp": 94.9,
+      "d_variacao_12m": 100.2
+     },
+     "insumos": {
+      "gasolina_uf": 6.26,
+      "gasolina_uf_12m": 5.87,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 109.37,
+      "glp_uf_12m": 106.09,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "PR",
+     "nome": "Paraná",
+     "nota": 100.3,
+     "componentes": {
+      "a_gasolina": 101.7,
+      "b_glp": 99.0,
+      "d_variacao_12m": 99.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.58,
+      "gasolina_uf_12m": 6.46,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 114.03,
+      "glp_uf_12m": 106.96,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "PE",
+     "nome": "Pernambuco",
+     "nota": 98.9,
+     "componentes": {
+      "a_gasolina": 103.7,
+      "b_glp": 91.2,
+      "d_variacao_12m": 101.8
+     },
+     "insumos": {
+      "gasolina_uf": 6.71,
+      "gasolina_uf_12m": 6.27,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 105.05,
+      "glp_uf_12m": 99.03,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "PI",
+     "nome": "Piauí",
+     "nota": 101.6,
+     "componentes": {
+      "a_gasolina": 102.0,
+      "b_glp": 98.8,
+      "d_variacao_12m": 105.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.6,
+      "gasolina_uf_12m": 5.76,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 113.9,
+      "glp_uf_12m": 107.74,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "RJ",
+     "nome": "Rio de Janeiro",
+     "nota": 98.0,
+     "componentes": {
+      "a_gasolina": 102.0,
+      "b_glp": 90.6,
+      "d_variacao_12m": 102.1
+     },
+     "insumos": {
+      "gasolina_uf": 6.6,
+      "gasolina_uf_12m": 6.1,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 104.42,
+      "glp_uf_12m": 98.93,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "RN",
+     "nome": "Rio Grande do Norte",
+     "nota": 100.6,
+     "componentes": {
+      "a_gasolina": 98.6,
+      "b_glp": 101.3,
+      "d_variacao_12m": 103.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.38,
+      "gasolina_uf_12m": 6.06,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 116.76,
+      "glp_uf_12m": 104.54,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "RS",
+     "nome": "Rio Grande do Sul",
+     "nota": 97.8,
+     "componentes": {
+      "a_gasolina": 94.4,
+      "b_glp": 102.9,
+      "d_variacao_12m": 96.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.11,
+      "gasolina_uf_12m": 6.16,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 118.62,
+      "glp_uf_12m": 115.3,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "RO",
+     "nome": "Rondônia",
+     "nota": 111.5,
+     "componentes": {
+      "a_gasolina": 114.7,
+      "b_glp": 112.3,
+      "d_variacao_12m": 102.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.42,
+      "gasolina_uf_12m": 6.81,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 129.41,
+      "glp_uf_12m": 121.56,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "RR",
+     "nome": "Roraima",
+     "nota": 116.4,
+     "componentes": {
+      "a_gasolina": 117.0,
+      "b_glp": 124.3,
+      "d_variacao_12m": 100.9
+     },
+     "insumos": {
+      "gasolina_uf": 7.57,
+      "gasolina_uf_12m": 6.95,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 143.28,
+      "glp_uf_12m": 140.04,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "SC",
+     "nome": "Santa Catarina",
+     "nota": 100.4,
+     "componentes": {
+      "a_gasolina": 97.4,
+      "b_glp": 106.3,
+      "d_variacao_12m": 96.9
+     },
+     "insumos": {
+      "gasolina_uf": 6.3,
+      "gasolina_uf_12m": 6.28,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 122.51,
+      "glp_uf_12m": 119.51,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "SP",
+     "nome": "São Paulo",
+     "nota": 99.7,
+     "componentes": {
+      "a_gasolina": 98.3,
+      "b_glp": 101.2,
+      "d_variacao_12m": 100.3
+     },
+     "insumos": {
+      "gasolina_uf": 6.36,
+      "gasolina_uf_12m": 6.04,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 116.62,
+      "glp_uf_12m": 111.5,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "SE",
+     "nome": "Sergipe",
+     "nota": 102.5,
+     "componentes": {
+      "a_gasolina": 106.6,
+      "b_glp": 98.3,
+      "d_variacao_12m": 100.6
+     },
+     "insumos": {
+      "gasolina_uf": 6.9,
+      "gasolina_uf_12m": 6.51,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 113.32,
+      "glp_uf_12m": 108.27,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    },
+    {
+     "uf": "TO",
+     "nome": "Tocantins",
+     "nota": 108.9,
+     "componentes": {
+      "a_gasolina": 106.0,
+      "b_glp": 117.2,
+      "d_variacao_12m": 100.7
+     },
+     "insumos": {
+      "gasolina_uf": 6.86,
+      "gasolina_uf_12m": 6.49,
+      "gasolina_brasil": 6.47,
+      "gasolina_brasil_12m": 6.17,
+      "glp_uf": 135.01,
+      "glp_uf_12m": 128.62,
+      "glp_brasil": 115.23,
+      "glp_brasil_12m": 110.34
+     }
+    }
+   ],
+   "sem_dados": []
+  }
+ ],
+ "registro_mudancas": []
+}

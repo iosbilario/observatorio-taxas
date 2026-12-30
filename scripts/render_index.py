@@ -623,6 +623,12 @@ def rebuild_sitemap() -> int:
     if (docs / "combustiveis" / "index.html").is_file():
         for idx in sorted((docs / "combustiveis").glob("*/index.html")):
             urls.append(f"{BASE_URL}/combustiveis/{idx.parent.name}/")
+    # Edições arquivadas do ICE-UF (/combustiveis/indice/<mes>/): um nível
+    # abaixo do glob de um nível só acima, como as páginas do arquivo de
+    # notícias, então entram à parte.
+    if (docs / "combustiveis" / "indice" / "index.html").is_file():
+        for idx in sorted((docs / "combustiveis" / "indice").glob("*/index.html")):
+            urls.append(f"{BASE_URL}/combustiveis/indice/{idx.parent.name}/")
     for idx in sorted((docs / "divulgacoes").glob("*/*/**/index.html")):
         urls.append(f"{BASE_URL}/{idx.parent.relative_to(docs).as_posix()}/")
     # Núcleo em inglês (docs/en/): todas as páginas geradas por build_en.py.
