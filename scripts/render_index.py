@@ -582,6 +582,10 @@ def rebuild_sitemap() -> int:
     for sub in ("reajuste", "correcao", "indicadores", "guias", "noticias"):
         for idx in sorted((docs / sub).glob("*/index.html")):
             urls.append(f"{BASE_URL}/{sub}/{idx.parent.name}/")
+    # Páginas do arquivo de notícias (/noticias/pagina/N/): ficam um
+    # nível abaixo do glob de um nível só acima, então entram à parte.
+    for idx in sorted((docs / "noticias" / "pagina").glob("*/index.html")):
+        urls.append(f"{BASE_URL}/noticias/pagina/{idx.parent.name}/")
     for idx in sorted((docs / "calendario").glob("*/index.html")):
         urls.append(f"{BASE_URL}/calendario/{idx.parent.name}/")
     if (docs / "ptax" / "index.html").is_file():

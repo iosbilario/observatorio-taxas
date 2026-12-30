@@ -88,6 +88,51 @@ process.stdout.write(JSON.stringify(r));
                              "depoisEsc": "false", "foco": True, "prevenido": True, "label": "Abrir menu"})
 
 
+class CabecalhoNoCelularEstreito(unittest.TestCase):
+    """Print do Leandro de 30/12/2026 (iPhone de 430px, tema escuro):
+    "Observatório de Taxas" quebrava espremido sob o botão do GitHub e
+    a pílula ficava alta demais com o campo "Buscar..." em largura
+    cheia. Causas: o Menu só virava ícone até 400px (o rótulo comia a
+    folga da marca entre 401 e 480px) e a linha da busca somava 44px
+    de altura com 18px de margens. As regras abaixo travam o conserto.
+    """
+
+    def test_menu_so_icone_em_toda_a_faixa_do_celular(self):
+        self.assertNotIn("@media (max-width: 400px)", NAV_CSS)
+        self.assertIn(
+            "@media (max-width: 480px) {\n"
+            "  .nav-menu-rotulo { display: none; }", NAV_CSS)
+
+    def test_marca_menor_e_idioma_mais_justo_ate_480(self):
+        self.assertIn(".nav-marca { font-size: 14px; gap: .4rem; }", NAV_CSS)
+        self.assertIn("min-width: 1.45rem", NAV_CSS)
+
+    def test_linha_da_busca_mais_baixa(self):
+        m = re.search(
+            r"\.nav-site \.nav-busca:not\(\[hidden\]\) \{([^}]*)\}", NAV_CSS)
+        self.assertIsNotNone(m)
+        self.assertIn("height: 40px", m.group(1))
+        self.assertIn("margin: .4rem 0 .5rem", m.group(1))
+        # A geometria da grade segue a do desenho: campo em linha
+        # própria, links na terceira.
+        self.assertIn("grid-column: 1 / -1", m.group(1))
+        self.assertIn("grid-row: 2", m.group(1))
+
+    def test_ate_380_github_sai_do_cabecalho_e_marca_encolhe(self):
+        m = re.search(
+            r"@media \(max-width: 380px\) \{(.*?)\n\}", NAV_CSS, re.S)
+        self.assertIsNotNone(m)
+        self.assertIn(".nav-site .nav-github { display: none; }", m.group(1))
+        self.assertIn(".nav-marca { font-size: 13px; }", m.group(1))
+        # O repositório não some do site: o rodapé de toda página tem o
+        # link, na fileira social do partial.
+        rodape = (ROOT / "partials" / "rodape.html").read_text(
+            encoding="utf-8")
+        self.assertIn(
+            'href="https://github.com/iosbilario/observatorio-taxas"',
+            rodape)
+
+
 class MargensDaHome(unittest.TestCase):
 
     def test_principal_nao_zera_o_padding_lateral(self):

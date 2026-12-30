@@ -76,6 +76,10 @@ class El {
     if (nome === "class") return this._classes.size ? [...this._classes].join(" ") : null;
     return nome in this.attrs ? this.attrs[nome] : null;
   }
+  removeAttribute(nome) {
+    if (nome === "class") this._classes = new Set();
+    delete this.attrs[nome];
+  }
   addEventListener(tipo, fn) {
     (this.listeners[tipo] = this.listeners[tipo] || []).push(fn);
   }
@@ -371,5 +375,67 @@ audio.duration = 700;
 audio.dispatchEvent("loadedmetadata");
 cenario("metadados refinam o total e o máximo da linha",
   total.textContent === "11:40" && linha.getAttribute("max") === "700");
+
+// ---------- Ícones no WebKit do iPhone: a propriedade hidden de um
+// <svg> não reflete no atributo ----------
+//
+// No Safari (WebKit), os elementos <svg> não têm a propriedade hidden
+// refletida: atribuir svg.hidden = true cria uma propriedade solta e o
+// atributo hidden, que é o que a regra de CSS lê (.ouvir-botao
+// svg[hidden]), nunca muda. Foi o defeito que o Leandro viu no iPhone
+// em 30/12/2026: a narração tocava e o botão seguia mostrando o
+// triângulo de tocar, porque os dois ícones são <svg> e o script
+// trocava o estado pela propriedade. Aqui os ícones do segundo cartão
+// têm a propriedade dessincronizada do atributo, como no WebKit, e o
+// estado visível é julgado SÓ pelo atributo: com o script antigo estes
+// cenários falham; com a troca por setAttribute/removeAttribute e a
+// ressincronização por playing e timeupdate, passam.
+function iconeComoNoWebKit(el) {
+  let valor = "hidden" in el.attrs;
+  Object.defineProperty(el, "hidden", {
+    configurable: true,
+    get() { return valor; },
+    set(v) { valor = !!v; },
+  });
+}
+const c2 = montarCartao();
+iconeComoNoWebKit(c2.iconePlay);
+iconeComoNoWebKit(c2.iconePausa);
+const raiz2 = new El("body", {}, [c2.cartao]);
+carregarOuvirJs(caminho, raiz2);
+const temHidden = (el) => "hidden" in el.attrs;
+
+cenario("webkit: o player começa com tocar visível e pausa oculto, pelo atributo",
+  !temHidden(c2.iconePlay) && temHidden(c2.iconePausa) &&
+  c2.play.getAttribute("aria-pressed") === "false");
+
+c2.play.dispatchEvent("click");
+cenario("webkit: tocar troca os ícones pelo atributo, que é o que o CSS lê",
+  temHidden(c2.iconePlay) && !temHidden(c2.iconePausa) &&
+  c2.play.getAttribute("aria-pressed") === "true" &&
+  c2.play.getAttribute("aria-label") === "Pausar a narração");
+
+// Pausa pelos controles do sistema (tela bloqueada, fone): nenhum
+// clique no botão, só o evento pause no elemento.
+c2.audio.paused = true;
+c2.audio.dispatchEvent("pause");
+cenario("webkit: a pausa vinda do sistema, só pelo evento, devolve o ícone de tocar",
+  !temHidden(c2.iconePlay) && temHidden(c2.iconePausa) &&
+  c2.play.getAttribute("aria-pressed") === "false");
+
+// Play pelos controles do sistema em que só o playing chega ao script.
+c2.audio.paused = false;
+c2.audio.ended = false;
+c2.audio.dispatchEvent("playing");
+cenario("webkit: o play vindo do sistema, só pelo playing, troca o ícone para pausa",
+  temHidden(c2.iconePlay) && !temHidden(c2.iconePausa));
+
+// O estado muda sem evento de play nem de pause (o evento se perdeu) e
+// o timeupdate seguinte ressincroniza o botão com o estado real.
+c2.audio.paused = true;
+c2.audio.dispatchEvent("timeupdate");
+cenario("webkit: o timeupdate ressincroniza o ícone com o estado real do áudio",
+  !temHidden(c2.iconePlay) && temHidden(c2.iconePausa) &&
+  c2.play.getAttribute("aria-pressed") === "false");
 
 process.exit(falhas ? 1 : 0);

@@ -218,18 +218,29 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 .lista-noticias img.miniatura{display:block;width:112px;height:63px;max-height:63px;align-self:start;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--linha);border-radius:10px}
 .lista-noticias .texto{display:block;margin:0;color:inherit;font-size:inherit;min-width:0}
 @media (max-width:560px){.lista-noticias a.com-foto{grid-template-columns:96px minmax(0,1fr);gap:.8rem}.lista-noticias img.miniatura{width:96px;height:54px;max-height:54px}}
+/* Paginação do arquivo de notícias (30/12/2026): a página-mãe deixou
+   de esticar com todas as matérias; cada página do arquivo traz 10 e
+   a navegação entre elas mora sob a lista, com alvos de 44px. */
+.noticia .paginacao{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.1rem 0 .3rem}
+.noticia .paginacao a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid var(--linha);border-radius:9999px;color:var(--papel-70);text-decoration:none}
+.noticia .paginacao a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent);color:var(--papel)}
+.noticia .paginacao a:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .paginacao .numeros{display:inline-flex;flex-wrap:wrap;gap:.35rem}
+.noticia .paginacao .numeros a{min-width:44px;justify-content:center;padding:.4rem .5rem}
+.noticia .paginacao .atual{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.4rem .5rem;border:1px solid var(--carimbo);border-radius:9999px;color:var(--papel);font-weight:700}
+.noticia .paginacao .contagem{margin-left:auto;color:var(--papel-45);font-size:.85rem}
 </style>
 
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="alternate" type="application/rss+xml" title="Notícias do Observatório de Taxas" href="https://observatoriodetaxas.tec.br/noticias/feed.xml"/>
 <meta property="article:published_time" content="2026-12-29"/>
 <meta property="article:modified_time" content="2026-12-29"/>
-  <link rel="stylesheet" href="../../nav.css?v=e40bbb2729" />
+  <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
-  <link rel="stylesheet" href="../../acessibilidade.css?v=c80f23c7dc" />
-  <script src="../../acessibilidade.js?v=65a09633e8"></script>
+  <link rel="stylesheet" href="../../acessibilidade.css?v=5e56ccba75" />
+  <script src="../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
   <script src="../../busca.js?v=a998f46174" defer></script>
@@ -571,7 +582,7 @@ um contrato, confira o índice e o período escritos na cláusula.</p>
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-<script src="../../ouvir.js?v=5" defer></script>
+<script src="../../ouvir.js?v=6" defer></script>
 </article>
 
 </main>

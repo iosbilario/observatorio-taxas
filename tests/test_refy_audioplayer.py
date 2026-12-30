@@ -118,7 +118,7 @@ class TestPlayerNasPaginasPublicadas(unittest.TestCase):
             for trecho in ("data-player-play", "data-player-voltar",
                            "data-player-avancar", "data-player-linha",
                            'class="ouvir-capa"',
-                           '<script src="../../ouvir.js?v=5" defer></script>'):
+                           '<script src="../../ouvir.js?v=6" defer></script>'):
                 self.assertIn(trecho, html, artigo["slug"])
             self.assertNotIn("<audio controls", html, artigo["slug"])
             self.assertNotIn("ouvir-foto", html, artigo["slug"])
@@ -175,6 +175,15 @@ class TestBancadaDoPlayer(unittest.TestCase):
             "metadados refinam o total e o máximo da linha",
             # E o comportamento antigo, que não podia regredir:
             "velocidade 1.5 sobrevive ao começo da reprodução",
+            # O defeito do iPhone de 30/12/2026: os ícones são <svg> e
+            # no WebKit a propriedade hidden não reflete no atributo;
+            # a troca é pelo atributo e o estado se ressincroniza
+            # também quando o play/pause vem dos controles do sistema.
+            "webkit: o player começa com tocar visível e pausa oculto, pelo atributo",
+            "webkit: tocar troca os ícones pelo atributo, que é o que o CSS lê",
+            "webkit: a pausa vinda do sistema, só pelo evento, devolve o ícone de tocar",
+            "webkit: o play vindo do sistema, só pelo playing, troca o ícone para pausa",
+            "webkit: o timeupdate ressincroniza o ícone com o estado real do áudio",
         ):
             self.assertIn("OK     " + nome, r.stdout)
 

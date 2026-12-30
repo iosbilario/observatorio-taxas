@@ -290,8 +290,11 @@ body.tema-radar {
 @media (max-width: 480px) {
   .nav-caixa { column-gap: .45rem; padding: 0 .7rem; }
   /* Serifada menor para "Observatório" caber na coluna sem encostar
-     nos controles de 44px em 390px de largura. */
-  .nav-marca { font-size: 15px; gap: .45rem; }
+     nos controles de 44px em 390px de largura. Em 30/12/2026 desceu
+     mais um ponto, junto do Menu só com ícone até 480px (bloco logo
+     abaixo): no iPhone do Leandro, de 430px, a palavra ainda quebrava
+     espremida sob o botão do GitHub. */
+  .nav-marca { font-size: 14px; gap: .4rem; }
   .nav-marca-logo { width: 22px; height: 22px; border-radius: 7px; }
   /* Com a busca em linha própria neste tamanho (bloco da busca
      global, mais abaixo), GitHub e idioma voltam às colunas 2 e 3 da
@@ -302,9 +305,26 @@ body.tema-radar {
   .nav-github { grid-column: 2; }
   .nav-idioma { grid-column: 3; }
 }
-@media (max-width: 400px) {
+/* O Menu vira só o ícone até 480px (era até 400px): o rótulo "Menu"
+   era o que faltava para a marca caber em uma linha só nos celulares
+   de 401 a 480px, o iPhone de 430px do print de 30/12/2026 entre
+   eles. Ícone sozinho, o botão segue com 44px de alvo de toque. */
+@media (max-width: 480px) {
   .nav-menu-rotulo { display: none; }
   .nav-site .nav-menu:not([hidden]) { width: 44px; padding: 0; justify-content: center; }
+}
+
+/* Até 380px o botão do GitHub sai do cabeçalho: marca, idioma, busca,
+   tema e menu já enchem a primeira linha, e o repositório continua a
+   um toque no rodapé de toda página, na fileira social. A marca
+   encolhe mais um ponto e o logo acompanha, para a palavra mais longa
+   do nome caber com folga. A regra do GitHub é qualificada de
+   propósito (.nav-site .nav-github): a regra simples do controle
+   continua sendo a base dele, mais abaixo, como os testes leem. */
+@media (max-width: 380px) {
+  .nav-site .nav-github { display: none; }
+  .nav-marca { font-size: 13px; }
+  .nav-marca-logo { width: 20px; height: 20px; }
 }
 
 /* -------------------------------------------------------------------------
@@ -363,7 +383,7 @@ body.tema-radar {
 .nav-idioma-atual { color: var(--nav-texto-ativo); font-weight: 700; background: color-mix(in srgb, var(--nav-texto-ativo) 12%, transparent); }
 @media (max-width: 1239px) { .nav-idioma { margin-left: 0; } }
 @media (max-width: 480px) {
-  .nav-idioma a, .nav-idioma-atual { min-width: 1.55rem; padding: 0 .15rem; }
+  .nav-idioma a, .nav-idioma-atual { min-width: 1.45rem; padding: 0 .15rem; }
   .nav-caixa { column-gap: .35rem; }
 }
 
@@ -456,9 +476,10 @@ html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
     grid-column: 1 / -1;
     grid-row: 2;
     width: 100%;
+    height: 40px;
     justify-content: flex-start;
     padding: 0 1rem;
-    margin: .55rem 0 .6rem;
+    margin: .4rem 0 .5rem;
     color: var(--nav-texto);
   }
   .nav-busca-texto { display: inline; }
