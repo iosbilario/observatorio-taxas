@@ -1,6 +1,21 @@
 {
   "coletas": [
     {
+      "base": "ad02be877635236ada5344f033fd013753818a2b",
+      "commit": null,
+      "gerado_em": "2026-12-30T00:18:04-03:00",
+      "novas": [
+        {
+          "codigo": 432,
+          "data": "30/12/2026",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "14eb0c1437f8465892528c239e3c9a5016f4e2c0",
       "commit": "03d3b37eedd54dfeccd014aa5f86dee1ef5e4a39",
       "gerado_em": "2026-12-29T19:18:03-03:00",
@@ -932,89 +947,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "9fc99e2850c3a00c802290fd01c304e25cfc0ba8",
-      "commit": "cbf19550c219299c3dcaf8bbebd226d8ad8a3c83",
-      "gerado_em": "2026-12-22T09:18:11-03:00",
-      "novas": [
-        {
-          "codigo": 226,
-          "data": "19/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1090"
-        },
-        {
-          "codigo": 226,
-          "data": "20/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1410"
-        },
-        {
-          "codigo": 226,
-          "data": "21/12/2026",
-          "nome": "TR - Taxa Referencial (%)",
-          "valor": "0.1688"
-        },
-        {
-          "codigo": 25,
-          "data": "19/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6095"
-        },
-        {
-          "codigo": 25,
-          "data": "20/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6417"
-        },
-        {
-          "codigo": 25,
-          "data": "21/12/2026",
-          "nome": "Poupança (depósitos até 03/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "codigo": 195,
-          "data": "19/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6095"
-        },
-        {
-          "codigo": 195,
-          "data": "20/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6417"
-        },
-        {
-          "codigo": 195,
-          "data": "21/12/2026",
-          "nome": "Poupança (depósitos a partir de 04/05/2012) - rentabilidade (%)",
-          "valor": "0.6696"
-        },
-        {
-          "codigo": 4389,
-          "data": "21/12/2026",
-          "nome": "CDI anualizado base 252 (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "codigo": 13621,
-          "data": "21/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "355811"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.71",
-          "codigo": 4391,
-          "data": "01/12/2026",
-          "depois": "0.76",
-          "nome": "CDI - acumulado no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
