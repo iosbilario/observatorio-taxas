@@ -108,6 +108,7 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir .velocidade-botao,.noticia .ouvir .velocidade-menu,.noticia .ouvir .ouvir-botao{background:var(--surface,#fff);box-shadow:none}}
 @media (prefers-reduced-transparency:reduce){.noticia .ouvir{background:var(--surface,#fff);box-shadow:none}}
 @media (max-width:420px){.noticia .ouvir .ouvir-capa{width:48px;height:48px;max-height:48px}.noticia .ouvir .ouvir-controles{gap:.35rem}.noticia .ouvir .ouvir-tempo{font-size:.76rem}}
+@media (max-width:360px){.noticia .ouvir .ouvir-controles{gap:.25rem}.noticia .ouvir .ouvir-botao{width:36px;height:36px;max-width:36px}.noticia .ouvir .ouvir-play{width:40px;height:40px;max-width:40px}}
 .noticia .reacoes{margin:1.2rem 0 .4rem}
 .noticia .reacoes p{margin:0 0 .5rem;color:var(--papel);font-weight:600}
 .noticia .reacoes .pilulas{display:flex;flex-wrap:wrap;gap:.4rem}

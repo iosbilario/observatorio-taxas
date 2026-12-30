@@ -145,6 +145,10 @@ class TestEstiloDoPlayer(unittest.TestCase):
             ".ouvir-linha:focus-visible{outline:2px solid var(--ouvir-ouro)",
             ".ouvir-botao:focus-visible{outline:2px solid var(--ouvir-ouro)",
             "prefers-reduced-transparency",
+            # Compactação da fileira de controles nas telas estreitas,
+            # para a linha do tempo não perder o mínimo de 56px.
+            "@media (max-width:360px)",
+            ".ouvir-botao{width:36px;height:36px",
         ):
             self.assertIn(trecho, css)
         # O trilho pintado lê o progresso que o script publica na
