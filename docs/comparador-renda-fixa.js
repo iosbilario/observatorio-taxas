@@ -63,16 +63,52 @@
     return e;
   }
 
-  function linha(r) {
-    if (r.erro) return "<tr><td>" + r.nome + "</td><td colspan=\"5\">" + r.erro + "</td></tr>";
-    var liquida = r.valorCentavos ? (r.rendimentoLiquidoCentavos / r.valorCentavos) * 100 : 0;
-    return "<tr><td>" + r.nome + "</td>" +
-      "<td class=\"num\">" + N.moeda(r.rendimentoBrutoCentavos) + "</td>" +
-      "<td class=\"num\">" + N.moeda(r.iofCentavos) + "</td>" +
-      "<td class=\"num\">" + N.moeda(r.irCentavos) + "</td>" +
-      "<td class=\"num\">" + N.moeda(r.custodiaCentavos) + "</td>" +
-      "<td class=\"num\"><strong>" + N.moeda(r.valorLiquidoCentavos) + "</strong></td>" +
-      "<td class=\"num\">" + N.br(liquida, 2) + "%</td></tr>";
+  /* Tabela do resultado no padrão da família ComparisonTable do Refy
+     Design: produtos lado a lado nas colunas, um critério por linha. O
+     destaque da família seria a opção recomendada; o site não recomenda
+     produto, então ele marca só o maior valor líquido, com o critério
+     escrito no selo, e empates destacam juntos. Produto com erro vira
+     uma célula única na coluna dele, com a mensagem. A estrutura é a
+     mesma da tabela assada em scripts/build_calculadoras.py. */
+  var CRITERIOS = [
+    { rotulo: "Rendimento bruto", celula: function (r) { return N.moeda(r.rendimentoBrutoCentavos); } },
+    { rotulo: "IOF", celula: function (r) { return N.moeda(r.iofCentavos); } },
+    { rotulo: "IR", celula: function (r) { return N.moeda(r.irCentavos); } },
+    { rotulo: "Custódia B3", dica: "Cobrada só no Tesouro Direto",
+      celula: function (r) { return N.moeda(r.custodiaCentavos); } },
+    { rotulo: "Valor líquido",
+      celula: function (r) { return "<strong>" + N.moeda(r.valorLiquidoCentavos) + "</strong>"; } },
+    { rotulo: "Rendimento líquido", celula: function (r) {
+        var pct = r.valorCentavos ? (r.rendimentoLiquidoCentavos / r.valorCentavos) * 100 : 0;
+        return N.br(pct, 2) + "%";
+      } }
+  ];
+
+  function tabelaComparacao(resultados) {
+    var maior = null;
+    resultados.forEach(function (r) {
+      if (!r.erro && (maior === null || r.valorLiquidoCentavos > maior)) maior = r.valorLiquidoCentavos;
+    });
+    var cab = "<th scope=\"col\">Critério</th>" + resultados.map(function (r) {
+      var destaque = !r.erro && r.valorLiquidoCentavos === maior;
+      return "<th scope=\"col\"" + (destaque ? " class=\"comp-destaque\"" : "") + ">" + r.nome +
+        (destaque ? "<span class=\"comp-selo\">Maior valor líquido nesta simulação</span>" : "") + "</th>";
+    }).join("");
+    var corpo = CRITERIOS.map(function (c, i) {
+      var celulas = resultados.map(function (r) {
+        if (r.erro) {
+          return i === 0 ? "<td class=\"comp-erro\" rowspan=\"" + CRITERIOS.length + "\">" + r.erro + "</td>" : "";
+        }
+        var destaque = r.valorLiquidoCentavos === maior;
+        return "<td class=\"num" + (destaque ? " comp-destaque" : "") + "\">" + c.celula(r) + "</td>";
+      }).join("");
+      return "<tr><th scope=\"row\">" + c.rotulo +
+        (c.dica ? "<span class=\"comp-dica\">" + c.dica + "</span>" : "") + "</th>" + celulas + "</tr>";
+    }).join("");
+    return "<div class=\"rolagem comp-rolagem\" tabindex=\"0\" role=\"region\" aria-label=\"Resultado da comparação\">" +
+      "<table class=\"comp\"><caption>Mesma taxa e mesmo prazo nos quatro produtos: " +
+      "a diferença é o imposto e a custódia.</caption><thead><tr>" + cab + "</tr></thead>" +
+      "<tbody>" + corpo + "</tbody></table></div>";
   }
 
   function calcular() {
@@ -81,18 +117,14 @@
     if (base.erro) { res.innerHTML = "<p class=\"erro\">" + base.erro + "</p>"; mem.innerHTML = ""; eq.innerHTML = ""; return; }
     var resultados = RF.PRODUTOS.map(function (p) {
       var e = {}; for (var k in base) e[k] = base[k]; e.produto = p;
-      var r = RF.comparar(regras, e); if (!r.erro) r.nome = RF.NOMES[p];
+      var r = RF.comparar(regras, e); r.nome = RF.NOMES[p];
       return r;
     });
     var comErro = resultados.filter(function (r) { return r.erro; });
     if (comErro.length === resultados.length) {
       res.innerHTML = "<p class=\"erro\">" + comErro[0].erro + "</p>"; mem.innerHTML = ""; eq.innerHTML = ""; return;
     }
-    res.innerHTML = "<div class=\"rolagem\"><table><caption>Mesma taxa e mesmo prazo nos quatro produtos: " +
-      "a diferença é o imposto e a custódia.</caption><thead><tr><th scope=\"col\">Produto</th>" +
-      "<th scope=\"col\">Rendimento bruto</th><th scope=\"col\">IOF</th><th scope=\"col\">IR</th>" +
-      "<th scope=\"col\">Custódia B3</th><th scope=\"col\">Valor líquido</th><th scope=\"col\">Rendimento líquido</th></tr></thead>" +
-      "<tbody>" + resultados.map(linha).join("") + "</tbody></table></div>";
+    res.innerHTML = tabelaComparacao(resultados);
 
     var cdb = resultados[0], letra = resultados[2];
     if (!cdb.erro && !letra.erro) {
