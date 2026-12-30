@@ -109,6 +109,37 @@ NOTA_ZERO = (
     "de crédito gratuito nem condição promocional aberta a novos contratos."
 )
 
+# Estilo do padrão Table do Refy nas páginas de modalidade: controles de
+# busca, botões de ordenação nos cabeçalhos e estado vazio. Mora aqui, como
+# css_extra só destas páginas, para não mudar a folha compartilhada do site
+# inteiro. Os paddings são os tokens da família (--table-cell-padding: 14px;
+# --table-heading-padding: 10px 14px), e cor, fundo e raio vêm dos tokens
+# do Tema Vidro (--papel, --linha, --carimbo, --surface).
+TABELA_CSS = """
+.tabela-controles{margin:0 0 .8rem}
+.tabela-dica{color:var(--papel-70);font-size:.9rem;margin:.2rem 0 .6rem}
+.tabela-busca-rotulo{display:block;font-family:"IBM Plex Mono",monospace;
+font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+color:var(--papel-45);margin:0 0 .35rem}
+.tabela-busca{width:min(420px,100%);padding:10px 14px;border:1px solid var(--linha);
+border-radius:10px;background:color-mix(in srgb, var(--surface, #fff) 92%, transparent);
+color:var(--papel);font:inherit;font-size:.95rem}
+.tabela-busca:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.tabela-status{color:var(--papel-45);font-size:.84rem;margin:.45rem 0 0;min-height:1.2em}
+table.tabela-refy{min-width:600px}
+.tabela-refy td.num,.tabela-refy th[data-ordem="numero"]{text-align:right}
+.tabela-ordena{display:inline-flex;align-items:center;gap:.35rem;background:none;
+border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;
+text-transform:inherit;cursor:pointer}
+.tabela-ordena:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.tabela-refy th[aria-sort="ascending"] .tabela-ordena::after{content:"↑";color:var(--carimbo)}
+.tabela-refy th[aria-sort="descending"] .tabela-ordena::after{content:"↓";color:var(--carimbo)}
+.tabela-refy th[data-ordem] .tabela-ordena:hover::after{content:"↕";color:var(--papel-45)}
+.tabela-refy th[aria-sort] .tabela-ordena:hover::after{content:none}
+.tabela-refy tr[hidden]{display:none}
+.tabela-vazia td{text-align:left;white-space:normal;color:var(--papel-70);padding:14px}
+"""
+
 
 def fmt_pct(v: float) -> str:
     return f"{fmt_num(v, 2)}%"
@@ -338,10 +369,22 @@ Maior: <strong>{fmt_pct(r['maior'])}</strong> ao mês. Instituições na janela:
 <p>{AVISO}</p>
 </section>
 <section class="card" aria-labelledby="tab-t"><h2 id="tab-t">As instituições, da menor para a maior taxa média</h2>
-<div class="rolagem"><table><caption>Taxa média de {e(titulo.lower())} por instituição, {e(periodo_desc)}</caption>
-<thead><tr><th scope="col">Posição</th><th scope="col">Instituição</th><th scope="col">Taxa ao mês</th>
-<th scope="col">Taxa ao ano</th></tr></thead>
-<tbody>{linhas}</tbody></table></div>
+<div class="tabela-controles" data-tabela-controles hidden>
+<p class="tabela-dica">Ordene por qualquer coluna nos cabeçalhos, ou busque a instituição pelo nome.
+A coluna Posição marca a ordem padrão, da menor para a maior taxa ao mês.</p>
+<label class="tabela-busca-rotulo" for="busca-{m['slug']}">Buscar instituição</label>
+<input class="tabela-busca" type="search" id="busca-{m['slug']}" data-tabela-busca
+placeholder="Nome da instituição" autocomplete="off"/>
+<p class="tabela-status" data-tabela-status role="status"></p>
+</div>
+<div class="rolagem"><table class="tabela-refy" data-tabela><caption>Taxa média de {e(titulo.lower())} por instituição, {e(periodo_desc)}</caption>
+<thead><tr><th scope="col" data-ordem="numero">Posição</th><th scope="col" data-ordem="texto">Instituição</th>
+<th scope="col" data-ordem="numero" aria-sort="ascending">Taxa ao mês</th>
+<th scope="col" data-ordem="numero">Taxa ao ano</th></tr></thead>
+<tbody>{linhas}</tbody>
+<tbody class="tabela-vazia" data-tabela-vazia hidden><tr><td colspan="4">Nenhuma instituição
+encontrada para a busca. Apague o texto da busca para ver a tabela completa.</td></tr></tbody>
+</table></div>
 </section>
 {bloco_media_sgs(m)}
 <section class="card" aria-labelledby="met-t"><h2 id="met-t">Como o Banco Central calcula</h2>
@@ -362,7 +405,8 @@ omitir instituição e sem alterar valores. Esta página não é recomendação 
 </footer>
 </div></body></html>
 """
-    return head(title, desc, url, jsonld, crumb_html, []) + corpo + rodape
+    return head(title, desc, url, jsonld, crumb_html, ["tabela.js?v=1"],
+                css_extra=TABELA_CSS) + corpo + rodape
 
 
 def pagina_indice(retrato: dict) -> str:
