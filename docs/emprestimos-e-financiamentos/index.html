@@ -105,6 +105,41 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 .ctrl .enviar{grid-column:1/-1;margin:0}
 .ctrl .enviar button{margin-top:0}
 .ctrl>.rolagem{grid-column:1/-1;min-width:0}
+/* Régua de formulário das calculadoras (redesenho de 30/12/2026, protótipo
+   v2 com a régua do Refy Design): campo como unidade de rótulo, controle e
+   dica curta sob o campo; dinheiro com o prefixo R$ dentro do campo (régua
+   Input: prefixo para a parte fixa do valor, e o "(R$)" fora dos rótulos);
+   um único botão primário por área, na largura do botão, com os demais em
+   secundário (.acoes) ou ação leve (.btn-leve). Vale para os formulários
+   com a classe .fcalc (comparador de renda fixa, DARF em atraso,
+   empréstimos e preço médio); as ferramentas desta folha não usam a
+   classe e não mudam. */
+/* Dentro do formulário, .aviso é dica de campo (texto pequeno sob o
+   controle, régua Input/HelpField do Refy), não o Callout de docs/
+   callout.css: a folha do Callout, que carrega depois, transforma todo
+   .aviso em caixa com borda e fundo, e a especificidade maior desta
+   regra devolve a dica ao texto corrido. Os avisos de página (fora de
+   .fcalc) seguem Callout. */
+.fcalc .aviso{margin:.35rem 0 0;border:0;border-radius:0;background:none;padding:0;color:var(--papel-45);font-size:.84rem;line-height:1.45}
+.fcalc .campo-rs{position:relative;display:block}
+.fcalc .campo-rs .prefixo{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--papel-45);font-size:.95rem;pointer-events:none}
+.fcalc .campo-rs input{padding-left:2.8rem}
+html[data-theme] main .fcalc .campo-rs input{padding-left:2.8rem}
+.fcalc .btn-leve{background:transparent;border:0;color:var(--carimbo);width:auto;margin:0;padding:.5rem .55rem;font-size:.86rem;min-height:44px}
+.fcalc .btn-leve:hover{filter:none;text-decoration:underline}
+.fcalc .ajuda{display:inline-flex;align-items:center;justify-content:center;width:1.05rem;height:1.05rem;border:1px solid var(--linha);border-radius:50%;color:var(--papel-45);font-size:.66rem;letter-spacing:0;margin-left:.4rem;vertical-align:middle}
+.fcalc .acoes{align-items:center}
+.fcalc .acoes button{margin-top:0}
+/* Rodapé do formulário: o primário (submit, que o tema pinta) e o
+   secundário lado a lado, na largura dos botões. Não é .acoes de
+   propósito: na folha do tema, .acoes button cai na receita do
+   secundário com a mesma especificidade da do primário e vem depois,
+   então um submit dentro de .acoes perderia a cara de primário. O
+   copiar usa a classe .copiar, que o tema já pinta de secundário. */
+.fcalc .form-rodape{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:1.1rem;grid-column:1/-1}
+.fcalc .form-rodape button{width:auto;margin-top:0}
+.fcalc .enviar button{width:auto;min-width:11rem;margin-top:0}
+@media(max-width:640px){.fcalc .enviar button{width:100%}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}
@@ -137,7 +172,6 @@ svg.grafico{width:100%;height:auto;display:block}
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
   <script src="../busca.js?v=a998f46174" defer></script>
-  <link rel="stylesheet" href="../callout.css" />
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -280,7 +314,7 @@ svg.grafico{width:100%;height:auto;display:block}
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/calculadoras/">Calculadoras</a> › <span aria-current="page">Empréstimos e financiamentos</span></nav>
 <main id="conteudo">
-<article id="emprestimos-e-financiamentos" data-modalidades="{&quot;modalidades&quot;:[{&quot;slug&quot;:&quot;cartao-de-credito-parcelado-pessoa-fisica&quot;,&quot;nome&quot;:&quot;Cart\u00e3o de cr\u00e9dito parcelado&quot;,&quot;mediana&quot;:8.105,&quot;n&quot;:60,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-inss&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado INSS&quot;,&quot;mediana&quot;:1.82,&quot;n&quot;:37,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-privado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado privado&quot;,&quot;mediana&quot;:3.5,&quot;n&quot;:50,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-consignado-publico&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado p\u00fablico&quot;,&quot;mediana&quot;:1.85,&quot;n&quot;:43,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;credito-pessoal-nao-consignado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito pessoal n\u00e3o consignado&quot;,&quot;mediana&quot;:6.805,&quot;n&quot;:80,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;financiamento-de-veiculos&quot;,&quot;nome&quot;:&quot;Financiamento de ve\u00edculos&quot;,&quot;mediana&quot;:1.81,&quot;n&quot;:42,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;aquisicao-de-outros-bens&quot;,&quot;nome&quot;:&quot;Aquisi\u00e7\u00e3o de outros bens&quot;,&quot;mediana&quot;:2.5949999999999998,&quot;n&quot;:38,&quot;inicio&quot;:&quot;2026-12-04&quot;,&quot;fim&quot;:&quot;2026-12-10&quot;},{&quot;slug&quot;:&quot;arrendamento-mercantil-de-veiculos&quot;,&quot;nome&quot;:&quot;Arrendamento mercantil de ve\u00edculos&quot;,&quot;mediana&quot;:1.59,&quot;n&quot;:1,&quot;inicio&quot;:&quot;2026-11-04&quot;,&quot;fim&quot;:&quot;2026-11-10&quot;}],&quot;coleta&quot;:&quot;2026-12-27&quot;}">
+<article id="emprestimos-e-financiamentos" data-modalidades="{&quot;modalidades&quot;:[{&quot;slug&quot;:&quot;cartao-de-credito-parcelado-pessoa-fisica&quot;,&quot;nome&quot;:&quot;Cart\u00e3o de cr\u00e9dito parcelado&quot;,&quot;mediana&quot;:8.51,&quot;n&quot;:61,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;credito-consignado-inss&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado INSS&quot;,&quot;mediana&quot;:1.83,&quot;n&quot;:36,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;credito-consignado-privado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado privado&quot;,&quot;mediana&quot;:3.5,&quot;n&quot;:49,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;credito-consignado-publico&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito consignado p\u00fablico&quot;,&quot;mediana&quot;:1.83,&quot;n&quot;:43,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;credito-pessoal-nao-consignado&quot;,&quot;nome&quot;:&quot;Cr\u00e9dito pessoal n\u00e3o consignado&quot;,&quot;mediana&quot;:6.65,&quot;n&quot;:79,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;financiamento-de-veiculos&quot;,&quot;nome&quot;:&quot;Financiamento de ve\u00edculos&quot;,&quot;mediana&quot;:1.9449999999999998,&quot;n&quot;:38,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;aquisicao-de-outros-bens&quot;,&quot;nome&quot;:&quot;Aquisi\u00e7\u00e3o de outros bens&quot;,&quot;mediana&quot;:2.57,&quot;n&quot;:39,&quot;inicio&quot;:&quot;2026-12-09&quot;,&quot;fim&quot;:&quot;2026-12-15&quot;},{&quot;slug&quot;:&quot;arrendamento-mercantil-de-veiculos&quot;,&quot;nome&quot;:&quot;Arrendamento mercantil de ve\u00edculos&quot;,&quot;mediana&quot;:1.59,&quot;n&quot;:1,&quot;inicio&quot;:&quot;2026-11-04&quot;,&quot;fim&quot;:&quot;2026-11-10&quot;}],&quot;coleta&quot;:&quot;2026-12-30&quot;}">
 <h1>Empréstimos e financiamentos: Price, SAC, IOF e CET</h1>
 <p class="lead">O valor, a taxa e o prazo. A página devolve a parcela nos dois sistemas, o IOF do
 crédito à pessoa física aberto nas duas partes, o CET pela fórmula oficial e a tabela de
@@ -289,30 +323,29 @@ amortização completa, com a memória de cálculo aberta.</p>
 de crédito, não é análise de crédito e não recomenda instituição nem operação. O CET que vale é o
 do demonstrativo da instituição na proposta real.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Simulação</h2>
-<form id="form-credito" class="ctrl" novalidate>
-<div><label for="valor">Valor do empréstimo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<form id="form-credito" class="ctrl fcalc" novalidate>
+<div><label for="valor">Valor do empréstimo</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></span></div>
 <div><label for="modalidade">Modalidade de referência (seção de juros por banco)</label>
-<select id="modalidade" name="modalidade"><option value="">Sem modalidade (taxa livre)</option><option value="cartao-de-credito-parcelado-pessoa-fisica">Cartão de crédito parcelado (mediana de 8,11%)</option><option value="credito-consignado-inss">Crédito consignado INSS (mediana de 1,82%)</option><option value="credito-consignado-privado">Crédito consignado privado (mediana de 3,50%)</option><option value="credito-consignado-publico">Crédito consignado público (mediana de 1,85%)</option><option value="credito-pessoal-nao-consignado">Crédito pessoal não consignado (mediana de 6,80%)</option><option value="financiamento-de-veiculos">Financiamento de veículos (mediana de 1,81%)</option><option value="aquisicao-de-outros-bens">Aquisição de outros bens (mediana de 2,59%)</option><option value="arrendamento-mercantil-de-veiculos">Arrendamento mercantil de veículos (mediana de 1,59%)</option></select>
-<p class="aviso" id="nota-modalidade">Escolher uma modalidade preenche a taxa com a mediana das instituições nela, dos contratos apurados pelo Banco Central (coleta de 27/12/2026). A taxa segue editável.</p></div>
+<select id="modalidade" name="modalidade"><option value="">Sem modalidade (taxa livre)</option><option value="cartao-de-credito-parcelado-pessoa-fisica">Cartão de crédito parcelado (mediana de 8,51%)</option><option value="credito-consignado-inss">Crédito consignado INSS (mediana de 1,83%)</option><option value="credito-consignado-privado">Crédito consignado privado (mediana de 3,50%)</option><option value="credito-consignado-publico">Crédito consignado público (mediana de 1,83%)</option><option value="credito-pessoal-nao-consignado">Crédito pessoal não consignado (mediana de 6,65%)</option><option value="financiamento-de-veiculos">Financiamento de veículos (mediana de 1,94%)</option><option value="aquisicao-de-outros-bens">Aquisição de outros bens (mediana de 2,57%)</option><option value="arrendamento-mercantil-de-veiculos">Arrendamento mercantil de veículos (mediana de 1,59%)</option></select>
+<p class="aviso" id="nota-modalidade">Escolher uma modalidade preenche a taxa com a mediana das instituições nela, dos contratos apurados pelo Banco Central (coleta de 30/12/2026). A taxa segue editável.</p></div>
 <div><label for="taxa">Taxa de juros</label><input id="taxa" name="taxa" type="text" inputmode="decimal" value="2" autocomplete="off"/></div>
 <div><label for="periodo-taxa">A taxa informada é</label>
 <select id="periodo-taxa" name="periodo-taxa"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select>
 <p class="aviso">A conversão entre mês e ano é por taxa efetiva, (1 + taxa) ^ 12, e não por divisão simples.</p></div>
-<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" inputmode="numeric" min="1" max="420" step="1" value="12"/></div>
 <div><label for="sistema">Sistema de amortização</label>
 <select id="sistema" name="sistema"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
 <div><label for="liberacao">Data de liberação</label><input id="liberacao" name="liberacao" type="date" value="2027-01-04"/>
 <p class="aviso">Os vencimentos caem no mesmo dia da liberação, mês a mês. É dessas datas que saem os dias de cada parcela para o IOF e para o CET.</p></div>
-<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" min="0" max="60" step="1" value="0"/></div>
+<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" inputmode="numeric" min="0" max="60" step="1" value="0"/></div>
 <div><label for="carencia-modo">Na carência</label>
 <select id="carencia-modo" name="carencia-modo"><option value="juros" selected>pago os juros de cada mês</option><option value="capitaliza">os juros capitalizam no saldo</option></select></div>
 <div><label for="iof">IOF do crédito</label>
 <select id="iof" name="iof"><option value="financiado" selected>financiado (soma ao saldo)</option><option value="descontado">descontado na liberação</option><option value="nenhum">sem IOF (só juros)</option></select></div>
-<div><label for="tarifa">Tarifa inicial (R$, opcional)</label><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
-<div><label for="seguro">Seguro mensal (R$, opcional)</label><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
-<p class="enviar"><button type="submit">Simular</button></p>
+<div><label for="tarifa">Tarifa inicial (opcional)</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
+<div><label for="seguro">Seguro mensal (opcional)</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
+<div class="form-rodape"><button type="submit">Simular</button><button type="button" id="copiar-credito" class="copiar">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-credito">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
@@ -329,9 +362,9 @@ do demonstrativo da instituição na proposta real.</p>
 é. A página mostra os dois caminhos com os números lado a lado: reduzir o prazo mantendo a parcela
 (ou a amortização, no SAC) e reduzir a parcela mantendo o prazo. Mostrar os dois é o papel da
 calculadora; a escolha é de quem tem o empréstimo.</p>
-<form id="form-antecipa" class="ctrl" novalidate>
-<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" min="1" max="420" step="1" value="6"/></div>
-<div><label for="aporte">Valor do aporte (R$)</label><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<form id="form-antecipa" class="ctrl fcalc" novalidate>
+<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" inputmode="numeric" min="1" max="420" step="1" value="6"/></div>
+<div><label for="aporte">Valor do aporte</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
 <p class="enviar"><button type="submit">Comparar os dois caminhos</button></p>
 </form>
 <div id="resultado-antecipa" aria-live="polite"></div>
@@ -340,12 +373,12 @@ calculadora; a escolha é de quem tem o empréstimo.</p>
 <p>A mesma liberação e o mesmo tratamento do IOF da simulação principal, com valor, taxa, prazo e
 sistema próprios. A comparação que decide é a do CET, que junta juros, IOF e encargos no mesmo
 número.</p>
-<form id="form-compara" class="ctrl" novalidate>
-<div><label for="valor-b">Valor da oferta B (R$)</label><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<form id="form-compara" class="ctrl fcalc" novalidate>
+<div><label for="valor-b">Valor da oferta B</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></span></div>
 <div><label for="taxa-b">Taxa de juros da oferta B</label><input id="taxa-b" name="taxa-b" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
 <div><label for="periodo-taxa-b">A taxa da oferta B é</label>
 <select id="periodo-taxa-b" name="periodo-taxa-b"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select></div>
-<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" inputmode="numeric" min="1" max="420" step="1" value="12"/></div>
 <div><label for="sistema-b">Sistema da oferta B</label>
 <select id="sistema-b" name="sistema-b"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
 <p class="enviar"><button type="submit">Comparar A e B</button></p>
@@ -386,7 +419,7 @@ seguinte. Regras conferidas em 28/12/2026, com vigência e fonte em
 <li>Resolução CMN nº 4.881/2020, arts. 3º e 4º (CET): <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf">texto no Banco Central</a></li>
 <li>Calculadora do Cidadão, financiamento com prestações fixas (âncora do Price): <a href="https://www.bcb.gov.br/pec/calculo/calc_financiamento/Default.asp?frame=1">módulo no Banco Central</a></li>
 <li>Código de Defesa do Consumidor, art. 52 (informação prévia do custo efetivo total): <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078.htm">texto no Planalto</a></li>
-<li>Medianas por modalidade: seção <a href="/taxas-de-juros/">juros por banco</a> deste site, dos dados abertos do Banco Central (coleta de 27/12/2026)</li>
+<li>Medianas por modalidade: seção <a href="/taxas-de-juros/">juros por banco</a> deste site, dos dados abertos do Banco Central (coleta de 30/12/2026)</li>
 </ul></section>
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
 <p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/taxas-de-juros/">Juros por banco</a>

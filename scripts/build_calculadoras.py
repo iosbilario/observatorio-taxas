@@ -513,9 +513,9 @@ e a custódia, com a memória de cálculo aberta e a lei de cada número.</p>
 <p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria fiscal
 nem recomendação de investimento.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Comparação</h2>
-<form id="form-rf" class="ctrl" novalidate>
-<div><label for="valor">Valor inicial (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
-<div><label for="dias">Prazo (dias corridos)</label><input id="dias" name="dias" type="number" min="1" max="36500" step="1" value="365"/>
+<form id="form-rf" class="ctrl fcalc" novalidate>
+<div><label for="valor">Valor inicial</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></span></div>
+<div><label for="dias">Prazo (dias corridos)</label><input id="dias" name="dias" type="number" inputmode="numeric" min="1" max="36500" step="1" value="365"/>
 <div class="chips" role="group" aria-label="Prazos sugeridos"><button type="button" data-dias="90">90 dias</button><button type="button" data-dias="180">180 dias</button><button type="button" data-dias="365">1 ano</button><button type="button" data-dias="730">2 anos</button></div></div>
 <fieldset><legend>Tipo de taxa</legend>
 <label><input type="radio" name="modo" value="prefixada" checked/> Prefixada (% ao ano)</label>
@@ -528,9 +528,8 @@ nem recomendação de investimento.</p>
 <p class="aviso">É esta data que decide o regime da letra: até 31/12/2026, isenta; a partir de 01/01/2027, IRRF de 5%.</p></div>
 <div><label for="inflacao">Inflação no período (%)</label><input id="inflacao" name="inflacao" type="text" inputmode="decimal" value="{fmt_num(pad['inflacao_pct'], 2)}" autocomplete="off"/>
 <p class="aviso">Pré-preenchido com o IPCA acumulado nos últimos 12 meses fechados, só para a rentabilidade real. Edite para projetar outra inflação.</p></div>
-<p class="enviar"><button type="submit">Comparar</button></p>
+<div class="form-rodape"><button type="submit">Comparar</button><button type="button" id="copiar-rf" class="copiar">Copiar link desta comparação</button><a id="link-rf" href="?">link desta comparação</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-rf">Copiar link desta comparação</button><a id="link-rf" href="?">link desta comparação</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
@@ -644,15 +643,14 @@ mora e os juros pela Selic mensal, com a memória de cálculo aberta e a lei de 
 <p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
 fiscal. O cálculo oficial é o do Sicalc, da Receita Federal, e é lá que o DARF é emitido.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Cálculo</h2>
-<form id="form-darf" class="ctrl" novalidate>
-<div><label for="valor">Valor do tributo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="{fmt_num(pad['valor_cent'] / 100, 2)}" autocomplete="off"/></div>
+<form id="form-darf" class="ctrl fcalc" novalidate>
+<div><label for="valor">Valor do tributo</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor" name="valor" type="text" inputmode="decimal" value="{fmt_num(pad['valor_cent'] / 100, 2)}" autocomplete="off"/></span></div>
 <div><label for="codigo">Código da receita (opcional)</label><input id="codigo" name="codigo" type="text" inputmode="numeric" maxlength="4" value="" autocomplete="off"/>
 <p class="aviso">Só identifica o seu DARF no resultado. A conta é a mesma para qualquer código de receita federal.</p></div>
 <div><label for="vencimento">Data de vencimento</label><input id="vencimento" name="vencimento" type="date" value="{pad['vencimento'].isoformat()}"/></div>
 <div><label for="pagamento">Data de pagamento</label><input id="pagamento" name="pagamento" type="date" value="{pad['pagamento'].isoformat()}"/></div>
-<p class="enviar"><button type="submit">Calcular</button></p>
+<div class="form-rodape"><button type="submit">Calcular</button><button type="button" id="copiar-darf" class="copiar">Copiar link deste cálculo</button><a id="link-darf" href="?">link deste cálculo</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-darf">Copiar link deste cálculo</button><a id="link-darf" href="?">link deste cálculo</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
@@ -924,8 +922,8 @@ amortização completa, com a memória de cálculo aberta.</p>
 de crédito, não é análise de crédito e não recomenda instituição nem operação. O CET que vale é o
 do demonstrativo da instituição na proposta real.</p>
 <section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Simulação</h2>
-<form id="form-credito" class="ctrl" novalidate>
-<div><label for="valor">Valor do empréstimo (R$)</label><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<form id="form-credito" class="ctrl fcalc" novalidate>
+<div><label for="valor">Valor do empréstimo</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor" name="valor" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></span></div>
 <div><label for="modalidade">Modalidade de referência (seção de juros por banco)</label>
 <select id="modalidade" name="modalidade">{''.join(opcoes)}</select>
 <p class="aviso" id="nota-modalidade">Escolher uma modalidade preenche a taxa com a mediana das instituições nela, dos contratos apurados pelo Banco Central (coleta de {coleta_br}). A taxa segue editável.</p></div>
@@ -933,21 +931,20 @@ do demonstrativo da instituição na proposta real.</p>
 <div><label for="periodo-taxa">A taxa informada é</label>
 <select id="periodo-taxa" name="periodo-taxa"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select>
 <p class="aviso">A conversão entre mês e ano é por taxa efetiva, (1 + taxa) ^ 12, e não por divisão simples.</p></div>
-<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" inputmode="numeric" min="1" max="420" step="1" value="12"/></div>
 <div><label for="sistema">Sistema de amortização</label>
 <select id="sistema" name="sistema"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
 <div><label for="liberacao">Data de liberação</label><input id="liberacao" name="liberacao" type="date" value="{pad['dataLiberacao']}"/>
 <p class="aviso">Os vencimentos caem no mesmo dia da liberação, mês a mês. É dessas datas que saem os dias de cada parcela para o IOF e para o CET.</p></div>
-<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" min="0" max="60" step="1" value="0"/></div>
+<div><label for="carencia">Carência (meses)</label><input id="carencia" name="carencia" type="number" inputmode="numeric" min="0" max="60" step="1" value="0"/></div>
 <div><label for="carencia-modo">Na carência</label>
 <select id="carencia-modo" name="carencia-modo"><option value="juros" selected>pago os juros de cada mês</option><option value="capitaliza">os juros capitalizam no saldo</option></select></div>
 <div><label for="iof">IOF do crédito</label>
 <select id="iof" name="iof"><option value="financiado" selected>financiado (soma ao saldo)</option><option value="descontado">descontado na liberação</option><option value="nenhum">sem IOF (só juros)</option></select></div>
-<div><label for="tarifa">Tarifa inicial (R$, opcional)</label><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
-<div><label for="seguro">Seguro mensal (R$, opcional)</label><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
-<p class="enviar"><button type="submit">Simular</button></p>
+<div><label for="tarifa">Tarifa inicial (opcional)</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="tarifa" name="tarifa" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
+<div><label for="seguro">Seguro mensal (opcional)</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="seguro" name="seguro" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
+<div class="form-rodape"><button type="submit">Simular</button><button type="button" id="copiar-credito" class="copiar">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-credito">Copiar link desta simulação</button><a id="link-credito" href="?">link desta simulação</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
@@ -964,9 +961,9 @@ do demonstrativo da instituição na proposta real.</p>
 é. A página mostra os dois caminhos com os números lado a lado: reduzir o prazo mantendo a parcela
 (ou a amortização, no SAC) e reduzir a parcela mantendo o prazo. Mostrar os dois é o papel da
 calculadora; a escolha é de quem tem o empréstimo.</p>
-<form id="form-antecipa" class="ctrl" novalidate>
-<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" min="1" max="420" step="1" value="6"/></div>
-<div><label for="aporte">Valor do aporte (R$)</label><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
+<form id="form-antecipa" class="ctrl fcalc" novalidate>
+<div><label for="apos">Depois da parcela nº</label><input id="apos" name="apos" type="number" inputmode="numeric" min="1" max="420" step="1" value="6"/></div>
+<div><label for="aporte">Valor do aporte</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="aporte" name="aporte" type="text" inputmode="decimal" value="" autocomplete="off"/></span></div>
 <p class="enviar"><button type="submit">Comparar os dois caminhos</button></p>
 </form>
 <div id="resultado-antecipa" aria-live="polite"></div>
@@ -975,12 +972,12 @@ calculadora; a escolha é de quem tem o empréstimo.</p>
 <p>A mesma liberação e o mesmo tratamento do IOF da simulação principal, com valor, taxa, prazo e
 sistema próprios. A comparação que decide é a do CET, que junta juros, IOF e encargos no mesmo
 número.</p>
-<form id="form-compara" class="ctrl" novalidate>
-<div><label for="valor-b">Valor da oferta B (R$)</label><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></div>
+<form id="form-compara" class="ctrl fcalc" novalidate>
+<div><label for="valor-b">Valor da oferta B</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="valor-b" name="valor-b" type="text" inputmode="decimal" value="10.000,00" autocomplete="off"/></span></div>
 <div><label for="taxa-b">Taxa de juros da oferta B</label><input id="taxa-b" name="taxa-b" type="text" inputmode="decimal" value="" autocomplete="off"/></div>
 <div><label for="periodo-taxa-b">A taxa da oferta B é</label>
 <select id="periodo-taxa-b" name="periodo-taxa-b"><option value="mes" selected>ao mês</option><option value="ano">ao ano</option></select></div>
-<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" min="1" max="420" step="1" value="12"/></div>
+<div><label for="parcelas-b">Parcelas da oferta B</label><input id="parcelas-b" name="parcelas-b" type="number" inputmode="numeric" min="1" max="420" step="1" value="12"/></div>
 <div><label for="sistema-b">Sistema da oferta B</label>
 <select id="sistema-b" name="sistema-b"><option value="price" selected>Tabela Price (parcela fixa)</option><option value="sac">SAC (amortização fixa)</option></select></div>
 <p class="enviar"><button type="submit">Comparar A e B</button></p>
@@ -1041,15 +1038,20 @@ def _linha_op_html(op: dict) -> str:
     sel_c = " selected" if op["tipo"] == "compra" else ""
     sel_v = " selected" if op["tipo"] == "venda" else ""
     dt = " checked" if op["day_trade"] else ""
+    # A mesma estrutura sai do JS (criarLinha em docs/preco-medio.js):
+    # cada célula carrega o rótulo em data-rotulo para o layout empilhado
+    # do celular, e Preço e Custos levam o prefixo R$ dentro do campo.
     return (
-        f'<tr><td><select class="op-tipo" aria-label="Tipo da operação">'
+        f'<tr><td data-rotulo="Tipo"><select class="op-tipo" aria-label="Tipo da operação">'
         f'<option value="compra"{sel_c}>Compra</option><option value="venda"{sel_v}>Venda</option></select></td>'
-        f'<td><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="{op["ativo"]}"/></td>'
-        f'<td><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="{op["quantidade"]}"/></td>'
-        f'<td><input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário (R$)" autocomplete="off" value="{_preco_br(op["preco"])}"/></td>'
-        f'<td><input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação (R$)" autocomplete="off" value="{fmt_num(op["custos"] / 100, 2)}"/></td>'
-        f'<td><input class="op-dt" type="checkbox" aria-label="Day trade"{dt}/></td>'
-        f'<td><button type="button" class="op-remover">Remover</button></td></tr>')
+        f'<td data-rotulo="Ativo"><input class="op-ativo" type="text" aria-label="Ativo" autocomplete="off" maxlength="6" value="{op["ativo"]}"/></td>'
+        f'<td data-rotulo="Quantidade"><input class="op-qtd" type="text" inputmode="numeric" aria-label="Quantidade" autocomplete="off" value="{op["quantidade"]}"/></td>'
+        f'<td data-rotulo="Preço"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span>'
+        f'<input class="op-preco" type="text" inputmode="decimal" aria-label="Preço unitário" autocomplete="off" value="{_preco_br(op["preco"])}"/></span></td>'
+        f'<td data-rotulo="Custos"><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span>'
+        f'<input class="op-custos" type="text" inputmode="decimal" aria-label="Custos da operação" autocomplete="off" value="{fmt_num(op["custos"] / 100, 2)}"/></span></td>'
+        f'<td data-rotulo="Day trade" class="op-dt-cel"><input class="op-dt" type="checkbox" aria-label="Day trade"{dt}/></td>'
+        f'<td class="op-rem-cel"><button type="button" class="op-remover" aria-label="Remover operação">×</button></td></tr>')
 
 
 def _linha_caixa_html(nome: str, ap: dict) -> str:
@@ -1062,13 +1064,51 @@ def _linha_caixa_html(nome: str, ap: dict) -> str:
             f'<td class="num">{reais(ap["prejuizo_restante"])}</td></tr>')
 
 
-# O seletor de tipo da tabela de operações: a largura mínima tem de
-# caber o rótulo ("Compra", 53px na Archivo de 16px), os 32px de
-# padding horizontal e a faixa da seta nativa do <select>. Com 6.5rem
-# (104px) sobravam só ~37px depois do texto e a seta dos navegadores
-# do macOS, mais larga, escondia o fim do rótulo ("Compr"). Com 8.5rem
-# (136px) sobram ~67px depois do texto: a seta e uma folga de verdade.
-BOLSA_CSS = "#form-bolsa .op-tipo{min-width:8.5rem}\n"
+# CSS próprio da página de preço médio: o formulário redesenhado de
+# 30/12/2026 (protótipo v2, régua do Refy Design). O formulário deixa a
+# grade .ctrl e vira blocos com título de seção; as operações são um
+# editor de linhas (régua KeyValueEditor) e, abaixo de 860px, cada
+# operação vira um bloco empilhado com os rótulos de data-rotulo
+# visíveis, porque a grade de 7 colunas não cabe sem espremer. A régua
+# compartilhada de campo, botão e dica mora em FERR_CSS (.fcalc).
+# O seletor de tipo: a largura mínima tem de caber o rótulo ("Compra",
+# 53px na Archivo de 16px), os 32px de padding horizontal e a faixa da
+# seta nativa do <select>. Com 6.5rem (104px) sobravam só ~37px depois
+# do texto e a seta dos navegadores do macOS, mais larga, escondia o
+# fim do rótulo ("Compr"). Com 8.5rem (136px) sobram ~67px depois do
+# texto: a seta e uma folga de verdade. No empilhado, o seletor ganha a
+# largura da linha e a mínima sai.
+BOLSA_CSS = """#form-bolsa{display:block}
+#form-bolsa .op-tipo{min-width:8.5rem}
+#form-bolsa .campo-comp{max-width:16rem}
+#form-bolsa .form-bloco{margin-top:1.5rem}
+#form-bolsa .form-bloco-t{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;letter-spacing:-.01em;margin:0}
+#form-bolsa .form-desc{color:var(--papel-45);font-size:.86rem;margin:.35rem 0 .8rem;max-width:72ch}
+#form-bolsa .form-bloco-cab{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+#form-bolsa .form-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.4rem 1rem;margin-top:.4rem}
+#form-bolsa .ops-tabela{min-width:0}
+#form-bolsa .ops-tabela th{text-align:left}
+#form-bolsa .ops-tabela th.dt{text-align:center}
+#form-bolsa .ops-tabela td{vertical-align:middle}
+#form-bolsa .op-dt-cel{text-align:center}
+#form-bolsa .op-remover{width:2.75rem;min-width:2.75rem;height:2.75rem;min-height:2.75rem;padding:0;margin:0;background:transparent;border:1px solid var(--linha);border-radius:50%;color:var(--papel-70);font-size:1.1rem;line-height:1}
+#form-bolsa .op-remover:hover{filter:none;color:var(--papel);border-color:var(--papel-45)}
+#form-bolsa textarea{background:var(--campo);border:1px solid var(--linha);border-radius:8px;color:var(--papel);padding:.6rem .7rem;font:inherit;font-size:1rem;width:100%}
+#form-bolsa .colar-box{margin-top:.8rem}
+#form-bolsa .so{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:860px){
+#form-bolsa .ops-rolagem{overflow-x:visible}
+#form-bolsa .ops-tabela,#form-bolsa .ops-tabela tbody,#form-bolsa .ops-tabela tr,#form-bolsa .ops-tabela td{display:block;width:100%}
+#form-bolsa .ops-tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#form-bolsa .ops-tabela tr{border:1px solid var(--linha);border-radius:10px;padding:.55rem .8rem .7rem;margin:0 0 .7rem}
+#form-bolsa .ops-tabela td{border-bottom:0;padding:.22rem 0;text-align:left}
+#form-bolsa .ops-tabela td::before{content:attr(data-rotulo);display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);margin:0 0 .25rem}
+#form-bolsa .ops-tabela td.op-dt-cel{text-align:left}
+#form-bolsa .ops-tabela td.op-rem-cel{text-align:right}
+#form-bolsa .ops-tabela td.op-rem-cel::before{content:none}
+#form-bolsa .op-tipo{min-width:0}
+}
+"""
 
 
 def pagina_preco_medio(regras: dict) -> str:
@@ -1138,28 +1178,42 @@ preço médio por ativo, o resultado de cada caixa (comum e day trade), a isenç
 ela se aplica, a compensação de prejuízos e o DARF 6015 estimado, com a memória de cálculo aberta.</p>
 <p class="aviso warn" role="note">Simulação com as regras citadas, conferidas em {conferido_br}. Não é consultoria
 fiscal. A apuração oficial de renda variável é o ReVar, da Receita Federal com a B3.</p>
-<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Operações do mês</h2>
-<form id="form-bolsa" class="ctrl" novalidate>
-<div><label for="competencia">Competência (mês da apuração)</label><input id="competencia" name="competencia" type="month" value="{ex['competencia']}"/></div>
-<div class="rolagem"><table><caption>Uma linha por operação, na ordem em que aconteceram. Se vendeu ação comprada em mês
-anterior, inclua a compra original na lista, como operação comum, para o preço médio sair certo.</caption>
-<thead><tr><th scope="col">Tipo</th><th scope="col">Ativo</th><th scope="col">Quantidade</th><th scope="col">Preço (R$)</th><th scope="col">Custos (R$)</th><th scope="col">Day trade</th><th scope="col"></th></tr></thead>
+<section class="card" aria-labelledby="ctrl-t"><h2 id="ctrl-t">Apuração</h2>
+<form id="form-bolsa" class="ctrl fcalc" novalidate>
+<div class="campo-comp"><label for="competencia">Competência</label><input id="competencia" name="competencia" type="month" value="{ex['competencia']}"/></div>
+<section class="form-bloco" aria-labelledby="ops-t">
+<h3 id="ops-t" class="form-bloco-t">Operações do mês</h3>
+<p class="form-desc">Uma linha por operação, na ordem em que aconteceram. Se vendeu ação comprada em mês
+anterior, inclua a compra original na lista, como operação comum, para o preço médio sair certo.</p>
+<div class="rolagem ops-rolagem"><table class="ops-tabela"><caption class="so">Operações do mês, uma linha por operação</caption>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Ativo</th><th scope="col">Quantidade</th><th scope="col">Preço</th><th scope="col">Custos</th><th scope="col" class="dt">Day trade</th><th scope="col"><span class="so">Remover</span></th></tr></thead>
 <tbody id="ops-corpo">{linhas_ops}</tbody></table></div>
-<p class="enviar"><button type="button" id="add-op">Adicionar operação</button></p>
-<div><label for="lista">Ou cole a lista de operações</label><textarea id="lista" name="lista" rows="4" autocomplete="off"
+<div class="acoes form-acoes"><button type="button" id="add-op">Adicionar operação</button>
+<button type="button" id="colar-toggle" class="btn-leve" aria-expanded="false" aria-controls="colar-box">Colar uma lista</button></div>
+<div class="colar-box" id="colar-box" hidden>
+<label for="lista">Lista de operações</label><textarea id="lista" name="lista" rows="4" autocomplete="off"
 placeholder="compra PETR4 100 38,50 5,00"></textarea>
 <p class="aviso">Uma operação por linha: tipo (compra ou venda), ativo, quantidade, preço e custos (opcionais),
-com dt no fim da linha quando for day trade. A importação troca as linhas da tabela pelas da lista.</p>
-<p class="enviar"><button type="button" id="importar-lista">Importar a lista</button></p></div>
-<div><label for="prejuizo-comum">Prejuízo acumulado de operações comuns (R$)</label><input id="prejuizo-comum" name="prejuizo-comum" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
-<div><label for="prejuizo-dt">Prejuízo acumulado de day trade (R$)</label><input id="prejuizo-dt" name="prejuizo-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></div>
-<div><label for="irrf-comum">IRRF do mês nas operações comuns (R$)</label><input id="irrf-comum" name="irrf-comum" type="text" inputmode="decimal" value="{fmt_num(ex['irrf']['comum'] / 100, 2)}" autocomplete="off"/></div>
-<div><label for="irrf-dt">IRRF do mês no day trade (R$)</label><input id="irrf-dt" name="irrf-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/>
-<p class="aviso">É o dedo-duro retido pela corretora no mês. Se não souber, estime pelas operações e confira com o informe da corretora.</p>
-<p class="enviar"><button type="button" id="estimar-irrf">Preencher o IRRF com a estimativa</button></p></div>
-<p class="enviar"><button type="submit">Apurar o mês</button></p>
+com dt no fim da linha quando for day trade. Cada linha vira uma operação da lista acima, no lugar das atuais.</p>
+<p class="acoes form-acoes"><button type="button" id="importar-lista">Importar</button></p>
+</div>
+</section>
+<section class="form-bloco" aria-labelledby="saldos-t">
+<div class="form-bloco-cab"><h3 id="saldos-t" class="form-bloco-t">Prejuízos acumulados e IRRF</h3>
+<button type="button" id="estimar-irrf" class="btn-leve">Preencher o IRRF com a estimativa</button></div>
+<div class="form-grade">
+<div><label for="prejuizo-comum">Prejuízo comum</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="prejuizo-comum" name="prejuizo-comum" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></span>
+<p class="aviso">Saldo acumulado de meses anteriores.</p></div>
+<div><label for="prejuizo-dt">Prejuízo day trade</label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="prejuizo-dt" name="prejuizo-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off"/></span>
+<p class="aviso">Saldo acumulado de meses anteriores.</p></div>
+<div><label for="irrf-comum">IRRF comum <span class="ajuda" aria-hidden="true">?</span></label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="irrf-comum" name="irrf-comum" type="text" inputmode="decimal" value="{fmt_num(ex['irrf']['comum'] / 100, 2)}" autocomplete="off" aria-describedby="ajuda-irrf-comum"/></span>
+<p class="aviso" id="ajuda-irrf-comum">É o dedo-duro de 0,005% que a corretora reteve nas vendas do mês. Se não souber, use a estimativa e confira com o informe da corretora.</p></div>
+<div><label for="irrf-dt">IRRF day trade <span class="ajuda" aria-hidden="true">?</span></label><span class="campo-rs"><span class="prefixo" aria-hidden="true">R$</span><input id="irrf-dt" name="irrf-dt" type="text" inputmode="decimal" value="0,00" autocomplete="off" aria-describedby="ajuda-irrf-dt"/></span>
+<p class="aviso" id="ajuda-irrf-dt">É o dedo-duro de 1% que a corretora reteve nas operações day trade do mês. Se não souber, use a estimativa e confira com o informe da corretora.</p></div>
+</div>
+</section>
+<div class="form-rodape"><button type="submit">Apurar o mês</button><button type="button" id="copiar-bolsa" class="copiar">Copiar link desta apuração</button><a id="link-bolsa" href="?">link desta apuração</a></div>
 </form>
-<div class="acoes"><button type="button" id="copiar-bolsa">Copiar link desta apuração</button><a id="link-bolsa" href="?">link desta apuração</a></div>
 <noscript><p class="aviso">Os controles precisam de JavaScript. Sem ele, a página mostra o exemplo assado abaixo.</p></noscript>
 </section>
 <section class="card" aria-labelledby="res-t"><h2 id="res-t">Resultado</h2>
