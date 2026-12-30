@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import combustiveis_catalogo as cc  # noqa: E402
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
 
@@ -311,7 +311,7 @@ mensal da ANP.</p>
 <footer>{FONTE_RODAPE}</footer>
 </div></body></html>
 """
-    return head(title, desc, SECAO_URL, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape
+    return com_acordeao(head(title, desc, SECAO_URL, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape)
 
 
 def pagina_estado(retrato: dict, est: dict) -> str:
@@ -395,7 +395,7 @@ mesma semana foi de {fmt_rs(brasil['glp']['medio'])}.</p>
 <footer>{FONTE_RODAPE}</footer>
 </div></body></html>
 """
-    return head(title, desc, url, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape
+    return com_acordeao(head(title, desc, url, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape)
 
 
 def csv_completo(retrato: dict) -> str:

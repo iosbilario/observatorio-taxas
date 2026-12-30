@@ -73,6 +73,7 @@ footer a{color:var(--papel-70)}
   <script src="../../tema.js?v=02cb43da0a"></script>
   <link rel="stylesheet" href="../../acessibilidade.css?v=5e56ccba75" />
   <script src="../../acessibilidade.js?v=8daced6d23"></script>
+<link rel="stylesheet" href="/acordeao.css"/>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
   <script src="../../busca.js?v=a998f46174" defer></script>
@@ -240,13 +241,10 @@ the initial one through the final month, the same rule as the Portuguese calcula
 </section>
 <section class="card faq">
 <h2>Questions and answers</h2>
-<h3>What is monetary correction?</h3>
-<p>Updating an amount over time by a price index such as IPCA or IGP-M, preserving
-purchasing power between the original date and today.</p>
-<h3>Which index should I use?</h3>
-<p>The one named in the contract, the law or the applicable decision. As a rule of
+<div class="acordeao" data-acordeao><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b1" aria-expanded="true" aria-controls="faq-p1">What is monetary correction?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>Updating an amount over time by a price index such as IPCA or IGP-M, preserving
+purchasing power between the original date and today.</p></div></div><div class="acordeao-item"><h3 class="acordeao-titulo"><button type="button" class="acordeao-botao" id="faq-b2" aria-expanded="true" aria-controls="faq-p2">Which index should I use?<span class="acordeao-icone" aria-hidden="true"></span></button></h3><div class="acordeao-painel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>The one named in the contract, the law or the applicable decision. As a rule of
 thumb: IPCA for general updating, IGP-M in rent contracts, INPC for wage-linked
-amounts and IGP-DI in public and supply contracts.</p>
+amounts and IGP-DI in public and supply contracts.</p></div></div></div>
 </section>
 
 <script src="../../demonstrativo.js?v=a568d723ac"></script>
@@ -387,5 +385,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </footer>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/acordeao.js?v=1" defer></script>
 </body>
 </html>

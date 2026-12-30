@@ -51,8 +51,8 @@ class PaginaInicial(unittest.TestCase):
             self.assertIsNotNone(bloco, anchor)
             b = bloco.group(0)
             self.assertIn(f"<h2>{pergunta}</h2>", b)
-            self.assertRegex(b, r'class="num-delta (up|down|flat)">[▲▼■] ')
-            self.assertRegex(b, r'class="num-ref">(competência|trimestre móvel até|cotação de|em vigor desde) ')
+            self.assertRegex(b, r'class="stat-delta (up|down|flat)"><span class="stat-seta" aria-hidden="true">[▲▼■]</span> ')
+            self.assertRegex(b, r'class="stat-desc">(competência|trimestre móvel até|cotação de|em vigor desde) ')
             self.assertIn('class="spark" data-cod=', b)
 
     def test_mais_indicadores_ligam_paginas_que_existem(self):

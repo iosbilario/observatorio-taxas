@@ -846,7 +846,7 @@ def acumulado_12m(codigo: int, meses: int = 12) -> tuple[float, str, str]:
 
 
 def pagina_correcao() -> None:
-    from build_correcao import INDICES, calc_js
+    from build_correcao import INDICES, acordeao_html, calc_js, com_acordeao
     rel = "correcao/"
     series = {}
     for chave, info in INDICES.items():
@@ -854,6 +854,17 @@ def pagina_correcao() -> None:
         series[chave] = {"nome": info["nome"], "pts": [
             {"label": mes_ano_en(p["data"]), "v": float(p["valor"])} for p in hist]}
     js = calc_js(json.dumps(series, ensure_ascii=False), "ipca", "../../", lang="en")
+    # Mesmo acordeão das páginas em português (família Accordion do Refy,
+    # PR 6): as respostas são as mesmas de antes, só muda a estrutura.
+    faq_en = acordeao_html([
+        ("What is monetary correction?",
+         "Updating an amount over time by a price index such as IPCA or IGP-M, preserving\n"
+         "purchasing power between the original date and today."),
+        ("Which index should I use?",
+         "The one named in the contract, the law or the applicable decision. As a rule of\n"
+         "thumb: IPCA for general updating, IGP-M in rent contracts, INPC for wage-linked\n"
+         "amounts and IGP-DI in public and supply contracts."),
+    ])
     corpo = f"""
 <p class="crumb"><a href="../index.html">Dashboard</a> / Monetary correction</p>
 <h1>Monetary correction calculator</h1>
@@ -878,19 +889,13 @@ the initial one through the final month, the same rule as the Portuguese calcula
 </section>
 <section class="card faq">
 <h2>Questions and answers</h2>
-<h3>What is monetary correction?</h3>
-<p>Updating an amount over time by a price index such as IPCA or IGP-M, preserving
-purchasing power between the original date and today.</p>
-<h3>Which index should I use?</h3>
-<p>The one named in the contract, the law or the applicable decision. As a rule of
-thumb: IPCA for general updating, IGP-M in rent contracts, INPC for wage-linked
-amounts and IGP-DI in public and supply contracts.</p>
+{faq_en}
 </section>
 {js}
 """
-    escreve(rel, pagina(rel, "Monetary correction calculator: IPCA, IGP-M, INPC, IGP-DI",
+    escreve(rel, com_acordeao(pagina(rel, "Monetary correction calculator: IPCA, IGP-M, INPC, IGP-DI",
                         "Adjust an amount between two months by IPCA, IGP-M, INPC or IGP-DI, with factor and accumulated percentage from official IBGE and FGV data.",
-                        corpo))
+                        corpo)))
 
 
 def pagina_reajuste() -> None:

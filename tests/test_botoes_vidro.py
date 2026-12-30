@@ -102,7 +102,13 @@ class BotoesVidro(unittest.TestCase):
                     # (tocar e pausar, voltar e avançar 15 segundos):
                     # o mesmo caso da pílula de velocidade, vidro
                     # próprio do cartão no CSS do gerador de notícias.
-                    "ouvir-botao", "ouvir-botao ouvir-play"}
+                    "ouvir-botao", "ouvir-botao ouvir-play",
+                    # Botão do acordeão de perguntas no padrão
+                    # Accordion do Refy (PR 6): título de texto puro
+                    # com chevron, estilo próprio em acordeao.css,
+                    # fora da camada por ser o cabeçalho do
+                    # componente e não um botão de ação.
+                    "acordeao-botao"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",

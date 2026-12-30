@@ -106,7 +106,7 @@ class Catalogo(unittest.TestCase):
         for x in re.findall(r'<span class="cat-var">(.*?)</span></span>', self.html):
             texto = re.sub(r"<[^>]+>", "", x)
             self.assertRegex(texto, r"(alta|queda|estável) · base: ", texto)
-        self.assertNotIn("num-delta up", self.html)
+        self.assertNotIn("stat-delta up", self.html)
         self.assertNotIn("var(--sobe)", re.search(r"/\* =+ Indicadores por tema.*?\}\n\}", (DOCS / "index.html").read_text(encoding="utf-8"), re.S).group(0))
 
     def test_uma_acao_por_tema_no_maximo(self):

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_indicadores import load_history  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
@@ -115,7 +115,7 @@ alteração dos valores.
 """
     out = DOCS / "poupanca-mes-a-mes" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(head(title, desc, url, jsonld, crumb_html, []) + corpo + rodape, encoding="utf-8")
+    out.write_text(com_acordeao(head(title, desc, url, jsonld, crumb_html, []) + corpo + rodape), encoding="utf-8")
     print(f"Poupança mês a mês: {len(linhas_tab)} meses, último {ult_nome}.")
 
 

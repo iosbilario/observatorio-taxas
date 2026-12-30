@@ -640,7 +640,11 @@ def build_month_page(key: str, info: dict, janela: list[dict], todas_paginas: di
             for q, a in perguntas
         ],
     }
-    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in perguntas)
+    # O acordeão de perguntas é o padrão único de build_correcao (família
+    # Accordion do Refy, PR 6). Import preguiçoso: build_correcao importa
+    # este módulo, então importar no topo criaria um ciclo.
+    from build_correcao import acordeao_html, com_acordeao
+    faq_html = acordeao_html(perguntas)
 
     # Meses vizinhos do mesmo índice (só os que têm página).
     viz = []
@@ -747,7 +751,7 @@ recebe digita o valor e confere os centavos.</p>
 <div class="card"><h2>Outros índices e meses</h2>{outros}</div>
 <script src="../../demonstrativo.js"></script>
 """ + FOOTER
-    return f"reajuste/{slug}/index.html", html
+    return f"reajuste/{slug}/index.html", com_acordeao(html)
 
 
 def _mapa_meses_js(paginas: dict) -> str:

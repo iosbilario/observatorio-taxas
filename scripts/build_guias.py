@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_indicadores import completos, load_history  # noqa: E402
 from build_pages import acumulado, aplica_fator, fator_txt, fmt_num, jsonld_script, mes_ano, migalhas  # noqa: E402
@@ -127,7 +127,7 @@ def pagina(slug: str, titulo: str, h1: str, desc: str, corpo: str, perguntas: li
     }
     jsonld = (jsonld_script(artigo) + "\n" + faq_ld(url, titulo, crumb_ld, perguntas) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
-    return (head(titulo, desc, url, jsonld, crumb_html, []).replace("</style>", GUIA_CSS + "</style>", 1)
+    return com_acordeao(head(titulo, desc, url, jsonld, crumb_html, []).replace("</style>", GUIA_CSS + "</style>", 1)
             + f"""
 <article class="guia">
 <header>

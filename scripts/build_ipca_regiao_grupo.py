@@ -64,7 +64,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_indicadores as bi  # noqa: E402
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
 
 BASE_URL = bi.BASE_URL
@@ -521,7 +521,7 @@ Fonte: IBGE, SIDRA tabela 7060, coletado em {data_br(dados['coletado_em'])}.</p>
 {links_html([("IPCA por grupo de despesas", GRUPO_URL), ("IPCA nacional do mês", IPCA_URL),
              ("IPCA acumulado em 12 meses", IPCA12_URL), ("Todos os indicadores", bi.HUB_URL)])}
 </article>"""
-    return bi.head(title, desc, REGIAO_URL, jsonld, crumb_html) + corpo + rodape()
+    return com_acordeao(bi.head(title, desc, REGIAO_URL, jsonld, crumb_html) + corpo + rodape())
 
 
 def pagina_grupo(dados: dict) -> str:
@@ -632,7 +632,7 @@ Fonte: IBGE, SIDRA tabela 7060, coletado em {data_br(dados['coletado_em'])}.</p>
 {links_html([("IPCA por região", REGIAO_URL), ("IPCA nacional do mês", IPCA_URL),
              ("IPCA acumulado em 12 meses", IPCA12_URL), ("Todos os indicadores", bi.HUB_URL)])}
 </article>"""
-    return bi.head(title, desc, GRUPO_URL, jsonld, crumb_html) + corpo + rodape()
+    return com_acordeao(bi.head(title, desc, GRUPO_URL, jsonld, crumb_html) + corpo + rodape())
 
 
 def pagina_area(dados: dict, area: dict) -> str:
@@ -758,7 +758,7 @@ def pagina_area(dados: dict, area: dict) -> str:
 <section class="card" aria-labelledby="outras-t"><h2 id="outras-t">IPCA nas outras áreas</h2>
 <p>{''.join(f'<a class="pill" href="{u}">{bi.e(t)}</a>' for t, u in outras)}</p></section>
 </article>"""
-    return bi.head(title, desc, url, jsonld, crumb_html) + corpo + rodape()
+    return com_acordeao(bi.head(title, desc, url, jsonld, crumb_html) + corpo + rodape())
 
 
 def bloco_na_pagina_nacional() -> str:

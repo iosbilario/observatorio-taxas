@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
-from build_correcao import faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import FERR_CSS, app_ld, head, marca_citacao  # noqa: E402
 from build_indicadores import load_history  # noqa: E402
 from build_pages import BASE_URL, fmt_num, jsonld_script, migalhas  # noqa: E402
@@ -584,7 +584,7 @@ com a inflação que você informar. Regras conferidas em {conferido_br}, com vi
     pagina = pagina.replace(
         "</head>", '<link rel="stylesheet" href="/citacao.css"/>\n'
                    '<link rel="stylesheet" href="/comparacao.css"/>\n</head>', 1)
-    return pagina + corpo + RODAPE
+    return com_acordeao(pagina + corpo + RODAPE)
 
 
 def data_br(d: date) -> str:
@@ -698,8 +698,8 @@ calculadora avisa e não estima a taxa. Regras conferidas em {conferido_br}, com
 <a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a><a class="pill" href="/indicadores/selic-acumulada-no-mes/">Selic acumulada no mês</a>
 <a class="pill" href="/qual-a-selic-hoje/">Qual a Selic hoje</a></p></section>
 </article>"""
-    return head(title, desc, URL_DARF, jsonld, crumb_html,
-                ["calc-nucleo.js", "calc-darf.js", "darf-em-atraso.js"]) + corpo + RODAPE
+    return com_acordeao(head(title, desc, URL_DARF, jsonld, crumb_html,
+                             ["calc-nucleo.js", "calc-darf.js", "darf-em-atraso.js"]) + corpo + RODAPE)
 
 
 # --------------------------------------- empréstimos e financiamentos
@@ -1028,8 +1028,8 @@ seguinte. Regras conferidas em {conferido_br}, com vigência e fonte em
 <a class="pill" href="/quanto-custa-o-credito/">Quanto custa o crédito</a><a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a>
 <a class="pill" href="/darf-em-atraso/">DARF em atraso</a></p></section>
 </article>"""
-    return head(title, desc, URL_CREDITO, jsonld, crumb_html,
-                ["calc-nucleo.js", "calc-credito.js", "emprestimos-e-financiamentos.js"]) + corpo + RODAPE
+    return com_acordeao(head(title, desc, URL_CREDITO, jsonld, crumb_html,
+                             ["calc-nucleo.js", "calc-credito.js", "emprestimos-e-financiamentos.js"]) + corpo + RODAPE)
 
 
 def _preco_br(preco: Decimal) -> str:
@@ -1200,8 +1200,8 @@ conferidas em {conferido_br}, com vigência e fonte em <a href="/data/regras.jso
 <p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/darf-em-atraso/">DARF em atraso</a>
 <a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a><a class="pill" href="/correcao-monetaria-com-multa-e-juros/">Correção com multa e juros</a></p></section>
 </article>"""
-    return head(title, desc, URL_BOLSA, jsonld, crumb_html,
-                ["calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"]) + corpo + RODAPE
+    return com_acordeao(head(title, desc, URL_BOLSA, jsonld, crumb_html,
+                             ["calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"]) + corpo + RODAPE)
 
 
 def pagina_hub() -> str:

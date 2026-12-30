@@ -41,7 +41,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from build_correcao import CSS, faq_html, faq_ld  # noqa: E402
+from build_correcao import CSS, com_acordeao, faq_html, faq_ld  # noqa: E402
 from build_pages import (FAVICON, INDICES as REAJUSTE, WEBSITE_ID, acumulado, fmt_num,  # noqa: E402
                          goatcounter_beacon, jsonld_script, migalhas, slug_mes)
 from revisoes import revisao_recente  # noqa: E402
@@ -1152,9 +1152,9 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     # O CSS do contrato Stat/KeyValueList mora em docs/serie.css, ligado só
     # nas páginas de série, para não mudar a folha compartilhada das
     # demais (mesma decisão dos PRs #302 e #305).
-    return (head(title, desc, url, jsonld, crumb_html,
-                 extra='<link rel="stylesheet" href="/serie.css"/>\n')
-            + corpo + rodape(produtores))
+    return com_acordeao(head(title, desc, url, jsonld, crumb_html,
+                             extra='<link rel="stylesheet" href="/serie.css"/>\n')
+                        + corpo + rodape(produtores))
 
 
 def hub(linhas: list[dict]) -> str:
