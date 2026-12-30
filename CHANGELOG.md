@@ -1793,3 +1793,15 @@
     ↳ Câmbio USD/BRL - venda: subiu de 5,6691 para 5,6797.
 [2026-12-29 18:02:25 +0000] Taxa de desocupação - PNAD (%): 5.1 -> 5.0
     ↳ Taxa de desocupação - PNAD (%): caiu de 5,1 para 5.
+[2026-12-30 12:17:50 +0000] TR - Taxa Referencial (%): 0.1705 -> 0.1707
+    ↳ TR - Taxa Referencial (%): subiu de 0,1705 para 0,1707.
+[2026-12-30 12:17:50 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355828 -> 355482
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355828 para 355482.
+[2026-12-30 12:17:50 +0000] Dívida líquida do setor público (% do PIB): 69.34 -> 69.64
+    ↳ Dívida líquida do setor público (% do PIB): subiu de 69,34 para 69,64.
+[2026-12-30 12:17:50 +0000] Dívida bruta do governo geral (% do PIB): 83.28 -> 83.61
+    ↳ Dívida bruta do governo geral (% do PIB): subiu de 83,28 para 83,61.
+[2026-12-30 12:17:50 +0000] Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB): 0.40 -> 0.38
+    ↳ Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB): caiu de 0,4 para 0,38.
+[2026-12-30 12:17:50 +0000] Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB): 9.38 -> 9.41
+    ↳ Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB): subiu de 9,38 para 9,41.

@@ -316,6 +316,22 @@ html[data-a11y-leitura]:has(main > article) main > article figure.embed iframe{
   background:#D9B54A;color:#0E1210;border-color:#D9B54A;
 }
 
+/* Aviso do ditado: criado pelo acessibilidade.js junto do microfone e
+   posicionado sob o campo focado, com as coordenadas em linha. Nasce
+   com a âncora de canto como reserva, para o caso de o campo não ter
+   geometria disponível. */
+.a11y-ditado-msg{
+  position:fixed;left:8px;bottom:8px;z-index:120;
+  max-width:min(320px,calc(100vw - 16px));
+  margin:0;padding:.6rem .8rem;border-radius:12px;
+  font-size:.85rem;line-height:1.45;
+  color:#E9E6DC;
+  background:linear-gradient(180deg,#1B221E,#0E1210);
+  border:1px solid color-mix(in srgb,#D9B54A 55%,transparent);
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55);
+}
+.a11y-ditado-msg[hidden]{display:none}
+
 /* ---------- Fase 4: teclado virtual e navegação por face ---------- */
 /* Selo de experimental, no título do grupo do painel. */
 .a11y-exp{

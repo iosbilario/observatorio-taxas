@@ -445,6 +445,49 @@
         + ' focusable="false"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/>'
         + '<path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
       raiz.insertBefore(microfone, document.body);
+      // Aviso visível do ditado. Até 30/12/2026 o erro do
+      // reconhecimento (permissão negada, sem microfone, sem rede,
+      // nada ouvido) era engolido em silêncio pelo onerror e o botão
+      // parecia morto, a queixa do Leandro nas calculadoras. Cada
+      // erro agora diz o que houve, num balão sob o campo, com
+      // role="status" para o leitor de tela anunciar também. Some na
+      // tentativa seguinte, num preenchimento que deu certo ou
+      // quando o foco sai dos campos de texto.
+      var ditadoMsg = document.createElement("p");
+      ditadoMsg.setAttribute("class", "a11y-ditado-msg");
+      ditadoMsg.setAttribute("data-a11y-ditado-msg", "");
+      ditadoMsg.setAttribute("role", "status");
+      ditadoMsg.hidden = true;
+      raiz.insertBefore(ditadoMsg, document.body);
+      function mostraDitadoMsg(texto) {
+        ditadoMsg.textContent = texto;
+        posicionaMicrofone();
+        ditadoMsg.hidden = false;
+      }
+      function escondeDitadoMsg() {
+        ditadoMsg.hidden = true;
+      }
+      function mensagemErroDitado(erro) {
+        if (erro === "not-allowed" || erro === "service-not-allowed") {
+          return "O microfone está bloqueado para este site. Libere "
+            + "o microfone no ícone ao lado da barra de endereço do "
+            + "navegador e toque no microfone de novo.";
+        }
+        if (erro === "audio-capture") {
+          return "Nenhum microfone foi encontrado neste aparelho.";
+        }
+        if (erro === "network") {
+          return "O reconhecimento de voz deste navegador precisa de "
+            + "internet e ela não respondeu. Confira a conexão e "
+            + "tente de novo.";
+        }
+        if (erro === "no-speech") {
+          return "Não ouvi nada. Toque no microfone e fale de novo, "
+            + "perto do aparelho.";
+        }
+        return "O ditado não funcionou desta vez. Toque no "
+          + "microfone e tente de novo.";
+      }
       var campoDitado = null;
       var reconhecimento = null;
       var ditando = false;
@@ -462,6 +505,9 @@
         var r = campoDitado.getBoundingClientRect();
         microfone.style.left = Math.max(4, r.right - 52) + "px";
         microfone.style.top = Math.max(4, r.top + (r.height - 44) / 2) + "px";
+        ditadoMsg.style.left = Math.max(4, r.left) + "px";
+        ditadoMsg.style.top = (r.bottom + 8) + "px";
+        ditadoMsg.style.bottom = "auto";
       }
       function marcaDitado() {
         microfone.setAttribute("aria-pressed", String(ditando));
@@ -475,6 +521,182 @@
         ditando = false;
         marcaDitado();
       }
+      function disparaEventosCampo() {
+        // Os eventos do preenchimento manual, para a calculadora
+        // recalcular na hora, como já fazia o ditado em texto comum.
+        if (!campoDitado || !campoDitado.dispatchEvent) return;
+        var evInput = null, evMuda = null;
+        try { evInput = new Event("input", { bubbles: true }); }
+        catch (e) { evInput = null; }
+        if (evInput) campoDitado.dispatchEvent(evInput);
+        try { evMuda = new Event("change", { bubbles: true }); }
+        catch (e) { evMuda = null; }
+        if (evMuda) campoDitado.dispatchEvent(evMuda);
+      }
+      // ----- Ditado em campo numérico: o extenso vira número -----
+      // Nas calculadoras o ditado cru não servia, o outro motivo da
+      // queixa: o reconhecimento devolve o valor por extenso ("dez
+      // mil e duzentos") e os campos só aceitam dígitos no formato do
+      // site (10.200,00), então a calculadora respondia como se nada
+      // tivesse sido preenchido; em campo type=number, texto por
+      // extenso nem entra no value. Campo numérico (type=number ou
+      // inputmode numérico/decimal) agora converte o extenso para o
+      // formato que o próprio campo usa e substitui o valor; campo de
+      // texto comum segue recebendo o texto ditado, como sempre foi.
+      var PALAVRAS_NUMERO = {
+        zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4,
+        cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10,
+        onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14,
+        quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18,
+        dezenove: 19, vinte: 20, trinta: 30, quarenta: 40,
+        cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80,
+        noventa: 90, cem: 100, cento: 100, duzentos: 200,
+        duzentas: 200, trezentos: 300, trezentas: 300,
+        quatrocentos: 400, quatrocentas: 400, quinhentos: 500,
+        quinhentas: 500, seiscentos: 600, seiscentas: 600,
+        setecentos: 700, setecentas: 700, oitocentos: 800,
+        oitocentas: 800, novecentos: 900, novecentas: 900
+      };
+      function modoNumerico(el) {
+        if (!el || el.tagName !== "INPUT") return null;
+        var tipo = (el.getAttribute("type") || "text").toLowerCase();
+        if (tipo === "number") return "numero";
+        var im = (el.getAttribute("inputmode") || "").toLowerCase();
+        if (im === "decimal") return "decimal";
+        if (im === "numeric") return "numero";
+        return null;
+      }
+      function textoSemAcento(t) {
+        if (t.normalize) {
+          try { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+          catch (e) { /* segue com o acento */ }
+        }
+        return t;
+      }
+      function valorDeTokens(tokens) {
+        // Soma o extenso em pt-BR: unidades a novecentos; mil,
+        // milhão e bilhão multiplicam o que veio antes; "e" é só
+        // ligação; "meio" vale metade da última grandeza ("mil e
+        // meio" é 1500, "dois e meio" é 2,5); "vírgula" ou "ponto"
+        // abre a parte decimal. Devolve null se algum token não for
+        // número: ditado que não é valor não entra no campo.
+        var total = 0, parcial = 0, viu = false;
+        var meio = null, grandeza = 1;
+        for (var i = 0; i < tokens.length; i++) {
+          var tok = tokens[i];
+          if (tok === "e") continue;
+          if (tok === "virgula" || tok === "ponto") {
+            var resto = valorDeTokens(tokens.slice(i + 1));
+            if (resto === null || resto >= 1000) return null;
+            if (!viu && meio === null) return null;
+            var casas = resto >= 100 ? 1000 : (resto >= 10 ? 100 : 10);
+            return total + parcial + (meio || 0) + resto / casas;
+          }
+          if (tok === "meio" || tok === "meia") {
+            meio = 0.5 * grandeza;
+            continue;
+          }
+          if (tok === "mil" || tok === "milhao" || tok === "milhoes"
+            || tok === "bilhao" || tok === "bilhoes") {
+            grandeza = tok === "mil" ? 1000
+              : (tok === "bilhao" || tok === "bilhoes")
+                ? 1000000000 : 1000000;
+            parcial = (parcial || 1) * grandeza;
+            total += parcial;
+            parcial = 0;
+            viu = true;
+            continue;
+          }
+          if (/^\d+$/.test(tok)) {
+            parcial += parseInt(tok, 10);
+            viu = true;
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(
+            PALAVRAS_NUMERO, tok)) {
+            parcial += PALAVRAS_NUMERO[tok];
+            viu = true;
+            continue;
+          }
+          return null;
+        }
+        if (!viu && meio === null) return null;
+        return total + parcial + (meio || 0);
+      }
+      function numeroDoDitado(bruto) {
+        var t = textoSemAcento(String(bruto || "").toLowerCase());
+        t = t.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        if (!t) return null;
+        // O navegador às vezes devolve o valor já em dígitos.
+        if (/^[\d\s.,]+$/.test(t)) {
+          var so = t.replace(/\s/g, "");
+          if (so.indexOf(",") >= 0) {
+            so = so.replace(/\./g, "").replace(",", ".");
+          } else if ((so.match(/\./g) || []).length > 1) {
+            so = so.replace(/\./g, "");
+          }
+          var direto = parseFloat(so);
+          return isFinite(direto) ? direto : null;
+        }
+        var tokens = t.split(/[^a-z0-9]+/).filter(function (x) {
+          return x !== "";
+        });
+        // Algarismos ditados um a um ("um nove sete dois", o código
+        // do DARF) são a sequência, não a soma.
+        var soUnidades = tokens.length >= 2 && tokens.every(
+          function (x) {
+            return Object.prototype.hasOwnProperty.call(
+              PALAVRAS_NUMERO, x) && PALAVRAS_NUMERO[x] < 10;
+          });
+        if (soUnidades) {
+          return parseInt(tokens.map(function (x) {
+            return String(PALAVRAS_NUMERO[x]);
+          }).join(""), 10);
+        }
+        // "... reais e ... centavos": os centavos são a fração.
+        var iCent = Math.max(tokens.indexOf("centavos"),
+          tokens.indexOf("centavo"));
+        if (iCent >= 0) {
+          var antes = tokens.slice(0, iCent);
+          var iReais = Math.max(antes.lastIndexOf("reais"),
+            antes.lastIndexOf("real"));
+          var vInt = 0, vCent = null;
+          if (iReais >= 0) {
+            vInt = valorDeTokens(antes.slice(0, iReais));
+            vCent = valorDeTokens(antes.slice(iReais + 1));
+          } else {
+            vCent = valorDeTokens(antes);
+          }
+          if (vInt === null || vCent === null || vCent >= 100) {
+            return null;
+          }
+          return vInt + vCent / 100;
+        }
+        tokens = tokens.filter(function (x) {
+          return x !== "reais" && x !== "real";
+        });
+        return valorDeTokens(tokens);
+      }
+      function formataDecimalBR(valor) {
+        // O formato que os campos de valor do site exibem e que o
+        // leitor das calculadoras (numeroBR) entende sem ambiguidade:
+        // milhar com ponto e sempre duas casas depois da vírgula.
+        // Sem a vírgula, "10.250" seria lido pelo próprio leitor como
+        // dez reais e vinte e cinco centavos.
+        var sinal = valor < 0 ? "-" : "";
+        valor = Math.abs(valor);
+        var inteiro = Math.floor(valor);
+        var milesimos = Math.round((valor - inteiro) * 1000);
+        if (milesimos === 1000) { inteiro += 1; milesimos = 0; }
+        var s = String(inteiro).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        if (milesimos % 10 === 0) {
+          var cent = milesimos / 10;
+          s += "," + (cent < 10 ? "0" : "") + cent;
+        } else {
+          s += "," + ("00" + milesimos).slice(-3);
+        }
+        return sinal + s;
+      }
       document.addEventListener("focusin", function (ev) {
         if (ev.target === microfone) return;
         if (campoDeTexto(ev.target)) {
@@ -484,12 +706,14 @@
         } else if (!ditando) {
           microfone.hidden = true;
           campoDitado = null;
+          escondeDitadoMsg();
         }
       });
       document.addEventListener("focusout", function (ev) {
         if (ditando || ev.relatedTarget === microfone) return;
         microfone.hidden = true;
         campoDitado = null;
+        escondeDitadoMsg();
       });
       // O toque no microfone não tira o foco do campo: o ditado entra
       // no campo que a pessoa estava preenchendo.
@@ -513,25 +737,41 @@
           }
           texto = texto.replace(/^\s+|\s+$/g, "");
           if (!texto || !campoDitado) return;
-          var atual = campoDitado.value || "";
-          campoDitado.value = atual
-            ? atual.replace(/\s+$/, "") + " " + texto : texto;
-          var evInput = null, evMuda = null;
-          try { evInput = new Event("input", { bubbles: true }); }
-          catch (e) { evInput = null; }
-          if (evInput && campoDitado.dispatchEvent) {
-            campoDitado.dispatchEvent(evInput);
+          var modo = modoNumerico(campoDitado);
+          if (modo) {
+            var valor = numeroDoDitado(texto);
+            if (valor === null) {
+              mostraDitadoMsg("Ouvi \"" + texto + "\", mas não virou "
+                + "número para este campo. Dite só o valor, como "
+                + "\"mil e duzentos\".");
+              return;
+            }
+            // Campo numérico recebe o valor convertido, no lugar do
+            // que havia: é o formato que a calculadora lê.
+            campoDitado.value = modo === "numero"
+              ? String(parseFloat(valor.toFixed(3)))
+              : formataDecimalBR(valor);
+          } else {
+            var atual = campoDitado.value || "";
+            campoDitado.value = atual
+              ? atual.replace(/\s+$/, "") + " " + texto : texto;
           }
-          try { evMuda = new Event("change", { bubbles: true }); }
-          catch (e) { evMuda = null; }
-          if (evMuda && campoDitado.dispatchEvent) {
-            campoDitado.dispatchEvent(evMuda);
-          }
+          escondeDitadoMsg();
+          disparaEventosCampo();
         };
         rec.onend = function () { ditando = false; marcaDitado(); };
-        rec.onerror = function () { ditando = false; marcaDitado(); };
+        rec.onerror = function (ev) {
+          ditando = false;
+          marcaDitado();
+          var erro = ev && ev.error;
+          // "aborted" é a parada pedida pela própria pessoa, no
+          // segundo toque: não é erro e não ganha aviso.
+          if (erro === "aborted") return;
+          mostraDitadoMsg(mensagemErroDitado(erro));
+        };
         ditando = true;
         marcaDitado();
+        escondeDitadoMsg();
         try { rec.start(); } catch (e) { ditando = false; marcaDitado(); }
       });
       if (typeof window !== "undefined" && window.addEventListener) {

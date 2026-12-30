@@ -1,7 +1,10 @@
 // Cartão "Ouvir esta notícia": player, contador de reproduções e
 // velocidade. O player é o porte estático da família AudioPlayer do
 // Refy Design: tocar e pausar num botão só (o ícone e o aria-pressed
-// acompanham o estado pelos eventos play, pause e ended do elemento),
+// acompanham o estado pelos eventos play, playing, pause e ended do
+// elemento, e o timeupdate ressincroniza os dois com o estado real,
+// para o botão refletir também o play e o pause que vêm dos controles
+// do sistema, sem clique no botão),
 // linha do tempo em input range com tempo decorrido e total, saltos de
 // 15 segundos e a duração total visível antes de carregar, vinda do
 // atributo max da linha (o audio_segundos da matéria); quando os
@@ -93,8 +96,22 @@
     }
     function pintarPlay() {
       var tocando = !audio.paused && !audio.ended;
-      if (iconePlay) iconePlay.hidden = tocando;
-      if (iconePausa) iconePausa.hidden = !tocando;
+      // Os ícones são <svg>, e no WebKit do iPhone a propriedade
+      // hidden de um <svg> não reflete no atributo: atribuir
+      // svg.hidden só cria uma propriedade solta, o atributo nunca
+      // muda e a regra do CSS, que lê o atributo (.ouvir-botao
+      // svg[hidden]), nunca casa. Foi o defeito que o Leandro viu no
+      // iPhone em 30/12/2026: a narração tocando e o botão preso no
+      // triângulo de tocar. A troca é pelo atributo, que vale para
+      // <svg> em todo navegador.
+      if (iconePlay) {
+        if (tocando) iconePlay.setAttribute("hidden", "");
+        else iconePlay.removeAttribute("hidden");
+      }
+      if (iconePausa) {
+        if (tocando) iconePausa.removeAttribute("hidden");
+        else iconePausa.setAttribute("hidden", "");
+      }
       if (botaoPlay) {
         botaoPlay.setAttribute("aria-pressed", tocando ? "true" : "false");
         botaoPlay.setAttribute("aria-label",
@@ -115,9 +132,16 @@
       });
     }
     audio.addEventListener("play", pintarPlay);
+    audio.addEventListener("playing", pintarPlay);
     audio.addEventListener("pause", pintarPlay);
     audio.addEventListener("ended", pintarPlay);
-    audio.addEventListener("timeupdate", pintarProgresso);
+    audio.addEventListener("timeupdate", function () {
+      pintarProgresso();
+      // Se um play ou pause dos controles do sistema (tela bloqueada,
+      // fone, central do aparelho) não entregou o evento ao script, o
+      // timeupdate seguinte devolve o botão ao estado real do áudio.
+      pintarPlay();
+    });
     audio.addEventListener("loadedmetadata", function () {
       var base = duracaoTotal();
       if (linha) linha.setAttribute("max", String(Math.floor(base)));

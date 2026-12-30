@@ -132,6 +132,17 @@ html[data-theme="dark"] .noticia .ouvir{--ouvir-ouro:#e3c063;--ouvir-azul:#7db8f
 .lista-noticias img.miniatura{display:block;width:112px;height:63px;max-height:63px;align-self:start;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--linha);border-radius:10px}
 .lista-noticias .texto{display:block;margin:0;color:inherit;font-size:inherit;min-width:0}
 @media (max-width:560px){.lista-noticias a.com-foto{grid-template-columns:96px minmax(0,1fr);gap:.8rem}.lista-noticias img.miniatura{width:96px;height:54px;max-height:54px}}
+/* Paginação do arquivo de notícias (30/12/2026): a página-mãe deixou
+   de esticar com todas as matérias; cada página do arquivo traz 10 e
+   a navegação entre elas mora sob a lista, com alvos de 44px. */
+.noticia .paginacao{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.1rem 0 .3rem}
+.noticia .paginacao a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid var(--linha);border-radius:9999px;color:var(--papel-70);text-decoration:none}
+.noticia .paginacao a:hover{border-color:color-mix(in srgb,var(--carimbo) 50%,transparent);color:var(--papel)}
+.noticia .paginacao a:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.noticia .paginacao .numeros{display:inline-flex;flex-wrap:wrap;gap:.35rem}
+.noticia .paginacao .numeros a{min-width:44px;justify-content:center;padding:.4rem .5rem}
+.noticia .paginacao .atual{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.4rem .5rem;border:1px solid var(--carimbo);border-radius:9999px;color:var(--papel);font-weight:700}
+.noticia .paginacao .contagem{margin-left:auto;color:var(--papel-45);font-size:.85rem}
 """
 
 RODAPE = """
@@ -4371,58 +4382,132 @@ def pagina_artigo(artigo: dict) -> str:
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-{f'<script src="../../ouvir.js?v=5" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
+{f'<script src="../../ouvir.js?v=6" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
 </article>
 """ + RODAPE)
 
 
-def hub() -> str:
+# Notícias por página do arquivo: 10. É o tamanho que o Leandro
+# chamou de confortável na casa de 9 a 12 (30/12/2026): com as 24
+# matérias daquele dia o arquivo fecha em 3 páginas (10, 10 e 4) e a
+# página-mãe deixa de esticar a cada matéria nova. A página 1 segue em
+# /noticias/, a URL já citada e compartilhada; as demais moram em
+# /noticias/pagina/N/, cada uma com canonical própria, rel prev/next
+# no cabeçalho e a navegação numerada sob a lista.
+POR_PAGINA = 10
+
+
+def _url_pagina(n: int) -> str:
+    return URL_HUB if n == 1 else f"{URL_HUB}pagina/{n}/"
+
+
+def _href_pagina(de: int, para: int) -> str:
+    """Href relativo da página `de` do arquivo para a página `para`."""
+    if de == 1:
+        return f"pagina/{para}/"
+    if para == 1:
+        return "../../"
+    return f"../{para}/"
+
+
+def _total_paginas() -> int:
+    return max(1, -(-len(ARTIGOS) // POR_PAGINA))
+
+
+def hub(pagina: int = 1) -> str:
+    total_paginas = _total_paginas()
+    pagina = min(max(1, pagina), total_paginas)
+    inicio = (pagina - 1) * POR_PAGINA
+    da_pagina = ARTIGOS[inicio:inicio + POR_PAGINA]
+    prefixo = "" if pagina == 1 else "../../"
     titulo = "Notícias do Observatório de Taxas com fonte e conta aberta"
     desc = ("Mudanças de regra, decisões e divulgações explicadas com fonte aberta, data de revisão "
             "e a conta que muda para quem usa os números.")
-    crumb_html, crumb_ld = migalhas([
-        ("Observatório de Taxas", f"{BASE_URL}/"),
-        ("Notícias", URL_HUB),
-    ])
+    url = _url_pagina(pagina)
+    crumbs = [("Observatório de Taxas", f"{BASE_URL}/"),
+              ("Notícias", URL_HUB)]
+    if pagina > 1:
+        titulo = f"Notícias do Observatório de Taxas, página {pagina} do arquivo"
+        desc += (f" Página {pagina} de {total_paginas} do arquivo, "
+                 "da mais recente para a mais antiga.")
+        crumbs.append((f"Página {pagina}", url))
+    crumb_html, crumb_ld = migalhas(crumbs)
+
     def item(a: dict) -> str:
         texto = (f'<strong>{e(a["h1"])}</strong><span>{e(a["resumo"])}</span>'
                  f'<time datetime="{a["publicado"].isoformat()}">Publicado em {dia(a["publicado"])}'
                  f' e revisado em {dia(a["revisado"])}</time>')
-        foto = miniatura(a, f'{a["slug"]}/')
+        foto = miniatura(a, f'{prefixo}{a["slug"]}/')
         if not foto:
-            return f'<a href="{a["slug"]}/">{texto}</a>'
-        return (f'<a class="com-foto" href="{a["slug"]}/">{foto}'
+            return f'<a href="{prefixo}{a["slug"]}/">{texto}</a>'
+        return (f'<a class="com-foto" href="{prefixo}{a["slug"]}/">{foto}'
                 f'<span class="texto">{texto}</span></a>')
 
-    itens = "".join(item(a) for a in ARTIGOS)
+    itens = "".join(item(a) for a in da_pagina)
     lista_ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Notícias",
         "description": desc,
-        "url": URL_HUB,
+        "url": url,
         "inLanguage": "pt-BR",
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
-                {"@type": "ListItem", "position": n, "url": f"{URL_HUB}{a['slug']}/", "name": a["h1"]}
-                for n, a in enumerate(ARTIGOS, start=1)
+                {"@type": "ListItem", "position": inicio + n,
+                 "url": f"{URL_HUB}{a['slug']}/", "name": a["h1"]}
+                for n, a in enumerate(da_pagina, start=1)
             ],
         },
     }
     jsonld = (jsonld_script(lista_ld) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
-    return (cabecalho(titulo, desc, URL_HUB, jsonld, crumb_html)
+    html = cabecalho(titulo, desc, url, jsonld, crumb_html)
+    links = ""
+    if pagina > 1:
+        links += f'<link rel="prev" href="{_url_pagina(pagina - 1)}"/>\n'
+    if pagina < total_paginas:
+        links += f'<link rel="next" href="{_url_pagina(pagina + 1)}"/>\n'
+    if links:
+        html = html.replace("</head>", links + "</head>", 1)
+    paginacao = ""
+    if total_paginas > 1:
+        numeros = "".join(
+            f'<span class="atual" aria-current="page">{n}</span>'
+            if n == pagina
+            else f'<a href="{_href_pagina(pagina, n)}">{n}</a>'
+            for n in range(1, total_paginas + 1))
+        anterior = (
+            f'<a class="vai" rel="prev" href="{_href_pagina(pagina, pagina - 1)}">'
+            "← Notícias mais recentes</a>" if pagina > 1 else "")
+        proxima = (
+            f'<a class="vai" rel="next" href="{_href_pagina(pagina, pagina + 1)}">'
+            "Notícias mais antigas →</a>" if pagina < total_paginas else "")
+        paginacao = (
+            f'<nav class="paginacao" aria-label="Paginação das notícias">'
+            f"{anterior}"
+            f'<span class="numeros">{numeros}</span>'
+            f"{proxima}"
+            f'<span class="contagem">Página {pagina} de {total_paginas}</span>'
+            "</nav>")
+    intro_extra = ""
+    if pagina > 1:
+        intro_extra = (
+            f'\n<p class="mut">Arquivo de notícias, página {pagina} de '
+            f'{total_paginas}. As mais recentes estão na '
+            '<a href="../../">primeira página</a>.</p>')
+    return (html
             + f"""
 <article class="noticia">
 <header>
 <h1>Notícias</h1>
 <p class="resposta">O que mudou, desde quando vale, quem é afetado e qual conta muda na prática.
-Cada texto traz fonte aberta, data de revisão e link para o indicador ou a calculadora relacionada.</p>
+Cada texto traz fonte aberta, data de revisão e link para o indicador ou a calculadora relacionada.</p>{intro_extra}
 </header>
 <nav class="lista-noticias" aria-label="Notícias">{itens}</nav>
-<p class="mut"><a href="feed.xml">Assinar o RSS de Notícias</a></p>
+{paginacao}
+<p class="mut"><a href="{prefixo}feed.xml">Assinar o RSS de Notícias</a></p>
 </article>
 """ + RODAPE)
 
@@ -4465,7 +4550,9 @@ def feed() -> str:
 
 
 def gerar() -> dict[str, str]:
-    saida = {"noticias/index.html": hub(), "noticias/feed.xml": feed()}
+    saida = {"noticias/index.html": hub(1), "noticias/feed.xml": feed()}
+    for n in range(2, _total_paginas() + 1):
+        saida[f"noticias/pagina/{n}/index.html"] = hub(n)
     for artigo in ARTIGOS:
         saida[f"noticias/{artigo['slug']}/index.html"] = pagina_artigo(artigo)
     return saida

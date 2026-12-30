@@ -249,6 +249,17 @@ function montaPagina(doc, cfg) {
   const campo = h("input", { type: "text", id: "campo-teste" });
   campo.value = "";
   if (!cfg.semCampo) principal.appendChild(campo);
+  // Os campos das calculadoras de verdade: valor em texto com
+  // inputmode decimal (formato 10.000,00) e quantidade em number.
+  const campoMoeda = h("input",
+    { type: "text", inputmode: "decimal", id: "campo-moeda" });
+  campoMoeda.value = "";
+  const campoNumero = h("input", { type: "number", id: "campo-numero" });
+  campoNumero.value = "";
+  if (!cfg.semCampo) {
+    principal.appendChild(campoMoeda);
+    principal.appendChild(campoNumero);
+  }
   const libras = h("button", { "data-a11y-libras": "", hidden: "", "aria-pressed": "false" });
   doc.body.appendChild(principal);
   doc.body.appendChild(botao);
@@ -256,6 +267,7 @@ function montaPagina(doc, cfg) {
   doc.body.appendChild(painel);
   return { botao, painel, fechar, perfis, passos, valores, opcoes, restaurar,
     leituraLinha, lerLinha, ler, lerRotulo, principal, libras, campo,
+    campoMoeda, campoNumero,
     teclado, face, faceExplica, faceConfirmar, faceCancelar, faceMsg };
 }
 
@@ -321,7 +333,15 @@ function carregaPagina(storage, opcoes) {
       this.lang = "";
       this.iniciou = false;
       this.parou = false;
-      this.start = function () { this.iniciou = true; };
+      this.start = function () {
+        this.iniciou = true;
+        // Com ditadoErro, o dublê entrega o erro na largada, como o
+        // navegador faz quando a permissão do microfone é negada: o
+        // script já amarrou o onerror antes de chamar start().
+        if (opcoes.ditadoErro && this.onerror) {
+          this.onerror({ error: opcoes.ditadoErro });
+        }
+      };
       this.stop = function () { this.parou = true; };
       reconhecimentos.push(this);
     };
@@ -648,6 +668,83 @@ function ok(cond, nome) {
   doc.dispara("focusin", { target: refs.campo });
   ok(doc.querySelector("[data-a11y-microfone]") === null,
     "navegador sem reconhecimento de voz não ganha microfone");
+}
+
+// ---------- Cenário 9c (fase 3): ditado nas calculadoras vira número ------
+// O defeito que o Leandro apontou em 30/12/2026: o reconhecimento
+// devolve o valor por extenso e os campos das calculadoras só leem
+// dígitos no formato do site, então o ditado não preenchia nada de
+// utilizável. numeroBRabaixo é o leitor das próprias calculadoras
+// (docs/comparador-renda-fixa.js), copiado para a prova de ida e
+// volta: o que o ditado escreve, a calculadora lê.
+function numeroBRdoSite(texto) {
+  const limpo = String(texto || "").trim().replace(/[^\d.,]/g, "");
+  if (!limpo || !/^[\d.,]{1,16}$/.test(limpo)) return NaN;
+  let t = limpo;
+  if (t.indexOf(",") >= 0) t = t.replace(/\./g, "").replace(",", ".");
+  const v = parseFloat(t);
+  return isNaN(v) ? NaN : v;
+}
+{
+  const { doc, refs, reconhecimentos } = carregaPagina(novoStorage(),
+    { ditado: true });
+  doc.dispara("DOMContentLoaded");
+  const mic = doc.querySelector("[data-a11y-microfone]");
+  const msg = doc.querySelector("[data-a11y-ditado-msg]");
+  ok(!!msg && msg.hidden === true, "o aviso do ditado nasce criado e oculto");
+
+  function dita(campo, texto) {
+    doc.dispara("focusin", { target: campo });
+    mic.click();
+    const rec = reconhecimentos[reconhecimentos.length - 1];
+    rec.onresult({ resultIndex: 0, results: [[{ transcript: texto }]] });
+    rec.onend();
+  }
+
+  dita(refs.campoMoeda, "dez mil duzentos e cinquenta");
+  ok(refs.campoMoeda.value === "10.250,00",
+    "extenso ditado vira o formato do campo de valor");
+  ok(numeroBRdoSite(refs.campoMoeda.value) === 10250,
+    "o leitor da calculadora lê de volta o valor ditado");
+
+  dita(refs.campoNumero, "trezentos e sessenta e cinco");
+  ok(refs.campoNumero.value === "365",
+    "campo number recebe o inteiro ditado por extenso");
+
+  dita(refs.campoMoeda, "dois vírgula cinco");
+  ok(refs.campoMoeda.value === "2,50"
+    && numeroBRdoSite(refs.campoMoeda.value) === 2.5,
+    "vírgula ditada vira a parte decimal, substituindo o valor anterior");
+
+  dita(refs.campoMoeda, "dez reais e cinquenta centavos");
+  ok(refs.campoMoeda.value === "10,50",
+    "reais e centavos ditados viram um valor só");
+
+  dita(refs.campoMoeda, "casa grande");
+  ok(refs.campoMoeda.value === "10,50",
+    "ditado que não é número não mexe no campo");
+  ok(msg.hidden === false
+    && msg.textContent.indexOf("não virou número") >= 0,
+    "e o aviso explica que não virou número");
+}
+
+// ---------- Cenário 9d (fase 3): erro do ditado ganha aviso visível --------
+// Antes o onerror só desmarcava o botão: permissão negada parecia
+// botão morto. Agora cada erro mostra o que houve.
+{
+  const { doc, refs } = carregaPagina(novoStorage(),
+    { ditado: true, ditadoErro: "not-allowed" });
+  doc.dispara("DOMContentLoaded");
+  const mic = doc.querySelector("[data-a11y-microfone]");
+  const msg = doc.querySelector("[data-a11y-ditado-msg]");
+  doc.dispara("focusin", { target: refs.campo });
+  mic.click();
+  ok(msg.hidden === false
+    && msg.textContent.indexOf("bloqueado") >= 0,
+    "permissão negada mostra o aviso de microfone bloqueado");
+  ok(mic.getAttribute("aria-pressed") === "false"
+    && !mic.hasAttribute("data-ouvindo"),
+    "com o erro, o botão volta ao estado parado");
 }
 
 // ---------- Cenário 10 (fase 4): teclado virtual digita no campo ----------
