@@ -190,6 +190,40 @@ class TestCasosDoPlano(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE, "node não instalado (no CI ele existe)")
+class TestPrecoMedioExibido(unittest.TestCase):
+    """O preço médio unitário exibido tem as casas que o valor pede.
+
+    Regressão de 30/12/2026: a memória da compra do caso de ouro escrevia
+    "preço médio de R$ 50,03" (custo dividido pela quantidade e
+    arredondado ao centavo para exibir), enquanto a mesma memória e o
+    restante da página tratam o preço como R$ 50,033 (R$ 50.033,00 por
+    1.000 ações). A exibição segue a régua do preço unitário, de duas a
+    quatro casas; o dinheiro do cálculo e o campo numérico
+    precoMedioCentavos continuam em centavos inteiros.
+    """
+
+    def test_formatador_do_preco_medio(self):
+        self.assertEqual(js("B.precoMedioTxt(5003300, 1000)"), "R$ 50,033")
+        self.assertEqual(js("B.precoMedioTxt(251000, 100)"), "R$ 25,10")
+        self.assertEqual(js("B.precoMedioTxt(6000000, 1000)"), "R$ 60,00")
+        self.assertEqual(js("B.precoMedioTxt(100001, 3)"), "R$ 333,3367")
+
+    def test_memoria_do_caso_de_ouro_concordando(self):
+        r = apurar([op("compra", 50.033), op("venda", 60)], ic=300)
+        compra = r["memoria"][0]
+        self.assertIn("a R$ 50,033", compra)
+        self.assertIn("preço médio de R$ 50,033.", compra)
+        self.assertNotIn("preço médio de R$ 50,03.", compra)
+        # O motor não mudou: mesmos centavos de sempre.
+        self.assertEqual(r["darf"]["valorCentavos"], 149_205)
+
+    def test_campo_numerico_segue_em_centavos(self):
+        r = apurar([op("compra", 50.033)])
+        self.assertEqual(r["posicoes"]["XXXX3"]["precoMedioCentavos"], 5_003)
+        self.assertIn("preço médio de R$ 50,033.", r["memoria"][0])
+
+
+@unittest.skipUnless(NODE, "node não instalado (no CI ele existe)")
 class TestRegras(unittest.TestCase):
     def test_fronteira_da_isencao(self):
         no_limite = [op("compra", 100, 100), op("venda", 200, 100)]
