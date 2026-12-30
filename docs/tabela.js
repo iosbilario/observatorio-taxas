@@ -24,7 +24,7 @@ function tabelaNormalizar(texto) {
 }
 
 function tabelaNumero(texto) {
-  var limpo = (texto || "").replace("%", "").replace(/\s/g, "")
+  var limpo = (texto || "").replace(/%/g, "").replace(/\s/g, "")
     .replace(/\./g, "").replace(",", ".");
   var n = parseFloat(limpo);
   return isNaN(n) ? Number.NEGATIVE_INFINITY : n;
