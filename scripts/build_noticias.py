@@ -155,6 +155,33 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "caged-novembro-2026-fecha-12751-vagas-formais",
+        "titulo": "Caged de novembro fecha 12.751 vagas formais, pior novembro da série",
+        "h1": "Caged fecha 12.751 vagas formais em novembro, o primeiro saldo negativo para o mês desde 2020, enquanto a desocupação da PNAD segue na mínima de 5,0 por cento",
+        "desc": ("O Novo Caged fechou 12.751 vagas com carteira assinada em novembro de 2026, "
+                 "o primeiro saldo negativo para o mês desde o início da série, em 2020, segundo "
+                 "o Ministério do Trabalho e Emprego. Foram 1.909.758 admissões contra "
+                 "1.922.509 desligamentos, e outubro, que já tinha vindo fraco, foi revisado "
+                 "de 3.271 para 711 vagas. O Observatório não coleta o Caged: o gráfico desta "
+                 "matéria é o da PNAD Contínua, que mede outra coisa e mostra a desocupação na "
+                 "mínima de 5,0 por cento. Veja por que os dois números podem estar certos ao "
+                 "mesmo tempo e o que o fluxo fraco sinaliza."),
+        "resumo": ("Construção, indústria e agropecuária fecharam 97.947 vagas no mês. Comércio "
+                   "e serviços criaram 85.201, que são 63.477 a menos que em novembro de 2025. "
+                   "No ano, o saldo acumulado de 1.248.384 vagas está 34,3 por cento abaixo do "
+                   "mesmo período de 2025."),
+        "publicado": date(2026, 12, 30),
+        "revisado": date(2026, 12, 30),
+        "audio": "audio.mp3",
+        "audio_segundos": 393,
+        "imagem": "foto-obra.jpg",
+        "imagem_credito": "Pedro Mendonça, via Wikimedia Commons",
+        "imagem_alt": ("Trabalhadores de capacete e colete refletivo caminhando em canteiro "
+                       "de obra em São Paulo, entre tapumes e redes de proteção laranja"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "divida-bruta-novembro-2026-83-6-por-cento",
         "titulo": "Dívida bruta sobe a 83,6% do PIB em novembro, maior nível desde 2021",
         "h1": "Dívida bruta do governo geral sobe para 83,6 por cento do PIB em novembro, o maior nível desde março de 2021, puxada pelos juros",
@@ -3910,6 +3937,158 @@ série são os da coleta do próprio site.</p>
 """
 
 
+def corpo_caged_novembro() -> str:
+    cit1 = marca_citacao(
+        1,
+        "Ministério do Trabalho e Emprego: Novo Caged de novembro de 2026",
+        "Saldo de novembro de 2026 negativo em 12.751 vagas formais, com 1.909.758 admissões "
+        "e 1.922.509 desligamentos, estoque de 48.359.047 vínculos e acumulado de janeiro a "
+        "novembro de 1.248.384 vagas, na divulgação de 30 de dezembro de 2026.",
+        "",
+        "Ministério do Trabalho e Emprego")
+    cit2 = marca_citacao(
+        2,
+        "Reuters: projeções dos economistas para o Caged de novembro",
+        "Os economistas ouvidos pela Reuters esperavam criação líquida de 20 mil vagas "
+        "formais em novembro de 2026.",
+        "https://www.reuters.com/pt/economia/2XHGQK4N3ZI65EEQZ7Z4NWATG4-2026-12-30/",
+        "Reuters")
+    cit3 = marca_citacao(
+        3,
+        "SGS, série 24369: taxa de desocupação da PNAD Contínua",
+        "O trimestre encerrado em novembro de 2026 marca 5,0 por cento, sem divergência com a "
+        "divulgação do IBGE, e a sequência de 2026 cai de 5,4 por cento em janeiro a 5,0 por "
+        "cento em novembro.",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json",
+        "Banco Central do Brasil")
+    cit4 = marca_citacao(
+        4,
+        "SGS, séries 432 e 13522: meta da Selic e IPCA em 12 meses",
+        "Meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de "
+        "2026 em 4,82 por cento, na coleta do Observatório em 30 de dezembro de 2026.")
+    return f"""
+<div class="situacao">
+<p><strong>Situação em 30 de dezembro de 2026.</strong> O Ministério do Trabalho e Emprego divulgou
+nesta quarta o Novo Caged de novembro de 2026. O saldo do emprego formal ficou negativo em 12.751
+vagas, o primeiro novembro negativo desde o início da série do Novo Caged, em 2020, e o primeiro mês
+negativo desde dezembro de 2025. Os economistas ouvidos pela Reuters esperavam a criação de 20 mil
+vagas. O Observatório não coleta o Caged, e esta matéria diz isso de saída: o gráfico embutido mais
+abaixo é o da desocupação da PNAD Contínua, a série de emprego que o site coleta, que está na mínima
+histórica de 5,0 por cento. A divulgação do Caged de dezembro está prevista para o fim de janeiro
+de 2027.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-obra.jpg" width="1200" height="675" fetchpriority="high"
+alt="Trabalhadores de capacete e colete refletivo caminhando em canteiro de obra em São Paulo, entre tapumes e redes de proteção laranja"/>
+<figcaption>Trabalhadores em canteiro de obra em São Paulo, em foto ilustrativa. A construção foi o
+setor que mais fechou vagas em novembro. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Obras_na_ciade_de_S%C3%A3o_Paulo_-_1665_(16182121816).jpg">Pedro Mendonça, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.pt">licença Creative Commons Atribuição-CompartilhaIgual 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso.</figcaption>
+</figure>
+
+<p class="resposta">O Brasil fechou <strong>12.751 vagas</strong> com carteira assinada em novembro.
+Foram 1.909.758 admissões e 1.922.509 desligamentos no mês. No mesmo novembro, a PNAD Contínua
+mostrou a desocupação em 5,0 por cento, a menor da série histórica. Não há contradição entre os
+dois números, porque eles medem coisas diferentes: o Caged conta o fluxo de vínculos formais de um
+mês, e a PNAD fotografa o estoque do mercado de trabalho inteiro, com o trabalho informal dentro da
+foto. A foto segue na melhor marca da série. O fluxo é que virou, e virou pelo segundo mês seguido.</p>
+
+<h2>Os números da divulgação</h2>
+<ul>
+<li><strong>Saldo negativo de 12.751 vagas.</strong> Os desligamentos superaram as admissões pela
+primeira vez em um mês de novembro desde 2020, quando a série do Novo Caged começou. O estoque de
+empregos formais ficou em 48.359.047 vínculos, queda de 0,03 por cento no mês.</li>
+<li><strong>Expectativa frustrada.</strong> A projeção dos economistas ouvidos pela Reuters era de
+criação de 20 mil vagas. O resultado veio 32.751 vagas abaixo do esperado.</li>
+<li><strong>Outubro revisado para baixo.</strong> O saldo de outubro, que já tinha sido o mais fraco
+do ano, caiu de 3.271 vagas na divulgação original para 711 vagas na série atualizada. Com a
+revisão, o fluxo formal praticamente parou em outubro e ficou negativo em novembro.</li>
+<li><strong>Três setores fecharam vagas.</strong> A construção fechou 41.933 postos, a indústria,
+36.691, e a agropecuária, 19.323, um fechamento somado de 97.947 vagas. Comércio e serviços
+seguraram o outro lado, com 55.969 vagas (quase todas no varejo, 55.453) e 29.232. Os vínculos sem
+classificação setorial fecharam 5, e é assim que a conta fecha no saldo de 12.751.</li>
+<li><strong>A comparação com um ano antes é dura.</strong> Em novembro de 2025, o saldo tinha sido
+positivo em 79.641 vagas. Comércio e serviços, juntos, criaram 85.201 vagas agora, contra 148.678
+em novembro de 2025, uma diferença de 63.477 vagas a menos nos dois setores que costumam carregar o
+fim de ano.</li>
+<li><strong>No ano, o saldo ainda é positivo, mas bem menor.</strong> De janeiro a novembro de 2026,
+o acumulado é de 1.248.384 vagas, com alta de 2,65 por cento no estoque. É 34,3 por cento abaixo
+dos 1.900.569 do mesmo período de 2025 e o menor acumulado de janeiro a novembro desde 2020.</li>
+<li><strong>Quem tem carteira padrão perdeu mais.</strong> Os vínculos que o ministério classifica
+como típicos fecharam 25.332 vagas, enquanto os não típicos, como intermitentes e temporários,
+criaram 12.581 e compensaram parte da perda.</li>
+<li><strong>Salário de admissão menor.</strong> O salário médio real de admissão foi de 2.414,72
+reais, abaixo dos 2.430,55 reais de outubro e dos 2.423,74 reais de novembro de 2025. Em 14 das 27
+unidades da federação, o saldo do mês foi negativo.</li>
+</ul>
+
+<h2>O que o Caged mede, e por que ele não é a PNAD</h2>
+<p>O Novo Caged é um registro administrativo: as empresas declaram ao governo cada admissão e cada
+desligamento de empregado com carteira assinada, e o saldo é a diferença entre as duas pontas. Ele
+cobre só o emprego formal regido pela CLT, não conta o trabalhador por conta própria, o informal,
+o servidor público nem o desempregado, e pode ser revisado nas divulgações seguintes, quando
+chegam declarações fora do prazo, como aconteceu agora com outubro. A PNAD Contínua é outra
+ferramenta: uma pesquisa domiciliar do IBGE que fotografa o mercado inteiro em trimestres móveis,
+incluindo quem trabalha sem carteira e quem procura trabalho sem encontrar. É a PNAD que produz a
+taxa de desocupação. O Observatório coleta a PNAD, na série 24369 do Banco Central, e não coleta o
+Caged. Por isso o gráfico desta matéria é o da PNAD, nomeado como tal, e os números do Caged entram
+como o que são: a divulgação oficial do Ministério do Trabalho e Emprego, citada nas fontes.</p>
+
+<h2>A sequência na coleta do próprio site</h2>
+<p>Na coleta do Observatório, a taxa de desocupação do trimestre encerrado em novembro já entrou
+com os mesmos 5,0 por cento divulgados pelo IBGE, sem divergência. A sequência de 2026 na série,
+trimestre encerrado em cada mês, em por cento, é esta: 5,4 em janeiro, 5,8 em fevereiro, 6,1 em
+março, 5,8 em abril, 5,6 em maio, 5,4 em junho, 5,3 em julho, 5,3 em agosto, 5,2 em setembro, 5,1
+em outubro e 5,0 em novembro. O trimestre da PNAD que termina em novembro cobre setembro, outubro
+e novembro em média móvel, então o enfraquecimento do fluxo formal de outubro e novembro ainda
+aparece pouco na foto. Se o fluxo seguir fraco, é nos próximos trimestres da PNAD que ele cobraria
+a conta, e o dado de hoje não diz quando, nem se, a taxa vai subir. O que ele diz é que a margem
+que sustentava a queda acabou: o emprego formal parou de crescer no ritmo que vinha.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=24369&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Taxa de desocupação, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Taxa de desocupação, em por cento, série 24369 do SGS do Banco Central, com dados do
+IBGE (PNAD Contínua, trimestres móveis). Gráfico vivo do Observatório de Taxas, atualizado a cada
+coleta, com revisão conferida em 30 de dezembro de 2026. A página completa da série fica em
+<a href="../../indicadores/desemprego/">Taxa de desemprego</a>.</figcaption>
+</figure>
+
+<h2>Fluxo fraco com o juro em 13,75 por cento</h2>
+<p>Na apresentação dos dados, o ministro do Trabalho, Luiz Marinho, atribuiu o resultado à
+desaceleração da economia sob juros altos, a guerras no exterior e às tarifas dos Estados Unidos,
+e disse que o fechamento de vagas não tem relação com o fim da escala 6x1. São as explicações do
+ministro: o Caged, sozinho, não identifica causas. Na coleta do site, a meta da Selic está em 13,75
+por cento ao ano, na série 432 do Banco Central, e o IPCA acumulado em 12 meses até novembro está
+em 4,82 por cento, na série 13522.</p>
+<p>Para o leitor, a ligação prática é com o crédito. O emprego formal é a base do consignado e do
+crédito com desconto em folha, e é a renda de carteira assinada que sustenta boa parte das
+prestações em aberto. Um fluxo de admissões que para, com o salário de entrada caindo, aperta essa
+renda na margem, no mesmo mês em que a inadimplência do crédito bateu o recorde de 5,2 por cento,
+como o Observatório mostrou em <a href="../inadimplencia-recorde-novembro-2026-juros-50-por-cento/">Inadimplência bate recorde de 5,2%</a>.
+Quem quer ver quanto custa o crédito de cada banco encontra as taxas em
+<a href="../../taxas-de-juros/">juros por banco</a>, e quem vai comparar uma prestação nova com o
+próprio orçamento encontra a conta aberta em
+<a href="../../emprestimos-e-financiamentos/">empréstimos e financiamentos</a>. Este texto é
+informativo e não é recomendação financeira nem orientação jurídica.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/desemprego/">Indicador do desemprego</a> <a class="pill" href="../../indicadores/meta-selic/">Indicador da Selic</a> <a class="pill" href="../../taxas-de-juros/">Juros por banco</a> <a class="pill" href="../../emprestimos-e-financiamentos/">Empréstimos e financiamentos</a> <a class="pill" href="../desocupacao-5-por-cento-novembro-2026-menor-serie/">A notícia da PNAD de novembro</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>{cit1}Ministério do Trabalho e Emprego, Novo Caged de novembro de 2026, divulgação de 30 de dezembro de 2026: saldo negativo de 12.751 vagas formais, o primeiro novembro negativo da série iniciada em 2020 e o primeiro mês negativo desde dezembro de 2025, com 1.909.758 admissões e 1.922.509 desligamentos, estoque de 48.359.047 vínculos (queda de 0,03 por cento no mês), saldo de outubro revisado de 3.271 para 711 vagas, construção com menos 41.933 vagas, indústria com menos 36.691, agropecuária com menos 19.323, comércio com mais 55.969 (55.453 no varejo), serviços com mais 29.232, vínculos sem classificação com menos 5, vínculos típicos com menos 25.332 e não típicos com mais 12.581, saldo de novembro de 2025 em 79.641 vagas, comércio e serviços de novembro de 2025 em 148.678 vagas, acumulado de janeiro a novembro de 2026 em 1.248.384 vagas (alta de 2,65 por cento no estoque e 34,3 por cento abaixo dos 1.900.569 do mesmo período de 2025), salário médio real de admissão de 2.414,72 reais (2.430,55 em outubro e 2.423,74 em novembro de 2025), 14 das 27 unidades da federação com saldo negativo e próxima divulgação, a de dezembro, prevista para o fim de janeiro de 2027.</li>
+<li>{cit2}Reuters, pesquisa com economistas sobre o Caged de novembro de 2026: expectativa de criação líquida de 20 mil vagas formais, contra o saldo negativo de 12.751 divulgado. <a href="https://www.reuters.com/pt/economia/2XHGQK4N3ZI65EEQZ7Z4NWATG4-2026-12-30/">Notícia da Reuters</a>.</li>
+<li>{cit3}Banco Central do Brasil, SGS série 24369, taxa de desocupação da PNAD, trimestre encerrado em novembro de 2026 em 5,0 por cento e a sequência mensal de 2026, consultada na coleta do Observatório em 30 de dezembro de 2026, sem divergência com a divulgação do IBGE. O Observatório não coleta o Novo Caged. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json">Valores recentes da série 24369</a>.</li>
+<li>{cit4}Banco Central do Brasil, SGS séries 432 e 13522, meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 30 de dezembro de 2026.</li>
+<li>Declaração do ministro do Trabalho, Luiz Marinho, na apresentação do Novo Caged de novembro, em 30 de dezembro de 2026, atribuindo o resultado à desaceleração da economia sob juros altos, a guerras no exterior e às tarifas dos Estados Unidos, e negando relação com o fim da escala 6x1. A atribuição é do ministro; os dados do Caged não identificam causas.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa de trabalhadores em canteiro de obra em São Paulo, de Pedro Mendonça, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 2.0, com o crédito junto a ela.</li>
+</ul>
+"""
+
+
 def corpo_divida_bruta_novembro() -> str:
     cit1 = marca_citacao(
         1,
@@ -4205,6 +4384,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 
 CORPOS = {
+    "caged-novembro-2026-fecha-12751-vagas-formais": corpo_caged_novembro,
     "divida-bruta-novembro-2026-83-6-por-cento": corpo_divida_bruta_novembro,
     "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
     "icms-gasolina-diesel-glp-sobe-fevereiro-2027": corpo_icms_combustiveis,
