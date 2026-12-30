@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 from build_correcao import faq_html, faq_ld  # noqa: E402
-from build_ferramentas import FERR_CSS, app_ld, head  # noqa: E402
+from build_ferramentas import FERR_CSS, app_ld, head, marca_citacao  # noqa: E402
 from build_indicadores import load_history  # noqa: E402
 from build_pages import BASE_URL, fmt_num, jsonld_script, migalhas  # noqa: E402
 
@@ -441,6 +441,42 @@ def pagina_comparador(regras: dict, pad: dict) -> str:
     dados = e(json.dumps({"cdiAnual": pad["cdi_anual"], "inflacaoPct": round(pad["inflacao_pct"], 4)},
                          separators=(",", ":")))
     tabela = "".join(linhas)
+    cit1 = marca_citacao(
+        1, "Lei nº 11.033/2004, art. 1º: tabela regressiva do IR",
+        "Sobre o rendimento de aplicações financeiras: 22,5 por cento até 180 dias, 20 por "
+        "cento de 181 a 360 dias, 17,5 por cento de 361 a 720 dias e 15 por cento acima de "
+        "720 dias.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm",
+        "Planalto")
+    cit2 = marca_citacao(
+        2, "Decreto nº 6.306/2007, art. 32 e Anexo: tabela do IOF",
+        "IOF sobre o rendimento em resgates com menos de 30 dias, regressivo de 96 por cento "
+        "no primeiro dia a 3 por cento no dia 29; do dia 30 em diante, zero.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm",
+        "Planalto")
+    cit3 = marca_citacao(
+        3, "Lei nº 15.588/2026, arts. 36 e 38: o regime novo de LCI e LCA",
+        "Títulos emitidos e integralizados a partir de 1º de janeiro de 2027 pagam IRRF de "
+        "5 por cento sobre o rendimento da pessoa física; os emitidos até 31 de dezembro de "
+        "2026 seguem isentos.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm",
+        "Planalto")
+    cit4 = marca_citacao(
+        4, "SGS, série 4389: taxa DI anualizada",
+        "A taxa DI anualizada publicada pelo Banco Central, calculada pela B3, é o CDI de "
+        "referência que pré-preenche o comparador.",
+        "/indicadores/cdi/", "Banco Central do Brasil")
+    cit5 = marca_citacao(
+        5, "SGS, série 433: IPCA, variação mensal",
+        "A variação mensal do IPCA, produzido pelo IBGE, é a inflação de referência para a "
+        "rentabilidade real da comparação.",
+        "/indicadores/ipca/", "Banco Central do Brasil")
+    cit6 = marca_citacao(
+        6, "Custódia do Tesouro Direto: 0,20 por cento ao ano",
+        "A B3 cobra 0,20 por cento ao ano de custódia no Tesouro Direto, percentual em "
+        "vigor desde 1º de janeiro de 2022; é tarifa, não imposto.",
+        "https://www.tesourodireto.com.br/conheca/custos-e-tributos",
+        "Tesouro Direto")
     corpo = f"""<article id="comparador-renda-fixa" data-padrao="{dados}">
 <h1>Comparador de renda fixa: CDB, Tesouro, LCI e LCA líquidos</h1>
 <p class="lead">A mesma taxa e o mesmo prazo nos quatro produtos. A diferença que aparece é o imposto
@@ -498,20 +534,25 @@ com a inflação que você informar. Regras conferidas em {conferido_br}, com vi
 {faq_html(perguntas)}
 <section class="card" aria-labelledby="fontes-t"><h2 id="fontes-t">Fontes oficiais</h2>
 <ul>
-<li>Lei nº 11.033/2004, art. 1º (tabela regressiva): <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm">texto no Planalto</a></li>
-<li>Decreto nº 6.306/2007, art. 32 e Anexo (IOF): <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm">texto no Planalto</a></li>
-<li>Lei nº 15.588/2026, arts. 36, 38 e 40, IV (LCI, LCA, CRI, CRA e LIG): <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm">texto no Planalto</a></li>
-<li>CDI de referência: taxa DI anualizada, série <a href="/indicadores/cdi/">4389 do SGS</a> (B3)</li>
-<li>IPCA de referência: variação mensal, série <a href="/indicadores/ipca/">433 do SGS</a> (IBGE)</li>
-<li>Custódia do Tesouro Direto: <a href="https://www.tesourodireto.com.br/conheca/custos-e-tributos">custos e tributos no Tesouro Direto</a> (B3)</li>
+<li>{cit1}Lei nº 11.033/2004, art. 1º (tabela regressiva): <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm">texto no Planalto</a></li>
+<li>{cit2}Decreto nº 6.306/2007, art. 32 e Anexo (IOF): <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm">texto no Planalto</a></li>
+<li>{cit3}Lei nº 15.588/2026, arts. 36, 38 e 40, IV (LCI, LCA, CRI, CRA e LIG): <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm">texto no Planalto</a></li>
+<li>{cit4}CDI de referência: taxa DI anualizada, série <a href="/indicadores/cdi/">4389 do SGS</a> (B3)</li>
+<li>{cit5}IPCA de referência: variação mensal, série <a href="/indicadores/ipca/">433 do SGS</a> (IBGE)</li>
+<li>{cit6}Custódia do Tesouro Direto: <a href="https://www.tesourodireto.com.br/conheca/custos-e-tributos">custos e tributos no Tesouro Direto</a> (B3)</li>
 </ul></section>
 <section class="card" aria-labelledby="rel-t"><h2 id="rel-t">Veja também</h2>
 <p><a class="pill" href="/calculadoras/">Todas as calculadoras</a><a class="pill" href="/simulador-cdi/">Simulador de CDI</a>
 <a class="pill" href="/comparador/">Comparador Selic, CDI e IPCA</a><a class="pill" href="/tesouro-direto/">Tesouro Direto</a>
 <a class="pill" href="/quanto-rende-o-cdi/">Quanto rende o CDI</a></p></section>
 </article>"""
-    return head(title, desc, URL_RF, jsonld, crumb_html,
-                ["calc-nucleo.js", "calc-renda-fixa.js", "comparador-renda-fixa.js"]) + corpo + RODAPE
+    pagina = head(title, desc, URL_RF, jsonld, crumb_html,
+                  ["calc-nucleo.js", "calc-renda-fixa.js", "comparador-renda-fixa.js",
+                   "citacao.js"])
+    # Piloto do padrão Citation (Refy): a folha da citação entra só aqui.
+    pagina = pagina.replace(
+        "</head>", '<link rel="stylesheet" href="/citacao.css"/>\n</head>', 1)
+    return pagina + corpo + RODAPE
 
 
 def data_br(d: date) -> str:

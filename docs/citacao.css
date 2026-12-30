@@ -1,0 +1,50 @@
+/* =========================================================================
+   Citação de fonte (padrão da família Citation do Refy Design, especificação
+   lida pelo MCP do Refy, @refy-design/web 1.43.0: marcador [n] junto da
+   afirmação; ao apontar, focar ou tocar, abre o cartão com título, trecho
+   e link da fonte).
+
+   Folha própria do piloto, ligada só nas páginas que usam o marcador
+   (notícia da PNAD e comparador de renda fixa): entrar na folha
+   compartilhada mudaria o hash de cache de todas as páginas do site por
+   um piloto de duas. Se o padrão virar o jeito oficial de citar, esta
+   folha migra para a compartilhada numa rodada própria.
+
+   O cartão abre para cima, porque o uso do piloto é nas seções de fontes,
+   no fim da página. Cor, fundo e raio vêm dos tokens do tema (--papel,
+   --linha, --carimbo, --surface), nunca de valores soltos. Fixar e fechar
+   no toque e no teclado é do docs/citacao.js.
+   ========================================================================= */
+.cit { position: relative; display: inline-block; }
+.cit-marca {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.6rem; min-height: 1.6rem; margin: 0 .3rem 0 0; padding: .05rem .3rem;
+  border: 1px solid var(--linha); border-radius: 9999px;
+  background: color-mix(in srgb, var(--carimbo) 10%, transparent);
+  color: var(--carimbo); font-family: "IBM Plex Mono", monospace;
+  font-size: .78rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+  vertical-align: baseline;
+}
+.cit-marca:hover { border-color: color-mix(in srgb, var(--carimbo) 55%, var(--linha)); }
+.cit-marca:focus-visible { outline: 2px solid var(--carimbo); outline-offset: 2px; }
+.cit-cartao {
+  display: none; position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 60;
+  width: min(320px, calc(100vw - 2.5rem)); padding: .8rem .9rem;
+  border: 1px solid var(--linha); border-radius: 12px;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--surface, #fff) 96%, transparent),
+    color-mix(in srgb, var(--surface-2, #f4f4f4) 97%, transparent));
+  box-shadow: 0 14px 34px -12px rgb(0 0 0 / .38),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 45%, transparent);
+  color: var(--papel-70); font-size: .86rem; line-height: 1.5; text-align: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cit:hover .cit-cartao { display: block; }
+}
+.cit:focus-within .cit-cartao, .cit.aberta .cit-cartao { display: block; }
+.cit-titulo { display: block; color: var(--papel); font-weight: 600; margin-bottom: .3rem; }
+.cit-trecho { display: block; }
+.cit-link { display: inline-block; margin-top: .45rem; color: var(--carimbo); font-weight: 600; }
+@media (prefers-reduced-transparency: reduce) {
+  .cit-cartao { background: var(--surface, #fff); box-shadow: 0 8px 22px -10px rgb(0 0 0 / .35); }
+}

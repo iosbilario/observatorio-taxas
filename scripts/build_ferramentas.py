@@ -199,6 +199,32 @@ def e(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
+def marca_citacao(numero: int, titulo: str, trecho: str, href: str = "",
+                  site: str = "") -> str:
+    """Marcador de citação no padrão da família Citation do Refy Design.
+
+    Especificação lida pelo MCP do Refy (refy_component, @refy-design/web
+    1.43.0): marcador [n] junto da afirmação que a fonte sustenta, numerado
+    na ordem em que as fontes aparecem e repetido quando a mesma fonte
+    sustenta outra afirmação; ao apontar, focar ou tocar, abre o cartão com
+    o título, o trecho que sustenta a afirmação e o link da fonte. Teclado:
+    Tab foca o marcador e abre o cartão, Enter ou Espaço fixa ou fecha,
+    Esc fecha (docs/citacao.js). O estilo mora em docs/citacao.css, com os
+    tokens do Tema Vidro. Sem href, o cartão mostra só título e trecho.
+    """
+    link = ""
+    if href:
+        rotulo = f"Ver a fonte em {site}" if site else "Ver a fonte"
+        link = f'<a class="cit-link" href="{e(href)}">{e(rotulo)}</a>'
+    return (
+        f'<span class="cit"><button type="button" class="cit-marca" '
+        f'aria-expanded="false" aria-label="Fonte {numero}: {e(titulo)}">'
+        f'[{numero}]</button>'
+        f'<span class="cit-cartao" role="note">'
+        f'<span class="cit-titulo">{e(titulo)}</span>'
+        f'<span class="cit-trecho">{e(trecho)}</span>{link}</span></span>')
+
+
 def pct(v: float, casas: int = 2) -> str:
     return f"{fmt_num(v, casas)}%"
 

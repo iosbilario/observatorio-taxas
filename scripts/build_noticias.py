@@ -29,7 +29,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_ferramentas import e, head  # noqa: E402
+from build_ferramentas import e, head, marca_citacao  # noqa: E402
 from build_pages import jsonld_script, migalhas  # noqa: E402
 
 DOCS = ROOT / "docs"
@@ -3602,7 +3602,28 @@ um contrato, confira o índice e o período escritos na cláusula.</p>
 """
 
 def corpo_pnad_novembro() -> str:
-    return """
+    cit1 = marca_citacao(
+        1,
+        "PNAD Contínua: taxa de desocupação é de 5,0 por cento no trimestre encerrado em novembro",
+        "Desocupação de 5,0 por cento, a menor da série iniciada em 2012, população ocupada "
+        "recorde de 103,8 milhões e rendimento médio real de 3.843 reais no trimestre de "
+        "setembro a novembro de 2026.",
+        "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro",
+        "IBGE")
+    cit2 = marca_citacao(
+        2,
+        "SGS, série 24369: taxa de desocupação da PNAD Contínua",
+        "O trimestre encerrado em novembro de 2026 marca 5,0 por cento, sem divergência com a "
+        "divulgação do IBGE, e a sequência de 2026 cai de 5,4 por cento em janeiro a 5,0 por "
+        "cento em novembro.",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json",
+        "Banco Central do Brasil")
+    cit3 = marca_citacao(
+        3,
+        "SGS, séries 432 e 13522: meta da Selic e IPCA em 12 meses",
+        "Meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de "
+        "2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.")
+    return f"""
 <div class="situacao">
 <p><strong>Situação em 29 de dezembro de 2026.</strong> O IBGE divulgou nesta terça a PNAD Contínua
 do trimestre de setembro a novembro de 2026. A taxa de desocupação caiu para 5,0 por cento, a menor
@@ -3700,9 +3721,9 @@ CDI</a>. Este texto é informativo e não é recomendação financeira nem orien
 
 <h2>Fontes consultadas</h2>
 <ul class="fontes">
-<li>IBGE, Agência IBGE Notícias. PNAD Contínua do trimestre encerrado em novembro de 2026, divulgação de 29 de dezembro de 2026: taxa de desocupação de 5,0 por cento, a menor da série histórica iniciada em 2012, queda de 0,3 ponto sobre os 5,3 por cento do trimestre encerrado em agosto e estabilidade ante os 5,2 por cento do mesmo trimestre de 2025, população desocupada de 5,5 milhões (queda de 4,8 por cento, menos 279 mil pessoas), população ocupada recorde de 103,8 milhões (alta de 0,3 por cento no trimestre e de 0,8 por cento no ano), nível da ocupação de 59,0 por cento, subutilização de 12,7 por cento e 14,4 milhões de pessoas, informalidade de 37,4 por cento (38,8 milhões), empregados com carteira de 39,4 milhões, conta própria de 26,1 milhões, desalentados de 2,4 milhões, rendimento real habitual recorde de 3.843 reais (estável no trimestre e alta de 2,8 por cento no ano, mais 103 reais), massa de rendimento recorde de 394 bilhões de reais (alta de 3,5 por cento no ano), declaração do analista William Kratochwill sobre a sazonalidade do segundo semestre e próxima divulgação em 29 de janeiro de 2027. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro">Release do IBGE</a>.</li>
-<li>Banco Central do Brasil, SGS série 24369, taxa de desocupação da PNAD, trimestre encerrado em novembro de 2026 em 5,0 por cento e a sequência mensal de 2026, consultada na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação do IBGE. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json">Valores recentes da série 24369</a>.</li>
-<li>Banco Central do Brasil, SGS séries 432 e 13522, meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
+<li>{cit1}IBGE, Agência IBGE Notícias. PNAD Contínua do trimestre encerrado em novembro de 2026, divulgação de 29 de dezembro de 2026: taxa de desocupação de 5,0 por cento, a menor da série histórica iniciada em 2012, queda de 0,3 ponto sobre os 5,3 por cento do trimestre encerrado em agosto e estabilidade ante os 5,2 por cento do mesmo trimestre de 2025, população desocupada de 5,5 milhões (queda de 4,8 por cento, menos 279 mil pessoas), população ocupada recorde de 103,8 milhões (alta de 0,3 por cento no trimestre e de 0,8 por cento no ano), nível da ocupação de 59,0 por cento, subutilização de 12,7 por cento e 14,4 milhões de pessoas, informalidade de 37,4 por cento (38,8 milhões), empregados com carteira de 39,4 milhões, conta própria de 26,1 milhões, desalentados de 2,4 milhões, rendimento real habitual recorde de 3.843 reais (estável no trimestre e alta de 2,8 por cento no ano, mais 103 reais), massa de rendimento recorde de 394 bilhões de reais (alta de 3,5 por cento no ano), declaração do analista William Kratochwill sobre a sazonalidade do segundo semestre e próxima divulgação em 29 de janeiro de 2027. <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro">Release do IBGE</a>.</li>
+<li>{cit2}Banco Central do Brasil, SGS série 24369, taxa de desocupação da PNAD, trimestre encerrado em novembro de 2026 em 5,0 por cento e a sequência mensal de 2026, consultada na coleta do Observatório em 29 de dezembro de 2026, sem divergência com a divulgação do IBGE. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados/ultimos/14?formato=json">Valores recentes da série 24369</a>.</li>
+<li>{cit3}Banco Central do Brasil, SGS séries 432 e 13522, meta da Selic em 13,75 por cento ao ano e IPCA acumulado em 12 meses até novembro de 2026 em 4,82 por cento, na coleta do Observatório em 29 de dezembro de 2026.</li>
 <li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa de um trabalhador eletricista em oficina de São Paulo, de Wilfredo Rodríguez, via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0, com o crédito junto a ela.</li>
 </ul>
 """
@@ -4258,7 +4279,14 @@ def pagina_artigo(artigo: dict) -> str:
         }
     jsonld = (jsonld_script(noticia) + "\n"
               + jsonld_script({"@context": "https://schema.org", **crumb_ld}))
-    return (cabecalho(artigo["titulo"], artigo["desc"], url, jsonld, crumb_html, artigo)
+    corpo = _nav_continuar(CORPOS[artigo["slug"]]())
+    pagina = cabecalho(artigo["titulo"], artigo["desc"], url, jsonld, crumb_html, artigo)
+    if "cit-marca" in corpo:
+        # Piloto do padrão Citation (Refy): a folha da citação só entra nas
+        # notícias que usam o marcador, para o piloto não tocar nas demais.
+        pagina = pagina.replace(
+            "</head>", '<link rel="stylesheet" href="../../citacao.css"/>\n</head>', 1)
+    return (pagina
             + f"""
 <article class="noticia">
 <header>
@@ -4267,13 +4295,13 @@ def pagina_artigo(artigo: dict) -> str:
 Última revisão em <time datetime="{artigo["revisado"].isoformat()}">{dia(artigo["revisado"])}</time>.</p>
 </header>
 {ouvir(artigo)}{compartilhar(artigo, url, "início")}
-{_nav_continuar(CORPOS[artigo["slug"]]())}
+{corpo}
 {reacoes(artigo)}
 {compartilhar(artigo, url, "fim")}
 <p class="mut"><a href="../">Todas as notícias</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
-{f'<script src="../../ouvir.js?v=4" defer></script>' if artigo.get("audio") else ""}
+{f'<script src="../../ouvir.js?v=4" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
 </article>
 """ + RODAPE)
 
