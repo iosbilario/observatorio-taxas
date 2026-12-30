@@ -58,6 +58,17 @@
     return "R$ " + s;
   }
 
+  /* Preço médio unitário da posição. O custo da posição fica em centavos
+     inteiros, mas a divisão pela quantidade pode cair abaixo do centavo
+     (custo de R$ 50.033,00 em 1.000 ações dá R$ 50,033 por ação), então a
+     exibição segue a mesma régua do preço unitário, de duas a quatro
+     casas: a memória mostrava R$ 50,03 onde a própria página trata o
+     preço como R$ 50,033. É só exibição; o dinheiro do cálculo continua
+     em centavos inteiros. */
+  function precoMedioTxt(custoCentavos, quantidade) {
+    return precoTxt(custoCentavos / (100 * quantidade));
+  }
+
   function validarOperacao(op, i) {
     var rotulo = "Operação " + (i + 1);
     if (!op || (op.tipo !== "compra" && op.tipo !== "venda")) {
@@ -159,7 +170,7 @@
           precoTxt(op.preco) + (op.custosCentavos ? ", com " + N.moeda(op.custosCentavos) + " de custos" : "") +
           ": custo de " + N.moeda(custo) + ". Posição em " + ativo + ": " + pos.quantidade +
           " ações por " + N.moeda(pos.custoCentavos) + ", preço médio de " +
-          N.moeda(Math.round(pos.custoCentavos / pos.quantidade)) + ".");
+          precoMedioTxt(pos.custoCentavos, pos.quantidade) + ".");
       } else {
         if (op.quantidade > pos.quantidade) {
           throw { erroBolsa: "Venda comum de " + op.quantidade + " × " + ativo +
@@ -446,5 +457,5 @@
       "Operações desses tipos mudam a conta e pedem a apuração oficial."];
   }
 
-  return { apurar: apurarSeguro, interpretarLista: interpretarLista };
+  return { apurar: apurarSeguro, interpretarLista: interpretarLista, precoMedioTxt: precoMedioTxt };
 });

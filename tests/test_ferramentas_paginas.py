@@ -136,6 +136,17 @@ class TestHtml(unittest.TestCase):
         self.assertIn("minmax(min(200px,100%),1fr)", bf.FERR_CSS)
         self.assertIn(".rolagem{overflow-x:auto}", bf.FERR_CSS)
 
+    def test_rolagem_dentro_do_formulario_ocupa_a_largura_toda(self):
+        # Regressão de 30/12/2026 (/preco-medio/ "desregulada"): a tabela
+        # de operações é filha direta da grade .ctrl e, sem ocupar a linha
+        # inteira, caía numa coluna de ~250px da grade: a janela de
+        # rolagem mostrava só Tipo e Ativo e cortava a legenda, com Preço,
+        # Custos e Day trade fora da vista em qualquer largura. A régua é
+        # a mesma do .enviar: grid-column 1/-1, e min-width:0 para a
+        # célula poder encolher até a largura do cartão e a rolagem
+        # acontecer dentro dele, como nas tabelas de resultado.
+        self.assertIn(".ctrl>.rolagem{grid-column:1/-1;min-width:0}", bf.FERR_CSS)
+
     def test_links_internos_existem(self):
         for rel in PAGINAS:
             for alvo in re.findall(r'href="(/[^"#?]*)', ler(rel)):

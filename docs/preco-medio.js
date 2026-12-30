@@ -242,7 +242,8 @@
         ["Ativo", "Quantidade", "Custo total", "Preço médio"],
         ativos.map(function (a) {
           var pos = r.posicoes[a];
-          return [a, String(pos.quantidade), N.moeda(pos.custoCentavos), N.moeda(pos.precoMedioCentavos)];
+          return [a, String(pos.quantidade), N.moeda(pos.custoCentavos),
+                  B.precoMedioTxt(pos.custoCentavos, pos.quantidade)];
         })));
     }
     mem.textContent = "";

@@ -56,6 +56,7 @@ FERR_CSS = """
 .ctrl input[type=checkbox],.ctrl input[type=radio]{width:auto;accent-color:var(--carimbo)}
 .ctrl .enviar{grid-column:1/-1;margin:0}
 .ctrl .enviar button{margin-top:0}
+.ctrl>.rolagem{grid-column:1/-1;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 0}
 .chips button{width:auto;margin:0;padding:.42rem .8rem;background:transparent;color:var(--papel-70);border:1px solid var(--linha);font-size:.8rem;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--carimbo);color:var(--cofre);border-color:var(--carimbo)}

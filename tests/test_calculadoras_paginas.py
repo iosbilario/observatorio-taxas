@@ -195,6 +195,24 @@ class TestPrecoMedio(unittest.TestCase):
         self.assertIn(bc.reais(t6["resultado"]["comum"]), self.html)
         self.assertIn(bc.reais(2510), self.html)  # preço médio de R$ 25,10
 
+    def test_tabela_de_operacoes_ocupa_a_largura_do_cartao(self):
+        # A tabela de operações é a .rolagem filha direta do form.ctrl: a
+        # regra que a faz ocupar a linha inteira da grade (a mesma do
+        # .enviar) tem de estar no estilo embutido da página, senão ela
+        # cai numa coluna estreita da grade e as colunas somem da vista.
+        self.assertIn(".ctrl>.rolagem{grid-column:1/-1;min-width:0}", self.html)
+        # E o seletor de tipo tem largura mínima para o rótulo ("Compra")
+        # não ficar cortado pela seta dentro da própria coluna.
+        self.assertIn("#form-bolsa .op-tipo{min-width:6.5rem}", self.html)
+
+    def test_posicao_usa_o_formatador_do_preco_medio(self):
+        # A coluna "Preço médio" da posição usa o formatador de preço
+        # unitário do núcleo (duas a quatro casas), não o valor em
+        # centavos inteiros: R$ 50,033, e não R$ 50,03.
+        script = ler("preco-medio.js")
+        self.assertIn("B.precoMedioTxt(pos.custoCentavos, pos.quantidade)", script)
+        self.assertNotIn("N.moeda(pos.precoMedioCentavos)", script)
+
     def test_aviso_de_simulacao_e_caminho_oficial(self):
         self.assertIn("Não é consultoria", self.html)
         self.assertIn("ReVar", self.html)

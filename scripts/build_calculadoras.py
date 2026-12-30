@@ -1062,6 +1062,12 @@ def _linha_caixa_html(nome: str, ap: dict) -> str:
             f'<td class="num">{reais(ap["prejuizo_restante"])}</td></tr>')
 
 
+# O seletor de tipo da tabela de operações: sem largura mínima, a coluna
+# é dimensionada pela medida interna do <select> e o rótulo ("Compra")
+# fica cortado pela seta, mesmo com a tabela na largura toda do cartão.
+BOLSA_CSS = "#form-bolsa .op-tipo{min-width:6.5rem}\n"
+
+
 def pagina_preco_medio(regras: dict) -> str:
     fam = regras["familias"]["bolsa"]
     ex = exemplo_bolsa()
@@ -1201,7 +1207,8 @@ conferidas em {conferido_br}, com vigência e fonte em <a href="/data/regras.jso
 <a class="pill" href="/comparador-renda-fixa/">Comparador de renda fixa</a><a class="pill" href="/correcao-monetaria-com-multa-e-juros/">Correção com multa e juros</a></p></section>
 </article>"""
     return com_acordeao(head(title, desc, URL_BOLSA, jsonld, crumb_html,
-                             ["calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"]) + corpo + RODAPE)
+                             ["calc-nucleo.js", "calc-bolsa.js", "preco-medio.js"],
+                             css_extra=BOLSA_CSS) + corpo + RODAPE)
 
 
 def pagina_hub() -> str:
