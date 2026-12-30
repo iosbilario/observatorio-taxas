@@ -1805,3 +1805,7 @@
     ↳ Resultado primário do setor público consolidado - acumulado 12 meses (% do PIB): caiu de 0,4 para 0,38.
 [2026-12-30 12:17:50 +0000] Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB): 9.38 -> 9.41
     ↳ Resultado nominal do setor público consolidado - acumulado 12 meses (% do PIB): subiu de 9,38 para 9,41.
+[2026-12-30 16:17:25 +0000] Câmbio USD/BRL - compra: 5.6791 -> 5.6762
+    ↳ Câmbio USD/BRL - compra: caiu de 5,6791 para 5,6762.
+[2026-12-30 16:17:25 +0000] Câmbio EUR/BRL - venda: 6.0546000 -> 6.0288000
+    ↳ Câmbio EUR/BRL - venda: caiu de 6,0546 para 6,0288.
