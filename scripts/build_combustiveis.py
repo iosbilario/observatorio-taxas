@@ -14,7 +14,9 @@ Combustíveis da ANP):
     oficial da semana, a comparação com a média nacional e os últimos
     12 meses dos dois produtos;
   - docs/data/combustiveis.json e docs/data/combustiveis.csv: os dados
-    abertos da seção.
+    abertos da seção;
+  - data/indices-uf.json: o ICE-UF (scripts/indice_combustiveis.py),
+    calculado das médias mensais do retrato, sem página nesta etapa.
 
 Sem rede e sem data de hoje no conteúdo: a página só muda quando o
 retrato muda. As médias são as oficiais da ANP, como vêm nas planilhas
@@ -445,8 +447,11 @@ def main(argv: list[str] | None = None) -> None:
     (dados / "combustiveis.json").write_text(
         json.dumps(retrato, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (dados / "combustiveis.csv").write_text(csv_completo(retrato), encoding="utf-8", newline="")
+    import indice_combustiveis
+    indice = indice_combustiveis.atualizar(retrato)
     print(f"Combustíveis: página nacional + {len(cc.ESTADOS)} páginas de estado "
-          "+ dados abertos em docs/data/.")
+          f"+ dados abertos em docs/data/ + ICE-UF com {len(indice['edicoes'])} "
+          "edições em data/indices-uf.json.")
 
 
 if __name__ == "__main__":
