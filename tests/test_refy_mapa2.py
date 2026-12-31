@@ -99,3 +99,19 @@ class TestReferenceRange(unittest.TestCase):
         # inventada é pior que faixa nenhuma.
         html = ler("indicadores/meta-selic/index.html")
         self.assertNotIn('class="faixa"', html)
+
+
+class TestEventTimelineMudancas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("mudancas/index.html")
+
+    def test_estrutura_da_linha_do_tempo(self):
+        self.assertIn('class="linha-tempo"', self.html)
+        self.assertIn('class="lt-evento"', self.html)
+        self.assertIn("Coleta do Observatório", self.html)
+        self.assertIn('class="lt-data"', self.html)
+
+    def test_eventos_agrupados_por_data_com_acao(self):
+        self.assertIn("<time datetime=", self.html)
+        self.assertIn("ver no GitHub", self.html)
