@@ -27,7 +27,7 @@ O padrão CodeBlock do Refy entrou nos exemplos de código do site: o endereço 
 - **Em `site/`, deixe vazio o que o build preenche:** o conteúdo entre marcadores, o `?v=` dos arquivos e os hashes da CSP.
 - **PR aberto antes desta versão** vai conflitar em `docs/`. Descarte esse lado e leve para `site/` o que tiver sido editado à mão.
 
-O [CONTRIBUTING.md](../CONTRIBUTING.md) traz o passo a passo.
+O README, o [CONTRIBUTING.md](../CONTRIBUTING.md) e o [Guia do desenvolvedor](../desenvolvimento/GUIA.md) foram atualizados para a estrutura nova. O guia ganhou uma seção de como voltar atrás.
 
 ## O que muda para quem usa os dados
 

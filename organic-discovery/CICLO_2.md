@@ -117,7 +117,7 @@ Cinco camadas, que não se somam:
 Procedimento mensal (manual, sem API nem credencial):
 
 1. Exportar os CSVs do Bing (páginas, consultas, IA, IndexNow) e do Search Console.
-2. Guardar fora de `docs/` com o nome `AAAA-MM_<origem>_<relatorio>.csv`.
+2. Guardar fora de `site/` e do Git com o nome `AAAA-MM_<origem>_<relatorio>.csv`.
 3. Contar no `envios.jsonl` as URLs aceitas no mês: `git show origin/indexnow-state:envios.jsonl`.
 4. Preencher a tabela de acompanhamento em [BASELINE.md](BASELINE.md).
 

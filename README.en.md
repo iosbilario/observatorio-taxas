@@ -326,6 +326,11 @@ source .venv/bin/activate                 # Windows: .venv\Scripts\activate
 pip install --require-hashes -r requirements.txt
 ```
 
+Make a full clone, without `--depth`: `build_site.py` reads the Git history. In a
+shallow clone, run `git fetch --unshallow` first. The collectors are optional,
+because `data/` is already in the repository; to just see the site, start at
+`build_site.py`.
+
 ```bash
 python scripts/backfill.py                # optional, once: history since 2015 (or: backfill.py 2019)
 python scripts/fetch.py                   # collect new points into data/
@@ -356,13 +361,15 @@ endpoint: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-m
 
 | Workflow | When it runs | What it does |
 | --- | --- | --- |
-| [`monitor.yml`](.github/workflows/monitor.yml) | Hourly attempts and on demand | Collects the series and the repository stars, generates the pages, updates CSP and social card, and commits only if something changed or the check record is older than 6 hours. GitHub scheduling delays and drops runs, so an external trigger on cron-job.org fires the hourly attempt via workflow_dispatch, with the GitHub cron as backup and the check record in meta.json is the heartbeat the stale-collection warning reads |
-| [`taxas-juros.yml`](.github/workflows/taxas-juros.yml) | Wednesdays at 10:47 (Brasília) and on demand | Collects the credit interest rates per financial institution from the Banco Central's Olinda taxaJuros v2 service and updates the `data/taxas_juros.json` snapshot; the pages are regenerated from it by the normal pipeline |
+| [`monitor.yml`](.github/workflows/monitor.yml) | Hourly attempts and on demand | Collects the series, the release calendar, Focus, Tesouro Direto and the repository stars, and commits only `data/` and `CHANGELOG.md`, if something changed or the check record is older than 6 hours. GitHub scheduling delays and drops runs, so an external trigger on cron-job.org fires the hourly attempt via workflow_dispatch, with the GitHub cron as backup and the check record in meta.json is the heartbeat the stale-collection warning reads |
+| [`taxas-juros.yml`](.github/workflows/taxas-juros.yml) | Wednesdays at 10:47 (Brasília) and on demand | Collects the credit interest rates per financial institution from the Banco Central's Olinda taxaJuros v2 service and updates the `data/taxas_juros.json` snapshot; `deploy.yml` builds the pages from it |
 | [`combustiveis.yml`](.github/workflows/combustiveis.yml) | Saturdays and Tuesdays at 10:37 (Brasília) and on demand | Collects prices from the ANP Fuel Price Survey, re-reading recent weeks to absorb the agency's corrections, and updates the `data/combustiveis.json` snapshot |
-| [`validate.yml`](.github/workflows/validate.yml) | On pull requests | Runs the site and MCP server tests, regenerates the pages and checks the result matches what was committed. It does not touch collection |
-| [`indexnow.yml`](.github/workflows/indexnow.yml) | After the monitor, on pushes to `main` and every 6 hours | Notifies search engines only about changed URLs, after deploy |
+| [`deploy.yml`](.github/workflows/deploy.yml) | On pushes to `main`, after every collection and on demand | Builds the site from scratch with `build_site.py` and publishes it to GitHub Pages. If the build fails, nothing is published and the live site stays as it was |
+| [`validate.yml`](.github/workflows/validate.yml) | On pull requests | Builds the site with the same command as the deploy, checks that the build changed no tracked file and runs the site and MCP server tests. It does not touch collection |
+| [`indexnow.yml`](.github/workflows/indexnow.yml) | After `deploy.yml` and every 6 hours | Notifies search engines only about changed URLs, after deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | Every 5 minutes, by schedule | Calls the MCP server's `/health` so it does not sleep. GitHub can delay this schedule by hours, so the server sometimes takes about 1 minute to answer the first call |
 | [`backlinks.yml`](.github/workflows/backlinks.yml) | Mondays at 08:23 (Brasília) and on demand | Collects who cites the Observatory from the Bing Webmaster API and writes `data/backlinks.json`, merging with the known domains record |
+| [`datasets-mensal.yml`](.github/workflows/datasets-mensal.yml) | 5th of each month at 11:17 (Brasília) and on demand | Builds the package with the site's public data and republishes it on Kaggle and Hugging Face; without the platform secrets it skips publishing with a warning. Details in [`desenvolvimento/DATASETS.md`](desenvolvimento/DATASETS.md) (in Portuguese) |
 
 Render publishes the MCP server on its own (`render.yaml`) when a commit on
 `main` changes `servidor_mcp/` or the calculation scripts.
@@ -377,7 +384,7 @@ Each run's status is on the [Actions](https://github.com/iosbilario/observatorio
   the browser and what happened.
 - **Code:** open a [pull request](https://github.com/iosbilario/observatorio-taxas/pulls).
   Change the source in `site/`, `scripts/` or `partials/` (`docs/` is generated
-  and stays out of the commit), run `python scripts/build_site.py` and the
+  and stays out of the commit; news photos and audio go in `site/noticias/<slug>/`), run `python scripts/build_site.py` and the
   tests. `validate.yml` checks this on the PR.
 - **Series or tool idea:** say it in the
   [open discussion](https://github.com/iosbilario/observatorio-taxas/discussions/109),

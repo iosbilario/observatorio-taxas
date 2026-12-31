@@ -14,7 +14,7 @@ Ordenado por benefício esperado ÷ (risco + esforço).
 | B-08 | CDN própria (Cloudflare grátis) na frente do Pages para cache longo de fontes e headers (`X-Robots-Tag`, HSTS, CSP real) | Mudança de infraestrutura/DNS. | Lighthouse aponta cache de 10 min em ~140 KB de fontes. Ganho pequeno: performance já é 98–99. | Médio. |
 | B-09 | `og:image` por página de mês | O card atual mostra os números do dia, não os do mês: usá-lo nas páginas de mês seria inconsistente. Exigiria gerar 522 imagens. | Compartilhamento social. | Médio. Baixa prioridade. |
 | B-10 | Tabela estática da série completa nas páginas de correção (hoje só no JS) | Pode ficar grande (141 meses × 4); a memória de cálculo já existe nas páginas de reajuste, agora ligadas. | Pequeno. | Baixo. |
-| B-11 | Importador manual dos CSVs do Bing Webmaster Tools / Search Console | Ver BASELINE §3. Precisa dos arquivos exportados. Manter **fora de `docs/`** para não publicar dado privado. | Série temporal de citações e cliques. | Baixo / 2 h. |
+| B-11 | Importador manual dos CSVs do Bing Webmaster Tools / Search Console | Ver BASELINE §3. Precisa dos arquivos exportados. Manter **fora de `site/` e do repositório** para não publicar dado privado. | Série temporal de citações e cliques. | Baixo / 2 h. |
 | B-12 | Revisar o `font-size` < 12 px em `.pill.mini`, `.ano-grp .ano`, `pre.snip` e `.carta label` (Lighthouse) | Mexe no visual. | Legibilidade mobile. | Baixo, mas é design. |
 
 ## Riscos para indexação a monitorar após o deploy

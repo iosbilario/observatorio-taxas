@@ -17,6 +17,7 @@ Detalhes operacionais do Observatório de Taxas. A visão geral está no
 - [CHANGELOG e resumo opcional por IA](#changelog-e-resumo-opcional-por-ia)
 - [Página de apoio (Pix)](#página-de-apoio-pix)
 - [Publicação no GitHub Pages](#publicação-no-github-pages)
+- [Como voltar atrás](#como-voltar-atrás)
 - [Google AdSense](ADSENSE.md) (documento à parte)
 - [Reprodução de uma versão](REPRODUCAO.md) (documento à parte)
 - [Zenodo e DOI](../organic-discovery/ZENODO.md) (documento à parte)
@@ -50,7 +51,7 @@ observatorio-taxas/
 ├── .github/workflows/
 │   ├── monitor.yml          # tentativas de hora em hora: coleta → commit de data/
 │   ├── deploy.yml           # gera o site e publica no Pages (push na main e fim de cada coleta)
-│   ├── validate.yml         # testes em pull request (não toca na coleta)
+│   ├── validate.yml         # em pull request: gera o site e roda os testes (não toca na coleta)
 │   ├── indexnow.yml         # avisa buscadores das URLs alteradas, após o deploy
 │   ├── taxas-juros.yml      # coleta semanal (quartas): taxas de juros por instituição, do Olinda
 │   ├── combustiveis.yml     # coleta aos sábados e terças: preços de combustíveis, da ANP
@@ -101,13 +102,15 @@ observatorio-taxas/
 
 ```bash
 python scripts/build_site.py      # gera o site inteiro em docs/
+python -m http.server 8000 --bind 127.0.0.1 --directory docs   # para ver em http://127.0.0.1:8000
 ```
 
 É o mesmo comando do `deploy.yml` e do `validate.yml`. Ele apaga `docs/`, copia
 `site/`, espelha os JSON públicos de `data/` e roda os geradores na ordem da
 lista `PASSOS`. Não acessa a rede, não altera arquivo versionado e exige o
-histórico completo do Git. Um gerador novo entra nessa lista, antes de
-`sync_nav.py`. Página nova mantida à mão entra em `site/`.
+histórico completo do Git (num clone raso, `git fetch --unshallow`). Um gerador novo entra nessa lista, antes de
+`sync_nav.py`. Página nova mantida à mão entra em `site/`. Foto e áudio de notícia
+entram em `site/noticias/<slug>/`, e o texto fica em `scripts/build_noticias.py`.
 
 No `monitor.yml` a ordem é: coleta, commit de `data/`,
 `build_site.py --gravar-estado` e um segundo commit de `data/`. A opção mantém o
@@ -244,4 +247,22 @@ a conta continuarem ativas.
 1. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*, para o `monitor.yml` commitar os snapshots com o `GITHUB_TOKEN`.
 2. **Settings → Pages → Source:** *GitHub Actions*. O `deploy.yml` gera `docs/` e publica; se a geração falhar, o site no ar continua sendo o anterior.
 3. Domínio próprio em **Settings → Pages → Custom domain** (`observatoriodetaxas.tec.br`). Com a publicação por Actions, o GitHub não usa o arquivo `CNAME`.
-4. Rode o workflow uma vez (**Actions → monitor → Run workflow**) para gerar os primeiros JSONs. Depois as tentativas de coleta rodam de hora em hora, disparadas por um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva.
+4. Rode o workflow uma vez (**Actions → monitor → Run workflow**) para gravar os primeiros JSONs em `data/`. O `deploy.yml` roda em seguida e publica o site. Depois as tentativas de coleta rodam de hora em hora, disparadas por um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva.
+
+## Como voltar atrás
+
+**Um PR deixou o site errado:** reverta o merge na `main`. O push da reversão
+dispara o `deploy.yml`, que gera e publica o site sem a mudança.
+
+**O deploy falhou:** o site no ar continua sendo o anterior. Corrija a causa e,
+se não houver commit novo, rode de novo em **Actions → deploy → Run workflow**.
+
+**Voltar a publicar pela pasta `/docs` da `main`**, como até a v1.32.0. Só faz
+sentido logo depois da migração (PR #325), porque a reversão conflita cada vez
+mais com o que entrar depois:
+
+1. Desative o monitor (**Actions → monitor → Disable workflow**).
+2. Reverta o merge do #325 (`git revert -m 1 475e67c40a`), num PR.
+3. Só depois do merge da reversão, volte **Settings → Pages → Source** para
+   *Deploy from a branch*, `main`, `/docs`. Antes dela a pasta não existe na `main`.
+4. Reative o monitor e rode uma vez, para atualizar as páginas.

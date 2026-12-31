@@ -20,6 +20,7 @@ cd observatorio-taxas
 pip install --require-hashes -r requirements.txt
 python scripts/build_site.py              # gera o site em docs/ (uns 30 s, sem rede)
 python -m unittest discover -s tests -v
+python -m http.server 8000 --bind 127.0.0.1 --directory docs   # para ver o site em http://127.0.0.1:8000
 ```
 
 Os testes rodam sem rede, sobre os dados de `data/` e o site gerado em `docs/`.
@@ -29,6 +30,7 @@ Os testes rodam sem rede, sobre os dados de `data/` e o site gerado em `docs/`.
 `docs/` é a pasta de build: não está no Git, e o `build_site.py` apaga e refaz tudo a cada rodada. Mude a fonte:
 
 - `site/`: páginas mantidas à mão (capa, embed, VAR, Rebobinar, Retransmissora, apoie, sobre...), CSS, JS, fontes, imagens e áudios
+- `site/noticias/<slug>/`: foto e áudio de cada notícia (o texto fica em `scripts/build_noticias.py`)
 - `scripts/`: geradores das demais páginas
 - `partials/`: menu e rodapé, que o build replica em todas as páginas
 - `data/`: séries e retratos, gravados pelos coletores

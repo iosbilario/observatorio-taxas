@@ -326,6 +326,10 @@ source .venv/bin/activate                 # Windows: .venv\Scripts\activate
 pip install --require-hashes -r requirements.txt
 ```
 
+Faça o clone completo, sem `--depth`: o `build_site.py` lê o histórico do Git. Num
+clone raso, rode antes `git fetch --unshallow`. As coletas são opcionais, porque
+`data/` já vem no repositório; para só ver o site, comece pelo `build_site.py`.
+
 ```bash
 python scripts/backfill.py                # opcional, uma vez: histórico desde 2015 (ou: backfill.py 2019)
 python scripts/fetch.py                   # coleta os pontos novos em data/
@@ -355,11 +359,12 @@ publicado: `python -m servidor_mcp.conferir_endpoint https://observatorio-taxas-
 
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
-| [`monitor.yml`](.github/workflows/monitor.yml) | Tentativas de hora em hora e sob demanda | Coleta as séries e as estrelas do repositório, gera as páginas, atualiza CSP e card social, e commita só se algo mudou ou se o registro de conferência venceu 6 horas. O agendamento do GitHub atrasa e pula execuções, então quem dispara a tentativa horária é um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva e o registro de conferência no meta.json é o sinal de vida que o aviso de coleta velha lê |
-| [`taxas-juros.yml`](.github/workflows/taxas-juros.yml) | Quartas às 10h47 (Brasília) e sob demanda | Coleta as taxas de juros de crédito por instituição no serviço Olinda taxaJuros v2 do Banco Central e atualiza o retrato `data/taxas_juros.json`; as páginas são regeneradas dele pelo pipeline normal |
+| [`monitor.yml`](.github/workflows/monitor.yml) | Tentativas de hora em hora e sob demanda | Coleta as séries, a agenda de divulgações, o Focus, o Tesouro Direto e as estrelas do repositório, e commita só `data/` e o `CHANGELOG.md`, se algo mudou ou se o registro de conferência venceu 6 horas. O agendamento do GitHub atrasa e pula execuções, então quem dispara a tentativa horária é um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva e o registro de conferência no meta.json é o sinal de vida que o aviso de coleta velha lê |
+| [`taxas-juros.yml`](.github/workflows/taxas-juros.yml) | Quartas às 10h47 (Brasília) e sob demanda | Coleta as taxas de juros de crédito por instituição no serviço Olinda taxaJuros v2 do Banco Central e atualiza o retrato `data/taxas_juros.json`; o `deploy.yml` gera as páginas a partir dele |
 | [`combustiveis.yml`](.github/workflows/combustiveis.yml) | Sábados e terças às 10h37 (Brasília) e sob demanda | Coleta os preços do Levantamento de Preços de Combustíveis da ANP, relendo as semanas recentes para absorver correções da agência, e atualiza o retrato `data/combustiveis.json` |
-| [`validate.yml`](.github/workflows/validate.yml) | Em pull requests | Roda os testes do site e do servidor MCP, regenera as páginas e confere que o resultado é igual ao commitado. Não toca na coleta |
-| [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do monitor, em push na `main` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
+| [`deploy.yml`](.github/workflows/deploy.yml) | Em push na `main`, no fim de cada coleta e sob demanda | Gera o site do zero com o `build_site.py` e publica no GitHub Pages. Se a geração falhar, nada é publicado e o site no ar continua como estava |
+| [`validate.yml`](.github/workflows/validate.yml) | Em pull requests | Gera o site com o mesmo comando do deploy, confere que o build não mudou arquivo versionado e roda os testes do site e do servidor MCP. Não toca na coleta |
+| [`indexnow.yml`](.github/workflows/indexnow.yml) | Depois do `deploy.yml` e a cada 6 horas | Avisa os buscadores só das URLs alteradas, depois do deploy |
 | [`mcp-acordado.yml`](.github/workflows/mcp-acordado.yml) | A cada 5 minutos, pelo agendamento | Chama o `/health` do servidor MCP para ele não dormir. O GitHub pode atrasar esse agendamento em horas, então o servidor às vezes leva cerca de 1 minuto para responder à primeira chamada |
 | [`backlinks.yml`](.github/workflows/backlinks.yml) | Segundas às 08h23 (Brasília) e sob demanda | Coleta quem cita o Observatório na API do Bing Webmaster e grava `data/backlinks.json`, fundindo com o registro de domínios conhecidos |
 | [`datasets-mensal.yml`](.github/workflows/datasets-mensal.yml) | Dia 5 de cada mês às 11h17 (Brasília) e sob demanda | Monta o pacote com os dados públicos do site (catálogo, históricos das séries, juros e combustíveis) e o republica no Kaggle e no Hugging Face; sem os secrets das plataformas, pula a publicação com aviso e termina verde. Detalhes em [`desenvolvimento/DATASETS.md`](desenvolvimento/DATASETS.md) |
@@ -377,7 +382,7 @@ O status de cada execução fica na aba [Actions](https://github.com/iosbilario/
   o navegador e o que aconteceu.
 - **Código:** abra um [pull request](https://github.com/iosbilario/observatorio-taxas/pulls).
   Altere a fonte em `site/`, `scripts/` ou `partials/` (`docs/` é gerado e não
-  entra no commit), rode `python scripts/build_site.py` e os testes. O
+  entra no commit; foto e áudio de notícia vão em `site/noticias/<slug>/`), rode `python scripts/build_site.py` e os testes. O
   `validate.yml` confere isso no PR.
 - **Ideia de série ou ferramenta:** conte na
   [discussão aberta](https://github.com/iosbilario/observatorio-taxas/discussions/109),

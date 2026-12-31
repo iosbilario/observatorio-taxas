@@ -2,7 +2,7 @@ Detecção facial no navegador — licenciamento
 =============================================
 
 Os arquivos desta pasta servem à navegação por face do painel de
-acessibilidade (docs/acessibilidade.js). Nada aqui carrega com a
+acessibilidade (site/acessibilidade.js). Nada aqui carrega com a
 página: o navegador só baixa estes arquivos quando a pessoa confirma
 a ativação do recurso, e todo o processamento acontece no aparelho
 dela. Nenhuma imagem sai do navegador.

@@ -120,7 +120,7 @@ sazonalidade dos índices (o IGP-M sai no fim de cada mês).
 ### Importação manual (sem API/credencial nesta execução)
 
 1. Exportar mensalmente os CSVs (Bing: páginas, consultas, citações de IA; Search Console: Desempenho por consulta e por página).
-2. Guardar **fora de `docs/`** (que é público), por exemplo num diretório local ignorado pelo Git ou num repositório privado, com nome `AAAA-MM_<origem>_<relatorio>.csv`.
+2. Guardar **fora de `site/`** (que vai para o ar) e fora do Git (o repositório é público), por exemplo num diretório local ignorado pelo Git ou num repositório privado, com nome `AAAA-MM_<origem>_<relatorio>.csv`.
 3. Um script futuro (B-11) consolida em uma tabela com `mes, origem, metrica, url, consulta, valor`, sem publicar nada.
 
 ### Hipóteses para os próximos relatórios do Bing

@@ -9,12 +9,12 @@ recebimento. Referência: [documentação do protocolo](https://www.indexnow.org
 ## Fluxo
 
 ```
-monitor.yml (coleta SGS → páginas → render_index → commit/push na main)
+monitor.yml (coleta SGS → build_site.py --gravar-estado → commit de data/ na main)
         │                     data/sitemap_lastmod.json = impressão digital por URL
         ▼
-GitHub Pages publica a main
+deploy.yml (gera o site e publica no GitHub Pages)
         ▼
-indexnow.yml (workflow_run do monitor | push na main | a cada 6 h | manual)
+indexnow.yml (workflow_run do deploy | a cada 6 h | manual)
   1. lê o estado do último envio (branch indexnow-state, estado.json)
   2. diferença com data/sitemap_lastmod.json → novas, alteradas, removidas
   3. confirma o deploy NO SITE: chave em /<chave>.txt; cada URL nova/alterada
