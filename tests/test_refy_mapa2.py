@@ -149,3 +149,24 @@ class TestEmptyState(unittest.TestCase):
 
     def test_folha_do_padrao_existe(self):
         self.assertTrue((DOCS / "vazio.css").exists())
+
+
+class TestSkeleton(unittest.TestCase):
+    def test_embed_nasce_com_esqueleto_e_aria_busy(self):
+        html = ler("embed.html")
+        self.assertIn('id="wrap" tabindex="0" aria-busy="true"', html)
+        self.assertIn('class="esq"', html)
+        self.assertIn('setAttribute("aria-busy", "false")', html)
+        self.assertIn("prefers-reduced-motion", html)
+
+    def test_serie_com_moldura_e_esqueleto(self):
+        html = ler("indicadores/ipca/index.html")
+        self.assertIn('class="graf-moldura"', html)
+        self.assertIn('class="graf-esq"', html)
+        css = ler("serie.css")
+        self.assertIn(".graf-esq", css)
+        self.assertIn("prefers-reduced-motion", css)
+
+    def test_home_spark_vazio_e_esqueleto(self):
+        html = ler("index.html")
+        self.assertIn(".spark:empty", html)

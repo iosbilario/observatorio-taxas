@@ -52,3 +52,15 @@
 .faixa-selo.faixa-acima{color:var(--queda,#b3261e)}
 .faixa-selo.faixa-abaixo{color:var(--queda,#b3261e)}
 .faixa-selo.faixa-dentro{color:var(--alta,#137333)}
+
+/* Skeleton do Refy (Mapa 2, item 5) na área do gráfico da série: a
+   moldura segura a altura final do iframe e o esqueleto some quando o
+   gráfico já deveria ter entrado. Sem JavaScript para desligar (a CSP
+   não permite handler inline), o desligamento é a animação com forwards;
+   com movimento reduzido, o esqueleto nem aparece. Dentro do iframe, o
+   embed tem o esqueleto de verdade, removido quando os dados chegam. */
+.graf-moldura{position:relative}
+.graf-esq{position:absolute;inset:0;border-radius:8px;background:color-mix(in srgb,var(--papel) 7%,transparent);animation:graf-esq-pulso 1.1s ease-in-out infinite alternate,graf-esq-some .5s ease 1.8s forwards;pointer-events:none}
+@keyframes graf-esq-pulso{from{opacity:.5}to{opacity:1}}
+@keyframes graf-esq-some{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion: reduce){.graf-esq{display:none}}

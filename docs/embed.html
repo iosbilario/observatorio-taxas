@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-fvqnw0Tg8P/5M24wz/coxgdAnVH/js26HdNXxMv/kjY='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-HJVBuwWV/H3kAW6RB9kBMvGx3MztGLLOZBpXz7l+1Tk='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -50,6 +50,16 @@
   .legenda-marca { width: 14px; height: 0; border-top: 2px solid var(--chart); border-radius: 2px; flex: none; }
   .legenda-nome { color: var(--tx); font-weight: 600; }
   .graf-desc { font-size: 10px; color: var(--mut); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  /* Skeleton do Refy (Mapa 2, item 5): a estrutura que segura o lugar do
+     gráfico enquanto os dados chegam, com a forma do conteúdo final, para
+     a página não pular quando ele entra. Some junto com o innerHTML que o
+     desenho escreve; com movimento reduzido, fica estático. */
+  .esq { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+  .esq-valor { width: 34%; height: 22px; border-radius: 5px; background: var(--plaq-bg); }
+  .esq-graf { flex: 1 1 auto; border-radius: 5px; background: var(--plaq-bg); animation: esq-pulso 1.2s ease-in-out infinite alternate; }
+  @keyframes esq-pulso { from { opacity: .45; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .esq-graf { animation: none; } }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .ax { fill: var(--mut); font-size: 10px; font-variant-numeric: tabular-nums; }
   .grid { stroke: var(--line); stroke-width: 1; }
@@ -112,8 +122,9 @@
     <span class="delta flat" id="delta"></span>
   </div>
   <div class="legenda"><span class="legenda-marca" aria-hidden="true"></span><span class="legenda-nome" id="legenda-txt"></span><span id="eixo-y"></span></div>
-  <div class="chart-wrap" id="wrap" tabindex="0">
-    <div class="msg" id="msg">Carregando…</div>
+  <div class="chart-wrap" id="wrap" tabindex="0" aria-busy="true">
+    <div class="esq" aria-hidden="true"><div class="esq-valor"></div><div class="esq-graf"></div></div>
+    <span class="so-leitor" role="status">Carregando…</span>
   </div>
   <div class="foot">
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
@@ -313,6 +324,7 @@
     }
 
     function render(hist) {
+      $("wrap").setAttribute("aria-busy", "false");
       pontos = filtra(hist);
       descreve();
       montaTabela();
@@ -362,6 +374,7 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (h) { render(h); })
       .catch(function (e) {
+        $("wrap").setAttribute("aria-busy", "false");
         $("wrap").innerHTML = '<div class="msg">Não foi possível carregar os dados.</div>';
       });
   })();

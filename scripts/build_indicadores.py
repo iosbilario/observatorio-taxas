@@ -1249,7 +1249,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 <p>{e(p['o_que'])}</p><p>{e(p['uso'])}</p>
 <p class="mut">Também procurado como: {e(outros_nomes)}.</p></section>
 <section class="card grafico" aria-labelledby="graf-t"><h2 id="graf-t">Gráfico</h2>
-<iframe data-segue-tema src="/embed.html?s={codigo}&amp;tema=claro&amp;h=320" title="{e(m['nome'])}: gráfico dos últimos 24 meses" loading="lazy"></iframe>
+<div class="graf-moldura"><div class="graf-esq" aria-hidden="true"></div><iframe data-segue-tema src="/embed.html?s={codigo}&amp;tema=claro&amp;h=320" title="{e(m['nome'])}: gráfico dos últimos 24 meses" loading="lazy"></iframe></div>
 </section>
 {tabela(codigo, pts)}
 <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Versões anteriores</h2>
