@@ -155,6 +155,35 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "gasolina-janeiro-2027-desconto-cai-079-por-litro",
+        "titulo": "Desconto federal da gasolina cai para R$ 0,79 por litro em janeiro",
+        "h1": "Desoneração da gasolina é prorrogada até 31 de janeiro de 2027 com desconto menor, de 0,79 real por litro, e parte do PIS e da Cofins volta a ser cobrada",
+        "desc": ("O Decreto 13.226, de 30 de dezembro de 2026, publicado no Diário Oficial da "
+                 "União de 31 de dezembro, prorroga a desoneração federal da gasolina até 31 de "
+                 "janeiro de 2027 com valor novo. O coeficiente de redução do PIS/Pasep e da "
+                 "Cofins cai de 1 para 0,8738, e voltam 100,02 reais por mil litros de gasolina "
+                 "A, o que dá um desconto de 0,79 real por litro segundo o Ministério da "
+                 "Fazenda, contra 0,89 real até dezembro. Veja a conta do efeito potencial na "
+                 "bomba, de cerca de 0,068 real por litro de gasolina C com a mistura E32, o "
+                 "que fica zerado no etanol e na Cide e o que muda em fevereiro com o ICMS."),
+        "resumo": ("O desconto federal cai de 0,89 para 0,79 real por litro de gasolina A e o "
+                   "impacto fiscal estimado é de 1,78 bilhão de reais, contra 2 bilhões na "
+                   "configuração anterior. Com repasse integral, o efeito potencial é de cerca "
+                   "de 0,068 real por litro de gasolina C, uns 3,40 reais no tanque de 50 "
+                   "litros. Etanol hidratado e Cide da gasolina seguem zerados até 31 de "
+                   "janeiro de 2027."),
+        "publicado": date(2026, 12, 31),
+        "revisado": date(2026, 12, 31),
+        "audio": "audio.mp3",
+        "audio_segundos": 453,
+        "imagem": "foto-posto.jpg",
+        "imagem_credito": "Mariordo (Mario Roberto Duran Ortiz), via Wikimedia Commons",
+        "imagem_alt": ("Bomba de posto em São Paulo com os bicos de gasolina comum, gasolina "
+                       "aditivada e etanol lado a lado"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "imposto-de-renda-2027-isencao-ate-60-mil-no-ano",
         "titulo": "Declaração de 2027 estreia a isenção de IR até R$ 60 mil no ano",
         "h1": "Declaração do Imposto de Renda de 2027 estreia o acerto anual da isenção: imposto zero para quem teve até 60 mil reais de rendimentos tributáveis em 2026, redução parcial até 88.200 reais e tributação mínima para quem passou de 600 mil reais no ano",
@@ -4779,7 +4808,159 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 """
 
 
+def corpo_gasolina_janeiro_2027() -> str:
+    cit1 = marca_citacao(
+        1,
+        "Decreto nº 13.226, de 30 de dezembro de 2026",
+        "De 1º a 31 de janeiro de 2027, o coeficiente de redução do PIS/Pasep e da Cofins "
+        "da gasolina fica em 0,8738, com alíquotas de 17,81 e de 82,21 reais por metro "
+        "cúbico. A Cide da gasolina segue zerada até 31 de janeiro de 2027 e o etanol "
+        "hidratado mantém a redução integral.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13226.htm",
+        "Planalto")
+    cit2 = marca_citacao(
+        2,
+        "Ministério da Fazenda, nota de 31 de dezembro de 2026",
+        "O desconto federal da gasolina cai de 0,89 para 0,79 real por litro de gasolina A, "
+        "com impacto fiscal estimado de 1,78 bilhão de reais, contra 2 bilhões de reais na "
+        "configuração anterior.",
+        "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/desoneracao-da-gasolina-sera-prorrogada-ate-31-de-janeiro-com-novo-valor",
+        "Ministério da Fazenda")
+    return f"""
+<div class="situacao">
+<p><strong>Situação em 31 de dezembro de 2026.</strong> O Decreto nº 13.226, de 30 de dezembro de
+2026, saiu no Diário Oficial da União de hoje e mexe na desoneração federal da gasolina já a partir
+de amanhã. De 1º a 31 de janeiro de 2027, o desconto continua, mas fica menor, e parte da cobrança
+de PIS/Pasep e de Cofins volta sobre a gasolina A, a que sai da refinaria. O etanol hidratado
+segue com a cobrança zerada no mesmo período, e a Cide da gasolina continua em zero. Em fevereiro
+entra uma segunda conta, a do ICMS estadual, que já tratamos em outra matéria e que não se soma a
+esta como se fosse um reajuste só.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-posto.jpg" width="1200" height="675" fetchpriority="high"
+alt="Bomba de posto em São Paulo com os bicos de gasolina comum, gasolina aditivada e etanol lado a lado"/>
+<figcaption>Bomba de posto em São Paulo, com os bicos de gasolina comum, gasolina aditivada e etanol
+lado a lado, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Tambore_ethanol_pump_SAO_01_2011_800.JPG">Mariordo (Mario Roberto Duran Ortiz), via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/3.0/">licença Creative Commons Atribuição-CompartilhaIgual 3.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso, a foto original é em 3 por 2.</figcaption>
+</figure>
+
+<p class="resposta">A desoneração da gasolina foi prorrogada até 31 de janeiro de 2027, mas com
+valor novo. O desconto federal cai de <strong>0,89 para 0,79 real por litro</strong> de gasolina A,
+segundo o Ministério da Fazenda{cit2}, porque o coeficiente de redução do PIS/Pasep e da Cofins
+passa de 1, a redução integral que valia até hoje, para <strong>0,8738</strong> em janeiro{cit1}.
+Na prática, voltam <strong>100,02 reais de tributo federal por mil litros</strong> de gasolina A,
+o que dá 0,10002 real por litro. Como a gasolina do posto tem 32 por cento de etanol anidro na
+mistura, a mistura E32, o efeito potencial na bomba é de cerca de <strong>0,068 real por litro de
+gasolina C</strong>, uns 3,40 reais num tanque de 50 litros, e só se o repasse for integral.</p>
+
+<h2>O que o decreto muda, número por número</h2>
+<ul>
+<li><strong>Coeficiente de redução de 0,8738.</strong> Até 31 de dezembro de 2026, o coeficiente era
+1, redução integral, pelo Decreto nº 13.200, de 9 de dezembro de 2026, e a cobrança estava zerada.
+Em janeiro, o coeficiente de 0,8738 deixa passar uma fatia da alíquota cheia.</li>
+<li><strong>PIS/Pasep de 17,81 reais por metro cúbico.</strong> É a alíquota que resulta da aplicação
+do coeficiente novo, escrita no próprio decreto.</li>
+<li><strong>Cofins de 82,21 reais por metro cúbico.</strong> Somando as duas, são 100,02 reais por mil
+litros de gasolina e suas correntes, ou 0,10002 real por litro de gasolina A.</li>
+<li><strong>Gasolina de aviação fora da regra.</strong> O decreto excetua a gasolina de aviação tanto
+no coeficiente quanto nas alíquotas.</li>
+<li><strong>Cide-Combustíveis segue zerada.</strong> A alíquota da Cide da gasolina fica em zero de
+10 de outubro de 2026 a 31 de janeiro de 2027, sem mudança nesta rodada.</li>
+<li><strong>Etanol hidratado segue zerado.</strong> O coeficiente de redução do etanol hidratado
+continua em 1, a redução integral, até 31 de janeiro de 2027, então o PIS/Pasep e a Cofins dele
+continuam em zero. A Fazenda diz que gasolina e etanol são tratados juntos para manter a vantagem
+competitiva do etanol.</li>
+</ul>
+<p>O desconto que a Fazenda anuncia, de 0,89 para 0,79 real por litro, é a leitura da mesma conta
+pelo lado do desconto. A diferença entre os dois valores é de 0,10 real por litro de gasolina A, e
+ela bate com os 0,10002 real por litro que o decreto volta a cobrar, com a diferença de
+arredondamento. O impacto fiscal estimado da prorrogação com o valor novo é de
+<strong>1,78 bilhão de reais</strong>, contra 2 bilhões de reais na configuração anterior, segundo a
+nota da Fazenda.</p>
+
+<h2>A conta do efeito na bomba</h2>
+<p>A cobrança volta sobre a gasolina A, que é a gasolina pura que sai da refinaria e do importador.
+A gasolina que o posto vende, a gasolina C, leva 32 por cento de etanol anidro na mistura, a
+mistura E32, então só 68 por cento de cada litro é gasolina A tributada. A conta do repasse
+integral fica assim.</p>
+<ul>
+<li><strong>Por litro de gasolina C.</strong> 0,10002 real vezes 0,68 dá 0,068 real, cerca de 7
+centavos por litro.</li>
+<li><strong>Num tanque de 50 litros.</strong> Cerca de 3,40 reais a mais, se o repasse for integral
+do começo ao fim da cadeia.</li>
+<li><strong>Sobre a bomba de hoje.</strong> Na semana de 20 a 26 de dezembro de 2026, a média do
+Brasil na pesquisa da ANP ficou em 6,44 reais por litro de gasolina comum, então os 0,068 real
+seriam perto de 1,06 por cento desse preço.</li>
+</ul>
+<p>Repasse integral é hipótese de conta, não promessa de preço. O preço do posto é livre e responde
+também ao petróleo, ao câmbio, à mistura e à concorrência da rua, então a bomba de janeiro pode
+subir mais ou menos que o tributo, ou nem se mexer em alguns postos. O que está publicado e tem
+data é o tributo, e é ele que esta matéria registra. Como contexto da mesma nota da Fazenda, a
+subvenção ao diesel de 2,12 reais por litro foi renovada por 30 dias a partir de 27 de dezembro,
+pela Portaria MF nº 3.832, publicada no Diário Oficial da União de 24 de dezembro, e ela é paga a
+produtores e importadores do diesel A de uso rodoviário.</p>
+
+<h2>O preço que a ANP mede, na coleta do próprio site</h2>
+<p>O Observatório coleta toda semana o Levantamento de Preços de Combustíveis da ANP. Na semana
+mais recente publicada, a de 20 a 26 de dezembro de 2026, coletada pelo site em 29 de dezembro, a
+média do Brasil ficou em 6,44 reais por litro de gasolina comum, 6,73 reais por litro de diesel e
+116,00 reais no botijão de 13 quilos, e o etanol hidratado ficou em 4,38 reais por litro. O gráfico
+abaixo é dessa coleta, com o histórico mensal da gasolina e do diesel desde 2021, e é ele que
+permite conferir nas próximas semanas se e quanto a bomba se mexeu depois que a cobrança voltar.</p>
+<figure class="embed">
+<svg viewBox="0 0 800 300" width="100%" role="img" aria-label="Histórico mensal do preço médio da gasolina comum e do diesel no Brasil, de janeiro de 2021 a novembro de 2026, na coleta da ANP republicada pelo Observatório de Taxas" style="display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--linha);border-radius:10px;background:#fff">
+<line x1="46" y1="276" x2="790" y2="276" stroke="#9aa39d" stroke-width="1"/>
+<line x1="46" y1="26" x2="790" y2="26" stroke="#e3e3e3" stroke-width="1"/>
+<text x="46" y="18" font-size="12" fill="#555">máx 7,46 reais</text>
+<text x="46" y="292" font-size="12" fill="#555">mín 3,70 reais</text>
+<path d="M46.0 214.5 L56.6 192.6 L67.3 157.2 L77.9 159.6 L88.5 149.3 L99.1 143.8 L109.8 135.8 L120.4 127.4 L131.0 117.8 L141.7 100.3 L152.3 73.6 L162.9 78.5 L173.5 80.8 L184.2 83.1 L194.8 55.8 L205.4 40.3 L216.1 38.0 L226.7 39.9 L237.3 119.7 L247.9 163.5 L258.6 189.4 L269.2 196.7 L279.8 186.7 L290.5 191.4 L301.1 186.1 L311.7 183.4 L322.3 154.9 L333.0 155.5 L343.6 163.5 L354.2 164.2 L364.9 148.9 L375.5 142.2 L386.1 134.3 L396.7 140.9 L407.4 147.5 L418.0 149.5 L428.6 151.5 L439.3 139.6 L449.9 140.2 L460.5 136.3 L471.1 132.3 L481.8 132.9 L492.4 120.3 L503.0 115.7 L513.7 117.7 L524.3 117.0 L534.9 116.3 L545.5 113.7 L556.2 111.0 L566.8 99.1 L577.4 100.4 L588.1 101.7 L598.7 104.4 L609.3 107.7 L619.9 109.0 L630.6 110.4 L641.2 110.4 L651.8 109.7 L662.5 111.7 L673.1 110.4 L683.7 101.7 L694.3 103.0 L705.0 83.8 L715.6 73.8 L726.2 80.5 L736.9 81.8 L747.5 85.1 L758.1 87.8 L768.7 87.1 L779.4 89.1 L790.0 91.8" fill="none" stroke="#B8912A" stroke-width="2"/>
+<path d="M46.0 276.0 L56.6 259.1 L67.3 239.1 L77.9 242.4 L88.5 224.6 L99.1 222.3 L109.8 216.7 L120.4 215.2 L131.0 207.5 L141.7 187.2 L152.3 165.5 L162.9 166.3 L173.5 156.4 L184.2 150.1 L194.8 103.8 L205.4 83.0 L216.1 67.2 L226.7 43.3 L237.3 26.0 L247.9 49.9 L258.6 66.5 L269.2 85.8 L279.8 84.4 L290.5 99.1 L301.1 101.1 L311.7 119.0 L322.3 130.9 L333.0 138.9 L343.6 164.8 L354.2 188.1 L364.9 193.4 L375.5 155.5 L386.1 117.7 L396.7 117.7 L407.4 117.7 L418.0 128.3 L428.6 132.3 L439.3 129.6 L449.9 132.3 L460.5 130.9 L471.1 130.9 L481.8 131.6 L492.4 127.0 L503.0 126.3 L513.7 127.0 L524.3 126.3 L534.9 124.3 L545.5 121.0 L556.2 117.7 L566.8 97.7 L577.4 99.7 L588.1 108.4 L598.7 119.0 L609.3 125.0 L619.9 125.0 L630.6 123.0 L641.2 123.6 L651.8 124.3 L662.5 123.0 L673.1 122.3 L683.7 119.7 L694.3 120.3 L705.0 58.5 L715.6 38.0 L726.2 58.5 L736.9 71.2 L747.5 82.5 L758.1 89.8 L768.7 76.5 L779.4 57.2 L790.0 57.2" fill="none" stroke="#2E7D52" stroke-width="2"/>
+<circle cx="790" cy="91.8" r="3.5" fill="#B8912A"/>
+<circle cx="790" cy="57.2" r="3.5" fill="#2E7D52"/>
+<g font-size="12" fill="#555"><text x="46" y="298">2021</text><text x="174" y="298">2022</text><text x="301" y="298">2023</text><text x="429" y="298">2024</text><text x="556" y="298">2025</text><text x="684" y="298">2026</text></g>
+<g font-size="13"><text x="560" y="48" fill="#2E7D52">Diesel, 6,99 reais em novembro</text><text x="560" y="112" fill="#B8912A">Gasolina, 6,47 reais em novembro</text></g>
+</svg>
+<figcaption>Preço médio mensal de revenda da gasolina comum (linha dourada) e do diesel (linha
+verde) no Brasil, em reais por litro, de janeiro de 2021 a novembro de 2026. Fonte: Levantamento de
+Preços de Combustíveis da ANP, na coleta do Observatório de Taxas, retrato de 29 de dezembro de
+2026. A média semanal mais recente, a da semana de 20 a 26 de dezembro de 2026, e a média de cada
+estado ficam na página completa, em <a href="../../combustiveis/">Combustíveis</a>.</figcaption>
+</figure>
+<p>Quem quer acompanhar a bomba encontra a média da semana e a de cada estado em
+<a href="../../combustiveis/">Combustíveis</a>, e o retrato por estado do custo do combustível
+fica no <a href="../../combustiveis/indice/">Índice de Combustíveis por Estado, o ICE-UF</a>, que o
+site calcula a partir da mesma coleta da ANP.</p>
+
+<h2>Janeiro é federal, fevereiro é estadual</h2>
+<p>Esta cobrança federal vale só em janeiro e termina em 31 de janeiro de 2027, salvo novo decreto.
+No dia seguinte, 1º de fevereiro de 2027, entra o reajuste do ICMS dos combustíveis decidido pelo
+Confaz, com a gasolina passando de 1,57 para 1,64 real por litro, que tratamos na matéria do
+<a href="../icms-gasolina-diesel-glp-sobe-fevereiro-2027/">ICMS de gasolina, diesel e GLP que sobe
+em fevereiro de 2027</a>. São dois movimentos com donos, datas e instrumentos diferentes, o federal
+por decreto do presidente e o estadual por convênio do Confaz, e eles não devem ser somados como
+se fossem um reajuste só. Quando a desoneração de janeiro acabar ou for prorrogada de novo, esta
+mesma matéria será atualizada.</p>
+<p>Este texto é informativo e não é recomendação financeira. Preço de combustível muda por vários
+motivos além do tributo, e a média nacional não é o preço do posto da sua rua.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../combustiveis/">Combustíveis, preços da ANP</a> <a class="pill" href="../../combustiveis/indice/">Índice de Combustíveis por Estado, ICE-UF</a> <a class="pill" href="../icms-gasolina-diesel-glp-sobe-fevereiro-2027/">ICMS dos combustíveis em fevereiro de 2027</a> <a class="pill" href="../../indicadores/ipca/">Indicador do IPCA</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>{cit1}Presidência da República, Decreto nº 13.226, de 30 de dezembro de 2026, publicado no Diário Oficial da União de 31 de dezembro de 2026, que altera os Decretos nº 5.059 e nº 5.060, de 2004, e o Decreto nº 13.134, de 2026. Coeficiente de redução de 0,8738 para as gasolinas e suas correntes, exceto a gasolina de aviação, de 1º a 31 de janeiro de 2027, com alíquotas de PIS/Pasep de 17,81 reais e de Cofins de 82,21 reais por metro cúbico; Cide da gasolina com alíquota zero de 10 de outubro de 2026 a 31 de janeiro de 2027; etanol hidratado com coeficiente de redução de um inteiro até 31 de janeiro de 2027. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13226.htm">Texto do Decreto nº 13.226 no Planalto</a>.</li>
+<li>{cit2}Ministério da Fazenda, <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/desoneracao-da-gasolina-sera-prorrogada-ate-31-de-janeiro-com-novo-valor">Desoneração da gasolina será prorrogada até 31 de janeiro, com novo valor</a>, nota de 31 de dezembro de 2026. Desconto federal de 0,89 para 0,79 real por litro de gasolina A, impacto fiscal estimado de 1,78 bilhão de reais contra 2 bilhões de reais na configuração anterior, etanol hidratado com desoneração total mantida e subvenção ao diesel de 2,12 reais por litro renovada por 30 dias a partir de 27 de dezembro pela Portaria MF nº 3.832, publicada no Diário Oficial da União de 24 de dezembro de 2026.</li>
+<li>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de Combustíveis, semana de 20 a 26 de dezembro de 2026 e histórico mensal até novembro de 2026, na coleta do Observatório de Taxas de 29 de dezembro de 2026, publicada em <a href="../../combustiveis/">Combustíveis</a>. Médias do Brasil de 6,44 reais por litro de gasolina comum, 6,73 reais por litro de diesel, 4,38 reais por litro de etanol hidratado e 116,00 reais no botijão de 13 quilos.</li>
+<li>Observatório de Taxas, <a href="../icms-gasolina-diesel-glp-sobe-fevereiro-2027/">ICMS da gasolina, do diesel e do gás de cozinha sobe em 1º de fevereiro de 2027</a>, com os Convênios ICMS nº 127 e nº 128, de 2026, do Confaz, e a gasolina passando de 1,57 para 1,64 real por litro. A conta de 0,10002 vezes 0,68 igual a 0,068 real por litro de gasolina C, e a de 3,40 reais no tanque de 50 litros, são contas do Observatório feitas só com os números do decreto e com a mistura E32, rotuladas no texto como efeito potencial com repasse integral.</li>
+<li>Imagem: esta notícia não tem foto do fato. O fato é um decreto publicado no Diário Oficial, sem evento fotográfico próprio. A matéria abre com foto ilustrativa de bomba de posto em São Paulo, de Mariordo (Mario Roberto Duran Ortiz), via Wikimedia Commons, sob a licença Creative Commons Atribuição-CompartilhaIgual 3.0, com o crédito junto a ela.</li>
+</ul>
+"""
+
 CORPOS = {
+    "gasolina-janeiro-2027-desconto-cai-079-por-litro": corpo_gasolina_janeiro_2027,
     "imposto-de-renda-2027-isencao-ate-60-mil-no-ano": corpo_ir_2027_acerto_anual,
     "divida-federal-novembro-2026-juros-95-por-cento-da-alta": corpo_divida_federal_rmd_novembro,
     "caged-novembro-2026-fecha-12751-vagas-formais": corpo_caged_novembro,
