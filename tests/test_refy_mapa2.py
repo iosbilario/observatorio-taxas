@@ -12,7 +12,10 @@ classe de testes aqui, na ordem dos commits do PR:
    formato para mouse, toque e teclado, e a navegação por teclado da
    família (setas entre os pontos, Home/End, Enter/Espaço fixa, Escape
    limpa). A tabela completa dos pontos já existia (auditoria de
-   19/12/2026) e continua.
+   19/12/2026) e continua. O ouvinte de teclado é da janela, sem
+   tabindex e sem API de foco, pelo contrato dessa mesma auditoria
+   (tests/test_acessibilidade.py); o Segmented do item 6 segue a mesma
+   regra com rádios nativos.
 
     python -m unittest tests.test_refy_mapa2 -v
 """
@@ -52,10 +55,15 @@ class TestChartsEmbed(unittest.TestCase):
         self.assertIn("último valor ", self.html)
 
     def test_teclado_da_familia(self):
-        self.assertIn('id="wrap" tabindex="0"', self.html)
+        # O embed não pode ter tabindex nem API de foco (contrato da
+        # auditoria de 19/12/2026, travado em test_acessibilidade.py):
+        # o ouvinte de teclado é da janela, com guarda para os controles
+        # nativos, e as teclas da família continuam as mesmas.
+        self.assertNotIn("tabindex", self.html)
+        self.assertNotIn(".focus(", self.html)
         for tecla in ('"ArrowRight"', '"ArrowLeft"', '"Home"', '"End"', '"Enter"', '"Escape"'):
             self.assertIn(tecla, self.html)
-        self.assertIn('addEventListener("keydown"', self.html)
+        self.assertIn('window.addEventListener("keydown"', self.html)
         # O mesmo mostrar() serve ao mouse, ao toque e ao teclado.
         self.assertIn("function mostrar(i)", self.html)
 
@@ -154,7 +162,7 @@ class TestEmptyState(unittest.TestCase):
 class TestSkeleton(unittest.TestCase):
     def test_embed_nasce_com_esqueleto_e_aria_busy(self):
         html = ler("embed.html")
-        self.assertIn('id="wrap" tabindex="0" aria-busy="true"', html)
+        self.assertIn('id="wrap" aria-busy="true"', html)
         self.assertIn('class="esq"', html)
         self.assertIn('setAttribute("aria-busy", "false")', html)
         self.assertIn("prefers-reduced-motion", html)
@@ -176,12 +184,16 @@ class TestSegmented(unittest.TestCase):
     def test_embed_tem_o_grupo_de_periodo(self):
         html = ler("embed.html")
         self.assertIn('role="radiogroup" aria-label="Período do gráfico"', html)
+        # Rádios nativos do mesmo nome: a tabulação para no marcado e as
+        # setas movem foco e marcação pelo navegador, sem API de foco e
+        # sem tabindex (contrato da auditoria de 19/12/2026). Desvio do
+        # radiogroup de botões do Refy: sem Home/End programados.
+        self.assertIn('type="radio" name="seg-periodo"', html)
         for meses in ("6", "12", "24", "60", "0"):
             self.assertIn(f'id="seg-op-{meses}"', html)
-            self.assertIn(f'data-meses="{meses}"', html)
-        # o padrão radiogroup: setas andam, Home/End saltam
-        self.assertIn("ArrowRight", html)
-        self.assertIn('"Home"', html)
+            self.assertIn(f'value="{meses}"', html)
+        self.assertIn('id="seg-op-24" value="24" checked', html)
+        self.assertIn('addEventListener("change"', html)
 
     def test_bancada_do_segmentado(self):
         r = subprocess.run(
