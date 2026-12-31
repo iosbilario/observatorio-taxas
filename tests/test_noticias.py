@@ -211,6 +211,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_DIVIDABRUTA}/index.html",
             f"noticias/{SLUG_CAGED}/index.html",
             f"noticias/{SLUG_RMD}/index.html",
+            f"noticias/{SLUG_IR}/index.html",
             "noticias/feed.xml",
         }
         # O arquivo paginado (30/12/2026): uma página nova a cada
@@ -2036,24 +2037,28 @@ class Noticias(unittest.TestCase):
         import render_index
         bloco = render_index.bloco_noticias_home()
         recentes = build_noticias.ARTIGOS[:3]
-        # A mais recente é a notícia do Relatório Mensal da Dívida
-        # de novembro (31/12/2026), com a foto da Esplanada dos
-        # Ministérios, então ela vira o destaque de vidro sobre a foto. O
-        # formato sem imagem na mais recente segue coberto por
+        # A mais recente é a notícia do acerto anual da isenção do
+        # Imposto de Renda (31/12/2026), com a foto do prédio do
+        # Ministério da Fazenda, então ela vira o destaque de vidro
+        # sobre a foto. O formato sem imagem na mais recente segue
+        # coberto por
         # test_home_sem_foto_na_mais_recente_volta_ao_formato_atual, e a
         # geometria do destaque segue conferida abaixo.
-        self.assertEqual(recentes[0]["slug"], SLUG_RMD)
+        self.assertEqual(recentes[0]["slug"], SLUG_IR)
         self.assertTrue(recentes[0].get("imagem"))
         self.assertTrue(bloco.startswith('<div class="noticias-home">'))
         self.assertIn(
-            f'<a class="noticia-destaque" href="noticias/{SLUG_RMD}/">',
+            f'<a class="noticia-destaque" href="noticias/{SLUG_IR}/">',
             bloco)
         self.assertIn(
             '<img class="noticia-destaque-foto" '
-            f'src="noticias/{SLUG_RMD}/{recentes[0]["imagem"]}"', bloco)
-        self.assertIn("Dívida pública federal chega a 9,674 trilhões de reais "
-                      "em novembro, e os juros apropriados explicam 95% da "
-                      "alta acumulada no ano", bloco)
+            f'src="noticias/{SLUG_IR}/{recentes[0]["imagem"]}"', bloco)
+        self.assertIn("Declaração do Imposto de Renda de 2027 estreia o "
+                      "acerto anual da isenção: imposto zero para quem "
+                      "teve até 60 mil reais de rendimentos tributáveis "
+                      "em 2026, redução parcial até 88.200 reais e "
+                      "tributação mínima para quem passou de 600 mil "
+                      "reais no ano", bloco)
         self.assertIn(f'Foto de {recentes[0]["imagem_credito"]}', bloco)
         self.assertNotIn("Ilustração de Banco Central do Brasil", bloco)
         # As seguintes com foto seguem nos cartões com miniatura discreta.
