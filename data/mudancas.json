@@ -1,6 +1,23 @@
 {
   "coletas": [
     {
+      "base": "3c5410f566032bb2445b57e865ef2ce43beb5c33",
+      "commit": null,
+      "gerado_em": "2026-12-31T11:18:04-03:00",
+      "novas": [
+        {
+          "antes": "355482",
+          "antes_data": "29/12/2026",
+          "codigo": 13621,
+          "data": "30/12/2026",
+          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
+          "valor": "355228"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "c3e28faef51ab8460df16fa1921a07785a231146",
       "commit": "c180b021ede831c14071025fb23a3dfdb09cb01d",
       "gerado_em": "2026-12-31T09:18:31-03:00",
@@ -1123,23 +1140,6 @@
           "data": "23/12/2026",
           "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
           "valor": "355324"
-        }
-      ],
-      "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "e66c4687874520d2223234653195c8f25f393f6b",
-      "commit": "827c6060e33265f5849ec29071476964693057d7",
-      "gerado_em": "2026-12-24T00:17:54-03:00",
-      "novas": [
-        {
-          "antes": "13.75",
-          "antes_data": "23/12/2026",
-          "codigo": 432,
-          "data": "24/12/2026",
-          "nome": "Meta Selic (% a.a.)",
-          "valor": "13.75"
         }
       ],
       "revisoes": [],

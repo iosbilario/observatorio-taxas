@@ -1815,3 +1815,5 @@
     ↳ Estoque de empregos formais - Novo CAGED (vínculos): caiu de 48371798 para 48359047.
 [2026-12-31 12:17:43 +0000] TR - Taxa Referencial (%): 0.1707 -> 0.1705
     ↳ TR - Taxa Referencial (%): caiu de 0,1707 para 0,1705.
+[2026-12-31 14:17:33 +0000] Reservas internacionais - conceito caixa (US$ milhões): 355482 -> 355228
+    ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355482 para 355228.
