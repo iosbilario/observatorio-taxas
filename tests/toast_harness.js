@@ -128,7 +128,9 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   corpo.appendChild(botao);
   (ouvintesDoc.click || []).forEach((fn) => fn({ target: botao }));
   await espera(10);
-  checks.push(["clique em data-copiar-valor copia o valor", copiados.includes("https://exemplo.test/x")]);
+  const copiada = copiados.length === 1 ? new URL(copiados[0]) : null;
+  checks.push(["clique em data-copiar-valor copia o valor",
+    !!copiada && copiada.protocol === "https:" && copiada.host === "exemplo.test" && copiada.pathname === "/x"]);
   checks.push(["cópia genérica confirma no Toast",
     toasts().some((t) => t.children[0].textContent === "Endereço copiado.")]);
 
