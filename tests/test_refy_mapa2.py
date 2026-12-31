@@ -1,0 +1,69 @@
+"""Mapa 2 de adoção do Refy (famílias Charts, ReferenceRange, EventTimeline,
+EmptyState, Skeleton, Segmented e Toast), portadas para o site estático.
+
+A especificação veio do MCP do Refy (refy_component das sete famílias,
+@refy-design/web 1.51.0; respostas brutas em
+~/workspace/observatorio-refy/chamadas/). Cada item do mapa tem a sua
+classe de testes aqui, na ordem dos commits do PR:
+
+1. Charts: o embed do gráfico (docs/embed.html, o construtor de gráficos
+   das séries e das notícias) ganha a régua da família: legenda nomeada
+   com a unidade do eixo, descrição textual do gráfico, tooltip no mesmo
+   formato para mouse, toque e teclado, e a navegação por teclado da
+   família (setas entre os pontos, Home/End, Enter/Espaço fixa, Escape
+   limpa). A tabela completa dos pontos já existia (auditoria de
+   19/12/2026) e continua.
+
+    python -m unittest tests.test_refy_mapa2 -v
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+
+
+def ler(rel: str) -> str:
+    return (DOCS / rel).read_text(encoding="utf-8")
+
+
+class TestChartsEmbed(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("embed.html")
+
+    def test_legenda_nomeada_com_unidade_do_eixo(self):
+        self.assertIn('class="legenda"', self.html)
+        self.assertIn('id="legenda-txt"', self.html)
+        self.assertIn('id="eixo-y"', self.html)
+        self.assertIn('$("legenda-txt").textContent = m.nome', self.html)
+        self.assertIn("valores em ", self.html)
+        self.assertIn("datas no eixo horizontal", self.html)
+
+    def test_descricao_textual_do_grafico(self):
+        self.assertIn('id="graf-desc"', self.html)
+        self.assertIn("mínimo de ", self.html)
+        self.assertIn("máximo de ", self.html)
+        self.assertIn("último valor ", self.html)
+
+    def test_teclado_da_familia(self):
+        self.assertIn('id="wrap" tabindex="0"', self.html)
+        for tecla in ('"ArrowRight"', '"ArrowLeft"', '"Home"', '"End"', '"Enter"', '"Escape"'):
+            self.assertIn(tecla, self.html)
+        self.assertIn('addEventListener("keydown"', self.html)
+        # O mesmo mostrar() serve ao mouse, ao toque e ao teclado.
+        self.assertIn("function mostrar(i)", self.html)
+
+    def test_bancada_do_embed_continua_verde(self):
+        r = subprocess.run(["node", "tests/embed_harness.js", "docs/embed.html"],
+                           cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

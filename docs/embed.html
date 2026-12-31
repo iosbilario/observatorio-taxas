@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-dq0lUqt5hDa34afhzOf0KMXCtaMhRq+cw6FyhxUK8n0='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-jRcc4Fw3twQzcy+GLqCFITcTUAqVPtM8bQAiILbDPGc='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -42,6 +42,14 @@
   .delta.up { color: var(--alta); } .delta.down { color: var(--queda); } .delta.flat { color: var(--mut); }
   .delta .cap { color: var(--mut); font-weight: 400; }
   .chart-wrap { position: relative; flex: 1 1 auto; min-height: 40px; margin-top: 2px; }
+  .chart-wrap:focus-visible { outline: 2px solid var(--dot); outline-offset: 2px; border-radius: 4px; }
+  /* Régua da família Charts do Refy (Mapa 2, item 1): legenda nomeada com a
+     unidade do eixo vertical, e a descrição textual do gráfico (mínimo,
+     máximo e último valor, com as datas) sob o rodapé do embed. */
+  .legenda { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mut); margin: 1px 0 0; flex-wrap: wrap; }
+  .legenda-marca { width: 14px; height: 0; border-top: 2px solid var(--chart); border-radius: 2px; flex: none; }
+  .legenda-nome { color: var(--tx); font-weight: 600; }
+  .graf-desc { font-size: 10px; color: var(--mut); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
   svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .ax { fill: var(--mut); font-size: 10px; font-variant-numeric: tabular-nums; }
   .grid { stroke: var(--line); stroke-width: 1; }
@@ -96,13 +104,15 @@
     <span class="valor" id="valor">—</span>
     <span class="delta flat" id="delta"></span>
   </div>
-  <div class="chart-wrap" id="wrap">
+  <div class="legenda"><span class="legenda-marca" aria-hidden="true"></span><span class="legenda-nome" id="legenda-txt"></span><span id="eixo-y"></span></div>
+  <div class="chart-wrap" id="wrap" tabindex="0">
     <div class="msg" id="msg">Carregando…</div>
   </div>
   <div class="foot">
     <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
     <a class="plaq" id="plaq" href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
   </div>
+  <p class="graf-desc" id="graf-desc"></p>
   <details class="dados" id="dados" hidden>
     <summary>Ver os dados em tabela</summary>
     <div class="rolagem" id="dados-rolagem"></div>
@@ -176,6 +186,8 @@
 
     var $ = function (id) { return document.getElementById(id); };
     $("titulo").textContent = m.nome;
+    $("legenda-txt").textContent = m.nome;
+    $("eixo-y").textContent = "valores em " + (m.pref ? m.pref.replace(/\s+$/, "") : (m.suf || "unidades da série")) + " · datas no eixo horizontal";
     // Quem produz o índice: o SGS do BCB só redistribui IPCA, INPC e PNAD
     // (IBGE) e IGP-M e IGP-DI (FGV IBRE).
     $("fonte").textContent = m.prod ? "Fonte: " + m.prod + ", via SGS/Banco Central do Brasil"
@@ -231,20 +243,39 @@
     function rotuloData(d) { var p = String(d).split("/"); return MES[(+p[1]) - 1] + "/" + p[2].slice(2); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
 
-    function hover(ev) {
+    var focoIdx = -1;
+    function mostrar(i) {
       if (!geo || !pontos.length) return;
-      var wrap = $("wrap"), r = wrap.getBoundingClientRect();
-      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-      var frac = (x - 6) / (geo.W - 12);
-      var i = Math.round(frac * (pontos.length - 1));
       i = Math.max(0, Math.min(pontos.length - 1, i));
+      focoIdx = i;
       var px = geo.X(i), py = geo.Y(pontos[i].v);
       var cur = $("cur"), dot = $("curdot"), tip = $("tip");
+      if (!cur || !dot || !tip) return;
       cur.setAttribute("x1", px); cur.setAttribute("x2", px); cur.style.opacity = ".6";
       dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.style.opacity = "1";
       tip.innerHTML = '<strong>' + esc(fmt(pontos[i].v)) + '</strong> <span class="d">' + esc(dataBonita(pontos[i].d)) + '</span>';
       tip.style.left = px + "px"; tip.style.top = py + "px"; tip.style.opacity = "1";
     }
+    function hover(ev) {
+      if (!geo || !pontos.length) return;
+      var wrap = $("wrap"), r = wrap.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var frac = (x - 6) / (geo.W - 12);
+      mostrar(Math.round(frac * (pontos.length - 1)));
+    }
+    // Teclado da família Charts: Tab chega ao gráfico; setas andam entre os
+    // pontos lendo o valor no tooltip; Home e End saltam às pontas; Enter ou
+    // Espaço fixa o ponto em foco; Escape limpa o destaque.
+    $("wrap").addEventListener("keydown", function (ev) {
+      if (!pontos.length) return;
+      var k = ev.key;
+      if (k === "ArrowRight") { mostrar(focoIdx < 0 ? 0 : focoIdx + 1); ev.preventDefault(); }
+      else if (k === "ArrowLeft") { mostrar(focoIdx < 0 ? pontos.length - 1 : focoIdx - 1); ev.preventDefault(); }
+      else if (k === "Home") { mostrar(0); ev.preventDefault(); }
+      else if (k === "End") { mostrar(pontos.length - 1); ev.preventDefault(); }
+      else if (k === "Enter" || k === " ") { if (focoIdx >= 0) mostrar(focoIdx); ev.preventDefault(); }
+      else if (k === "Escape") { focoIdx = -1; sai(); }
+    });
     function sai() { var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }
 
     // A tabela completa dos pontos exibidos, dentro do próprio embed
@@ -264,8 +295,19 @@
       det.hidden = false;
     }
 
+    function descreve() {
+      if (!pontos.length) { $("graf-desc").textContent = ""; return; }
+      var mn = pontos[0], mx = pontos[0];
+      pontos.forEach(function (p) { if (p.v < mn.v) mn = p; if (p.v > mx.v) mx = p; });
+      $("graf-desc").textContent = "De " + dataBonita(pontos[0].d) + " a " + dataBonita(pontos[pontos.length - 1].d) +
+        ": mínimo de " + fmt(mn.v) + " em " + dataBonita(mn.d) + ", máximo de " + fmt(mx.v) + " em " + dataBonita(mx.d) +
+        ", último valor " + fmt(pontos[pontos.length - 1].v) + ".";
+      $("wrap").setAttribute("aria-label", "Gráfico de " + m.nome + ". Use as setas do teclado para andar entre os pontos e ler os valores.");
+    }
+
     function render(hist) {
       pontos = filtra(hist);
+      descreve();
       montaTabela();
       var last = pontos[pontos.length - 1];
       if (last) {
