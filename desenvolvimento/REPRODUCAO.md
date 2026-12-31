@@ -48,7 +48,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Nas versões seguintes a tag traz a fonte, e o site é gerado dela:
 
 ```bash
-git checkout <tag>                      # código, site/ e data/ exatamente como na tag
+git checkout v1.33.0                    # código, site/ e data/ exatamente como na tag
 python scripts/build_site.py            # gera o site em docs/
 python -m unittest discover -s tests -v
 ```
@@ -73,8 +73,8 @@ versionada junto da página:
 3. Salve o arquivo como `audio.mp3` na pasta da notícia em
    `site/noticias/<slug>/` e preencha no artigo, em
    `scripts/build_noticias.py`, os campos `audio` (nome do arquivo) e
-   `audio_segundos` (duração medida). Regenere com
-   `python scripts/build_noticias.py` e o restante do pipeline.
+   `audio_segundos` (duração medida). Gere o site com
+   `python scripts/build_site.py`.
 4. Sem os campos `audio` e `audio_segundos`, a notícia sai sem player,
    sem o script do contador e sem buraco na página. Notícia antiga só
    ganha narração quando o áudio dela for gerado e os campos forem
@@ -233,9 +233,10 @@ de 2026 = 2,77% (fator 1,027722), em `docs/reajuste/igpm-julho-2026/`.
 ```bash
 python scripts/backfill.py              # opcional: histórico desde 2015 (ou: backfill.py 2019)
 python scripts/fetch.py                 # pontos novos
+python scripts/build_site.py            # gera o site em docs/
 ```
 
-Depois, o mesmo pipeline da seção anterior. Diferenças esperadas em relação à
+Diferenças esperadas em relação à
 release:
 
 - pontos publicados depois da data da release;

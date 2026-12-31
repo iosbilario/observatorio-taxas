@@ -1,5 +1,8 @@
 # Validação
 
+> Registro da época. Desde a v1.33.0 o site é gerado no deploy e `docs/` não está
+> no Git; o funcionamento atual está no [Guia do desenvolvedor](../desenvolvimento/GUIA.md).
+
 Executado em 11/11/2026 no macOS, Python 3.13, venv isolado com
 `pip install --require-hashes -r requirements.txt`.
 

@@ -8,7 +8,7 @@ desligados** (`adsense.ativo: false` em `config.yml`).
 
 | Item | Situação antes | O que foi feito |
 | --- | --- | --- |
-| Verificação de propriedade | Método escolhido no AdSense: **ads.txt**. `/ads.txt` respondia 404 | `docs/ads.txt` com a linha fornecida pelo AdSense, gerado de `config.yml` por `scripts/adsense.py` |
+| Verificação de propriedade | Método escolhido no AdSense: **ads.txt**. `/ads.txt` respondia 404 | `ads.txt` na raiz do site, com a linha fornecida pelo AdSense, gerado de `config.yml` por `scripts/adsense.py` |
 | Política de privacidade | Não existia | `/privacidade/`, com as divulgações que o AdSense pede (cookies de terceiros, Google, como desativar), GoatCounter sem cookies, GitHub Pages e LGPD |
 | Página institucional e contato | Contato só no formulário da landing (mailto) | `/sobre/`: o que é, fontes, quem mantém, política de anúncios e contato `contato@observatoriodetaxas.tec.br` |
 | Links no site | — | "Sobre e contato" e "Privacidade" no rodapé de todas as páginas públicas (pelos geradores, sobrevive à regeneração) |
@@ -110,18 +110,17 @@ Só depois de o AdSense aprovar o site.
        correcao-indice: "<data-ad-slot da unidade>"
    ```
 
-4. Localmente: `python scripts/adsense.py && python scripts/csp_hashes.py &&
+4. Localmente: `python scripts/build_site.py &&
    python -m unittest discover -s tests`, abrir uma página de mês e conferir no
    console que não há violação de CSP.
-5. Abrir PR, conferir o `validate.yml`, fazer o merge. O próximo `monitor.yml`
-   mantém os anúncios nas páginas regeneradas.
+5. Abrir PR, conferir o `validate.yml`, fazer o merge. O `deploy.yml`
+   gera as páginas com os anúncios e publica.
 
 ## 6. Como desativar
 
-`ativo: false` em `config.yml` e rodar o pipeline (ou esperar o próximo
-`monitor.yml`). O `adsense.py` remove todo código de anúncio e restaura a CSP
-original. O `ads.txt` permanece; para retirar o site do AdSense, apague a
-linha `ads_txt` e o arquivo `docs/ads.txt`.
+`ativo: false` em `config.yml`, num PR. O deploy seguinte gera as páginas sem
+código de anúncio e com a CSP original. O `ads.txt` permanece, porque o
+`adsense.py` o grava em todo build a partir da linha `ads_txt`.
 
 ## 7. Impacto medido
 

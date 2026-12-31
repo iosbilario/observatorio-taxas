@@ -1,7 +1,7 @@
 # Fontes embutidas
 
 Estas fontes são usadas por `scripts/build_og.py` para gerar o card social
-(`docs/og-image.png`). São redistribuídas sob a **SIL Open Font License 1.1**
+(`og-image.png`, na raiz do site). São redistribuídas sob a **SIL Open Font License 1.1**
 (https://scripts.sil.org/OFL), que permite empacotamento e redistribuição.
 
 | Arquivo | Família | Autoria | Fonte |

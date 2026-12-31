@@ -20,13 +20,14 @@ cd observatorio-taxas
 pip install --require-hashes -r requirements.txt
 python scripts/build_site.py              # builds the site into docs/ (about 30 s, offline)
 python -m unittest discover -s tests -v
+python -m http.server 8000 --bind 127.0.0.1 --directory docs   # see the site at http://127.0.0.1:8000
 ```
 
 Tests run offline, over the data in `data/` and the site built into `docs/`.
 
 ## The generated HTML rule
 
-`docs/` is the build folder: it is not in Git, and `build_site.py` wipes and rebuilds it on every run. Change the source instead: `site/` (hand-written pages, CSS, JS, fonts, images and audio), `scripts/` (generators for all other pages), `partials/` (header and footer) or `data/` (written by the collectors). In `site/` pages, leave the content between markers, the asset `?v=` and the CSP hashes empty, because the build fills them in.
+`docs/` is the build folder: it is not in Git, and `build_site.py` wipes and rebuilds it on every run. Change the source instead: `site/` (hand-written pages, CSS, JS, fonts, images and audio; news photos and audio go in `site/noticias/<slug>/`), `scripts/` (generators for all other pages), `partials/` (header and footer) or `data/` (written by the collectors). In `site/` pages, leave the content between markers, the asset `?v=` and the CSP hashes empty, because the build fills them in.
 
 Commit only the source. The build reads the Git history, so the clone must be complete (`git fetch --unshallow` if it is shallow).
 

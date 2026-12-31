@@ -1,5 +1,8 @@
 # Auditoria SEO + GEO — estado original
 
+> Registro da época. Desde a v1.33.0 o site é gerado no deploy e `docs/` não está
+> no Git; o funcionamento atual está no [Guia do desenvolvedor](../desenvolvimento/GUIA.md).
+
 Data: 11/11/2026. Commit auditado: `d95a2102` (snapshot 2026-11-11).
 Método: leitura do código, HTML cru de `docs/` (sem executar JavaScript) via
 `scripts/seo_audit.py`, requisições HTTP ao domínio de produção e Lighthouse 12

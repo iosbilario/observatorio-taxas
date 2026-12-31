@@ -32,7 +32,7 @@ distribuídas sob a SIL Open Font License, Version 1.1 (SIL OFL 1.1).
   opendyslexic-700.woff2 Copyright 2019 The OpenDyslexic Project Authors
                          (https://github.com/antijingoist/opendyslexic)
                          Fonte do ajuste "fonte para dislexia" do painel
-                         de acessibilidade (docs/acessibilidade.css);
+                         de acessibilidade (site/acessibilidade.css);
                          arquivos subsetados com scripts/subset_fontes.py
                          a partir dos woff2 latinos do Fontsource.
 

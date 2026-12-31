@@ -39,7 +39,7 @@ nem guard anti-frame.
 
 Em `index.html` e `embed.html`, o `script-src` **não** usa `'unsafe-inline'`:
 os blocos `<script>` inline são autorizados por hash `sha256-…`, recalculado
-por `scripts/csp_hashes.py` (roda no workflow depois dos geradores). Página
+por `scripts/csp_hashes.py` (roda no fim do `build_site.py`, depois dos geradores). Página
 nova nesse regime não pode ter atributos `on*=` nem `href="javascript:…"` —
 hash não cobre event handlers. As demais páginas ainda usam `'unsafe-inline'`;
 a migração é gradual (ver issue #10).
