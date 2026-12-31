@@ -170,3 +170,23 @@ class TestSkeleton(unittest.TestCase):
     def test_home_spark_vazio_e_esqueleto(self):
         html = ler("index.html")
         self.assertIn(".spark:empty", html)
+
+
+class TestSegmented(unittest.TestCase):
+    def test_embed_tem_o_grupo_de_periodo(self):
+        html = ler("embed.html")
+        self.assertIn('role="radiogroup" aria-label="Período do gráfico"', html)
+        for meses in ("6", "12", "24", "60", "0"):
+            self.assertIn(f'id="seg-op-{meses}"', html)
+            self.assertIn(f'data-meses="{meses}"', html)
+        # o padrão radiogroup: setas andam, Home/End saltam
+        self.assertIn("ArrowRight", html)
+        self.assertIn('"Home"', html)
+
+    def test_bancada_do_segmentado(self):
+        r = subprocess.run(
+            ["node", str(ROOT / "tests" / "segmentado_harness.js"),
+             str(ROOT / "docs" / "embed.html")],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("FALHA", r.stdout)

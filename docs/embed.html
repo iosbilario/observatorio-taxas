@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-HJVBuwWV/H3kAW6RB9kBMvGx3MztGLLOZBpXz7l+1Tk='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-ra6kpdIkNdpAzGLMhXmsi233mqN6IP5vIsc4DLWV7Lo='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -60,6 +60,14 @@
   @keyframes esq-pulso { from { opacity: .45; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .esq-graf { animation: none; } }
   .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Segmented do Refy (Mapa 2, item 6): um grupo, uma seleção, rótulos
+     curtos; a seleção anda com as setas e o foco fica na opção escolhida
+     (padrão radiogroup). Os tokens são os do próprio embed. */
+  .seg { display: flex; gap: 2px; flex-wrap: wrap; width: max-content; max-width: 100%; margin: 4px 0 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--plaq-bg); }
+  .seg[hidden] { display: none; }
+  .seg button { font: inherit; font-size: 11px; line-height: 1.5; background: transparent; border: 0; border-radius: 999px; color: var(--mut); padding: 2px 9px; cursor: pointer; }
+  .seg button.seg-sel { background: var(--tx); color: var(--bg); font-weight: 700; }
+  .seg button:focus-visible { outline: 2px solid var(--dot); outline-offset: 1px; }
   svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .ax { fill: var(--mut); font-size: 10px; font-variant-numeric: tabular-nums; }
   .grid { stroke: var(--line); stroke-width: 1; }
@@ -122,6 +130,13 @@
     <span class="delta flat" id="delta"></span>
   </div>
   <div class="legenda"><span class="legenda-marca" aria-hidden="true"></span><span class="legenda-nome" id="legenda-txt"></span><span id="eixo-y"></span></div>
+  <div class="seg" role="radiogroup" aria-label="Período do gráfico" id="seg" hidden>
+    <button type="button" role="radio" aria-checked="false" data-meses="6" id="seg-op-6">6 meses</button>
+    <button type="button" role="radio" aria-checked="false" data-meses="12" id="seg-op-12">1 ano</button>
+    <button type="button" role="radio" aria-checked="false" data-meses="24" id="seg-op-24">2 anos</button>
+    <button type="button" role="radio" aria-checked="false" data-meses="60" id="seg-op-60">5 anos</button>
+    <button type="button" role="radio" aria-checked="false" data-meses="0" id="seg-op-0">Tudo</button>
+  </div>
   <div class="chart-wrap" id="wrap" tabindex="0" aria-busy="true">
     <div class="esq" aria-hidden="true"><div class="esq-valor"></div><div class="esq-graf"></div></div>
     <span class="so-leitor" role="status">Carregando…</span>
@@ -217,10 +232,7 @@
       var arr = hist.map(function (p) { return { d: p.data, ym: ymOf(p.data), v: num(p.valor), n: chave(p.data) }; })
         .filter(function (p) { return isFinite(p.v); })
         .sort(function (a, b) { return a.n - b.n; });
-      if (!de && !ate) {  // padrão: últimos 24 meses
-        var maxYm = arr.length ? ymNum(arr[arr.length - 1].ym) : 0;
-        return arr.filter(function (p) { return ymNum(p.ym) >= maxYm - 23; });
-      }
+      if (!de && !ate) return arr;  // o Segmented recorta a janela
       var lo = de ? ymNum(de) : -Infinity, hi = ate ? ymNum(ate) : Infinity;
       return arr.filter(function (p) { var n = ymNum(p.ym); return n >= lo && n <= hi; });
     }
@@ -323,9 +335,61 @@
       $("wrap").setAttribute("aria-label", "Gráfico de " + m.nome + ". Use as setas do teclado para andar entre os pontos e ler os valores.");
     }
 
+    // --- Segmented: a janela do gráfico -------------------------------
+    var basePontos = [], mesesSeg = 24;
+    var SEG_OPCOES = [6, 12, 24, 60, 0];
+    function segBotao(meses) { return $("seg-op-" + meses); }
+    function marcaSeg() {
+      SEG_OPCOES.forEach(function (mm) {
+        var b = segBotao(mm);
+        var sel = mm === mesesSeg;
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        b.className = sel ? "seg-sel" : "";
+        b.tabIndex = sel ? 0 : -1;
+      });
+    }
+    function escolheSeg(meses, focar) {
+      mesesSeg = meses;
+      marcaSeg();
+      if (focar) { var b = segBotao(meses); if (b && b.focus) b.focus(); }
+      aplicaJanela();
+    }
+    function ligaSeg() {
+      // Com de/ate na URL, quem pediu o embed fixou o recorte: o controle
+      // fica escondido e a janela é a do recorte.
+      if (de || ate) { $("seg").hidden = true; return; }
+      $("seg").hidden = false;
+      SEG_OPCOES.forEach(function (mm) {
+        var b = segBotao(mm);
+        b.addEventListener("click", function () { escolheSeg(mm, false); });
+        b.addEventListener("keydown", function (ev) {
+          var i = SEG_OPCOES.indexOf(mm), k = ev.key;
+          if (k === "ArrowRight" || k === "ArrowDown") { escolheSeg(SEG_OPCOES[(i + 1) % SEG_OPCOES.length], true); ev.preventDefault(); }
+          else if (k === "ArrowLeft" || k === "ArrowUp") { escolheSeg(SEG_OPCOES[(i - 1 + SEG_OPCOES.length) % SEG_OPCOES.length], true); ev.preventDefault(); }
+          else if (k === "Home") { escolheSeg(SEG_OPCOES[0], true); ev.preventDefault(); }
+          else if (k === "End") { escolheSeg(SEG_OPCOES[SEG_OPCOES.length - 1], true); ev.preventDefault(); }
+          else if (k === "Enter" || k === " ") { escolheSeg(mm, false); ev.preventDefault(); }
+        });
+      });
+      marcaSeg();
+    }
+    function aplicaJanela() {
+      if (!basePontos.length) { pontos = []; }
+      else if (mesesSeg > 0) {
+        var maxYm = ymNum(basePontos[basePontos.length - 1].ym);
+        pontos = basePontos.filter(function (p) { return ymNum(p.ym) >= maxYm - (mesesSeg - 1); });
+      } else { pontos = basePontos.slice(); }
+      desenhaTudo();
+    }
+
     function render(hist) {
       $("wrap").setAttribute("aria-busy", "false");
-      pontos = filtra(hist);
+      basePontos = filtra(hist);
+      ligaSeg();
+      aplicaJanela();
+    }
+
+    function desenhaTudo() {
       descreve();
       montaTabela();
       var last = pontos[pontos.length - 1];
