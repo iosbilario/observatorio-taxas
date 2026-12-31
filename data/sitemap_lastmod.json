@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "f98747a5926be860",
+  "hash": "12c3492997db8a17",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -484,7 +484,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/dados/": {
-  "hash": "219d54cfc76a783d",
+  "hash": "3cddec500b54a6f7",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/darf-em-atraso/": {
@@ -536,27 +536,27 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/em-quanto-tempo-o-dinheiro-dobra/": {
-  "hash": "405f172eb74aa32a",
-  "lastmod": "2026-12-30"
+  "hash": "43d3a76486172d78",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/emprestimos-e-financiamentos/": {
   "hash": "23d6786f9fa6d00a",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/en/": {
-  "hash": "4bc27cc87729cf7a",
+  "hash": "dcff1a1198657ab2",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/comparador/": {
-  "hash": "f044486baac15ff6",
-  "lastmod": "2026-12-30"
+  "hash": "f51e3ce772bb0c8c",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/correcao/": {
   "hash": "1853bcfe09c14020",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/en/dados/": {
-  "hash": "706d7d8d5f760afb",
+  "hash": "21d54c2769bd5441",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/focus/": {
@@ -564,16 +564,16 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/": {
-  "hash": "219a0cbedce50a3b",
+  "hash": "4e965b40a72968fd",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "6889da28274301fa",
-  "lastmod": "2026-12-30"
+  "hash": "4a353be4158fa088",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/cdi/": {
-  "hash": "4d995fde83f6a932",
-  "lastmod": "2026-12-30"
+  "hash": "c46bd06f2f26f9d1",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/comprometimento-de-renda/": {
   "hash": "cc4210c4ddfa5b69",
@@ -760,8 +760,8 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/en/indicadores/tr/": {
-  "hash": "4502b1d8f578f81a",
-  "lastmod": "2026-12-30"
+  "hash": "28ceb895b1165d4f",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/mcp/": {
   "hash": "6736fadcf34f4505",
@@ -772,8 +772,8 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/en/simulador-cdi/": {
-  "hash": "ef2b37f48f2b7e15",
-  "lastmod": "2026-12-30"
+  "hash": "e1eb086dae8da09a",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/en/tesouro-direto/": {
   "hash": "f27afb2518698bfc",
@@ -816,7 +816,7 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/": {
-  "hash": "c5e9288b35608d1f",
+  "hash": "8533fbae84746652",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/indicadores/2015/": {
@@ -964,12 +964,12 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi-acumulado-no-mes/": {
-  "hash": "55d6715e61694eae",
-  "lastmod": "2026-12-30"
+  "hash": "6cee6634197e9512",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/indicadores/cdi/": {
-  "hash": "59f11a75f1c6f970",
-  "lastmod": "2026-12-30"
+  "hash": "40e2ee7cf6f72025",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/indicadores/comprometimento-de-renda/": {
   "hash": "9e71586d9541c305",
@@ -1636,12 +1636,12 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-acumulada-no-mes/": {
-  "hash": "0d6ca0add0fb5add",
-  "lastmod": "2026-12-30"
+  "hash": "ddd984d87a3df013",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/indicadores/selic-efetiva/": {
-  "hash": "034696faf25afe8e",
-  "lastmod": "2026-12-30"
+  "hash": "b1770538dd820afe",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/indicadores/setembro-2015/": {
   "hash": "845afcdbe4716e2b",
@@ -1704,23 +1704,23 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/indicadores/tr/": {
-  "hash": "8e673438041f74f0",
-  "lastmod": "2026-12-30"
+  "hash": "f81b2f89ddc867d4",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/ipca-e/": {
   "hash": "7ebe1901f4313e66",
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/juro-real-hoje/": {
-  "hash": "7d0dd77b0ab9e122",
-  "lastmod": "2026-12-30"
+  "hash": "68e43b051941126c",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/mcp/": {
   "hash": "3f49e0c997a17b98",
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/mudancas/": {
-  "hash": "e693b5542f0ed891",
+  "hash": "f01e7e92d486ab67",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
@@ -1840,8 +1840,8 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/poupanca-mes-a-mes/": {
-  "hash": "2b4d82b5dafb3061",
-  "lastmod": "2026-12-30"
+  "hash": "93843608fb241a90",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/preco-medio/": {
   "hash": "abfe72fdcabe5f8c",
@@ -2156,8 +2156,8 @@
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/quanto-rende-o-cdi/": {
-  "hash": "224a629439c552a8",
-  "lastmod": "2026-12-30"
+  "hash": "b8d2b81bc5a44774",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/quanto-rende-o-tesouro-selic/": {
   "hash": "8f6d5c091d353c12",
@@ -4352,8 +4352,8 @@
   "lastmod": "2026-12-28"
  },
  "https://observatoriodetaxas.tec.br/simulador-cdi/": {
-  "hash": "cffba9663b231f08",
-  "lastmod": "2026-12-30"
+  "hash": "17cdb83c82a9c20c",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/sobre/": {
   "hash": "133b97db0b71a424",

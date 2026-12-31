@@ -31,13 +31,13 @@
   },
   {
     "codigo": 226,
-    "data_referencia": "29/12/2026",
+    "data_referencia": "30/12/2026",
     "grupo": "Juros",
     "nome": "TR - Taxa Referencial (%)",
-    "pontos": 4381,
-    "ultima_mudanca": "29/12/2026",
-    "ultima_mudanca_em": null,
-    "valor_atual": "0.1707"
+    "pontos": 4382,
+    "ultima_mudanca": "30/12/2026",
+    "ultima_mudanca_em": "2026-12-31T09:17:43-03:00",
+    "valor_atual": "0.1705"
   },
   {
     "codigo": 25,
@@ -61,10 +61,10 @@
   },
   {
     "codigo": 4389,
-    "data_referencia": "29/12/2026",
+    "data_referencia": "30/12/2026",
     "grupo": "Juros",
     "nome": "CDI anualizado base 252 (% a.a.)",
-    "pontos": 3007,
+    "pontos": 3008,
     "ultima_mudanca": "17/09/2026",
     "ultima_mudanca_em": null,
     "valor_atual": "13.65"
@@ -76,8 +76,8 @@
     "nome": "CDI - acumulado no mês (%)",
     "pontos": 144,
     "ultima_mudanca": "01/12/2026",
-    "ultima_mudanca_em": null,
-    "valor_atual": "1.02"
+    "ultima_mudanca_em": "2026-12-31T09:17:43-03:00",
+    "valor_atual": "1.07"
   },
   {
     "codigo": 256,
