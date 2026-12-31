@@ -1,6 +1,55 @@
 {
   "coletas": [
     {
+      "base": "1bd7a5638ed39303d8b751edbe46bca2ab2f7f48",
+      "commit": null,
+      "gerado_em": "2026-12-31T13:18:11-03:00",
+      "novas": [
+        {
+          "antes": "13.65",
+          "antes_data": "30/12/2026",
+          "codigo": 1178,
+          "data": "31/12/2026",
+          "nome": "Selic anualizada (% a.a.)",
+          "valor": "13.65"
+        },
+        {
+          "antes": "5.6768",
+          "antes_data": "30/12/2026",
+          "codigo": 1,
+          "data": "31/12/2026",
+          "nome": "Câmbio USD/BRL - venda",
+          "valor": "5.6768"
+        },
+        {
+          "antes": "5.6762",
+          "antes_data": "30/12/2026",
+          "codigo": 10813,
+          "data": "31/12/2026",
+          "nome": "Câmbio USD/BRL - compra",
+          "valor": "5.6762"
+        },
+        {
+          "antes": "6.0288000",
+          "antes_data": "30/12/2026",
+          "codigo": 21619,
+          "data": "31/12/2026",
+          "nome": "Câmbio EUR/BRL - venda",
+          "valor": "6.0106000"
+        }
+      ],
+      "revisoes": [
+        {
+          "antes": "1.07",
+          "codigo": 4390,
+          "data": "01/12/2026",
+          "depois": "1.12",
+          "nome": "Selic - acumulada no mês (%)"
+        }
+      ],
+      "series_novas": []
+    },
+    {
       "base": "3c5410f566032bb2445b57e865ef2ce43beb5c33",
       "commit": "d2d7629f978835cfc73b12e279114ce5fdd40226",
       "gerado_em": "2026-12-31T11:18:04-03:00",
@@ -1126,23 +1175,6 @@
           "nome": "CDI - acumulado no mês (%)"
         }
       ],
-      "series_novas": []
-    },
-    {
-      "base": "4020dbcd4c6f1baa07ea3e08a1e7fbabbf8c88c2",
-      "commit": "9f4754979c8259c638bc46b03de134eeda0b7841",
-      "gerado_em": "2026-12-24T08:17:59-03:00",
-      "novas": [
-        {
-          "antes": "355728",
-          "antes_data": "22/12/2026",
-          "codigo": 13621,
-          "data": "23/12/2026",
-          "nome": "Reservas internacionais - conceito caixa (US$ milhões)",
-          "valor": "355324"
-        }
-      ],
-      "revisoes": [],
       "series_novas": []
     }
   ]
