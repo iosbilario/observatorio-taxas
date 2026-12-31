@@ -56,14 +56,19 @@ RE_ORIGINAL = re.compile(r'<!-- adsense:original csp="([A-Za-z0-9+/=]*)" gc="([A
 MARCA_GC = "<!-- adsense:gc -->"
 # Com 'strict-dynamic', <script src> de mesma origem sem hash deixa de rodar.
 # Ao ligar, cada um vira um carregador inline (com hash na CSP), e ao desligar
-# volta a ser a tag original.
+# volta a ser a tag original. O carregador é enxuto de propósito: o endereço
+# vai no corpo do script (é de lá que o desligar o recupera) e não há função
+# embrulhando, porque o custo da conversão se paga por script da página e o
+# teto de peso da ativação é travado em tests/test_adsense.py.
 RE_EXTERNO = re.compile(r'<script src="((?!https?:|//)[^"<>]+)" defer></script>')
-RE_CARREGADOR = re.compile(r'<!-- adsense:externo src="([A-Za-z0-9+/=]*)" --><script>.*?</script>', re.S)
+RE_CARREGADOR = re.compile(
+    r'<script>var _ae=document\.createElement\("script"\);_ae\.src=("(?:[^"\\]|\\.)*");'
+    r'_ae\.async=false;document\.head\.appendChild\(_ae\);</script>')
 
 
 def carregador(src: str) -> str:
-    return (f'<!-- adsense:externo src="{b64(src)}" --><script>(function(){{var e=document.createElement("script");'
-            f'e.src={json.dumps(src)};e.async=false;document.head.appendChild(e);}})();</script>')
+    return (f'<script>var _ae=document.createElement("script");_ae.src={json.dumps(src)};'
+            f'_ae.async=false;document.head.appendChild(_ae);</script>')
 RE_GOAT = re.compile(r'[ \t]*<script data-goatcounter="([^"]+)"\s+async src="https://gc\.zgo\.at/count\.js"></script>\n?')
 
 
@@ -150,7 +155,7 @@ def csp_estrita(original: str, hashes: list[str]) -> str:
 
 def desligar(html: str) -> str:
     html = RE_ESPACO.sub(lambda m: m.group(1) + m.group(4), html)
-    html = RE_CARREGADOR.sub(lambda m: f'<script src="{de64(m.group(1))}" defer></script>', html)
+    html = RE_CARREGADOR.sub(lambda m: f'<script src="{json.loads(m.group(1))}" defer></script>', html)
     m = RE_ORIGINAL.search(html)
     if m:
         csp, goat = de64(m.group(1)), de64(m.group(2))
