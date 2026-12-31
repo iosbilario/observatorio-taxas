@@ -155,6 +155,34 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "divida-federal-novembro-2026-juros-95-por-cento-da-alta",
+        "titulo": "Dívida federal a R$ 9,674 trilhões: juros são 95% da alta do ano",
+        "h1": "Dívida pública federal chega a 9,674 trilhões de reais em novembro, e os juros apropriados explicam 95 por cento da alta acumulada no ano",
+        "desc": ("A dívida pública federal fechou novembro de 2026 em 9.673,78 bilhões de reais, "
+                 "alta de 1,82 por cento no mês e de 12,03 por cento no ano, segundo o Relatório "
+                 "Mensal da Dívida do Tesouro Nacional. Dos 1.038,68 bilhões de reais que o estoque "
+                 "ganhou no ano, 985,44 bilhões são juros apropriados, 94,9 por cento da alta, e a "
+                 "emissão líquida responde por só 53,25 bilhões. Veja a conta do mês e do ano, o peso "
+                 "da Selic sobre a metade flutuante do estoque e a diferença entre esta dívida, a do "
+                 "Tesouro, e a dívida bruta do governo geral que o Banco Central mede."),
+        "resumo": ("No mês, juros de 87,88 bilhões de reais e emissão líquida de 85,33 bilhões "
+                   "dividem a alta de 173,20 bilhões. No ano, a conta muda de figura, porque os "
+                   "juros apropriados de 985,44 bilhões são 94,9 por cento da alta de 1.038,68 "
+                   "bilhões. Mais da metade do estoque, 51,69 por cento, é taxa flutuante e segue "
+                   "a Selic de 13,75 por cento ao ano."),
+        "publicado": date(2026, 12, 31),
+        "revisado": date(2026, 12, 31),
+        "audio": "audio.mp3",
+        "audio_segundos": 386,
+        "imagem": "foto-esplanada.jpg",
+        "imagem_credito": "Joehawkins, via Wikimedia Commons",
+        "imagem_alt": ("Prédios dos ministérios na Esplanada dos Ministérios, em Brasília, ao "
+                       "entardecer, com a Catedral ao fundo, o gramado à frente e a via do Eixo "
+                       "Monumental em primeiro plano"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "caged-novembro-2026-fecha-12751-vagas-formais",
         "titulo": "Caged de novembro fecha 12.751 vagas formais, pior novembro da série",
         "h1": "Caged fecha 12.751 vagas formais em novembro, o primeiro saldo negativo para o mês desde 2020, enquanto a desocupação da PNAD segue na mínima de 5,0 por cento",
@@ -4089,6 +4117,152 @@ informativo e não é recomendação financeira nem orientação jurídica.</p>
 """
 
 
+def corpo_divida_federal_rmd_novembro() -> str:
+    cit1 = marca_citacao(
+        1,
+        "Relatório Mensal da Dívida de novembro de 2026, Tesouro Nacional",
+        "Dívida pública federal em 9.673,78 bilhões de reais em novembro de 2026, alta de "
+        "1,82 por cento no mês e de 12,03 por cento no ano, com juros apropriados de 985,44 "
+        "bilhões no ano e emissão líquida de 53,25 bilhões.",
+        "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/11",
+        "Secretaria do Tesouro Nacional")
+    cit2 = marca_citacao(
+        2,
+        "SGS, série 13762: dívida bruta do governo geral em por cento do PIB",
+        "Novembro de 2026 em 83,61 por cento, na coleta do Observatório. É a série embutida "
+        "nesta matéria, porque o site não coleta o estoque da dívida pública federal do "
+        "Relatório Mensal da Dívida.",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/14?formato=json",
+        "Banco Central do Brasil")
+    cit3 = marca_citacao(
+        3,
+        "SGS, série 432: meta da taxa Selic",
+        "Meta da taxa Selic em 13,75 por cento ao ano, na coleta do Observatório em 31 de "
+        "dezembro de 2026.")
+    return f"""
+<div class="situacao">
+<p><strong>Situação em 31 de dezembro de 2026.</strong> O Tesouro Nacional publicou ontem, 30 de
+dezembro, o Relatório Mensal da Dívida de novembro. A dívida pública federal fechou o mês em
+<strong>9.673,78 bilhões de reais</strong>, alta de 1,82 por cento sobre outubro, e acumula alta de
+12,03 por cento no ano. A faixa do Plano Anual de Financiamento de 2026 para o estoque vai de
+9.700 a 10.300 bilhões de reais, então novembro ainda ficou abaixo do piso, e é o resultado de
+dezembro que diz se o ano fecha dentro da faixa. O relatório de dezembro sai no fim de janeiro.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-esplanada.jpg" width="1200" height="675" fetchpriority="high"
+alt="Prédios dos ministérios na Esplanada dos Ministérios, em Brasília, ao entardecer, com a Catedral ao fundo, o gramado à frente e a via do Eixo Monumental em primeiro plano"/>
+<figcaption>Esplanada dos Ministérios, em Brasília, onde fica a sede do Ministério da Fazenda e do
+Tesouro Nacional, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Esplanada_dos_Minist%C3%A9rios_em_Bras%C3%ADlia.JPG">Joehawkins, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by-sa/4.0/">licença Creative Commons Atribuição CompartilhaIgual 4.0</a>,
+que permite uso com crédito. A foto original já é em 16 por 9 e foi reduzida para 1200 por 675.</figcaption>
+</figure>
+
+<p class="resposta">A dívida federal cresceu no ano quase sem o Tesouro tomar dinheiro novo no
+mercado. Dos <strong>1.038,68 bilhões de reais</strong> que o estoque ganhou de janeiro a novembro,
+<strong>985,44 bilhões são juros apropriados</strong>, 94,9 por cento da alta, e a emissão líquida,
+que é o que o Tesouro emite acima do que resgata, responde por só 53,25 bilhões. A conta é a do
+próprio relatório, e ela fecha: 985,44 mais 53,25 dá os 1.038,68 bilhões do ano. Quem explica a
+dívida de 2026 é o juro sobre a dívida que já existia.</p>
+
+<h2>O mês e o ano em números</h2>
+<ul>
+<li><strong>Estoque total de 9.673,78 bilhões de reais.</strong> Eram 9.500,57 bilhões em outubro e
+8.635,09 bilhões em dezembro de 2025. A alta do mês é de 173,20 bilhões de reais, e a do ano, de
+1.038,68 bilhões.</li>
+<li><strong>Dívida interna de 9.304,52 bilhões de reais.</strong> A dívida pública mobiliária
+federal interna subiu 1,81 por cento no mês, com juros apropriados de 79,18 bilhões e emissão
+líquida de 86,24 bilhões.</li>
+<li><strong>Dívida externa de 369,26 bilhões de reais.</strong> A dívida pública federal externa
+subiu 2,15 por cento no mês e é a menor parte do estoque, 3,81 por cento dele na parcela atrelada
+ao câmbio.</li>
+<li><strong>No mês, a alta se divide.</strong> Os juros apropriados de novembro somaram 87,88
+bilhões de reais e a emissão líquida, 85,33 bilhões, e a soma dos dois fecha nos 173,20 bilhões da
+alta mensal. No mês, portanto, os juros são cerca de metade da história. Os 95 por cento são a
+conta do ano, não a do mês, e confundir as duas é o erro que esta matéria quer evitar.</li>
+</ul>
+
+<h2>Por que a Selic entra direto nessa conta</h2>
+<p>A composição do estoque explica a velocidade dos juros apropriados. Em novembro,
+<strong>51,69 por cento da dívida é de taxa flutuante</strong>, 5.000,03 bilhões de reais, e quase
+tudo isso é um título só, a LFT, com 4.995,99 bilhões. A LFT rende a Selic do dia, então essa
+metade do estoque é corrigida mês a mês pela taxa básica. O restante se divide em 21,38 por cento
+de prefixado, 23,12 por cento de índice de preços e 3,81 por cento de câmbio.</p>
+<p>A meta da Selic está em <strong>13,75 por cento ao ano</strong>, na série 432 que este site
+coleta. Uma conta simples, e é só uma conta simples, mostra o tamanho da engrenagem: um ponto
+percentual de Selic sobre o estoque flutuante de 5,0 trilhões de reais equivale a cerca de
+<strong>50 bilhões de reais por ano</strong> de juros apropriados. É por isso que a discussão sobre
+quando a Selic cai é, ao mesmo tempo, uma discussão sobre quanto a dívida cresce por conta
+própria, sem nenhuma emissão nova.</p>
+<p>O custo médio do estoque em 12 meses subiu de 12,72 para <strong>12,87 por cento ao ano</strong>
+em novembro (na dívida interna, de 12,99 para 13,01 por cento). Esse é, em média, o juro que o
+Tesouro paga sobre o que deve. Já o custo médio das emissões novas caiu um pouco, de 13,78 para
+13,74 por cento ao ano, o que mostra o preço do dinheiro novo que entra, distinto do custo do
+estoque inteiro que já está na praça.</p>
+
+<h2>Esta dívida não é a dívida bruta de ontem</h2>
+<p>Vale separar duas medidas que aparecem nas notícias com nomes parecidos. A desta matéria é a
+<strong>dívida pública federal, a DPF do Tesouro Nacional</strong>: só a União, só a dívida em
+mercado, medida em reais, no Relatório Mensal da Dívida. A de ontem é a <strong>dívida bruta do
+governo geral, a DBGG do Banco Central</strong>, que junta União, estados e municípios e é medida
+em por cento do PIB. Em novembro ela ficou em 83,6 por cento do PIB, como mostramos na matéria da
+<a href="../divida-bruta-novembro-2026-83-6-por-cento/">dívida bruta de novembro</a>. Os dois
+números contam histórias parentes, a do endividamento público brasileiro, mas não são o mesmo
+número e não se somam nem se substituem.</p>
+<p>O Observatório <strong>não coleta o estoque da DPF</strong> do Relatório Mensal da Dívida, e
+dizemos isso abertamente. O gráfico abaixo é o da série coletada mais próxima, a DBGG, série 13762
+do SGS do Banco Central, em por cento do PIB. Ela serve para ver a trajetória do endividamento do
+governo geral, que é o pano de fundo desta matéria, e não para conferir o estoque em reais do
+Tesouro, que está nos números do relatório citados aqui.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=13762&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Dívida bruta do governo geral, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Dívida bruta do governo geral, em por cento do PIB, série 13762 do SGS do Banco
+Central. Gráfico vivo do Observatório de Taxas, atualizado a cada coleta. A página completa da
+série fica em <a href="../../indicadores/divida-bruta/">Indicador de dívida bruta</a>. O estoque
+da dívida pública federal, em reais, é o do Relatório Mensal da Dívida do Tesouro e não tem série
+própria na coleta do site.</figcaption>
+</figure>
+
+<h2>Vencimentos, prazo e o colchão de liquidez</h2>
+<ul>
+<li><strong>Vencimentos em 12 meses de 20,25 por cento do estoque</strong>, 1.958,82 bilhões de
+reais. É a parcela que o Tesouro precisa rolar ou pagar ao longo de 2027.</li>
+<li><strong>Prazo médio de 3,98 anos</strong>, contra 4,04 anos em outubro. O estoque encurtou um
+pouco, o que aproxima os vencimentos e aumenta a parcela do estoque que repactua juro em menos
+tempo.</li>
+<li><strong>Reserva de liquidez de 1.182,70 bilhões de reais</strong>, queda de 5,69 por cento no
+mês sobre os 1.254,09 bilhões de outubro, e de 2,53 por cento sobre novembro de 2025. Mesmo menor,
+o colchão garante 5,80 meses de vencimentos, na conta do relatório.</li>
+</ul>
+
+<h2>O que isso muda para quem lê o próprio dinheiro</h2>
+<p><strong>Quem tem Tesouro Selic é credor deste estoque.</strong> A LFT, que sozinha soma
+4.995,99 bilhões de reais, é o título que está por trás do Tesouro Selic que a pessoa compra no
+Tesouro Direto. Quando o relatório diz que a metade flutuante do estoque rende a Selic, está
+falando também do rendimento dessa aplicação, que acompanha a mesma taxa que encarece a dívida.</p>
+<p><strong>O custo médio de 12,87 por cento ao ano é o outro lado da mesma moeda.</strong> É o que
+o Tesouro paga em média sobre o estoque, enquanto quem empresta recebe os juros dos títulos que
+tem. Selic alta rende mais para o credor e custa mais para o devedor, e nesta matéria o devedor é
+o Tesouro, com 9,674 trilhões de reais de estoque.</p>
+<p>Este texto é informativo e não é recomendação de investimento. Os números são os do Relatório
+Mensal da Dívida de novembro de 2026, publicado pelo Tesouro Nacional em 30 de dezembro de 2026.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/divida-bruta/">Dívida bruta do governo geral</a> <a class="pill" href="../../indicadores/meta-selic/">Meta da Selic</a> <a class="pill" href="../../tesouro-direto/">Tesouro Direto</a> <a class="pill" href="../divida-bruta-novembro-2026-83-6-por-cento/">Dívida bruta de novembro, 83,6 por cento do PIB</a> <a class="pill" href="../paf-2027-divida-federal-11-5-trilhoes/">PAF 2027 da dívida federal</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>{cit1}Secretaria do Tesouro Nacional, Relatório Mensal da Dívida Pública Federal de novembro de 2026, publicado em 30 de dezembro de 2026 na página do Tesouro Transparente (publicação do relatório de novembro de 2026, com o PDF do relatório): estoque da DPF de 9.673,78 bilhões de reais em novembro, contra 9.500,57 bilhões em outubro (alta de 1,82 por cento, 173,20 bilhões) e 8.635,09 bilhões em dezembro de 2025 (alta de 12,03 por cento no ano, 1.038,68 bilhões); no mês, juros apropriados de 87,88 bilhões e emissão líquida de 85,33 bilhões; no ano, juros apropriados de 985,44 bilhões e emissão líquida de 53,25 bilhões, e a proporção de 94,9 por cento dos juros na alta do ano foi recomputada pelo Observatório (985,44 dividido por 1.038,68); DPMFi de 9.304,52 bilhões (mais 1,81 por cento, juros de 79,18 bilhões e emissão líquida de 86,24 bilhões) e DPFe de 369,26 bilhões (mais 2,15 por cento); composição com taxa flutuante de 51,69 por cento (5.000,03 bilhões, LFT com 4.995,99 bilhões), prefixado de 21,38 por cento, índice de preços de 23,12 por cento e câmbio de 3,81 por cento; custo médio do estoque em 12 meses da DPF de 12,72 para 12,87 por cento ao ano e da DPMFi de 12,99 para 13,01, e custo médio das emissões de 13,78 para 13,74 por cento ao ano; vencimentos em 12 meses de 20,25 por cento do estoque (1.958,82 bilhões), prazo médio de 4,04 para 3,98 anos, reserva de liquidez de 1.254,09 para 1.182,70 bilhões de reais (queda de 5,69 por cento no mês e de 2,53 por cento em 12 meses), suficiente para 5,80 meses de vencimentos; faixa do PAF 2026 para o estoque de 9.700 a 10.300 bilhões de reais.</li>
+<li>{cit2}Banco Central do Brasil, SGS série 13762, dívida bruta do governo geral em por cento do PIB, novembro de 2026 em 83,61 por cento, consultada na coleta do Observatório em 31 de dezembro de 2026. É a série do gráfico embutido, pela proximidade do tema, e não mede o estoque da DPF em reais, como o texto explica. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/14?formato=json">Valores recentes da série 13762</a>.</li>
+<li>{cit3}Banco Central do Brasil, SGS série 432, meta da taxa Selic, em 13,75 por cento ao ano, consultada na coleta do Observatório em 31 de dezembro de 2026. A conta de um ponto percentual sobre o estoque flutuante de 5,0 trilhões de reais equivaler a cerca de 50 bilhões de reais por ano é uma conta simples do Observatório, feita só com esses dois números e rotulada como conta simples no texto.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa da Esplanada dos Ministérios, em Brasília, de Joehawkins, via Wikimedia Commons, sob a licença Creative Commons Atribuição CompartilhaIgual 4.0, com o crédito junto a ela.</li>
+</ul>
+"""
+
+
 def corpo_divida_bruta_novembro() -> str:
     cit1 = marca_citacao(
         1,
@@ -4384,6 +4558,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 
 CORPOS = {
+    "divida-federal-novembro-2026-juros-95-por-cento-da-alta": corpo_divida_federal_rmd_novembro,
     "caged-novembro-2026-fecha-12751-vagas-formais": corpo_caged_novembro,
     "divida-bruta-novembro-2026-83-6-por-cento": corpo_divida_bruta_novembro,
     "focus-fim-de-ano-2026-acima-do-teto": corpo_focus_fim_de_ano,
