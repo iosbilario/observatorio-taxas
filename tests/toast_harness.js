@@ -138,6 +138,25 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   checks.push(["evento observatorio:toast abre o aviso",
     toasts().some((t) => t.children[0].textContent === "Código copiado.")]);
 
+  T.mostrar({ title: "Com foco", duration: 30 });
+  const focado = toasts().find((t) => t.children[0].textContent === "Com foco");
+  focado.dispara("focusin"); focado.dispara("mouseenter"); focado.dispara("mouseleave");
+  await espera(70);
+  checks.push(["ponteiro sai e o aviso com foco fica", toasts().includes(focado)]);
+  focado.dispara("mouseenter"); focado.dispara("focusout");
+  await espera(70);
+  checks.push(["foco sai e o aviso com ponteiro fica", toasts().includes(focado)]);
+  focado.dispara("mouseleave");
+  await espera(70);
+  checks.push(["sem ponteiro e sem foco, some", !toasts().includes(focado)]);
+
+  const avisou = (titulo) => toasts().some((t) => t.children[0].textContent === titulo);
+  navigator.clipboard.writeText = () => Promise.reject(new Error("negado"));
+  document.execCommand = () => false;
+  const deu = await T.copiar("x", "Nunca copiado.");
+  checks.push(["cópia negada avisa erro, nunca sucesso",
+    deu === false && avisou("Não foi possível copiar.") && !avisou("Nunca copiado.")]);
+
   let ok = true;
   for (const [nome, pass] of checks) { console.log((pass ? "OK  " : "FALHA ") + nome); ok = ok && pass; }
   process.exit(ok ? 0 : 1);

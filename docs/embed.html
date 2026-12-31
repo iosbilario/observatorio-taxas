@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-J4rK2F16X0Otj4+U4p4ljMgCJ/GXInECcyFBXqq8oJ0='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-NPQSKSouik7JdJ4r+LuJGt21LNqsm37led0eFMod9yQ='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -120,6 +120,13 @@
   .vazio-msg { margin: 4px 0 0; font-size: 12px; color: var(--mut); }
   .vazio-acao { margin: 8px 0 0; font-size: 12px; }
   .vazio-acao a { color: var(--tx); }
+  /* Embed baixo (a Retransmissora aceita a partir de 220px): o gráfico e
+     "Ver os dados em tabela" têm prioridade. A legenda e a descrição saem
+     da tela e continuam para o leitor de tela; o seletor de período sai. */
+  @media (max-height: 300px) {
+    .legenda, .graf-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .seg { display: none; }
+  }
   .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
   .nojs a { color: inherit; }
 </style>
@@ -224,7 +231,7 @@
     var $ = function (id) { return document.getElementById(id); };
     $("titulo").textContent = m.nome;
     $("legenda-txt").textContent = m.nome;
-    $("eixo-y").textContent = "valores em " + (m.pref ? m.pref.replace(/\s+$/, "") : (m.suf || "unidades da série")) + " · datas no eixo horizontal";
+    $("eixo-y").textContent = "valores em " + (((m.pref || "") + (m.suf || "").trim()).trim() || "unidades da série") + " · datas no eixo horizontal";
     // Quem produz o índice: o SGS do BCB só redistribui IPCA, INPC e PNAD
     // (IBGE) e IGP-M e IGP-DI (FGV IBRE).
     $("fonte").textContent = m.prod ? "Fonte: " + m.prod + ", via SGS/Banco Central do Brasil"
@@ -273,11 +280,12 @@
         '<text class="ax" x="' + (W - padR) + '" y="' + (H - 2) + '" text-anchor="end">' + esc(xAte) + '</text>' +
         '</svg>';
       wrap.innerHTML = svg + '<div class="tip" id="tip"></div>';
+      focoIdx = -1; peloTeclado = false;  // o destaque anterior saiu com o SVG
     }
     function rotuloData(d) { var p = String(d).split("/"); return MES[(+p[1]) - 1] + "/" + p[2].slice(2); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
 
-    var focoIdx = -1;
+    var focoIdx = -1, peloTeclado = false;
     function mostrar(i) {
       if (!geo || !pontos.length) return;
       i = Math.max(0, Math.min(pontos.length - 1, i));
@@ -292,6 +300,7 @@
     }
     function hover(ev) {
       if (!geo || !pontos.length) return;
+      peloTeclado = false;
       var wrap = $("wrap"), r = wrap.getBoundingClientRect();
       var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
       var frac = (x - 6) / (geo.W - 12);
@@ -305,21 +314,25 @@
     // teclas valem com o foco em qualquer lugar do embed que não seja um
     // controle. Nos rádios do período, no resumo da tabela e no link da
     // plaquinha, quem manda é o comportamento nativo de cada um, e com a
-    // tabela aberta as setas são dela.
+    // tabela aberta as setas são dela. Atalhos com Alt, Ctrl ou Meta são
+    // do navegador, e Home, End, Enter e Espaço só são do gráfico depois
+    // que uma seta começou a leitura: antes disso, rolam a página que
+    // hospeda o embed. Quem navega só com Tab lê os valores na tabela.
     window.addEventListener("keydown", function (ev) {
-      if (!pontos.length) return;
+      if (!pontos.length || ev.altKey || ev.ctrlKey || ev.metaKey) return;
       var alvo = ev.target;
       if (alvo && /^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(alvo.tagName || "")) return;
       if (document.body.classList.contains("dados-abertos")) return;
       var k = ev.key;
-      if (k === "ArrowRight") { mostrar(focoIdx < 0 ? 0 : focoIdx + 1); ev.preventDefault(); }
-      else if (k === "ArrowLeft") { mostrar(focoIdx < 0 ? pontos.length - 1 : focoIdx - 1); ev.preventDefault(); }
+      if (k === "ArrowRight") { mostrar(focoIdx < 0 ? 0 : focoIdx + 1); peloTeclado = true; ev.preventDefault(); }
+      else if (k === "ArrowLeft") { mostrar(focoIdx < 0 ? pontos.length - 1 : focoIdx - 1); peloTeclado = true; ev.preventDefault(); }
+      else if (k === "Escape") sai();
+      else if (!peloTeclado) return;
       else if (k === "Home") { mostrar(0); ev.preventDefault(); }
       else if (k === "End") { mostrar(pontos.length - 1); ev.preventDefault(); }
-      else if (k === "Enter" || k === " ") { if (focoIdx >= 0) mostrar(focoIdx); ev.preventDefault(); }
-      else if (k === "Escape") { focoIdx = -1; sai(); }
+      else if (k === "Enter" || k === " ") { mostrar(focoIdx); ev.preventDefault(); }
     });
-    function sai() { var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }
+    function sai() { focoIdx = -1; peloTeclado = false; var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }
 
     // A tabela completa dos pontos exibidos, dentro do próprio embed
     // (G1 da auditoria de 19/12/2026): quem usa leitor de tela fora do
@@ -345,7 +358,7 @@
       $("graf-desc").textContent = "De " + dataBonita(pontos[0].d) + " a " + dataBonita(pontos[pontos.length - 1].d) +
         ": mínimo de " + fmt(mn.v) + " em " + dataBonita(mn.d) + ", máximo de " + fmt(mx.v) + " em " + dataBonita(mx.d) +
         ", último valor " + fmt(pontos[pontos.length - 1].v) + "." +
-        " Use as setas do teclado para andar entre os pontos e ler os valores.";
+        " Todos os valores estão em Ver os dados em tabela.";
     }
 
     // --- Segmented: a janela do gráfico -------------------------------

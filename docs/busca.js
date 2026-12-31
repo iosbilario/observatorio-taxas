@@ -309,15 +309,14 @@
       ev.preventDefault();
       fechar(true);
     } else if (ev.key === "Tab") {
-      // O foco circula só entre o campo e o botão de fechar: os itens
-      // são alcançados pelas setas (aria-activedescendant), não pelo Tab.
-      if (ev.shiftKey && document.activeElement !== fecharBtn) {
-        ev.preventDefault();
-        fecharBtn.focus();
-      } else if (!ev.shiftKey && document.activeElement === fecharBtn) {
-        ev.preventDefault();
-        entrada.focus();
-      }
+      // O foco circula entre o campo, o botão de fechar e, sem resultado,
+      // o de limpar a busca: os itens são alcançados pelas setas
+      // (aria-activedescendant), não pelo Tab.
+      ev.preventDefault();
+      var ciclo = [entrada, fecharBtn];
+      if (limpar && !vazio.hidden) ciclo.push(limpar);
+      var i = Math.max(0, ciclo.indexOf(document.activeElement));
+      ciclo[(i + (ev.shiftKey ? ciclo.length - 1 : 1)) % ciclo.length].focus();
     }
   });
   document.addEventListener("keydown", function (ev) {

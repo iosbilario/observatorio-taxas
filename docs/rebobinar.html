@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-V8u5Q1REZavW/Nqk5xyCm5spiipO6WrigcWacag4zI8='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-mBB9noXfUCsSNBOW86G/WOAla26yh/M7dxTY/g1VNrc='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -227,9 +227,9 @@
   <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
   <!-- icones:end -->
   <script src="nav.js?v=5fbc139293" defer></script>
-  <script src="busca.js?v=3e2c75f156" defer></script>
+  <script src="busca.js?v=afd6011253" defer></script>
   <link rel="stylesheet" href="toast.css?v=a1c31d78ca" />
-  <script src="toast.js?v=6a7d87e5d6" defer></script>
+  <script src="toast.js?v=34e0646d66" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -748,9 +748,8 @@
     function copiarLink() {
       const btn = document.getElementById("copiar");
       const url = location.origin + location.pathname + "#" + meses[atual].ym;
-      const ok = () => { btn.textContent = "link copiado ✓"; if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Link copiado."); setTimeout(() => { btn.textContent = "copiar link deste mês"; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok).catch(ok);
-      else ok();
+      const ok = () => { btn.textContent = "link copiado ✓"; setTimeout(() => { btn.textContent = "copiar link deste mês"; }, 1800); };
+      if (window.ObservatorioToast) window.ObservatorioToast.copiar(url, "Link copiado.").then(function (deu) { if (deu) ok(); });
     }
 
     // ------------------------------ fita ------------------------------ //

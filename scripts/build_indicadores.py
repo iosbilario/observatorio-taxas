@@ -1093,6 +1093,10 @@ def faixa_html(codigo: int, pts: list[dict]) -> str:
         status, classe = "Dentro da banda", "faixa-dentro"
     v_txt = fmt_num(v, 2) + "%"
     faixa_txt = f"{fmt_num(baixa, 1)}% a {fmt_num(alta, 1)}%"
+    # Cada rótulo fica no mesmo pos() da banda e do ponto: espaçados por
+    # igual, eles apontariam para o lugar errado da barra.
+    rotulos = "".join(f'<span style="left:{pos(x):.1f}%">{fmt_num(x, 1)}%</span>'
+                      for x in (minimo, baixa, alta, maximo))
     rotulo_meter = (f"{nome_valor}: {v_txt}, {status.lower()}, "
                     f"banda de {faixa_txt} (meta de {fmt_num(float(cfg['centro']), 1)}% "
                     f"definida pelo {cfg['fonte']})")
@@ -1100,7 +1104,7 @@ def faixa_html(codigo: int, pts: list[dict]) -> str:
 <section class="card faixa-ref" aria-labelledby="faixa-t"><h2 id="faixa-t">{titulo}</h2>
 <div class="faixa" role="meter" aria-label="{e(rotulo_meter)}" aria-valuemin="{'%g' % minimo}" aria-valuemax="{'%g' % maximo}" aria-valuenow="{'%g' % v}" aria-valuetext="{e(v_txt + ', ' + status.lower() + ', banda de ' + faixa_txt)}">
 <div class="faixa-trilha"><div class="faixa-banda" style="left:{pos(baixa):.1f}%;width:{pos(alta) - pos(baixa):.1f}%"></div><div class="faixa-ponto" style="left:{pos(v):.1f}%"></div></div>
-<div class="faixa-escala"><span>{fmt_num(minimo, 1)}%</span><span>{fmt_num(baixa, 1)}%</span><span>{fmt_num(alta, 1)}%</span><span>{fmt_num(maximo, 1)}%</span></div>
+<div class="faixa-escala">{rotulos}</div>
 </div>
 <p><span class="faixa-selo {classe}">{status}</span> {e(nome_valor)} em <strong>{v_txt}</strong>, contra a banda de {faixa_txt}: a meta de inflação é de {fmt_num(float(cfg["centro"]), 1)}%, definida pelo {e(cfg["fonte"])}, com intervalo de tolerância de 1,5 ponto percentual para cada lado.</p>
 </section>

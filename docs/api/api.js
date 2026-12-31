@@ -12,20 +12,30 @@
 /* Toast do Refy (Mapa 2, item 7) nos campos de cópia do Swagger UI:
    os botões de copiar dos trechos de código são do próprio Swagger
    (a caixa .copy-to-clipboard), então a confirmação da casa entra por
-   delegação de clique, sem tocar no pacote de terceiros. O clique é
-   observado e o aviso sobe no tick seguinte, depois da cópia dele. */
-document.addEventListener("click", function (evento) {
+   delegação de clique, sem tocar no pacote de terceiros. O Swagger não
+   informa se a cópia deu certo; quem informa é o evento "copy" do
+   navegador, que só dispara quando ela acontece. O clique é ouvido na
+   captura, antes da cópia, e o aviso sai no tick seguinte, depois dela. */
+(function () {
   "use strict";
-  var alvo = evento.target && evento.target.closest
-    ? evento.target.closest(".copy-to-clipboard") : null;
-  if (!alvo) return;
-  setTimeout(function () {
-    if (window.ObservatorioToast) {
-      window.ObservatorioToast.sucesso(
-        "Copiado.", "O conteúdo do campo foi para a área de transferência.");
-    }
-  }, 0);
-});
+  var copiou = false;
+  document.addEventListener("copy", function () { copiou = true; }, true);
+  document.addEventListener("click", function (evento) {
+    var alvo = evento.target && evento.target.closest
+      ? evento.target.closest(".copy-to-clipboard") : null;
+    if (!alvo) return;
+    copiou = false;
+    setTimeout(function () {
+      if (!window.ObservatorioToast) return;
+      if (copiou) {
+        window.ObservatorioToast.sucesso(
+          "Copiado.", "O conteúdo do campo foi para a área de transferência.");
+      } else {
+        window.ObservatorioToast.erro("Não foi possível copiar.");
+      }
+    }, 0);
+  }, true);
+})();
 
 window.addEventListener("load", function () {
   "use strict";

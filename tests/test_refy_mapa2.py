@@ -67,6 +67,10 @@ class TestChartsEmbed(unittest.TestCase):
         # O mesmo mostrar() serve ao mouse, ao toque e ao teclado.
         self.assertIn("function mostrar(i)", self.html)
 
+    def test_teclado_respeita_o_navegador(self):
+        self.assertIn("ev.altKey || ev.ctrlKey || ev.metaKey", self.html)
+        self.assertNotIn("Use as setas do teclado", self.html)
+
     def test_bancada_do_embed_continua_verde(self):
         r = subprocess.run(["node", "tests/embed_harness.js", "docs/embed.html"],
                            cwd=ROOT, capture_output=True, text=True)
@@ -97,10 +101,23 @@ class TestReferenceRange(unittest.TestCase):
             self.assertIn('class="faixa-ponto"', html, slug)
 
     def test_status_com_palavra(self):
-        html = ler("indicadores/ipca-12-meses/index.html")
-        self.assertIn("Acima da banda", html)  # 4,82% > 4,5%
-        html_meta = ler("indicadores/meta-de-inflacao/index.html")
-        self.assertIn("Dentro da banda", html_meta)  # centro de 3,00%
+        # Valores fixos, não os da página publicada: a coleta regenera a
+        # página, e o status do dia muda sem que o código tenha mudado.
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_indicadores as bi
+        for v, status in ((1.49, "Abaixo da banda"), (1.5, "Dentro da banda"),
+                          (3.0, "Dentro da banda"), (4.5, "Dentro da banda"),
+                          (4.51, "Acima da banda")):
+            self.assertIn(f">{status}</span>", bi.faixa_html(13522, [{"valor": v}]), v)
+
+    def test_rotulos_na_mesma_escala_da_banda(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_indicadores as bi
+        html = bi.faixa_html(13522, [{"valor": 4.82}])
+        self.assertIn('class="faixa-banda" style="left:20.0%;width:40.0%"', html)
+        self.assertIn('<span style="left:20.0%">1,5%</span>', html)
+        self.assertIn('<span style="left:60.0%">4,5%</span>', html)
+        self.assertIn('class="faixa-ponto" style="left:64.3%"', html)
 
     def test_selic_sem_faixa(self):
         # Desvio documentado: a Selic não tem banda oficial, e faixa
@@ -178,6 +195,8 @@ class TestSkeleton(unittest.TestCase):
     def test_home_spark_vazio_e_esqueleto(self):
         html = ler("index.html")
         self.assertIn(".spark:empty", html)
+        # Sem histórico, o esqueleto para em vez de pulsar para sempre.
+        self.assertEqual(html.count('box.classList.add("sem-dados")'), 2)
 
 
 class TestSegmented(unittest.TestCase):
@@ -250,6 +269,15 @@ class TestToast(unittest.TestCase):
         for rel in ("retransmissora.html", "var.html", "rebobinar.html",
                     "apoie/index.html"):
             self.assertIn("ObservatorioToast", ler(rel), rel)
+
+    def test_sucesso_so_depois_da_copia(self):
+        # A cópia passa pela rotina única, que espera o resultado.
+        for rel in ("preco-medio.js", "darf-em-atraso.js",
+                    "emprestimos-e-financiamentos.js", "comparador-renda-fixa.js",
+                    "var.html", "rebobinar.html", "retransmissora.html"):
+            fonte = ler(rel)
+            self.assertIn("ObservatorioToast.copiar(", fonte, rel)
+            self.assertNotIn("clipboard.writeText", fonte, rel)
 
     def test_mcp_tem_copia_do_endereco(self):
         for rel in ("mcp/index.html", "en/mcp/index.html"):

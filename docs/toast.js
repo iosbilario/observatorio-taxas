@@ -12,6 +12,7 @@
      ObservatorioToast.mostrar({ title: "Link copiado.", tone: "success" });
      ObservatorioToast.sucesso("Código copiado.");
      ObservatorioToast.erro("Não foi possível copiar.");
+     ObservatorioToast.copiar(texto, "Link copiado.").then(function (deu) {});
    ou pelo evento "observatorio:toast", com o mesmo objeto em detail.
    Sem a região no HTML, o script cria uma no fim do <body>: página que
    carrega o toast.js nunca perde a confirmação. */
@@ -102,20 +103,52 @@
       item.appendChild(acao);
     }
 
-    item.addEventListener("mouseenter", function () { cancela(item); });
-    item.addEventListener("mouseleave", function () { agenda(item, duracao); });
-    item.addEventListener("focusin", function () { cancela(item); });
-    item.addEventListener("focusout", function () {
-      if (!item.contains(document.activeElement)) agenda(item, duracao);
-    });
+    // O tempo só volta a correr sem ponteiro e sem foco no aviso.
+    var ponteiro = false, foco = false;
+    function retoma() { if (!ponteiro && !foco) agenda(item, duracao); }
+    item.addEventListener("mouseenter", function () { ponteiro = true; cancela(item); });
+    item.addEventListener("mouseleave", function () { ponteiro = false; retoma(); });
+    item.addEventListener("focusin", function () { foco = true; cancela(item); });
+    item.addEventListener("focusout", function () { foco = false; retoma(); });
 
     regiao().appendChild(item);
     agenda(item, duracao);
     return item.id;
   }
 
+  /* Copia o texto e avisa o que aconteceu de verdade: sucesso só depois
+     que a cópia terminou, erro quando ela falhou. Devolve uma promessa
+     com true ou false, para o botão só trocar o rótulo se copiou. */
+  function copiar(texto, sucesso) {
+    function manual() {
+      var campo = document.createElement("textarea");
+      campo.value = texto;
+      campo.setAttribute("readonly", "");
+      campo.style.position = "absolute";
+      campo.style.left = "-9999px";
+      document.body.appendChild(campo);
+      campo.select();
+      var deu = false;
+      try { deu = document.execCommand("copy"); } catch (erro) { deu = false; }
+      document.body.removeChild(campo);
+      return deu;
+    }
+    var tentativa = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(texto).then(function () { return true; }, manual)
+      : Promise.resolve(manual());
+    return tentativa.then(function (deu) {
+      if (deu) mostrar({ title: sucesso, tone: "success" });
+      else mostrar({
+        title: emIngles() ? "Could not copy." : "Não foi possível copiar.",
+        tone: "danger", duration: 7000
+      });
+      return deu;
+    });
+  }
+
   window.ObservatorioToast = {
     mostrar: mostrar,
+    copiar: copiar,
     sucesso: function (title, description) {
       return mostrar({ title: title, description: description, tone: "success" });
     },
@@ -144,29 +177,7 @@
     if (!texto) return;
     var sucesso = botao.getAttribute("data-copiar-sucesso")
       || (emIngles() ? "Copied." : "Copiado.");
-    function ok() { mostrar({ title: sucesso, tone: "success" }); }
-    function manual() {
-      var campo = document.createElement("textarea");
-      campo.value = texto;
-      campo.setAttribute("readonly", "");
-      campo.style.position = "absolute";
-      campo.style.left = "-9999px";
-      document.body.appendChild(campo);
-      campo.select();
-      var deu = false;
-      try { deu = document.execCommand("copy"); } catch (erro) { deu = false; }
-      document.body.removeChild(campo);
-      if (deu) { ok(); return; }
-      mostrar({
-        title: emIngles() ? "Could not copy." : "Não foi possível copiar.",
-        tone: "danger", duration: 7000
-      });
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(ok, manual);
-    } else {
-      manual();
-    }
+    copiar(texto, sucesso);
   });
 
   document.addEventListener("observatorio:toast", function (evento) {

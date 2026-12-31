@@ -167,10 +167,12 @@
   form.addEventListener("submit", function (ev) { ev.preventDefault(); calcular(); });
   var copiar = document.getElementById("copiar-darf");
   if (copiar) copiar.addEventListener("click", function () {
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href);
-    copiar.textContent = "Link copiado";
-    if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Link copiado.");
-    setTimeout(function () { copiar.textContent = "Copiar link deste cálculo"; }, 2000);
+    if (!window.ObservatorioToast) return;
+    window.ObservatorioToast.copiar(location.href, "Link copiado.").then(function (deu) {
+      if (!deu) return;
+      copiar.textContent = "Link copiado";
+      setTimeout(function () { copiar.textContent = "Copiar link deste cálculo"; }, 2000);
+    });
   });
   aplicarParams();
 })();
