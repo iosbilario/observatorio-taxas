@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://carimbo.tec.br https://certificates.theodi.org https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-2D0yPViBCVtZ3BwKbogRO2iJy8HeYkshUpJ8803uzQg=' 'sha256-9XknHvSKoOhSwTMNtZAgeyht27rBuO7USHXgU/zL9tE='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://carimbo.tec.br https://certificates.theodi.org https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-oDBHxVNZUui+1yyFtMO5Ojnv5rZDfTUF3JXkMuwnHQk=' 'sha256-9XknHvSKoOhSwTMNtZAgeyht27rBuO7USHXgU/zL9tE='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -398,7 +398,6 @@ a.rj-card:hover{border-color:var(--primary)}
 /* Retransmissora */
 .frame{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
 iframe.demo{width:100%;height:300px;border:0;display:block}
-pre.snip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:.8rem .9rem;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-2);overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin:.8rem 0 0}
 .carro-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .6rem}
 .carro-nav .carro-serie{font-family:var(--font-heading);font-weight:700;font-size:1.02rem;color:var(--ink-1)}
 .carro-nav .carro-pos{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3);margin-left:.5rem}
@@ -619,7 +618,8 @@ html[data-theme] .bento-home .duas .card{
   <script src="nav.js?v=5fbc139293" defer></script>
   <script src="busca.js?v=afd6011253" defer></script>
   <link rel="stylesheet" href="toast.css?v=a1c31d78ca" />
-  <script src="toast.js?v=34e0646d66" defer></script>
+  <script src="toast.js?v=c4f5a69e8a" defer></script>
+  <link rel="stylesheet" href="codeblock.css" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -1007,9 +1007,15 @@ html[data-theme] .bento-home .duas .card{
             <div class="carro-pontos" aria-hidden="true" hidden></div>
           </div>
           <div>
-            <pre class="snip" tabindex="0" role="region" aria-label="Código para incorporar o gráfico">&lt;iframe src="https://observatoriodetaxas.tec.br/embed.html?s=1&amp;tema=claro&amp;h=300"
+            <div class="codeblock codeblock-quebra">
+              <div class="codeblock-topo">
+                <span class="codeblock-rotulo">HTML</span>
+                <button type="button" class="codeblock-copiar" data-copiar-alvo="snip-codigo" data-copiar-fiel data-copiar-sucesso="Código copiado." aria-label="Copiar o código para incorporar o gráfico">Copiar</button>
+              </div>
+              <pre class="codeblock-pre snip" tabindex="0" role="region" aria-label="Código para incorporar o gráfico"><code id="snip-codigo">&lt;iframe src="https://observatoriodetaxas.tec.br/embed.html?s=1&amp;tema=claro&amp;h=300"
   width="100%" height="300" style="border:0;width:100%"
-  loading="lazy" title="Dólar — Observatório de Taxas"&gt;&lt;/iframe&gt;</pre>
+  loading="lazy" title="Dólar — Observatório de Taxas"&gt;&lt;/iframe&gt;</code></pre>
+            </div>
             <p style="margin-top:1rem"><a class="btn-link" href="retransmissora.html">Configurar outra série →</a></p>
           </div>
         </div>
@@ -1030,7 +1036,7 @@ html[data-theme] .bento-home .duas .card{
           { s: 21619, nome: "Euro (EUR/BRL)" }
         ];
         var nav = raiz.querySelector(".carro-nav"), pontos = raiz.querySelector(".carro-pontos");
-        var iframe = raiz.querySelector("iframe"), pre = raiz.querySelector("pre.snip");
+        var iframe = raiz.querySelector("iframe"), codigo = raiz.querySelector("pre.snip code");
         var rot = raiz.querySelector(".carro-serie"), pos = raiz.querySelector(".carro-pos");
         var i = 0;
         SERIES.forEach(function () { pontos.appendChild(document.createElement("span")); });
@@ -1040,7 +1046,7 @@ html[data-theme] .bento-home .duas .card{
           var x = SERIES[i], q = "embed.html?s=" + x.s + "&tema=" + tema + "&h=300";
           iframe.src = q;
           iframe.title = x.nome + " — Observatório de Taxas";
-          pre.textContent = '<iframe src="https://observatoriodetaxas.tec.br/' + q + '"\n' +
+          codigo.textContent = '<iframe src="https://observatoriodetaxas.tec.br/' + q + '"\n' +
             '  width="100%" height="300" style="border:0;width:100%"\n' +
             '  loading="lazy" title="' + x.nome + ' — Observatório de Taxas"></iframe>';
           rot.textContent = x.nome;

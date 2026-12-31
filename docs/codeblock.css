@@ -1,0 +1,92 @@
+/* codeblock.css — CodeBlock do Refy Design (Mapa 2, item opcional),
+   portado para o HTML/CSS estático do site com os tokens do Tema Vidro.
+
+   Família CodeBlock (@refy-design/web 1.51.0): código que as pessoas
+   copiam (comandos, exemplos, endereços), em fonte mono, numa moldura
+   própria com o rótulo do que é o trecho e o botão de copiar. A cópia
+   põe na área de transferência o conteúdo original do bloco, com as
+   quebras de linha (o data-copiar-fiel do toast.js), e quem confirma
+   é o Toast da casa (Mapa 2, item 7): o sucesso só aparece depois que
+   a cópia termina. O botão é um <button> comum: Tab chega nele e
+   Enter ou Espaço copia, como a família manda.
+
+   Sem cabeçalho não há variante aqui: todos os blocos do site têm
+   rótulo (o endereço do servidor em /mcp/, o HTML dos trechos de
+   incorporação). A quebra de linha longa em vez da rolagem horizontal
+   (a prop `wrap` da família) entra pela classe codeblock-quebra, que
+   a Retransmissora e a home usam: a coluna delas é estreita e o
+   trecho é para ler inteiro antes de colar.
+
+   As cores de sintaxe da família (a prop `language`) não foram
+   portadas: o site não tem realçador de sintaxe, os trechos são
+   curtos e o realce pediria spans gerados à mão em cada bloco,
+   inclusive no trecho dinâmico da Retransmissora. O bloco é texto
+   mono puro sobre a superfície do tema, nos dois modos.
+
+   Ligada pelo sync_nav só nas páginas que têm o componente
+   (garante_codeblock, pelo critério do Callout): hoje /mcp/ em
+   português e em inglês, a Retransmissora e a home. */
+.codeblock {
+  border: 1px solid var(--line, #d8d2c2);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-2, #f0ebe1);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.codeblock-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .3rem .45rem .3rem .9rem;
+  border-bottom: 1px solid var(--line, #d8d2c2);
+}
+.codeblock-rotulo {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .76rem;
+  letter-spacing: .02em;
+  color: var(--ink-2, #43515f);
+  overflow-wrap: anywhere;
+}
+.codeblock-copiar {
+  flex: none;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-1, #1d242c);
+  background: var(--surface, #fffdf8);
+  border: 1px solid var(--line, #d8d2c2);
+  border-radius: var(--radius-sm, 6px);
+  padding: .32rem .7rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+.codeblock-copiar:hover { background: var(--surface-2, #f0ebe1); }
+.codeblock-copiar:focus-visible {
+  outline: 2px solid var(--primary, #087f5b);
+  outline-offset: 2px;
+}
+.codeblock .codeblock-pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: .8rem .9rem;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--ink-1, #1d242c);
+}
+.codeblock .codeblock-pre code {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+.codeblock-quebra .codeblock-pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+}

@@ -794,8 +794,13 @@ calculations with the same formula as the website.</p>
 <section class="card">
 <h2>Address and status</h2>
 <p>Status: <strong>available</strong>. Server address:</p>
-<p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
-<p><button type="button" class="pill" data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp" data-copiar-sucesso="Address copied.">Copy address</button></p>
+<div class="codeblock">
+  <div class="codeblock-topo">
+    <span class="codeblock-rotulo">Server address</span>
+    <button type="button" class="codeblock-copiar" data-copiar-alvo="cb-endereco" data-copiar-fiel data-copiar-sucesso="Address copied." aria-label="Copy the server address">Copy</button>
+  </div>
+  <pre class="codeblock-pre"><code id="cb-endereco">https://observatorio-taxas-mcp.onrender.com/mcp</code></pre>
+</div>
 <p>Transport: Streamable HTTP, no login and no access key.</p>
 <p>Data is the same the website publishes, collected from the Central Bank of
 Brazil's SGS, with collection attempts every hour. It is not real-time data.</p>

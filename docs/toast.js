@@ -163,8 +163,13 @@
   /* Cópia genérica para os campos que só precisam do Toast: um botão
      com data-copiar-valor (o texto vai no atributo) ou data-copiar-alvo
      (o id de quem tem o texto) copia e confirma aqui, sem cada página
-     reinventar a rotina. É o caso do endereço do servidor em /mcp/.
-     data-copiar-sucesso troca a frase da confirmação. */
+     reinventar a rotina. data-copiar-sucesso troca a frase da
+     confirmação. Com data-copiar-fiel, o texto do alvo vai inteiro,
+     com as quebras de linha e os recuos: é a cópia dos blocos de
+     código do padrão CodeBlock (o endereço do servidor em /mcp/ e os
+     trechos de incorporação), onde achatar o espaço mudaria o que a
+     pessoa cola. Sem o atributo, vale a limpeza de sempre (o texto
+     corrido de um campo ou de um rótulo). */
   document.addEventListener("click", function (evento) {
     var botao = evento.target && evento.target.closest
       ? evento.target.closest("[data-copiar-valor],[data-copiar-alvo]") : null;
@@ -172,7 +177,12 @@
     var texto = botao.getAttribute("data-copiar-valor");
     if (!texto) {
       var alvo = document.getElementById(botao.getAttribute("data-copiar-alvo"));
-      texto = alvo ? alvo.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!alvo) texto = "";
+      else if (botao.getAttribute("data-copiar-fiel") !== null) {
+        texto = alvo.textContent.replace(/^\n+|\n+$/g, "");
+      } else {
+        texto = alvo.textContent.replace(/\s+/g, " ").trim();
+      }
     }
     if (!texto) return;
     var sucesso = botao.getAttribute("data-copiar-sucesso")

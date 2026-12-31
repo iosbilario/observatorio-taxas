@@ -69,7 +69,8 @@ footer a{color:var(--papel-70)}
   <script src="../busca.js?v=afd6011253" defer></script>
   <link rel="stylesheet" href="../callout.css" />
   <link rel="stylesheet" href="../toast.css?v=a1c31d78ca" />
-  <script src="../toast.js?v=34e0646d66" defer></script>
+  <script src="../toast.js?v=c4f5a69e8a" defer></script>
+  <link rel="stylesheet" href="../codeblock.css" />
 </head>
 <body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <!-- nav:start -->
@@ -215,8 +216,13 @@ footer a{color:var(--papel-70)}
 <section class="card" aria-labelledby="end-t">
 <h2 id="end-t">Endereço e situação</h2>
 <p>Situação: <strong>disponível</strong>. Endereço do servidor:</p>
-<p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
-<p><button type="button" class="pill" data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp" data-copiar-sucesso="Endereço copiado.">Copiar endereço</button></p>
+<div class="codeblock">
+  <div class="codeblock-topo">
+    <span class="codeblock-rotulo">Endereço do servidor</span>
+    <button type="button" class="codeblock-copiar" data-copiar-alvo="cb-endereco" data-copiar-fiel data-copiar-sucesso="Endereço copiado." aria-label="Copiar o endereço do servidor">Copiar</button>
+  </div>
+  <pre class="codeblock-pre"><code id="cb-endereco">https://observatorio-taxas-mcp.onrender.com/mcp</code></pre>
+</div>
 <p>Transporte: Streamable HTTP, sem login e sem chave de acesso.</p>
 <p>Atualização: os dados são os mesmos que o site publica, conferidos no SGS do Banco Central em tentativas de hora em hora. Não são dados em tempo real.</p>
 <p>Registro: o servidor está listado no <a href="https://registry.modelcontextprotocol.io/">registro oficial de MCP</a> como <code>io.github.iosbilario/observatorio-de-taxas</code> e foi verificado pelo <a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas">mcptry</a>, que testa o endpoint de forma independente e mantém a nota e o status ao vivo na página da listagem. A listagem foi reivindicada pelo mantenedor. Também está no <a href="https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas">Glama</a>, com propriedade verificada e nota A na avaliação deles.</p>
