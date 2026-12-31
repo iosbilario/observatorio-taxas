@@ -257,6 +257,48 @@ produtos separados na pesquisa e não entram nestas páginas.</p>
 </section>"""
 
 
+def bloco_icms() -> str:
+    """O cartão do ICMS dos combustíveis na página nacional: o imposto
+    monofásico é um valor fixo por litro ou por quilo, igual no país
+    inteiro, e os valores novos de 1º de fevereiro de 2027 já estão
+    publicados (Convênios ICMS nº 127 e nº 128, de 2026, do Confaz). A
+    tabela mostra o valor atual e o novo lado a lado, com a vigência
+    escrita nas colunas, para a página continuar certa antes e depois
+    da virada."""
+    return """<section class="card" aria-labelledby="icms-t"><h2 id="icms-t">O ICMS dos combustíveis</h2>
+<p>Além do preço que a ANP mede, cada litro e cada quilo de combustível carrega um ICMS de valor
+fixo, o imposto monofásico ad rem: ele é cobrado uma única vez, no começo da cadeia, e o valor é
+o mesmo no país inteiro, definido pelo Confaz, o conselho que reúne os estados e o Distrito
+Federal. Como o valor é fixo, ele não acompanha o preço da bomba, e a Lei Complementar nº 192,
+de 2022, manda revisar esse valor todo ano.</p>
+<p>Os valores novos já estão publicados e começam a valer em 1º de fevereiro de 2027. Até 31 de
+janeiro de 2027, valem os valores atuais.</p>
+<div class="rolagem"><table class="tabela-hub"><caption>ICMS monofásico por combustível: valor atual e valor a partir de 1º de fevereiro de 2027</caption>
+<thead><tr><th scope="col">Combustível</th><th scope="col">Até 31 de janeiro de 2027</th>
+<th scope="col">A partir de 1º de fevereiro de 2027</th><th scope="col">Diferença</th></tr></thead>
+<tbody>
+<tr><td>Gasolina e etanol anidro</td><td class="num">R$ 1,57 por litro</td><td class="num">R$ 1,64 por litro</td><td class="num">+ R$ 0,07 por litro</td></tr>
+<tr><td>Diesel e biodiesel</td><td class="num">R$ 1,17 por litro</td><td class="num">R$ 1,30 por litro</td><td class="num">+ R$ 0,13 por litro</td></tr>
+<tr><td>GLP e GLGN</td><td class="num">R$ 1,47 por quilo</td><td class="num">R$ 1,54 por quilo</td><td class="num">+ R$ 0,07 por quilo</td></tr>
+</tbody></table></div>
+<p>No botijão de 13 quilos, o imposto embutido vai de R$ 19,11 para R$ 20,02, ou seja, 91 centavos
+a mais por botijão. O etanol anidro é o que vai misturado à gasolina; o etanol hidratado, o da
+bomba dos carros flex, não entra nesses convênios e segue com a regra de cada estado. O GLGN é o
+gás liquefeito derivado do gás natural.</p>
+<p>Imposto maior não quer dizer bomba mais cara no mesmo tamanho. O imposto é cobrado no começo
+da cadeia e o preço final também responde ao petróleo, ao câmbio, aos estoques e à concorrência
+entre postos e revendas, então o repasse ao preço que a ANP mede pode ser maior, menor ou mais
+lento que a alta do imposto. O que está decidido e publicado é o valor do imposto; o efeito na
+bomba aparece nas pesquisas semanais da ANP a partir de fevereiro, e é nelas que esta página o
+acompanha.</p>
+<p class="mut">Fonte: Confaz, Convênio ICMS nº 127, de 27 de outubro de 2026 (gasolina e etanol
+anidro, alterando o Convênio ICMS nº 15, de 2023), e Convênio ICMS nº 128, de 27 de outubro de
+2026 (diesel, biodiesel, GLP e GLGN, alterando o Convênio ICMS nº 199, de 2022), publicados no
+Diário Oficial da União de 28 de outubro de 2026 pelo Despacho Confaz nº 50, com ratificação
+nacional pelo Ato Declaratório nº 27, de 29 de outubro de 2026.</p>
+</section>"""
+
+
 def bloco_indice_ficha(retrato: dict, est: dict, indice: dict,
                        salario: float | None) -> str:
     """O bloco do ICE-UF na página do estado: a nota atual com os
@@ -293,6 +335,14 @@ def bloco_indice_ficha(retrato: dict, est: dict, indice: dict,
             f'relação ao país, e só por isso: não é nota de desempenho do estado nem de '
             f'gestão, porque distância de refinaria e de porto, imposto estadual e tamanho '
             f'do mercado entram no preço e o índice não separa essas causas.</p>')
+    partes.append(
+        '<p>O ICMS monofásico, o imposto de valor fixo que entra no preço da gasolina e do '
+        'botijão, muda em 1º de fevereiro de 2027: passa de 1,57 para 1,64 real por litro na '
+        'gasolina e de 1,47 para 1,54 real por quilo no GLP, pelos Convênios ICMS nº 127 e '
+        'nº 128, de 2026, do Confaz. O valor é igual no país inteiro, então ele empurra os '
+        'preços de todos os estados ao mesmo tempo e não explica a diferença entre eles. A '
+        'tabela completa, com o diesel e o biodiesel, está na '
+        '<a href="/combustiveis/">página de combustíveis</a>.</p>')
     g, glp = entrada["gasolina-comum"], entrada["glp"]
     cv_g = g["desvio"] / g["medio"] * 100 if g["medio"] else 0.0
     cv_glp = glp["desvio"] / glp["medio"] * 100 if glp["medio"] else 0.0
@@ -469,6 +519,7 @@ mensal da ANP.</p>
 <thead><tr><th scope="col">Ano</th>{cab_anos}</tr></thead>
 <tbody>{linhas_anos}</tbody></table></div>
 </section>
+{bloco_icms()}
 {metodo_html()}
 {faq_html(perguntas)}
 </article>"""
@@ -722,6 +773,22 @@ def pagina_indice_edicao(indice: dict, edicao: dict) -> str:
         sem_dados = (f'<p class="mut">Sem dados nesta edição: {e(nomes)}. A ANP não publicou '
                      f'todos os preços mensais de que a nota precisa, e nota sem a decomposição '
                      f'completa não é publicada.</p>')
+    contexto_icms = ""
+    if atual:
+        contexto_icms = """
+<section class="card" aria-labelledby="icms-ice-t"><h2 id="icms-ice-t">O imposto muda em fevereiro de 2027</h2>
+<p>Em 1º de fevereiro de 2027, o ICMS monofásico dos combustíveis sobe no país inteiro: a
+gasolina e o etanol anidro passam de 1,57 para 1,64 real por litro, o diesel e o biodiesel de
+1,17 para 1,30 real por litro e o GLP de 1,47 para 1,54 real por quilo, pelos Convênios ICMS
+nº 127 e nº 128, de 2026, do Confaz. A tabela completa está na
+<a href="/combustiveis/">página de combustíveis</a>.</p>
+<p>O imposto é um valor fixo igual em todos os estados, então ele empurra os preços de todo
+mundo ao mesmo tempo, e o repasse à bomba pode variar de estado para estado, porque depende
+dos estoques e da concorrência local. A metodologia do ICE-UF não muda com isso: a edição de
+fevereiro de 2027 usa as médias mensais da ANP daquele mês, já com o imposto novo dentro dos
+preços, e sai com este contexto escrito nela.</p>
+</section>
+"""
     incorporar = ""
     if atual:
         incorporar = f"""
@@ -764,7 +831,7 @@ padrão, da maior para a menor nota. A é o nível da gasolina, B o do botijão 
 ao lado, e quem discordar dos pesos recalcula a sua com os componentes desta tabela e os dados
 em <a href="/data/indices-uf.json">JSON</a>.</p>
 </section>
-{nav_edicoes_html(indice, edicao)}
+{contexto_icms}{nav_edicoes_html(indice, edicao)}
 {metodologia_indice_html(indice)}{incorporar}
 {faq_html(perguntas) if atual else ""}
 </article>"""

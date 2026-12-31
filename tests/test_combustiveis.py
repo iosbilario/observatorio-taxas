@@ -102,6 +102,43 @@ class TestPaginasGeradas(unittest.TestCase):
             titulo = re.search(r"<title>([^<]+)</title>", html).group(1)
             self.assertLessEqual(len(titulo), 70, (pagina, titulo))
 
+    def test_nacional_tem_tabela_do_icms_com_vigencia(self):
+        # A tabela do ICMS monofásico mora na página nacional, com o valor
+        # atual e o valor de 1º de fevereiro de 2027 lado a lado e a
+        # vigência escrita (Convênios ICMS nº 127 e nº 128/2026, do
+        # Confaz, conferidos no DOU de 28/10/2026). O texto não promete
+        # repasse integral à bomba.
+        html = (SECAO / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="icms-t"', html)
+        for trecho in ("R$ 1,57 por litro", "R$ 1,64 por litro",
+                       "R$ 1,17 por litro", "R$ 1,30 por litro",
+                       "R$ 1,47 por quilo", "R$ 1,54 por quilo",
+                       "Até 31 de janeiro de 2027",
+                       "A partir de 1º de fevereiro de 2027",
+                       "R$ 19,11", "R$ 20,02",
+                       "Convênio ICMS nº 127", "Convênio ICMS nº 128",
+                       "não quer dizer bomba mais cara"):
+            self.assertIn(trecho, html, trecho)
+
+    def test_indice_atual_tem_contexto_do_icms_e_arquivadas_nao(self):
+        # O cartão de contexto do imposto novo entra só na edição atual
+        # do ICE-UF: edição arquivada fica como saiu, sem o cartão.
+        atual = (SECAO / "indice" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="icms-ice-t"', atual)
+        self.assertIn("A metodologia do ICE-UF não muda", atual)
+        indice = json.loads((ROOT / "data" / "indices-uf.json").read_text(encoding="utf-8"))
+        for ed in indice["edicoes"][:-1]:
+            arq = (SECAO / "indice" / ed["mes"] / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn('id="icms-ice-t"', arq, ed["mes"])
+
+    def test_fichas_tem_referencia_ao_icms_novo(self):
+        # O bloco do ICE-UF nas páginas de estado cita a virada do ICMS
+        # com os valores novos e aponta para a tabela da página nacional.
+        for est in cc.ESTADOS:
+            html = (SECAO / cc.slug_estado(est["uf"]) / "index.html").read_text(encoding="utf-8")
+            self.assertIn("passa de 1,57 para 1,64 real por litro na", html, est["uf"])
+            self.assertIn("de 1,47 para 1,54 real por quilo no GLP", html, est["uf"])
+
     def test_dados_abertos_da_secao(self):
         dados = json.loads((DOCS / "data" / "combustiveis.json").read_text(encoding="utf-8"))
         self.assertEqual(dados["semanas"].keys(), RETRATO["semanas"].keys())
