@@ -68,6 +68,9 @@ CSS_PAGINA = """
 .lt-autor{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--papel-70)}
 .lt-conteudo{margin:.15rem 0}
 .lt-acao{margin:.1rem 0;font-size:.9rem}
+.vazio{border:1px solid var(--linha);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.vazio-titulo{margin:0;font-weight:700}
+.vazio-msg{margin:.3rem 0 0}
 """
 
 
@@ -219,8 +222,11 @@ def corpo(dados: dict, versao: dict) -> str:
         sha = versao.get("sha")
         atual = (f' Os dados no ar são os do commit <a href="{REPO_URL}/commit/{sha}">{e(sha[:7])}</a>.'
                  if sha else "")
-        return (f'<div class="estado"><p><strong>Primeira publicação desta página.</strong> Ainda não há uma coleta anterior '
-                f"registrada para comparar, então não dá para dizer o que é novo e o que foi revisado.{atual}</p>"
+        # EmptyState do Refy (Mapa 2, item 4): o vazio do diário, com o
+        # título dizendo a situação e a mensagem dizendo o que vem depois.
+        return (f'<div class="vazio"><p class="vazio-titulo">Primeira publicação desta página</p>'
+                f'<p class="vazio-msg">Ainda não há uma coleta anterior registrada para comparar, '
+                f'então não dá para dizer o que é novo e o que foi revisado.{atual}</p>'
                 "<p>A partir da próxima coleta que trouxer dados novos, esta página lista as observações novas e as "
                 "revisões, com o valor anterior e o novo.</p>"
                 + verificacao(None) + "</div>")

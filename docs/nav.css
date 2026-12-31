@@ -620,6 +620,17 @@ html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
   color: var(--busca-ink-2);
 }
 .busca-fundo .busca-vazio strong { display: block; font-size: 15px; color: var(--busca-ink); }
+/* EmptyState do Refy (Mapa 2, item 4) dentro da paleta: título, mensagem
+   curta e a ação de limpar a busca, nas classes do padrão .vazio. */
+.busca-fundo .busca-vazio .vazio-titulo { margin: 0; }
+.busca-fundo .busca-vazio .vazio-msg { margin: .3rem 0 0; font-size: 13px; }
+.busca-fundo .busca-vazio .vazio-acao { margin: .6rem 0 0; }
+.busca-fundo .vazio-botao {
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  color: var(--busca-ink); background: transparent;
+  border: 1px solid var(--busca-line); border-radius: 999px; padding: .35rem .9rem;
+}
+.busca-fundo .vazio-botao:hover { border-color: var(--busca-ink-3); }
 .busca-fundo .busca-rodape {
   display: flex;
   gap: 1.1rem;

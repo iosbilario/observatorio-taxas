@@ -7,7 +7,7 @@
 
 <!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
      produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-jRcc4Fw3twQzcy+GLqCFITcTUAqVPtM8bQAiILbDPGc='; connect-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-fvqnw0Tg8P/5M24wz/coxgdAnVH/js26HdNXxMv/kjY='; connect-src 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Gráfico — Observatório de Taxas</title>
@@ -91,6 +91,13 @@
   body.dados-abertos .chart-wrap { display: none; }
   body.dados-abertos .dados { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   body.dados-abertos .dados .rolagem { flex: 1 1 auto; min-height: 0; }
+  /* EmptyState do Refy (Mapa 2, item 4), na forma inline do embed:
+     título, mensagem curta e o próximo passo como ação. */
+  .vazio { margin: auto; max-width: 340px; text-align: left; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .vazio-titulo { margin: 0; font-weight: 700; font-size: 13px; }
+  .vazio-msg { margin: 4px 0 0; font-size: 12px; color: var(--mut); }
+  .vazio-acao { margin: 8px 0 0; font-size: 12px; }
+  .vazio-acao a { color: var(--tx); }
   .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
   .nojs a { color: inherit; }
 </style>
@@ -323,7 +330,9 @@
       }
       if (!pontos.length) {
         $("valor").textContent = "—"; $("delta").textContent = "";
-        $("wrap").innerHTML = '<div class="msg">Sem dados neste período.</div>';
+        $("wrap").innerHTML = '<div class="vazio"><p class="vazio-titulo">Sem dados neste período</p>' +
+          '<p class="vazio-msg">A série não tem observações no recorte pedido. A página da série mostra o histórico completo.</p>' +
+          '<p class="vazio-acao"><a href="https://observatoriodetaxas.tec.br/indicadores/" target="_blank" rel="noopener noreferrer">Ver os indicadores</a></p></div>';
         return;
       }
       if (pontos.length === 1) {

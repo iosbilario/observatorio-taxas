@@ -47,6 +47,12 @@
   var fecharBtn = fundo.querySelector("[data-busca-fechar]");
   var url = site.getAttribute("data-busca-url");
   if (!entrada || !resultados || !vazio || !url) return;
+  var limpar = fundo.querySelector("[data-busca-limpar]");
+  if (limpar) limpar.addEventListener("click", function () {
+    entrada.value = "";
+    render();
+    entrada.focus();
+  });
 
   var meta = site.getAttribute("data-meta-url") || "";
   var prefixo = meta.slice(0, meta.length - "data/meta.json".length);

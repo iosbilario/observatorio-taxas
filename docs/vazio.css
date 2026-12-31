@@ -1,0 +1,18 @@
+/* vazio.css — EmptyState do Refy Design (Mapa 2, item 4), portado para o
+   HTML/CSS estático do site com os tokens do Tema Vidro.
+
+   Família EmptyState (@refy-design/web 1.51.0): o vazio explica a
+   situação no título, diz o que acontece (ou por que está vazio) na
+   mensagem curta e oferece o próximo passo na ação, quando há um. A
+   mensagem não recebe foco; a ação, quando existe, é um link ou botão
+   comum. Caixa com borda (bordered, o padrão da família).
+
+   Ligada só nas páginas que têm estado vazio de verdade (hoje: o
+   ICE-UF, em scripts/build_combustiveis.py, via com_vazio de
+   scripts/build_correcao.py). A busca global e a página de mudanças
+   usam as mesmas classes e textos, cada uma na sua folha (nav.css e o
+   CSS da página), e o embed usa a forma inline dele. */
+.vazio{border:1px solid var(--linha);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.vazio-titulo{margin:0;font-weight:700;color:var(--papel)}
+.vazio-msg{margin:.3rem 0 0;color:var(--papel-70);max-width:60ch}
+.vazio-acao{margin:.6rem 0 0}

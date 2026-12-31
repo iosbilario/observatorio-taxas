@@ -115,3 +115,37 @@ class TestEventTimelineMudancas(unittest.TestCase):
     def test_eventos_agrupados_por_data_com_acao(self):
         self.assertIn("<time datetime=", self.html)
         self.assertIn("ver no GitHub", self.html)
+
+
+class TestEmptyState(unittest.TestCase):
+    def test_ice_uf_sem_dados(self):
+        html = ler("combustiveis/indice/2026-01/index.html")
+        self.assertIn('class="vazio"', html)
+        self.assertIn("Sem dados nesta edição: Amapá", html)
+        self.assertIn('class="vazio-acao"', html)
+
+    def test_busca_sem_resultado(self):
+        parcial = (ROOT / "partials" / "nav.html").read_text(encoding="utf-8")
+        self.assertIn('data-busca-vazio', parcial)
+        self.assertIn('class="vazio-titulo"', parcial)
+        self.assertIn('data-busca-limpar', parcial)
+        parcial_en = (ROOT / "partials" / "nav-en.html").read_text(encoding="utf-8")
+        self.assertIn('data-busca-limpar', parcial_en)
+        js = ler("busca.js")
+        self.assertIn('querySelector("[data-busca-limpar]")', js)
+
+    def test_embed_sem_dados(self):
+        html = ler("embed.html")
+        self.assertIn("Sem dados neste período", html)
+        self.assertIn('class="vazio-titulo"', html)
+
+    def test_mudancas_primeira_publicacao(self):
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "scripts"))
+        import build_mudancas as bm
+        html = bm.pagina({}, {})
+        self.assertIn('class="vazio"', html)
+        self.assertIn("Primeira publicação desta página", html)
+
+    def test_folha_do_padrao_existe(self):
+        self.assertTrue((DOCS / "vazio.css").exists())

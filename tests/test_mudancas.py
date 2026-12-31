@@ -249,7 +249,7 @@ class Pagina(unittest.TestCase):
 
     def test_primeira_publicacao_sem_base(self):
         html = bm.pagina({}, {"sha": SHA_B})
-        self.assertIn("Primeira publicação desta página.", html)
+        self.assertIn("Primeira publicação desta página", html)
         self.assertIn(f'{REPO_URL}/commit/{SHA_B}', html)
         self.assertNotIn("<table", html)
         sem_base = bm.pagina({"coletas": [dict(self.COLETA, base=None)]}, {})
