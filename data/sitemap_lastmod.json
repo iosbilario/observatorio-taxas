@@ -1,6 +1,6 @@
 {
  "https://observatoriodetaxas.tec.br/": {
-  "hash": "12c3492997db8a17",
+  "hash": "7b671cfe31749973",
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/acessibilidade/": {
@@ -448,8 +448,8 @@
   "lastmod": "2026-12-30"
  },
  "https://observatoriodetaxas.tec.br/comparador-renda-fixa/": {
-  "hash": "22133d5a54bee434",
-  "lastmod": "2026-12-30"
+  "hash": "d7ce2bd511940532",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/comparador/": {
   "hash": "4c320d50938c92bf",
@@ -1724,8 +1724,8 @@
   "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/": {
-  "hash": "3446730ef0f816a6",
-  "lastmod": "2026-12-30"
+  "hash": "a30f56a61f9982d2",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/ataque-dos-eua-a-cuba-dolar-e-combustiveis/": {
   "hash": "84d4590056700634",
@@ -1758,6 +1758,10 @@
  "https://observatoriodetaxas.tec.br/noticias/divida-bruta-pico-92-1-por-cento-2031-tesouro/": {
   "hash": "5cf86cf4e70c745d",
   "lastmod": "2026-12-29"
+ },
+ "https://observatoriodetaxas.tec.br/noticias/divida-federal-novembro-2026-juros-95-por-cento-da-alta/": {
+  "hash": "112cb718203b460d",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/el-nino-19-bilhoes-prejuizo-prevencao/": {
   "hash": "ff03b4bb61496c80",
@@ -1820,12 +1824,12 @@
   "lastmod": "2026-12-29"
  },
  "https://observatoriodetaxas.tec.br/noticias/pagina/2/": {
-  "hash": "ef8cdece97c82f45",
-  "lastmod": "2026-12-30"
+  "hash": "b61bf889363ad72d",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/pagina/3/": {
-  "hash": "cc2da86daef7b7e7",
-  "lastmod": "2026-12-30"
+  "hash": "313f6367b34c477c",
+  "lastmod": "2026-12-31"
  },
  "https://observatoriodetaxas.tec.br/noticias/ptax-dezembro-2026-dolar-do-contrato/": {
   "hash": "75a02b5edf921872",
