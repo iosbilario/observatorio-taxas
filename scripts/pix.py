@@ -6,7 +6,7 @@ alterado à mão: qualquer mudança invalida o CRC16 e o pagamento. Para trocar,
 gere um novo código no banco, cole aqui e rode:
 
     python scripts/pix.py                      # valida e mostra os campos
-    python scripts/gerar_qr_pix.py             # regenera docs/apoie/pix-qr.svg
+    python scripts/gerar_qr_pix.py             # regenera site/apoie/pix-qr.svg
 
 Validação (Manual de Padrões para Iniciação do Pix / BR Code, EMV MPM):
   - estrutura TLV completa, sem sobra;

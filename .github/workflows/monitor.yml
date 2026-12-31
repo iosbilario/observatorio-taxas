@@ -4,6 +4,10 @@
 # Com tentativas de hora em hora (e sob demanda via workflow_dispatch) consulta o SGS/BACEN,
 # atualiza os snapshots em data/ e o CHANGELOG.md, e commita/empurra de volta
 # SOMENTE quando algo mudou. Custo zero, idempotente.
+#
+# Só data/ e CHANGELOG.md entram no commit. O site (docs/) é gerado aqui para
+# atualizar o estado que mora em data/, mas não é versionado: quem publica é o
+# deploy.yml, que roda quando este workflow termina bem.
 # ============================================================================
 name: monitor
 
@@ -33,7 +37,7 @@ jobs:
       - name: Checkout
         # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        # Histórico completo: versoes_series.py lê no git log em que commit cada
+        # Histórico completo: o build_site.py lê no git log em que commit cada
         # série mudou (consulta por data histórica, /historico/).
         with:
           fetch-depth: 0
@@ -81,59 +85,12 @@ jobs:
       - name: Agenda de divulgações (IBGE e Banco Central)
         run: python scripts/fetch_calendario.py
 
-      - name: Gerar páginas programáticas de reajuste
-        run: python scripts/build_pages.py
-
-      - name: Gerar calculadora de correção monetária
-        run: python scripts/build_correcao.py
-
-      - name: Gerar a vitrine de indicadores (/indicadores/)
-        run: python scripts/build_indicadores.py
-
-      - name: Gerar o comparador e o simulador de CDI
-        run: python scripts/build_ferramentas.py
-
-      - name: Gerar os guias (/guias/)
-        run: python scripts/build_guias.py
-
-      - name: Evolução do contrato (/reajuste/evolucao/)
-        run: python scripts/build_evolucao.py
-
-      - name: Gerar "O que mudou nesta coleta?" (/mudancas/)
-        run: python scripts/build_mudancas.py
-
-      # Só refaz páginas e feed a partir de data/publicacoes.json. Registros
-      # novos nascem no passo da versão dos dados, quando o commit existe.
-      - name: Divulgações e RSS (/divulgacoes/, /feed.xml)
-        run: python scripts/build_divulgacoes.py
-
-      - name: Calendário de divulgações (/calendario/)
-        run: python scripts/build_calendario.py
-
-      - name: Assar boletim no HTML da landing e regenerar o sitemap
-        run: python scripts/render_index.py
-
-      # Depois dos geradores: build_pages.py e build_correcao.py reescrevem
-      # as páginas de reajuste e correção do zero a cada coleta, então o
-      # header precisa ser reaplicado aqui, senão some.
-      - name: Gerar o índice da busca global (docs/data/busca.json)
-        run: python scripts/build_busca.py
-
-      - name: Replicar o header de navegação em todas as páginas
-        run: python scripts/sync_nav.py
-
-      # ads.txt sempre; anúncios só com adsense.ativo + consentimento em
-      # config.yml (desligado por padrão). Nunca falha a coleta.
-      - name: AdSense (ads.txt e espaços de anúncio)
-        run: python scripts/adsense.py
-
-      # Depois de tudo que reescreve index.html/embed.html: recalcula os
-      # hashes sha256 dos scripts inline na CSP (sem 'unsafe-inline').
-      - name: Atualizar hashes de CSP dos scripts inline
-        run: python scripts/csp_hashes.py
-
-      - name: Gerar card social (og-image) com os números do dia
-        run: python scripts/build_og.py
+      # Retratos do Focus (BC, Olinda) e do Tesouro Direto (Tesouro
+      # Transparente). Em falha, mantêm o último guardado em data/.
+      - name: Retratos do Focus e do Tesouro Direto
+        run: |
+          python scripts/build_focus.py --coletar
+          python scripts/build_tesouro.py --coletar
 
       - name: Coletar estatísticas de acesso (GoatCounter)
         if: steps.opcionais.outputs.has_goatcounter == 'true'
@@ -141,7 +98,7 @@ jobs:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: python scripts/fetch_stats.py
 
-      # Número de estrelas do repositório para o header (docs/estrelas.js).
+      # Número de estrelas do repositório para o header (site/estrelas.js).
       # Só grava quando o número muda; nunca derruba a coleta.
       - name: Estrelas do repositório (API do GitHub)
         env:
@@ -152,7 +109,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/
+          git add data/
           [ -f CHANGELOG.md ] && git add CHANGELOG.md
           if git diff --cached --quiet; then
             echo "Nenhuma mudança — nada a commitar."
@@ -163,31 +120,18 @@ jobs:
             bash scripts/push_snapshot.sh
           fi
 
-      # Versão dos dados (docs/data/versao.json). Um commit não sabe o próprio
-      # hash: depois de commitar a coleta, grava qual commit tem os dados que o
-      # site serve e refaz o carimbo e o recibo de exemplo da capa com ele.
-      # O VAR carrega as séries desse commit e grava o mesmo hash no recibo.
-      # Também preenche o commit da coleta em mudancas.json e refaz /mudancas/
-      # com os links para o diff (build_mudancas + sync_nav para o menu).
-      # Divulgações: registra a leitura de cada competência nova com o commit
-      # dos dados (que agora existe) e refaz a ficha e a capa que apontam para ela.
-      - name: Versão dos dados (versao.json) + carimbo da capa
+      # Um commit não sabe o próprio hash, então o site é gerado depois de
+      # commitar a coleta: versao.json aponta para esse commit, o mudancas.json
+      # ganha o link do diff e cada competência nova de divulgação é registrada
+      # com ele. O que muda em data/ (inclusive as datas do sitemap) vai num
+      # segundo commit. docs/ fica no runner: é o deploy.yml que publica.
+      - name: Gerar o site e atualizar o estado em data/
         run: |
-          python scripts/versao_dados.py
-          python scripts/build_mudancas.py
-          python scripts/build_divulgacoes.py --registrar
-          python scripts/build_calendario.py
-          python scripts/versoes_series.py
-          python scripts/build_historico.py
-          python scripts/build_indicadores.py
-          python scripts/render_index.py
-          python scripts/build_busca.py
-          python scripts/sync_nav.py
-          python scripts/csp_hashes.py
-          git add data/ docs/
+          python scripts/build_site.py --gravar-estado
+          git add data/
           if git diff --cached --quiet; then
-            echo "Versão dos dados já em dia."
+            echo "Estado do site já em dia."
           else
-            git commit -m "chore: versão dos dados $(python -c 'import json;print(json.load(open("docs/data/versao.json"))["curto"])')"
+            git commit -m "chore: estado do site (dados do commit $(python -c 'import json;print(json.load(open("docs/data/versao.json"))["curto"])'))"
             bash scripts/push_snapshot.sh
           fi

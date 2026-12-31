@@ -27,9 +27,8 @@ pública removida ao final.
    editar workflow (o token do agente e o app do GitHub não têm permissão
    de workflows). Modo privado é o padrão em `scripts/admin_privado.py`.
 4. Validar a admin nova logado e deslogado, e uma coleta completa.
-5. PR final removendo `docs/admin/`, `docs/admin.js`,
-   `docs/data/stats.json`, `docs/data/backlinks.json`, `data/stats.json` e
-   `data/backlinks.json`, com 404 conferido nos caminhos antigos.
+5. PR final removendo `site/admin/`, `site/admin.js`,
+   `data/stats.json` e `data/backlinks.json`, com 404 conferido nos caminhos antigos.
 
 ## Limites honestos
 

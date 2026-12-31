@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Política de privacidade | Observatório de Taxas</title>
+<meta name="description" content="Quais dados o Observatório de Taxas coleta, quais serviços de terceiros usa, como funcionam os cookies de publicidade do Google e como desativá-los."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/privacidade/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Política de privacidade | Observatório de Taxas"/>
+<meta property="og:description" content="Quais dados o Observatório de Taxas coleta, quais serviços de terceiros usa, como funcionam os cookies de publicidade do Google e como desativá-los."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/privacidade/"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carimbo);margin:1.2rem 0 .3rem}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.8rem,4.8vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:.2em 0 .5em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.lead{font-size:1.05rem;color:var(--papel);margin:0 0 .7rem;max-width:62ch}
+.intro p{color:var(--papel-70);max-width:62ch;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0}
+.mut{color:var(--papel-45);font-size:.84rem}
+ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
+.card p{color:var(--papel-70);margin:0 0 .6rem}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+</style>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="../refy/tokens.css" />
+  <link rel="stylesheet" href="../tema.css" />
+  <script src="../tema.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css" />
+  <script src="../acessibilidade.js"></script>
+  <script src="../estrelas.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="../nav.js" defer></script>
+  <script src="../busca.js" defer></script>
+  <link rel="stylesheet" href="../toast.css" />
+  <script src="../toast.js" defer></script>
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+<div class="wrap">
+<main id="conteudo">
+<article>
+<header>
+<p class="eyebrow">Institucional</p>
+<h1>Política de privacidade</h1>
+</header>
+<div class="intro">
+<p class="lead">Esta política explica quais dados o Observatório de Taxas e o seu servidor MCP coletam, quais serviços de terceiros o site usa e como você pode controlar cookies de publicidade.</p>
+<p class="mut">Última atualização: <time datetime="2026-11-12">12 de novembro de 2026</time>.</p>
+</div>
+<section class="card" aria-labelledby="resp-t">
+<h2 id="resp-t">Responsável</h2>
+<p>Observatório de Taxas, mantido pela LBP Tecnologia. Contato: <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a>.</p>
+</section>
+<section class="card" aria-labelledby="coleta-t">
+<h2 id="coleta-t">O que o site coleta</h2>
+<ul class="lista">
+<li><strong>Contagem de visitas.</strong> O site usa o <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> para contar visitas por página, de forma agregada e sem cookies.</li>
+<li><strong>Nenhum cadastro.</strong> O site não tem login, não pede CPF, e-mail ou outros dados pessoais e não usa formulários que enviem dados a um servidor nosso.</li>
+<li><strong>Carta à redação.</strong> O formulário da página inicial apenas abre o seu programa de e-mail com a mensagem preenchida. Nada é enviado pelo site; recebemos só o e-mail que você decidir mandar.</li>
+<li><strong>Calculadoras.</strong> Os valores digitados nas calculadoras de reajuste e correção ficam no seu navegador e não são enviados.</li>
+<li><strong>Ditado nos campos.</strong> O botão de microfone que aparece junto aos campos de texto usa o reconhecimento de voz do seu navegador; o site não grava nem recebe o áudio. No Chrome, esse reconhecimento é feito por um serviço do Google.</li>
+<li><strong>Contribuições via Pix.</strong> O pagamento é feito no app do seu banco. O site não recebe dados bancários nem a confirmação da transferência.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="pub-t">
+<h2 id="pub-t">Publicidade e cookies de terceiros</h2>
+<p>O Observatório pode exibir anúncios do Google AdSense em algumas páginas informativas.</p>
+<ul class="lista">
+<li>Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas anteriores do usuário a este e a outros sites.</li>
+<li>Com os cookies de publicidade, o Google e seus parceiros podem veicular anúncios com base nas suas visitas a este site e a outros sites na internet.</li>
+<li>Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com/">Configurações de anúncios do Google</a> ou desativar o uso de cookies por alguns fornecedores terceiros em <a href="https://www.aboutads.info/choices/">www.aboutads.info</a>.</li>
+<li>Saiba <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de sites que usam seus serviços</a>.</li>
+</ul>
+<p>Para visitantes do Espaço Econômico Europeu, do Reino Unido e da Suíça, o site exibe uma mensagem de consentimento do Google antes de usar cookies de publicidade, conforme exigido pelo Google para esses países.</p>
+</section>
+<section class="card" aria-labelledby="host-t">
+<h2 id="host-t">Hospedagem e gráficos incorporados</h2>
+<p>O site é hospedado no GitHub Pages. O GitHub pode registrar dados técnicos de acesso, como o endereço IP, para segurança e funcionamento do serviço, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Declaração de Privacidade do GitHub</a>.</p>
+<p>Os gráficos para incorporar (Retransmissora) não usam cookies.</p>
+<p><strong>Navegação por face, só quando você pede.</strong> O recurso experimental de navegar com a face, no painel de acessibilidade, só liga depois que você lê a explicação no painel e confirma. Aí o navegador pede a sua permissão para a câmera e baixa os arquivos de detecção do próprio site (a biblioteca MediaPipe, auto-hospedada, sob a licença Apache 2.0). O processamento dos movimentos da cabeça acontece inteiro no seu aparelho: nenhuma imagem é enviada a servidor algum, nada é gravado e nenhuma empresa terceira participa. Ao desligar o recurso, fechar o painel ou sair da página, a câmera é liberada na hora, e ele nunca fica ligado para a próxima visita.</p>
+<p><strong>VLibras, só quando você pede.</strong> O botão de Libras usa o VLibras, o tradutor oficial e gratuito do governo federal. Nada dele carrega quando a página abre: só no seu toque no botão o navegador baixa o código do widget de vlibras.gov.br, servido pela rede de distribuição jsDelivr (cdn.jsdelivr.net), e se conecta aos serviços de tradução e de dicionário do VLibras (traducao2.vlibras.gov.br, dicionario2.vlibras.gov.br e repositorio.vlibras.gov.br). O que o avatar traduz é o texto público da própria página. O widget traz ainda um serviço de métricas de uso, o PostHog (us.i.posthog.com), que pede o seu consentimento dentro do próprio widget antes de registrar qualquer uso.</p>
+<p>A segurança do domínio também pode ser conferida fora daqui. No relatório de transparência do Google, a página do Safe Browsing mostra o status atual de observatoriodetaxas.tec.br, atualizado pelo próprio Google. <a href="https://transparencyreport.google.com/safe-browsing/search?url=observatoriodetaxas.tec.br">Consultar o status no Google Safe Browsing</a></p>
+</section>
+<section class="card" aria-labelledby="mcp-t">
+<h2 id="mcp-t">Servidor MCP (ChatGPT, Claude e outros assistentes)</h2>
+<ul class="lista">
+<li><strong>Dados recebidos:</strong> só os parâmetros de cada consulta (indicador, datas e, no cálculo, o valor). O servidor não recebe a conversa, o nome, o e-mail nem a conta do usuário no assistente, e não pede dados pessoais.</li>
+<li><strong>Finalidade:</strong> os parâmetros servem apenas para responder à consulta e não são gravados. Não há perfil de uso, publicidade nem venda de dados.</li>
+<li><strong>Registros técnicos:</strong> guardam apenas o nome da ferramenta, o resultado (sucesso ou código de erro), o tamanho da resposta e o tempo de execução, sem parâmetros e sem IP. Ficam no painel do provedor de hospedagem por 7 dias e depois são apagados.</li>
+<li><strong>Limite de uso:</strong> para evitar abusos, o endereço IP é convertido em um código irreversível, mantido só na memória por até um minuto e descartado quando o serviço reinicia.</li>
+<li><strong>Quem recebe:</strong> o servidor roda no Render (Render Services, Inc., Estados Unidos), que hospeda o serviço e pode tratar dados técnicos de conexão conforme a <a href="https://render.com/privacy">política dele</a>. Nenhum outro terceiro recebe dados do servidor MCP. O assistente que você usa (ChatGPT, Claude ou outro) trata a conversa conforme a política da respectiva empresa.</li>
+<li><strong>Seu controle:</strong> você pode desconectar o Observatório de Taxas a qualquer momento nas configurações do assistente. Como o servidor não guarda dados que identifiquem você, não há conta nem histórico para apagar. Dúvidas ou pedidos sobre seus dados, inclusive os previstos na LGPD: <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a>.</li>
+</ul>
+<p>Mais informações em <a href="https://observatoriodetaxas.tec.br/mcp/">observatoriodetaxas.tec.br/mcp</a>.</p>
+</section>
+<section class="card" aria-labelledby="dir-t">
+<h2 id="dir-t">Seus direitos</h2>
+<p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir informações sobre dados pessoais tratados por nós, sua correção ou eliminação. Como o site não mantém cadastro, os únicos dados pessoais que podemos ter são os de mensagens que você enviar por e-mail. Escreva para <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a>.</p>
+<p>Mudanças nesta política são publicadas nesta página e ficam registradas no <a href="https://github.com/iosbilario/observatorio-taxas/commits/main/site/privacidade/index.html">histórico do repositório</a>.</p>
+</section>
+</article>
+</main>
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</div>
+</body>
+</html>

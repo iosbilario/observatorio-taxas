@@ -49,7 +49,6 @@ import admin_privado
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.yml"
 DATA_DIR = ROOT / "data"
-DOCS_DATA_DIR = ROOT / "docs" / "data"  # espelho servido pelo GitHub Pages
 
 TIMEOUT = 30          # segundos por requisição
 PAUSA = 0.7           # entre chamadas: a API do GoatCounter limita a taxa (429)
@@ -665,7 +664,6 @@ def main() -> None:
         admin_privado.gravar("stats", stats)
     else:
         write_json(DATA_DIR / "stats.json", stats)
-        write_json(DOCS_DATA_DIR / "stats.json", stats)
     print(f"stats.json gravado: {pv_tudo} acessos all-time, {vis_tudo} visitantes, "
           f"{len(top)} páginas no Top, série de {len(serie_diaria)} dia(s).")
 

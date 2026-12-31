@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Imprensa | Observatório de Taxas</title>
+<meta name="description" content="A mesa de dados do Observatório de Taxas para jornalistas: o número conferido na fonte nos dias de divulgação, gráficos incorporáveis com crédito, a série histórica completa e o dataset aberto com DOI."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/imprensa/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Imprensa | Observatório de Taxas"/>
+<meta property="og:description" content="A mesa de dados do Observatório de Taxas para jornalistas: o número conferido na fonte nos dias de divulgação, gráficos incorporáveis com crédito, a série histórica completa e o dataset aberto com DOI."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/imprensa/"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carimbo);margin:1.2rem 0 .3rem}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.8rem,4.8vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:.2em 0 .5em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.lead{font-size:1.05rem;color:var(--papel);margin:0 0 .7rem;max-width:62ch}
+.intro p{color:var(--papel-70);max-width:62ch;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0}
+.mut{color:var(--papel-45);font-size:.84rem}
+ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
+.card p{color:var(--papel-70);margin:0 0 .6rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.grafico iframe{width:100%;height:320px;border:0;border-radius:8px;background:var(--campo)}
+.amostra-num{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.7rem,4.5vw,2.3rem);font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:.5rem 0 .3rem}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+</style>
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="../refy/tokens.css" />
+  <link rel="stylesheet" href="../tema.css" />
+  <script src="../tema.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css" />
+  <script src="../acessibilidade.js"></script>
+  <script src="../estrelas.js" defer></script>
+  <script src="../nav.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="../busca.js" defer></script>
+  <link rel="stylesheet" href="../toast.css" />
+  <script src="../toast.js" defer></script>
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+<div class="wrap">
+<main id="conteudo">
+
+<article>
+<header>
+<p class="eyebrow">Institucional</p>
+<h1>Imprensa</h1>
+</header>
+<div class="intro">
+<p class="lead">O Observatório de Taxas publica indicadores e preços de fontes oficiais, com cada número conferido na fonte que o produz. Esta página é a mesa de dados do projeto para jornalistas. Ela reúne o que sai pronto nos dias de divulgação, os gráficos que podem ser incorporados com crédito e o caminho curto para baixar os dados e citar a fonte.</p>
+<p class="mut">Página publicada em <time datetime="2026-12-29">29 de dezembro de 2026</time>.</p>
+</div>
+<section class="card" aria-labelledby="divulgacao-t">
+<h2 id="divulgacao-t">Nos dias de divulgação</h2>
+<p>Quando um indicador sai, a página dele no Observatório atualiza com o número novo e a coleta fica registrada, com data e hora. O pacote de cada divulgação traz o número conferido na fonte, o gráfico incorporável com a linha de crédito e a série histórica completa, para quem quer conferir a conta ou montar o próprio gráfico.</p>
+<ul class="lista">
+<li><strong>IPCA, do IBGE.</strong> A inflação do mês e o acumulado em 12 meses, com a abertura por grupo e por região.</li>
+<li><strong>Decisão do Copom, do Banco Central.</strong> A meta da Selic definida na reunião e o histórico da taxa.</li>
+<li><strong>PNAD Contínua, do IBGE.</strong> A taxa de desocupação do trimestre e a série histórica do emprego.</li>
+<li><strong>IGP-M, da FGV IBRE.</strong> A variação do mês e o acumulado em 12 meses, o índice que reajusta boa parte dos contratos de aluguel.</li>
+</ul>
+<p>Para receber o pacote por e-mail no dia da divulgação, escreva para a mesa de dados no endereço do fim desta página e peça para entrar no envio.</p>
+</section>
+<section class="card grafico" aria-labelledby="amostra-t">
+<h2 id="amostra-t">Amostra: o pacote do IGP-M de hoje, 29 de dezembro de 2026</h2>
+<p>É este pacote que chega por e-mail a quem está na lista da mesa de dados, no dia de cada divulgação. A amostra abaixo é a divulgação real de hoje, do jeito que saiu.</p>
+<p class="amostra-num">+0,43% em dezembro de 2026</p>
+<p>O IGP-M subiu 0,43% em dezembro, desacelerando do 1,24% de novembro, e fechou o ano com alta acumulada de 6,73%. Quem produz o índice é a FGV IBRE, e o Observatório confere o valor na série 189 do SGS do Banco Central.</p>
+<iframe data-segue-tema src="/embed.html?s=189&amp;tema=claro&amp;h=320" title="IGP-M, variação mensal: gráfico dos últimos 24 meses" loading="lazy"></iframe>
+<p class="mut">Dados: <a href="../indicadores/igp-m/">IGP-M no Observatório de Taxas</a>, com fonte oficial e histórico desde 2015.</p>
+<p>A leitura desta divulgação está no artigo de hoje, <a href="../noticias/igp-m-dezembro-2026-fecha-ano-6-73-por-cento/">IGP-M sobe 0,43% em dezembro e fecha 2026 em 6,73%</a>. O pacote traz ainda a série histórica completa para baixar, na <a href="../indicadores/igp-m/">página do IGP-M</a>.</p>
+</section>
+<section class="card" aria-labelledby="embeds-t">
+<h2 id="embeds-t">Gráficos prontos para incorporar</h2>
+<p>Os gráficos do Observatório podem ser publicados em outros sites, sem cadastro e sem custo. Cada embed mostra a fonte do dado e a linha de crédito, e o gráfico se atualiza sozinho a cada coleta nova.</p>
+<h3>Gráfico de uma série</h3>
+<p>A <a href="../retransmissora.html">Retransmissora</a> monta o código de incorporação de qualquer série, com o período e o tema escolhidos por você. O código sai com a linha de crédito abaixo, que liga para a página da série:</p>
+<p><em>Dados: IPCA no Observatório de Taxas, com fonte oficial e histórico desde 2015.</em></p>
+<h3>Calculadora de correção</h3>
+<p>A <a href="../embed-correcao.html">calculadora de correção monetária incorporável</a> é uma página enxuta, feita para iframe, que corrige um valor por IPCA, IGP-M, INPC ou IGP-DI. Ela mostra a fonte do índice e a placa de crédito do Observatório, que liga para a <a href="../correcao/">página completa da correção</a>.</p>
+<h3>Índice de combustíveis por estado</h3>
+<p>O <a href="../embed-indice.html">quadro incorporável do ICE-UF</a> traz o ranking mensal do Índice de Combustíveis por Estado: quanto a gasolina comum e o botijão pesam em cada estado em relação ao Brasil (Brasil = 100), calculado das médias mensais do Levantamento de Preços de Combustíveis da ANP, com a nota e os três componentes de cada estado. Ele mostra a fonte e a placa de crédito do Observatório, que liga para a <a href="../combustiveis/indice/">página completa do índice</a>, onde estão a metodologia, as edições arquivadas e os dados em JSON.</p>
+<p>A contrapartida do uso livre é manter a linha de crédito que acompanha cada embed.</p>
+</section>
+<section class="card" aria-labelledby="dados-t">
+<h2 id="dados-t">Dados abertos</h2>
+<p>O pacote completo fica na <a href="../dados/">página de dados abertos</a>, com as 49 séries em CSV e JSON e a procedência de cada uma. O mesmo pacote é republicado todo mês como dataset aberto e arquivado com DOI:</p>
+<ul class="lista">
+<li><strong>Zenodo.</strong> DOI de conceito <a href="https://doi.org/10.5281/zenodo.25758473" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25758473</a>, que resolve sempre para a versão mais recente do pacote.</li>
+<li><strong>Figshare.</strong> O <a href="https://doi.org/10.6084/m9.figshare.35510752" target="_blank" rel="noopener noreferrer">dataset</a>, sob o DOI 10.6084/m9.figshare.35510752, e a <a href="https://doi.org/10.6084/m9.figshare.c.8945494" target="_blank" rel="noopener noreferrer">coleção</a> que junta o dataset e os notebooks de análise, sob o DOI 10.6084/m9.figshare.c.8945494.</li>
+<li><strong>Kaggle.</strong> O <a href="https://www.kaggle.com/datasets/iosbilario/observatorio-de-taxas" target="_blank" rel="noopener noreferrer">dataset</a> e os notebooks públicos que analisam os dados.</li>
+<li><strong>Hugging Face.</strong> O <a href="https://huggingface.co/datasets/iosbilario/observatorio-de-taxas" target="_blank" rel="noopener noreferrer">dataset</a> no mesmo formato do pacote mensal.</li>
+</ul>
+<p>A licença muda conforme a fonte do dado (Banco Central, IBGE, FGV IBRE e ANP) e está descrita na página de dados e no arquivo de licenças que acompanha o pacote.</p>
+</section>
+<section class="card" aria-labelledby="citar-t">
+<h2 id="citar-t">Como citar</h2>
+<p>Em matéria e em relatório, a linha de crédito sugerida é esta:</p>
+<p><em>Fonte: Observatório de Taxas (observatoriodetaxas.tec.br), com dados do Banco Central do Brasil (SGS).</em></p>
+<p>Quando a série usada for de outro produtor, troque a fonte pela que aparece na página dela (IBGE, FGV IBRE ou ANP). Em trabalho acadêmico, cite o DOI de conceito do dataset, <a href="https://doi.org/10.5281/zenodo.25758473" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25758473</a>.</p>
+</section>
+<section class="card" aria-labelledby="contato-t">
+<h2 id="contato-t">Contato da mesa de dados</h2>
+<p>A mesa de dados atende pelo e-mail <a href="mailto:leandro.data.eng@gmail.com">leandro.data.eng@gmail.com</a>.</p>
+<p>Correção de um número, pedido de uma série que o site ainda não publica e o cadastro para receber o pacote das divulgações chegam pelo mesmo endereço. Quem mantém o Observatório é Leandro Borges Pereira, da LBP Tecnologia. A apresentação do projeto está na página <a href="../sobre/">Sobre e contato</a>.</p>
+</section>
+</article>
+
+</main>
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</div>
+</body>
+</html>

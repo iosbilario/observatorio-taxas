@@ -1,5 +1,5 @@
 """
-gerar_qr_pix.py — Gera docs/apoie/pix-qr.svg a partir de scripts/pix.py.
+gerar_qr_pix.py — Gera site/apoie/pix-qr.svg a partir de scripts/pix.py.
 
 Ferramenta de manutenção, NÃO roda no workflow (o SVG é versionado). Exige a
 biblioteca `segno` (pura Python, só para quem regenera):
@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pix import PAYLOAD, validar  # noqa: E402
 
-DESTINO = Path(__file__).resolve().parent.parent / "docs" / "apoie" / "pix-qr.svg"
+DESTINO = Path(__file__).resolve().parent.parent / "site" / "apoie" / "pix-qr.svg"
 
 
 def main() -> int:

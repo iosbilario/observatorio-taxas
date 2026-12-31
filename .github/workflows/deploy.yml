@@ -1,0 +1,79 @@
+# ============================================================================
+# deploy.yml — Gera o site e publica no GitHub Pages.
+#
+# O repositório guarda a fonte (site/, scripts/, data/); docs/ é a pasta de
+# build e só existe dentro deste job. Se a geração falhar, nada é publicado e o
+# site no ar continua sendo o anterior.
+#
+# Roda em push na main e quando uma coleta termina bem. Os commits dos robôs
+# usam o GITHUB_TOKEN, que não dispara `push`; por isso o workflow_run.
+#
+# Exige Settings → Pages → Source: GitHub Actions.
+# ============================================================================
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["monitor", "combustiveis", "taxas-juros", "backlinks"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um deploy por vez, sem interromper o que já começou.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (main)
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0       # versao.json e /historico/ saem do git log
+          persist-credentials: false
+
+      - name: Setup Python
+        # Mesmo SHA do monitor.yml.
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Gerar o site em docs/
+        run: python scripts/build_site.py
+
+      - name: Empacotar o site
+        # Pinado por SHA de commit (supply-chain). Tag: v5.0.1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: docs
+          include-hidden-files: true   # .well-known/security.txt
+
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deploy
+        # Pinado por SHA de commit (supply-chain). Tag: v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

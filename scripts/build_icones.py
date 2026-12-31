@@ -8,7 +8,7 @@ resultado da busca, o ícone precisa de uma URL própria que o Googlebot consiga
 baixar, quadrado e com lado múltiplo de 48 px
 (https://developers.google.com/search/docs/appearance/favicon-in-search).
 
-Gera em docs/, a partir do mesmo desenho do logo (quadrado escuro arredondado
+Gera em site/, a partir do mesmo desenho do logo (quadrado escuro arredondado
 e a linha dourada):
 
   favicon.svg           vetor, para navegadores modernos
@@ -31,7 +31,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-DOCS = Path(__file__).resolve().parent.parent / "docs"
+DOCS = Path(__file__).resolve().parent.parent / "site"
 FUNDO = "#0E1210"
 OURO = "#D9B54A"
 PONTOS = [(4, 22), (12, 14), (18, 18), (28, 6)]   # viewBox 0 0 32 32

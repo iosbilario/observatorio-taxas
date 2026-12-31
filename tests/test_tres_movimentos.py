@@ -91,12 +91,15 @@ class TestCustoDoCredito(unittest.TestCase):
 class TestPortasHistoricas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.anos = sorted({p["dt"].year for p in bq.serie(432)})
+        # Cada série tem página dos anos em que já há dado: em janeiro a Selic
+        # e o dólar têm o ano novo, e o IPCA e o salário mínimo ainda não.
+        cls.anos = {prefixo: sorted({p["dt"].year for p in bq.serie(codigo)})
+                    for prefixo, codigo in zip(PREFIXOS, (432, 1, 433, 1619))}
         cls.sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
 
     def test_uma_pagina_por_ano_e_serie_no_sitemap(self):
         for prefixo in PREFIXOS:
-            for ano in self.anos:
+            for ano in self.anos[prefixo]:
                 slug = f"{prefixo}-{ano}"
                 self.assertTrue((DOCS / slug / "index.html").is_file(), slug)
                 self.assertIn(f"https://observatoriodetaxas.tec.br/{slug}/",
@@ -104,7 +107,7 @@ class TestPortasHistoricas(unittest.TestCase):
 
     def test_titulos_curtos_e_link_para_o_rebobinar(self):
         for prefixo in PREFIXOS:
-            for ano in self.anos:
+            for ano in self.anos[prefixo]:
                 html = (DOCS / f"{prefixo}-{ano}" / "index.html").read_text(
                     encoding="utf-8")
                 titulo = re.search(r"<title>([^<]+)</title>", html).group(1)

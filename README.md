@@ -199,11 +199,11 @@ estático gerado por Python, sem React. Mesmo assim, só os tokens bastaram para
 redesenhar o site inteiro, hoje com 1.064 URLs, incluindo o tema Vidro do
 Refy aplicado num arquivo só:
 
-- [`docs/refy/tokens.css`](docs/refy/tokens.css) é o arquivo de tokens do
+- [`site/refy/tokens.css`](site/refy/tokens.css) é o arquivo de tokens do
   `@refy-design/web` 1.11.0, servido pelo próprio site (a CSP continua
   `style-src 'self'`);
-- [`docs/tema.css`](docs/tema.css) liga a paleta das páginas aos tokens do tema
-  ativo, e [`docs/tema.js`](docs/tema.js) troca o modo claro e o escuro e
+- [`site/tema.css`](site/tema.css) liga a paleta das páginas aos tokens do tema
+  ativo, e [`site/tema.js`](site/tema.js) troca o modo claro e o escuro e
   lembra a escolha;
 - as fontes (IBM Plex Serif, Manrope e Source Sans 3) vêm do pacote do Refy;
 - a animação do título da página inicial, palavra por palavra, segue a do
@@ -236,14 +236,14 @@ flowchart TD
   C --> D[("data/<br/>histórico e retratos versionados")]
   C2 --> D
   C3 --> D
-  D --> E["Geradores Python<br/>reajuste, correção, indicadores, juros,<br/>combustíveis, comparador, simulador,<br/>guias, notícias, sitemap"]
-  E --> F["docs/<br/>HTML + JSON"]
-  F --> G["GitHub Pages<br/>observatoriodetaxas.tec.br"]
+  S["site/<br/>páginas à mão, CSS, JS, imagens"] --> E
+  D --> E["build_site.py + geradores Python<br/>reajuste, correção, indicadores, juros,<br/>combustíveis, comparador, simulador,<br/>guias, notícias, sitemap"]
+  E --> F["docs/<br/>pasta de build, fora do Git"]
+  F -- "deploy.yml" --> G["GitHub Pages<br/>observatoriodetaxas.tec.br"]
   G --> H["IndexNow<br/>URLs alteradas"]
   G -- "/data/*.json" --> I["servidor_mcp/<br/>Render Free"]
   I --> J["ChatGPT, Claude<br/>e outros clientes MCP"]
   M{{"GitHub Actions<br/>monitor.yml, tentativas de hora em hora"}} -.-> C
-  M -.-> E
   M -. "commit + push" .-> D
   W{{"GitHub Actions<br/>taxas-juros.yml, quartas"}} -.-> C2
   W -. "commit + push" .-> D
@@ -251,13 +251,14 @@ flowchart TD
   X -. "commit + push" .-> D
 ```
 
-Quatro camadas, com papéis diferentes:
+Cinco camadas, com papéis diferentes:
 
 | Camada | Onde | O que é |
 | --- | --- | --- |
 | Origem oficial | API do SGS, serviço Olinda taxaJuros v2 e planilhas do LPC da ANP | O dado como a fonte oficial distribui. O Observatório não altera os valores. |
 | Histórico versionado | `data/` | Um arquivo por série, fundido por data a cada coleta, e os retratos das outras frentes (juros por instituição, combustíveis, Focus, Tesouro Direto). É o armazenamento canônico. |
-| Arquivos gerados | `docs/` | Páginas HTML, espelho dos JSONs e sitemap, reescritos a partir de `data/`. É o que o GitHub Pages publica. |
+| Fonte do site | `site/`, `partials/`, `scripts/` | Páginas mantidas à mão, CSS, JS, imagens e os geradores das demais páginas. |
+| Site gerado | `docs/` | Páginas HTML, cópia dos JSONs e sitemap. Não é versionado: o `deploy.yml` gera e publica no GitHub Pages depois de cada coleta e de cada push na `main`. |
 | Servidor MCP | `servidor_mcp/` | Lê os JSON publicados pelo site (cache de 10 min) e responde aos assistentes. Não consulta o SGS nem guarda estado. |
 
 **Git como histórico temporal.** O `monitor.yml` só commita quando algum
@@ -307,7 +308,7 @@ correção entre datas aplica as variações dos meses posteriores ao inicial at
 o final ([`fator_periodo`](scripts/build_correcao.py) em
 `scripts/build_correcao.py`). O comparador compõe Selic, CDI e IPCA mês a mês,
 e o simulador aplica o percentual do CDI à taxa DI de cada dia útil
-([`docs/calculos.js`](docs/calculos.js); metodologia em
+([`site/calculos.js`](site/calculos.js); metodologia em
 [`desenvolvimento/METODOLOGIA-FERRAMENTAS.md`](desenvolvimento/METODOLOGIA-FERRAMENTAS.md)). Os testes em [`tests/`](tests/) conferem a
 fórmula contra a série oficial do IPCA 12 meses (SGS 13522) e garantem que os
 valores publicados não mudam sem querer.
@@ -327,28 +328,10 @@ pip install --require-hashes -r requirements.txt
 
 ```bash
 python scripts/backfill.py                # opcional, uma vez: histórico desde 2015 (ou: backfill.py 2019)
-python scripts/fetch.py                   # coleta os pontos novos em data/ e docs/data/
+python scripts/fetch.py                   # coleta os pontos novos em data/
 python scripts/fetch_juros.py             # coleta semanal das taxas de juros por instituição (Olinda), em data/taxas_juros.json
 python scripts/fetch_combustiveis.py      # coleta dos preços de combustíveis (ANP) aos sábados e terças, em data/combustiveis.json
-python scripts/build_pages.py             # páginas de reajuste
-python scripts/build_correcao.py          # páginas de correção
-python scripts/build_indicadores.py       # /indicadores/ (uma página por série)
-python scripts/build_juros.py             # /taxas-de-juros/ (também roda dentro de build_indicadores.py)
-python scripts/build_combustiveis.py      # /combustiveis/ e páginas por estado (também roda dentro de build_indicadores.py)
-python scripts/build_ferramentas.py       # /comparador/ e /simulador-cdi/
-python scripts/build_calculadoras.py      # /calculadoras/, /comparador-renda-fixa/, /darf-em-atraso/, /emprestimos-e-financiamentos/ e /preco-medio/ (e docs/data/regras.json)
-python scripts/build_guias.py             # /guias/
-python scripts/build_noticias.py          # /noticias/ e /noticias/feed.xml
-python scripts/build_mudancas.py          # /mudancas/
-python scripts/build_divulgacoes.py       # /divulgacoes/
-python scripts/build_calendario.py        # /calendario/
-python scripts/build_historico.py         # /historico/
-python scripts/build_evolucao.py          # /reajuste/evolucao/
-python scripts/render_index.py            # perguntas do dia na página inicial + sitemap
-python scripts/sync_nav.py                # header, rodapé e tema claro/escuro em todas as páginas
-python scripts/adsense.py                 # ads.txt; anúncios só se ligados em config.yml
-python scripts/csp_hashes.py              # hashes da CSP
-python scripts/build_og.py                # card social (og-image.png)
+python scripts/build_site.py              # gera o site inteiro em docs/, sem rede
 python -m unittest discover -s tests -v   # testes
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
@@ -393,8 +376,8 @@ O status de cada execução fica na aba [Actions](https://github.com/iosbilario/
 - **Problema no site:** [issue](https://github.com/iosbilario/observatorio-taxas/issues) com o endereço,
   o navegador e o que aconteceu.
 - **Código:** abra um [pull request](https://github.com/iosbilario/observatorio-taxas/pulls).
-  Altere os geradores em `scripts/` (não o HTML gerado em `docs/reajuste/` e
-  `docs/correcao/`), rode o pipeline e os testes, e commite o resultado. O
+  Altere a fonte em `site/`, `scripts/` ou `partials/` (`docs/` é gerado e não
+  entra no commit), rode `python scripts/build_site.py` e os testes. O
   `validate.yml` confere isso no PR.
 - **Ideia de série ou ferramenta:** conte na
   [discussão aberta](https://github.com/iosbilario/observatorio-taxas/discussions/109),

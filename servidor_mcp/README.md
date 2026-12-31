@@ -166,7 +166,7 @@ Para refazer do zero:
 2. **New → Blueprint** → repositório `iosbilario/observatorio-taxas`, branch `main` (lê `render.yaml`, plano `free`). Deixar `OBS_MCP_HOSTS` e `OBS_MCP_OPENAI_CHALLENGE` vazios.
 3. `python -m servidor_mcp.conferir_endpoint https://<host>/mcp`.
 4. **Environment → Add variable**: `OBS_MCP_HOSTS` = host gerado, sem `https://`. Salvar e conferir de novo.
-5. Se o host não for `observatorio-taxas-mcp.onrender.com`, atualizar `plugin-openai/mcp.json` e `docs/mcp/index.html`.
+5. Se o host não for `observatorio-taxas-mcp.onrender.com`, atualizar `plugin-openai/mcp.json` e `site/mcp/index.html`.
 
 Domínio próprio (`mcp.observatoriodetaxas.tec.br`) é opcional. Antes de
 configurar, conferir se o plano do workspace cobra por domínio próprio.
@@ -203,7 +203,7 @@ Referência: [Submit a connector](https://claude.com/docs/connectors/building/su
 - [x] Servidor no ar em HTTPS, acessível pela internet pública
 - [x] Cada ferramenta com `title` e `readOnlyHint` (testado em `test_protocolo.py`)
 - [x] Teste como conector personalizado ([Customize → Connectors](https://claude.ai/customize/connectors) → **+** → **Add custom connector**; funciona também no plano Free): correção pela Selic de 2024-12 a 2025-12 conferida com o site em 12/11/2026
-- [x] Materiais: documentação ([/mcp/](https://observatoriodetaxas.tec.br/mcp/)), política de privacidade ([/privacidade/](https://observatoriodetaxas.tec.br/privacidade/)), contato de suporte, ícone (`docs/mcp/icone.png`)
+- [x] Materiais: documentação ([/mcp/](https://observatoriodetaxas.tec.br/mcp/)), política de privacidade ([/privacidade/](https://observatoriodetaxas.tec.br/privacidade/)), contato de suporte, ícone (`site/mcp/icone.png`)
 - [ ] Credenciais de teste: não se aplica (sem login); declarar no portal que o serviço é público
 - [ ] Portal de desenvolvedor do Claude → enviar o conector e confirmar o passo **Test & launch**. Conferir no portal se a submissão exige plano pago
 - [ ] Domínio do servidor correspondendo ao serviço: se a revisão pedir, configurar `mcp.observatoriodetaxas.tec.br`

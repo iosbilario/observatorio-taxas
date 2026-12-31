@@ -266,7 +266,6 @@ class Publicado(unittest.TestCase):
         import versao_dados as vd
         src = Path(vd.__file__).read_text(encoding="utf-8")
         self.assertIn(":(exclude)data/publicacoes.json", src)
-        self.assertIn(":(exclude)docs/data/publicacoes.json", src)
 
     def test_registrar_recusa_dados_diferentes_do_commit(self):
         with mock.patch.object(D, "dados_conferem", return_value=False), \

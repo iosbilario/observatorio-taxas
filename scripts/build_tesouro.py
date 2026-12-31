@@ -37,7 +37,6 @@ CKAN = ("https://www.tesourotransparente.gov.br/ckan/api/3/action/"
 CONJUNTO = ("https://www.tesourotransparente.gov.br/ckan/dataset/"
             "df56aa42-484a-4a59-8184-7676580c81e3")
 ARQUIVO = ROOT / "data" / "tesouro.json"
-ESPELHO = ROOT / "docs" / "data" / "tesouro.json"
 OUT = ROOT / "docs" / "tesouro-direto" / "index.html"
 
 FAMILIAS = ["Tesouro Selic", "Tesouro Prefixado", "Tesouro Prefixado com Juros Semestrais",
@@ -82,18 +81,21 @@ def coletar() -> dict:
             "conjunto": CONJUNTO, "data_base": dia, "titulos": titulos}
 
 
-def carregar() -> dict:
+def atualizar() -> None:
+    """Coleta e grava o retrato em data/ (passo do monitor.yml, --coletar). Em
+    falha de rede, mantém o último guardado."""
     try:
-        dados = coletar()
-        texto = json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
-        for arq in (ARQUIVO, ESPELHO):
-            arq.parent.mkdir(parents=True, exist_ok=True)
-            if not arq.exists() or arq.read_text(encoding="utf-8") != texto:
-                arq.write_text(texto, encoding="utf-8")
-        return dados
-    except Exception as exc:
-        print(f"[aviso] Tesouro: coleta falhou ({exc}); usando {ARQUIVO.name} guardado.")
-        return json.loads(ARQUIVO.read_text(encoding="utf-8"))
+        texto = json.dumps(coletar(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    except Exception as exc:  # noqa: BLE001 — rede fora ou fonte instável
+        print(f"[aviso] Tesouro: coleta falhou ({exc}); {ARQUIVO.name} mantido.")
+        return
+    if not ARQUIVO.exists() or ARQUIVO.read_text(encoding="utf-8") != texto:
+        ARQUIVO.write_text(texto, encoding="utf-8")
+
+
+def carregar() -> dict:
+    """Retrato guardado. A geração da página não acessa a rede."""
+    return json.loads(ARQUIVO.read_text(encoding="utf-8"))
 
 
 def pagina(dados: dict) -> str:
@@ -165,4 +167,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--coletar" in sys.argv:
+        atualizar()
+    else:
+        main()

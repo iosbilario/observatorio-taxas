@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "iosbilario/observatorio-taxas"
-SAIDAS = [ROOT / "data" / "github.json", ROOT / "docs" / "data" / "github.json"]
+SAIDAS = [ROOT / "data" / "github.json"]
 LIMITE_BYTES = 512 * 1024
 
 

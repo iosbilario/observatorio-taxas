@@ -135,6 +135,10 @@ function cenario(search) {
   return { els, classes };
 }
 
+function pontos(codigo) {
+  return JSON.parse(fs.readFileSync(path.join(dataDir, codigo + "_history.json"), "utf8")).length;
+}
+
 function fatorEsperado(codigo, i0, i1) {
   const pts = JSON.parse(fs.readFileSync(path.join(dataDir, codigo + "_history.json"), "utf8"))
     .map((p) => {
@@ -152,6 +156,8 @@ function valorDoResultado(resHtml) {
   return mm ? parseFloat(mm[1].replace(/\./g, "").replace(",", ".")) : null;
 }
 
+// Tamanho das séries nos dados do dia: cresce um mês a cada divulgação.
+const N_IPCA = pontos(433), N_INPC = pontos(188);
 const checks = [];
 function confere(nome, ok) { checks.push([nome, !!ok]); }
 
@@ -161,12 +167,12 @@ function confere(nome, ok) { checks.push([nome, !!ok]); }
   confere("A: tema claro aplicado pelo parâmetro", classes.has("claro"));
   confere("A: índice do parâmetro selecionado", els.indice.value === "ipca");
   confere("A: fonte vira IBGE", els.fonte.textContent === "Fonte: IBGE, via SGS/Banco Central do Brasil");
-  confere("A: meses preenchidos (143 em cada seletor)",
-    els.de._options.length === 143 && els.ate._options.length === 143);
-  confere("A: padrão de 12 meses até o fim", els.de.value === "130" && els.ate.value === "142");
+  confere(`A: meses preenchidos (${N_IPCA} em cada seletor)`,
+    els.de._options.length === N_IPCA && els.ate._options.length === N_IPCA);
+  confere("A: padrão de 12 meses até o fim", els.de.value === String(N_IPCA - 13) && els.ate.value === String(N_IPCA - 1));
   els.valor.value = "1.000,00";
   els["calc-form"].fire("submit");
-  const esperado = 1000 * fatorEsperado(433, 130, 142);
+  const esperado = 1000 * fatorEsperado(433, N_IPCA - 13, N_IPCA - 1);
   const obtido = valorDoResultado(els.res.innerHTML);
   confere("A: resultado anuncia a correção pelo IPCA",
     els.res.innerHTML.startsWith("Valor corrigido: <strong>R$ ") && els.res.innerHTML.includes("IPCA acumulado no período: "));
@@ -186,7 +192,7 @@ function confere(nome, ok) { checks.push([nome, !!ok]); }
   els.indice.value = "inpc";
   els.indice.fire("change");
   confere("B: trocar o índice atualiza a fonte", els.fonte.textContent === "Fonte: IBGE, via SGS/Banco Central do Brasil");
-  confere("B: trocar o índice repreenche os meses", els.de._options.length === 143 && els.ate._options.length === 143);
+  confere("B: trocar o índice repreenche os meses", els.de._options.length === N_INPC && els.ate._options.length === N_INPC);
 }
 
 let ok = true;

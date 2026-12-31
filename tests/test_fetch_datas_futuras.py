@@ -77,7 +77,7 @@ class DatasFuturas(unittest.TestCase):
         historico = [{"data": dia(d), "valor": meta(d)} for d in tem]
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
-            (r / "data").mkdir(); (r / "docs" / "data").mkdir(parents=True)
+            (r / "data").mkdir()
             (r / "data" / "432_history.json").write_text(json.dumps(historico))
             cfg = {"base_url": "x", "series": [{"codigo": 432, "nome": "Meta Selic (% a.a.)"}]}
 
@@ -86,7 +86,7 @@ class DatasFuturas(unittest.TestCase):
                 def now(cls, tz=None):
                     return datetime(2026, 11, 25, 15, 0, tzinfo=tz)
 
-            with mock.patch.multiple(fetch, DATA_DIR=r / "data", DOCS_DATA_DIR=r / "docs" / "data",
+            with mock.patch.multiple(fetch, DATA_DIR=r / "data",
                                      CHANGELOG_PATH=r / "CHANGELOG.md", load_config=lambda: cfg,
                                      fetch_pontos=lambda base, cod, **kw: sgs(**kw), datetime=Relogio), \
                     mock.patch("builtins.print"):

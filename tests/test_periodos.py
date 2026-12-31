@@ -8,6 +8,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -54,7 +55,8 @@ class TestPeriodos(unittest.TestCase):
         self.assertIn(bp.url_mes(self.ano, self.mes), html)
 
     def test_todos_os_meses_e_anos_no_sitemap(self):
-        sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        # "março" sai escapado no <loc>.
+        sitemap = unquote((DOCS / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn(bp.url_mes(self.ano, self.mes), sitemap)
         self.assertIn(bp.url_ano(self.ano), sitemap)
         self.assertIn(bp.url_mes(*self.meses[0]), sitemap)

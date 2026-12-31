@@ -180,7 +180,7 @@ class TestDemonstrativo(unittest.TestCase):
           return {ok, falta, fora, urls};""", hist=hist, sha=SHA, urls=[])
         self.assertTrue(r["ok"]["ok"])
         self.assertAlmostEqual(r["ok"]["fator"], 1.01 ** 12, places=12)
-        self.assertEqual(r["urls"], [f"https://raw.githubusercontent.com/iosbilario/observatorio-taxas/{SHA}/docs/data/433_history.json"])
+        self.assertEqual(r["urls"], [f"https://raw.githubusercontent.com/iosbilario/observatorio-taxas/{SHA}/data/433_history.json"])
         self.assertEqual(r["falta"], {"ok": False, "motivo": "competencia_indisponivel"})
         self.assertEqual(r["fora"], {"ok": False, "motivo": "versao_indisponivel"})
 

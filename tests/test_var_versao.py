@@ -48,12 +48,15 @@ class RepoDuasVersoes:
     def __enter__(self):
         self.tmp = tempfile.TemporaryDirectory()
         r = Path(self.tmp.name)
-        (r / "docs" / "data").mkdir(parents=True)
+        (r / "docs" / "data").mkdir(parents=True)     # o site gerado, fora do Git
+        (r / "data").mkdir()
+        (r / ".gitignore").write_text("/docs/\n")
         git(r, "init", "-q")
-        (r / "docs/data/433_history.json").write_text(serie(V1))
+        (r / "data/433_history.json").write_text(serie(V1))
         git(r, "add", "-A"); git(r, "commit", "-qm", "v1")
         self.sha1 = git(r, "rev-parse", "HEAD")
-        (r / "docs/data/433_history.json").write_text(serie(V2))
+        for pasta in ("data", "docs/data"):
+            (r / pasta / "433_history.json").write_text(serie(V2))
         git(r, "add", "-A"); git(r, "commit", "-qm", "v2 revisa jan/2025")
         self.sha2 = git(r, "rev-parse", "HEAD")
         self.raiz = r
@@ -65,8 +68,8 @@ class RepoDuasVersoes:
 
 def nucleo(raiz: Path, js: str) -> dict:
     """Roda `js` em node com V = var-nucleo.js e um lerJson que resolve
-    raw.githubusercontent.com/<repo>/<sha>/docs/data/X por `git show` e
-    data/X pelo working tree de `raiz`."""
+    raw.githubusercontent.com/<repo>/<sha>/data/X por `git show` e
+    data/X pelo site gerado em `raiz`/docs."""
     prog = f"""
 const V = require({json.dumps(str(DOCS / "var-nucleo.js"))});
 const {{ execFileSync }} = require("child_process");
@@ -155,10 +158,12 @@ return { i, a: V.mesesEntre(i.a1, i.a2), b: V.mesesEntre(i.b1, i.b2),
 
 class VersaoDosDados(unittest.TestCase):
 
-    def test_commit_dos_dados_ignora_commits_que_so_mudam_versao_json(self):
+    def test_commit_dos_dados_ignora_commits_que_so_mudam_o_estado_do_site(self):
         with RepoDuasVersoes() as r:
             self.assertTrue(vd.grava(r.raiz))
-            git(r.raiz, "add", "-A"); git(r.raiz, "commit", "-qm", "versão dos dados")
+            for nome in ("sitemap_lastmod", "mudancas", "publicacoes", "calendario"):
+                (r.raiz / f"data/{nome}.json").write_text("{}")
+            git(r.raiz, "add", "-A"); git(r.raiz, "commit", "-qm", "estado do site")
             self.assertEqual(vd.commit_dos_dados(r.raiz)[0], r.sha2)
             self.assertFalse(vd.grava(r.raiz))          # idempotente
             v = json.loads((r.raiz / "docs/data/versao.json").read_text())

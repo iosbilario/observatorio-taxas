@@ -58,7 +58,6 @@ import admin_privado
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-DOCS_DATA_DIR = ROOT / "docs" / "data"  # espelho servido pelo GitHub Pages
 CONHECIDOS_PATH = DATA_DIR / "backlinks-conhecidos.json"
 CSV_PATH = DATA_DIR / "backlinks-search-console.csv"
 STATS_PATH = DATA_DIR / "stats.json"
@@ -368,7 +367,6 @@ def grava(snapshot: dict) -> None:
         admin_privado.gravar("backlinks", snapshot)
         return
     write_json(DATA_DIR / "backlinks.json", snapshot)
-    write_json(DOCS_DATA_DIR / "backlinks.json", snapshot)
 
 
 # --------------------------------------------------------------------------- #

@@ -10,7 +10,7 @@ COPOM) são descartados, igual ao scripts/fetch.py.
 
 Séries diárias muito longas podem deixar o JSON grande demais para o site
 estático. Se um history passar de MAX_KB, seu alcance é reduzido para 2019 e o
-fato é registrado em docs/llms.txt.
+fato é registrado em site/llms.txt.
 
 NÃO mexe no CHANGELOG.md — backfill é silencioso. A partir daí, scripts/fetch.py
 mantém a série em dia e registra apenas as mudanças novas.
@@ -34,7 +34,7 @@ WINDOW_DAYS = 1800          # ~5 anos: bem sob o limite do SGS, resposta mais le
 TENTATIVAS = 3             # retries por janela (a API do SGS oscila com timeout/502)
 MAX_KB = 300               # acima disso, série diária é reduzida para 2019
 CORTE_REDUZIDO = date(2019, 1, 1)
-LLMS_PATH = F.ROOT / "docs" / "llms.txt"
+LLMS_PATH = F.ROOT / "site" / "llms.txt"
 
 
 def janelas(inicio: date, fim: date):

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>API pública de dados (Swagger) | Observatório de Taxas</title>
+<meta name="description" content="A API pública e gratuita do Observatório de Taxas em página interativa: navegue pela especificação OpenAPI, veja o formato de cada arquivo de dados e teste as chamadas no navegador, sem chave e sem cadastro."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/api/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Selos e auditorias | Observatório de Taxas"/>
+<meta property="og:description" content="A API pública e gratuita do Observatório de Taxas em página interativa: navegue pela especificação OpenAPI, veja o formato de cada arquivo de dados e teste as chamadas no navegador, sem chave e sem cadastro."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/api/"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:1180px;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carimbo);margin:1.2rem 0 .3rem}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.8rem,4.8vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:.2em 0 .5em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.lead{font-size:1.05rem;color:var(--papel);margin:0 0 .7rem;max-width:62ch}
+.intro p{color:var(--papel-70);max-width:62ch;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0}
+.mut{color:var(--papel-45);font-size:.84rem}
+ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
+.card p{color:var(--papel-70);margin:0 0 .6rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+.api-ui{background:#fff;color:#3b4151;border-radius:10px;padding:.5rem 1rem 1rem;margin:1.2rem 0}
+.api-ui .swagger-ui{font-family:Archivo,system-ui,sans-serif}
+</style>
+  <!-- Swagger UI 5.36.0 (pacote swagger-ui-dist, licença Apache-2.0 em
+       swagger-ui-license.txt), auto-hospedado aqui com a versão fixada:
+       swagger-ui-bundle.js e swagger-ui.css. Para atualizar, troque os dois
+       arquivos pelos da versão nova do pacote. -->
+  <link rel="stylesheet" href="swagger-ui.css" />
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="../refy/tokens.css" />
+  <link rel="stylesheet" href="../tema.css" />
+  <script src="../tema.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css" />
+  <script src="../acessibilidade.js"></script>
+  <script src="../estrelas.js" defer></script>
+  <script src="../nav.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="../busca.js" defer></script>
+  <link rel="stylesheet" href="../toast.css" />
+  <script src="../toast.js" defer></script>
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+
+<div class="wrap">
+<main id="conteudo">
+<article>
+<header>
+<p class="eyebrow">Dados abertos</p>
+<h1>API pública de dados</h1>
+</header>
+<div class="intro">
+<p class="lead">Todos os arquivos de dados do Observatório de Taxas, descritos numa especificação OpenAPI que dá para navegar e testar aqui mesmo. A API é pública e gratuita, sem chave e sem cadastro. Cada endereço devolve o arquivo inteiro, em JSON ou CSV, no mesmo formato que a <a href="../dados/">página de dados</a> oferece para baixar.</p>
+<p>Quem prefere o arquivo cru tem a <a href="../openapi.json">especificação OpenAPI 3.0 (openapi.json)</a>. As licenças de cada conjunto estão na página de dados e no <a href="https://github.com/iosbilario/observatorio-taxas/blob/main/LICENSE-DADOS.md">LICENSE-DADOS.md</a> do repositório. A interface abaixo é o Swagger UI, que lê a especificação do próprio site, então o que aparece aqui é sempre a versão publicada.</p>
+</div>
+<section aria-label="Especificação interativa da API">
+<div class="api-ui" id="swagger-ui"></div>
+<noscript><p class="mut">A interface interativa precisa de JavaScript. Sem ele, a especificação continua aberta em <a href="../openapi.json">openapi.json</a>.</p></noscript>
+</section>
+</article>
+</main>
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</div>
+<script src="swagger-ui-bundle.js"></script>
+<script src="api.js"></script>
+</body>
+</html>

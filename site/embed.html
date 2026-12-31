@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+
+<!-- Segurança: SEM frame-ancestors e SEM guard anti-frame — ser embutível é o
+     produto desta página. O CSP abaixo só tranca o resto (self + inline próprio). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Gráfico — Observatório de Taxas</title>
+<style>
+  /* Fontes de sistema por design: a tipografia da marca vive no site, não dentro
+     do iframe de terceiros. Peso da página (sem dados) bem abaixo de 60KB. */
+  :root {
+    --alta: #3FD68F; --queda: #E4574F;
+    --bg: #0E1210; --tx: #E9E6DC; --mut: rgba(233,230,220,.55);
+    --line: rgba(233,230,220,.14); --chart: rgba(233,230,220,.78); --dot: #E9E6DC;
+    --plaq-bg: rgba(233,230,220,.08);
+  }
+  body.claro {
+    --bg: #FFFFFF; --tx: #1A1A1A; --mut: rgba(26,26,26,.66); /* 5,6:1 (WCAG AA) */
+    --line: rgba(26,26,26,.12); --chart: rgba(26,26,26,.78); --dot: #1A1A1A;
+    --plaq-bg: rgba(26,26,26,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--tx); overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; padding: 12px 14px 10px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .titulo { font-size: 14px; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.25; }
+  .ref { font-size: 11px; color: var(--mut); white-space: nowrap; }
+  .valor-linha { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 4px; flex-wrap: wrap; }
+  .valor { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .delta.up { color: var(--alta); } .delta.down { color: var(--queda); } .delta.flat { color: var(--mut); }
+  .delta .cap { color: var(--mut); font-weight: 400; }
+  .chart-wrap { position: relative; flex: 1 1 auto; min-height: 40px; margin-top: 2px; }
+  /* Régua da família Charts do Refy (Mapa 2, item 1): legenda nomeada com a
+     unidade do eixo vertical, e a descrição textual do gráfico (mínimo,
+     máximo e último valor, com as datas) sob o rodapé do embed. */
+  .legenda { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mut); margin: 1px 0 0; flex-wrap: wrap; }
+  .legenda-marca { width: 14px; height: 0; border-top: 2px solid var(--chart); border-radius: 2px; flex: none; }
+  .legenda-nome { color: var(--tx); font-weight: 600; }
+  .graf-desc { font-size: 10px; color: var(--mut); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  /* Skeleton do Refy (Mapa 2, item 5): a estrutura que segura o lugar do
+     gráfico enquanto os dados chegam, com a forma do conteúdo final, para
+     a página não pular quando ele entra. Some junto com o innerHTML que o
+     desenho escreve; com movimento reduzido, fica estático. */
+  .esq { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; }
+  .esq-valor { width: 34%; height: 22px; border-radius: 5px; background: var(--plaq-bg); }
+  .esq-graf { flex: 1 1 auto; border-radius: 5px; background: var(--plaq-bg); animation: esq-pulso 1.2s ease-in-out infinite alternate; }
+  @keyframes esq-pulso { from { opacity: .45; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .esq-graf { animation: none; } }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Segmented do Refy (Mapa 2, item 6): um grupo, uma seleção, rótulos
+     curtos. As opções são rádios nativos do mesmo nome: quem move o foco
+     com as setas é o navegador, porque o embed não chama a API de foco
+     nem define ordem de tabulação própria (contrato da auditoria de
+     acessibilidade de 19/12/2026). O rádio fica invisível sobre o
+     rótulo, e o estado marcado aparece no texto ao lado dele. */
+  .seg { display: flex; gap: 2px; flex-wrap: wrap; width: max-content; max-width: 100%; margin: 4px 0 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--plaq-bg); }
+  .seg[hidden] { display: none; }
+  .seg-op { position: relative; display: inline-flex; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .seg-rotulo { font-size: 11px; line-height: 1.5; border-radius: 999px; color: var(--mut); padding: 2px 9px; }
+  .seg input:checked + .seg-rotulo { background: var(--tx); color: var(--bg); font-weight: 700; }
+  .seg input:focus-visible + .seg-rotulo { outline: 2px solid var(--dot); outline-offset: 1px; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ax { fill: var(--mut); font-size: 10px; font-variant-numeric: tabular-nums; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .serie { fill: none; stroke: var(--chart); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .lastdot { fill: var(--dot); }
+  .cursor { stroke: var(--mut); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+  .cursor-dot { fill: var(--dot); opacity: 0; }
+  .tip {
+    position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, -120%);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px;
+    font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 18px -8px rgba(0,0,0,.5);
+  }
+  .tip .d { color: var(--mut); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+  .fonte { font-size: 10px; color: var(--mut); }
+  /* A plaquinha: assinatura do produto, sempre visível. */
+  .plaq {
+    font-size: 10px; font-weight: 600; letter-spacing: .02em; text-decoration: none; color: var(--tx);
+    background: var(--plaq-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+    white-space: nowrap; opacity: .9;
+  }
+  .plaq:hover { opacity: 1; }
+  .plaq b { font-weight: 700; }
+  .msg { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 13px; text-align: center; }
+  /* Dados em tabela (auditoria de acessibilidade de 19/12/2026, G1): o
+     resumo do aria-label continua no SVG, e a tabela completa dos pontos
+     mora neste <details>, fechado por padrão para não mudar o visual do
+     embed. Aberto, o gráfico sai de cena e a tabela rola dentro do iframe. */
+  .dados { margin-top: 6px; }
+  .dados summary { font-size: 11px; font-weight: 600; color: var(--mut); cursor: pointer; width: max-content; padding: 2px 0; }
+  .dados summary:hover, .dados summary:focus-visible { color: var(--tx); }
+  .dados .rolagem { overflow: auto; margin-top: 4px; }
+  .dados table { border-collapse: collapse; width: 100%; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .dados caption { text-align: left; font-weight: 700; color: var(--tx); padding: 4px 0; }
+  .dados th, .dados td { padding: 2px 8px 2px 0; text-align: left; border-bottom: 1px solid var(--line); }
+  .dados th { color: var(--mut); font-weight: 600; }
+  .dados .num { text-align: right; }
+  body.dados-abertos .chart-wrap { display: none; }
+  body.dados-abertos .dados { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.dados-abertos .dados .rolagem { flex: 1 1 auto; min-height: 0; }
+  /* EmptyState do Refy (Mapa 2, item 4), na forma inline do embed:
+     título, mensagem curta e o próximo passo como ação. */
+  .vazio { margin: auto; max-width: 340px; text-align: left; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .vazio-titulo { margin: 0; font-weight: 700; font-size: 13px; }
+  .vazio-msg { margin: 4px 0 0; font-size: 12px; color: var(--mut); }
+  .vazio-acao { margin: 8px 0 0; font-size: 12px; }
+  .vazio-acao a { color: var(--tx); }
+  /* Embed baixo (a Retransmissora aceita a partir de 220px): o gráfico e
+     "Ver os dados em tabela" têm prioridade. A legenda e a descrição saem
+     da tela e continuam para o leitor de tela; o seletor de período sai. */
+  @media (max-height: 300px) {
+    .legenda, .graf-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .seg { display: none; }
+  }
+  .nojs { padding: 16px; text-align: center; color: var(--mut); font-size: 13px; }
+  .nojs a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <p class="titulo" id="titulo">Observatório de Taxas</p>
+    <span class="ref" id="ref"></span>
+  </div>
+  <div class="valor-linha">
+    <span class="valor" id="valor">—</span>
+    <span class="delta flat" id="delta"></span>
+  </div>
+  <div class="legenda"><span class="legenda-marca" aria-hidden="true"></span><span class="legenda-nome" id="legenda-txt"></span><span id="eixo-y"></span></div>
+  <div class="seg" role="radiogroup" aria-label="Período do gráfico" id="seg" hidden>
+    <label class="seg-op"><input type="radio" name="seg-periodo" id="seg-op-6" value="6"><span class="seg-rotulo">6 meses</span></label>
+    <label class="seg-op"><input type="radio" name="seg-periodo" id="seg-op-12" value="12"><span class="seg-rotulo">1 ano</span></label>
+    <label class="seg-op"><input type="radio" name="seg-periodo" id="seg-op-24" value="24" checked><span class="seg-rotulo">2 anos</span></label>
+    <label class="seg-op"><input type="radio" name="seg-periodo" id="seg-op-60" value="60"><span class="seg-rotulo">5 anos</span></label>
+    <label class="seg-op"><input type="radio" name="seg-periodo" id="seg-op-0" value="0"><span class="seg-rotulo">Tudo</span></label>
+  </div>
+  <div class="chart-wrap" id="wrap" aria-busy="true">
+    <div class="esq" aria-hidden="true"><div class="esq-valor"></div><div class="esq-graf"></div></div>
+    <span class="so-leitor" role="status">Carregando…</span>
+  </div>
+  <div class="foot">
+    <span class="fonte" id="fonte">Fonte: SGS/Banco Central do Brasil</span>
+    <a class="plaq" id="plaq" href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">dados: <strong>Observatório de Taxas</strong></a>
+  </div>
+  <p class="graf-desc" id="graf-desc"></p>
+  <details class="dados" id="dados" hidden>
+    <summary>Ver os dados em tabela</summary>
+    <div class="rolagem" id="dados-rolagem"></div>
+  </details>
+
+  <noscript>
+    <div class="nojs">
+      Gráfico interativo do Observatório de Taxas.<br />
+      Ative o JavaScript ou veja em
+      <a href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener noreferrer">observatoriodetaxas.tec.br</a>.
+    </div>
+  </noscript>
+
+  <script>
+  "use strict";
+  (function () {
+    // Formatação por série (auto-contido: só o history.json é buscado).
+    var META = {
+      432: { nome: "Meta Selic", suf: "% a.a.", casas: 2 },
+      1178: { nome: "Selic anualizada", suf: "%", casas: 2 },
+      4390: { nome: "Selic no mês", suf: "%", casas: 2 },
+      226: { nome: "TR", suf: "%", casas: 4 },
+      25: { nome: "Poupança (regra até 2012)", suf: "%", casas: 4 },
+      433: { nome: "IPCA no mês", suf: "%", casas: 2, prod: "IBGE" },
+      13522: { nome: "IPCA 12 meses", suf: "%", casas: 2, prod: "IBGE" },
+      188: { nome: "INPC no mês", suf: "%", casas: 2, prod: "IBGE" },
+      189: { nome: "IGP-M no mês", suf: "%", casas: 2, prod: "FGV IBRE" },
+      190: { nome: "IGP-DI no mês", suf: "%", casas: 2, prod: "FGV IBRE" },
+      1: { nome: "Dólar (USD/BRL)", pref: "R$ ", casas: 4 },
+      10813: { nome: "Dólar compra", pref: "R$ ", casas: 4 },
+      21619: { nome: "Euro (EUR/BRL)", pref: "R$ ", casas: 4 },
+      24363: { nome: "IBC-Br", casas: 2 },
+      24369: { nome: "Desemprego (PNAD)", suf: "%", casas: 1, prod: "IBGE" },
+      195: { nome: "Poupança (regra desde 2012)", suf: "%", casas: 4 },
+      4389: { nome: "CDI anualizado", suf: "% a.a.", casas: 2, prod: "B3" },
+      4391: { nome: "CDI no mês", suf: "%", casas: 2, prod: "B3" },
+      256: { nome: "TJLP", suf: "% a.a.", casas: 2 },
+      7478: { nome: "IPCA-15 no mês", suf: "%", casas: 2, prod: "IBGE" },
+      20539: { nome: "Saldo de crédito", pref: "R$ ", suf: " mi", casas: 0 },
+      20714: { nome: "Juros médios do crédito", suf: "% a.a.", casas: 2 },
+      21082: { nome: "Inadimplência do crédito", suf: "%", casas: 2 },
+      13621: { nome: "Reservas internacionais", pref: "US$ ", suf: " mi", casas: 0 },
+      4513: { nome: "Dívida líquida (% do PIB)", suf: "%", casas: 2 },
+    };
+    var MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+    var qs = new URLSearchParams(location.search);
+    var cod = Number(qs.get("s")) || 432;
+    var tema = qs.get("tema") === "claro" ? "claro" : "escuro";
+    var de = /^\d{4}-\d{2}$/.test(qs.get("de") || "") ? qs.get("de") : null;
+    var ate = /^\d{4}-\d{2}$/.test(qs.get("ate") || "") ? qs.get("ate") : null;
+    if (tema === "claro") document.body.className = "claro";
+    var m = META[cod] || { nome: "Série " + cod, casas: 2 };
+
+    function num(v) { return parseFloat(String(v).replace(",", ".")); }
+    function ymOf(d) { var p = String(d).split("/"); return p[2] + "-" + p[1]; }
+    function ymNum(ym) { var a = ym.split("-"); return (+a[0]) * 12 + (+a[1]) - 1; }
+    function fmt(x) {
+      var s = x.toLocaleString("pt-BR", { minimumFractionDigits: m.casas, maximumFractionDigits: m.casas });
+      return (m.pref || "") + s + (m.suf ? (m.suf[0] === "%" ? m.suf : " " + m.suf) : "");
+    }
+    // Variação entre dois valores. Em séries que já são taxas em % (Meta Selic
+    // 14,00% -> 13,75%), a diferença é em pontos percentuais, não em %.
+    function fmtDelta(x) {
+      if (m.suf && m.suf[0] === "%")
+        return x.toLocaleString("pt-BR", { minimumFractionDigits: m.casas, maximumFractionDigits: m.casas }) + " p.p.";
+      return fmt(x);
+    }
+    function fmtSuf() { return m.suf ? (m.suf[0] === "%" ? "%" : "") : ""; }
+    function dataBonita(d) { var p = String(d).split("/"); return p[0] + "/" + p[1] + "/" + p[2]; }
+
+    var $ = function (id) { return document.getElementById(id); };
+    $("titulo").textContent = m.nome;
+    $("legenda-txt").textContent = m.nome;
+    $("eixo-y").textContent = "valores em " + (((m.pref || "") + (m.suf || "").trim()).trim() || "unidades da série") + " · datas no eixo horizontal";
+    // Quem produz o índice: o SGS do BCB só redistribui IPCA, INPC e PNAD
+    // (IBGE) e IGP-M e IGP-DI (FGV IBRE).
+    $("fonte").textContent = m.prod ? "Fonte: " + m.prod + ", via SGS/Banco Central do Brasil"
+                                    : "Fonte: SGS/Banco Central do Brasil";
+
+    var pontos = [], geo = null;
+
+    function filtra(hist) {
+      var arr = hist.map(function (p) { return { d: p.data, ym: ymOf(p.data), v: num(p.valor), n: chave(p.data) }; })
+        .filter(function (p) { return isFinite(p.v); })
+        .sort(function (a, b) { return a.n - b.n; });
+      if (!de && !ate) return arr;  // o Segmented recorta a janela
+      var lo = de ? ymNum(de) : -Infinity, hi = ate ? ymNum(ate) : Infinity;
+      return arr.filter(function (p) { var n = ymNum(p.ym); return n >= lo && n <= hi; });
+    }
+    function chave(d) { var p = String(d).split("/"); return (+p[2]) * 10000 + (+p[1]) * 100 + (+p[0]); }
+
+    function desenha() {
+      var wrap = $("wrap");
+      var W = wrap.clientWidth, H = wrap.clientHeight;
+      if (W < 2 || H < 2) return;
+      var vals = pontos.map(function (p) { return p.v; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      var span = (max - min) || Math.abs(max) || 1;
+      var padL = 6, padR = 6, padT = 8, padB = 16;
+      var X = function (i) { return padL + (pontos.length <= 1 ? 0.5 : i / (pontos.length - 1)) * (W - padL - padR); };
+      var Y = function (v) { return padT + (1 - (v - min) / span) * (H - padT - padB); };
+      geo = { X: X, Y: Y, W: W, H: H };
+
+      var pts = pontos.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ");
+      var last = pontos.length - 1;
+      var yMaxL = fmt(max), yMinL = fmt(min);
+      var xDe = rotuloData(pontos[0].d), xAte = rotuloData(pontos[last].d);
+
+      var svg =
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Gráfico de ' + esc(m.nome) + ': de ' + esc(xDe) + ' a ' + esc(xAte) + ', último valor ' + esc(fmt(pontos[last].v)) + '">' +
+        '<line class="grid" x1="' + padL + '" y1="' + Y(max).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(max).toFixed(1) + '"/>' +
+        '<line class="grid" x1="' + padL + '" y1="' + Y(min).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(min).toFixed(1) + '"/>' +
+        (pontos.length > 1 ? '<polyline class="serie" points="' + pts + '"/>' : '') +
+        '<circle class="lastdot" cx="' + X(last).toFixed(1) + '" cy="' + Y(pontos[last].v).toFixed(1) + '" r="3"/>' +
+        '<line class="cursor" id="cur" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '"/>' +
+        '<circle class="cursor-dot" id="curdot" r="3.2"/>' +
+        '<text class="ax" x="' + padL + '" y="' + (padT - 1) + '">' + esc(yMaxL) + '</text>' +
+        '<text class="ax" x="' + padL + '" y="' + (Y(min) - 3).toFixed(1) + '">' + esc(yMinL) + '</text>' +
+        '<text class="ax" x="' + padL + '" y="' + (H - 2) + '">' + esc(xDe) + '</text>' +
+        '<text class="ax" x="' + (W - padR) + '" y="' + (H - 2) + '" text-anchor="end">' + esc(xAte) + '</text>' +
+        '</svg>';
+      wrap.innerHTML = svg + '<div class="tip" id="tip"></div>';
+      focoIdx = -1; peloTeclado = false;  // o destaque anterior saiu com o SVG
+    }
+    function rotuloData(d) { var p = String(d).split("/"); return MES[(+p[1]) - 1] + "/" + p[2].slice(2); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+    var focoIdx = -1, peloTeclado = false;
+    function mostrar(i) {
+      if (!geo || !pontos.length) return;
+      i = Math.max(0, Math.min(pontos.length - 1, i));
+      focoIdx = i;
+      var px = geo.X(i), py = geo.Y(pontos[i].v);
+      var cur = $("cur"), dot = $("curdot"), tip = $("tip");
+      if (!cur || !dot || !tip) return;
+      cur.setAttribute("x1", px); cur.setAttribute("x2", px); cur.style.opacity = ".6";
+      dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.style.opacity = "1";
+      tip.innerHTML = '<strong>' + esc(fmt(pontos[i].v)) + '</strong> <span class="d">' + esc(dataBonita(pontos[i].d)) + '</span>';
+      tip.style.left = px + "px"; tip.style.top = py + "px"; tip.style.opacity = "1";
+    }
+    function hover(ev) {
+      if (!geo || !pontos.length) return;
+      peloTeclado = false;
+      var wrap = $("wrap"), r = wrap.getBoundingClientRect();
+      var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      var frac = (x - 6) / (geo.W - 12);
+      mostrar(Math.round(frac * (pontos.length - 1)));
+    }
+    // Teclado da família Charts: as setas andam entre os pontos lendo o
+    // valor no tooltip; Home e End saltam às pontas; Enter ou Espaço fixa
+    // o ponto; Escape limpa o destaque. O ouvinte é da janela, e não do
+    // gráfico, porque o embed não define ordem de tabulação própria nem
+    // chama a API de foco (contrato da auditoria de 19/12/2026): as
+    // teclas valem com o foco em qualquer lugar do embed que não seja um
+    // controle. Nos rádios do período, no resumo da tabela e no link da
+    // plaquinha, quem manda é o comportamento nativo de cada um, e com a
+    // tabela aberta as setas são dela. Atalhos com Alt, Ctrl ou Meta são
+    // do navegador, e Home, End, Enter e Espaço só são do gráfico depois
+    // que uma seta começou a leitura: antes disso, rolam a página que
+    // hospeda o embed. Quem navega só com Tab lê os valores na tabela.
+    window.addEventListener("keydown", function (ev) {
+      if (!pontos.length || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var alvo = ev.target;
+      if (alvo && /^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(alvo.tagName || "")) return;
+      if (document.body.classList.contains("dados-abertos")) return;
+      var k = ev.key;
+      if (k === "ArrowRight") { mostrar(focoIdx < 0 ? 0 : focoIdx + 1); peloTeclado = true; ev.preventDefault(); }
+      else if (k === "ArrowLeft") { mostrar(focoIdx < 0 ? pontos.length - 1 : focoIdx - 1); peloTeclado = true; ev.preventDefault(); }
+      else if (k === "Escape") sai();
+      else if (!peloTeclado) return;
+      else if (k === "Home") { mostrar(0); ev.preventDefault(); }
+      else if (k === "End") { mostrar(pontos.length - 1); ev.preventDefault(); }
+      else if (k === "Enter" || k === " ") { mostrar(focoIdx); ev.preventDefault(); }
+    });
+    function sai() { focoIdx = -1; peloTeclado = false; var c = $("cur"), d = $("curdot"), t = $("tip"); if (c) c.style.opacity = "0"; if (d) d.style.opacity = "0"; if (t) t.style.opacity = "0"; }
+
+    // A tabela completa dos pontos exibidos, dentro do próprio embed
+    // (G1 da auditoria de 19/12/2026): quem usa leitor de tela fora do
+    // Observatório recebe a série inteira, não só o resumo do gráfico.
+    function montaTabela() {
+      var det = $("dados");
+      if (!pontos.length) { det.hidden = true; return; }
+      var linhas = pontos.map(function (p) {
+        return "<tr><td>" + esc(dataBonita(p.d)) + '</td><td class="num">' + esc(fmt(p.v)) + "</td></tr>";
+      }).join("");
+      $("dados-rolagem").innerHTML =
+        "<table><caption>Dados de " + esc(m.nome) + ": " + esc(dataBonita(pontos[0].d)) +
+        " a " + esc(dataBonita(pontos[pontos.length - 1].d)) + "</caption>" +
+        '<thead><tr><th scope="col">Data</th><th scope="col" class="num">Valor</th></tr></thead>' +
+        "<tbody>" + linhas + "</tbody></table>";
+      det.hidden = false;
+    }
+
+    function descreve() {
+      if (!pontos.length) { $("graf-desc").textContent = ""; return; }
+      var mn = pontos[0], mx = pontos[0];
+      pontos.forEach(function (p) { if (p.v < mn.v) mn = p; if (p.v > mx.v) mx = p; });
+      $("graf-desc").textContent = "De " + dataBonita(pontos[0].d) + " a " + dataBonita(pontos[pontos.length - 1].d) +
+        ": mínimo de " + fmt(mn.v) + " em " + dataBonita(mn.d) + ", máximo de " + fmt(mx.v) + " em " + dataBonita(mx.d) +
+        ", último valor " + fmt(pontos[pontos.length - 1].v) + "." +
+        " Todos os valores estão em Ver os dados em tabela.";
+    }
+
+    // --- Segmented: a janela do gráfico -------------------------------
+    // Rádios nativos com o mesmo nome: a tabulação para no rádio marcado
+    // e as setas movem o foco e a marcação juntas, tudo pelo navegador,
+    // porque o embed não chama a API de foco nem define ordem de
+    // tabulação própria (contrato da auditoria de 19/12/2026). O script
+    // só ouve a troca e recorta a janela. Desvio do radiogroup do Refy:
+    // sem Home e End, que o rádio nativo não tem; as setas circulam
+    // pelas cinco opções.
+    var basePontos = [], mesesSeg = 24;
+    var SEG_OPCOES = [6, 12, 24, 60, 0];
+    function segRadio(meses) { return $("seg-op-" + meses); }
+    function marcaSeg() {
+      SEG_OPCOES.forEach(function (mm) {
+        var r = segRadio(mm);
+        if (r) r.checked = mm === mesesSeg;
+      });
+    }
+    function escolheSeg(meses) {
+      mesesSeg = meses;
+      marcaSeg();
+      aplicaJanela();
+    }
+    function ligaSeg() {
+      // Com de/ate na URL, quem pediu o embed fixou o recorte: o controle
+      // fica escondido e a janela é a do recorte.
+      if (de || ate) { $("seg").hidden = true; return; }
+      $("seg").hidden = false;
+      SEG_OPCOES.forEach(function (mm) {
+        var r = segRadio(mm);
+        if (!r) return;
+        r.addEventListener("change", function () { if (r.checked) escolheSeg(mm); });
+      });
+      marcaSeg();
+    }
+    function aplicaJanela() {
+      if (!basePontos.length) { pontos = []; }
+      else if (mesesSeg > 0) {
+        var maxYm = ymNum(basePontos[basePontos.length - 1].ym);
+        pontos = basePontos.filter(function (p) { return ymNum(p.ym) >= maxYm - (mesesSeg - 1); });
+      } else { pontos = basePontos.slice(); }
+      desenhaTudo();
+    }
+
+    function render(hist) {
+      $("wrap").setAttribute("aria-busy", "false");
+      basePontos = filtra(hist);
+      ligaSeg();
+      aplicaJanela();
+    }
+
+    function desenhaTudo() {
+      descreve();
+      montaTabela();
+      var last = pontos[pontos.length - 1];
+      if (last) {
+        $("ref").textContent = "ref. " + dataBonita(last.d);
+        $("valor").textContent = fmt(last.v);
+        var first = pontos[0], dd = last.v - first.v;
+        var el = $("delta");
+        if (pontos.length > 1 && Math.abs(dd) > 1e-9) {
+          var up = dd > 0;
+          el.className = "delta " + (up ? "up" : "down");
+          el.innerHTML = (up ? "▲" : "▼") + " " + esc((up ? "+" : "\u2212") + fmtDelta(Math.abs(dd))) + ' <span class="cap">no período</span>';
+        } else { el.className = "delta flat"; el.innerHTML = '<span class="cap">estável no período</span>'; }
+      }
+      if (!pontos.length) {
+        $("valor").textContent = "—"; $("delta").textContent = "";
+        $("wrap").innerHTML = '<div class="vazio"><p class="vazio-titulo">Sem dados neste período</p>' +
+          '<p class="vazio-msg">A série não tem observações no recorte pedido. A página da série mostra o histórico completo.</p>' +
+          '<p class="vazio-acao"><a href="https://observatoriodetaxas.tec.br/indicadores/" target="_blank" rel="noopener noreferrer">Ver os indicadores</a></p></div>';
+        return;
+      }
+      if (pontos.length === 1) {
+        $("wrap").innerHTML = '<div class="msg">Apenas um ponto no período (' + esc(dataBonita(pontos[0].d)) + ').</div>';
+        return;
+      }
+      desenha();
+      var wrap = $("wrap");
+      wrap.addEventListener("mousemove", hover);
+      wrap.addEventListener("touchmove", hover, { passive: true });
+      wrap.addEventListener("mouseleave", sai);
+      wrap.addEventListener("touchend", sai);
+    }
+
+    $("dados").addEventListener("toggle", function () {
+      document.body.classList.toggle("dados-abertos", this.open);
+      if (!this.open && pontos.length > 1) desenha();
+    });
+
+    var redrawT;
+    window.addEventListener("resize", function () {
+      clearTimeout(redrawT);
+      redrawT = setTimeout(function () { if (pontos.length > 1) { desenha(); } }, 120);
+    });
+
+    fetch("data/" + cod + "_history.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (h) { render(h); })
+      .catch(function (e) {
+        $("wrap").setAttribute("aria-busy", "false");
+        $("wrap").innerHTML = '<div class="msg">Não foi possível carregar os dados.</div>';
+      });
+  })();
+  </script>
+</body>
+</html>

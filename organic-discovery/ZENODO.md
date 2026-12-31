@@ -50,10 +50,11 @@ O GitHub gera o source archive com `git archive`, que respeita o
 
 | Fora do depósito | Motivo |
 | --- | --- |
-| `data/`, `docs/data/` | Séries do IBGE (IPCA, INPC, desocupação) e da FGV IBRE (IGP-M, IGP-DI) junto com as do BCB |
-| `docs/reajuste/`, `docs/correcao/`, `docs/indicadores/`, `docs/guias/`, `docs/divulgacoes/`, `docs/mudancas/`, `docs/feed.xml` | Páginas e feed gerados com esses valores |
+| `data/` | Séries do IBGE (IPCA, INPC, desocupação) e da FGV IBRE (IGP-M, IGP-DI) junto com as do BCB |
 | `CHANGELOG.md` | Registro de mudanças de valores das séries |
 | `tests/fixtures/valores_baseline.json` | Acumulados derivados das séries |
+
+O site gerado (`docs/`) não é versionado, então não entra no pacote.
 
 Conferido em 12/11/2026 baixando o source archive real da `main`
 (`https://github.com/iosbilario/observatorio-taxas/archive/refs/heads/main.zip`):

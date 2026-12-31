@@ -42,13 +42,13 @@ class TestRetrato(unittest.TestCase):
         cls.dados = R.carregar()
         cls.comp = cls.dados["competencia"]
 
-    def test_retrato_completo_e_espelho_igual(self):
+    def test_retrato_completo_e_copia_do_site_igual(self):
         R.validar(self.dados)
         self.assertEqual(self.dados["tabela_sidra"], 7060)
         self.assertEqual(len(self.dados["areas"]), 16)
         self.assertEqual(len(self.dados["brasil"]["grupos"]), 9)
         self.assertEqual(self.dados["periodos"][-1], self.comp)
-        self.assertEqual(R.ARQUIVO.read_bytes(), R.ESPELHO.read_bytes())
+        self.assertEqual(R.ARQUIVO.read_bytes(), (ROOT / "docs" / "data" / R.ARQUIVO.name).read_bytes())
 
     def test_areas_tem_slug_unico_e_nivel_do_ibge(self):
         slugs = [a["slug"] for a in self.dados["areas"]]

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://raw.githubusercontent.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
+
+  <title>VAR da Economia — recibos verificáveis de alegações econômicas</title>
+  <meta name="description" id="meta-desc" content="Monte uma alegação sobre indicadores do BACEN e receba um recibo verificável e permanente: dois períodos comparados, veredito, regra de cálculo, fonte oficial e o commit exato dos dados." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" id="canonical" href="https://observatoriodetaxas.tec.br/var.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Observatório de Taxas" />
+  <meta property="og:title" id="og-title" content="VAR da Economia" />
+  <meta property="og:description" id="og-desc" content="Recibos verificáveis de alegações econômicas, sobre dados oficiais do Banco Central." />
+
+
+  <!-- Métricas de acesso (GoatCounter) — grátis, sem cookies, sem servidor. -->
+  <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+  <style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibmplexmono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    :root {
+      --cofre: #0E1210; --papel: #E9E6DC; --alta: #3FD68F; --queda: #E4574F;
+      --carimbo: #D9B54A; --neutro: #5A625D;
+      --papel-70: color-mix(in srgb,var(--papel) 70%,transparent); --papel-45: color-mix(in srgb,var(--papel) 55%,transparent);  /* 5,2:1 (WCAG AA) */
+      --linha: color-mix(in srgb,var(--papel) 14%,transparent);
+      --cupom: #F4F0E4; --cupom-tx: #1c1a14; --cupom-mut: #6b6656; --cupom-linha: #cfc8b2;
+      /* dourado escuro p/ texto sobre o papel do cupom: 5,1:1 (WCAG AA) */
+      --cupom-ouro: #7d621a;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    /* Foco visível e consistente em todo elemento interativo (WCAG 2.4.7) */
+    :focus-visible { outline: 2px solid var(--carimbo); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      font-family: "IBM Plex Mono", monospace; font-size: .82rem; font-weight: 600;
+      color: var(--cofre); background: var(--carimbo); padding: .6rem 1rem;
+      border-radius: 0 0 8px 0; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; outline: 2px solid var(--papel); outline-offset: -4px; }
+    body {
+      margin: 0; background: var(--cofre); color: var(--papel);
+      font-family: "Archivo", system-ui, sans-serif; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    a { color: inherit; }
+    ::selection { background: color-mix(in srgb,var(--carimbo) 28%,transparent); }
+
+    header.top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem clamp(1rem, 4vw, 2.4rem); border-bottom: 1px solid var(--linha);
+      font-family: "IBM Plex Mono", monospace;
+    }
+    header .mark { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--papel-70); }
+    header .mark b { color: var(--papel); font-weight: 500; }
+    header .back { font-size: .78rem; letter-spacing: .06em; text-decoration: none; color: var(--papel-70); border-bottom: 1px solid transparent; }
+    header .back:hover, header .back:focus-visible { color: var(--papel); border-bottom-color: var(--carimbo); }
+
+    main { max-width: 760px; margin: 0 auto; padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1rem, 4vw, 2rem) 4rem; }
+    .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: var(--carimbo); margin: 0 0 .7rem; }
+    h1.titulo { font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-weight: 600; font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.05; letter-spacing: -.015em; margin: 0 0 .7rem; }
+    p.tagline { font-size: clamp(1rem, 2.4vw, 1.14rem); color: var(--papel-70); max-width: 60ch; margin: 0 0 2.2rem; }
+
+    /* ---------------- Construtor: a frase com lacunas ---------------- */
+    .frase {
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem); line-height: 1.75; color: var(--papel);
+      max-width: 40ch; margin: 0 0 1.6rem;
+    }
+    .slot {
+      font: inherit; color: var(--carimbo); background: transparent; border: 0; cursor: pointer;
+      padding: 0 .05em; border-bottom: 2px solid color-mix(in srgb,var(--carimbo) 45%,transparent); border-radius: 0;
+      transition: border-color .15s, color .15s;
+    }
+    .slot:hover { border-bottom-color: var(--carimbo); }
+    .slot:focus-visible { outline: 2px solid var(--carimbo); outline-offset: 3px; }
+    .slot[aria-expanded="true"] { border-bottom-color: var(--carimbo); }
+    .slot.sub { color: var(--papel); border-bottom-color: var(--linha); }
+
+    .conferir {
+      font-family: "IBM Plex Mono", monospace; font-size: .9rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--cofre); background: var(--carimbo); border: 0; border-radius: 3px;
+      padding: .7rem 1.3rem; cursor: pointer; transition: filter .15s;
+    }
+    .conferir:hover { filter: brightness(1.08); }
+    .conferir:focus-visible { outline: 2px solid var(--papel); outline-offset: 2px; }
+
+    /* ---------------- Popover de seleção ---------------- */
+    .pop {
+      position: absolute; z-index: 60; min-width: 220px; max-width: min(92vw, 320px);
+      background: var(--campo); border: 1px solid var(--linha); border-radius: 6px;
+      box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); padding: .7rem; font-family: "Archivo", sans-serif;
+    }
+    .pop[hidden] { display: none; }
+    .pop .grp { font-family: "IBM Plex Mono", monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--papel-45); margin: .2rem 0 .45rem; }
+    .pop .opt {
+      display: block; width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: var(--papel); font: inherit; font-size: .92rem; padding: .4rem .5rem; border-radius: 4px; cursor: pointer;
+    }
+    .pop .opt:hover, .pop .opt:focus-visible { background: color-mix(in srgb,var(--papel) 6%,transparent); }
+    .pop .opt[aria-selected="true"] { color: var(--carimbo); border-color: color-mix(in srgb,var(--carimbo) 40%,transparent); }
+    .pop .presets { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+    .pop .preset {
+      font-family: "IBM Plex Mono", monospace; font-size: .74rem; color: var(--papel-70);
+      background: transparent; border: 1px solid var(--linha); border-radius: 999px; padding: .28rem .6rem; cursor: pointer;
+    }
+    .pop .preset:hover, .pop .preset:focus-visible { border-color: var(--carimbo); color: var(--papel); }
+    .pop .selrow { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .3rem; }
+    .pop .selrow + .selrow { margin-top: .45rem; }
+    .pop label { display: block; font-family: "IBM Plex Mono", monospace; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--papel-45); margin: 0 0 .2rem; }
+    .pop select {
+      width: 100%; background: var(--campo); color: var(--papel); border: 1px solid var(--linha);
+      border-radius: 4px; padding: .4rem .45rem; font: inherit; font-size: .86rem;
+    }
+    .pop select:focus-visible { outline: 2px solid var(--carimbo); outline-offset: 1px; }
+
+    /* ---------------- O recibo (cupom fiscal) ---------------- */
+    .recibo-area { margin-top: 2.4rem; }
+    .recibo-area[hidden] { display: none; }
+    .recibo {
+      position: relative; width: 340px; max-width: 100%; margin: 0 0 .6rem;
+      background: var(--cupom); color: var(--cupom-tx);
+      font-family: "IBM Plex Mono", monospace; font-size: .82rem; line-height: 1.6;
+      padding: 1.4rem 1.3rem 1.7rem; border-radius: 2px 2px 0 0;
+    }
+    .recibo::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px; background: var(--cupom);
+      -webkit-mask: conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) 0 0 / 13px 100%;
+      mask: conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) 0 0 / 13px 100%;
+    }
+    .recibo h2 { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; text-align: center; margin: 0 0 .2rem; font-weight: 600; }
+    .recibo .sub-h { text-align: center; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cupom-mut); margin: 0 0 1rem; }
+    .recibo hr { border: 0; border-top: 1px dashed var(--cupom-linha); margin: .9rem 0; }
+    .recibo .claim { font-size: .88rem; line-height: 1.55; margin: 0 0 1rem; }
+    .recibo .row { display: flex; justify-content: space-between; gap: 1rem; }
+    .recibo .row .k { color: var(--cupom-mut); }
+    .recibo .row .v { text-align: right; font-weight: 600; }
+    .recibo .metric { font-size: 1.02rem; }
+    .recibo .veredito {
+      text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: .04em;
+      margin: 1rem 0 .3rem; text-transform: uppercase;
+    }
+    .recibo .carimbo-v {
+      display: inline-block; border: 2px solid; border-radius: 4px; padding: .15rem .6rem;
+      transform: rotate(-4deg); font-size: 1.15rem;
+    }
+    .recibo .carimbo-v.ok { color: var(--cupom-ouro); border-color: var(--cupom-ouro); }
+    .recibo .carimbo-v.no { color: var(--queda); border-color: var(--queda); }
+    .recibo .meta-l { font-size: .68rem; color: var(--cupom-mut); line-height: 1.7; }
+    .recibo .selo {
+      margin-top: .7rem; font-size: .64rem; letter-spacing: .04em; color: var(--cupom-tx);
+      background: color-mix(in srgb,var(--carimbo) 22%,transparent); border: 1px solid rgba(180,150,50,.5); border-radius: 3px; padding: .3rem .45rem; text-align: center;
+    }
+    .recibo .sem-dado { text-align: center; color: var(--queda); font-weight: 600; margin: 1rem 0; }
+
+    .acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; max-width: 340px; }
+    .acoes button {
+      flex: 1 1 auto; font-family: "IBM Plex Mono", monospace; font-size: .76rem; letter-spacing: .03em;
+      color: var(--papel-70); background: transparent; border: 1px solid var(--linha); border-radius: 3px;
+      padding: .55rem .7rem; cursor: pointer; transition: border-color .15s, color .15s;
+    }
+    .acoes button:hover, .acoes button:focus-visible { color: var(--papel); border-color: var(--carimbo); }
+
+    footer { border-top: 1px solid var(--linha); margin-top: 2rem; padding: 1.6rem clamp(1rem, 4vw, 2.4rem) 2rem; color: var(--papel-45); font-size: .82rem; }
+    footer a { color: var(--papel-70); text-decoration: none; border-bottom: 1px solid var(--linha); }
+    footer a:hover { color: var(--papel); }
+    footer p { margin: .3rem 0; max-width: 72ch; }
+    footer .arb { color: var(--papel-70); }
+
+    .estado { font-family: "IBM Plex Mono", monospace; color: var(--papel-45); padding: 1.4rem 0; }
+    .estado b { color: var(--papel); }
+    .estado .btn-atual { display: inline-block; margin-top: .8rem; color: var(--cofre); background: var(--carimbo); border-radius: 8px; padding: .6rem 1rem; text-decoration: none; font-weight: 600; }
+    .recibo .row small { font-size: .72rem; font-weight: 400; color: var(--cupom-mut); }
+
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  </style>
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="refy/tokens.css" />
+  <link rel="stylesheet" href="tema.css" />
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="acessibilidade.css" />
+  <script src="acessibilidade.js"></script>
+  <script src="estrelas.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="nav.js" defer></script>
+  <script src="busca.js" defer></script>
+  <link rel="stylesheet" href="toast.css" />
+  <script src="toast.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+
+  <main id="conteudo">
+    <p class="eyebrow">Conferir uma afirmação · recibo permanente</p>
+    <h1 class="titulo">VAR da Economia</h1>
+    <p class="tagline">Monte uma afirmação sobre os indicadores do Banco Central e receba um recibo verificável. Ele compara dois períodos, mostra a regra de cálculo e o commit exato dos dados. Sem opinião: só os números.</p>
+
+    <p class="frase" id="frase"></p>
+    <button class="conferir" id="conferir" type="button">Conferir e emitir recibo</button>
+
+    <div class="recibo-area" id="reciboArea" hidden>
+      <div class="recibo" id="recibo" aria-live="polite"></div>
+      <div class="acoes">
+        <button id="btnLink" type="button" aria-live="polite">copiar link do recibo</button>
+        <button id="btnPng" type="button">baixar recibo (PNG)</button>
+      </div>
+    </div>
+
+    <p class="estado" id="estado" role="status">Carregando as séries…</p>
+  </main>
+
+  <footer>
+    <p class="arb">Este recibo compara séries oficiais. Ele não avalia causas, méritos ou culpas.</p>
+    <p>Fonte primária: <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener noreferrer">SGS / Banco Central do Brasil</a>. Série coletada automaticamente e versionada em aberto no <a href="https://github.com/iosbilario/observatorio-taxas" target="_blank" rel="noopener noreferrer">GitHub</a>. Conteúdo informativo, sem caráter de recomendação financeira.</p>
+  <!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+
+  <script src="var-nucleo.js"></script>
+  <script>
+  "use strict";
+  (function () {
+    const V = window.ObsVar;   // docs/var-nucleo.js: versão dos dados, carga e cálculo
+    const REPO = "iosbilario/observatorio-taxas";
+    const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const MESC = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+    // Naturezas: fluxo (acumula composto), nivel (média/ponta), cambio (variação/média).
+    const SERIES = {
+      433:   { tok: "o IPCA",            nome: "IPCA (variação mensal)",     serie: "433",   nat: "fluxo",  suf: "%", casas: 2 },
+      13522: { tok: "o IPCA em 12 meses", nome: "IPCA acumulado 12 meses",   serie: "13522", nat: "nivel",  suf: "%", casas: 2 },
+      189:   { tok: "o IGP-M",           nome: "IGP-M (variação mensal)",    serie: "189",   nat: "fluxo",  suf: "%", casas: 2 },
+      432:   { tok: "a Meta Selic",      nome: "Meta Selic",                 serie: "432",   nat: "nivel",  suf: "%", casas: 2 },
+      1:     { tok: "o dólar",           nome: "Câmbio USD/BRL (venda)",     serie: "1",     nat: "cambio", pref: "R$ ", casas: 4 },
+      24369: { tok: "o desemprego",      nome: "Desocupação (PNAD)",         serie: "24369", nat: "nivel",  suf: "%", casas: 1 },
+      25:    { tok: "a poupança (regra até 2012)", nome: "Poupança (depósitos até 03/05/2012)", serie: "25",    nat: "nivel",  suf: "%", casas: 4 },
+      4390:  { tok: "a Selic acumulada no mês", nome: "Selic (acumulada no mês)", serie: "4390",  nat: "fluxo",  suf: "%", casas: 2 },
+      4391:  { tok: "o CDI acumulado no mês", nome: "CDI (acumulado no mês, B3)", serie: "4391",  nat: "fluxo",  suf: "%", casas: 2 },
+      7478:  { tok: "o IPCA-15",         nome: "IPCA-15 (variação mensal)",  serie: "7478",  nat: "fluxo",  suf: "%", casas: 2 },
+      256:   { tok: "a TJLP",            nome: "TJLP",                       serie: "256",   nat: "nivel",  suf: "%", casas: 2 },
+      20714: { tok: "os juros do crédito", nome: "Taxa média de juros do crédito", serie: "20714", nat: "nivel", suf: "%", casas: 2 },
+      21082: { tok: "a inadimplência",   nome: "Inadimplência do crédito",   serie: "21082", nat: "nivel",  suf: "%", casas: 2 },
+      4513:  { tok: "a dívida líquida",  nome: "Dívida líquida do setor público (% do PIB)", serie: "4513", nat: "nivel", suf: "%", casas: 2 },
+    };
+    const CODS = Object.keys(SERIES).map(Number);
+
+    // Operações válidas por natureza + rótulo (substantivo) usado na frase.
+    const OPS = {
+      fluxo:  [{ v: "acum", n: "acumulado" }, { v: "media", n: "média mensal" }],
+      nivel:  [{ v: "media", n: "média" }, { v: "ponta", n: "variação ponta a ponta" }],
+      cambio: [{ v: "ponta", n: "variação" }, { v: "media", n: "cotação média" }],
+    };
+    const OP_DEFAULT = { fluxo: "acum", nivel: "media", cambio: "ponta" };
+
+    function regraTxt(cod, op) {
+      if (op === "acum") return "Acumulado composto da variação mensal (produto de 1 + i/100).";
+      if (op === "media") return "Média simples dos valores observados no período.";
+      return SERIES[cod].nat === "cambio"
+        ? "Variação ponta a ponta (valor final dividido pelo inicial)."
+        : "Variação ponta a ponta (valor final menos o inicial).";
+    }
+    function opNoun(cod, op) { return (OPS[SERIES[cod].nat].find((o) => o.v === op) || OPS[SERIES[cod].nat][0]).n; }
+
+    // ------------------------------ utils ------------------------------ //
+    // Escapa qualquer valor antes de ir para innerHTML — 2ª camada contra XSS.
+    const esc = (s) => String(s ?? "—").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const num = (v) => parseFloat(String(v).replace(",", "."));
+    const ymNum = V.ymNum, ymFromNum = V.ymFromNum;
+    const ymLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return MES[m - 1] + "/" + y; };
+    const ymLabelC = (ym) => { const [y, m] = ym.split("-").map(Number); return MESC[m - 1] + " de " + y; };
+    function nfmt(x, c) { return x.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); }
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function fmtUnit(cod, x) { const S = SERIES[cod]; return (S.pref || "") + nfmt(x, S.casas) + (S.suf || ""); }
+
+    // ------------------------------ estado ------------------------------ //
+    let DATA = {};       // cod -> [{ym, v}] ordenado
+    let RANGE = { min: null, max: null };
+    let shaAtual = null; // commit dos dados usados no cálculo (recibo + permalink)
+    let modoDados = null; // "fixado" (link com sha), "versionado" (versao.json) ou "ao_vivo"
+    let auditado = false; // aberto via permalink com sha
+    const st = { s: 433, op: "acum", a1: null, a2: null, b1: null, b2: null, cmp: "maior" };
+    const els = {};
+    let popAberto = null;
+    let slotAberto = null;   // devolve o foco ao fechar o popover
+
+    // ------------------------- carregamento ---------------------------- //
+    // Toda leitura da URL passa por allowlist. Parâmetro inválido é DESCARTADO
+    // (fica o default), nunca renderizado — 1ª camada contra XSS via permalink.
+    function parseParams() {
+      const p = new URLSearchParams(location.search);
+      // s: precisa existir nos códigos conhecidos (subconjunto de series.json).
+      const s = Number(p.get("s")); if (SERIES[s]) st.s = s;
+      // op: enum fixo por natureza da série.
+      const op = p.get("op"); if (op && OPS[SERIES[st.s].nat].some((o) => o.v === op)) st.op = op;
+      else st.op = OP_DEFAULT[SERIES[st.s].nat];
+      // a1/a2/b1/b2: aaaa-mm com mês 01..12 (não aceita 00 nem 13+).
+      const okYm = (x) => /^\d{4}-(0[1-9]|1[0-2])$/.test(x || "");
+      ["a1", "a2", "b1", "b2"].forEach((k) => { const v = p.get(k); if (okYm(v)) st[k] = v; });
+      // cmp: enum fixo.
+      const cmp = p.get("cmp"); if (cmp === "maior" || cmp === "menor") st.cmp = cmp;
+      // sha: hex de 7 a 40 (minúsculo, como o Git emite).
+      const sha = p.get("sha"); if (sha && /^[0-9a-f]{7,40}$/.test(sha)) { st.sha = sha; shaAtual = sha; auditado = true; }
+    }
+
+    // Carga: sempre os dados de UM commit (o do link, ou o publicado em
+    // data/versao.json), e o recibo grava esse mesmo commit. Ver var-nucleo.js.
+    async function lerJson(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }
+    function defineRange() {
+      let lo = Infinity, hi = -Infinity;
+      for (const cod of CODS) for (const p of DATA[cod]) { const n = ymNum(p.ym); if (n < lo) lo = n; if (n > hi) hi = n; }
+      RANGE = { min: ymFromNum(lo), max: ymFromNum(hi) };
+    }
+
+    function ensureDefaults() {
+      // Só preenche o que veio VAZIO na URL. Datas informadas (mesmo fora do range)
+      // são preservadas: um período sem dado vira "SEM DADO" no recibo, sem grampear
+      // silenciosamente a alegação para outra data.
+      const hi = ymNum(RANGE.max), lo = ymNum(RANGE.min);
+      const clamp = (ym) => ymFromNum(Math.max(lo, Math.min(hi, ymNum(ym))));
+      // Sem período na URL: dois intervalos seguidos de mesma duração (48 meses),
+      // o segundo terminando no último mês com dado. Períodos diferentes
+      // continuam possíveis pela frase e pelo link.
+      const temA = st.a1 && st.a2, temB = st.b1 && st.b2;
+      if (!temA && !temB) Object.assign(st, V.intervaloComparavel(RANGE.max, 48));
+      else if (!temB) {
+        const n = V.mesesEntre(st.a1, st.a2);
+        st.b2 = RANGE.max; st.b1 = ymFromNum(Math.max(lo, ymNum(RANGE.max) - n + 1));
+      } else if (!temA) {
+        const n = V.mesesEntre(st.b1, st.b2), ini = Math.min(ymNum(st.b1), ymNum(st.b2));
+        st.a2 = clamp(ymFromNum(ini - 1)); st.a1 = clamp(ymFromNum(ini - n));
+      }
+    }
+
+    // ------------------------------ cálculo ------------------------------ //
+    function metrica(cod, op, p1, p2) { return V.metrica(DATA[cod], SERIES[cod].nat, op, p1, p2); }
+
+    function fmtMetric(cod, op, r) {
+      if (r.tipo === "pct") return (op === "ponta" && r.metric >= 0 ? "+" : "") + nfmt(r.metric, 2) + "%";
+      if (r.tipo === "nivel" || r.tipo === "cotacao") return fmtUnit(cod, r.metric);
+      // delta (nível ponta a ponta)
+      const sig = r.metric > 0 ? "+" : (r.metric < 0 ? "-" : "");
+      const mag = Math.abs(r.metric);
+      return sig + (SERIES[cod].pref ? "R$ " + nfmt(mag, SERIES[cod].casas) : nfmt(mag, SERIES[cod].casas) + " p.p.");
+    }
+
+    // ------------------------------ frase ------------------------------ //
+    function slot(id, texto, sub) { return `<button class="slot${sub ? " sub" : ""}" data-slot="${esc(id)}" type="button" aria-haspopup="dialog" aria-expanded="false">${esc(texto)}</button>`; }
+    function fraseTexto(plano) {
+      const S = SERIES[st.s];
+      const indTxt = cap(S.tok);   // "O IPCA", "A Meta Selic" — início da frase
+      const ind = plano ? indTxt : slot("ind", indTxt);
+      const op = plano ? opNoun(st.s, st.op) : slot("op", opNoun(st.s, st.op));
+      const a1 = plano ? ymLabel(st.a1) : slot("A", ymLabel(st.a1), true);
+      const a2 = plano ? ymLabel(st.a2) : slot("A", ymLabel(st.a2), true);
+      const b1 = plano ? ymLabel(st.b1) : slot("B", ymLabel(st.b1), true);
+      const b2 = plano ? ymLabel(st.b2) : slot("B", ymLabel(st.b2), true);
+      const cmp = plano ? st.cmp : slot("cmp", st.cmp);
+      return `${ind} teve ${op} entre ${a1} e ${a2} ${cmp} do que entre ${b1} e ${b2}.`;
+    }
+    function claimTexto() { return fraseTexto(true).replace(/\s+/g, " ").trim(); }
+
+    function renderFrase() {
+      els.frase.innerHTML = fraseTexto(false);
+      els.frase.querySelectorAll(".slot").forEach((b) => b.addEventListener("click", (e) => abrePop(b, b.dataset.slot, e)));
+    }
+
+    // ------------------------------ popover ------------------------------ //
+    function fechaPop(devolveFoco) {
+      if (!popAberto) return;
+      popAberto.remove(); popAberto = null;
+      document.removeEventListener("keydown", escFecha);
+      if (slotAberto) {
+        slotAberto.setAttribute("aria-expanded", "false");
+        if (devolveFoco && document.contains(slotAberto)) slotAberto.focus();
+        slotAberto = null;
+      }
+    }
+    function escFecha(e) { if (e.key === "Escape") { fechaPop(true); } }
+    function posiciona(pop, alvo) {
+      const r = alvo.getBoundingClientRect();
+      pop.style.top = (window.scrollY + r.bottom + 6) + "px";
+      let left = window.scrollX + r.left;
+      pop.style.left = "0px"; document.body.appendChild(pop);
+      const pw = pop.offsetWidth;
+      left = Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 8);
+      pop.style.left = Math.max(8, left) + "px";
+    }
+    function abrePop(alvo, tipo, ev) {
+      ev.stopPropagation(); fechaPop();
+      const pop = document.createElement("div"); pop.className = "pop";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", tipo === "ind" ? "Escolher indicador" : tipo === "op" ? "Escolher cálculo" : tipo === "cmp" ? "Escolher comparação" : "Escolher período");
+      slotAberto = alvo; alvo.setAttribute("aria-expanded", "true");
+      if (tipo === "ind") montaLista(pop, "Indicador", CODS.map((c) => ({ v: c, label: cap(SERIES[c].tok) })), st.s, (v) => {
+        st.s = Number(v); st.op = OP_DEFAULT[SERIES[st.s].nat]; fechaPop(); renderFrase(); conferir();
+      });
+      else if (tipo === "op") montaLista(pop, "Cálculo", OPS[SERIES[st.s].nat].map((o) => ({ v: o.v, label: o.n })), st.op, (v) => {
+        st.op = v; fechaPop(); renderFrase(); conferir();
+      });
+      else if (tipo === "cmp") montaLista(pop, "Comparação", [{ v: "maior", label: "maior" }, { v: "menor", label: "menor" }], st.cmp, (v) => {
+        st.cmp = v; fechaPop(); renderFrase(); conferir();
+      });
+      else montaPeriodo(pop, tipo);
+      posiciona(pop, alvo);
+      popAberto = pop;
+      document.addEventListener("keydown", escFecha);
+      const first = pop.querySelector(".opt, .preset, select"); if (first) first.focus();
+    }
+    function montaLista(pop, titulo, opcoes, sel, onPick) {
+      let h = `<p class="grp" id="pop-grp">${esc(titulo)}</p><div role="listbox" aria-labelledby="pop-grp">`;
+      opcoes.forEach((o) => { h += `<button class="opt" role="option" aria-selected="${String(o.v) === String(sel)}" data-v="${esc(o.v)}" type="button">${esc(o.label)}</button>`; });
+      h += "</div>";
+      pop.innerHTML = h;
+      pop.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => onPick(b.dataset.v)));
+    }
+    function montaPeriodo(pop, tipo) {
+      const k1 = tipo === "A" ? "a1" : "b1", k2 = tipo === "A" ? "a2" : "b2";
+      const lo = ymNum(RANGE.min), hi = ymNum(RANGE.max);
+      const cl = (ym) => ymFromNum(Math.max(lo, Math.min(hi, ymNum(ym))));
+      const presets = [
+        { label: "2015 a 2018", v: [cl("2015-01"), cl("2018-12")] },
+        { label: "2019 a 2022", v: [cl("2019-01"), cl("2022-12")] },
+        { label: "2023 a hoje", v: [cl("2023-01"), RANGE.max] },
+        { label: "Últimos 12 meses", v: [ymFromNum(Math.max(lo, hi - 11)), ymFromNum(hi)] },
+        { label: "Todo o período", v: [RANGE.min, RANGE.max] },
+      ];
+      let opt = ""; for (let n = lo; n <= hi; n++) opt += `<option value="${esc(ymFromNum(n))}">${esc(ymLabelC(ymFromNum(n)))}</option>`;
+      pop.innerHTML =
+        `<p class="grp">Período (${tipo === "A" ? "primeiro" : "segundo"})</p>
+         <div class="presets">${presets.map((p, i) => `<button class="preset" data-i="${i}" type="button">${p.label}</button>`).join("")}</div>
+         <div class="selrow">
+           <div><label>de</label><select data-k="${k1}">${opt}</select></div>
+           <div><label>até</label><select data-k="${k2}">${opt}</select></div>
+         </div>`;
+      const sd = pop.querySelector(`select[data-k="${k1}"]`), sa = pop.querySelector(`select[data-k="${k2}"]`);
+      sd.value = st[k1]; sa.value = st[k2];
+      const aplica = () => {
+        let n1 = ymNum(sd.value), n2 = ymNum(sa.value);
+        if (n1 > n2) { const t = n1; n1 = n2; n2 = t; }
+        st[k1] = ymFromNum(n1); st[k2] = ymFromNum(n2);
+        renderFrase(); conferir();
+      };
+      sd.addEventListener("change", aplica); sa.addEventListener("change", aplica);
+      pop.querySelectorAll(".preset").forEach((b) => b.addEventListener("click", () => {
+        const pr = presets[Number(b.dataset.i)]; st[k1] = pr.v[0]; st[k2] = pr.v[1];
+        sd.value = st[k1]; sa.value = st[k2]; fechaPop(); renderFrase(); conferir();
+      }));
+    }
+    document.addEventListener("click", (e) => { if (popAberto && !popAberto.contains(e.target) && !e.target.classList.contains("slot")) fechaPop(false); });
+
+    // ------------------------------ recibo ------------------------------ //
+    let ultimo = null; // guarda dados p/ o canvas
+
+    function conferir() {
+      const cod = st.s, op = st.op;
+      const mA = metrica(cod, op, st.a1, st.a2);
+      const mB = metrica(cod, op, st.b1, st.b2);
+      const claim = claimTexto();
+      atualizaMetaEUrl(claim);
+
+      els.reciboArea.hidden = false;
+      const S = SERIES[cod];
+      const fonteTxt = `SGS/BACEN, série ${S.serie}`;
+      const agora = new Date();
+      const dh = agora.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
+      const hashTxt = shaAtual ? shaAtual.slice(0, 7) : null;
+      const linhaHash = hashTxt
+        ? `dados do commit <a href="https://github.com/${esc(REPO)}/commit/${esc(shaAtual)}">${esc(hashTxt)}</a>`
+        : "dados ao vivo do site, sem commit fixado (o GitHub não respondeu)";
+      const linhaRegra = hashTxt ? "O link fixa os dados deste commit. A regra de cálculo é a do VAR publicado." : "";
+
+      if (!mA.ok || !mB.ok) {
+        const qual = !mA.ok && !mB.ok ? "nos dois períodos" : (!mA.ok ? "no primeiro período" : "no segundo período");
+        els.recibo.innerHTML =
+          `<h2>VAR da Economia</h2><p class="sub-h">recibo</p>
+           <p class="claim">${esc(claim)}</p><hr>
+           <p class="sem-dado">SEM DADO</p>
+           <p class="meta-l">Não há dado de ${esc(S.nome)} ${esc(qual)}. A série disponível vai de ${esc(ymLabelC(RANGE.min))} a ${esc(ymLabelC(RANGE.max))}.</p>`;
+        ultimo = null;
+        return;
+      }
+
+      const conf = st.cmp === "maior" ? mA.metric > mB.metric : mA.metric < mB.metric;
+      const iguais = Math.abs(mA.metric - mB.metric) < 1e-9;
+      const vTxt = iguais ? "NÃO CONFERE" : (conf ? "CONFERE" : "NÃO CONFERE");
+      const vClass = (conf && !iguais) ? "ok" : "no";
+      const vA = fmtMetric(cod, op, mA), vB = fmtMetric(cod, op, mB);
+
+      const selo = auditado
+        ? `<div class="selo">recibo refeito com os dados do commit ${esc(hashTxt)}</div>`
+        : "";
+      const durA = V.duracaoTxt(mA), durB = V.duracaoTxt(mB);
+
+      els.recibo.innerHTML =
+        `<h2>VAR da Economia</h2><p class="sub-h">recibo verificável</p>
+         <p class="claim">${esc(claim)}</p>
+         <hr>
+         <div class="row"><span class="k">${esc(ymLabel(st.a1))} a ${esc(ymLabel(st.a2))}<br><small>${esc(durA)}</small></span><span class="v metric">${esc(vA)}</span></div>
+         <div class="row"><span class="k">${esc(ymLabel(st.b1))} a ${esc(ymLabel(st.b2))}<br><small>${esc(durB)}</small></span><span class="v metric">${esc(vB)}</span></div>
+         <div class="veredito"><span class="carimbo-v ${esc(vClass)}">${esc(vTxt)}</span></div>
+         ${iguais ? `<p class="meta-l" style="text-align:center">Os dois valores são iguais.</p>` : ""}
+         <hr>
+         <p class="meta-l">Regra: ${esc(regraTxt(cod, op))}<br>
+         Fonte: ${esc(fonteTxt)} (${esc(S.nome)}).<br>
+         Emitido em ${esc(dh)} (Brasília).<br>
+         ${linhaHash}${linhaRegra ? "<br>" + esc(linhaRegra) : ""}</p>
+         ${selo}`;
+
+      ultimo = { claim, vA, vB, vTxt, conf: (conf && !iguais), regra: regraTxt(cod, op), fonte: fonteTxt, nome: S.nome, dh, hashTxt, auditado, regraNota: linhaRegra, pa: `${ymLabel(st.a1)} a ${ymLabel(st.a2)} (${durA})`, pb: `${ymLabel(st.b1)} a ${ymLabel(st.b2)} (${durB})` };
+      injetaJsonLd(claim, (conf && !iguais), vTxt);
+    }
+
+    // -------------------- meta dinâmica, URL, JSON-LD -------------------- //
+    function permalink() {
+      const p = new URLSearchParams({ s: st.s, op: st.op, a1: st.a1, a2: st.a2, b1: st.b1, b2: st.b2, cmp: st.cmp });
+      if (shaAtual) p.set("sha", shaAtual.slice(0, 40));
+      return location.origin + location.pathname + "?" + p.toString();
+    }
+    function atualizaMetaEUrl(claim) {
+      history.replaceState(null, "", "?" + permalink().split("?")[1]);
+      document.title = claim + " · VAR da Economia";
+      const d = 'Recibo verificável: "' + claim + '" Conferido sobre dados oficiais do BACEN (SGS).';
+      const md = document.getElementById("meta-desc"); if (md) md.setAttribute("content", d);
+      const od = document.getElementById("og-desc"); if (od) od.setAttribute("content", d);
+      const ot = document.getElementById("og-title"); if (ot) ot.setAttribute("content", claim);
+      const cn = document.getElementById("canonical"); if (cn) cn.setAttribute("href", permalink());
+    }
+    function injetaJsonLd(claim, conf, vTxt) {
+      let el = document.getElementById("ld-claim");
+      if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ld-claim"; document.head.appendChild(el); }
+      const data = {
+        "@context": "https://schema.org", "@type": "ClaimReview",
+        "url": permalink(),
+        "claimReviewed": claim,
+        "datePublished": new Date().toISOString().slice(0, 10),
+        "author": { "@type": "Organization", "name": "Observatório de Taxas", "url": "https://observatoriodetaxas.tec.br/" },
+        "reviewRating": {
+          "@type": "Rating", "bestRating": 5, "worstRating": 1,
+          "ratingValue": conf ? 5 : 1, "alternateName": conf ? "Confere" : "Não confere",
+        },
+        "itemReviewed": {
+          "@type": "Claim",
+          "author": { "@type": "Organization", "name": "usuário do VAR da Economia" },
+          "appearance": { "@type": "CreativeWork", "url": permalink() },
+        },
+      };
+      el.textContent = JSON.stringify(data);
+    }
+
+    // ------------------------------ ações ------------------------------ //
+    function copiaLink() {
+      const url = permalink(); const btn = els.btnLink;
+      const ok = () => { btn.textContent = "link copiado ✓"; setTimeout(() => { btn.textContent = "copiar link do recibo"; }, 1800); };
+      if (window.ObservatorioToast) window.ObservatorioToast.copiar(url, "Link copiado.").then(function (deu) { if (deu) ok(); });
+    }
+
+    async function baixaPng() {
+      if (!ultimo) return;
+      try { await document.fonts.load("600 13px 'IBM Plex Mono'"); await document.fonts.load("13px 'IBM Plex Mono'"); } catch (e) {}
+      const sc = 2, W = 340, PAD = 26;
+      const cnv = document.createElement("canvas");
+      const ctx = cnv.getContext("2d");
+      const linhas = [];
+      const push = (t, o) => linhas.push(Object.assign({ t: t, size: 13, color: "#1c1a14", align: "left", weight: "400", gap: 6 }, o || {}));
+      const mono = (w, s) => `${w} ${s}px 'IBM Plex Mono', monospace`;
+      // monta conteúdo
+      push("VAR DA ECONOMIA", { size: 13, weight: "600", align: "center", track: 3 });
+      push("RECIBO VERIFICÁVEL", { size: 9, color: "#6b6656", align: "center", track: 2, gap: 12 });
+      // claim (wrap)
+      ctx.font = mono("400", 13 * sc);
+      wrap(ctx, ultimo.claim, (W - 2 * PAD) * sc, 13 * sc).forEach((ln) => push(ln, { size: 13 }));
+      push("", { size: 4, rule: true, gap: 10 });
+      push(ultimo.pa, { size: 11, color: "#6b6656", inlineRight: ultimo.vA });
+      push(ultimo.pb, { size: 11, color: "#6b6656", inlineRight: ultimo.vB, gap: 12 });
+      push(ultimo.vTxt, { size: 18, weight: "600", align: "center", color: ultimo.conf ? "#7d621a" : "#c0392f", gap: 12 });
+      push("", { size: 4, rule: true, gap: 10 });
+      ctx.font = mono("400", 9 * sc);
+      wrap(ctx, "Regra: " + ultimo.regra, (W - 2 * PAD) * sc, 9 * sc).forEach((ln) => push(ln, { size: 9, color: "#6b6656", gap: 3 }));
+      push("Fonte: " + ultimo.fonte, { size: 9, color: "#6b6656", gap: 3 });
+      push("Emitido em " + ultimo.dh + " (Brasília)", { size: 9, color: "#6b6656", gap: 3 });
+      push(ultimo.hashTxt ? "dados do commit " + ultimo.hashTxt : "dados ao vivo, sem commit fixado", { size: 9, color: "#6b6656", gap: 3 });
+      if (ultimo.regraNota) wrap(ctx, ultimo.regraNota, (W - 2 * PAD) * sc, 9 * sc).forEach((ln) => push(ln, { size: 9, color: "#6b6656", gap: 3 }));
+      if (ultimo.auditado) push("refeito com os dados do commit " + ultimo.hashTxt, { size: 9, color: "#7d621a", gap: 3 });
+
+      // mede altura
+      let y = PAD;
+      linhas.forEach((l) => { y += (l.size + (l.rule ? 6 : 0)) + l.gap; });
+      const H = y + PAD + 8;
+      cnv.width = W * sc; cnv.height = H * sc;
+      ctx.fillStyle = "#F4F0E4"; ctx.fillRect(0, 0, cnv.width, cnv.height);
+
+      // desenha
+      y = PAD;
+      linhas.forEach((l) => {
+        y += l.size;
+        if (l.rule) {
+          ctx.strokeStyle = "#cfc8b2"; ctx.lineWidth = 1 * sc; ctx.setLineDash([4 * sc, 4 * sc]);
+          ctx.beginPath(); ctx.moveTo(PAD * sc, y * sc); ctx.lineTo((W - PAD) * sc, y * sc); ctx.stroke(); ctx.setLineDash([]);
+        } else {
+          ctx.fillStyle = l.color; ctx.font = mono(l.weight, l.size * sc); ctx.textBaseline = "alphabetic";
+          const t = l.track ? l.t.split("").join(String.fromCharCode(8202)) : l.t;
+          if (l.align === "center") { ctx.textAlign = "center"; ctx.fillText(t, (W / 2) * sc, y * sc); }
+          else { ctx.textAlign = "left"; ctx.fillText(t, PAD * sc, y * sc); }
+          if (l.inlineRight) { ctx.textAlign = "right"; ctx.fillStyle = "#1c1a14"; ctx.font = mono("600", 12 * sc); ctx.fillText(l.inlineRight, (W - PAD) * sc, y * sc); }
+        }
+        y += l.gap;
+      });
+      // serrilha inferior
+      ctx.fillStyle = "#0E1210"; // recorta triângulos "para fora" pintando o fundo da página
+      const tw = 13 * sc; for (let x = 0; x < cnv.width; x += tw) { ctx.beginPath(); ctx.moveTo(x, cnv.height); ctx.lineTo(x + tw / 2, cnv.height - 9 * sc); ctx.lineTo(x + tw, cnv.height); ctx.closePath(); ctx.fill(); }
+
+      cnv.toBlob((blob) => {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+        a.download = "recibo-var-economia.png"; document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      }, "image/png");
+    }
+    function wrap(ctx, txt, maxW, size) {
+      const palavras = txt.split(" "); const out = []; let linha = "";
+      for (const w of palavras) {
+        const teste = linha ? linha + " " + w : w;
+        if (ctx.measureText(teste).width > maxW && linha) { out.push(linha); linha = w; } else linha = teste;
+      }
+      if (linha) out.push(linha); return out;
+    }
+
+    // ------------------------------ init ------------------------------ //
+    async function init() {
+      els.frase = document.getElementById("frase");
+      els.conferir = document.getElementById("conferir");
+      els.reciboArea = document.getElementById("reciboArea");
+      els.recibo = document.getElementById("recibo");
+      els.estado = document.getElementById("estado");
+      els.btnLink = document.getElementById("btnLink");
+      els.btnPng = document.getElementById("btnPng");
+
+      parseParams();
+      try {
+        const r = await V.carregaRecibo({ lerJson, repo: REPO, localBase: "data/", cods: CODS, shaPedido: st.sha || null });
+        if (r.erro === "versao_indisponivel") { avisaVersaoIndisponivel(r.sha); return; }
+        if (r.erro) throw new Error("sem séries");
+        DATA = r.dados; shaAtual = r.sha; modoDados = r.modo;
+        defineRange();
+        ensureDefaults();
+        els.estado.remove();
+        renderFrase();
+        conferir();
+        els.conferir.addEventListener("click", conferir);
+        els.btnLink.addEventListener("click", copiaLink);
+        els.btnPng.addEventListener("click", baixaPng);
+      } catch (e) {
+        els.estado.innerHTML = `Não foi possível carregar os dados (${esc(e.message)}). ` +
+          `Sirva a pasta <code>docs/</code> via HTTP (ex.: <code>python -m http.server -d docs</code>).`;
+        console.error(e);
+      }
+    }
+
+    // Link com ?sha= cuja versão não carregou: avisa e deixa a pessoa decidir.
+    // O recibo histórico nunca troca de versão sozinho.
+    function avisaVersaoIndisponivel(sha) {
+      els.conferir.hidden = true;
+      const p = new URLSearchParams(location.search); p.delete("sha");
+      const atual = location.pathname + (p.toString() ? "?" + p.toString() : "");
+      els.estado.innerHTML =
+        `<strong>A versão dos dados deste recibo (commit ${esc(sha.slice(0, 7))}) não está disponível agora.</strong> ` +
+        `O GitHub pode estar fora do ar, ou o commit não existe. O recibo original não foi refeito.` +
+        `<br><a class="btn-atual" href="${esc(atual)}">Conferir a mesma afirmação com os dados atuais</a>`;
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  })();
+  </script>
+</body>
+</html>

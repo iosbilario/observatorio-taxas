@@ -122,11 +122,8 @@ class Coleta(unittest.TestCase):
 
     def _roda(self, raiz: Path, respostas: dict, versao: str | None = SHA_A):
         (raiz / "data").mkdir(exist_ok=True)
-        (raiz / "docs" / "data").mkdir(parents=True, exist_ok=True)
-        if versao:
-            (raiz / "docs/data/versao.json").write_text(json.dumps({"sha": versao}))
         cfg = {"base_url": "x", "series": [{"codigo": c, "nome": f"S{c}"} for c in respostas]}
-        with mock.patch.multiple(fetch, DATA_DIR=raiz / "data", DOCS_DATA_DIR=raiz / "docs" / "data",
+        with mock.patch.multiple(fetch, DATA_DIR=raiz / "data", versao_anterior=lambda: versao,
                                  CHANGELOG_PATH=raiz / "CHANGELOG.md", load_config=lambda: cfg,
                                  fetch_pontos=lambda base, cod, ultimos=None: respostas[cod]), \
                 mock.patch("builtins.print"):
@@ -146,7 +143,7 @@ class Coleta(unittest.TestCase):
             self.assertEqual((c["novas"][0]["antes_data"], c["novas"][0]["antes"]), ("01/09/2026", "0.25"))
             self.assertEqual([(x["antes"], x["depois"]) for x in c["revisoes"]], [("0.20", "0.25")])
             self.assertEqual(len(m["coletas"]), 2)
-            self.assertEqual(json.loads((r / "docs/data/mudancas.json").read_text()), m)
+            self.assertFalse((r / "docs").exists())   # a coleta só escreve em data/
 
     def test_coleta_sem_mudanca_nao_grava_nada(self):
         with tempfile.TemporaryDirectory() as t:
@@ -170,7 +167,6 @@ class VersaoPreencheCommit(unittest.TestCase):
 
     def test_versao_dados_preenche_o_commit_e_ignora_mudancas_json(self):
         with RepoDuasVersoes() as r:
-            (r.raiz / "data").mkdir()
             coleta = {"coletas": [{"gerado_em": "2026-11-25T13:26:01-03:00", "base": r.sha1, "commit": None,
                                    "novas": [], "revisoes": [], "series_novas": []}]}
             for p in ("data/mudancas.json", "docs/data/mudancas.json"):
@@ -184,7 +180,6 @@ class VersaoPreencheCommit(unittest.TestCase):
 
     def test_nao_marca_quando_o_commit_ainda_e_a_base(self):
         with RepoDuasVersoes() as r:
-            (r.raiz / "data").mkdir()
             coleta = {"coletas": [{"gerado_em": "x", "base": r.sha2, "commit": None}]}
             (r.raiz / "data/mudancas.json").write_text(json.dumps(coleta))
             self.assertFalse(vd.marca_commit_da_coleta(r.sha2, r.raiz))

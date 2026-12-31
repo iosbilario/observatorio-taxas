@@ -3,7 +3,7 @@
 
 Isto NÃO é o coletor. O coletor real (que consulta os modelos e commita os
 JSONs) mora em outro repositório e vai escrever exatamente os mesmos arquivos,
-no mesmo schema — ver docs/radar/README.md, que é o contrato.
+no mesmo schema — ver site/radar/README.md, que é o contrato.
 
 Este script existe só para produzir dados de demonstração reprodutíveis
 enquanto o coletor não existe. Tudo aqui é determinístico (semente fixa):
@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-BASE = RAIZ / "docs" / "radar" / "data"
+BASE = RAIZ / "site" / "radar" / "data"
 
 SEMENTE = 20260809
 

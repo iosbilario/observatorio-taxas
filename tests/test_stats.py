@@ -98,7 +98,6 @@ class Coletor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste", "ADMIN_MODO_PRIVADO": "0"}), \
                 mock.patch.object(FS, "DATA_DIR", Path(tmp) / "data"), \
-                mock.patch.object(FS, "DOCS_DATA_DIR", Path(tmp) / "docs"), \
                 mock.patch.object(FS, "load_code", return_value="exemplo"), \
                 mock.patch("requests.Session.get", side_effect=get):
             (Path(tmp) / "data").mkdir()
@@ -169,11 +168,10 @@ class Coletor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "teste", "ADMIN_MODO_PRIVADO": "0"}), \
                 mock.patch.object(FS, "DATA_DIR", Path(tmp) / "data"), \
-                mock.patch.object(FS, "DOCS_DATA_DIR", Path(tmp) / "docs"), \
                 mock.patch.object(FS, "load_code", return_value="exemplo"), \
                 mock.patch("requests.Session.get", side_effect=api_falsa(dias)):
             FS.main()
-            s = json.loads((Path(tmp) / "docs" / "stats.json").read_text(encoding="utf-8"))
+            s = json.loads((Path(tmp) / "data" / "stats.json").read_text(encoding="utf-8"))
         self.assertEqual(s["totais"]["30d_anteriores"]["visitantes"], 24 * 31)
         self.assertEqual(s["secoes_30d"][0], {"secao": "Indicadores", "acessos": 125})
         self.assertIn({"secao": "Evolução do contrato", "acessos": 5}, s["secoes_30d"])
