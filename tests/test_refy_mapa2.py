@@ -67,3 +67,35 @@ class TestChartsEmbed(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReferenceRange(unittest.TestCase):
+    def test_faixa_configurada_no_catalogo(self):
+        sys.path.insert(0, str(ROOT / "servidor_mcp"))
+        import catalogo as cat
+        cfg = cat.SERIES[13522]["faixa_referencia"]
+        self.assertEqual((cfg["baixa"], cfg["alta"]), (1.5, 4.5))
+        # Nenhuma outra série tem faixa configurada: sem referência
+        # oficial, faixa seria invenção (a Selic não tem banda oficial).
+        com_faixa = [c for c, s in cat.SERIES.items() if "faixa_referencia" in s]
+        self.assertEqual(com_faixa, [13522])
+
+    def test_paginas_do_ipca_tem_o_meter(self):
+        for slug in ("ipca-12-meses", "ipca", "meta-de-inflacao"):
+            html = ler(f"indicadores/{slug}/index.html")
+            self.assertIn('class="faixa" role="meter"', html, slug)
+            self.assertIn("1,5% a 4,5%", html, slug)
+            self.assertIn('class="faixa-banda"', html, slug)
+            self.assertIn('class="faixa-ponto"', html, slug)
+
+    def test_status_com_palavra(self):
+        html = ler("indicadores/ipca-12-meses/index.html")
+        self.assertIn("Acima da banda", html)  # 4,82% > 4,5%
+        html_meta = ler("indicadores/meta-de-inflacao/index.html")
+        self.assertIn("Dentro da banda", html_meta)  # centro de 3,00%
+
+    def test_selic_sem_faixa(self):
+        # Desvio documentado: a Selic não tem banda oficial, e faixa
+        # inventada é pior que faixa nenhuma.
+        html = ler("indicadores/meta-selic/index.html")
+        self.assertNotIn('class="faixa"', html)

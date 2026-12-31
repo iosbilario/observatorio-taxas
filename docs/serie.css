@@ -38,3 +38,17 @@
 .kv-cols dd{text-align:left}
 @media(max-width:560px){.kpis:has(> .stat){grid-template-columns:1fr}}
 @media(max-width:520px){.kv-ficha .kv-item{grid-template-columns:1fr}.kv-ficha dd{margin-bottom:.2rem}}
+
+/* ReferenceRange (Mapa 2, item 2): barra com a faixa de referência marcada,
+   o ponto do valor e o selo de status com palavra. As cores vêm dos tokens
+   do Tema Vidro; a faixa usa a cor de destaque do tema e o ponto, a tinta
+   principal, com anel na cor da superfície, como o marcador da família. */
+.faixa-ref .faixa{margin:.6rem 0 .4rem}
+.faixa-trilha{position:relative;height:.55rem;border-radius:999px;background:color-mix(in srgb,var(--papel) 12%,transparent)}
+.faixa-banda{position:absolute;top:0;bottom:0;border-radius:999px;background:color-mix(in srgb,var(--carimbo) 45%,transparent)}
+.faixa-ponto{position:absolute;top:50%;width:1rem;height:1rem;border-radius:50%;background:var(--papel);border:2px solid var(--campo);box-shadow:0 0 0 1px var(--linha);transform:translate(-50%,-50%)}
+.faixa-escala{display:flex;justify-content:space-between;font-size:.78rem;color:var(--papel-45);font-variant-numeric:tabular-nums;margin-top:.3rem}
+.faixa-selo{display:inline-block;font-weight:700;font-size:.82rem;border:1px solid var(--linha);border-radius:999px;padding:.12rem .6rem;margin-right:.4rem}
+.faixa-selo.faixa-acima{color:var(--queda,#b3261e)}
+.faixa-selo.faixa-abaixo{color:var(--queda,#b3261e)}
+.faixa-selo.faixa-dentro{color:var(--alta,#137333)}

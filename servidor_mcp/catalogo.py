@@ -78,7 +78,15 @@ SERIES: dict[int, dict] = {
     433: dict(nome="IPCA — variação mensal", unidade="% no mês", periodicidade="mensal",
               natureza="variacao_mensal", produtor=IBGE, apelidos=["ipca", "ipca-mensal"], chave_reajuste="ipca"),
     13522: dict(nome="IPCA — acumulado em 12 meses", unidade="% em 12 meses", periodicidade="mensal",
-                natureza="acumulado_12m", produtor=IBGE, apelidos=["ipca-12m", "ipca-12-meses"], ancora="#ipca"),
+                natureza="acumulado_12m", produtor=IBGE, apelidos=["ipca-12m", "ipca-12-meses"], ancora="#ipca",
+                # Faixa de referência oficial (família ReferenceRange do Refy, Mapa 2):
+                # meta de inflação de 3,0% definida pelo Conselho Monetário Nacional
+                # com intervalo de tolerância de 1,5 p.p. para cada lado. É a única
+                # faixa configurada no catálogo: série sem referência oficial não
+                # ganha faixa (a Selic, por exemplo, não tem banda oficial).
+                faixa_referencia=dict(baixa=1.5, alta=4.5, centro=3.0,
+                                      rotulo="Banda da meta de inflação",
+                                      fonte="Conselho Monetário Nacional")),
     188: dict(nome="INPC — variação mensal", unidade="% no mês", periodicidade="mensal",
               natureza="variacao_mensal", produtor=IBGE, apelidos=["inpc"], chave_reajuste="inpc"),
     189: dict(nome="IGP-M — variação mensal", unidade="% no mês", periodicidade="mensal",
