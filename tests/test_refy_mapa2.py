@@ -280,9 +280,14 @@ class TestToast(unittest.TestCase):
             self.assertNotIn("clipboard.writeText", fonte, rel)
 
     def test_mcp_tem_copia_do_endereco(self):
+        # O endereço virou CodeBlock (item opcional do mapa 2): o botão
+        # copia do próprio bloco (data-copiar-alvo + data-copiar-fiel),
+        # e o endereço mora uma vez só, no <code> do bloco.
         for rel in ("mcp/index.html", "en/mcp/index.html"):
             html = ler(rel)
-            self.assertIn('data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp"', html, rel)
+            self.assertIn('data-copiar-alvo="cb-endereco"', html, rel)
+            self.assertIn('data-copiar-fiel', html, rel)
+            self.assertIn('<code id="cb-endereco">https://observatorio-taxas-mcp.onrender.com/mcp</code>', html, rel)
 
     def test_api_delega_os_botoes_do_swagger(self):
         js = ler("api/api.js")

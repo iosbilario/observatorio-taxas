@@ -92,7 +92,7 @@
 
     .code { margin-top: 1.4rem; }
     .code h3 { font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--papel-45); margin: 0 0 .4rem; }
-    pre.snippet, .url {
+    .url {
       background: var(--campo); border: 1px solid var(--linha); border-radius: 8px; padding: .8rem .9rem;
       font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--papel); overflow-x: auto;
       white-space: pre-wrap; word-break: break-all; margin: 0;
@@ -144,6 +144,7 @@
   <script src="busca.js" defer></script>
   <link rel="stylesheet" href="toast.css" />
   <script src="toast.js" defer></script>
+  <link rel="stylesheet" href="codeblock.css" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -208,9 +209,12 @@
 
         <div class="code">
           <h3>Código para incorporar (iframe)</h3>
-          <pre class="snippet" id="snippet"></pre>
-          <div class="btnrow">
-            <button class="copiar" id="copySnippet" type="button" aria-live="polite">copiar código</button>
+          <div class="codeblock codeblock-quebra">
+            <div class="codeblock-topo">
+              <span class="codeblock-rotulo">HTML</span>
+              <button class="codeblock-copiar" id="copySnippet" type="button" aria-live="polite">copiar código</button>
+            </div>
+            <pre class="codeblock-pre snippet" id="snippet"></pre>
           </div>
           <h3 style="margin-top:1.1rem">Só o link (para plataformas que aceitam URL)</h3>
           <p class="url" id="url"></p>

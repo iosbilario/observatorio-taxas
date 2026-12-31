@@ -398,7 +398,6 @@ a.rj-card:hover{border-color:var(--primary)}
 /* Retransmissora */
 .frame{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
 iframe.demo{width:100%;height:300px;border:0;display:block}
-pre.snip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:.8rem .9rem;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-2);overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin:.8rem 0 0}
 .carro-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .6rem}
 .carro-nav .carro-serie{font-family:var(--font-heading);font-weight:700;font-size:1.02rem;color:var(--ink-1)}
 .carro-nav .carro-pos{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3);margin-left:.5rem}
@@ -620,6 +619,7 @@ html[data-theme] .bento-home .duas .card{
   <script src="busca.js" defer></script>
   <link rel="stylesheet" href="toast.css" />
   <script src="toast.js" defer></script>
+  <link rel="stylesheet" href="codeblock.css" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -862,9 +862,15 @@ html[data-theme] .bento-home .duas .card{
             <div class="carro-pontos" aria-hidden="true" hidden></div>
           </div>
           <div>
-            <pre class="snip" tabindex="0" role="region" aria-label="Código para incorporar o gráfico">&lt;iframe src="https://observatoriodetaxas.tec.br/embed.html?s=1&amp;tema=claro&amp;h=300"
+            <div class="codeblock codeblock-quebra">
+              <div class="codeblock-topo">
+                <span class="codeblock-rotulo">HTML</span>
+                <button type="button" class="codeblock-copiar" data-copiar-alvo="snip-codigo" data-copiar-fiel data-copiar-sucesso="Código copiado." aria-label="Copiar o código para incorporar o gráfico">Copiar</button>
+              </div>
+              <pre class="codeblock-pre snip" tabindex="0" role="region" aria-label="Código para incorporar o gráfico"><code id="snip-codigo">&lt;iframe src="https://observatoriodetaxas.tec.br/embed.html?s=1&amp;tema=claro&amp;h=300"
   width="100%" height="300" style="border:0;width:100%"
-  loading="lazy" title="Dólar — Observatório de Taxas"&gt;&lt;/iframe&gt;</pre>
+  loading="lazy" title="Dólar — Observatório de Taxas"&gt;&lt;/iframe&gt;</code></pre>
+            </div>
             <p style="margin-top:1rem"><a class="btn-link" href="retransmissora.html">Configurar outra série →</a></p>
           </div>
         </div>
@@ -885,7 +891,7 @@ html[data-theme] .bento-home .duas .card{
           { s: 21619, nome: "Euro (EUR/BRL)" }
         ];
         var nav = raiz.querySelector(".carro-nav"), pontos = raiz.querySelector(".carro-pontos");
-        var iframe = raiz.querySelector("iframe"), pre = raiz.querySelector("pre.snip");
+        var iframe = raiz.querySelector("iframe"), codigo = raiz.querySelector("pre.snip code");
         var rot = raiz.querySelector(".carro-serie"), pos = raiz.querySelector(".carro-pos");
         var i = 0;
         SERIES.forEach(function () { pontos.appendChild(document.createElement("span")); });
@@ -895,7 +901,7 @@ html[data-theme] .bento-home .duas .card{
           var x = SERIES[i], q = "embed.html?s=" + x.s + "&tema=" + tema + "&h=300";
           iframe.src = q;
           iframe.title = x.nome + " — Observatório de Taxas";
-          pre.textContent = '<iframe src="https://observatoriodetaxas.tec.br/' + q + '"\n' +
+          codigo.textContent = '<iframe src="https://observatoriodetaxas.tec.br/' + q + '"\n' +
             '  width="100%" height="300" style="border:0;width:100%"\n' +
             '  loading="lazy" title="' + x.nome + ' — Observatório de Taxas"></iframe>';
           rot.textContent = x.nome;

@@ -121,7 +121,12 @@ class BotoesVidro(unittest.TestCase):
                     # fundo da busca, com o vidro próprio do nav.css
                     # (.busca-fundo .vazio-botao), fora da camada
                     # como os demais controles da busca (nav-busca).
-                    "vazio-botao"}
+                    "vazio-botao",
+                    # Botão de copiar do CodeBlock (Mapa 2, item
+                    # opcional): controle do componente, com o estilo
+                    # próprio da folha do padrão (codeblock.css),
+                    # fora da camada como o botão do acordeão.
+                    "codeblock-copiar"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",
