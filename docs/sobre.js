@@ -21,6 +21,7 @@
     function ok() {
       if (feito) return; feito = true;
       status.textContent = "Referência copiada.";
+      if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Referência copiada.");
       botao.textContent = "Copiado ✓";
       setTimeout(function () { botao.textContent = "Copiar referência"; }, 2500);
     }
@@ -28,6 +29,7 @@
       if (feito) return; feito = true;
       seleciona(alvo);
       status.textContent = "Não deu para copiar automaticamente. O texto está selecionado: copie com Ctrl+C ou ⌘+C.";
+      if (window.ObservatorioToast) window.ObservatorioToast.erro("Não foi possível copiar.", "O texto está selecionado para copiar manualmente.");
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {

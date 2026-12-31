@@ -177,6 +177,15 @@ def faq_html(perguntas: list[tuple[str, str]]) -> str:
             f"{acordeao_html(perguntas)}</section>")
 
 
+def com_vazio(html: str) -> str:
+    """Liga docs/vazio.css (EmptyState do Refy, Mapa 2, item 4) numa
+    página que usa o padrão .vazio: folha própria, ligada só onde o
+    estado vazio existe, como a do acordeão."""
+    if "vazio.css" in html:
+        return html
+    return html.replace("</head>", '<link rel="stylesheet" href="/vazio.css"/>\n</head>', 1)
+
+
 def com_acordeao(html: str) -> str:
     """Liga docs/acordeao.css e docs/acordeao.js (defer) numa página que
     usa faq_html/acordeao_html: folha e script próprios, ligados só onde

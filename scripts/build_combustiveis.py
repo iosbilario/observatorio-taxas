@@ -52,7 +52,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import combustiveis_catalogo as cc  # noqa: E402
 import indice_combustiveis  # noqa: E402
-from build_correcao import com_acordeao, faq_html, faq_ld  # noqa: E402
+from build_correcao import com_acordeao, com_vazio, faq_html, faq_ld  # noqa: E402
 from build_ferramentas import e, head  # noqa: E402
 from build_pages import fmt_num, jsonld_script, migalhas  # noqa: E402
 
@@ -274,11 +274,12 @@ def bloco_indice_ficha(retrato: dict, est: dict, indice: dict,
     r = resultado_da_uf(edicao, est["uf"])
     if r is None:
         partes.append(
-            f'<p><strong>Sem dados na edição de {e(mes)}.</strong> A ANP não publicou '
-            f'todos os preços mensais de que a nota de {e(est["nome"])} precisa naquela '
-            f'edição (um dos dois produtos do recorte faltou), e nota sem a decomposição '
-            f'completa não é publicada. As edições e a metodologia estão na '
-            f'<a href="/combustiveis/indice/">página do índice</a>.</p>')
+            f'<div class="vazio"><p class="vazio-titulo">Sem dados na edição de {e(mes)}</p>'
+            f'<p class="vazio-msg">A ANP não publicou todos os preços mensais de que a nota '
+            f'de {e(est["nome"])} precisa naquela edição (um dos dois produtos do recorte '
+            f'faltou), e nota sem a decomposição completa não é publicada.</p>'
+            f'<p class="vazio-acao"><a href="/combustiveis/indice/">Ver as edições e a '
+            f'metodologia do índice</a></p></div>')
     else:
         c = r["componentes"]
         n = len(ordenados(edicao))
@@ -563,7 +564,7 @@ mesma semana foi de {fmt_rs(brasil['glp']['medio'])}.</p>
 <footer>{FONTE_RODAPE}</footer>
 </div></body></html>
 """
-    return com_acordeao(head(title, desc, url, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape)
+    return com_vazio(com_acordeao(head(title, desc, url, jsonld, crumb_html, [], CSS_GRAF) + corpo + rodape))
 
 
 def metodologia_indice_html(indice: dict) -> str:
@@ -719,9 +720,13 @@ def pagina_indice_edicao(indice: dict, edicao: dict) -> str:
     sem_dados = ""
     if edicao["sem_dados"]:
         nomes = ", ".join(cc.POR_UF[uf]["nome"] for uf in edicao["sem_dados"])
-        sem_dados = (f'<p class="mut">Sem dados nesta edição: {e(nomes)}. A ANP não publicou '
-                     f'todos os preços mensais de que a nota precisa, e nota sem a decomposição '
-                     f'completa não é publicada.</p>')
+        # EmptyState do Refy (Mapa 2, item 4): título diz o que falta, a
+        # mensagem diz por quê, e a ação é o próximo passo (os dados).
+        sem_dados = (f'<div class="vazio"><p class="vazio-titulo">Sem dados nesta edição: {e(nomes)}</p>'
+                     f'<p class="vazio-msg">A ANP não publicou todos os preços mensais de que a nota '
+                     f'precisa, e nota sem a decomposição completa não é publicada.</p>'
+                     f'<p class="vazio-acao"><a href="/data/indices-uf.json">Baixar os dados do '
+                     f'índice em JSON</a></p></div>')
     incorporar = ""
     if atual:
         incorporar = f"""
@@ -773,8 +778,8 @@ em <a href="/data/indices-uf.json">JSON</a>.</p>
 <footer>{FONTE_RODAPE}</footer>
 </div></body></html>
 """
-    return com_acordeao(head(title, desc, url, jsonld, crumb_html,
-                             ["tabela.js?v=1"], TABELA_CSS) + corpo + rodape)
+    return com_vazio(com_acordeao(head(title, desc, url, jsonld, crumb_html,
+                             ["tabela.js?v=1"], TABELA_CSS) + corpo + rodape))
 
 
 # ---------------------------------------------------------------------------

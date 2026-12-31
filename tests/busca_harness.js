@@ -146,7 +146,8 @@ function montarPagina() {
     class: "busca-resultados", id: "busca-resultados", role: "listbox",
     "data-busca-resultados": "",
   });
-  const vazio = new El("p", { class: "busca-vazio", "data-busca-vazio": "", hidden: "" });
+  const limpar = new El("button", { type: "button", "data-busca-limpar": "" });
+  const vazio = new El("div", { class: "busca-vazio", "data-busca-vazio": "", hidden: "" }, [limpar]);
   const paleta = new El("div", { class: "busca-paleta", role: "dialog" }, [
     new El("div", { class: "busca-campo" }, [entrada, fechar]),
     status, resultados, vazio,
@@ -155,7 +156,7 @@ function montarPagina() {
 
   const body = new El("body", {}, [header, fundo]);
   const html = new El("html", { lang: "pt-BR" }, [body]);
-  return { html, body, botao, fundo, entrada, fechar, status, resultados, vazio };
+  return { html, body, botao, fundo, entrada, fechar, status, resultados, vazio, limpar };
 }
 
 function carregar(caminhoJs, pagina, fetchImpl, localizacao) {
@@ -253,6 +254,16 @@ const despejar = async () => { for (let i = 0; i < 5; i++) await new Promise((r)
   entrada.dispatchEvent("input");
   cenario("termo sem correspondência mostra o estado vazio",
     itens().length === 0 && vazio.hidden === false);
+
+  const tab = (shiftKey) => { tecla(fundo, { key: "Tab", shiftKey }); return DOC.activeElement; };
+  entrada.focus();
+  cenario("sem resultado, o Tab passa por fechar, limpar e volta ao campo",
+    tab() === pagina.fechar && tab() === pagina.limpar && tab() === entrada);
+  cenario("sem resultado, o Shift+Tab chega ao botão de limpar",
+    tab(true) === pagina.limpar && tab(true) === pagina.fechar && tab(true) === entrada);
+  pagina.limpar.dispatchEvent("click");
+  cenario("com sugestões na tela, o Tab não para no botão escondido",
+    vazio.hidden === true && tab() === pagina.fechar && tab() === entrada);
 
   entrada.value = "selic";
   entrada.dispatchEvent("input");

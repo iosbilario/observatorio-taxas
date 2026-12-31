@@ -50,7 +50,7 @@ footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px soli
 footer a{color:var(--papel-70)}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
@@ -66,8 +66,10 @@ footer a{color:var(--papel-70)}
   <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
   <!-- icones:end -->
   <script src="../nav.js?v=5fbc139293" defer></script>
-  <script src="../busca.js?v=a998f46174" defer></script>
+  <script src="../busca.js?v=afd6011253" defer></script>
   <link rel="stylesheet" href="../callout.css" />
+  <link rel="stylesheet" href="../toast.css?v=a1c31d78ca" />
+  <script src="../toast.js?v=34e0646d66" defer></script>
 </head>
 <body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <!-- nav:start -->
@@ -101,7 +103,7 @@ footer a{color:var(--papel-70)}
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -198,6 +200,7 @@ footer a{color:var(--papel-70)}
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <main id="conteudo">
@@ -213,6 +216,7 @@ footer a{color:var(--papel-70)}
 <h2 id="end-t">Endereço e situação</h2>
 <p>Situação: <strong>disponível</strong>. Endereço do servidor:</p>
 <p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
+<p><button type="button" class="pill" data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp" data-copiar-sucesso="Endereço copiado.">Copiar endereço</button></p>
 <p>Transporte: Streamable HTTP, sem login e sem chave de acesso.</p>
 <p>Atualização: os dados são os mesmos que o site publica, conferidos no SGS do Banco Central em tentativas de hora em hora. Não são dados em tempo real.</p>
 <p>Registro: o servidor está listado no <a href="https://registry.modelcontextprotocol.io/">registro oficial de MCP</a> como <code>io.github.iosbilario/observatorio-de-taxas</code> e foi verificado pelo <a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas">mcptry</a>, que testa o endpoint de forma independente e mantém a nota e o status ao vivo na página da listagem. A listagem foi reivindicada pelo mantenedor. Também está no <a href="https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas">Glama</a>, com propriedade verificada e nota A na avaliação deles.</p>
@@ -373,7 +377,7 @@ footer a{color:var(--papel-70)}
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

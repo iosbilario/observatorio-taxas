@@ -163,7 +163,7 @@
       });
       $("copiar").addEventListener("click", function () {
         var u = location.origin + url(estado());
-        (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { $("copiar").textContent = "Link copiado"; },
+        (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { $("copiar").textContent = "Link copiado"; if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Link copiado."); },
           function () { window.prompt("Copie o link:", u); });
       });
       render();

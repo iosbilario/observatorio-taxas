@@ -71,6 +71,8 @@ NOTA_RODAPE = ("<!-- Rodapé replicado de partials/rodape.html por scripts/sync_
 SCRIPT_ESTRELAS = "estrelas.js"
 SCRIPT_NAV = "nav.js"   # menu compacto do header (botão Menu), mesma origem
 SCRIPT_BUSCA = "busca.js"   # busca global (paleta de comando), mesma origem
+SCRIPT_TOAST = "toast.js"   # Toast do Refy (Mapa 2, item 7), mesma origem
+CSS_TOAST = "toast.css"     # folha do Toast, mesma origem
 
 # Ficam de fora, e por motivo — não por esquecimento.
 IGNORADAS = {
@@ -215,6 +217,26 @@ def garante_script_busca(html: str, prefixo: str) -> str:
     if "</head>" not in html:
         raise SystemExit("página sem </head>")
     return html.replace("</head>", tag + "</head>", 1)
+
+
+def garante_toast(html: str, prefixo: str) -> str:
+    """Folha e script do Toast (docs/toast.css + docs/toast.js).
+
+    A região do aviso mora nos partials de navegação, ao lado do painel
+    de acessibilidade; estes dois arquivos dão a forma e o comportamento.
+    Sem eles, a região fica vazia e invisível, e as ações de cópia
+    mantêm as confirmações locais que já tinham. Idempotente: cada
+    arquivo entra uma vez só, antes do </head>."""
+    if "</head>" not in html:
+        raise SystemExit("página sem </head>")
+    tags = ""
+    if CSS_TOAST not in html:
+        tags += f'  <link rel="stylesheet" href="{prefixo}{CSS_TOAST}" />\n'
+    if SCRIPT_TOAST not in html:
+        tags += f'  <script src="{prefixo}{SCRIPT_TOAST}" defer></script>\n'
+    if not tags:
+        return html
+    return html.replace("</head>", tags + "</head>", 1)
 
 
 def garante_marcadores_rodape(html: str, rel: str) -> str:
@@ -545,7 +567,7 @@ def garante_icones(html: str, prefixo: str) -> str:
 # conteúdo>: quando o arquivo muda, a URL muda e o navegador não usa a cópia
 # velha do cache (o GitHub Pages manda max-age=600). Sem isso, uma página
 # nova pode carregar com o nav.css antigo por até 10 minutos.
-VERSIONADOS = ("nav.css", "nav.js", "busca.js", "tema.css", "tema.js", "acessibilidade.css", "acessibilidade.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
+VERSIONADOS = ("nav.css", "nav.js", "busca.js", "toast.css", "toast.js", "tema.css", "tema.js", "acessibilidade.css", "acessibilidade.js", "refy/tokens.css", "estrelas.js", "var-nucleo.js", "demonstrativo.js", "mudancas.js", "catalogo.js", "historico.js", "evolucao.js", "sobre.js")
 
 
 def _versao(nome: str) -> str:
@@ -618,6 +640,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_script_estrelas(html, prefixo)
     html = garante_script_nav(html, prefixo)
     html = garante_script_busca(html, prefixo)
+    html = garante_toast(html, prefixo)
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_callout(html, rel, prefixo)

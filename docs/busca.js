@@ -47,6 +47,12 @@
   var fecharBtn = fundo.querySelector("[data-busca-fechar]");
   var url = site.getAttribute("data-busca-url");
   if (!entrada || !resultados || !vazio || !url) return;
+  var limpar = fundo.querySelector("[data-busca-limpar]");
+  if (limpar) limpar.addEventListener("click", function () {
+    entrada.value = "";
+    render();
+    entrada.focus();
+  });
 
   var meta = site.getAttribute("data-meta-url") || "";
   var prefixo = meta.slice(0, meta.length - "data/meta.json".length);
@@ -303,15 +309,14 @@
       ev.preventDefault();
       fechar(true);
     } else if (ev.key === "Tab") {
-      // O foco circula só entre o campo e o botão de fechar: os itens
-      // são alcançados pelas setas (aria-activedescendant), não pelo Tab.
-      if (ev.shiftKey && document.activeElement !== fecharBtn) {
-        ev.preventDefault();
-        fecharBtn.focus();
-      } else if (!ev.shiftKey && document.activeElement === fecharBtn) {
-        ev.preventDefault();
-        entrada.focus();
-      }
+      // O foco circula entre o campo, o botão de fechar e, sem resultado,
+      // o de limpar a busca: os itens são alcançados pelas setas
+      // (aria-activedescendant), não pelo Tab.
+      ev.preventDefault();
+      var ciclo = [entrada, fecharBtn];
+      if (limpar && !vazio.hidden) ciclo.push(limpar);
+      var i = Math.max(0, ciclo.indexOf(document.activeElement));
+      ciclo[(i + (ev.shiftKey ? ciclo.length - 1 : 1)) % ciclo.length].focus();
     }
   });
   document.addEventListener("keydown", function (ev) {

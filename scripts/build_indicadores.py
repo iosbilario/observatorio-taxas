@@ -1037,6 +1037,79 @@ def nota_revisao(codigo: int) -> str:
             f'na fonte. <a href="{BASE_URL}/mudancas/">O que mudou em cada coleta</a>.</p>\n')
 
 
+# ---------------------------------------------------------------------------
+# ReferenceRange (Mapa 2, item 2): o valor lido contra a sua faixa de
+# referência oficial, no padrão da família do Refy (@refy-design/web
+# 1.51.0): barra com a faixa marcada, o ponto do valor, o selo de status
+# com palavra e a faixa escrita por extenso; o conjunto é um role="meter"
+# único para o leitor de tela. A escala corre uma largura de faixa para
+# cada lado dos limites, sem descer de zero com limites positivos, como a
+# família manda; valor além das pontas encosta na ponta.
+#
+# A faixa mora nos dados do catálogo (faixa_referencia da série 13522, em
+# servidor_mcp/catalogo.py): a banda da meta de inflação do CMN. Ela vale
+# para o IPCA acumulado em 12 meses (13522), para o acumulado de 12 meses
+# calculado na página do IPCA mensal (433) e para o centro da meta
+# (13521). NENHUMA outra série ganha faixa: sem referência oficial, faixa
+# seria invenção. A Selic não tem banda oficial (a meta é um ponto, não
+# um intervalo), então a página dela fica sem o componente, de propósito.
+FAIXA_SERIES = {13522, 433, 13521}
+
+
+def faixa_html(codigo: int, pts: list[dict]) -> str:
+    if codigo not in FAIXA_SERIES:
+        return ""
+    cfg = cat.SERIES[13522].get("faixa_referencia")
+    if not cfg:
+        return ""
+    baixa, alta = float(cfg["baixa"]), float(cfg["alta"])
+    if codigo == 433:
+        if len(pts) < 12:
+            return ""
+        v = acumulado(pts[-12:])
+        nome_valor = "IPCA acumulado em 12 meses"
+        titulo = "O IPCA em 12 meses contra a banda da meta"
+    elif codigo == 13521:
+        v = float(pts[-1]["valor"])
+        nome_valor = "Centro da meta de inflação"
+        titulo = "A meta e a banda de tolerância"
+    else:
+        v = float(pts[-1]["valor"])
+        nome_valor = "IPCA acumulado em 12 meses"
+        titulo = "O IPCA em 12 meses contra a banda da meta"
+    largura = alta - baixa
+    minimo = max(0.0, baixa - largura)
+    maximo = alta + largura
+    escala = maximo - minimo
+
+    def pos(x: float) -> float:
+        return max(0.0, min(100.0, (x - minimo) / escala * 100.0))
+
+    if v < baixa:
+        status, classe = "Abaixo da banda", "faixa-abaixo"
+    elif v > alta:
+        status, classe = "Acima da banda", "faixa-acima"
+    else:
+        status, classe = "Dentro da banda", "faixa-dentro"
+    v_txt = fmt_num(v, 2) + "%"
+    faixa_txt = f"{fmt_num(baixa, 1)}% a {fmt_num(alta, 1)}%"
+    # Cada rótulo fica no mesmo pos() da banda e do ponto: espaçados por
+    # igual, eles apontariam para o lugar errado da barra.
+    rotulos = "".join(f'<span style="left:{pos(x):.1f}%">{fmt_num(x, 1)}%</span>'
+                      for x in (minimo, baixa, alta, maximo))
+    rotulo_meter = (f"{nome_valor}: {v_txt}, {status.lower()}, "
+                    f"banda de {faixa_txt} (meta de {fmt_num(float(cfg['centro']), 1)}% "
+                    f"definida pelo {cfg['fonte']})")
+    return f'''
+<section class="card faixa-ref" aria-labelledby="faixa-t"><h2 id="faixa-t">{titulo}</h2>
+<div class="faixa" role="meter" aria-label="{e(rotulo_meter)}" aria-valuemin="{'%g' % minimo}" aria-valuemax="{'%g' % maximo}" aria-valuenow="{'%g' % v}" aria-valuetext="{e(v_txt + ', ' + status.lower() + ', banda de ' + faixa_txt)}">
+<div class="faixa-trilha"><div class="faixa-banda" style="left:{pos(baixa):.1f}%;width:{pos(alta) - pos(baixa):.1f}%"></div><div class="faixa-ponto" style="left:{pos(v):.1f}%"></div></div>
+<div class="faixa-escala">{rotulos}</div>
+</div>
+<p><span class="faixa-selo {classe}">{status}</span> {e(nome_valor)} em <strong>{v_txt}</strong>, contra a banda de {faixa_txt}: a meta de inflação é de {fmt_num(float(cfg["centro"]), 1)}%, definida pelo {e(cfg["fonte"])}, com intervalo de tolerância de 1,5 ponto percentual para cada lado.</p>
+</section>
+'''
+
 def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
     m = cat.SERIES[codigo]
     p = PAGINAS[codigo]
@@ -1171,7 +1244,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 <p class="lead">{resposta}</p>
 {nota_revisao(codigo)}</section>
 {nota_parcial}<div class="kpis">{kpi_html}</div>
-{convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}
+{convite}{"".join(f"<p>{e(f)}</p>" for f in frases)}{faixa_html(codigo, pts)}
 {bloco_proximos(codigo)}{bloco_proximo_evento(codigo)}
 {bloco_leitura(codigo, pts)}
 {bloco_regiao_grupo(codigo)}
@@ -1180,7 +1253,7 @@ def pagina(codigo: int, pts: list[dict], grupo: str) -> str:
 <p>{e(p['o_que'])}</p><p>{e(p['uso'])}</p>
 <p class="mut">Também procurado como: {e(outros_nomes)}.</p></section>
 <section class="card grafico" aria-labelledby="graf-t"><h2 id="graf-t">Gráfico</h2>
-<iframe data-segue-tema src="/embed.html?s={codigo}&amp;tema=claro&amp;h=320" title="{e(m['nome'])}: gráfico dos últimos 24 meses" loading="lazy"></iframe>
+<div class="graf-moldura"><div class="graf-esq" aria-hidden="true"></div><iframe data-segue-tema src="/embed.html?s={codigo}&amp;tema=claro&amp;h=320" title="{e(m['nome'])}: gráfico dos últimos 24 meses" loading="lazy"></iframe></div>
 </section>
 {tabela(codigo, pts)}
 <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Versões anteriores</h2>

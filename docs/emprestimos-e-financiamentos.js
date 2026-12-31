@@ -384,9 +384,12 @@
   formCmp.addEventListener("submit", function (ev) { ev.preventDefault(); comparar(); });
   var copiar = document.getElementById("copiar-credito");
   if (copiar) copiar.addEventListener("click", function () {
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href);
-    copiar.textContent = "Link copiado";
-    setTimeout(function () { copiar.textContent = "Copiar link desta simulação"; }, 2000);
+    if (!window.ObservatorioToast) return;
+    window.ObservatorioToast.copiar(location.href, "Link copiado.").then(function (deu) {
+      if (!deu) return;
+      copiar.textContent = "Link copiado";
+      setTimeout(function () { copiar.textContent = "Copiar link desta simulação"; }, 2000);
+    });
   });
   aplicarParams();
 })();

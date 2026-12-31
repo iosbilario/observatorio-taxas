@@ -36,8 +36,14 @@ class Classificar(unittest.TestCase):
     def test_A_cdi_de_novembro_e_atualizacao_de_periodo_em_andamento(self):
         self.assertEqual(T.classificar("revisao", 4391, "01/11/2026", COLETA["gerado_em"]), "andamento")
         html = M.pagina({"coletas": [COLETA]}, {})
-        self.assertIn("<strong>Atualização de período em andamento</strong></td><td>0,76</td><td>0,82</td>"
-                      "<td>26/11/2026 às 11:27</td>", html)
+        # A apresentação é a EventTimeline (Mapa 2, item 3): os fatos
+        # conferidos são os mesmos da época da tabela (o rótulo da
+        # classificação, os valores anterior e novo e o registro em
+        # 26/11/2026 às 11:27), agora no evento da coleta, sob o grupo
+        # da data, como nas asserções migradas de test_mudancas.py.
+        self.assertIn("<strong>Atualização de período em andamento</strong>: de 0,76 para 0,82", html)
+        self.assertIn('<time datetime="2026-11-26">26/11/2026</time>', html)
+        self.assertIn('<time datetime="2026-11-26T11:27:52-03:00">11:27</time>', html)
         self.assertNotRegex(html.lower(), r"corre[çc][ãa]o|erro do produtor|revis[ãa]o metodol")
 
     def test_A_regenerada_em_dezembro_diz_a_mesma_coisa(self):

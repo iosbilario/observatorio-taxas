@@ -36,7 +36,7 @@
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Search results" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>No results.</strong> <span>Try another term.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>No results.</strong></p><p class="vazio-msg">Nothing on the site matches your search. Try another term. Or clear the search to go back to the suggestions.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Clear the search</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
   </div>
 </div>
@@ -132,3 +132,4 @@
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restore settings</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Temporary notices"></div>

@@ -32,7 +32,8 @@ global.document = {
   body: { className: "", classList: { toggle() {} } },
   getElementById(id) { return els[id] || (els[id] = el(id)); },
 };
-global.window = { addEventListener() {} };
+const janela = {};
+global.window = { addEventListener(tipo, fn) { janela[tipo] = fn; } };
 global.location = { search: "?s=432" };
 const hist = [];
 for (let i = 0; i < 24; i++) {
@@ -53,6 +54,22 @@ setTimeout(() => {
     ["último valor formatado", tabela.includes("14,15% a.a.")],
     ["gráfico desenhado com o aria-label de resumo", els["wrap"].innerHTML.includes('aria-label="Gráfico de Meta Selic')],
   ];
+  // Teclado: atalhos e rolagem são do navegador até uma seta começar a leitura.
+  document.body.classList.contains = () => false;
+  const tecla = (key, mod) => {
+    let preso = false;
+    janela.keydown(Object.assign({ key, target: { tagName: "BODY" }, preventDefault() { preso = true; } }, mod));
+    return preso;
+  };
+  checks.push(["Alt, Ctrl e Meta passam para o navegador",
+    !tecla("ArrowLeft", { altKey: true }) && !tecla("ArrowLeft", { metaKey: true }) && !tecla("Home", { ctrlKey: true })]);
+  checks.push(["Espaço, Home e End livres antes das setas", !tecla(" ") && !tecla("Home") && !tecla("End")]);
+  checks.push(["seta começa a leitura e Home passa a valer", tecla("ArrowRight") && tecla("Home")]);
+  tecla("Escape");
+  checks.push(["Escape devolve o Espaço à página", !tecla(" ")]);
+  global.location.search = "?s=20539";
+  eval(script);
+  checks.push(["unidade do eixo com prefixo e sufixo", els["eixo-y"].textContent.startsWith("valores em R$ mi ")]);
   let ok = true;
   for (const [nome, pass] of checks) { console.log((pass ? "OK  " : "FALHA ") + nome); ok = ok && pass; }
   process.exit(ok ? 0 : 1);

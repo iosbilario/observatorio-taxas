@@ -68,7 +68,7 @@ footer a{color:var(--papel-70)}
 .faq h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
 .faq p{margin:0 0 .4rem;color:var(--papel-70)}
 </style>
-<link rel="stylesheet" href="../../../nav.css?v=49f0d92c03" />
+<link rel="stylesheet" href="../../../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../../tema.css?v=404f9fb1f4" />
   <script src="../../../tema.js?v=02cb43da0a"></script>
@@ -76,7 +76,9 @@ footer a{color:var(--papel-70)}
   <script src="../../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../../nav.js?v=5fbc139293" defer></script>
-  <script src="../../../busca.js?v=a998f46174" defer></script>
+  <script src="../../../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../../../toast.css?v=a1c31d78ca" />
+  <script src="../../../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
@@ -119,7 +121,7 @@ footer a{color:var(--papel-70)}
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Search results" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>No results.</strong> <span>Try another term.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>No results.</strong></p><p class="vazio-msg">Nothing on the site matches your search. Try another term. Or clear the search to go back to the suggestions.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Clear the search</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
   </div>
 </div>
@@ -215,6 +217,7 @@ footer a{color:var(--papel-70)}
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restore settings</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Temporary notices"></div>
 <!-- nav:end -->
 <main class="wrap" id="conteudo">
 
@@ -332,7 +335,7 @@ Source: SGS series 4391 from the Central Bank of Brazil.</p>
   </div>
   <div class="rodape-base">
     <p>Built by <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, with <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contributors</a> · Design with <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · MIT code · Data via the central bank's SGS · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, release notes on GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · MIT code · Data via the central bank's SGS · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, release notes on GitHub">v1.32.0</a></p>
     <p>Informational content, not financial advice.</p>
   </div>
 </div>

@@ -97,7 +97,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/acordeao.css"/>
-  <link rel="stylesheet" href="../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
@@ -105,7 +105,9 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   <script src="../acessibilidade.js?v=8daced6d23"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
-  <script src="../busca.js?v=a998f46174" defer></script>
+  <script src="../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../toast.css?v=a1c31d78ca" />
+  <script src="../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -147,7 +149,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -244,6 +246,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <span aria-current="page">Copom: próxima reunião e última decisão</span></nav>
@@ -383,7 +386,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

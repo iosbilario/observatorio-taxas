@@ -163,11 +163,25 @@ svg.grafico{width:100%;height:auto;display:block}
 .estado{border-left:3px solid var(--carimbo);padding:.2rem 0 .2rem .9rem;margin:1rem 0}
 .estado p{margin:.3rem 0}
 .coletas li{margin:.35rem 0}
+/* EventTimeline do Refy (Mapa 2, item 3): histórico de atividade agrupado
+   por data, com autor (a coleta), hora, conteúdo e ação (o diff no
+   GitHub). O trilho é a borda dos eventos, com o ponto de cada evento. */
+.lt-data{font-size:1rem;margin:1rem 0 .4rem}
+.lt-eventos{list-style:none;margin:0 0 1rem;padding:0 0 0 1.1rem;border-left:2px solid var(--linha)}
+.lt-evento{position:relative;padding:.35rem 0 .55rem}
+.lt-evento::before{content:"";position:absolute;left:calc(-1.1rem - 5px);top:.62rem;width:8px;height:8px;border-radius:50%;background:var(--carimbo)}
+.lt-meta{margin:0;font-size:.82rem;color:var(--papel-45)}
+.lt-autor{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--papel-70)}
+.lt-conteudo{margin:.15rem 0}
+.lt-acao{margin:.1rem 0;font-size:.9rem}
+.vazio{border:1px solid var(--linha);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.vazio-titulo{margin:0;font-weight:700}
+.vazio-msg{margin:.3rem 0 0}
 </style>
 
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="../mudancas.js?v=c6a7aa6b9f" defer></script>
-  <link rel="stylesheet" href="../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../tema.css?v=404f9fb1f4" />
   <script src="../tema.js?v=02cb43da0a"></script>
@@ -175,7 +189,9 @@ svg.grafico{width:100%;height:auto;display:block}
   <script src="../acessibilidade.js?v=8daced6d23"></script>
   <script src="../estrelas.js?v=4dbe197388" defer></script>
   <script src="../nav.js?v=5fbc139293" defer></script>
-  <script src="../busca.js?v=a998f46174" defer></script>
+  <script src="../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../toast.css?v=a1c31d78ca" />
+  <script src="../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -217,7 +233,7 @@ svg.grafico{width:100%;height:auto;display:block}
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -314,6 +330,7 @@ svg.grafico{width:100%;height:auto;display:block}
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <span aria-current="page">O que mudou nesta coleta?</span></nav>
@@ -324,21 +341,78 @@ svg.grafico{width:100%;height:auto;display:block}
 <h2 id="rev-t">Valores alterados (1)</h2>
 <p>Datas que já estavam no histórico e voltaram do Banco Central com outro valor: é a mesma referência, com o valor anterior e o novo lado a lado.</p>
 <ul class="mut"><li><strong>Atualização de período em andamento.</strong> O período ainda estava aberto na coleta: a série acumula os dias úteis do mês, e o valor muda até o último deles.</li></ul>
-<div class="tabela-rolagem" role="region" aria-labelledby="rev-t" tabindex="0"><table><caption class="mut">Valores alterados, com o estado do período na hora da coleta</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Referência</th><th scope="col">O que mudou</th><th scope="col">Valor anterior</th><th scope="col">Valor novo</th><th scope="col">Registrado em</th><th scope="col">Mudança</th></tr></thead><tbody>
-<tr><td>Selic - acumulada no mês (%)</td><td>competência dezembro de 2026</td><td><strong>Atualização de período em andamento</strong></td><td>1,07</td><td>1,12</td><td>31/12/2026 às 13:18</td><td><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-391b690edf12b16aad6b03b45380e809b6a8af7473f1ef7cb6cc611474afa4d4">ver no GitHub</a></td></tr>
-</tbody></table></div>
+<div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-31">31/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T13:18:11-03:00">13:18</time></p><p class="lt-conteudo"><strong>Selic - acumulada no mês (%)</strong> · competência dezembro de 2026 · <strong>Atualização de período em andamento</strong>: de 1,07 para 1,12</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-391b690edf12b16aad6b03b45380e809b6a8af7473f1ef7cb6cc611474afa4d4">ver no GitHub</a></p></li>
+</ol></div>
 <h2 id="novas-t">Observações novas (4)</h2>
-<p>Datas que ainda não existiam no site. O valor anterior é o da referência anterior da mesma série (o dia ou o mês anterior, conforme a série), e a variação compara as duas referências. Quando a observação é a primeira da série, não há anterior e a linha fica com "—".</p>
-<div class="tabela-rolagem" role="region" aria-labelledby="novas-t" tabindex="0"><table><caption class="mut">Observações novas</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Referência</th><th scope="col">Valor anterior</th><th scope="col">Valor novo</th><th scope="col">Variação</th><th scope="col">Mudança</th></tr></thead><tbody>
-<tr><td>Selic anualizada (% a.a.)</td><td>taxa do dia 31/12/2026</td><td>13,65</td><td>13,65</td><td>0,00 p.p.</td><td><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-0d828a6cb3dd8a392eb063d1da27c38d6fc10317805ba2578f1b7147a3a1d7e4">ver no GitHub</a></td></tr>
-<tr><td>Câmbio USD/BRL - venda</td><td>cotação de 31/12/2026</td><td>5,6768</td><td>5,6768</td><td>0,00%</td><td><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-48f295bf38b404a9f1095c45f88b468c06631efe27be64f0e6f765bfd9bab41a">ver no GitHub</a></td></tr>
-<tr><td>Câmbio USD/BRL - compra</td><td>cotação de 31/12/2026</td><td>5,6762</td><td>5,6762</td><td>0,00%</td><td><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-16491e31b6c2b1ce42bf630b4c49502fac511442af5fc62ad347afa24adfc247">ver no GitHub</a></td></tr>
-<tr><td>Câmbio EUR/BRL - venda</td><td>cotação de 31/12/2026</td><td>6,0288</td><td>6,0106</td><td>−0,30%</td><td><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-a451b1a31d2234c3b51df9355350f5ed0f3e008529c365cb23e88c99c90608b1">ver no GitHub</a></td></tr>
-</tbody></table></div>
+<p>Datas que ainda não existiam no site. O valor anterior é o da referência anterior da mesma série (o dia ou o mês anterior, conforme a série), e a variação compara as duas referências. Quando a observação é a primeira da série, não há anterior e o evento diz isso.</p>
+<div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-31">31/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T13:18:11-03:00">13:18</time></p><p class="lt-conteudo"><strong>Selic anualizada (% a.a.)</strong> · taxa do dia 31/12/2026: valor novo 13,65; anterior da série 13,65; variação 0,00 p.p.</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-0d828a6cb3dd8a392eb063d1da27c38d6fc10317805ba2578f1b7147a3a1d7e4">ver no GitHub</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T13:18:11-03:00">13:18</time></p><p class="lt-conteudo"><strong>Câmbio USD/BRL - venda</strong> · cotação de 31/12/2026: valor novo 5,6768; anterior da série 5,6768; variação 0,00%</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-48f295bf38b404a9f1095c45f88b468c06631efe27be64f0e6f765bfd9bab41a">ver no GitHub</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T13:18:11-03:00">13:18</time></p><p class="lt-conteudo"><strong>Câmbio USD/BRL - compra</strong> · cotação de 31/12/2026: valor novo 5,6762; anterior da série 5,6762; variação 0,00%</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-16491e31b6c2b1ce42bf630b4c49502fac511442af5fc62ad347afa24adfc247">ver no GitHub</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T13:18:11-03:00">13:18</time></p><p class="lt-conteudo"><strong>Câmbio EUR/BRL - venda</strong> · cotação de 31/12/2026: valor novo 6,0106; anterior da série 6,0288; variação −0,30%</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/0582b62009841141250bb5ef314f5cb8d9e35fb6#diff-a451b1a31d2234c3b51df9355350f5ed0f3e008529c365cb23e88c99c90608b1">ver no GitHub</a></p></li>
+</ol></div>
 
 <h2>Coletas anteriores</h2>
 <p class="mut">As últimas publicações guardadas no site. O histórico completo fica no <a href="https://github.com/iosbilario/observatorio-taxas/commits/main/data">Git</a>.</p>
-<ul class="coletas"><li>31/12/2026 às 11:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/d2d7629f978835cfc73b12e279114ce5fdd40226">d2d7629</a></li><li>31/12/2026 às 09:18 (horário de Brasília): 2 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/c180b021ede831c14071025fb23a3dfdb09cb01d">c180b02</a></li><li>31/12/2026 às 00:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/7d726213dee5e87a0518c4dfe9240e14eb5405d7">7d72621</a></li><li>30/12/2026 às 20:18 (horário de Brasília): 1 nova(s), 7 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/29c4b89c1b65156b24d83f1c0f42f137173ce792">29c4b89</a></li><li>30/12/2026 às 19:18 (horário de Brasília): 1 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/9a2c716df498158a1999066309d21165931fb511">9a2c716</a></li><li>30/12/2026 às 14:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/9f979f7a48a990ebd6370636e91253cf2db0e6bd">9f979f7</a></li><li>30/12/2026 às 13:18 (horário de Brasília): 2 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/df11f4dbd365ee53201c5807500e2a0872ce1b9d">df11f4d</a></li><li>30/12/2026 às 09:18 (horário de Brasília): 7 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/7ce9c9080b4509b3aecabd40fd23598754b9e510">7ce9c90</a></li><li>30/12/2026 às 00:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/6de997418fa2491bcc0e348c02beeee3366354b4">6de9974</a></li><li>29/12/2026 às 19:18 (horário de Brasília): 1 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/03d3b37eedd54dfeccd014aa5f86dee1ef5e4a39">03d3b37</a></li><li>29/12/2026 às 15:02 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/a5cd725ab2524260ca02358ac7394a5bf832a67b">a5cd725</a></li><li>29/12/2026 às 14:17 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/d0e19901c9faca855abf21fbe11c8f4f4d0cd93f">d0e1990</a></li><li>29/12/2026 às 13:18 (horário de Brasília): 2 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/98968c8242cb7422fab3867ec6984e6e9ff6f60d">98968c8</a></li><li>29/12/2026 às 10:18 (horário de Brasília): 13 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/cc6be64a33db064b5bf63238e2ef3335390505da">cc6be64</a></li><li>29/12/2026 às 09:18 (horário de Brasília): 2 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/a8344fef8d0e5b397f9dd614f063044a3236697f">a8344fe</a></li><li>29/12/2026 às 00:17 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/bfaf6efbb86bb305e616020e86c9a8e01dbd870f">bfaf6ef</a></li><li>28/12/2026 às 19:18 (horário de Brasília): 1 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/f6dcb9b4dcd1ec366df19ad64c78cfdab93a9182">f6dcb9b</a></li><li>28/12/2026 às 14:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/4c1cddeebbbf03104f0e5db91b3dd853df568d9d">4c1cdde</a></li><li>28/12/2026 às 13:18 (horário de Brasília): 2 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/40623c428e8addf4694f7a3c56e1f4fc3da28b7e">40623c4</a></li><li>28/12/2026 às 11:18 (horário de Brasília): 3 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/b2246fb9817d3c5194fa523d6b86ad1c6d367e45">b2246fb</a></li><li>28/12/2026 às 10:18 (horário de Brasília): 1 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/482e86281137bfbe79656ff35924acf241c9b9a4">482e862</a></li><li>28/12/2026 às 09:18 (horário de Brasília): 13 nova(s), 24 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/6c097c2e8d3384c5e033d8382e27f68b4f8b972a">6c097c2</a></li><li>28/12/2026 às 08:17 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/71ad3f79fa51a0214d125bb26891454c863b0909">71ad3f7</a></li><li>28/12/2026 às 00:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/b1be3d96fd7bd6537e2ab3be1bff55c2ec7c49c8">b1be3d9</a></li><li>27/12/2026 às 00:18 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/03139a04308568aa71c7734b16b61c4d7a96dd09">03139a0</a></li><li>26/12/2026 às 00:02 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/f6c2fb8ed8bee535b237e0ff6f6cbea5aff21a2d">f6c2fb8</a></li><li>25/12/2026 às 00:17 (horário de Brasília): 1 nova(s), 0 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/d19dec2db5fa1b63bdc5c10693e64d681813246c">d19dec2</a></li><li>24/12/2026 às 13:31 (horário de Brasília): 4 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/fb1af85d642e1d7ebb0bdbf50803c33ae4046556">fb1af85</a></li><li>24/12/2026 às 09:18 (horário de Brasília): 4 nova(s), 1 valor(es) alterado(s) · <a href="https://github.com/iosbilario/observatorio-taxas/commit/7bec51736f642530c67a656a4fa0fd5b997d53dc">7bec517</a></li></ul>
+<div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-31">31/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T11:18:04-03:00">11:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/d2d7629f978835cfc73b12e279114ce5fdd40226">commit d2d7629</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T09:18:31-03:00">09:18</time></p><p class="lt-conteudo">2 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/c180b021ede831c14071025fb23a3dfdb09cb01d">commit c180b02</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-31T00:18:17-03:00">00:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/7d726213dee5e87a0518c4dfe9240e14eb5405d7">commit 7d72621</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-30">30/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T20:18:09-03:00">20:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 7 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/29c4b89c1b65156b24d83f1c0f42f137173ce792">commit 29c4b89</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T19:18:05-03:00">19:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/9a2c716df498158a1999066309d21165931fb511">commit 9a2c716</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T14:18:00-03:00">14:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/9f979f7a48a990ebd6370636e91253cf2db0e6bd">commit 9f979f7</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T13:18:00-03:00">13:18</time></p><p class="lt-conteudo">2 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/df11f4dbd365ee53201c5807500e2a0872ce1b9d">commit df11f4d</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T09:18:34-03:00">09:18</time></p><p class="lt-conteudo">7 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/7ce9c9080b4509b3aecabd40fd23598754b9e510">commit 7ce9c90</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-30T00:18:04-03:00">00:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/6de997418fa2491bcc0e348c02beeee3366354b4">commit 6de9974</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-29">29/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T19:18:03-03:00">19:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/03d3b37eedd54dfeccd014aa5f86dee1ef5e4a39">commit 03d3b37</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T15:02:56-03:00">15:02</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/a5cd725ab2524260ca02358ac7394a5bf832a67b">commit a5cd725</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T14:17:52-03:00">14:17</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/d0e19901c9faca855abf21fbe11c8f4f4d0cd93f">commit d0e1990</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T13:18:01-03:00">13:18</time></p><p class="lt-conteudo">2 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/98968c8242cb7422fab3867ec6984e6e9ff6f60d">commit 98968c8</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T10:18:12-03:00">10:18</time></p><p class="lt-conteudo">13 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/cc6be64a33db064b5bf63238e2ef3335390505da">commit cc6be64</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T09:18:23-03:00">09:18</time></p><p class="lt-conteudo">2 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/a8344fef8d0e5b397f9dd614f063044a3236697f">commit a8344fe</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-29T00:17:50-03:00">00:17</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/bfaf6efbb86bb305e616020e86c9a8e01dbd870f">commit bfaf6ef</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-28">28/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T19:18:14-03:00">19:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/f6dcb9b4dcd1ec366df19ad64c78cfdab93a9182">commit f6dcb9b</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T14:18:07-03:00">14:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/4c1cddeebbbf03104f0e5db91b3dd853df568d9d">commit 4c1cdde</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T13:18:04-03:00">13:18</time></p><p class="lt-conteudo">2 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/40623c428e8addf4694f7a3c56e1f4fc3da28b7e">commit 40623c4</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T11:18:09-03:00">11:18</time></p><p class="lt-conteudo">3 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/b2246fb9817d3c5194fa523d6b86ad1c6d367e45">commit b2246fb</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T10:18:09-03:00">10:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/482e86281137bfbe79656ff35924acf241c9b9a4">commit 482e862</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T09:18:03-03:00">09:18</time></p><p class="lt-conteudo">13 observação(ões) nova(s), 24 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/6c097c2e8d3384c5e033d8382e27f68b4f8b972a">commit 6c097c2</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T08:17:56-03:00">08:17</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/71ad3f79fa51a0214d125bb26891454c863b0909">commit 71ad3f7</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-28T00:18:09-03:00">00:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/b1be3d96fd7bd6537e2ab3be1bff55c2ec7c49c8">commit b1be3d9</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-27">27/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-27T00:18:16-03:00">00:18</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/03139a04308568aa71c7734b16b61c4d7a96dd09">commit 03139a0</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-26">26/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-26T00:02:29-03:00">00:02</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/f6c2fb8ed8bee535b237e0ff6f6cbea5aff21a2d">commit f6c2fb8</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-25">25/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-25T00:17:55-03:00">00:17</time></p><p class="lt-conteudo">1 observação(ões) nova(s), 0 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/d19dec2db5fa1b63bdc5c10693e64d681813246c">commit d19dec2</a></p></li>
+</ol></div><div class="linha-tempo"><h3 class="lt-data"><time datetime="2026-12-24">24/12/2026</time></h3>
+<ol class="lt-eventos">
+<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-24T13:31:26-03:00">13:31</time></p><p class="lt-conteudo">4 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/fb1af85d642e1d7ebb0bdbf50803c33ae4046556">commit fb1af85</a></p></li><li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · <time datetime="2026-12-24T09:18:06-03:00">09:18</time></p><p class="lt-conteudo">4 observação(ões) nova(s), 1 valor(es) alterado(s)</p>
+<p class="lt-acao"><a href="https://github.com/iosbilario/observatorio-taxas/commit/7bec51736f642530c67a656a4fa0fd5b997d53dc">commit 7bec517</a></p></li>
+</ol></div>
 </main>
 <footer>As séries vêm da <a href="https://www3.bcb.gov.br/sgspub/">API pública do SGS</a> do Banco Central e são
 gravadas sem alteração. Cada coleta que muda algum dado vira um commit público no GitHub, e esta página mostra o
@@ -435,7 +509,7 @@ que a última trouxe.
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

@@ -105,7 +105,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <link rel="stylesheet" href="/serie.css"/>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/acordeao.css"/>
-  <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
@@ -113,7 +113,9 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   <script src="../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
-  <script src="../../busca.js?v=a998f46174" defer></script>
+  <script src="../../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../../toast.css?v=a1c31d78ca" />
+  <script src="../../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -155,7 +157,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -252,6 +254,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/indicadores/">Indicadores</a> › <span aria-current="page">IPCA acumulado em 12 meses</span></nav>
@@ -264,6 +267,14 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 </section>
 <div class="kpis"><div class="stat"><span class="stat-rotulo">Valor atual</span><p class="stat-valor"><strong>4,82</strong><span class="stat-unidade">%</span></p><p class="stat-delta"><span class="stat-seta" aria-hidden="true">▲</span> <strong>+0,36 p.p.</strong> <span class="stat-delta-base">em 12 meses</span></p><svg class="cat-spark" viewBox="0 0 176 40" width="176" height="40" aria-hidden="true" focusable="false"><path d="M17.0 21.9 L31.4 15.8 L45.8 37.0 L58.9 25.9 L73.3 17.5 L87.3 6.4 L101.7 9.1 L115.7 15.8 L130.2 23.2 L144.6 11.1 L158.6 9.4 L173.0 3.0"/><circle cx="173.0" cy="3.0" r="2"/></svg></div><dl class="kv kv-linhas"><div class="kv-item"><dt>Referência</dt><dd><strong>novembro de 2026</strong></dd></div><div class="kv-item"><dt>Última mudança</dt><dd><strong>novembro de 2026</strong></dd></div></dl></div>
 <p>A última mudança foi em novembro de 2026: de 4,63% para 4,82% (+0,19 p.p.).</p><p>Há um ano, em novembro de 2025, o valor era 4,46% (+0,36 p.p. até agora).</p><p>Nos últimos 12 meses, o maior valor foi 4,82% (novembro de 2026) e o menor, 3,81% (fevereiro de 2026).</p>
+<section class="card faixa-ref" aria-labelledby="faixa-t"><h2 id="faixa-t">O IPCA em 12 meses contra a banda da meta</h2>
+<div class="faixa" role="meter" aria-label="IPCA acumulado em 12 meses: 4,82%, acima da banda, banda de 1,5% a 4,5% (meta de 3,0% definida pelo Conselho Monetário Nacional)" aria-valuemin="0" aria-valuemax="7.5" aria-valuenow="4.82" aria-valuetext="4,82%, acima da banda, banda de 1,5% a 4,5%">
+<div class="faixa-trilha"><div class="faixa-banda" style="left:20.0%;width:40.0%"></div><div class="faixa-ponto" style="left:64.3%"></div></div>
+<div class="faixa-escala"><span style="left:0.0%">0,0%</span><span style="left:20.0%">1,5%</span><span style="left:60.0%">4,5%</span><span style="left:100.0%">7,5%</span></div>
+</div>
+<p><span class="faixa-selo faixa-acima">Acima da banda</span> IPCA acumulado em 12 meses em <strong>4,82%</strong>, contra a banda de 1,5% a 4,5%: a meta de inflação é de 3,0%, definida pelo Conselho Monetário Nacional, com intervalo de tolerância de 1,5 ponto percentual para cada lado.</p>
+</section>
+
 <section class="card proximos" aria-labelledby="prox-t"><h2 id="prox-t">O que fazer com este número</h2><ul><li><a href="https://observatoriodetaxas.tec.br/qual-o-ipca-acumulado/">Qual o IPCA acumulado</a><p>Mês, ano e 12 meses, com a tabela.</p></li><li><a href="https://observatoriodetaxas.tec.br/juro-real-hoje/">Juro real hoje</a><p>Selic e CDI descontados desta inflação.</p></li><li><a href="https://observatoriodetaxas.tec.br/reajuste/">Reajuste de contrato</a><p>Quanto um contrato sobe pelo IPCA ou pelo IGP-M.</p></li></ul></section>
 
 
@@ -273,7 +284,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <p>Variação do IPCA nos últimos 12 meses, calculada pelo IBGE.</p><p>É o número comparado com a meta de inflação definida pelo Conselho Monetário Nacional.</p>
 <p class="mut">Também procurado como: inflação em 12 meses, inflação acumulada, IPCA anual.</p></section>
 <section class="card grafico" aria-labelledby="graf-t"><h2 id="graf-t">Gráfico</h2>
-<iframe data-segue-tema src="/embed.html?s=13522&amp;tema=claro&amp;h=320" title="IPCA — acumulado em 12 meses: gráfico dos últimos 24 meses" loading="lazy"></iframe>
+<div class="graf-moldura"><div class="graf-esq" aria-hidden="true"></div><iframe data-segue-tema src="/embed.html?s=13522&amp;tema=claro&amp;h=320" title="IPCA — acumulado em 12 meses: gráfico dos últimos 24 meses" loading="lazy"></iframe></div>
 </section>
 <section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Últimos 12 meses</h2><table><caption>Últimos 12 meses da série</caption><thead><tr><th scope="col">Referência</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>novembro de 2026</td><td>4,82%</td></tr><tr><td>outubro de 2026</td><td>4,63%</td></tr><tr><td>setembro de 2026</td><td>4,58%</td></tr><tr><td>agosto de 2026</td><td>4,22%</td></tr><tr><td>julho de 2026</td><td>4,44%</td></tr><tr><td>junho de 2026</td><td>4,64%</td></tr><tr><td>maio de 2026</td><td>4,72%</td></tr><tr><td>abril de 2026</td><td>4,39%</td></tr><tr><td>março de 2026</td><td>4,14%</td></tr><tr><td>fevereiro de 2026</td><td>3,81%</td></tr><tr><td>janeiro de 2026</td><td>4,44%</td></tr><tr><td>dezembro de 2025</td><td>4,26%</td></tr></tbody></table><p class="mut">Histórico completo desde 01/01/2015 em <a href="https://observatoriodetaxas.tec.br/data/13522_history.json">13522_history.json</a>.</p></section>
 <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Versões anteriores</h2>
@@ -382,7 +393,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

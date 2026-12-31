@@ -57,6 +57,20 @@ CSS_PAGINA = """
 .estado{border-left:3px solid var(--carimbo);padding:.2rem 0 .2rem .9rem;margin:1rem 0}
 .estado p{margin:.3rem 0}
 .coletas li{margin:.35rem 0}
+/* EventTimeline do Refy (Mapa 2, item 3): histórico de atividade agrupado
+   por data, com autor (a coleta), hora, conteúdo e ação (o diff no
+   GitHub). O trilho é a borda dos eventos, com o ponto de cada evento. */
+.lt-data{font-size:1rem;margin:1rem 0 .4rem}
+.lt-eventos{list-style:none;margin:0 0 1rem;padding:0 0 0 1.1rem;border-left:2px solid var(--linha)}
+.lt-evento{position:relative;padding:.35rem 0 .55rem}
+.lt-evento::before{content:"";position:absolute;left:calc(-1.1rem - 5px);top:.62rem;width:8px;height:8px;border-radius:50%;background:var(--carimbo)}
+.lt-meta{margin:0;font-size:.82rem;color:var(--papel-45)}
+.lt-autor{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--papel-70)}
+.lt-conteudo{margin:.15rem 0}
+.lt-acao{margin:.1rem 0;font-size:.9rem}
+.vazio{border:1px solid var(--linha);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.vazio-titulo{margin:0;font-weight:700}
+.vazio-msg{margin:.3rem 0 0}
 """
 
 
@@ -98,26 +112,55 @@ def tabela(titulo_id: str, legenda: str, cab: list[str], linhas: list[list[str]]
             f"<tbody>\n{corpo}\n</tbody></table></div>")
 
 
+def _data_iso(iso: str) -> str:
+    return datetime.fromisoformat(iso).strftime("%Y-%m-%d")
+
+
+def _data_txt(iso: str) -> str:
+    return datetime.fromisoformat(iso).strftime("%d/%m/%Y")
+
+
+def _hora_txt(iso: str) -> str:
+    return datetime.fromisoformat(iso).strftime("%H:%M")
+
+
+def evento(iso: str, conteudo: str, acao: str = "") -> str:
+    """Um evento da linha do tempo: autor (a coleta), hora, conteúdo e,
+    quando há, a ação (o link para o diff no GitHub)."""
+    link = f'\n<p class="lt-acao">{acao}</p>' if acao else ""
+    return (f'<li class="lt-evento"><p class="lt-meta"><span class="lt-autor">Coleta do Observatório</span> · '
+            f'<time datetime="{e(iso)}">{_hora_txt(iso)}</time></p>'
+            f'<p class="lt-conteudo">{conteudo}</p>{link}</li>')
+
+
+def linha_tempo(iso: str, eventos: list[str]) -> str:
+    """Os eventos de uma coleta, agrupados pela data dela."""
+    return (f'<div class="linha-tempo"><h3 class="lt-data"><time datetime="{_data_iso(iso)}">{_data_txt(iso)}</time></h3>\n'
+            f'<ol class="lt-eventos">\n{"".join(eventos)}\n</ol></div>')
+
+
 def secao_revisoes(c: dict) -> str:
     """Datas que já existiam e voltaram com outro valor, classificadas pela
     natureza da série e pelo estado do período NA HORA DA COLETA
-    (tempo_series.classificar): o texto não muda quando a página é refeita."""
+    (tempo_series.classificar): o texto não muda quando a página é refeita.
+    A apresentação é a EventTimeline do Refy (Mapa 2, item 3): eventos da
+    coleta, agrupados pela data dela."""
     rev = c.get("revisoes", [])
     if not rev:
         return ('<h2 id="rev-t">Valores alterados</h2>\n<p>Nenhum valor já publicado mudou nesta coleta.</p>')
     tipos = [classificar("revisao", r["codigo"], r["data"], c["gerado_em"]) for r in rev]
-    linhas = [[e(r["nome"]), e(referencia(r["codigo"], r["data"])), f"<strong>{e(rotulo_tipo(t))}</strong>",
-               e(valor(r["antes"])), e(valor(r["depois"])), e(quando(c["gerado_em"]).replace(" (horário de Brasília)", "")),
-               f'<a href="{link_diff(c, r["codigo"])}">ver no GitHub</a>'] for r, t in zip(rev, tipos)]
-    legenda = "".join(f"<li><strong>{e(rotulo_tipo(t))}.</strong> {e(explicacao_tipo(t))}</li>"
-                      for t in dict.fromkeys(tipos))
+    eventos = [evento(c["gerado_em"],
+                      f"<strong>{e(r['nome'])}</strong> · {e(referencia(r['codigo'], r['data']))} · "
+                      f"<strong>{e(rotulo_tipo(tipo))}</strong>: de {e(valor(r['antes']))} para {e(valor(r['depois']))}",
+                      f'<a href="{link_diff(c, r["codigo"])}">ver no GitHub</a>')
+               for r, tipo in zip(rev, tipos)]
+    legenda = "".join(f"<li><strong>{e(rotulo_tipo(tipo))}.</strong> {e(explicacao_tipo(tipo))}</li>"
+                      for tipo in dict.fromkeys(tipos))
     return (f'<h2 id="rev-t">Valores alterados ({len(rev)})</h2>\n'
             '<p>Datas que já estavam no histórico e voltaram do Banco Central com outro valor: '
             'é a mesma referência, com o valor anterior e o novo lado a lado.</p>\n'
             f'<ul class="mut">{legenda}</ul>\n'
-            + tabela("rev-t", "Valores alterados, com o estado do período na hora da coleta",
-                     ["Indicador", "Referência", "O que mudou", "Valor anterior", "Valor novo", "Registrado em",
-                      "Mudança"], linhas))
+            + linha_tempo(c["gerado_em"], eventos))
 
 
 def variacao_obs(o: dict) -> str:
@@ -139,18 +182,22 @@ def secao_novas(c: dict) -> str:
     obs = c.get("novas", [])
     if not obs:
         return '<h2 id="novas-t">Observações novas</h2>\n<p>Nenhuma observação nova nesta coleta.</p>'
-    linhas = [[e(o["nome"]), e(referencia(o["codigo"], o["data"])),
-               e(valor(o["antes"])) if o.get("antes") is not None else "—",
-               e(valor(o["valor"])), e(variacao_obs(o)),
-               f'<a href="{link_diff(c, o["codigo"])}">ver no GitHub</a>'] for o in obs]
+    eventos = []
+    for o in obs:
+        if o.get("antes") is not None:
+            detalhe = (f"valor novo {e(valor(o['valor']))}; anterior da série {e(valor(o['antes']))}; "
+                       f"variação {e(variacao_obs(o))}")
+        else:
+            detalhe = f"valor novo {e(valor(o['valor']))}; sem referência anterior registrada"
+        eventos.append(evento(c["gerado_em"],
+                              f"<strong>{e(o['nome'])}</strong> · {e(referencia(o['codigo'], o['data']))}: {detalhe}",
+                              f'<a href="{link_diff(c, o["codigo"])}">ver no GitHub</a>'))
     return (f'<h2 id="novas-t">Observações novas ({len(obs)})</h2>\n'
             '<p>Datas que ainda não existiam no site. O valor anterior é o da referência anterior '
             'da mesma série (o dia ou o mês anterior, conforme a série), e a variação compara as '
-            'duas referências. Quando a observação é a primeira da série, não há anterior e a '
-            'linha fica com "—".</p>\n'
-            + tabela("novas-t", "Observações novas",
-                     ["Indicador", "Referência", "Valor anterior", "Valor novo", "Variação",
-                      "Mudança"], linhas))
+            'duas referências. Quando a observação é a primeira da série, não há anterior e o '
+            'evento diz isso.</p>\n'
+            + linha_tempo(c["gerado_em"], eventos))
 
 
 def secao_series_novas(c: dict) -> str:
@@ -175,8 +222,11 @@ def corpo(dados: dict, versao: dict) -> str:
         sha = versao.get("sha")
         atual = (f' Os dados no ar são os do commit <a href="{REPO_URL}/commit/{sha}">{e(sha[:7])}</a>.'
                  if sha else "")
-        return (f'<div class="estado"><p><strong>Primeira publicação desta página.</strong> Ainda não há uma coleta anterior '
-                f"registrada para comparar, então não dá para dizer o que é novo e o que foi revisado.{atual}</p>"
+        # EmptyState do Refy (Mapa 2, item 4): o vazio do diário, com o
+        # título dizendo a situação e a mensagem dizendo o que vem depois.
+        return (f'<div class="vazio"><p class="vazio-titulo">Primeira publicação desta página</p>'
+                f'<p class="vazio-msg">Ainda não há uma coleta anterior registrada para comparar, '
+                f'então não dá para dizer o que é novo e o que foi revisado.{atual}</p>'
                 "<p>A partir da próxima coleta que trouxer dados novos, esta página lista as observações novas e as "
                 "revisões, com o valor anterior e o novo.</p>"
                 + verificacao(None) + "</div>")
@@ -195,14 +245,21 @@ def corpo(dados: dict, versao: dict) -> str:
             f"<p>{resumo}</p>{sem_base}" + verificacao(c["gerado_em"]) + "</div>\n"
             + secao_revisoes(c) + "\n" + secao_novas(c) + "\n" + secao_series_novas(c))
     if len(coletas) > 1:
-        itens = []
+        grupos: dict[str, list[str]] = {}
         for k in coletas[1:]:
-            link = (f' · <a href="{REPO_URL}/commit/{k["commit"]}">{e(k["commit"][:7])}</a>' if k.get("commit") else "")
-            itens.append(f"<li>{e(quando(k['gerado_em']))}: {len(k.get('novas', []))} nova(s), "
-                         f"{len(k.get('revisoes', []))} valor(es) alterado(s){link}</li>")
+            acao = (f'<a href="{REPO_URL}/commit/{k["commit"]}">commit {e(k["commit"][:7])}</a>'
+                    if k.get("commit") else "")
+            ev = evento(k["gerado_em"],
+                        f"{len(k.get('novas', []))} observação(ões) nova(s), "
+                        f"{len(k.get('revisoes', []))} valor(es) alterado(s)", acao)
+            grupos.setdefault(_data_iso(k["gerado_em"]), []).append(ev)
+        blocos = "".join(
+            f'<div class="linha-tempo"><h3 class="lt-data"><time datetime="{d}">{"/".join(reversed(d.split("-")))}</time></h3>\n'
+            f'<ol class="lt-eventos">\n{"".join(evs)}\n</ol></div>'
+            for d, evs in grupos.items())
         html += ("\n<h2>Coletas anteriores</h2>\n<p class=\"mut\">As últimas publicações guardadas no site. "
                  f'O histórico completo fica no <a href="{REPO_URL}/commits/main/data">Git</a>.</p>\n'
-                 f'<ul class="coletas">{"".join(itens)}</ul>')
+                 + blocos)
     return html
 
 

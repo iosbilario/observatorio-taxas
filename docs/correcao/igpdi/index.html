@@ -66,7 +66,7 @@ footer a{color:var(--papel-70)}
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/acordeao.css"/>
-  <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
@@ -74,7 +74,9 @@ footer a{color:var(--papel-70)}
   <script src="../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
-  <script src="../../busca.js?v=a998f46174" defer></script>
+  <script src="../../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../../toast.css?v=a1c31d78ca" />
+  <script src="../../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -116,7 +118,7 @@ footer a{color:var(--papel-70)}
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -213,6 +215,7 @@ footer a{color:var(--papel-70)}
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/correcao/">Correção monetária</a> › <span aria-current="page">IGP-DI</span></nav>
@@ -249,7 +252,7 @@ footer a{color:var(--papel-70)}
 <a href="https://observatoriodetaxas.tec.br/reajuste/">calculadora de reajuste</a>. Esta página corrige entre datas livres.</p></div>
 <div class="card"><h2>Outros índices</h2><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/ipca/">IPCA</a><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/igpm/">IGP-M</a><a class="pill" href="https://observatoriodetaxas.tec.br/correcao/inpc/">INPC</a></div>
 
-<script src="../../demonstrativo.js?v=a568d723ac"></script>
+<script src="../../demonstrativo.js?v=25b31f37ce"></script>
 <script>
 const SERIES = {"igpdi": {"nome": "IGP-DI", "pts": [{"label": "Janeiro de 2015", "v": 0.67}, {"label": "Fevereiro de 2015", "v": 0.53}, {"label": "Março de 2015", "v": 1.21}, {"label": "Abril de 2015", "v": 0.92}, {"label": "Maio de 2015", "v": 0.4}, {"label": "Junho de 2015", "v": 0.68}, {"label": "Julho de 2015", "v": 0.58}, {"label": "Agosto de 2015", "v": 0.4}, {"label": "Setembro de 2015", "v": 1.42}, {"label": "Outubro de 2015", "v": 1.76}, {"label": "Novembro de 2015", "v": 1.19}, {"label": "Dezembro de 2015", "v": 0.44}, {"label": "Janeiro de 2016", "v": 1.53}, {"label": "Fevereiro de 2016", "v": 0.79}, {"label": "Março de 2016", "v": 0.43}, {"label": "Abril de 2016", "v": 0.36}, {"label": "Maio de 2016", "v": 1.13}, {"label": "Junho de 2016", "v": 1.63}, {"label": "Julho de 2016", "v": -0.39}, {"label": "Agosto de 2016", "v": 0.43}, {"label": "Setembro de 2016", "v": 0.03}, {"label": "Outubro de 2016", "v": 0.13}, {"label": "Novembro de 2016", "v": 0.05}, {"label": "Dezembro de 2016", "v": 0.83}, {"label": "Janeiro de 2017", "v": 0.43}, {"label": "Fevereiro de 2017", "v": 0.06}, {"label": "Março de 2017", "v": -0.38}, {"label": "Abril de 2017", "v": -1.24}, {"label": "Maio de 2017", "v": -0.51}, {"label": "Junho de 2017", "v": -0.96}, {"label": "Julho de 2017", "v": -0.3}, {"label": "Agosto de 2017", "v": 0.24}, {"label": "Setembro de 2017", "v": 0.62}, {"label": "Outubro de 2017", "v": 0.1}, {"label": "Novembro de 2017", "v": 0.8}, {"label": "Dezembro de 2017", "v": 0.74}, {"label": "Janeiro de 2018", "v": 0.58}, {"label": "Fevereiro de 2018", "v": 0.15}, {"label": "Março de 2018", "v": 0.56}, {"label": "Abril de 2018", "v": 0.93}, {"label": "Maio de 2018", "v": 1.64}, {"label": "Junho de 2018", "v": 1.48}, {"label": "Julho de 2018", "v": 0.44}, {"label": "Agosto de 2018", "v": 0.68}, {"label": "Setembro de 2018", "v": 1.79}, {"label": "Outubro de 2018", "v": 0.26}, {"label": "Novembro de 2018", "v": -1.14}, {"label": "Dezembro de 2018", "v": -0.45}, {"label": "Janeiro de 2019", "v": 0.07}, {"label": "Fevereiro de 2019", "v": 1.25}, {"label": "Março de 2019", "v": 1.07}, {"label": "Abril de 2019", "v": 0.9}, {"label": "Maio de 2019", "v": 0.4}, {"label": "Junho de 2019", "v": 0.63}, {"label": "Julho de 2019", "v": -0.01}, {"label": "Agosto de 2019", "v": -0.51}, {"label": "Setembro de 2019", "v": 0.5}, {"label": "Outubro de 2019", "v": 0.55}, {"label": "Novembro de 2019", "v": 0.85}, {"label": "Dezembro de 2019", "v": 1.74}, {"label": "Janeiro de 2020", "v": 0.09}, {"label": "Fevereiro de 2020", "v": 0.01}, {"label": "Março de 2020", "v": 1.64}, {"label": "Abril de 2020", "v": 0.05}, {"label": "Maio de 2020", "v": 1.07}, {"label": "Junho de 2020", "v": 1.6}, {"label": "Julho de 2020", "v": 2.34}, {"label": "Agosto de 2020", "v": 3.87}, {"label": "Setembro de 2020", "v": 3.3}, {"label": "Outubro de 2020", "v": 3.68}, {"label": "Novembro de 2020", "v": 2.64}, {"label": "Dezembro de 2020", "v": 0.76}, {"label": "Janeiro de 2021", "v": 2.91}, {"label": "Fevereiro de 2021", "v": 2.71}, {"label": "Março de 2021", "v": 2.17}, {"label": "Abril de 2021", "v": 2.22}, {"label": "Maio de 2021", "v": 3.4}, {"label": "Junho de 2021", "v": 0.11}, {"label": "Julho de 2021", "v": 1.45}, {"label": "Agosto de 2021", "v": -0.14}, {"label": "Setembro de 2021", "v": -0.55}, {"label": "Outubro de 2021", "v": 1.6}, {"label": "Novembro de 2021", "v": -0.58}, {"label": "Dezembro de 2021", "v": 1.25}, {"label": "Janeiro de 2022", "v": 2.01}, {"label": "Fevereiro de 2022", "v": 1.5}, {"label": "Março de 2022", "v": 2.37}, {"label": "Abril de 2022", "v": 0.41}, {"label": "Maio de 2022", "v": 0.69}, {"label": "Junho de 2022", "v": 0.62}, {"label": "Julho de 2022", "v": -0.38}, {"label": "Agosto de 2022", "v": -0.55}, {"label": "Setembro de 2022", "v": -1.22}, {"label": "Outubro de 2022", "v": -0.62}, {"label": "Novembro de 2022", "v": -0.18}, {"label": "Dezembro de 2022", "v": 0.31}, {"label": "Janeiro de 2023", "v": 0.06}, {"label": "Fevereiro de 2023", "v": 0.04}, {"label": "Março de 2023", "v": -0.34}, {"label": "Abril de 2023", "v": -1.01}, {"label": "Maio de 2023", "v": -2.33}, {"label": "Junho de 2023", "v": -1.45}, {"label": "Julho de 2023", "v": -0.4}, {"label": "Agosto de 2023", "v": 0.05}, {"label": "Setembro de 2023", "v": 0.45}, {"label": "Outubro de 2023", "v": 0.51}, {"label": "Novembro de 2023", "v": 0.5}, {"label": "Dezembro de 2023", "v": 0.64}, {"label": "Janeiro de 2024", "v": -0.27}, {"label": "Fevereiro de 2024", "v": -0.41}, {"label": "Março de 2024", "v": -0.3}, {"label": "Abril de 2024", "v": 0.72}, {"label": "Maio de 2024", "v": 0.87}, {"label": "Junho de 2024", "v": 0.5}, {"label": "Julho de 2024", "v": 0.83}, {"label": "Agosto de 2024", "v": 0.12}, {"label": "Setembro de 2024", "v": 1.03}, {"label": "Outubro de 2024", "v": 1.54}, {"label": "Novembro de 2024", "v": 1.18}, {"label": "Dezembro de 2024", "v": 0.87}, {"label": "Janeiro de 2025", "v": 0.11}, {"label": "Fevereiro de 2025", "v": 1.0}, {"label": "Março de 2025", "v": -0.5}, {"label": "Abril de 2025", "v": 0.3}, {"label": "Maio de 2025", "v": -0.85}, {"label": "Junho de 2025", "v": -1.8}, {"label": "Julho de 2025", "v": -0.07}, {"label": "Agosto de 2025", "v": 0.2}, {"label": "Setembro de 2025", "v": 0.36}, {"label": "Outubro de 2025", "v": -0.03}, {"label": "Novembro de 2025", "v": 0.01}, {"label": "Dezembro de 2025", "v": 0.1}, {"label": "Janeiro de 2026", "v": 0.2}, {"label": "Fevereiro de 2026", "v": -0.84}, {"label": "Março de 2026", "v": 1.14}, {"label": "Abril de 2026", "v": 2.41}, {"label": "Maio de 2026", "v": 0.87}, {"label": "Junho de 2026", "v": -0.79}, {"label": "Julho de 2026", "v": -0.86}, {"label": "Agosto de 2026", "v": 0.06}, {"label": "Setembro de 2026", "v": 1.5}, {"label": "Outubro de 2026", "v": 1.15}, {"label": "Novembro de 2026", "v": 1.7}]}};
 const DEFAULT_KEY = "igpdi";
@@ -396,7 +399,7 @@ convenção de correção previstos no seu contrato ou decisão.
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

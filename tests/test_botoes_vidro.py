@@ -115,7 +115,13 @@ class BotoesVidro(unittest.TestCase):
                     # estilo próprio na régua .fcalc da folha
                     # compartilhada das ferramentas, fora da camada
                     # por ser ação terciária e não botão de vidro.
-                    "btn-leve"}
+                    "btn-leve",
+                    # Botão de ação do EmptyState da busca global
+                    # (Mapa 2, item 4): "limpar a busca" dentro do
+                    # fundo da busca, com o vidro próprio do nav.css
+                    # (.busca-fundo .vazio-botao), fora da camada
+                    # como os demais controles da busca (nav-busca).
+                    "vazio-botao"}
         conhecidas = {"copiar-demo", "copiar", "copiar ghost", "seg",
                       "botao", "carro-seta",
                       "rj-copiar", "conferir", "preset", "pill", "pill mini",

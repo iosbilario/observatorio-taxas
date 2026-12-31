@@ -105,7 +105,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <link rel="stylesheet" href="/serie.css"/>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/acordeao.css"/>
-  <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
@@ -113,7 +113,9 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   <script src="../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
-  <script src="../../busca.js?v=a998f46174" defer></script>
+  <script src="../../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../../toast.css?v=a1c31d78ca" />
+  <script src="../../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -155,7 +157,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -252,6 +254,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/indicadores/">Indicadores</a> › <span aria-current="page">Meta de inflação (centro)</span></nav>
@@ -264,6 +267,14 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 </section>
 <div class="kpis"><div class="stat"><span class="stat-rotulo">Valor atual</span><p class="stat-valor"><strong>3,00</strong><span class="stat-unidade">% a.a.</span></p><svg class="cat-spark" viewBox="0 0 176 40" width="176" height="40" aria-hidden="true" focusable="false"><circle cx="173.0" cy="20.0" r="2"/></svg></div><dl class="kv kv-linhas"><div class="kv-item"><dt>Referência</dt><dd><strong>01/01/2026</strong></dd></div><div class="kv-item"><dt>Última mudança</dt><dd><strong>01/01/2024</strong></dd></div><div class="kv-item"><dt>Em 12 meses</dt><dd><strong>0,00 p.p.</strong></dd></div></dl></div>
 <p>A última mudança foi em 01/01/2024: de 3,25% a.a. para 3,00% a.a. (−0,25 p.p.).</p><p>Há um ano, em 01/01/2025, o valor era 3,00% a.a. (0,00 p.p. até agora).</p>
+<section class="card faixa-ref" aria-labelledby="faixa-t"><h2 id="faixa-t">A meta e a banda de tolerância</h2>
+<div class="faixa" role="meter" aria-label="Centro da meta de inflação: 3,00%, dentro da banda, banda de 1,5% a 4,5% (meta de 3,0% definida pelo Conselho Monetário Nacional)" aria-valuemin="0" aria-valuemax="7.5" aria-valuenow="3" aria-valuetext="3,00%, dentro da banda, banda de 1,5% a 4,5%">
+<div class="faixa-trilha"><div class="faixa-banda" style="left:20.0%;width:40.0%"></div><div class="faixa-ponto" style="left:40.0%"></div></div>
+<div class="faixa-escala"><span style="left:0.0%">0,0%</span><span style="left:20.0%">1,5%</span><span style="left:60.0%">4,5%</span><span style="left:100.0%">7,5%</span></div>
+</div>
+<p><span class="faixa-selo faixa-dentro">Dentro da banda</span> Centro da meta de inflação em <strong>3,00%</strong>, contra a banda de 1,5% a 4,5%: a meta de inflação é de 3,0%, definida pelo Conselho Monetário Nacional, com intervalo de tolerância de 1,5 ponto percentual para cada lado.</p>
+</section>
+
 <section class="card proximos" aria-labelledby="prox-t"><h2 id="prox-t">O que fazer com este número</h2><ul><li><a href="https://observatoriodetaxas.tec.br/indicadores/ipca-12-meses/">IPCA acumulado em 12 meses</a><p>O número que é comparado com esta meta.</p></li><li><a href="https://observatoriodetaxas.tec.br/copom/">Copom</a><p>A decisão de juros que persegue a meta.</p></li><li><a href="https://observatoriodetaxas.tec.br/focus/">Boletim Focus</a><p>O que o mercado espera da inflação.</p></li></ul></section>
 
 
@@ -273,7 +284,7 @@ span.estado{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacin
 <p>Centro da meta de inflação de cada ano, definido pelo Conselho Monetário Nacional. A série é anual, com um ponto em janeiro de cada ano. Desde 2025 a meta é contínua, apurada mês a mês sobre o IPCA acumulado em 12 meses.</p><p>É a régua contra a qual o IPCA em 12 meses é comparado. Com centro de 3%, o intervalo de tolerância vai de 1,5% a 4,5%.</p>
 <p class="mut">Também procurado como: meta de inflação, centro da meta, alvo de inflação.</p></section>
 <section class="card grafico" aria-labelledby="graf-t"><h2 id="graf-t">Gráfico</h2>
-<iframe data-segue-tema src="/embed.html?s=13521&amp;tema=claro&amp;h=320" title="Meta para a inflação — centro: gráfico dos últimos 24 meses" loading="lazy"></iframe>
+<div class="graf-moldura"><div class="graf-esq" aria-hidden="true"></div><iframe data-segue-tema src="/embed.html?s=13521&amp;tema=claro&amp;h=320" title="Meta para a inflação — centro: gráfico dos últimos 24 meses" loading="lazy"></iframe></div>
 </section>
 <section class="card" aria-labelledby="tab-t"><h2 id="tab-t">Último valor de cada mês (12 meses)</h2><table><caption>Último valor de cada mês (12 meses) da série</caption><thead><tr><th scope="col">Referência</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>01/01/2026</td><td>3,00% a.a.</td></tr><tr><td>01/01/2025</td><td>3,00% a.a.</td></tr><tr><td>01/01/2024</td><td>3,00% a.a.</td></tr><tr><td>01/01/2023</td><td>3,25% a.a.</td></tr><tr><td>01/01/2022</td><td>3,50% a.a.</td></tr><tr><td>01/01/2021</td><td>3,75% a.a.</td></tr><tr><td>01/01/2020</td><td>4,00% a.a.</td></tr><tr><td>01/01/2019</td><td>4,25% a.a.</td></tr><tr><td>01/01/2018</td><td>4,50% a.a.</td></tr><tr><td>01/01/2017</td><td>4,50% a.a.</td></tr><tr><td>01/01/2016</td><td>4,50% a.a.</td></tr><tr><td>01/01/2015</td><td>4,50% a.a.</td></tr></tbody></table><p class="mut">Histórico completo desde 01/01/2015 em <a href="https://observatoriodetaxas.tec.br/data/13521_history.json">13521_history.json</a>.</p></section>
 <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Versões anteriores</h2>
@@ -382,7 +393,7 @@ do Banco Central do Brasil e não altera os valores. Série histórica versionad
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

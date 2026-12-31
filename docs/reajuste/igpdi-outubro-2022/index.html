@@ -100,7 +100,7 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 </style>
 <script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/acordeao.css"/>
-  <link rel="stylesheet" href="../../nav.css?v=49f0d92c03" />
+  <link rel="stylesheet" href="../../nav.css?v=c6f167520c" />
   <link rel="stylesheet" href="../../refy/tokens.css?v=ee92076019" />
   <link rel="stylesheet" href="../../tema.css?v=404f9fb1f4" />
   <script src="../../tema.js?v=02cb43da0a"></script>
@@ -108,7 +108,9 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <script src="../../acessibilidade.js?v=8daced6d23"></script>
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
-  <script src="../../busca.js?v=a998f46174" defer></script>
+  <script src="../../busca.js?v=afd6011253" defer></script>
+  <link rel="stylesheet" href="../../toast.css?v=a1c31d78ca" />
+  <script src="../../toast.js?v=34e0646d66" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -150,7 +152,7 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     </div>
     <p class="busca-status" data-busca-status role="status" hidden></p>
     <div class="busca-resultados" id="busca-resultados" role="listbox" aria-label="Resultados da busca" data-busca-resultados></div>
-    <p class="busca-vazio" data-busca-vazio hidden><strong>Nenhum resultado.</strong> <span>Tente outro termo.</span></p>
+    <div class="busca-vazio" data-busca-vazio hidden><p class="vazio-titulo"><strong>Nenhum resultado.</strong></p><p class="vazio-msg">Nada no site combina com a sua busca. Tente outro termo. Ou limpe a busca para voltar às sugestões.</p><p class="vazio-acao"><button type="button" class="vazio-botao" data-busca-limpar>Limpar a busca</button></p></div>
     <div class="busca-rodape" aria-hidden="true"><span><kbd>↑↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>
   </div>
 </div>
@@ -247,6 +249,7 @@ nav.vizinhos{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 <div class="wrap">
 <nav class="crumb" aria-label="Você está em"><a href="https://observatoriodetaxas.tec.br/">Observatório de Taxas</a> › <a href="https://observatoriodetaxas.tec.br/reajuste/">Reajuste de contratos</a> › <span aria-current="page">IGP-DI · outubro de 2022</span></nav>
@@ -325,7 +328,7 @@ recebe digita o valor e confere os centavos.</p>
 <!-- anuncio:reajuste-mes:inicio --><!-- anuncio:reajuste-mes:fim -->
 
 <div class="card"><h2>Outros índices e meses</h2><p class="grupo-rot">Outubro de 2022 em outros índices</p><p class="pills"><a class="pill" href="../ipca-outubro-2022/" title="IPCA · outubro de 2022">IPCA</a><a class="pill" href="../igpm-outubro-2022/" title="IGP-M · outubro de 2022">IGP-M</a><a class="pill" href="../inpc-outubro-2022/" title="INPC · outubro de 2022">INPC</a></p><p class="grupo-rot">IGP-DI em outubro de outros anos</p><p class="pills"><a class="pill" href="../igpdi-outubro-2026/" title="IGP-DI · outubro de 2026">out/2026</a><a class="pill" href="../igpdi-outubro-2025/" title="IGP-DI · outubro de 2025">out/2025</a><a class="pill" href="../igpdi-outubro-2024/" title="IGP-DI · outubro de 2024">out/2024</a><a class="pill" href="../igpdi-outubro-2023/" title="IGP-DI · outubro de 2023">out/2023</a><a class="pill" href="../igpdi-outubro-2021/" title="IGP-DI · outubro de 2021">out/2021</a><a class="pill" href="../igpdi-outubro-2020/" title="IGP-DI · outubro de 2020">out/2020</a><a class="pill" href="../igpdi-outubro-2019/" title="IGP-DI · outubro de 2019">out/2019</a><a class="pill" href="../igpdi-outubro-2018/" title="IGP-DI · outubro de 2018">out/2018</a><a class="pill" href="../igpdi-outubro-2017/" title="IGP-DI · outubro de 2017">out/2017</a><a class="pill" href="../igpdi-outubro-2016/" title="IGP-DI · outubro de 2016">out/2016</a></p><p class="mut"><a href="../">Todos os meses do IGP-DI na página de reajuste</a></p></div>
-<script src="../../demonstrativo.js?v=a568d723ac"></script>
+<script src="../../demonstrativo.js?v=25b31f37ce"></script>
 
 </main>
 <footer>Dados: IPCA e INPC produzidos pelo IBGE; IGP-M e IGP-DI produzidos pela FGV IBRE. O Observatório obtém as séries na <a href="https://www3.bcb.gov.br/sgspub/">API pública do SGS</a> do Banco Central do Brasil, que as redistribui, e calcula acumulados e fatores a partir das variações mensais publicadas. Série histórica versionada e auditável no
@@ -423,7 +426,7 @@ convenção de defasagem previstos no seu contrato.
   </div>
   <div class="rodape-base">
     <p>Feito pela <a href="https://lbptecnologia.com.br">LBP Tecnologia</a>, com <a href="https://github.com/iosbilario/observatorio-taxas/graphs/contributors">contribuidores</a> · Design com <a href="https://refy.design">refy.design</a></p>
-    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.31.0" aria-label="v1.31.0, notas da release no GitHub">v1.31.0</a></p>
+    <p>© 2026 Observatório de Taxas · Código MIT · Dados de fontes oficiais (Banco Central e ANP) · <a href="https://github.com/iosbilario/observatorio-taxas/releases/tag/v1.32.0" aria-label="v1.32.0, notas da release no GitHub">v1.32.0</a></p>
     <p>Conteúdo informativo, sem caráter de recomendação financeira.</p>
   </div>
 </div>

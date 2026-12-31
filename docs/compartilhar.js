@@ -8,6 +8,14 @@
     var alvo = caixa ? caixa.querySelector(".confirmacao") : null;
     if (alvo) { alvo.textContent = texto; }
   }
+  function avisar(texto, copiou) {
+    if (!window.ObservatorioToast) return;
+    window.ObservatorioToast.mostrar({
+      title: texto,
+      tone: copiou ? "success" : "danger",
+      duration: copiou ? 5000 : 7000
+    });
+  }
   function copiar(botao, url, texto) {
     function manual() {
       var campo = document.createElement("textarea");
@@ -21,10 +29,12 @@
       try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       document.body.removeChild(campo);
       confirmar(botao, ok ? texto : "Copie o link da barra de endereço.");
+      avisar(ok ? texto : "Não foi possível copiar o link.", ok);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
         confirmar(botao, texto);
+        avisar(texto, true);
       }, manual);
     } else {
       manual();

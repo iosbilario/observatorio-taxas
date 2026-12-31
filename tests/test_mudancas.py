@@ -203,10 +203,15 @@ class Pagina(unittest.TestCase):
         rev = html.index("<h2 id=\"rev-t\">Valores alterados (1)")
         nov = html.index("<h2 id=\"novas-t\">Observações novas (1)")
         self.assertLess(rev, nov)
-        self.assertIn("<td>IPCA - variação mensal (%)</td><td>competência setembro de 2026</td>"
-                      "<td><strong>Alteração em período encerrado</strong></td><td>0,48</td><td>0,5</td>"
-                      "<td>25/11/2026 às 13:26</td>", html)
-        self.assertIn("<td>Câmbio USD/BRL - venda</td><td>cotação de 25/11/2026</td><td>—</td><td>5,8825</td>", html)
+        # EventTimeline (Mapa 2, item 3): o evento traz indicador,
+        # referência, classificação e os dois valores; a hora fica na
+        # meta do evento e a data, no grupo.
+        self.assertIn("<strong>IPCA - variação mensal (%)</strong> · competência setembro de 2026 · "
+                      "<strong>Alteração em período encerrado</strong>: de 0,48 para 0,5", html)
+        self.assertIn("<strong>Câmbio USD/BRL - venda</strong> · cotação de 25/11/2026: "
+                      "valor novo 5,8825; sem referência anterior registrada", html)
+        self.assertIn('<time datetime="2026-11-25T13:26:01-03:00">13:26</time>', html)
+        self.assertIn('<time datetime="2026-11-25">25/11/2026</time>', html)
         ancora = hashlib.sha256(b"data/433_history.json").hexdigest()
         self.assertIn(f'{REPO_URL}/commit/{SHA_B}#diff-{ancora}', html)
         self.assertIn(f'{REPO_URL}/compare/{SHA_A}...{SHA_B}', html)
@@ -220,10 +225,10 @@ class Pagina(unittest.TestCase):
                          "valor": "0.30", "antes_data": "01/09/2026", "antes": "0.20"}],
                  revisoes=[])
         html = bm.pagina({"coletas": [c]}, {})
-        self.assertIn("<td>Câmbio USD/BRL - venda</td><td>cotação de 25/11/2026</td>"
-                      "<td>5,8691</td><td>5,8825</td><td>+0,23%</td>", html)
-        self.assertIn("<td>IPCA - variação mensal (%)</td><td>competência outubro de 2026</td>"
-                      "<td>0,2</td><td>0,3</td><td>+0,10 p.p.</td>", html)
+        self.assertIn("<strong>Câmbio USD/BRL - venda</strong> · cotação de 25/11/2026: "
+                      "valor novo 5,8825; anterior da série 5,8691; variação +0,23%", html)
+        self.assertIn("<strong>IPCA - variação mensal (%)</strong> · competência outubro de 2026: "
+                      "valor novo 0,3; anterior da série 0,2; variação +0,10 p.p.", html)
         self.assertIn("O valor anterior é o da referência anterior da mesma série", html)
         self.assertNotIn("O valor anterior não se aplica", html)
 
@@ -244,7 +249,7 @@ class Pagina(unittest.TestCase):
 
     def test_primeira_publicacao_sem_base(self):
         html = bm.pagina({}, {"sha": SHA_B})
-        self.assertIn("Primeira publicação desta página.", html)
+        self.assertIn("Primeira publicação desta página", html)
         self.assertIn(f'{REPO_URL}/commit/{SHA_B}', html)
         self.assertNotIn("<table", html)
         sem_base = bm.pagina({"coletas": [dict(self.COLETA, base=None)]}, {})
@@ -259,7 +264,9 @@ class Pagina(unittest.TestCase):
         antiga = dict(self.COLETA, gerado_em="2026-11-24T07:00:00-03:00", commit=SHA_A)
         html = bm.pagina({"coletas": [self.COLETA, antiga]}, {})
         self.assertIn("Coletas anteriores", html)
-        self.assertIn("24/11/2026 às 07:00", html)
+        # EventTimeline: a data vira o grupo e a hora, a meta do evento.
+        self.assertIn('<time datetime="2026-11-24">24/11/2026</time>', html)
+        self.assertIn('<time datetime="2026-11-24T07:00:00-03:00">07:00</time>', html)
         js = (DOCS / "mudancas.js").read_text(encoding="utf-8")
         self.assertNotIn("/commits", js)
         self.assertEqual(js.count("fetch("), 1)
