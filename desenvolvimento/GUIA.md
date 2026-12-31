@@ -38,17 +38,18 @@ para `git diff` limpo):
 | `data/sitemap_lastmod.json` | Impressão digital do conteúdo de cada URL e data da última mudança (mantido por `scripts/render_index.py`). |
 | `CHANGELOG.md` | Uma linha por mudança detectada: `[timestamp] <nome>: <antigo> -> <novo>`, seguida de uma frase-resumo em PT-BR. |
 
-Os arquivos que o site lê (`series.json`, `meta.json` e cada
-`<codigo>_history.json`) são espelhados em `docs/data/`, porque o GitHub Pages
-servindo `/docs` só publica o que está dentro de `docs/`. O armazenamento
-canônico continua sendo `data/` na raiz.
+O site não lê `data/` direto: o `scripts/build_site.py` copia para `docs/data/`
+os arquivos da lista `ESPELHADOS` e gera ali os que só existem no site (CSV,
+`busca.json`, `versao.json`, `versoes/`, `regras.json`, `ptax.json`). `docs/` é
+a pasta de build, fora do Git.
 
 ## Estrutura do repositório
 
 ```
 observatorio-taxas/
 ├── .github/workflows/
-│   ├── monitor.yml          # tentativas de hora em hora: coleta → páginas → commit/push
+│   ├── monitor.yml          # tentativas de hora em hora: coleta → commit de data/
+│   ├── deploy.yml           # gera o site e publica no Pages (push na main e fim de cada coleta)
 │   ├── validate.yml         # testes em pull request (não toca na coleta)
 │   ├── indexnow.yml         # avisa buscadores das URLs alteradas, após o deploy
 │   ├── taxas-juros.yml      # coleta semanal (quartas): taxas de juros por instituição, do Olinda
@@ -60,6 +61,7 @@ observatorio-taxas/
 ├── config.yml               # séries monitoradas, GoatCounter, IndexNow
 ├── data/                    # armazenamento canônico, versionado
 ├── scripts/
+│   ├── build_site.py        # gera o site inteiro em docs/ (usado pelo deploy.yml)
 │   ├── fetch.py             # coletor SGS + resumo grátis das mudanças
 │   ├── backfill.py          # carga histórica (desde 2015, ou um ano informado)
 │   ├── build_pages.py       # 522 páginas /reajuste/<indice>-<mes>-<ano>/ + hub
@@ -72,22 +74,22 @@ observatorio-taxas/
 │   ├── indexnow.py          # aviso IndexNow só das URLs que mudaram
 │   ├── fontes.py            # procedência dos índices (IBGE, FGV IBRE, BCB)
 │   ├── pix.py               # código Pix da /apoie/ e validação EMV/CRC16
-│   ├── gerar_qr_pix.py      # regenera docs/apoie/pix-qr.svg (exige segno)
+│   ├── gerar_qr_pix.py      # regenera site/apoie/pix-qr.svg (exige segno)
 │   ├── seo_audit.py         # auditoria do HTML como um robô sem JS o recebe
 │   ├── diff_summary.py      # opcional e pago: resumo via API da Anthropic
 │   ├── radar_fixtures.py    # dados de exemplo do Radar (página interna)
 │   ├── export_datasets.py   # monta o pacote de dataset (Kaggle/Hugging Face) de docs/data/
 │   └── publicar_datasets.py # publica o pacote onde houver secret (ver DATASETS.md)
-├── partials/nav.html        # header canônico (fora de docs/: não é publicado)
-├── docs/                    # o que o GitHub Pages publica
-│   ├── index.html           # página inicial
-│   ├── reajuste/, correcao/ # páginas geradas
+├── partials/nav.html        # header canônico, replicado pelo build em todas as páginas
+├── site/                    # fonte do site, copiada para docs/ no build
+│   ├── index.html           # página inicial (marcadores vazios)
 │   ├── rebobinar.html, var.html, retransmissora.html, embed.html
-│   ├── apoie/               # contribuição voluntária via Pix
-│   ├── data/                # espelho dos JSONs
+│   ├── apoie/, sobre/, selos/, termos/...   # páginas mantidas à mão
+│   ├── noticias/            # fotos e áudios (o HTML sai do build_noticias.py)
 │   ├── radar/, admin/       # internos (noindex; admin também em Disallow)
-│   ├── llms.txt, robots.txt, sitemap.xml, CNAME, .nojekyll
+│   ├── *.css, *.js, fonts/, llms.txt, robots.txt
 │   └── <chave>.txt          # arquivo de verificação do IndexNow
+├── docs/                    # pasta de build: gerada, no .gitignore
 ├── tests/                   # testes (unittest, stdlib)
 ├── organic-discovery/       # auditoria SEO/GEO, diretrizes, IndexNow
 ├── assets/                  # fontes OFL e imagens do README (não publicados)
@@ -97,18 +99,21 @@ observatorio-taxas/
 
 ## Pipeline de geração
 
-Ordem usada pelo `monitor.yml` (e a que deve ser seguida localmente):
-
 ```bash
-python scripts/fetch.py           # coleta e funde os pontos novos
-python scripts/build_pages.py     # páginas de reajuste
-python scripts/build_correcao.py  # páginas de correção
-python scripts/render_index.py    # boletim da landing + sitemap
-python scripts/sync_nav.py        # header em todas as páginas
-python scripts/adsense.py         # ads.txt; anúncios só se ligados (ver ADSENSE.md)
-python scripts/csp_hashes.py      # CSP com os hashes dos scripts inline
-python scripts/build_og.py        # card social
+python scripts/build_site.py      # gera o site inteiro em docs/
 ```
+
+É o mesmo comando do `deploy.yml` e do `validate.yml`. Ele apaga `docs/`, copia
+`site/`, espelha os JSON públicos de `data/` e roda os geradores na ordem da
+lista `PASSOS`. Não acessa a rede, não altera arquivo versionado e exige o
+histórico completo do Git. Um gerador novo entra nessa lista, antes de
+`sync_nav.py`. Página nova mantida à mão entra em `site/`.
+
+No `monitor.yml` a ordem é: coleta, commit de `data/`,
+`build_site.py --gravar-estado` e um segundo commit de `data/`. A opção mantém o
+que o build descobre e precisa ser guardado: datas do sitemap, commit da coleta
+em `mudancas.json` e registros novos de divulgação. O `deploy.yml` roda quando o
+monitor termina e publica a partir desses commits.
 
 Conferências que não escrevem nada (úteis antes de um PR):
 
@@ -142,7 +147,7 @@ JavaScript: o menu funciona com JS desligado, com o site aberto do disco
 (`file://`) e para robôs que não executam JS.
 
 A fonte da verdade é [`partials/nav.html`](../partials/nav.html), fora de
-`docs/` porque `docs/` é o que o Pages serve. Ele é replicado em cada página
+`site/` porque tudo em `site/` é copiado para o ar. Ele é replicado em cada página
 entre os marcadores `nav:start` e `nav:end` por `python scripts/sync_nav.py`,
 que ajusta por página o prefixo relativo dos links (`../`), o item ativo
 (`aria-current="page"`), a classe `tema-radar` nas páginas do Radar e o
@@ -151,7 +156,7 @@ que ajusta por página o prefixo relativo dos links (`../`), o item ativo
 - **Página nova:** basta rodar o script; ele insere os marcadores logo depois do skip link.
 - **Não edite o header dentro das páginas:** a próxima sincronização desfaz. Edite o partial.
 - O passo roda depois de `build_pages.py` e `build_correcao.py`, que reescrevem as páginas de reajuste e correção a cada coleta.
-- Ficam de fora, de propósito, `docs/embed.html` (iframe em sites de terceiros) e `docs/admin/index.html` (painel interno).
+- Ficam de fora, de propósito, `site/embed.html` (iframe em sites de terceiros) e `site/admin/index.html` (painel interno).
 
 ## Configuração das séries
 
@@ -166,8 +171,9 @@ e reduz o alcance de séries diárias que deixariam o JSON grande demais.
 
 ## Página inicial
 
-`docs/index.html` é escrita à mão. O `render_index.py` reescreve só o que fica
-entre marcadores (`boletim`, `var`, `rebobinar`), então os números aparecem no
+`site/index.html` é escrita à mão, com os marcadores vazios. No build, o
+`render_index.py` preenche na cópia em `docs/` só o que fica entre eles
+(`boletim`, `var`, `rebobinar`...), então os números aparecem no
 HTML sem JavaScript:
 
 - **Boletim do dia:** Selic, IPCA 12 meses, dólar, IGP-M no mês e desemprego, com variação no mês, data de referência e minigráfico desenhado em SVG.
@@ -184,7 +190,7 @@ entrar na página. A landing e o embed usam CSP com hashes por script
 - Cada página tem `title`, `description`, `canonical`, Open Graph e, onde há
   correspondência com o conteúdo visível, JSON-LD (`WebSite`, `Organization`,
   `Dataset`, `FAQPage`, `BreadcrumbList`).
-- `docs/robots.txt`, `docs/sitemap.xml` e `docs/.nojekyll`.
+- `site/robots.txt` e o `sitemap.xml` gerado no build.
 - O sitemap é escrito só por `render_index.py`, com `lastmod` por conteúdo
   (`data/sitemap_lastmod.json`).
 - O IndexNow (`scripts/indexnow.py` + `.github/workflows/indexnow.yml`) avisa
@@ -226,7 +232,7 @@ ANTHROPIC_API_KEY` ou *Settings → Secrets*); o `monitor.yml` instala
 
 ## Página de apoio (Pix)
 
-`docs/apoie/` é estática. O código Pix fica em `scripts/pix.py` e é validado
+`site/apoie/` é estática. O código Pix fica em `scripts/pix.py` e é validado
 (estrutura EMV, QR estático, sem valor fixo, CRC16) pelos testes. Para trocar:
 gere um novo código no banco, cole em `scripts/pix.py` e no campo da página,
 rode `python scripts/gerar_qr_pix.py` (exige `segno`) e
@@ -236,6 +242,6 @@ a conta continuarem ativas.
 ## Publicação no GitHub Pages
 
 1. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*, para o `monitor.yml` commitar os snapshots com o `GITHUB_TOKEN`.
-2. **Settings → Pages:** *Deploy from a branch*, branch `main`, pasta `/docs`.
-3. Domínio próprio em `docs/CNAME` (`observatoriodetaxas.tec.br`).
+2. **Settings → Pages → Source:** *GitHub Actions*. O `deploy.yml` gera `docs/` e publica; se a geração falhar, o site no ar continua sendo o anterior.
+3. Domínio próprio em **Settings → Pages → Custom domain** (`observatoriodetaxas.tec.br`). Com a publicação por Actions, o GitHub não usa o arquivo `CNAME`.
 4. Rode o workflow uma vez (**Actions → monitor → Run workflow**) para gerar os primeiros JSONs. Depois as tentativas de coleta rodam de hora em hora, disparadas por um gatilho externo no cron-job.org via workflow_dispatch, com o cron do GitHub como reserva.

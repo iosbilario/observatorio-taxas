@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Acessibilidade | Observatório de Taxas</title>
+<meta name="description" content="Como o Observatório de Taxas trata acessibilidade, qual padrão busca, quais limitações ainda conhece e como relatar uma barreira."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/acessibilidade/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Acessibilidade | Observatório de Taxas"/>
+<meta property="og:description" content="Como o Observatório de Taxas trata acessibilidade, qual padrão busca, quais limitações ainda conhece e como relatar uma barreira."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/acessibilidade/"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carimbo);margin:1.2rem 0 .3rem}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.8rem,4.8vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:.2em 0 .5em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.lead{font-size:1.05rem;color:var(--papel);margin:0 0 .7rem;max-width:62ch}
+.intro p{color:var(--papel-70);max-width:62ch;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0}
+.mut{color:var(--papel-45);font-size:.84rem}
+ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
+.card p{color:var(--papel-70);margin:0 0 .6rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+</style>
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="../refy/tokens.css" />
+  <link rel="stylesheet" href="../tema.css" />
+  <script src="../tema.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css" />
+  <script src="../acessibilidade.js"></script>
+  <script src="../estrelas.js" defer></script>
+  <script src="../nav.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="../busca.js" defer></script>
+  <link rel="stylesheet" href="../toast.css" />
+  <script src="../toast.js" defer></script>
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+<div class="wrap">
+<main id="conteudo">
+<article>
+<header>
+<p class="eyebrow">Institucional</p>
+<p style="color:var(--carimbo);margin:.4rem 0"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Símbolo de acessibilidade"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5v4l-2.5 6M12 14.5l2.5 6"/></svg></p>
+<h1>Acessibilidade</h1>
+</header>
+<div class="intro">
+<p class="lead">O Observatório de Taxas publica número oficial para qualquer pessoa conferir. Isso só vale se qualquer pessoa conseguir ler a página, usar a calculadora e baixar o dado, com teclado, com leitor de tela, com zoom forte ou só com o toque.</p>
+<p class="mut">Última auditoria em <time datetime="2026-12-19">19 de dezembro de 2026</time>. Esta página foi atualizada em <time datetime="2026-12-21">21 de dezembro de 2026</time>.</p>
+</div>
+<section class="card" aria-labelledby="construcao-t">
+<h2 id="construcao-t">Acessível por construção, sem painel</h2>
+<p>A base do site já nasce acessível, antes de qualquer ajuste. A estrutura de cada página usa os marcos certos (cabeçalho, navegação, conteúdo principal e rodapé), um link no topo pula direto pro conteúdo e dá pra fazer tudo com o teclado, com o foco sempre visível. O contraste de texto e de bordas é medido par a par nos temas claro e escuro e entra na suíte de testes, então uma mudança que derrube o contraste quebra a esteira em vez de ir ao ar.</p>
+<p>Imagem nenhuma fica sem texto alternativo (e imagem decorativa é marcada como decorativa, pra não virar ruído). Toda tabela tem nome, e todo gráfico vem acompanhado da tabela com os mesmos dados, porque gráfico sozinho não serve pra todo mundo. Campo de formulário tem rótulo, resultado de cálculo é anunciado pra quem usa leitor de tela, título e idioma são declarados em cada página e a cor nunca é o único sinal de alta ou de queda. Quem prefere movimento reduzido no sistema tem esse pedido respeitado pelas animações do site. E os dados também saem em CSV, pra quem prefere baixar e abrir na própria ferramenta.</p>
+</section>
+<section class="card" aria-labelledby="padrao-t">
+<h2 id="padrao-t">O padrão que buscamos</h2>
+<p>Buscamos atender às diretrizes WCAG 2.2 no nível AA, a referência internacional que a norma técnica brasileira de acessibilidade digital, a ABNT NBR 17225, acompanha. A conferência é nossa, por autoavaliação: auditoria de código, medição externa página por página e passagem com leitor de tela de verdade, tudo registrado na seção de auditoria aqui embaixo.</p>
+<p>Esta página não é um certificado e não promete conformidade jurídica. Ela declara o compromisso, o padrão buscado e o que ainda falta, para dar para cobrar.</p>
+<p>Em 19 de dezembro de 2026 enviamos à SMPED o requerimento do Selo de Acessibilidade Digital, com o diagnóstico das 20 páginas medidas (média 9,95) e os documentos que o processo pede. O requerimento está em análise e o selo não foi concedido. Se e quando houver decisão, esta página conta.</p>
+</section>
+<section class="card" aria-labelledby="painel-t">
+<h2 id="painel-t">Ajustes na hora, no botão de acessibilidade</h2>
+<p>Toda página traz um botão redondo com o símbolo de acessibilidade no canto inferior direito. Ele abre um painel de ajustes da própria página: tamanho da fonte, espaçamento entre letras, palavras e linhas, fonte pensada para quem tem dislexia, contraste alto, escala de cinza, saturação reduzida e inversão de cores, além de perfis prontos para baixa visão, daltonismo, TDAH e leitura confortável. O que você escolher fica salvo só no seu aparelho, vale para o site inteiro e pode ser desfeito no botão de restaurar do próprio painel. O painel é uma ajuda a mais, não um requisito: sem ele, o site continua o mesmo que esta página descreve.</p>
+<p>O mesmo painel cuida da leitura e da navegação. Nas páginas de conteúdo, como notícias e indicadores, o modo de leitura esconde o menu, o rodapé e os enfeites e deixa só o texto do artigo, numa coluna centrada; nas páginas de ferramenta, onde não há artigo, ele nem aparece. O botão “Ouvir esta página” lê o conteúdo principal em voz alta com a voz do próprio navegador, quando o navegador oferece esse recurso. É uma leitura automática, diferente da narração gravada das notícias, que continua no player “Ouvir esta notícia” no topo de cada matéria. Completam o painel o zoom só do conteúdo, em passos de 10%, o cursor do mouse maior com uma guia de leitura que acompanha a linha atual e o foco de teclado reforçado, com contorno mais grosso em tudo que pode receber foco. Tudo isso também fica salvo só no seu aparelho e sai no mesmo botão de restaurar.</p>
+<p>Ao lado do botão do painel fica o botão de Libras, com o desenho de uma mão. Ele abre o <strong>VLibras</strong>, o tradutor de Libras oficial e gratuito do governo federal: você toca num trecho da página e o avatar traduz o texto para a Língua Brasileira de Sinais. Nada do VLibras carrega quando a página abre; o código dele só é buscado no seu toque no botão, e é aí que o navegador se conecta aos servidores do serviço. Por isso o botão de Libras só aparece nas páginas em português.</p>
+<p>Os campos de texto e de busca ganharam o recurso de falar e preencher: com o campo focado, um botão de microfone aparece junto dele, quando o navegador tem reconhecimento de voz; você toca, fala e o texto entra no campo. O site não grava nem recebe o seu áudio. A limitação é do navegador: no Chrome, quem transforma a sua fala em texto é um serviço do Google, e em navegadores sem reconhecimento de voz o botão nem aparece.</p>
+<p>O painel se completa com dois recursos de sessão, que nunca nascem ligados e não ficam salvos. O teclado virtual abre um teclado na tela, com teclas grandes, que digita no campo focado das calculadoras e das buscas, para quem navega por toque, por interruptor ou por outro apontador. E a navegação por face, marcada como experimental no painel, usa a câmera do aparelho para mover um indicador com os movimentos da cabeça: ficar com a cabeça parada sobre um botão ou link por um instante, ou uma piscada longa, faz o clique. Antes de pedir a câmera, o painel explica o recurso; todo o processamento acontece no seu aparelho, com arquivos do próprio site, e nenhuma imagem sai do navegador. Uma barra com a prévia da câmera e o botão de desligar fica visível enquanto o recurso está ligado, e ele desliga sozinho ao fechar o painel ou sair da página. A precisão varia com a luz e com a câmera, e é por isso que ele entra como experimental.</p>
+<p>O que cada recurso carrega, e pra onde ele se conecta quando você usa, está contado na <a href="../privacidade/">página de privacidade</a>. A regra geral é simples: quem nunca tocar nesses botões não carrega nada deles.</p>
+</section>
+<section class="card" aria-labelledby="auditoria-t">
+<h2 id="auditoria-t">Como auditamos</h2>
+<p>Em 13 de dezembro de 2026 rodamos uma auditoria automática com axe-core nas páginas principais, nos temas claro e escuro, e conferimos teclado, menu no celular, alvos de toque e tela estreita de 320 pixels. As falhas encontradas viraram correção no mesmo dia: região de código alcançável por teclado, tabelas com nome e cabeçalho, links de download com alvo maior e nome da série, e e-mail longo quebrando dentro do cartão em vez de empurrar a página.</p>
+<p>Em 19 de dezembro de 2026, uma segunda auditoria, de código e de medição contra a WCAG 2.2 no nível AA, conferiu o contraste par a par dos dois temas, as tabelas, os marcos de navegação, o player das notícias e o gráfico incorporado. As correções entraram no mesmo dia: a tabela completa dos pontos dentro do próprio gráfico incorporado, a borda de campos e cartões acima de 3:1 de contraste nos dois temas, nome em todas as tabelas do site e os dois blocos de compartilhar da notícia com nomes que dizem a posição no artigo.</p>
+<p>Ferramenta automática pega parte do problema, não tudo. Parte relevante das diretrizes exige julgamento humano, e isso a gente declara em vez de esconder.</p>
+<p>No mesmo dia, 19 de dezembro de 2026, fizemos a passagem completa com leitor de tela real, com VoiceOver em um iPhone, seguindo um roteiro de seis fluxos (a página inicial, uma página de série com a tabela de dados do gráfico, a calculadora de correção, o simulador de CDI, uma notícia com o player de áudio e os botões de reação, e esta página). Nenhuma divergência apareceu. Nomes, ordem de leitura e anúncio dos resultados de cálculo se comportaram como o roteiro previa.</p>
+</section>
+<section class="card" aria-labelledby="limites-t">
+<h2 id="limites-t">Limitações que conhecemos</h2>
+<ul class="lista">
+<li><strong>Alvos pequenos em tabela densa.</strong> Os links principais já têm alvo confortável, mas tabela com muita linha ainda tem link menor que o ideal em alguns lugares.</li>
+<li><strong>Painel mais alto que a janela em tela baixa.</strong> Em notebook com janela de pouca altura, o painel de ajustes passa da altura da tela e rola por dentro, então o botão de restaurar pode pedir essa rolagem interna pra aparecer.</li>
+<li><strong>Botão de microfone sobre a borda do campo.</strong> O microfone do falar e preencher fica montado sobre a borda direita do campo, metade dentro e metade fora. Ele não cobre o texto digitado, mas a posição ainda não é a ideal.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="ouvir-t">
+<h2 id="ouvir-t">Notícias também para ouvir</h2>
+<p>Toda notícia do Observatório traz, no topo do texto, o player <strong>Ouvir esta notícia</strong>, com a narração completa do artigo e controle de velocidade, de 0,5× a 2×, para ouvir no seu ritmo. É a mesma notícia, em voz: quem prefere ouvir a ler não fica com um resumo, fica com o texto inteiro.</p>
+<p><a href="../noticias/">Ver as notícias</a></p>
+</section>
+<section class="card" aria-labelledby="relatar-t">
+<h2 id="relatar-t">Achou uma barreira? Conta para a gente</h2>
+<p>Se alguma página, calculadora ou arquivo não funcionou para você, escreva para <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a> contando a página e o que aconteceu. Se der, diga também o aparelho e a tecnologia que você usa, porque isso ajuda a reproduzir o problema. Barreira relatada entra na fila de correção como defeito, não como sugestão.</p>
+<p class="acoes"><a class="botao" href="https://github.com/iosbilario/observatorio-taxas/issues/new?title=Barreira%20de%20acessibilidade%3A%20&amp;body=P%C3%A1gina%3A%20%0AO%20que%20aconteceu%3A%20%0AAparelho%20e%20tecnologia%20que%20uso%3A%20" target="_blank" rel="noopener noreferrer">Abrir uma issue no GitHub</a>
+<a class="btn" href="mailto:leandro.data.eng+observatorio@gmail.com?subject=Barreira%20de%20acessibilidade%20no%20Observat%C3%B3rio%20de%20Taxas">Enviar e-mail</a></p>
+</section>
+</article>
+</main>
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</div>
+</body>
+</html>

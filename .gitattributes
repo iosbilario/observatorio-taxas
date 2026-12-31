@@ -4,22 +4,10 @@
 # `export-ignore`. Os caminhos abaixo contêm valores de séries produzidas
 # por terceiros (IPCA e INPC do IBGE, IGP-M e IGP-DI da FGV IBRE), que não
 # estão sob a licença MIT do código. Eles continuam no repositório, no site
-# e no histórico do Git; ficam só fora do pacote arquivado. Ver
+# e no histórico do Git; ficam só fora do pacote arquivado. O site gerado
+# (docs/) não é versionado, então nem entra no `git archive`. Ver
 # organic-discovery/ZENODO.md e LICENSE-DADOS.md.
 
 data/                           export-ignore
-docs/data/                      export-ignore
-docs/reajuste/                  export-ignore
-docs/correcao/                  export-ignore
-docs/indicadores/               export-ignore
-docs/guias/                     export-ignore
-docs/divulgacoes/               export-ignore
-docs/mudancas/                  export-ignore
-docs/feed.xml                   export-ignore
 CHANGELOG.md                    export-ignore
 tests/fixtures/valores_baseline.json export-ignore
-
-# CSV das divulgações: bytes exatos (BOM e CRLF, para o Excel). Sem -text, um
-# clone com core.autocrlf guardaria LF e o validate.yml, que regenera o
-# arquivo, veria diferença.
-docs/divulgacoes/**/dados.csv   -text

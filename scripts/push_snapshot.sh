@@ -9,7 +9,7 @@
 # coleta das 13h17. Aqui, a cada rejeição: busca a main nova, rebaseia o
 # commit de snapshot sobre ela e tenta de novo (até 3 tentativas).
 #
-# Os arquivos do snapshot são gerados (data/, docs/ e CHANGELOG.md,
+# Os arquivos do snapshot são gerados (data/ e CHANGELOG.md,
 # regenerados a cada coleta), então conflito de rebase neles se resolve a
 # favor do snapshot sendo reaplicado (-X theirs; durante o rebase, "theirs"
 # é o commit reaplicado), nunca a favor da main.

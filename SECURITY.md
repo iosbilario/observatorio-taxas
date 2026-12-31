@@ -3,7 +3,7 @@
 Site 100% estático no GitHub Pages: não há servidor nem headers HTTP sob nosso
 controle, então toda a superfície de segurança vive no HTML/JS. Para relatar uma
 vulnerabilidade, escreva para **leandro.data.eng+observatorio@gmail.com**
-(ver também [`/.well-known/security.txt`](docs/.well-known/security.txt)).
+(ver também [`/.well-known/security.txt`](site/.well-known/security.txt)).
 
 ## Regras vigentes
 
@@ -21,7 +21,7 @@ Nenhum valor lido de `URLSearchParams`/hash é renderizado sem validação. Em
 
 | Parâmetro | Regra |
 |-----------|-------|
-| `s` | tem que existir nos códigos de `docs/data/series.json` |
+| `s` | tem que existir nos códigos de `data/series.json` |
 | `op`, `cmp`, `tema` | enum fixo |
 | `a1`/`a2`/`b1`/`b2` | `^\d{4}-(0[1-9]\|1[0-2])$` (aaaa-mm, mês 01–12) |
 | `sha` | `^[0-9a-f]{7,40}$` |

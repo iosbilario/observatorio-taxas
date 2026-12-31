@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_pages  # noqa: E402
+import render_index  # noqa: E402
 import seo_audit  # noqa: E402
 from fontes import FONTES  # noqa: E402
 
@@ -106,10 +107,20 @@ class TestRastreamento(unittest.TestCase):
 
     def test_estado_do_lastmod_cobre_o_sitemap(self):
         estado = json.loads((DATA / "sitemap_lastmod.json").read_text(encoding="utf-8"))
-        locs = [u["loc"] for u in seo_audit.sitemap_urls(DOCS)]
-        self.assertEqual(sorted(estado), sorted(locs))
-        for u in seo_audit.sitemap_urls(DOCS):
-            self.assertEqual(estado[u["loc"]]["lastmod"], u["lastmod"])
+        # O estado versionado é o da última rodada do monitor.yml. Página que
+        # mudou ou nasceu depois dela sai com a data do build; as outras
+        # mantêm a data guardada.
+        urls = seo_audit.sitemap_urls(DOCS)
+        self.assertGreater(len(urls), 1000)
+        iguais = 0
+        for u in urls:
+            guardado = estado.get(u["loc"])
+            if guardado and guardado["hash"] == render_index.impressao_digital(render_index._arquivo_da_url(u["loc"])):
+                iguais += 1
+                self.assertEqual(guardado["lastmod"], u["lastmod"], u["loc"])
+            elif guardado:
+                self.assertGreaterEqual(u["lastmod"], guardado["lastmod"], u["loc"])
+        self.assertGreater(iguais, 0)
 
     def test_impressao_digital_ignora_navegacao_e_hash_do_commit(self):
         import tempfile

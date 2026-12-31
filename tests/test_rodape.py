@@ -153,7 +153,7 @@ class TestEstrelas(unittest.TestCase):
         self.assertIn('"data/github.json"', codigo)
 
     def test_arquivo_publicado_valido(self):
-        for p in fetch_github.SAIDAS:
+        for p in (*fetch_github.SAIDAS, DOCS / "data" / "github.json"):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.assertIsInstance(d["estrelas"], int)
             self.assertGreaterEqual(d["estrelas"], 0)

@@ -18,44 +18,33 @@ Você precisa de Python 3.12 ou mais novo. As dependências são um lock com has
 git clone https://github.com/iosbilario/observatorio-taxas.git
 cd observatorio-taxas
 pip install --require-hashes -r requirements.txt
+python scripts/build_site.py              # gera o site em docs/ (uns 30 s, sem rede)
 python -m unittest discover -s tests -v
 ```
 
-Os testes rodam sem rede, sobre os dados já commitados em `data/` e `docs/`.
+Os testes rodam sem rede, sobre os dados de `data/` e o site gerado em `docs/`.
 
 ## A regra do HTML gerado
 
-Quase tudo em `docs/` é gerado pelos scripts de `scripts/`. Não edite HTML gerado na mão, porque a próxima coleta sobrescreve e o CI reprova. Mude a fonte, que pode ser um script gerador, um parcial em `partials/` ou um dado em `data/`, rode o pipeline e commite o resultado junto.
+`docs/` é a pasta de build: não está no Git, e o `build_site.py` apaga e refaz tudo a cada rodada. Mude a fonte:
 
-O pipeline de regeneração, na ordem que o CI usa:
+- `site/`: páginas mantidas à mão (capa, embed, VAR, Rebobinar, Retransmissora, apoie, sobre...), CSS, JS, fontes, imagens e áudios
+- `scripts/`: geradores das demais páginas
+- `partials/`: menu e rodapé, que o build replica em todas as páginas
+- `data/`: séries e retratos, gravados pelos coletores
 
-```bash
-python scripts/build_pages.py
-python scripts/build_correcao.py
-python scripts/build_indicadores.py
-python scripts/build_ferramentas.py
-python scripts/build_guias.py
-python scripts/build_mudancas.py
-python scripts/build_divulgacoes.py
-python scripts/build_calendario.py
-python scripts/build_historico.py
-python scripts/build_evolucao.py
-python scripts/render_index.py
-python scripts/sync_nav.py
-python scripts/adsense.py
-python scripts/csp_hashes.py
-```
+Nas páginas de `site/`, o que fica entre marcadores (`nav:start`, `rodape:start`, `boletim:inicio`...), o `?v=` dos assets e os hashes da CSP são preenchidos no build. Deixe vazio.
 
-Se você mexeu só em documentação fora de `docs/`, como este arquivo, não precisa regenerar nada.
+O commit leva só a fonte. O `/historico/` e o hash dos dados saem do histórico do Git, então o clone precisa ser completo (`git fetch --unshallow`, se for raso).
 
 ## O que um PR precisa ter
 
-O workflow `validate.yml` roda em todo PR e confere três coisas: os testes passam sobre o `docs/` commitado, os geradores reproduzem o `docs/` commitado sem diferença (a página inicial fica de fora, porque o carimbo dela leva o hash do commit) e os testes passam de novo sobre o resultado regenerado. Um segundo job roda os testes do servidor MCP em `servidor_mcp/`.
+O workflow `validate.yml` roda em todo PR: gera o site com o mesmo comando do deploy, confere que o build não mexeu em arquivo versionado e roda os testes sobre o resultado. Um segundo job roda os testes do servidor MCP em `servidor_mcp/`.
 
 Na prática, um PR pronto tem:
 
 - testes verdes localmente, com teste novo quando a mudança é de comportamento
-- páginas regeneradas pelo pipeline, se alguma fonte mudou
+- só fonte no commit, nada de `docs/`
 - descrição curta do que mudou e por quê, com link para a issue quando houver
 - número novo sempre com fonte e data, porque o projeto inteiro vive de número rastreável
 

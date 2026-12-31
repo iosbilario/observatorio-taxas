@@ -2,8 +2,8 @@
 # indexnow.yml — Avisa os buscadores (IndexNow) das URLs novas, alteradas ou
 # removidas, DEPOIS que o GitHub Pages publicou a versão nova.
 #
-# Independente do monitor.yml: roda quando ele termina (workflow_run), quando
-# alguém faz push na main, e de 6 em 6 horas como repescagem. Se o IndexNow
+# Independente do monitor.yml: roda quando o deploy.yml termina (workflow_run)
+# e de 6 em 6 horas como repescagem. Se o IndexNow
 # falhar, a coleta de indicadores não é afetada; as URLs não aceitas ficam
 # para a próxima execução.
 #
@@ -15,13 +15,8 @@ name: indexnow
 
 on:
   workflow_run:
-    workflows: ["monitor"]
+    workflows: ["deploy"]
     types: [completed]
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "data/sitemap_lastmod.json"
   schedule:
     - cron: "40 */6 * * *"
   workflow_dispatch:

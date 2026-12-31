@@ -33,7 +33,7 @@ adsense:
 
 # IndexNow — avisa buscadores participantes (Bing, Yandex, Seznam, Naver...)
 # quando uma URL é criada, alterada ou removida. A chave NÃO é segredo: o
-# protocolo exige publicá-la em https://<host>/<chave>.txt (docs/<chave>.txt).
+# protocolo exige publicá-la em https://<host>/<chave>.txt (site/<chave>.txt).
 # Trocar a chave = gerar outra (8 a 128 caracteres [a-zA-Z0-9-]), renomear o
 # arquivo e atualizar aqui. Deixe "" para desligar. Ver scripts/indexnow.py.
 indexnow_key: "f38e6e174b4a83156de2bf6385271334"

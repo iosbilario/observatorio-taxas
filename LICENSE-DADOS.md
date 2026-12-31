@@ -8,7 +8,7 @@ do serviço Olinda taxaJuros v2, do mesmo Banco Central (item 1.1 abaixo). Por i
 série segue os termos de quem a publica e de quem a produz.
 
 O código do repositório (scripts/, tests/, .github/, partials/ e o código HTML,
-CSS e JavaScript das páginas em docs/) está sob a licença MIT (arquivo
+CSS e JavaScript das páginas em site/) está sob a licença MIT (arquivo
 `LICENSE`). A MIT não cobre os dados nem os textos descritos abaixo.
 
 ## 1. Séries do Banco Central do Brasil
@@ -56,7 +56,7 @@ conferidas como ativas no SGS na data da inclusão, com nome oficial e
 periodicidade, e são produzidas pelo BCB; o Observatório as trata nos
 mesmos termos ODbL, com atribuição, como as demais séries do Banco Central.
 
-A cópia dessas séries em `data/` e `docs/data/` é redistribuída nos mesmos
+A cópia dessas séries em `data/` e no site, em `/data/`, é redistribuída nos mesmos
 termos: **ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil (SGS)"**.
 A ODbL exige atribuição e que bases derivadas publicadas fiquem sob a mesma
 licença.
@@ -68,8 +68,8 @@ financeira", que alimenta a seção /taxas-de-juros/, não é uma série do SGS:
 ele é servido pelo serviço Olinda taxaJuros v2 do Banco Central. O campo de
 licença do conjunto no Portal de Dados Abertos do BCB é a ODbL
 (`license_id: odc-odbl`), conferido pela API do portal em 27/12/2026. A
-cópia em `data/taxas_juros.json`, `docs/data/taxas-juros.json` e
-`docs/data/taxas-juros.csv` é redistribuída nos mesmos termos:
+cópia em `data/taxas_juros.json` e, no site, em `/data/taxas-juros.json` e
+`/data/taxas-juros.csv` é redistribuída nos mesmos termos:
 **ODbL 1.0, com atribuição "Fonte: Banco Central do Brasil"**.
 
 ### 1.2 Preços de combustíveis (Levantamento de Preços de Combustíveis da ANP)
@@ -90,8 +90,8 @@ dado aberto como o disponibilizado sob licença aberta que permita a livre
 utilização, o consumo ou o cruzamento, limitando-se a creditar a autoria
 ou a fonte (art. 2º, III), e declara que os dados disponibilizados pelo
 Poder Executivo federal são de livre utilização pela sociedade (art. 4º).
-A cópia em `data/combustiveis.json`, `docs/data/combustiveis.json` e
-`docs/data/combustiveis.csv` é redistribuída nesses termos:
+A cópia em `data/combustiveis.json` e, no site, em `/data/combustiveis.json` e
+`/data/combustiveis.csv` é redistribuída nesses termos:
 **livre utilização, com atribuição "Fonte: Agência Nacional do Petróleo,
 Gás Natural e Biocombustíveis (ANP), Levantamento de Preços de
 Combustíveis"**.
@@ -133,7 +133,7 @@ termos.
 
 O recorte do IPCA por área de coleta e por grupo de despesas vem direto do
 IBGE, da tabela 7060 do SIDRA pela API de agregados, e fica em
-`data/ipca_regiao_grupo.json` e `docs/data/ipca_regiao_grupo.json`. Vale o
+`data/ipca_regiao_grupo.json` e, no site, em `/data/ipca_regiao_grupo.json`. Vale o
 mesmo da seção 2: o Observatório não relicencia a série, o uso segue os
 termos do IBGE e qualquer reutilização deve citar o produtor (IBGE) e o
 canal (SIDRA, tabela 7060). Essas séries não entram no servidor MCP.

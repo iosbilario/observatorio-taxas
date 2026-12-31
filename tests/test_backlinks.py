@@ -89,7 +89,6 @@ class Coletor(unittest.TestCase):
         env = {"ADMIN_MODO_PRIVADO": "0", **({"BING_WEBMASTER_API_KEY": chave} if chave else {})}
         with mock.patch.dict(os.environ, env, clear=False), \
                 mock.patch.object(FB, "DATA_DIR", base / "data"), \
-                mock.patch.object(FB, "DOCS_DATA_DIR", base / "docs" / "data"), \
                 mock.patch.object(FB, "CONHECIDOS_PATH",
                                   base / "data" / "backlinks-conhecidos.json"), \
                 mock.patch.object(FB, "CSV_PATH",
@@ -105,9 +104,7 @@ class Coletor(unittest.TestCase):
     def test_coleta_do_bing_funde_com_registro_conhecido(self):
         with tempfile.TemporaryDirectory() as tmp:
             b = self.roda(tmp)
-            espelho = json.loads((Path(tmp) / "docs" / "data" / "backlinks.json")
-                                 .read_text(encoding="utf-8"))
-        self.assertEqual(b, espelho)
+            self.assertFalse((Path(tmp) / "docs").exists())   # só data/; docs/ é do build
         self.assertIsNotNone(b["ultima_coleta_bing"])
         por_dominio = {l["dominio"]: l for l in b["links"]}
         # Paginação de GetLinkCounts lida inteira, link interno fora.

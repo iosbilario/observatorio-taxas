@@ -36,7 +36,6 @@ BASE_URL = bi.BASE_URL
 FOCUS_URL = f"{BASE_URL}/focus/"
 API = "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
 ARQUIVO = ROOT / "data" / "focus.json"
-ESPELHO = ROOT / "docs" / "data" / "focus.json"
 OUT = ROOT / "docs" / "focus" / "index.html"
 
 # indicador na API, rótulo na página, unidade, casas
@@ -86,18 +85,21 @@ def coletar() -> dict:
             "registros": retrato(ultima), "registros_anteriores": retrato(anterior)}
 
 
-def carregar() -> dict:
+def atualizar() -> None:
+    """Coleta e grava o retrato em data/ (passo do monitor.yml, --coletar). Em
+    falha de rede, mantém o último guardado."""
     try:
-        dados = coletar()
-        texto = json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
-        for arq in (ARQUIVO, ESPELHO):
-            arq.parent.mkdir(parents=True, exist_ok=True)
-            if not arq.exists() or arq.read_text(encoding="utf-8") != texto:
-                arq.write_text(texto, encoding="utf-8")
-        return dados
-    except Exception as exc:  # rede fora ou API instável: usa o último guardado
-        print(f"[aviso] Focus: coleta falhou ({exc}); usando {ARQUIVO.name} guardado.")
-        return json.loads(ARQUIVO.read_text(encoding="utf-8"))
+        texto = json.dumps(coletar(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    except Exception as exc:  # noqa: BLE001 — rede fora ou fonte instável
+        print(f"[aviso] Focus: coleta falhou ({exc}); {ARQUIVO.name} mantido.")
+        return
+    if not ARQUIVO.exists() or ARQUIVO.read_text(encoding="utf-8") != texto:
+        ARQUIVO.write_text(texto, encoding="utf-8")
+
+
+def carregar() -> dict:
+    """Retrato guardado. A geração da página não acessa a rede."""
+    return json.loads(ARQUIVO.read_text(encoding="utf-8"))
 
 
 def fmt_valor(unidade: str, casas: int, v: float) -> str:
@@ -188,4 +190,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--coletar" in sys.argv:
+        atualizar()
+    else:
+        main()

@@ -28,9 +28,9 @@ class TestNovasSeries(unittest.TestCase):
             self.assertIn(bi.valor(cod, pts[-1]["valor"]), html, cod)
             self.assertIn(f"série {cod}", html, cod)
 
-    def test_salario_minimo_vigente(self):
-        pts = bi.load_history(1619)
-        self.assertEqual(pts[-1]["valor"], 1621)
+    def test_salario_minimo_de_2026(self):
+        valores = {p["dt"].strftime("%Y-%m"): p["valor"] for p in bi.load_history(1619)}
+        self.assertEqual(valores["2026-12"], 1621)
 
     def test_tesouro_pagina_e_recorte(self):
         dados = json.loads((ROOT / "data" / "tesouro.json").read_text(encoding="utf-8"))

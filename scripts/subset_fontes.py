@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Subset das fontes self-hosted de docs/fonts/ para o que o site usa.
+"""Subset das fontes self-hosted de site/fonts/ para o que o site usa.
 
 As fontes originais já são subconjuntos latinos, mas carregam glifos e
 faixas de eixo variável que nenhuma página usa. Este script, rodado à
@@ -33,7 +33,7 @@ import os
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-FONTES = RAIZ / "docs" / "fonts"
+FONTES = RAIZ / "site" / "fonts"
 
 UNICODES = (
     "U+0020-007E,U+00A0-00FF,"

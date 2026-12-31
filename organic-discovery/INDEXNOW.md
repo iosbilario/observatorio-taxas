@@ -33,7 +33,7 @@ Sem diferença, nada é enviado. Não existe envio do sitemap inteiro.
 | `scripts/indexnow.py` | Plano, conferência do deploy, envio com retry e estado |
 | `.github/workflows/indexnow.yml` | Disparo, fila única (`concurrency: indexnow`), gravação do estado |
 | `config.yml` → `indexnow_key`, `indexnow_endpoint` | Chave e endpoint (`https://api.indexnow.org/indexnow`) |
-| `docs/<chave>.txt` | Arquivo de verificação na raiz do domínio (exigido pelo protocolo). A chave não é segredo: precisa ser pública |
+| `site/<chave>.txt` | Arquivo de verificação na raiz do domínio (exigido pelo protocolo). A chave não é segredo: precisa ser pública |
 | branch `indexnow-state` | `estado.json` (impressão digital da última versão aceita por URL) e `envios.jsonl` (uma linha por execução com envio) |
 | `tests/test_indexnow.py` | 18 testes sem rede |
 

@@ -29,3 +29,7 @@ Thumbs.db
 
 # Claude Code (config local de preview/dev)
 .claude/
+
+# Site gerado: scripts/build_site.py monta docs/ a partir de site/ (fonte),
+# data/ e dos geradores. Não versionar.
+/docs/

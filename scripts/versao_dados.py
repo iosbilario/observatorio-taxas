@@ -8,10 +8,10 @@ publica aqui qual commit gravou os dados que ele está servindo:
 
     {"sha": "<40 hex>", "curto": "<7 hex>", "data": "<data ISO do commit>"}
 
-O commit é o último que alterou data/ ou docs/data/ (fora este próprio
-arquivo). Um commit não sabe o próprio hash, por isso o monitor.yml roda este
-script DEPOIS de commitar a coleta e commita o resultado à parte: os JSON de
-docs/data/ no commit novo são idênticos aos do commit gravado em versao.json.
+O commit é o último que alterou os dados em data/. O arquivo não é versionado:
+o build_site.py o escreve em docs/ a cada geração, a partir do histórico do
+Git. Um commit não sabe o próprio hash, por isso o monitor.yml gera o site
+DEPOIS de commitar a coleta.
 
 Também atualiza o carimbo e o recibo de exemplo da página inicial
 (render_index.py lê este arquivo), para que o hash mostrado na capa e o do
@@ -33,14 +33,13 @@ SAIDA = ROOT / "docs" / "data" / "versao.json"
 
 
 def commit_dos_dados(raiz: Path = ROOT) -> tuple[str, str] | None:
-    """(sha, data ISO) do último commit que mudou data/ ou docs/data/, sem
-    contar versao.json. None fora de um repositório Git."""
+    """(sha, data ISO) do último commit que mudou os dados em data/, sem contar
+    o que é estado do build ou registro (mudancas, publicacoes, calendário e
+    lastmod do sitemap). None fora de um repositório Git."""
     r = subprocess.run(
-        ["git", "log", "-1", "--format=%H%x09%cI", "--", "data", "docs/data",
-         ":(exclude)docs/data/versao.json", ":(exclude)data/mudancas.json",
-         ":(exclude)docs/data/mudancas.json", ":(exclude)data/publicacoes.json",
-         ":(exclude)docs/data/publicacoes.json", ":(exclude)data/calendario*.json",
-         ":(exclude)docs/data/calendario*.json", ":(exclude)docs/data/versoes"],
+        ["git", "log", "-1", "--format=%H%x09%cI", "--", "data",
+         ":(exclude)data/mudancas.json", ":(exclude)data/publicacoes.json",
+         ":(exclude)data/calendario*.json", ":(exclude)data/sitemap_lastmod.json"],
         cwd=raiz, capture_output=True, text=True)
     if r.returncode != 0 or not r.stdout.strip():
         return None

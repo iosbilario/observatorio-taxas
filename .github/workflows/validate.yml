@@ -22,13 +22,14 @@ concurrency:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0       # versao.json e /historico/ saem do git log
 
       - name: Setup Python
         # Pinado por SHA de commit (supply-chain); mesmo SHA do monitor.yml
@@ -40,45 +41,19 @@ jobs:
       - name: Instalar dependências
         run: pip install --require-hashes -r requirements.txt
 
-      # 1) O que está commitado é o que o Pages vai publicar: testa primeiro.
-      - name: Testes sobre o docs/ commitado
-        run: python -m unittest discover -s tests -v
+      # O mesmo comando do deploy.yml: se o site não gera aqui, não geraria lá.
+      - name: Gerar o site em docs/
+        run: python scripts/build_site.py
 
-      # 2) Os geradores reproduzem o docs/ commitado? Pega PR que mudou um
-      #    script sem regenerar as páginas (ou o contrário). docs/index.html
-      #    fica de fora: o carimbo do boletim leva o hash do commit, que no PR
-      #    é o merge ref. docs/resumo-do-mes/resumo.png também fica de fora:
-      #    os bytes da imagem dependem da versão do Pillow que renderiza, e
-      #    um ambiente com Pillow diferente do pin do requirements.txt gera
-      #    bytes diferentes com o mesmo conteúdo. A imagem é atualizada
-      #    quando a regeneração roda no ambiente do CI, que usa o pin.
-      - name: Regenerar as páginas como o monitor.yml faz
+      - name: Conferir que o build não mexe em arquivo versionado
         run: |
-          python scripts/build_pages.py
-          python scripts/build_correcao.py
-          python scripts/build_indicadores.py
-          python scripts/build_ferramentas.py
-          python scripts/build_calculadoras.py
-          python scripts/build_guias.py
-          python scripts/build_mudancas.py
-          python scripts/build_divulgacoes.py
-          python scripts/build_calendario.py
-          python scripts/build_historico.py
-          python scripts/build_evolucao.py
-          python scripts/render_index.py
-          python scripts/build_busca.py
-          python scripts/sync_nav.py
-          python scripts/adsense.py
-          python scripts/csp_hashes.py
-
-      - name: Conferir que a regeneração não mudou nada
-        run: |
-          if ! git diff --exit-code --stat -- . ':(exclude)docs/index.html' ':(exclude)docs/resumo-do-mes/resumo.png'; then
-            echo "::error::Os geradores produzem um docs/ diferente do commitado. Rode o pipeline e commite o resultado."
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::O build alterou ou criou arquivo fora de docs/."
             exit 1
           fi
 
-      - name: Testes sobre o docs/ regenerado
+      - name: Testes sobre o site gerado
         run: python -m unittest discover -s tests -v
 
   # Servidor MCP: ambiente próprio (servidor_mcp/requirements.txt), sem rede,
@@ -92,6 +67,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0       # o build lê o histórico do Git
 
       - name: Setup Python
         # Mesmo SHA do monitor.yml.
@@ -99,8 +75,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Os testes comparam as respostas do servidor com as páginas de reajuste
+      # e correção, que saem do build.
+      - name: Gerar o site em docs/
+        run: |
+          pip install --require-hashes -r requirements.txt
+          python scripts/build_site.py
+
+      # Lock próprio, num ambiente separado do lock do site.
       - name: Instalar dependências do servidor MCP
-        run: pip install --require-hashes -r servidor_mcp/requirements.txt
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp"
+          "$RUNNER_TEMP/mcp/bin/pip" install --require-hashes -r servidor_mcp/requirements.txt
 
       - name: Testes do servidor MCP
-        run: python -m unittest discover -s servidor_mcp/tests -t . -v
+        run: '"$RUNNER_TEMP/mcp/bin/python" -m unittest discover -s servidor_mcp/tests -t . -v'

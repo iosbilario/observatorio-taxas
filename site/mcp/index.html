@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://boternity.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Servidor MCP do Observatório de Taxas | ChatGPT e Claude</title>
+<meta name="description" content="Servidor MCP público e gratuito do Observatório de Taxas: ferramentas, indicadores disponíveis, exemplos, limites e suporte."/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="canonical" href="https://observatoriodetaxas.tec.br/mcp/"/>
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="pt-BR" href="https://observatoriodetaxas.tec.br/mcp/" />
+  <link rel="alternate" hreflang="en" href="https://observatoriodetaxas.tec.br/en/mcp/" />
+  <link rel="alternate" hreflang="x-default" href="https://observatoriodetaxas.tec.br/mcp/" />
+  <!-- hreflang:end -->
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Observatório de Taxas"/>
+<meta property="og:title" content="Servidor MCP do Observatório de Taxas | ChatGPT e Claude"/>
+<meta property="og:description" content="Servidor MCP público e gratuito do Observatório de Taxas: ferramentas, indicadores disponíveis, exemplos, limites e suporte."/>
+<meta property="og:url" content="https://observatoriodetaxas.tec.br/mcp/"/>
+<style>
+/* fontes self-hosted (subset latin, SIL OFL) — ver /fonts/LICENSE.txt */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibmplexmono-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cofre:#0E1210;--papel:#E9E6DC;--carimbo:#D9B54A;--alta:#3FD68F;--queda:#E4574F;--neutro:#5A625D;--papel-70:color-mix(in srgb,var(--papel) 70%,transparent);--papel-45:color-mix(in srgb,var(--papel) 55%,transparent);--linha:color-mix(in srgb,var(--papel) 14%,transparent);--campo:#0d1210;--maxw:860px;color-scheme:dark}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--cofre);background:var(--carimbo);padding:.6rem 1rem;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid var(--papel);outline-offset:-4px}
+body{margin:0;background:var(--cofre);color:var(--papel);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px clamp(1rem,4vw,2rem) 64px}
+a{color:var(--carimbo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--carimbo) 40%,transparent)}a:hover{border-bottom-color:var(--carimbo)}
+::selection{background:color-mix(in srgb,var(--carimbo) 28%,transparent)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--carimbo);margin:1.2rem 0 .3rem}
+h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(1.8rem,4.8vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:.2em 0 .5em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.lead{font-size:1.05rem;color:var(--papel);margin:0 0 .7rem;max-width:62ch}
+.intro p{color:var(--papel-70);max-width:62ch;margin:0 0 .7rem}
+.card{background:color-mix(in srgb,var(--papel) 2%,transparent);border:1px solid var(--linha);border-radius:10px;padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0}
+.mut{color:var(--papel-45);font-size:.84rem}
+ul.lista,ol.lista{color:var(--papel-70);padding-left:1.2rem;margin:.3rem 0 .8rem}ul.lista li,ol.lista li{margin:.25rem 0}
+.card p{color:var(--papel-70);margin:0 0 .6rem}
+h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1rem;margin:1rem 0 .3rem}
+footer{margin-top:32px;color:var(--papel-45);font-size:.8rem;border-top:1px solid var(--linha);padding-top:1.2rem}
+footer a{color:var(--papel-70)}
+</style>
+<script data-goatcounter="https://observatoriotaxas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="../nav.css" />
+  <link rel="stylesheet" href="../refy/tokens.css" />
+  <link rel="stylesheet" href="../tema.css" />
+  <script src="../tema.js"></script>
+  <link rel="stylesheet" href="../acessibilidade.css" />
+  <script src="../acessibilidade.js"></script>
+  <script src="../estrelas.js" defer></script>
+  <!-- icones:start -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Observatório de Taxas — divulgações" href="https://observatoriodetaxas.tec.br/feed.xml" />
+  <!-- icones:end -->
+  <script src="../nav.js" defer></script>
+  <script src="../busca.js" defer></script>
+  <link rel="stylesheet" href="../callout.css" />
+  <link rel="stylesheet" href="../toast.css" />
+  <script src="../toast.js" defer></script>
+  <link rel="stylesheet" href="../codeblock.css" />
+</head>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<!-- nav:start -->
+<!-- nav:end -->
+<div class="wrap">
+<main id="conteudo">
+<article>
+<header>
+<p class="eyebrow">Integração</p>
+<h1>Servidor MCP para ChatGPT e Claude</h1>
+</header>
+<div class="intro">
+<p class="lead">O Observatório de Taxas tem um servidor MCP (Model Context Protocol) público, gratuito e somente de leitura. Assistentes como ChatGPT e Claude podem usá-lo para consultar indicadores, ver séries históricas e fazer cálculos de correção com a mesma fórmula do site.</p>
+</div>
+<section class="card" aria-labelledby="end-t">
+<h2 id="end-t">Endereço e situação</h2>
+<p>Situação: <strong>disponível</strong>. Endereço do servidor:</p>
+<div class="codeblock">
+  <div class="codeblock-topo">
+    <span class="codeblock-rotulo">Endereço do servidor</span>
+    <button type="button" class="codeblock-copiar" data-copiar-alvo="cb-endereco" data-copiar-fiel data-copiar-sucesso="Endereço copiado." aria-label="Copiar o endereço do servidor">Copiar</button>
+  </div>
+  <pre class="codeblock-pre"><code id="cb-endereco">https://observatorio-taxas-mcp.onrender.com/mcp</code></pre>
+</div>
+<p>Transporte: Streamable HTTP, sem login e sem chave de acesso.</p>
+<p>Atualização: os dados são os mesmos que o site publica, conferidos no SGS do Banco Central em tentativas de hora em hora. Não são dados em tempo real.</p>
+<p>Registro: o servidor está listado no <a href="https://registry.modelcontextprotocol.io/">registro oficial de MCP</a> como <code>io.github.iosbilario/observatorio-de-taxas</code> e foi verificado pelo <a href="https://mcptry.com/servers/io.github.iosbilario/observatorio-de-taxas">mcptry</a>, que testa o endpoint de forma independente e mantém a nota e o status ao vivo na página da listagem. A listagem foi reivindicada pelo mantenedor. Também está no <a href="https://glama.ai/mcp/connectors/io.github.iosbilario/observatorio-de-taxas">Glama</a>, com propriedade verificada e nota A na avaliação deles.</p>
+<p><a href="https://boternity.com/mcp-index/server?name=io.github.iosbilario%2Fobservatorio-de-taxas" target="_blank" rel="noopener noreferrer" title="Ver a medição do servidor MCP no BOTERNITY MCP Index" style="border:0;display:inline-block;background:#E9E6DC;border-radius:10px;padding:.5rem .8rem;line-height:0"><img src="https://boternity.com/mcp-index/badge.svg?name=io.github.iosbilario%2Fobservatorio-de-taxas" alt="Selo do BOTERNITY MCP Index com a nota atual do servidor MCP do Observatório, clique para ver a medição" loading="lazy" decoding="async" style="border:0;height:64px;width:auto"></a></p>
+<p>No BOTERNITY MCP Index, que mede servidores MCP por fora e de forma contínua, a checagem de 27 de dezembro de 2026 deu ao servidor nota 96 de 100 e grau A, com grau A e 100 de 100 no quesito de segurança, medido à parte. O selo mostra sempre a checagem mais recente, e a página de <a href="../selos/">selos e auditorias</a> guarda o detalhamento dessa medição.</p>
+</section>
+<section class="card" aria-labelledby="usar-t">
+<h2 id="usar-t">Como conectar</h2>
+<h3>ChatGPT</h3>
+<p>O Observatório de Taxas está no diretório de plugins do ChatGPT: <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af615624cb08191ae41993bad0b6279"><strong>instale o plugin oficial</strong></a> e, numa conversa, digite <strong>@</strong> e escolha Observatório de Taxas.</p>
+<p class="aviso">Alternativa manual, como servidor MCP personalizado:</p>
+<ol class="lista">
+<li>Na versão web, abra <a href="https://chatgpt.com/plugins">Plugins</a>, clique em <strong>+</strong> e escolha <strong>Add custom MCP server</strong>.</li>
+<li>Nome: Observatório de Taxas. Server URL: o endereço acima. Autenticação: <strong>No authentication</strong>.</li>
+<li>Confirme o aviso, clique em <strong>Create as a plugin</strong> e instale o plugin.</li>
+<li>Numa conversa, digite <strong>@</strong> e escolha Observatório de Taxas.</li>
+</ol>
+<h3>Claude</h3>
+<p>O Observatório de Taxas foi aprovado como conector da comunidade no diretório do Claude: <a href="https://claude.ai/directory/connectors/observatorio-de-taxas"><strong>instale o conector</strong></a> e ative no menu de ferramentas da conversa.</p>
+<p class="aviso">Alternativa manual, como conector personalizado:</p>
+<ol class="lista">
+<li>Abra <a href="https://claude.ai/customize/connectors">Customize → Connectors</a>, clique em <strong>+</strong> e escolha <strong>Add custom connector</strong>.</li>
+<li>Nome: Observatório de Taxas. URL: o endereço acima. Mantenha a autenticação detectada (nenhuma).</li>
+<li>Clique em <strong>Add</strong> e ative o conector no menu de ferramentas da conversa.</li>
+</ol>
+<p>Conector da comunidade não é o mesmo que conector verificado pela Anthropic. Os dois serviços avisam que conectores personalizados não são verificados por eles. Este servidor só lê dados públicos; veja o código e os limites abaixo.</p>
+</section>
+<section class="card" aria-labelledby="ferr-t">
+<h2 id="ferr-t">Ferramentas</h2>
+<ul class="lista">
+<li><strong>get_latest_indicator</strong>: último valor publicado de um indicador, com unidade, data de referência, data da coleta, produtor, código SGS e links.</li>
+<li><strong>get_indicator_history</strong>: série entre duas datas, até 500 pontos por chamada, com paginação.</li>
+<li><strong>calculate_adjustment</strong>: corrige um valor por um índice de variação mensal entre dois meses, com fórmula e memória de cálculo. Mesma regra da <a href="https://observatoriodetaxas.tec.br/correcao/">correção monetária</a> do site.</li>
+<li><strong>compare_indicators</strong>: compara dois indicadores; só alinha ponto a ponto séries de mesma natureza, unidade e periodicidade.</li>
+</ul>
+<p>Todas as ferramentas são de leitura: não alteram dados, não enviam mensagens e não fazem pagamentos.</p>
+</section>
+<section class="card" aria-labelledby="ind-t">
+<h2 id="ind-t">Indicadores disponíveis</h2>
+<p>Disponíveis: Meta Selic, Selic anualizada, Selic acumulada no mês, TR, TJLP, poupança (regra atual e regra até 2012), dólar (compra e venda), euro, IBC-Br, saldo, juros médios e inadimplência do crédito, reservas internacionais e dívida líquida do setor público, séries do Banco Central publicadas sob ODbL 1.0.</p>
+<p>Suspensos nesta integração: IPCA, IPCA-15, INPC, taxa de desocupação e PIB trimestral (IBGE), IGP-M e IGP-DI (FGV IBRE) e CDI (B3). A redistribuição automatizada dessas séries ainda não foi confirmada com os produtores. Elas continuam nas páginas do site e nos sites dos produtores.</p>
+</section>
+<section class="card" aria-labelledby="ex-t">
+<h2 id="ex-t">Exemplos de uso</h2>
+<ul class="lista">
+<li>"Qual é a Meta Selic hoje e desde quando ela vale?"</li>
+<li>"Mostre o dólar de venda em janeiro de 2026."</li>
+<li>"Quanto R$ 1.000 corrigidos pela Selic de dezembro de 2024 a dezembro de 2025 viram?" (o mês inicial é a base: entram as 12 variações de janeiro a dezembro de 2025)</li>
+<li>"Compare o dólar de compra e o de venda em outubro de 2026."</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="lim-t">
+<h2 id="lim-t">Limites</h2>
+<ul class="lista">
+<li>60 requisições por minuto por cliente; acima disso, resposta 429 com tempo de espera.</li>
+<li>Até 500 pontos por consulta de série; respostas de até 256 KB.</li>
+<li>O serviço roda em hospedagem gratuita e pode levar cerca de um minuto para responder depois de um período sem uso.</li>
+<li>Sem previsões, recomendações financeiras ou orientação jurídica.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="sup-t">
+<h2 id="sup-t">Suporte</h2>
+<p>E-mail: <a href="mailto:leandro.data.eng+observatorio@gmail.com">leandro.data.eng+observatorio@gmail.com</a>. Problemas e sugestões: <a href="https://github.com/iosbilario/observatorio-taxas/issues">issues no GitHub</a>.</p>
+<p>Código do servidor: <a href="https://github.com/iosbilario/observatorio-taxas/tree/main/servidor_mcp">servidor_mcp/</a>. Veja também a <a href="https://observatoriodetaxas.tec.br/privacidade/">política de privacidade</a> e os <a href="https://observatoriodetaxas.tec.br/termos/">termos de uso</a>.</p>
+</section>
+</article>
+</main>
+<footer>
+<!-- rodape:start -->
+<!-- rodape:end -->
+</footer>
+</div>
+</body>
+</html>

@@ -37,10 +37,13 @@ from urllib.parse import quote, urlencode
 import requests
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import versao_dados  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.yml"
 DATA_DIR = ROOT / "data"
-DOCS_DATA_DIR = ROOT / "docs" / "data"  # espelho servido pelo GitHub Pages
 CHANGELOG_PATH = ROOT / "CHANGELOG.md"
 
 TIMEOUT = 30   # segundos por requisição
@@ -297,9 +300,7 @@ def manifest_entry(codigo, nome: str, history: list[dict], grupo: str = None,
 def write_series_files(codigo, nome: str, history: list[dict]) -> None:
     """Persiste o histórico (data/ + espelho docs/data/) e o último ponto bruto."""
     DATA_DIR.mkdir(exist_ok=True)
-    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
     write_json(DATA_DIR / f"{codigo}_history.json", history)
-    write_json(DOCS_DATA_DIR / f"{codigo}_history.json", history)
     ultimo = history[-1] if history else {}
     write_json(DATA_DIR / f"{codigo}.json",
                {**ultimo, "codigo": codigo, "nome": nome})
@@ -307,7 +308,6 @@ def write_series_files(codigo, nome: str, history: list[dict]) -> None:
 
 def write_manifest(manifesto: list[dict]) -> None:
     write_json(DATA_DIR / "series.json", manifesto)
-    write_json(DOCS_DATA_DIR / "series.json", manifesto)
 
 
 CONFERENCIA_MIN_HORAS = 6  # registro de conferência no meta.json, no máximo a cada 6 h
@@ -356,7 +356,6 @@ def write_meta(agora: datetime | None = None, houve_mudanca: bool = True) -> Non
     if meta is None:
         return
     write_json(DATA_DIR / "meta.json", meta)
-    write_json(DOCS_DATA_DIR / "meta.json", meta)
 
 
 # --------------------------------------------------------------------------- #
@@ -366,9 +365,9 @@ MUDANCAS_MAX = 30   # coletas guardadas; a página nunca lê o histórico do Git
 
 
 def versao_anterior() -> str | None:
-    """Commit dos dados publicados ANTES desta coleta (docs/data/versao.json)."""
-    sha = str(read_json(DOCS_DATA_DIR / "versao.json", {}).get("sha", ""))
-    return sha if len(sha) == 40 and all(c in "0123456789abcdef" for c in sha) else None
+    """Commit dos dados ANTES desta coleta (o último que mudou data/)."""
+    achado = versao_dados.commit_dos_dados(DATA_DIR.parent)
+    return achado[0] if achado else None
 
 
 def compara(codigo, nome: str, existing: list[dict], novos: list[dict]) -> tuple[list, list]:
@@ -414,7 +413,6 @@ def registra_mudancas(coleta: dict) -> None:
     atual = read_json(DATA_DIR / "mudancas.json", {})
     payload = {"coletas": ([coleta] + list(atual.get("coletas", [])))[:MUDANCAS_MAX]}
     write_json(DATA_DIR / "mudancas.json", payload)
-    write_json(DOCS_DATA_DIR / "mudancas.json", payload)
 
 
 # --------------------------------------------------------------------------- #

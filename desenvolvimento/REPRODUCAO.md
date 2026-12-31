@@ -37,25 +37,20 @@ O pacote arquivado no Zenodo contém só o código (ver
 [`organic-discovery/ZENODO.md`](../organic-discovery/ZENODO.md)). Os dados de
 cada versão estão no histórico Git do repositório:
 
+Até a v1.32.0 o site gerado era versionado, então a tag já traz as páginas
+publicadas:
+
 ```bash
-git checkout v1.32.0                    # código e data/ exatamente como na tag (ou v1.11.0, v1.10.0, v1.9.0)
-python scripts/build_pages.py           # páginas de reajuste
-python scripts/build_correcao.py        # páginas de correção
-python scripts/build_indicadores.py     # /indicadores/ (a partir da v1.8.0)
-python scripts/build_ferramentas.py     # comparador e simulador (a partir da v1.8.0)
-python scripts/build_guias.py           # /guias/ (a partir da v1.9.0)
-python scripts/build_noticias.py        # /noticias/ e /noticias/feed.xml
-python scripts/build_evolucao.py        # /reajuste/evolucao/ (a partir da v1.10.0)
-python scripts/build_mudancas.py        # /mudancas/ (a partir da v1.10.0)
-python scripts/build_divulgacoes.py     # /divulgacoes/ e feed.xml (a partir da v1.10.0)
-python scripts/build_calendario.py      # /calendario/ (a partir da v1.10.0)
-python scripts/build_historico.py       # /historico/ (a partir da v1.10.0)
-python scripts/render_index.py          # página inicial + sitemap
-python scripts/sync_nav.py
-python scripts/adsense.py
-python scripts/csp_hashes.py
+git checkout v1.32.0                    # código, data/ e docs/ exatamente como na tag
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Nas versões seguintes a tag traz a fonte, e o site é gerado dela:
+
+```bash
+git checkout <tag>                      # código, site/ e data/ exatamente como na tag
+python scripts/build_site.py            # gera o site em docs/
 python -m unittest discover -s tests -v
-git status --short                      # só docs/index.html muda (hash do commit no carimbo)
 ```
 
 Não rode `fetch.py` nem `backfill.py` nesse caso: eles buscariam dados novos.
@@ -76,7 +71,7 @@ versionada junto da página:
    Recodifique para mono a 48 kbps, que é o arquivo que vai ao ar:
    `ffmpeg -i narracao.mp3 -ac 1 -ar 44100 -b:a 48k audio.mp3`.
 3. Salve o arquivo como `audio.mp3` na pasta da notícia em
-   `docs/noticias/<slug>/` e preencha no artigo, em
+   `site/noticias/<slug>/` e preencha no artigo, em
    `scripts/build_noticias.py`, os campos `audio` (nome do arquivo) e
    `audio_segundos` (duração medida). Regenere com
    `python scripts/build_noticias.py` e o restante do pipeline.
@@ -90,7 +85,7 @@ metadados, com `<audio controls preload="none">`: nada baixa antes do
 play. A duração aparece ao lado do player e no JSON-LD da notícia
 (`AudioObject`). À esquerda do título vai a foto redonda do autor,
 como no player do UOL: é a foto pública do perfil dele no GitHub,
-baixada e guardada no repositório em `docs/noticias/foto-autor.jpg`
+baixada e guardada no repositório em `site/noticias/foto-autor.jpg`
 (96×96, exibida a 44px), sem hotlink; se ele trocar a foto no GitHub,
 baixe a nova e substitua o arquivo. Ao lado do título vai o símbolo
 universal de acessibilidade em SVG inline, pequeno (19px), no azul do
@@ -113,7 +108,7 @@ fecha. Pílula e menu são de vidro, nos tokens do cartão, e a opção
 atual ganha destaque em dourado suave com o token próprio do
 componente (`--ouvir-ouro`): o `--carimbo` das páginas é reapontado
 pelo tema Vidro para o azul de destaque, então usar `var(--carimbo)`
-pintaria o destaque de azul. O `docs/ouvir.js` liga o menu ao
+pintaria o destaque de azul. O `site/ouvir.js` liga o menu ao
 `playbackRate` do áudio. A taxa escolhida é reaplicada a cada começo
 de reprodução (eventos `play`, `playing` e `loadedmetadata`) e vira
 o `defaultPlaybackRate` do elemento: sem isso o Safari do iPhone,
@@ -133,7 +128,7 @@ menu e da taxa.
 ### Contador de reproduções
 
 O primeiro play de cada carregamento de página é contado por
-`docs/ouvir.js` (que só entra nas páginas com áudio) num pedido
+`site/ouvir.js` (que só entra nas páginas com áudio) num pedido
 fire-and-forget ao Worker público das reações, na rota
 `POST https://reacoes.observatoriodetaxas.tec.br/audio`, que soma a
 chave `audio:<slug>` no mesmo KV das reações. Se o contador estiver
@@ -148,19 +143,19 @@ aparece publicamente na página da notícia.
   referência de cada ponto (dia 1 do mês, para os índices mensais).
 - **Ponto exato no tempo:** qualquer commit serve; `git log -- data/189_history.json`
   mostra quando cada ponto do IGP-M entrou ou foi revisado.
-- **Verificação:** o workflow `validate.yml` confere, em todo PR, que regenerar
-  as páginas a partir de `data/` reproduz o que está commitado.
+- **Verificação:** o workflow `validate.yml` gera o site a partir da
+  fonte em todo PR e roda os testes sobre ele.
 
 ## Recibos do VAR
 
 Cada recibo do VAR da Economia leva no link o commit dos dados (`?sha=`). O
 VAR carrega as séries **daquele** commit em
-`raw.githubusercontent.com/iosbilario/observatorio-taxas/<sha>/docs/data/`, então
+`raw.githubusercontent.com/iosbilario/observatorio-taxas/<sha>/data/`, então
 um recibo aberto meses depois refaz a conta com os mesmos números, mesmo que o
 produtor tenha revisado algum mês.
 
-- **Recibo novo:** o VAR lê `docs/data/versao.json`, que o `monitor.yml` grava
-  depois de cada coleta com o commit dos dados servidos
+- **Recibo novo:** o VAR lê `/data/versao.json`, que o build grava com o
+  commit dos dados servidos
   ([`scripts/versao_dados.py`](../scripts/versao_dados.py)), carrega as séries
   desse commit e grava o mesmo hash no recibo. Se o GitHub não responder, o
   recibo sai com os dados do próprio site e sem commit ("dados ao vivo").
@@ -168,7 +163,7 @@ produtor tenha revisado algum mês.
   oferece conferir a mesma afirmação com os dados atuais; nunca troca de versão
   sozinha. Links antigos sem `sha` abrem com a versão publicada hoje.
 - **Limitação:** o link fixa os dados, não o código. A regra de cálculo é a do
-  VAR publicado ([`docs/var-nucleo.js`](../docs/var-nucleo.js), função
+  VAR publicado ([`site/var-nucleo.js`](../site/var-nucleo.js), função
   `metrica`); o projeto não versiona a regra à parte.
 - **Teste:** `tests/test_var_versao.py` monta duas versões de uma série num
   repositório temporário (a segunda revisa uma competência antiga) e confere
@@ -180,7 +175,7 @@ Cada nova competência de uma série acompanhada (hoje o IPCA) ganha uma leitura
 permanente em `/divulgacoes/<serie>/<competencia>/`, que também é um item do
 `/feed.xml` (RSS 2.0).
 
-- **Arquivo durável:** `data/publicacoes.json` (espelho em `docs/data/`), mantido
+- **Arquivo durável:** `data/publicacoes.json` (copiado para `/data/` no build), mantido
   por [`scripts/build_divulgacoes.py`](../scripts/build_divulgacoes.py). Só
   cresce. Cada registro guarda a leitura inteira: números, tabela, texto, regra
   (`leitura-mensal-v1`) e versão dos dados. A página e o item do RSS são gerados
@@ -219,7 +214,7 @@ permanente em `/divulgacoes/<serie>/<competencia>/`, que também é um item do
   `dados.csv` (separador `;`, com série, recorte, transformação, unidade, versão
   e regra no topo) e `grafico.svg` (com fonte, versão e regra no próprio arquivo),
   gerados só do registro. Um endereço de análise que não existe cai no
-  `docs/404.html`, que diz que aquela versão não está disponível e dá um link
+  `site/404.html`, que diz que aquela versão não está disponível e dá um link
   separado para a visão atual, sem redirecionar. Teste: `tests/test_citar.py`.
 
 ## Reprodução dos cálculos

@@ -19,7 +19,7 @@ COFRE, CARIMBO, PAPEL = (14, 18, 16), (217, 181, 74), (233, 230, 220)
 SAIDAS = [
     (ROOT / "servidor_mcp/plugin-openai/assets/logo.png", 512, True),
     (ROOT / "servidor_mcp/plugin-openai/assets/icon.png", 256, True),
-    (ROOT / "docs/mcp/icone.png", 512, True),
+    (ROOT / "site/mcp/icone.png", 512, True),
 ]
 
 

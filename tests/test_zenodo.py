@@ -28,9 +28,8 @@ DOI_DATASET_FIGSHARE = "10.6084/m9.figshare.35510752"
 DOI_COLECAO_FIGSHARE = "10.6084/m9.figshare.c.8945494"
 DOIS_DATASET = {DOI_DATASET_ZENODO, DOI_DATASET_FIGSHARE, DOI_COLECAO_FIGSHARE}
 REGISTROS_REAIS = {"24151063", "24195784", "24208300", "24517515", "24593722", "25076309"}
-FORA = ("data/", "docs/data/", "docs/reajuste/", "docs/correcao/", "docs/indicadores/", "docs/guias/",
-        "docs/divulgacoes/", "docs/mudancas/", "docs/feed.xml", "CHANGELOG.md",
-        "tests/fixtures/valores_baseline.json")
+FORA = ("data/", "CHANGELOG.md", "tests/fixtures/valores_baseline.json")
+GERADO = "docs/"   # o site não é versionado
 
 
 class TestCitation(unittest.TestCase):
@@ -76,7 +75,7 @@ class TestArquivoDaRelease(unittest.TestCase):
                            cwd=ROOT, capture_output=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         nomes = subprocess.run(["tar", "-t"], input=r.stdout, capture_output=True).stdout.decode().split("\n")
-        vazados = [n for n in nomes if n.startswith(FORA)]
+        vazados = [n for n in nomes if n.startswith((*FORA, GERADO))]
         self.assertEqual(vazados, [])
         for obrigatorio in ("LICENSE", "LICENSE-DADOS.md", "CITATION.cff", "README.md",
                             "scripts/fetch.py", "scripts/build_pages.py", "config.yml"):
@@ -202,12 +201,12 @@ class TestReleasePreparada(unittest.TestCase):
                   "organic-discovery/RELEASE-v1.6.0.md", "organic-discovery/RELEASE-v1.7.0.md",
                   "organic-discovery/RELEASE-v1.8.0.md", "organic-discovery/RELEASE-v1.9.0.md",
                   "organic-discovery/RELEASE-v1.10.0.md", "organic-discovery/RELEASE-v1.11.0.md",
-                  "docs/demonstrativo.js", "docs/evolucao.js", "docs/nav.js", "admin-privada/public/admin.js",
+                  "site/demonstrativo.js", "site/evolucao.js", "site/nav.js", "admin-privada/public/admin.js",
                   "scripts/csp_hashes.py", "tests/test_csp.py", "tests/test_nav_responsivo.py",
-                  "docs/historico.js", "scripts/build_calendario.py", "scripts/build_historico.py",
+                  "site/historico.js", "scripts/build_calendario.py", "scripts/build_historico.py",
                   "scripts/build_evolucao.py", "scripts/build_mudancas.py", "scripts/build_divulgacoes.py",
-                  "docs/calculos.js", "scripts/build_ferramentas.py", "scripts/build_guias.py",
-                  "docs/tema.css", "docs/tema.js", "docs/refy/tokens.css",
+                  "site/calculos.js", "scripts/build_ferramentas.py", "scripts/build_guias.py",
+                  "site/tema.css", "site/tema.js", "site/refy/tokens.css",
                   "servidor_mcp/servidor.py", "servidor_mcp/requirements.txt", ".github/workflows/monitor.yml",
                   "scripts/fetch.py", "scripts/backfill.py", "scripts/build_pages.py", "scripts/build_correcao.py"):
             self.assertIn(n, nomes)

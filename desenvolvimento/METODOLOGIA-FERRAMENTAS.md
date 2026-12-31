@@ -2,8 +2,8 @@
 
 Páginas: [/comparador/](https://observatoriodetaxas.tec.br/comparador/) e
 [/simulador-cdi/](https://observatoriodetaxas.tec.br/simulador-cdi/).
-Código: `docs/calculos.js` (cálculo, também usado pelos testes),
-`docs/comparador.js` e `docs/simulador-cdi.js` (interface),
+Código: `site/calculos.js` (cálculo, também usado pelos testes),
+`site/comparador.js` e `site/simulador-cdi.js` (interface),
 `scripts/build_ferramentas.py` (HTML estático e exemplo pré-calculado).
 
 ## Séries: quais entram em cálculo
@@ -135,11 +135,11 @@ duas URLs principais.
 - Simulador não considera custos, spread, risco do emissor, FGC, marcação a
   mercado nem regras de carência.
 - A tabela de tributos é fixa no código, com a data da conferência. Mudança de
-  legislação exige atualizar `docs/calculos.js` e os testes.
+  legislação exige atualizar `site/calculos.js` e os testes.
 
 ## Testes
 
-- `tests/test_ferramentas_calc.py`: executa `docs/calculos.js` em node e compara
+- `tests/test_ferramentas_calc.py`: executa `site/calculos.js` em node e compara
   com uma reimplementação em `Decimal` e com séries oficiais (4391 e 13522).
 - `tests/test_ferramentas_paginas.py`: HTML, SEO, JSON-LD × texto visível,
   links, sitemap, tabelas responsivas, exemplo estático contra `Decimal`,

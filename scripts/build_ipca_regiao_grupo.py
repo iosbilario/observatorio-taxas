@@ -76,7 +76,6 @@ JSON_URL = f"{BASE_URL}/data/ipca_regiao_grupo.json"
 SIDRA_URL = "https://sidra.ibge.gov.br/tabela/7060"
 API = "https://servicodados.ibge.gov.br/api/v3/agregados/7060"
 ARQUIVO = ROOT / "data" / "ipca_regiao_grupo.json"
-ESPELHO = ROOT / "docs" / "data" / "ipca_regiao_grupo.json"
 OUT_DIR = ROOT / "docs" / "indicadores"
 
 MESES = bi.MESES
@@ -228,9 +227,7 @@ def coletar() -> dict:
             print(f"IPCA por região e grupo sem mudança (competência {dados['competencia']}).")
             return guardado
     texto = json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
-    for arq in (ARQUIVO, ESPELHO):
-        arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(texto, encoding="utf-8")
+    ARQUIVO.write_text(texto, encoding="utf-8")
     print(f"IPCA por região e grupo coletado: competência {dados['competencia']}, "
           f"{len(dados['areas'])} áreas.")
     return dados

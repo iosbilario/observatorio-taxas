@@ -8,7 +8,7 @@ sem os históricos das séries; a causa e a correção estão na seção 1.
 
 ## 1. O pacote
 
-`scripts/export_datasets.py` monta, a partir de `docs/data/` (o mesmo
+`scripts/export_datasets.py` monta, a partir de `docs/data/` (gerado por `scripts/build_site.py`, o mesmo
 conteúdo que o site serve), um pacote único que serve às duas
 plataformas:
 
@@ -110,7 +110,8 @@ mês (14h17 UTC, 11h17 em Brasília) e sob demanda pela aba Actions:
 1. Instala a CLI do Kaggle e o `huggingface_hub`, em versões exatas
    (dependências só da publicação; não entram no `requirements.txt` do
    site, que é o lock do coletor e das páginas).
-2. Roda `scripts/export_datasets.py` sobre o `docs/data/` do commit.
+2. Gera o site com `scripts/build_site.py` e roda `scripts/export_datasets.py`
+   sobre o `docs/data/` resultante.
 3. Roda `scripts/publicar_datasets.py`, que publica onde houver secret:
    no Kaggle, cria o dataset `<usuario>/observatorio-de-taxas` na
    primeira vez e publica uma nova versão nas seguintes, sempre

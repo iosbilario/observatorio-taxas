@@ -48,7 +48,7 @@ class TestPacoteOpenAI(unittest.TestCase):
                    "privacyPolicyURL": "privacidade/index.html", "termsOfServiceURL": "termos/index.html"}
         for campo, arq in paginas.items():
             self.assertTrue(self.ui[campo].startswith(SITE), campo)
-            self.assertTrue((ROOT / "docs" / arq).is_file(), campo)
+            self.assertTrue((ROOT / "site" / arq).is_file(), campo)
 
     def test_icones_quadrados(self):
         for campo in ("logo", "composerIcon"):
@@ -98,7 +98,7 @@ class TestPacoteOpenAI(unittest.TestCase):
 
 class TestMateriaisPublicos(unittest.TestCase):
     def test_pagina_mcp_lista_as_ferramentas_e_suspensoes(self):
-        h = (ROOT / "docs" / "mcp" / "index.html").read_text(encoding="utf-8")
+        h = (ROOT / "site" / "mcp" / "index.html").read_text(encoding="utf-8")
         for t in ("get_latest_indicator", "get_indicator_history", "calculate_adjustment", "compare_indicators"):
             self.assertIn(t, h)
         self.assertIn("Suspensos nesta integração", h)
@@ -106,7 +106,7 @@ class TestMateriaisPublicos(unittest.TestCase):
 
     def test_privacidade_cobre_o_mcp(self):
         """Itens mínimos das diretrizes da OpenAI: dados, finalidade, destinatários, retenção e controle."""
-        h = (ROOT / "docs" / "privacidade" / "index.html").read_text(encoding="utf-8")
+        h = (ROOT / "site" / "privacidade" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="mcp-t"', h)
         self.assertIn("não são gravados", h)
         for rotulo in ("Dados recebidos:", "Finalidade:", "Registros técnicos:", "Quem recebe:", "Seu controle:"):

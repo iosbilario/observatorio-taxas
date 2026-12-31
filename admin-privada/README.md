@@ -34,9 +34,8 @@ Custo zero nos planos gratuitos de Worker e KV.
    Worker valida na fonte antes de aceitar. Sem token do Cloudflare.
 8. Rodar o monitor e o workflow de backlinks uma vez e conferir a admin
    nova logado e deslogado (deslogado tem que cair no login do GitHub e a API responder 401).
-9. Só depois: PR de remoção da admin pública (`docs/admin/`, `docs/admin.js`,
-   `docs/data/stats.json`, `docs/data/backlinks.json`, `data/stats.json`,
-   `data/backlinks.json`) e validação de 404 nos caminhos antigos.
+9. Só depois: PR de remoção da admin pública (`site/admin/`, `site/admin.js`,
+   `data/stats.json`, `data/backlinks.json`) e validação de 404 nos caminhos antigos.
 
 Ranking de notícias engajadas: o card soma as reações com emoji de cada
 notícia, da maior para a menor, com a quebra por emoji. A leitura usa o

@@ -167,7 +167,7 @@ class ReservaOData(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
-            (r / "data").mkdir(); (r / "docs" / "data").mkdir(parents=True)
+            (r / "data").mkdir()
             cfg = {"base_url": BASE,
                    "series": [{"codigo": 432, "nome": "Meta Selic (% a.a.)"}]}
 
@@ -177,7 +177,6 @@ class ReservaOData(unittest.TestCase):
                     return datetime(2026, 12, 15, 12, 0, tzinfo=tz)
 
             with mock.patch.multiple(fetch, DATA_DIR=r / "data",
-                                     DOCS_DATA_DIR=r / "docs" / "data",
                                      CHANGELOG_PATH=r / "CHANGELOG.md",
                                      load_config=lambda: cfg, datetime=Relogio), \
                     mock.patch.object(fetch.requests, "get", get), \
