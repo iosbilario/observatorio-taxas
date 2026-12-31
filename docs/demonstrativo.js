@@ -118,6 +118,7 @@
     function ok() {
       if (feito) return; feito = true;
       status.textContent = "Demonstrativo copiado. Cole no WhatsApp ou no e-mail.";
+      if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Demonstrativo copiado.", "Cole no WhatsApp ou no e-mail.");
       botao.textContent = "Copiado ✓";
       caixa.hidden = true;
       setTimeout(function () { botao.textContent = "Copiar demonstrativo"; }, 2500);
@@ -126,6 +127,7 @@
       if (feito) return; feito = true;
       caixa.hidden = false; caixa.value = txt; caixa.focus(); caixa.select();
       status.textContent = "Não deu para copiar automaticamente. O texto está selecionado abaixo: copie com Ctrl+C ou ⌘+C.";
+      if (window.ObservatorioToast) window.ObservatorioToast.erro("Não foi possível copiar.", "O texto está selecionado para copiar manualmente.");
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {

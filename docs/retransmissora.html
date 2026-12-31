@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===================== Segurança (site estático, sem headers HTTP) ===================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-V2cXKJ+6WFNKoMqKrNzrnOGmE6+TgLMkGTCegC5LyAo='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://gc.zgo.at https://vlibras.gov.br https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-8qh1qN0OU2G9CI0EmVqbdqHd1+x92hZmYO80BSiJgDc=' 'sha256-dA61fKq0fW5d/1dD6dGb6JL2XZQNnJ8Y9NrGDXe1Qrk='; connect-src 'self' https://observatoriotaxas.goatcounter.com https://vlibras.gov.br https://cdn.jsdelivr.net https://traducao2.vlibras.gov.br https://dicionario2.vlibras.gov.br https://repositorio.vlibras.gov.br https://us.i.posthog.com; frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (top !== self) { try { top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 
@@ -142,6 +142,8 @@
   <!-- icones:end -->
   <script src="nav.js?v=5fbc139293" defer></script>
   <script src="busca.js?v=3e2c75f156" defer></script>
+  <link rel="stylesheet" href="toast.css?v=a1c31d78ca" />
+  <script src="toast.js?v=6a7d87e5d6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -273,6 +275,7 @@
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restaurar configurações</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Avisos temporários"></div>
 <!-- nav:end -->
 
   <main id="conteudo">
@@ -590,7 +593,7 @@
       $("copyUrl").addEventListener("click", function () { copia(BASE + "/embed.html?" + params(), this, "copiar link"); });
     }
     function copia(txt, btn, label) {
-      var ok = function () { btn.textContent = "copiado ✓"; setTimeout(function () { btn.textContent = label; }, 1600); };
+      var ok = function () { btn.textContent = "copiado ✓"; if (window.ObservatorioToast) window.ObservatorioToast.sucesso(label === "copiar código" ? "Código copiado." : "Link copiado."); setTimeout(function () { btn.textContent = label; }, 1600); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(ok); else ok();
     }
 

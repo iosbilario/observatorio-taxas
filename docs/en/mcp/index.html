@@ -76,6 +76,8 @@ footer a{color:var(--papel-70)}
   <script src="../../estrelas.js?v=4dbe197388" defer></script>
   <script src="../../nav.js?v=5fbc139293" defer></script>
   <script src="../../busca.js?v=3e2c75f156" defer></script>
+  <link rel="stylesheet" href="../../toast.css?v=a1c31d78ca" />
+  <script src="../../toast.js?v=6a7d87e5d6" defer></script>
   <!-- icones:start -->
   <link rel="icon" href="../../favicon.ico" sizes="48x48" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -214,6 +216,7 @@ footer a{color:var(--papel-70)}
   </div>
   <button class="a11y-restaurar" type="button" data-a11y-restaurar>Restore settings</button>
 </section>
+<div class="toast-regiao" data-toast-regiao aria-label="Temporary notices"></div>
 <!-- nav:end -->
 <main class="wrap" id="conteudo">
 
@@ -227,6 +230,7 @@ calculations with the same formula as the website.</p>
 <h2>Address and status</h2>
 <p>Status: <strong>available</strong>. Server address:</p>
 <p><code>https://observatorio-taxas-mcp.onrender.com/mcp</code></p>
+<p><button type="button" class="pill" data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp" data-copiar-sucesso="Address copied.">Copy address</button></p>
 <p>Transport: Streamable HTTP, no login and no access key.</p>
 <p>Data is the same the website publishes, collected from the Central Bank of
 Brazil's SGS, with collection attempts every hour. It is not real-time data.</p>

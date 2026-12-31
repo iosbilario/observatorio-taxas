@@ -190,3 +190,61 @@ class TestSegmented(unittest.TestCase):
             capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertNotIn("FALHA", r.stdout)
+
+
+class TestToast(unittest.TestCase):
+    def test_regiao_unica_nos_partials(self):
+        for nome, rotulo in (("nav.html", "Avisos temporários"),
+                             ("nav-en.html", "Temporary notices")):
+            parcial = (ROOT / "partials" / nome).read_text(encoding="utf-8")
+            self.assertIn('data-toast-regiao', parcial, nome)
+            self.assertIn(rotulo, parcial, nome)
+
+    def test_sync_nav_liga_folha_e_script(self):
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "scripts"))
+        import sync_nav
+        self.assertIn("toast.css", sync_nav.VERSIONADOS)
+        self.assertIn("toast.js", sync_nav.VERSIONADOS)
+        html = '<html><head><link rel="stylesheet" href="nav.css" /></head><body></body></html>'
+        saida = sync_nav.garante_toast(html, "../")
+        self.assertIn('href="../toast.css"', saida)
+        self.assertIn('src="../toast.js"', saida)
+        self.assertEqual(sync_nav.garante_toast(saida, "../"), saida)
+
+    def test_paginas_carregam_o_toast(self):
+        for rel in ("index.html", "indicadores/ipca/index.html",
+                    "api/index.html", "mcp/index.html", "en/mcp/index.html"):
+            html = ler(rel)
+            self.assertIn("toast.css?v=", html, rel)
+            self.assertIn("toast.js?v=", html, rel)
+            self.assertIn("data-toast-regiao", html, rel)
+
+    def test_bancada_do_toast(self):
+        r = subprocess.run(
+            ["node", str(ROOT / "tests" / "toast_harness.js"),
+             str(ROOT / "docs" / "toast.js")],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("FALHA", r.stdout)
+
+    def test_acoes_de_copia_usam_o_toast(self):
+        for rel in ("compartilhar.js", "demonstrativo.js", "sobre.js",
+                    "comparador.js", "simulador-cdi.js",
+                    "comparador-renda-fixa.js", "darf-em-atraso.js",
+                    "emprestimos-e-financiamentos.js", "preco-medio.js",
+                    "api/api.js"):
+            self.assertIn("ObservatorioToast", ler(rel), rel)
+        for rel in ("retransmissora.html", "var.html", "rebobinar.html",
+                    "apoie/index.html"):
+            self.assertIn("ObservatorioToast", ler(rel), rel)
+
+    def test_mcp_tem_copia_do_endereco(self):
+        for rel in ("mcp/index.html", "en/mcp/index.html"):
+            html = ler(rel)
+            self.assertIn('data-copiar-valor="https://observatorio-taxas-mcp.onrender.com/mcp"', html, rel)
+
+    def test_api_delega_os_botoes_do_swagger(self):
+        js = ler("api/api.js")
+        self.assertIn(".copy-to-clipboard", js)
+        self.assertIn("ObservatorioToast", js)

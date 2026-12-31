@@ -169,6 +169,7 @@
   if (copiar) copiar.addEventListener("click", function () {
     if (navigator.clipboard) navigator.clipboard.writeText(location.href);
     copiar.textContent = "Link copiado";
+    if (window.ObservatorioToast) window.ObservatorioToast.sucesso("Link copiado.");
     setTimeout(function () { copiar.textContent = "Copiar link deste cálculo"; }, 2000);
   });
   aplicarParams();

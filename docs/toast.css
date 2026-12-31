@@ -1,0 +1,95 @@
+/* toast.css — Toast do Refy Design (Mapa 2, item 7), portado para o
+   HTML/CSS estático do site com os tokens do Tema Vidro.
+
+   Família Toast (@refy-design/web 1.51.0): aviso curto do resultado de
+   uma ação que não pede decisão. A região fica no canto inferior
+   direito (bottom-right, o padrão da família), os avisos somem sozinhos
+   em 5 segundos, ficam enquanto o ponteiro ou o foco está sobre eles e
+   podem ser fechados no botão. A ação opcional fica dentro do aviso.
+
+   A região nasce vazia nos partials de navegação (PT e EN) e é replicada
+   pelo sync_nav; quem cria os avisos é docs/toast.js. Sem JavaScript,
+   a região vazia não ocupa espaço nem aparece. */
+.toast-regiao {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-toast, 1400);
+  display: grid;
+  gap: .6rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem .75rem;
+  align-items: start;
+  background: var(--surface, #fffdf8);
+  color: var(--ink-1, #1d242c);
+  border: 1px solid var(--line, #d8d2c2);
+  border-left: 4px solid var(--obs-destaque, #b07d2b);
+  border-radius: var(--toast-radius, var(--radius-default, 7px));
+  box-shadow: var(--shadow-2, 0 8px 24px rgba(14, 14, 16, .16));
+  padding: .85rem .9rem;
+  font-family: var(--font-body, "Source Sans 3", system-ui, sans-serif);
+  font-size: var(--text-base, 14px);
+  line-height: 1.4;
+  animation: toast-entra .18s ease-out;
+}
+.toast-success { border-left-color: var(--primary, #087f5b); }
+.toast-danger { border-left-color: var(--critical, #c73a2b); }
+.toast-titulo { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.toast-desc { margin: 0; color: var(--ink-2, #43515f); overflow-wrap: anywhere; }
+.toast-acao {
+  grid-column: 1;
+  justify-self: start;
+  font: inherit;
+  font-weight: 700;
+  background: transparent;
+  color: var(--primary-ink, #065f46);
+  border: 0;
+  border-radius: var(--radius-default, 7px);
+  padding: .25rem .4rem;
+  margin-left: -.4rem;
+  cursor: pointer;
+}
+.toast-fechar {
+  grid-column: 2;
+  grid-row: 1;
+  width: 2rem;
+  height: 2rem;
+  margin: -.35rem -.35rem 0 0;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--ink-2, #43515f);
+  border: 0;
+  border-radius: var(--radius-default, 7px);
+  cursor: pointer;
+}
+.toast-acao:hover, .toast-fechar:hover { background: var(--surface-2, #f0ebe1); }
+.toast-acao:focus-visible, .toast-fechar:focus-visible {
+  outline: 2px solid var(--primary, #087f5b);
+  outline-offset: 2px;
+}
+@keyframes toast-entra {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+  .toast-regiao {
+    right: max(.75rem, env(safe-area-inset-right, 0px));
+    left: max(.75rem, env(safe-area-inset-left, 0px));
+    bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .toast { background: var(--surface, #fffdf8); }
+}
