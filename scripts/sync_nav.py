@@ -403,6 +403,28 @@ def garante_callout(html: str, rel: str, prefixo: str) -> str:
     return html.replace("</head>", link + "</head>", 1)
 
 
+def garante_codeblock(html: str, rel: str, prefixo: str) -> str:
+    """Folha do padrão CodeBlock (docs/codeblock.css), só onde há bloco.
+
+    O padrão (família CodeBlock do Refy, item opcional do mapa 2) mora
+    numa folha própria, ligada só nas páginas que têm o componente
+    (.codeblock: o endereço do servidor em /mcp/ PT e EN, o trecho de
+    incorporação da Retransmissora e o da seção dela na home), pelo
+    mesmo critério do Callout: a condição é o conteúdo da página, não
+    uma lista de caminhos, e entrar na folha compartilhada mudaria o
+    hash de cache de todas as páginas. O comportamento de cópia é o
+    do toast.js, que toda página já carrega, então nenhuma página
+    ganha script novo por causa do padrão. Idempotente."""
+    if "codeblock.css" in html:
+        return html
+    if 'class="codeblock"' not in html and 'class="codeblock ' not in html:
+        return html
+    if "</head>" not in html:
+        raise SystemExit(f"{rel} sem </head>")
+    link = f'  <link rel="stylesheet" href="{prefixo}codeblock.css" />\n'
+    return html.replace("</head>", link + "</head>", 1)
+
+
 def garante_csp_vlibras(html: str, rel: str) -> str:
     """CSP das páginas PT com painel libera as origens do VLibras.
 
@@ -644,6 +666,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_tema_site(html, rel, prefixo)
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_callout(html, rel, prefixo)
+    html = garante_codeblock(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
     html = garante_csp_face(html, rel)
     html = garante_fita(html, rel)

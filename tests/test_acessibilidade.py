@@ -21,7 +21,10 @@ def ler(rel: str) -> str:
 class TestAcessibilidade(unittest.TestCase):
     def test_home_codigo_embed_focavel_e_cartao_section(self):
         home = ler("index.html")
-        self.assertIn('<pre class="snip" tabindex="0" role="region" '
+        # O bloco virou CodeBlock (Mapa 2, item opcional): o <pre> ganhou
+        # a classe do padrão na frente, sem perder o que a auditoria de
+        # 19/12/2026 travou — focável pelo teclado, região nomeada.
+        self.assertIn('<pre class="codeblock-pre snip" tabindex="0" role="region" '
                       'aria-label="Código para incorporar o gráfico">', home)
         self.assertIn('<section class="card plugin" aria-labelledby="plugin-gpt-t">', home)
         self.assertNotIn('<aside class="card plugin"', home)
