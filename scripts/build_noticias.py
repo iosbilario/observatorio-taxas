@@ -155,6 +155,34 @@ Conteúdo informativo, sem caráter de recomendação financeira ou orientação
 
 ARTIGOS = [
     {
+        "slug": "imposto-de-renda-2027-isencao-ate-60-mil-no-ano",
+        "titulo": "Declaração de 2027 estreia a isenção de IR até R$ 60 mil no ano",
+        "h1": "Declaração do Imposto de Renda de 2027 estreia o acerto anual da isenção: imposto zero para quem teve até 60 mil reais de rendimentos tributáveis em 2026, redução parcial até 88.200 reais e tributação mínima para quem passou de 600 mil reais no ano",
+        "desc": ("A declaração do Imposto de Renda de 2027, sobre a renda de 2026, é a primeira "
+                 "com o acerto anual da Lei 15.270, de 2025. A redução nova zera o imposto de quem "
+                 "teve até 60.000 reais de rendimentos tributáveis no ano e cai em linha reta até "
+                 "88.200 reais, pela fórmula de 8.429,73 menos 0,095575 vez os rendimentos, escrita "
+                 "no artigo 11-A da Lei 9.250. Veja a conta aberta em três exemplos, o que muda para "
+                 "quem somou mais de 600.000 reais no ano com a tributação mínima e o que a Receita "
+                 "Federal ainda não publicou sobre a declaração."),
+        "resumo": ("No acerto anual, quem teve até 60.000 reais de rendimentos tributáveis em 2026 "
+                   "fica com imposto zero, e quem teve até 88.200 reais tem uma redução que encolhe "
+                   "até quase nada no teto. No outro extremo, a tributação mínima alcança quem somou "
+                   "mais de 600.000 reais de rendimentos no ano. A tabela anual do exercício já foi "
+                   "publicada pela Receita; as regras da declaração, ainda não."),
+        "publicado": date(2026, 12, 31),
+        "revisado": date(2026, 12, 31),
+        "audio": "audio.mp3",
+        "audio_segundos": 810,
+        "imagem": "foto-fazenda.jpg",
+        "imagem_credito": "Pillar Pedreira/Agência Senado, via Wikimedia Commons",
+        "imagem_alt": ("Fachada de mármore do prédio do Ministério da Fazenda na Esplanada dos "
+                       "Ministérios, em Brasília, com o nome do ministério em letras de metal na "
+                       "parede e o totem da Receita Federal ao lado"),
+        "imagem_largura": 1200,
+        "imagem_altura": 675,
+    },
+    {
         "slug": "divida-federal-novembro-2026-juros-95-por-cento-da-alta",
         "titulo": "Dívida federal a R$ 9,674 trilhões: juros são 95% da alta do ano",
         "h1": "Dívida pública federal chega a 9,674 trilhões de reais em novembro, e os juros apropriados explicam 95 por cento da alta acumulada no ano",
@@ -4117,6 +4145,200 @@ informativo e não é recomendação financeira nem orientação jurídica.</p>
 """
 
 
+def corpo_ir_2027_acerto_anual() -> str:
+    cit1 = marca_citacao(
+        1,
+        "Lei 15.270/2025, artigo 11-A da Lei 9.250/1995: tabela de redução do ajuste anual",
+        "Até 60.000 reais, redução de até 2.694,15 reais, de modo que o imposto devido seja zero; "
+        "de 60.000,01 a 88.200 reais, redução de 8.429,73 menos 0,095575 vez os rendimentos "
+        "tributáveis sujeitos ao ajuste anual, limitada ao imposto calculado pela tabela "
+        "progressiva anual.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+        "Presidência da República, Planalto")
+    cit2 = marca_citacao(
+        2,
+        "Lei 15.270/2025: redução mensal, dividendos e tributação mínima de altas rendas",
+        "Artigo 3º-A com a redução mensal de até 5.000 reais; artigo 6º-A com a retenção de 10 por "
+        "cento sobre dividendos acima de 50.000 reais por mês de uma mesma empresa; artigo 16-A com "
+        "a tributação mínima para rendimentos acima de 600.000 reais no ano, com alíquota de até 10 "
+        "por cento.",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm",
+        "Presidência da República, Planalto")
+    cit3 = marca_citacao(
+        3,
+        "Receita Federal: tabela anual do exercício de 2027 e limites de dedução",
+        "Tabela de incidência anual a partir do exercício de 2027, ano-calendário de 2026, com a "
+        "primeira faixa isenta até 29.145,60 reais de base de cálculo; dedução anual de 2.275,08 "
+        "reais por dependente, limite de 3.561,50 reais com instrução e teto de 17.640 reais para o "
+        "desconto simplificado.",
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas",
+        "Receita Federal")
+    cit4 = marca_citacao(
+        4,
+        "SGS, série 1619: salário mínimo nacional em reais",
+        "Salário mínimo de 1.621 reais em dezembro de 2026, na coleta do Observatório. É a série "
+        "embutida nesta matéria, como régua do teto de isenção.",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/14?formato=json",
+        "Banco Central do Brasil")
+    return f"""
+<div class="situacao">
+<p><strong>Situação em 31 de dezembro de 2026.</strong> O ano de 2026 fecha hoje como o primeiro
+ano da Lei 15.270, de 26 de novembro de 2025. Durante o ano, a isenção ampliada do Imposto de Renda
+apareceu no contracheque, mês a mês. O que ainda não aconteceu é o acerto anual dela, e ele estreia
+na declaração de 2027, que se entrega em 2027 sobre a renda de 2026. No ajuste, a redução nova zera
+o imposto de quem teve até <strong>60.000 reais</strong> de rendimentos tributáveis no ano e
+diminui o imposto, numa conta que cai aos poucos, de quem teve até <strong>88.200 reais</strong>. A
+Receita Federal já publicou a tabela anual do exercício de 2027. As regras da declaração, com prazo
+de entrega, critérios de quem é obrigado a declarar e o programa, ainda não foram publicadas.
+Quando saírem, esta matéria será atualizada aqui mesmo, neste endereço.</p>
+</div>
+
+<figure class="foto">
+<img src="foto-fazenda.jpg" width="1200" height="675" fetchpriority="high"
+alt="Fachada de mármore do prédio do Ministério da Fazenda na Esplanada dos Ministérios, em Brasília, com o nome do ministério em letras de metal na parede e o totem da Receita Federal ao lado"/>
+<figcaption>Prédio do Ministério da Fazenda na Esplanada dos Ministérios, em Brasília, onde fica
+também um dos órgãos regionais da Receita Federal, em foto ilustrativa. Foto de
+<a href="https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(34682038923).jpg">Pillar Pedreira, da Agência Senado, via Wikimedia Commons</a>,
+sob a <a href="https://creativecommons.org/licenses/by/2.0/">licença Creative Commons Atribuição 2.0</a>,
+que permite uso com crédito. O recorte em 16 por 9 é nosso e corta a parte baixa da rua, a partir do
+original de 4512 por 3008.</figcaption>
+</figure>
+
+<p class="resposta">A declaração de 2027 é a primeira em que a isenção de 5.000 reais por mês passa
+pelo acerto do ano inteiro. Quem somou até <strong>60.000 reais</strong> de rendimentos tributáveis
+em 2026 não deve imposto no ajuste, porque a redução criada pela Lei 15.270 cobre o imposto inteiro
+calculado pela tabela. Quem ficou entre 60.000,01 e 88.200 reais tem uma redução que encolhe real a
+real até sobrar quase nada no teto. E a mesma lei cobra o outro extremo pela primeira vez no ajuste:
+quem somou mais de <strong>600.000 reais</strong> de rendimentos no ano entra na tributação mínima,
+e os dividendos acima de 50.000 reais por mês pagos por uma mesma empresa, que já sofrem retenção de
+10 por cento desde janeiro de 2026, entram nessa conta como antecipação.</p>
+
+<h2>A regra do ano, escrita na lei</h2>
+<p>O acerto anual está no artigo 11-A da Lei 9.250, de 1995, incluído pela Lei 15.270. Ele vale a
+partir do exercício de 2027, ano-calendário de 2026, e tem duas faixas de redução sobre o imposto
+calculado pela tabela progressiva anual:</p>
+<ul>
+<li><strong>Até 60.000 reais de rendimentos tributáveis no ano:</strong> redução de até 2.694,15
+reais, de modo que o imposto devido seja zero.</li>
+<li><strong>De 60.000,01 a 88.200 reais:</strong> redução de 8.429,73 reais menos 0,095575 vez os
+rendimentos tributáveis do ano. É uma reta que desce até zerar no teto. Na conta do teto, 8.429,73
+menos 0,095575 vez 88.200 dá 0,015 real, o quase nada que a própria lei descreve ao dizer que a
+redução zera para rendimentos a partir de 88.200 reais.</li>
+<li><strong>Acima de 88.200 reais:</strong> sem redução, pelo parágrafo 2º do artigo.</li>
+</ul>
+<p>A redução nunca passa do imposto calculado pela tabela, diz o parágrafo 1º do mesmo artigo. É
+esse limite que amarra a conta de quem ganha menos, como os exemplos abaixo mostram. A lógica é a
+mesma da regra mensal que valeu durante 2026, a do artigo 3º-A: até 5.000 reais por mês, imposto
+zero, com redução parcial até 7.350 reais. Os limites do ano são os do mês vezes doze, porque 5.000
+vezes doze dá os 60.000 e 7.350 vezes doze dá os 88.200. A diferença é que a declaração olha o ano
+inteiro de uma vez, e quem teve mês acima e mês abaixo do limite acerta a diferença nela.</p>
+
+<h2>A conta aberta em três exemplos</h2>
+<p>Os exemplos consideram uma pessoa com renda só de salário, sem dependentes, que usa o desconto
+simplificado da declaração. O desconto simplificado troca as deduções detalhadas por 20 por cento
+dos rendimentos tributáveis, com um teto que a mesma Lei 15.270 elevou de 16.754,34 para
+<strong>17.640 reais</strong> a partir da renda de 2026. Sobre o que sobra, a base de cálculo, entra
+a tabela anual que a Receita publicou para o exercício de 2027, com a primeira faixa isenta até
+29.145,60 reais de base. Por último, sobre o imposto calculado, entra a redução do artigo 11-A, que
+olha os rendimentos tributáveis do ano, e não a base.</p>
+<ul>
+<li><strong>55.000 reais no ano, média de 4.583,33 por mês.</strong> Desconto simplificado de 11.000
+reais e base de 44.000. O imposto pela tabela é de 1.870,09 reais. A redução cobre o imposto inteiro
+e o imposto devido no ajuste é zero. Sem a redução da lei nova, a conta fecharia nos mesmos 1.870,09
+reais.</li>
+<li><strong>70.000 reais no ano, média de 5.833,33 por mês.</strong> Desconto de 14.000 reais e base
+de 56.000. O imposto pela tabela é de 4.495,34 reais. A redução, pela fórmula, é de 8.429,73 menos
+0,095575 vez 70.000, que dá 1.739,48 reais. O imposto devido cai para <strong>2.755,86
+reais</strong>.</li>
+<li><strong>88.000 reais no ano, média de 7.333,33 por mês.</strong> Desconto de 17.600 reais e base
+de 70.400. O imposto pela tabela é de 8.455,34 reais. A redução encolheu para 19,13 reais, e o
+imposto devido fica em <strong>8.436,21 reais</strong>. Perto do teto, a ajuda da lei é quase
+simbólica, que é o desenho de uma faixa de transição que termina em 88.200 reais.</li>
+</ul>
+<p>O ponto do meio ajuda a conferir a régua. Com 60.000 reais no ano, a base pelo desconto
+simplificado é de 48.000 reais e o imposto pela tabela é de exatamente 2.694,15 reais, o teto da
+redução da primeira faixa. A lei foi calibrada sobre essa conta, e é por isso que o imposto zera
+nesse ponto. Quem tem deduções maiores que o desconto simplificado, como despesas de saúde, faz a
+declaração completa e os valores mudam, mas a redução é a mesma, porque ela depende dos rendimentos
+tributáveis. O saldo final de cada pessoa ainda depende do imposto retido na fonte durante 2026,
+que a declaração compensa: imposto devido menor que o retido vira restituição, e imposto devido
+maior que o retido vira saldo a pagar.</p>
+<p>Para contas vizinhas desta, o site mantém a página do <a href="../../darf-em-atraso/">DARF em
+atraso</a>, com multa e juros de quem paga imposto fora do prazo, e o hub de
+<a href="../../calculadoras/">calculadoras</a>, com as contas tributárias e financeiras gratuitas.
+Este texto é informativo e não é orientação jurídica nem contábil.</p>
+
+<h2>O outro extremo entra no mesmo acerto</h2>
+<p>A Lei 15.270 também criou a tributação mínima das altas rendas, no artigo 16-A da Lei 9.250, e
+ela estreia no mesmo ajuste anual de 2027. Quem somou mais de <strong>600.000 reais</strong> de
+rendimentos recebidos em 2026 entra na conta. A base soma os rendimentos do ano, inclusive os
+isentos e os tributados de forma exclusiva ou definitiva, e a lei lista o que fica fora dela, como
+a remuneração da poupança, de LCI e de LCA e a maior parte dos ganhos de capital. Sobre essa base,
+a alíquota é de 10 por cento para quem passou de 1.200.000 reais. Entre 600.000 e 1.200.000 reais,
+ela cresce em linha reta de zero a 10 por cento, pela fórmula do próprio artigo: a alíquota, em por
+cento, é os rendimentos divididos por 60.000, menos 10. Do imposto mínimo se desconta o imposto já
+apurado no ajuste anual e o retido nas fontes sobre esses rendimentos, e o que sobrar entra no
+saldo da declaração.</p>
+<p>Os dividendos são a ponte entre os dois extremos da lei. Desde janeiro de 2026, pelo artigo
+6º-A, lucros e dividendos pagos por uma mesma empresa a uma mesma pessoa física em valor acima de
+<strong>50.000 reais num mesmo mês</strong> sofrem retenção de 10 por cento sobre o total pago, sem
+nenhuma dedução da base. Na declaração de 2027, essa retenção aparece pela primeira vez no acerto,
+como antecipação do imposto mínimo. Ficaram fora da retenção os dividendos de resultados apurados
+até 2025 cuja distribuição tenha sido aprovada até 31 de dezembro de 2025.</p>
+
+<h2>O teto de isenção medido em salários mínimos</h2>
+<p>O Observatório <strong>não coleta nenhuma série de Imposto de Renda</strong>, e dizemos isso
+abertamente. A série coletada que conversa com esta pauta é a do salário mínimo, porque ela dá a
+medida do teto novo: 5.000 reais por mês são 3,1 salários mínimos de 2026, que vale 1.621 reais. O
+gráfico abaixo é a série 1619 do SGS do Banco Central, o salário mínimo nacional em reais, na coleta
+do site. Ele mostra o piso em 1.518 reais em 2025 e em 1.621 reais em 2026. O valor de 2027, de
+1.743 reais, já foi fixado pelo Decreto 13.219, de 23 de dezembro de 2026, e entra na série quando a
+coleta de janeiro registrar o novo piso, como contamos na matéria do
+<a href="../salario-minimo-2027-1743-reais/">salário mínimo de 2027</a>.</p>
+<figure class="embed">
+<iframe src="../../embed.html?s=1619&amp;de=2020-01&amp;tema=claro&amp;h=400" width="100%" height="400"
+style="border:0;width:100%;max-width:100%" loading="lazy"
+title="Salário mínimo nacional, série histórica do Observatório de Taxas"></iframe>
+<figcaption>Salário mínimo nacional em reais, série 1619 do SGS do Banco Central. Gráfico vivo do
+Observatório de Taxas, atualizado a cada coleta. A página completa da série fica em
+<a href="../../indicadores/salario-minimo/">Salário mínimo</a>. O site não coleta série de Imposto
+de Renda; a série embutida é a régua do teto de isenção, e os números do imposto são os da lei e da
+tabela anual da Receita, citados nas fontes.</figcaption>
+</figure>
+<p>Medido nessa régua, o teto anual de 60.000 reais equivale a 37 salários mínimos de 2026. Quando
+o piso sobe em janeiro e o teto do imposto fica onde a lei deixou, a distância entre os dois muda um
+pouco a cada ano, e é essa distância que decide quanta gente o acerto anual alcança.</p>
+
+<h2>O que ainda falta sair</h2>
+<p>Até hoje, 31 de dezembro de 2026, a Receita Federal <strong>não publicou as regras da declaração
+de 2027</strong>: prazo de entrega, critérios de obrigatoriedade, programa e calendário de
+restituição seguem sem publicação. Em 2026, essas regras saíram em março, perto da abertura do
+prazo. O que já está publicado é a tabela anual do exercício de 2027 e os limites de dedução do ano,
+de 2.275,08 reais por dependente e de 3.561,50 reais por pessoa com despesas de instrução, além do
+teto de 17.640 reais do desconto simplificado. A redução e a tributação mínima estão na lei e não
+dependem dessa publicação para existir, mas o detalhe operacional da declaração, incluindo como o
+programa vai mostrar as duas contas novas, só aparece com a instrução normativa. Quando ela sair,
+esta matéria será atualizada neste mesmo endereço.</p>
+<p>Um aviso que a própria conta impõe: imposto zero no ajuste não é o mesmo que dispensa da
+declaração. A obrigação de declarar segue critérios próprios, de valor dos rendimentos, de bens e de
+operações, que a Receita define na instrução normativa de cada ano. E quem teve imposto retido em
+algum mês de 2026, mesmo sem imposto devido no ano, pode ter restituição a receber, e restituição só
+sai para quem declara.</p>
+
+<h2>Para continuar a conta</h2>
+<p><a class="pill" href="../../indicadores/salario-minimo/">Salário mínimo</a> <a class="pill" href="../salario-minimo-2027-1743-reais/">Salário mínimo de 2027, 1.743 reais</a> <a class="pill" href="../../calculadoras/">Calculadoras</a> <a class="pill" href="../../darf-em-atraso/">DARF em atraso</a> <a class="pill" href="../lci-lca-imposto-de-renda-5-por-cento/">LCI e LCA novas vão pagar Imposto de Renda de 5 por cento</a></p>
+
+<h2>Fontes consultadas</h2>
+<ul class="fontes">
+<li>{cit1}Brasil, Lei nº 15.270, de 26 de novembro de 2025, texto no Planalto, que incluiu o artigo 11-A na Lei nº 9.250, de 1995: redução do ajuste anual de até 2.694,15 reais para rendimentos tributáveis de até 60.000,00 reais; de 60.000,01 a 88.200,00 reais, redução de 8.429,73 menos 0,095575 vez os rendimentos tributáveis sujeitos ao ajuste anual; parágrafo 1º limita a redução ao imposto calculado pela tabela progressiva anual vigente no ano-calendário; parágrafo 2º nega a redução a quem passou de 88.200,00 reais. Os exemplos numéricos desta matéria foram calculados pelo Observatório a partir dessa fórmula e da tabela anual da Receita, com o desconto simplificado, e a conta de cada exemplo está aberta no texto.</li>
+<li>{cit2}Brasil, Lei nº 15.270, de 26 de novembro de 2025, texto no Planalto: artigo 3º-A da Lei nº 9.250, com a redução mensal de até 312,89 reais para rendimentos de até 5.000,00 reais e a fórmula de 978,62 menos 0,133145 vez os rendimentos entre 5.000,01 e 7.350,00 reais; artigo 6º-A, com a retenção de 10 por cento sobre lucros e dividendos acima de 50.000,00 reais num mesmo mês, pagos por uma mesma pessoa jurídica a uma mesma pessoa física, a partir de janeiro de 2026, com a exceção dos resultados apurados até 2025 com distribuição aprovada até 31 de dezembro de 2025; artigo 10, inciso X, com o limite do desconto simplificado anual de 17.640,00 reais a partir do ano-calendário de 2026; artigo 16-A, com a tributação mínima para a soma de rendimentos acima de 600.000,00 reais no ano, alíquota de 10 por cento a partir de 1.200.000,00 reais e crescimento linear entre os dois pontos pela fórmula de rendimentos divididos por 60.000, menos 10, com as deduções e exclusões dos parágrafos 1º a 6º.</li>
+<li>{cit3}Receita Federal, página de tabelas do Imposto de Renda, tributação de 2026, consultada em 31 de dezembro de 2026: tabela de incidência anual a partir do exercício de 2027, ano-calendário de 2026, com base de cálculo isenta até 29.145,60 reais, alíquota de 7,5 por cento e parcela a deduzir de 2.185,92 reais até 33.919,80, de 15 por cento e 4.729,91 até 45.012,60, de 22,5 por cento e 8.105,85 até 55.976,16 e de 27,5 por cento e 10.904,66 acima disso; dedução anual de 2.275,08 reais por dependente, limite anual de 3.561,50 reais com despesas de instrução e teto de 17.640,00 reais do desconto simplificado. Até a mesma data, a Receita não havia publicado a instrução normativa com prazo, critérios de obrigatoriedade e programa da declaração de 2027.</li>
+<li>{cit4}Banco Central do Brasil, SGS série 1619, salário mínimo nacional, em 1.621 reais com referência em dezembro de 2026, consultada na coleta do Observatório em 31 de dezembro de 2026. É a série do gráfico embutido, pela proximidade do tema, como régua do teto de isenção: 5.000 reais são 3,1 salários mínimos de 2026 e 60.000 reais são 37 salários mínimos de 2026, proporções recomputadas pelo Observatório. <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/14?formato=json">Valores recentes da série 1619</a>.</li>
+<li>Imagem: esta notícia não tem foto do fato. A matéria abre com foto ilustrativa do prédio do Ministério da Fazenda, em Brasília, de Pillar Pedreira, da Agência Senado, via Wikimedia Commons, sob a licença Creative Commons Atribuição 2.0, com o crédito junto a ela. O recorte em 16 por 9 é nosso.</li>
+</ul>
+"""
+
+
 def corpo_divida_federal_rmd_novembro() -> str:
     cit1 = marca_citacao(
         1,
@@ -4558,6 +4780,7 @@ conta de 2026 e diz se o ano terminou nos 5,21 por cento que o mercado projetou 
 
 
 CORPOS = {
+    "imposto-de-renda-2027-isencao-ate-60-mil-no-ano": corpo_ir_2027_acerto_anual,
     "divida-federal-novembro-2026-juros-95-por-cento-da-alta": corpo_divida_federal_rmd_novembro,
     "caged-novembro-2026-fecha-12751-vagas-formais": corpo_caged_novembro,
     "divida-bruta-novembro-2026-83-6-por-cento": corpo_divida_bruta_novembro,
