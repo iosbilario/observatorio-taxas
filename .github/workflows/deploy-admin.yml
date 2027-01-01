@@ -1,0 +1,55 @@
+# ============================================================================
+# deploy-admin.yml, deploy da admin privada (Cloudflare Worker).
+#
+# Manual de propósito. A admin fica fora do GitHub Pages e o deploy dela não
+# pode acontecer como efeito colateral de um push ou de uma coleta. Quem
+# dispara é o Leandro, na aba Actions, depois de conferir o que vai subir.
+#
+# Antes do primeiro uso, criar dois secrets do repositório (Settings,
+# Secrets and variables, Actions): CLOUDFLARE_API_TOKEN e
+# CLOUDFLARE_ACCOUNT_ID. Nenhum valor real fica neste arquivo, só as
+# referências aos secrets.
+#
+# Os testes da admin rodam antes do deploy. Se algum falhar, o job para e
+# nada é publicado no Cloudflare.
+# ============================================================================
+name: Deploy da admin privada
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um deploy por vez, sem interromper o que já começou.
+concurrency:
+  group: deploy-admin
+  cancel-in-progress: false
+
+jobs:
+  deploy-admin:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        # Pinado por SHA de commit (supply-chain). Tag: v4.4.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Testes da admin privada
+        run: node --test admin-privada/test/*.test.mjs
+
+      - name: Deploy do Worker no Cloudflare
+        working-directory: admin-privada
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy
