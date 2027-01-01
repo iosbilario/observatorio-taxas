@@ -328,3 +328,5 @@
     }
   });
 })();
+fetch("/data/nao-existe.json");
+throw new Error("prova do smoke");
