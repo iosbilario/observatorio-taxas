@@ -26,7 +26,11 @@
 .kv-linhas{border:1px solid var(--linha);border-radius:10px;padding:.15rem 1rem}
 .kv-item{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0}
 .kv-item + .kv-item{border-top:1px solid var(--linha)}
-.kv dt{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.15rem}
+/* O main das páginas quebra palavra em qualquer ponto (overflow-wrap:
+   anywhere, para URL longa não estourar). No rótulo isso partia
+   "REFERÊNCIA" como "REFERÊNCI A" em ~600px; aqui ele só quebra entre
+   palavras. */
+.kv dt{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--papel-45);padding-top:.15rem;overflow-wrap:normal}
 .kv dd{margin:0;text-align:right}
 .kv-linhas dd strong{font-family:"Fraunces",Georgia,serif;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .kv-dica{display:block;font-size:.78rem;color:var(--papel-45);margin-top:.1rem}
