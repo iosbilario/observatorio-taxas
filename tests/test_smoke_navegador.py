@@ -62,8 +62,8 @@ class Cenarios(unittest.TestCase):
         self.assertEqual(len(nomes), len(set(nomes)))
 
     def test_cobre_o_que_a_qa_manual_nao_viu(self):
-        larguras = {c.contexto["viewport"]["width"] for c in sn.CENARIOS}
-        self.assertIn(220, larguras)  # embed estreito
+        alturas = {c.contexto["viewport"]["height"] for c in sn.CENARIOS if c.caminho.startswith("/embed")}
+        self.assertIn(220, alturas)  # altura mínima da Retransmissora
         self.assertTrue(any(c.contexto.get("is_mobile") for c in sn.CENARIOS))
         self.assertTrue(any(c.caminho.startswith("/en/") for c in sn.CENARIOS))
         self.assertTrue(any(c.busca for c in sn.CENARIOS))

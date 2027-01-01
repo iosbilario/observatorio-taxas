@@ -7,7 +7,9 @@ publicar. Cobre o que a QA manual de 31/12/2026 não conseguiu ver:
 - erro de console e exceção de JavaScript nas páginas principais;
 - pedido ao próprio site que volta 4xx/5xx (um fetch de /data/ montado em
   tempo de execução, por exemplo);
-- o embed estreito (~220 px) e as páginas no celular sem rolagem lateral;
+- o embed na altura mínima que a Retransmissora aceita (220 px) e na largura
+  de um celular, e as páginas no celular, sem rolagem lateral e com o gráfico
+  desenhado;
 - uma página em inglês;
 - a busca do cabeçalho devolvendo resultado.
 
@@ -49,7 +51,10 @@ DESKTOP = {"viewport": {"width": 1280, "height": 900}}
 CELULAR = {"viewport": {"width": 390, "height": 844}, "is_mobile": True,
            "has_touch": True, "device_scale_factor": 2}
 EMBED = {"viewport": {"width": 600, "height": 400}}
-EMBED_ESTREITO = {"viewport": {"width": 220, "height": 400}}
+# A Retransmissora aceita altura a partir de 220 px e largura de 100% do
+# layout, que num celular estreito fica perto de 320 px.
+EMBED_BAIXO = {"viewport": {"width": 600, "height": 220}}
+EMBED_CELULAR = {"viewport": {"width": 320, "height": 400}, "is_mobile": True, "has_touch": True}
 
 
 @dataclass
@@ -59,6 +64,9 @@ class Cenario:
     contexto: dict
     sem_rolagem_lateral: bool = False
     busca: bool = False
+    # Elemento que precisa estar visível e com pelo menos 20 px de altura
+    # depois do carregamento (o gráfico do embed, por exemplo).
+    visivel: str | None = None
 
 
 CENARIOS = [
@@ -66,8 +74,11 @@ CENARIOS = [
     Cenario("capa no celular", "/", CELULAR, sem_rolagem_lateral=True),
     Cenario("indicador", "/indicadores/ipca-12-meses/", DESKTOP),
     Cenario("indicador no celular", "/indicadores/ipca-12-meses/", CELULAR, sem_rolagem_lateral=True),
-    Cenario("embed", "/embed.html?s=20539", EMBED, sem_rolagem_lateral=True),
-    Cenario("embed estreito", "/embed.html?s=20539", EMBED_ESTREITO, sem_rolagem_lateral=True),
+    Cenario("embed", "/embed.html?s=20539", EMBED, sem_rolagem_lateral=True, visivel="#wrap svg"),
+    Cenario("embed baixo (220 px)", "/embed.html?s=20539", EMBED_BAIXO, sem_rolagem_lateral=True,
+            visivel="#wrap svg"),
+    Cenario("embed no celular (320 px)", "/embed.html?s=433", EMBED_CELULAR, sem_rolagem_lateral=True,
+            visivel="#wrap svg"),
     Cenario("Retransmissora", "/retransmissora.html", DESKTOP),
     Cenario("Rebobinador", "/rebobinar.html", DESKTOP),
     Cenario("VAR", "/var.html", DESKTOP),
@@ -113,6 +124,25 @@ def subir_servidor(raiz: Path) -> tuple[ThreadingHTTPServer, str]:
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), partial(Servidor, raiz=raiz))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     return servidor, f"http://127.0.0.1:{servidor.server_address[1]}"
+
+
+# Largura do conteúdo, largura da janela e o elemento mais largo que passa
+# da borda direita (o mais profundo, que costuma ser a causa).
+JS_ROLAGEM_LATERAL = """() => {
+  const janela = window.innerWidth;
+  let culpado = null, maior = janela + 1;
+  for (const el of document.body.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.right <= maior) continue;
+    const estilo = getComputedStyle(el);
+    if (estilo.position === 'fixed' || estilo.visibility === 'hidden') continue;
+    maior = r.right;
+    culpado = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
+      + (el.classList.length ? '.' + [...el.classList].join('.') : '')
+      + ' (' + Math.round(r.right) + ' px)';
+  }
+  return [document.scrollingElement.scrollWidth, janela, culpado];
+}"""
 
 
 @dataclass
@@ -187,10 +217,17 @@ def rodar_cenario(navegador, raiz: Path, origem: str, cenario: Cenario) -> Resul
         pagina.wait_for_timeout(300)
 
         if cenario.sem_rolagem_lateral:
-            largura = pagina.evaluate(
-                "() => [document.scrollingElement.scrollWidth, window.innerWidth]")
-            if largura[0] > largura[1] + 1:
-                problemas.append(f"rolagem lateral: conteúdo com {largura[0]} px numa janela de {largura[1]} px")
+            largura, janela, culpado = pagina.evaluate(JS_ROLAGEM_LATERAL)
+            if largura > janela + 1:
+                problemas.append(f"rolagem lateral: conteúdo com {largura} px numa janela de {janela} px"
+                                 + (f", a partir de {culpado}" if culpado else ""))
+
+        if cenario.visivel:
+            alvo = pagina.locator(cenario.visivel).first
+            caixa = alvo.bounding_box() if alvo.count() else None
+            if not caixa or not alvo.is_visible() or caixa["height"] < 20:
+                problemas.append(f"{cenario.visivel} não aparece na tela"
+                                 + (f" (altura {caixa['height']:.0f} px)" if caixa else ""))
 
         if cenario.busca:
             botao = pagina.locator("[data-busca-botao]:visible").first
