@@ -14,6 +14,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -36,7 +37,22 @@ def ler_comeco(resposta) -> bytes:
         return erro.partial or b""
 
 
-def buscar(url: str, origem: str | None = None) -> tuple[int, bytes]:
+def _cabecalhos(resposta) -> dict[str, str]:
+    brutos = getattr(resposta, "headers", None) or getattr(
+        resposta, "hdrs", None)
+    if brutos is None:
+        info = getattr(resposta, "info", None)
+        brutos = info() if callable(info) else None
+    if brutos is None:
+        return {}
+    try:
+        itens = brutos.items()
+    except AttributeError:
+        return {}
+    return {str(chave).lower(): str(valor) for chave, valor in itens}
+
+
+def buscar(url: str, origem: str | None = None) -> tuple[int, bytes, dict]:
     cabecalhos = {"User-Agent": "observatorio-verificar-saude"}
     if origem:
         cabecalhos["Origin"] = origem
@@ -52,14 +68,49 @@ def buscar(url: str, origem: str | None = None) -> tuple[int, bytes]:
     for tentativa in range(3):
         try:
             with abridor.open(pedido, timeout=20) as resposta:
-                return resposta.status, ler_comeco(resposta)
+                return resposta.status, ler_comeco(resposta), _cabecalhos(resposta)
         except urllib.error.HTTPError as erro:
-            return erro.code, ler_comeco(erro)
+            return erro.code, ler_comeco(erro), _cabecalhos(erro)
         except (urllib.error.URLError, TimeoutError, OSError,
                 http.client.HTTPException):
             if tentativa < 2:
                 time.sleep(1)
-    return 0, b""
+    return 0, b"", {}
+
+
+def _desempacotar(resultado) -> tuple[int, bytes, dict[str, str]]:
+    # Aceita o retorno novo (status, corpo, cabeçalhos) e o antigo
+    # (status, corpo), para quem chama com uma função de busca própria.
+    if len(resultado) == 3:
+        status, corpo, cabecalhos = resultado
+        normalizados = {
+            str(chave).lower(): str(valor)
+            for chave, valor in (cabecalhos or {}).items()}
+        return status, corpo, normalizados
+    status, corpo = resultado
+    return status, corpo, {}
+
+
+def _host_access(cabecalhos: dict[str, str]) -> bool:
+    # O Cloudflare Access intercepta antes do worker e redireciona
+    # para a página de login dele, num host *.cloudflareaccess.com.
+    # Confere o host parseado, e não um trecho solto da URL, para um
+    # destino parecido em outro domínio não passar por Access.
+    destino = cabecalhos.get("location", "")
+    if not destino:
+        return False
+    host = urllib.parse.urlparse(destino).hostname or ""
+    return host == "cloudflareaccess.com" or host.endswith(
+        ".cloudflareaccess.com")
+
+
+def _pagina_login_access(corpo: bytes) -> bool:
+    texto = (corpo or b"").lower()
+    return b"cloudflareaccess.com" in texto or b"cloudflare access" in texto
+
+
+def _redirecionamento_access(status: int, cabecalhos: dict) -> bool:
+    return status in (301, 302, 303, 307, 308) and _host_access(cabecalhos)
 
 
 def idade_coleta_horas(meta: dict, agora: datetime) -> float | None:
@@ -95,13 +146,13 @@ def verificar(agora: datetime | None = None, buscar_fn=buscar) -> list[str]:
         return problema
 
     def site_principal() -> str | None:
-        status, _ = buscar_fn(f"{SITE}/")
+        status, _, _cab = _desempacotar(buscar_fn(f"{SITE}/"))
         if status != 200:
             return f"site principal respondeu {status}, esperado 200"
         return None
 
     def meta() -> str | None:
-        status, corpo = buscar_fn(f"{SITE}/data/meta.json")
+        status, corpo, _cab = _desempacotar(buscar_fn(f"{SITE}/data/meta.json"))
         if status != 200:
             return f"meta.json respondeu {status}, esperado 200"
         try:
@@ -117,23 +168,39 @@ def verificar(agora: datetime | None = None, buscar_fn=buscar) -> list[str]:
         return None
 
     def admin_raiz() -> str | None:
-        status, _ = buscar_fn(f"{ADMIN}/")
-        if status not in (301, 302, 303, 307, 308):
-            return (
-                f"admin deslogada respondeu {status}, "
-                "esperado redirecionar para o login")
-        return None
+        status, corpo, cabecalhos = _desempacotar(buscar_fn(f"{ADMIN}/"))
+        # Padrão atual: o worker redireciona quem não logou para o login.
+        if status in (301, 302, 303, 307, 308):
+            return None
+        # Com o Cloudflare Access na frente, a interceptação pode
+        # responder direto com a página de login do Access.
+        if _pagina_login_access(corpo):
+            return None
+        return (
+            f"admin deslogada respondeu {status}, "
+            "esperado redirecionar para o login")
 
     def admin_api() -> str | None:
-        status, _ = buscar_fn(f"{ADMIN}/api/stats")
-        if status != 401:
-            return f"API da admin deslogada respondeu {status}, esperado 401"
-        return None
+        status, corpo, cabecalhos = _desempacotar(
+            buscar_fn(f"{ADMIN}/api/stats"))
+        # Padrão atual: o worker recusa quem não logou com 401.
+        if status == 401:
+            return None
+        # Com o Cloudflare Access na frente, a API é interceptada
+        # antes do worker: redireciona para o login do Access ou
+        # responde com a página de login dele.
+        if _redirecionamento_access(status, cabecalhos):
+            return None
+        if _pagina_login_access(corpo):
+            return None
+        return (
+            f"API da admin deslogada respondeu {status}, "
+            "esperado 401 ou interceptação do Cloudflare Access")
 
     def reacoes() -> str | None:
-        status, _ = buscar_fn(
+        status, _, _cab = _desempacotar(buscar_fn(
             f"{REACOES}/?slug=rpm-dezembro-2026-ipca-acima-do-teto-em-2027",
-            origem=SITE)
+            origem=SITE))
         if status != 200:
             return f"reações responderam {status}, esperado 200"
         return None
