@@ -111,40 +111,49 @@ class TestRodape(unittest.TestCase):
             self.assertIn(link, html, rel)
             self.assertNotIn("{{VERSAO}}", html, rel)
 
-    def test_selo_refy_ao_lado_do_credito_na_base_do_rodape(self):
+    def test_selo_refy_na_secao_de_selos_da_home_e_fora_do_rodape(self):
         # Selo da auditoria de conformidade do Refy (issue #23 do
-        # refy-design, release 1.52.0 dele): imagem servida pelo
-        # refy.design, linkada para o relatório, no mesmo parágrafo do
-        # crédito "Design com refy.design" da base do rodapé. É hotlink
-        # de propósito: a nota muda a cada medição e o selo se atualiza
-        # sozinho; um arquivo local congelaria a nota de hoje.
+        # refy-design, release 1.52.0 dele). Ele entrou na base do
+        # rodapé pelo PR #328, mas a CSP das páginas não liberava a
+        # imagem e o selo não aparecia; o Leandro decidiu então mover
+        # o selo para a seção "Selos e auditorias públicas" da home,
+        # na fileira dos selos em imagem, ao lado do Carimbo e da ODI.
+        # Continua hotlink de propósito: a nota muda a cada medição e
+        # o selo se atualiza sozinho; um arquivo local congelaria a
+        # nota de hoje. A liberação da origem na CSP é conferida em
+        # tests/test_csp.py (CspImagensExternas).
         relatorio = ("https://refy.design/en/docs/conformance-audit"
                      "#observatoriodetaxas")
         selo = "https://refy.design/auditorias/observatoriodetaxas.svg"
-        alts = {
-            sync_nav.PARTIAL_RODAPE: (
-                "Auditoria de conformidade do Refy: nota C, 2 de 3 "
-                "critérios medidos, 31 de dezembro de 2026, auditado "
-                "com o Refy 1.52.0"),
-            sync_nav.PARTIAL_RODAPE_EN: (
-                "refy conformance audit: grade C, 2 of 3 criteria "
-                "measured, December 31, 2026, audited with refy 1.52.0"),
-        }
-        for partial, alt in alts.items():
+        # Fora dos dois partials: a base do rodapé guarda só o crédito
+        # em texto, como era antes do #328.
+        for partial in (sync_nav.PARTIAL_RODAPE, sync_nav.PARTIAL_RODAPE_EN):
             corpo = sync_nav.corpo_do_partial(partial)
-            self.assertIn(f'href="{relatorio}"', corpo, str(partial))
-            self.assertIn(f'src="{selo}"', corpo, str(partial))
-            self.assertIn(f'alt="{alt}"', corpo, str(partial))
-            self.assertIn('height="20"', corpo, str(partial))
-            # No parágrafo do crédito, não numa linha nova empilhada.
+            self.assertNotIn(selo, corpo, str(partial))
+            self.assertNotIn(relatorio, corpo, str(partial))
             base = corpo.split('class="rodape-base"')[1]
             credito = base.split("</p>")[0]
             self.assertIn('href="https://refy.design"', credito, str(partial))
-            self.assertIn(selo, credito, str(partial))
+        # Fora do bloco sincronizado do rodapé em todas as páginas.
         for rel, html in paginas():
-            footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
-            self.assertIn(selo, footer, rel)
-            self.assertIn(relatorio, footer, rel)
+            bloco = html.split(sync_nav.RODAPE_INICIO)[1]
+            bloco = bloco.split(sync_nav.RODAPE_FIM)[0]
+            self.assertNotIn(selo, bloco, rel)
+            self.assertNotIn("rodape-selo-refy", bloco, rel)
+        # Na seção de selos da home gerada, na mesma fileira dos selos
+        # do Carimbo e da ODI, depois do selo da ODI.
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        secao = home.split('class="selos-auditorias"')[1].split("</ul>")[0]
+        self.assertIn("https://carimbo.tec.br/api/selo/", secao)
+        self.assertIn("https://certificates.theodi.org/", secao)
+        self.assertIn(f'src="{selo}"', secao)
+        self.assertIn(f'href="{relatorio}"', secao)
+        self.assertIn('alt="Auditoria de conformidade do Refy: nota C, '
+                      '2 de 3 critérios medidos, 31 de dezembro de 2026, '
+                      'auditado com o Refy 1.52.0 — clique para ver o '
+                      'relatório"', secao)
+        self.assertLess(secao.index("certificates.theodi.org"),
+                        secao.index(selo))
 
     def test_rodape_fora_da_impressao_digital_do_sitemap(self):
         import render_index

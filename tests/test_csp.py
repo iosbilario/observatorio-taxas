@@ -12,11 +12,14 @@ from __future__ import annotations
 import re
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 RE_CSP = re.compile(r'Content-Security-Policy" content="([^"]*)"')
 RE_ON = re.compile(r'\son[a-z]+\s*=', re.I)
+RE_IMG = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"', re.I)
+RE_SRCSET = re.compile(r'\bsrcset="([^"]+)"', re.I)
 
 
 class CspEstrita(unittest.TestCase):
@@ -117,6 +120,63 @@ class CspVlibras(unittest.TestCase):
             self.assertIn("https://cdn.jsdelivr.net", d.get("script-src", []), rel)
             self.assertIn("https://vlibras.gov.br", d.get("frame-src", []), rel)
         self.assertGreater(n, 500)
+
+
+class CspImagensExternas(unittest.TestCase):
+    """Toda imagem externa de uma página precisa constar do img-src dela.
+
+    O caso que ensinou: o selo de conformidade do Refy entrou no site
+    pelo PR #328 sem a origem refy.design no img-src de página
+    nenhuma, e o navegador bloqueava a imagem em silêncio (os selos do
+    Carimbo e da ODI aparecem porque as origens deles já estavam na
+    lista da home). A conferência é sobre o docs/ gerado, página a
+    página: a origem de cada <img> externo (src e srcset) tem que
+    estar no img-src da CSP da própria página. A origem do próprio
+    site conta como 'self', e um img-src com o curinga https: cobre
+    qualquer origem.
+    """
+
+    PROPRIA = "https://observatoriodetaxas.tec.br"
+
+    def _img_src(self, rel, html):
+        m = RE_CSP.search(html)
+        self.assertIsNotNone(m, rel)
+        d = {x.split()[0]: x.split()[1:]
+             for x in (y.strip() for y in m.group(1).split(";")) if x}
+        self.assertIn("img-src", d, rel)
+        return d["img-src"]
+
+    def _origens(self, html):
+        urls = list(RE_IMG.findall(html))
+        for srcset in RE_SRCSET.findall(html):
+            urls += [p.strip().split(" ")[0] for p in srcset.split(",")]
+        return {"https://" + urlparse(u).netloc
+                for u in urls if u.startswith("https://")}
+
+    def test_toda_imagem_externa_esta_no_img_src_da_pagina(self):
+        n = 0
+        for p in DOCS.rglob("*.html"):
+            rel = p.relative_to(DOCS).as_posix()
+            html = p.read_text(encoding="utf-8")
+            img_src = self._img_src(rel, html)
+            for origem in self._origens(html):
+                if origem == self.PROPRIA:
+                    continue
+                self.assertTrue(
+                    origem in img_src or "https:" in img_src,
+                    f"{rel}: {origem} fora do img-src")
+            n += 1
+        self.assertGreater(n, 500)
+
+    def test_selos_da_home_liberados_no_img_src(self):
+        # Os três selos em imagem da seção "Selos e auditorias
+        # públicas" da home: Carimbo, ODI e Refy.
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        img_src = self._img_src("index.html", html)
+        for origem in ("https://carimbo.tec.br",
+                       "https://certificates.theodi.org",
+                       "https://refy.design"):
+            self.assertIn(origem, img_src, origem)
 
 
 if __name__ == "__main__":
