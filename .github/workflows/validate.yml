@@ -57,7 +57,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   # O site gerado num Chromium headless: erro de console, pedido ao próprio
-  # site com 4xx/5xx, embed estreito, celular e inglês (scripts/smoke_navegador.py).
+  # site com 4xx/5xx, embed baixo e no celular, celular e inglês (scripts/smoke_navegador.py).
   # Lock próprio, para o job de testes não baixar o Playwright.
   navegador:
     runs-on: ubuntu-latest
