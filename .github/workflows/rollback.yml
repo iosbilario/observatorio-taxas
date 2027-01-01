@@ -1,0 +1,78 @@
+# ============================================================================
+# rollback.yml — Republica uma geração anterior do site, sem gerar nada.
+#
+# Só por disparo manual (Actions → rollback → Run workflow), informando o
+# ID de um run anterior do workflow deploy. O deploy.yml guarda o site
+# gerado de cada publicação no artefato `site-publicado` daquele run, com
+# retenção de 90 dias; este workflow baixa esse artefato e publica
+# exatamente aquela geração no GitHub Pages, com a mesma fila (concurrency
+# `pages`) e o mesmo ambiente do deploy normal.
+#
+# Serve para tirar do ar uma publicação ruim na hora. A causa continua na
+# main e precisa ser corrigida depois, senão o próximo deploy publica o
+# problema de novo.
+# ============================================================================
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID do run do workflow deploy cuja geração volta ao ar"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+# A mesma fila do deploy.yml: um uso do Pages por vez, sem interromper.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  republicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Conferir o ID do run
+        run: |
+          case "${{ inputs.run_id }}" in
+            ''|*[!0-9]*) echo "::error::run_id precisa ser o número do run do deploy."; exit 1 ;;
+          esac
+
+      - name: Baixar o site gerado naquele run do deploy
+        # Pinado por SHA de commit (supply-chain). Tag: v4.3.0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: site-publicado
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: site-restaurado
+
+      - name: Conferir a geração baixada
+        run: |
+          test -f site-restaurado/index.html || {
+            echo "::error::O artefato do run ${{ inputs.run_id }} não tem index.html; nada foi publicado."
+            exit 1
+          }
+
+      - name: Empacotar o site restaurado
+        # Pinado por SHA de commit (supply-chain). Tag: v5.0.1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site-restaurado
+          include-hidden-files: true   # .well-known/security.txt
+
+      - name: Republicar no GitHub Pages
+        id: deploy
+        # Pinado por SHA de commit (supply-chain). Tag: v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
