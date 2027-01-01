@@ -16,6 +16,8 @@ Variáveis de ambiente (todas opcionais):
   OBS_MCP_CACHE_SEG           cache dos JSON, em segundos (padrão 600)
   OBS_MCP_HOSTS               hosts aceitos, separados por vírgula (proteção DNS rebinding)
   OBS_MCP_LIMITE_POR_MINUTO   requisições por cliente por minuto (padrão 120)
+  OBS_MCP_SALTOS_CONFIAVEIS   saltos de proxy confiáveis no fim do X-Forwarded-For,
+                              só usados na falta do CF-Connecting-IP (padrão 1)
   OBS_MCP_LIBERAR_RESTRITAS   "1" expõe IBGE/FGV (só após confirmar os termos)
   OBS_MCP_OPENAI_CHALLENGE    token mostrado pela OpenAI na verificação de domínio
 """
@@ -200,13 +202,33 @@ def _limite_da_env() -> int:
     return valor
 
 
+SALTOS_CONFIAVEIS_PADRAO = 1
+
+
+def _saltos_da_env() -> int:
+    """Saltos confiáveis no fim do X-Forwarded-For, de OBS_MCP_SALTOS_CONFIAVEIS; inválido cai no padrão."""
+    bruto = os.environ.get("OBS_MCP_SALTOS_CONFIAVEIS", "").strip()
+    if not bruto:
+        return SALTOS_CONFIAVEIS_PADRAO
+    try:
+        valor = int(bruto)
+    except ValueError:
+        valor = -1
+    if valor < 0:
+        log.warning("OBS_MCP_SALTOS_CONFIAVEIS invalido (%r); usando o padrao %d", bruto, SALTOS_CONFIAVEIS_PADRAO)
+        return SALTOS_CONFIAVEIS_PADRAO
+    return valor
+
+
 class LimiteDeTaxa:
     """Janela deslizante de 60 s por cliente (IP com hash, nunca guardado em claro) e um teto global."""
 
-    def __init__(self, app, por_minuto: int | None = None, global_por_minuto: int = 1200):
+    def __init__(self, app, por_minuto: int | None = None, global_por_minuto: int = 1200,
+                 saltos_confiaveis: int | None = None):
         self.app = app
         self.por_minuto = int(por_minuto) if por_minuto else _limite_da_env()
         self.global_por_minuto = global_por_minuto
+        self.saltos_confiaveis = int(saltos_confiaveis) if saltos_confiaveis is not None else _saltos_da_env()
         self._janelas: dict[str, list[float]] = {}
         self._global: list[float] = []
         self._lock = threading.Lock()
@@ -214,13 +236,30 @@ class LimiteDeTaxa:
 
     def _cliente(self, scope) -> str:
         cab = dict(scope.get("headers") or [])
-        # O serviço roda atrás do proxy do Render, então quem aparece em
-        # scope["client"] é o proxy, não o visitante. O X-Forwarded-For lista
-        # a cadeia a partir do cliente: só o primeiro salto é o IP dele. Os
-        # demais são proxies da cadeia; usar o último agruparia todos os
-        # visitantes atrás do mesmo proxy numa janela só.
-        ip = (cab.get(b"x-forwarded-for", b"").split(b",")[0].strip()
-              or (scope.get("client") or ("?",))[0].encode())
+        # Fonte confiável: a borda do Render é a Cloudflare, que sobrescreve
+        # o CF-Connecting-IP com o IP real de quem conectou nela (e rejeita
+        # com 403/1000 um pedido que já traga esse cabeçalho forjado). O
+        # True-Client-IP recebe o mesmo tratamento de sobrescrita e fica de
+        # reserva. Nenhum dos dois é escrevível pelo cliente.
+        for nome in (b"cf-connecting-ip", b"true-client-ip"):
+            valor = cab.get(nome, b"").split(b",")[0].strip()
+            if valor:
+                return hashlib.sha256(self._sal + valor).hexdigest()[:16]
+        # Sem o cabeçalho da borda (desenvolvimento local, outro provedor),
+        # o X-Forwarded-For só vale contado PELA DIREITA: o Render anexa à
+        # cadeia que o cliente escreveu, sem limpar nada, então tudo à
+        # esquerda é forjável. Pulam-se os saltos finais, que são a
+        # infraestrutura confiável do proxy (pela evidência recolhida, o
+        # último salto é um proxy da cadeia e o IP real está à esquerda
+        # dele), e vale o primeiro IP fora dessa zona confiável. O número
+        # de saltos é configurável por OBS_MCP_SALTOS_CONFIAVEIS.
+        cadeia = [p.strip() for p in cab.get(b"x-forwarded-for", b"").split(b",") if p.strip()]
+        if len(cadeia) > self.saltos_confiaveis:
+            ip = cadeia[-1 - self.saltos_confiaveis]
+        else:
+            # Cadeia curta demais: tudo nela é proxy confiável, então quem
+            # define o cliente é o par direto da conexão.
+            ip = (scope.get("client") or ("?",))[0].encode()
         return hashlib.sha256(self._sal + ip).hexdigest()[:16]
 
     def permitido(self, chave: str) -> tuple[bool, int]:

@@ -223,25 +223,87 @@ class TestLimiteDeTaxa(unittest.TestCase):
         lim._global = [t - 61 for t in lim._global]
         self.assertTrue(lim.permitido("a")[0], "janela vencida tem de liberar de novo")
 
-    def test_primeiro_salto_do_x_forwarded_for_define_o_cliente(self):
+    def test_cf_connecting_ip_define_o_cliente_e_vence_o_x_forwarded_for(self):
         lim = servidor.LimiteDeTaxa(None)
+
+        def chave(headers):
+            return lim._cliente({"headers": headers, "client": ("10.0.0.1", 1)})
+
+        base = [(b"cf-connecting-ip", b"203.0.113.9"), (b"x-forwarded-for", b"203.0.113.9, 10.0.0.1")]
+        self.assertEqual(chave(base), chave([(b"cf-connecting-ip", b"203.0.113.9"),
+                                             (b"x-forwarded-for", b"198.51.100.7, 10.0.0.2")]),
+                         "o X-Forwarded-For não muda o cliente quando a borda informou o IP")
+        self.assertNotEqual(chave(base), chave([(b"cf-connecting-ip", b"198.51.100.7")]),
+                            "CF-Connecting-IP diferente é cliente diferente")
+        self.assertEqual(chave([(b"true-client-ip", b"203.0.113.9")]), chave(base),
+                         "True-Client-IP é a reserva sobrescrita pela mesma borda")
+
+    def test_x_forwarded_for_contado_pela_direita_pula_saltos_confiaveis(self):
+        lim = servidor.LimiteDeTaxa(None)  # padrão: 1 salto confiável no fim da cadeia
 
         def chave(xff):
             return lim._cliente({"headers": [(b"x-forwarded-for", xff)], "client": ("10.0.0.1", 1)})
 
-        self.assertEqual(chave(b"203.0.113.9, 10.0.0.1"), chave(b"203.0.113.9, 192.168.0.7"),
-                         "mudar os proxies depois do primeiro salto não muda o cliente")
-        self.assertNotEqual(chave(b"203.0.113.9, 10.0.0.1"), chave(b"198.51.100.7, 10.0.0.1"),
-                            "primeiro salto diferente é cliente diferente")
+        real = chave(b"203.0.113.9, 10.0.0.1")
+        self.assertEqual(real, chave(b"198.51.100.7, 203.0.113.9, 10.0.0.1"),
+                         "valor forjado à esquerda dos saltos confiáveis não muda a chave")
+        self.assertEqual(real, chave(b"1.2.3.4, 5.6.7.8, 203.0.113.9, 192.168.0.7"),
+                         "nem vários forjados à esquerda, nem trocar o proxy confiável")
+        self.assertNotEqual(real, chave(b"198.51.100.7, 10.0.0.1"),
+                            "IP diferente à esquerda do salto confiável é cliente diferente")
+
+    def test_ataque_girar_o_primeiro_x_forwarded_for_nao_ganha_janela_nova(self):
+        with TestClient(servidor.criar_app(por_minuto=2)) as c:
+            def chama(i):
+                # Mesmo cliente real na borda, primeiro salto do XFF girando a cada pedido.
+                return c.post("/mcp", headers={**H, "CF-Connecting-IP": "203.0.113.10",
+                                               "X-Forwarded-For": f"10.9.9.{i}, 203.0.113.10, 172.71.0.1"},
+                              json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}).status_code
+
+            self.assertEqual([chama(i) for i in range(3)], [200, 200, 429],
+                             "girar o valor forjável do X-Forwarded-For não pode abrir janela nova")
+
+    def test_ataque_sem_cabecalho_da_borda_girar_a_esquerda_nao_ganha_janela_nova(self):
+        lim = servidor.LimiteDeTaxa(None, por_minuto=2)
+        chaves = set()
+        for i in range(3):
+            scope = {"headers": [(b"x-forwarded-for", f"10.8.8.{i}, 203.0.113.10, 172.71.0.1".encode())],
+                     "client": ("10.0.0.1", 1)}
+            chaves.add(lim._cliente(scope))
+        self.assertEqual(len(chaves), 1, "a chave é o IP à esquerda do salto confiável, não o forjado")
+        chave = chaves.pop()
+        self.assertTrue(lim.permitido(chave)[0])
+        self.assertTrue(lim.permitido(chave)[0])
+        self.assertFalse(lim.permitido(chave)[0], "o limite estoura na mesma janela")
+
+    def test_saltos_confiaveis_configuravel_por_variavel_de_ambiente(self):
+        anterior = os.environ.pop("OBS_MCP_SALTOS_CONFIAVEIS", None)
+        try:
+            self.assertEqual(servidor.LimiteDeTaxa(None).saltos_confiaveis, 1)
+            os.environ["OBS_MCP_SALTOS_CONFIAVEIS"] = "2"
+            lim = servidor.LimiteDeTaxa(None)
+            self.assertEqual(lim.saltos_confiaveis, 2)
+            chave = lim._cliente({"headers": [(b"x-forwarded-for", b"9.9.9.9, 203.0.113.9, 172.71.0.1, 10.0.0.1")],
+                                  "client": ("10.0.0.1", 1)})
+            self.assertEqual(chave, lim._cliente({"headers": [(b"cf-connecting-ip", b"203.0.113.9")],
+                                                  "client": ("10.0.0.1", 1)}),
+                             "com 2 saltos confiáveis, vale o IP à esquerda dos dois últimos")
+            os.environ["OBS_MCP_SALTOS_CONFIAVEIS"] = "abc"
+            self.assertEqual(servidor.LimiteDeTaxa(None).saltos_confiaveis, 1, "valor inválido cai no padrão")
+        finally:
+            if anterior is None:
+                os.environ.pop("OBS_MCP_SALTOS_CONFIAVEIS", None)
+            else:
+                os.environ["OBS_MCP_SALTOS_CONFIAVEIS"] = anterior
 
     def test_ips_diferentes_no_cabecalho_tem_janelas_separadas(self):
         with TestClient(servidor.criar_app(por_minuto=2)) as c:
-            def chama(xff):
-                return c.post("/mcp", headers={**H, "X-Forwarded-For": xff},
+            def chama(cf):
+                return c.post("/mcp", headers={**H, "CF-Connecting-IP": cf},
                               json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}).status_code
 
             self.assertEqual([chama("203.0.113.10") for _ in range(3)], [200, 200, 429])
-            self.assertEqual(chama("198.51.100.20"), 200, "outro IP do cabeçalho tem janela própria")
+            self.assertEqual(chama("198.51.100.20"), 200, "outro IP da borda tem janela própria")
 
     def test_padrao_de_120_e_variavel_de_ambiente(self):
         anterior = os.environ.pop("OBS_MCP_LIMITE_POR_MINUTO", None)

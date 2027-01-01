@@ -115,7 +115,7 @@ licença; isso vale para quem redistribuir as respostas.
 - Validação por esquema (Pydantic) e nas funções; corpo de requisição até 64 KB.
 - Até 500 pontos por série e 256 KB por resposta.
 - Limite de taxa: 120 requisições/min por cliente e 1.200/min no total; `/health` fica de fora. Ajustável por `OBS_MCP_LIMITE_POR_MINUTO`.
-- Cliente identificado por hash do IP com sal aleatório, só em memória, por até 60 s. O IP não é gravado. Atrás do proxy do Render, o IP do cliente é o primeiro salto do `X-Forwarded-For`; os demais saltos são proxies e não definem o cliente.
+- Cliente identificado por hash do IP com sal aleatório, só em memória, por até 60 s. O IP não é gravado. A fonte é o `CF-Connecting-IP`, que a borda da Cloudflare na frente do Render sobrescreve com o IP real (pedido que já traz esse cabeçalho é rejeitado na borda), com o `True-Client-IP` de reserva, também sobrescrito. O `X-Forwarded-For` nunca vale pelo primeiro valor, que o cliente escreve como quiser: sem o cabeçalho da borda, ele é contado pela direita, pulando os saltos confiáveis do proxy (`OBS_MCP_SALTOS_CONFIAVEIS`, padrão 1).
 - Logs: nome da ferramenta, resultado, bytes e tempo. Sem parâmetros, sem IP, sem log de acesso do uvicorn (`--no-access-log`).
 - Proteção contra DNS rebinding quando `OBS_MCP_HOSTS` é definido.
 - Imagem com usuário sem privilégios, dependências com hash (`requirements.txt`).
