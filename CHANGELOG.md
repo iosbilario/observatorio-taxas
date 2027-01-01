@@ -1819,3 +1819,5 @@
     ↳ Reservas internacionais - conceito caixa (US$ milhões): caiu de 355482 para 355228.
 [2026-12-31 16:17:29 +0000] Câmbio EUR/BRL - venda: 6.0288000 -> 6.0106000
     ↳ Câmbio EUR/BRL - venda: caiu de 6,0288 para 6,0106.
+[2027-01-01 03:17:37 +0000] TJLP - Taxa de Juros de Longo Prazo (% a.a.): 9.29 -> 8.94
+    ↳ TJLP - Taxa de Juros de Longo Prazo (% a.a.): caiu de 9,29 para 8,94.

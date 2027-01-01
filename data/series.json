@@ -1,10 +1,10 @@
 [
   {
     "codigo": 432,
-    "data_referencia": "31/12/2026",
+    "data_referencia": "01/01/2027",
     "grupo": "Juros",
     "nome": "Meta Selic (% a.a.)",
-    "pontos": 4383,
+    "pontos": 4384,
     "ultima_mudanca": "17/09/2026",
     "ultima_mudanca_em": null,
     "valor_atual": "13.75"
@@ -81,13 +81,13 @@
   },
   {
     "codigo": 256,
-    "data_referencia": "01/12/2026",
+    "data_referencia": "01/01/2027",
     "grupo": "Juros",
     "nome": "TJLP - Taxa de Juros de Longo Prazo (% a.a.)",
-    "pontos": 144,
-    "ultima_mudanca": "01/10/2026",
-    "ultima_mudanca_em": null,
-    "valor_atual": "9.29"
+    "pontos": 145,
+    "ultima_mudanca": "01/01/2027",
+    "ultima_mudanca_em": "2027-01-01T00:17:37-03:00",
+    "valor_atual": "8.94"
   },
   {
     "codigo": 29543,
