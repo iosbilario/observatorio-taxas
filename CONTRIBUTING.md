@@ -41,7 +41,7 @@ O commit leva só a fonte. O `/historico/` e o hash dos dados saem do histórico
 
 ## O que um PR precisa ter
 
-O workflow `validate.yml` roda em todo PR: gera o site com o mesmo comando do deploy, confere que o build não mexeu em arquivo versionado e roda os testes sobre o resultado. Um segundo job roda os testes do servidor MCP em `servidor_mcp/`.
+O workflow `validate.yml` roda em todo PR: gera o site com o mesmo comando do deploy, confere que o build não mexeu em arquivo versionado e roda os testes sobre o resultado. Um segundo job roda os testes do servidor MCP em `servidor_mcp/`, e um terceiro abre as páginas principais num navegador headless e reprova erro de console, link quebrado e rolagem lateral no celular e no embed ([como rodar localmente](desenvolvimento/GUIA.md#conferência-do-site-gerado)).
 
 Na prática, um PR pronto tem:
 

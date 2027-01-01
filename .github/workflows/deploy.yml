@@ -2,8 +2,9 @@
 # deploy.yml — Gera o site e publica no GitHub Pages.
 #
 # O repositório guarda a fonte (site/, scripts/, data/); docs/ é a pasta de
-# build e só existe dentro deste job. Se a geração falhar, nada é publicado e o
-# site no ar continua sendo o anterior.
+# build e só existe dentro deste job. Se a geração ou a conferência do site
+# gerado (verificar_site.py e smoke_navegador.py) falhar, nada é publicado e
+# o site no ar continua sendo o anterior.
 #
 # Roda em push na main e quando uma coleta termina bem. Os commits dos robôs
 # usam o GITHUB_TOKEN, que não dispara `push`; por isso o workflow_run.
@@ -54,6 +55,19 @@ jobs:
 
       - name: Gerar o site em docs/
         run: python scripts/build_site.py
+
+      # As mesmas conferências do validate.yml. Se alguma falhar, nada é
+      # empacotado e o site no ar continua sendo o anterior.
+      - name: Conferir sitemap, links e assets
+        run: python scripts/verificar_site.py
+
+      - name: Instalar o Playwright e o Chromium headless
+        run: |
+          pip install --require-hashes -r requirements-navegador.txt
+          python -m playwright install --only-shell chromium
+
+      - name: Testar as páginas principais no navegador
+        run: python scripts/smoke_navegador.py
 
       - name: Empacotar o site
         # Pinado por SHA de commit (supply-chain). Tag: v5.0.1

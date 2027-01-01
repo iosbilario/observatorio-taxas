@@ -33,7 +33,7 @@ Commit only the source. The build reads the Git history, so the clone must be co
 
 ## What a PR needs
 
-The `validate.yml` workflow runs on every PR: it builds the site with the same command as the deploy, checks that the build did not touch any tracked file and runs the tests over the result. A second job runs the MCP server tests in `servidor_mcp/`.
+The `validate.yml` workflow runs on every PR: it builds the site with the same command as the deploy, checks that the build did not touch any tracked file and runs the tests over the result. A second job runs the MCP server tests in `servidor_mcp/`, and a third opens the main pages in a headless browser and fails on console errors, broken links and sideways scrolling on mobile and in the embed ([how to run it locally](desenvolvimento/GUIA.md#conferência-do-site-gerado)).
 
 In practice, a ready PR has:
 
