@@ -126,22 +126,37 @@ def subir_servidor(raiz: Path) -> tuple[ThreadingHTTPServer, str]:
     return servidor, f"http://127.0.0.1:{servidor.server_address[1]}"
 
 
-# Largura do conteúdo, largura da janela e o elemento mais largo que passa
-# da borda direita (o mais profundo, que costuma ser a causa).
+# Conteúdo que passa da borda direita da janela. Vale também para página
+# com overflow: hidden no body (o embed), onde o excesso não vira rolagem e
+# simplesmente some. Elemento dentro de um contêiner com rolagem ou corte
+# próprio que cabe na janela (tabela rolável, carrossel) não conta.
+# Devolve [largura do conteúdo, largura da janela, elemento mais à direita].
 JS_ROLAGEM_LATERAL = """() => {
   const janela = window.innerWidth;
+  const descrever = (el, r) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
+    + (el.classList.length ? '.' + [...el.classList].join('.') : '')
+    + ' (' + Math.round(r.right) + ' px)';
+  const contidoPorAncestral = (el) => {
+    for (let a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+      const e = getComputedStyle(a);
+      if (e.overflowX !== 'visible' || e.clip !== 'auto' || e.clipPath !== 'none') {
+        if (a.getBoundingClientRect().right <= janela + 1) return true;
+      }
+    }
+    return false;
+  };
   let culpado = null, maior = janela + 1;
   for (const el of document.body.querySelectorAll('*')) {
     const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.right <= maior) continue;
-    const estilo = getComputedStyle(el);
-    if (estilo.position === 'fixed' || estilo.visibility === 'hidden') continue;
+    if (r.width <= 1 || r.height <= 1 || r.right <= maior) continue;
+    const e = getComputedStyle(el);
+    if (e.position === 'fixed' || e.visibility === 'hidden' || e.display === 'none') continue;
+    if (contidoPorAncestral(el)) continue;
     maior = r.right;
-    culpado = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
-      + (el.classList.length ? '.' + [...el.classList].join('.') : '')
-      + ' (' + Math.round(r.right) + ' px)';
+    culpado = descrever(el, r);
   }
-  return [document.scrollingElement.scrollWidth, janela, culpado];
+  const largura = Math.max(document.scrollingElement.scrollWidth, Math.ceil(maior > janela + 1 ? maior : 0));
+  return [largura, janela, culpado];
 }"""
 
 

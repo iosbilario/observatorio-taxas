@@ -9,6 +9,7 @@ Detalhes operacionais do Observatório de Taxas. A visão geral está no
 - [Arquivos gerados em `data/`](#arquivos-gerados-em-data)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Pipeline de geração](#pipeline-de-geração)
+- [Conferência do site gerado](#conferência-do-site-gerado)
 - [Dataset aberto](#dataset-aberto)
 - [Navegação do site](#navegação-do-site)
 - [Configuração das séries](#configuração-das-séries)
@@ -126,6 +127,58 @@ python scripts/csp_hashes.py --conferir
 python -m unittest discover -s tests -v
 python scripts/seo_audit.py
 ```
+
+## Conferência do site gerado
+
+Duas conferências rodam sobre o `docs/` gerado, no PR (`validate.yml`) e no
+`deploy.yml` antes de empacotar. Se uma delas falhar no deploy, nada é
+publicado e o site no ar continua sendo o anterior. Elas automatizam a QA
+manual feita depois da migração de 31/12/2026.
+
+**`scripts/verificar_site.py`** (só biblioteca padrão, sem rede, ~7 s):
+
+- cada URL do `sitemap.xml` existe como arquivo no build, sem URL repetida;
+- nenhum `href`/`src`/`srcset` interno aponta para arquivo que não existe,
+  e toda âncora (`/pagina/#id`) existe na página de destino;
+- nenhum `url(...)` dos CSS está quebrado;
+- todo caminho literal de `/data/` citado em JS ou HTML existe em `docs/data/`.
+
+No PR ela roda dentro da suíte de testes (`tests/test_verificar_site.py`).
+
+**`scripts/smoke_navegador.py`** (Playwright + Chromium headless, ~15 s):
+abre as páginas principais (capa, indicador, embed, Retransmissora,
+Rebobinador, VAR, `/mcp/`, `/historico/`, `/combustiveis/` e duas páginas em
+inglês) e reprova quando aparece:
+
+- erro de console ou exceção de JavaScript;
+- pedido ao próprio site com resposta 4xx/5xx (um `fetch` de `/data/` montado
+  em tempo de execução, por exemplo);
+- rolagem lateral no celular (390 px), no embed na largura de celular (320 px)
+  e no embed na altura mínima que a Retransmissora aceita (220 px), ou o
+  gráfico do embed sem aparecer;
+- a busca do cabeçalho sem resultado para "selic".
+
+O site é servido de `docs/` num servidor local. Pedido ao domínio de produção
+é atendido com o arquivo local e qualquer outro domínio é bloqueado, então o
+teste não depende de rede nem de terceiro. Cenário que falha é repetido uma
+vez e só reprova se falhar de novo; passar na segunda vira aviso no log. Ele
+não confere texto: erro de redação continua com os testes de cada página.
+Para incluir uma página, acrescente um `Cenario` na lista `CENARIOS`.
+
+Para rodar localmente (ambiente separado, porque o lock do site não traz o
+Playwright):
+
+```bash
+python scripts/verificar_site.py
+python -m venv .venv-navegador && source .venv-navegador/bin/activate
+pip install --require-hashes -r requirements-navegador.txt
+python -m playwright install --only-shell chromium
+python scripts/smoke_navegador.py
+```
+
+O lock `requirements-navegador.txt` sai de
+`pip-compile --generate-hashes --no-annotate --strip-extras requirements-navegador.in`,
+e o Dependabot o alcança pela entrada da raiz.
 
 ## Dataset aberto
 
