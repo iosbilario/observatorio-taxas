@@ -32,6 +32,11 @@ class TestFuncoes(unittest.TestCase):
         r = bj.resumo([{"taxa_mes": 3.0}, {"taxa_mes": 1.0}, {"taxa_mes": 2.0}, {"taxa_mes": 9.0}])
         self.assertEqual(r, {"n": 4, "menor": 1.0, "mediana": 2.5, "maior": 9.0})
 
+    def test_nome_da_fonte_nao_abre_tag_no_faq(self):
+        self.assertEqual(bj.sem_marcacao('BANCO <img src=x onerror=alert(1)> S.A.'),
+                         "BANCO img src=x onerror=alert(1) S.A.")
+        self.assertEqual(bj.sem_marcacao("BCO DO BRASIL S.A."), "BCO DO BRASIL S.A.")
+
     def test_titulo_curto(self):
         self.assertEqual(bj.titulo_curto("Cheque especial - Prefixado"), "Cheque especial prefixado")
         self.assertEqual(

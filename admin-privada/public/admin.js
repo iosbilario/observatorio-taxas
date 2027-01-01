@@ -14,6 +14,15 @@
 
   function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
   function pct(n) { return n.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%"; }
+  // Backlinks e ranking vêm de fora (Bing, feed): só vira link o que for
+  // http(s). Um javascript: ou data: aparece como texto, sem link.
+  function linkSeguro(u) { return /^https?:\/\//i.test(String(u || "")) ? String(u) : null; }
+  function link(txt, url, cls) {
+    var u = linkSeguro(url);
+    if (!u) return el("span", txt, cls);
+    var a = el("a", txt, cls); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
   function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
   function svg(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
   function diaMes(iso) { var p = String(iso).slice(0, 10).split("-"); return p[2] + "/" + p[1]; }
@@ -139,8 +148,7 @@
       if (l.ativo === false) tdDom.appendChild(el("div", "não apareceu na última coleta", "mut"));
       r.appendChild(tdDom);
       var tdOrigem = el("td", null, "url");
-      var a = el("a", l.origem); a.href = l.origem; a.target = "_blank"; a.rel = "noopener noreferrer";
-      tdOrigem.appendChild(a); r.appendChild(tdOrigem);
+      tdOrigem.appendChild(link(l.origem, l.origem)); r.appendChild(tdOrigem);
       r.appendChild(el("td", caminhoDestino(l.destino), "url"));
       r.appendChild(el("td", l.ancora || "—"));
       r.appendChild(el("td", l.fonte || (l.fontes || []).join(" + ")));
@@ -181,9 +189,7 @@
     var ol = el("ol", null, "ranking");
     itens.forEach(function (n) {
       var li = el("li");
-      var a = el("a", n.titulo, "titulo");
-      a.href = n.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      li.appendChild(a);
+      li.appendChild(link(n.titulo, n.url, "titulo"));
       var tot = el("span", null, "total");
       tot.appendChild(document.createTextNode(fmt(n.total)));
       tot.appendChild(el("small", n.total === 1 ? "interação" : "interações"));

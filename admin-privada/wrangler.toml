@@ -38,6 +38,9 @@ id = "e0e6cbbf49784025b1e18d2534f4484d"
 [vars]
 # Login pelo GitHub, liberado só para este usuário. Sem Access, sem cartão.
 ALLOWED_GITHUB_LOGIN = "iosbilario"
+# Id numérico da mesma conta (não muda se o login for renomeado; o login
+# antigo volta a ficar livre no GitHub). O Worker exige os dois.
+ALLOWED_GITHUB_ID = "60041923"
 GOATCOUNTER_CODE = "observatoriotaxas"
 # Client ID do GitHub OAuth App (não é segredo). Preencher antes do deploy.
 GITHUB_CLIENT_ID = "Ov23liXlQLJ69TCJjpsL"

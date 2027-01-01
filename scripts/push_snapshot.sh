@@ -15,16 +15,19 @@
 # é o commit reaplicado), nunca a favor da main.
 #
 # Uso: rodar no repositório, com o commit de snapshot já criado no HEAD.
+# O push e o fetch passam por scripts/git_autenticado.sh, que usa o
+# GITHUB_TOKEN do env do step (o checkout não grava credencial).
 # Saída: 0 = push concluído; 1 = não conseguiu em 3 tentativas.
 # ============================================================================
 set -u
+GIT_AUT="$(dirname "$0")/git_autenticado.sh"
 
 for tentativa in 1 2 3; do
-  if git push; then
+  if bash "$GIT_AUT" push; then
     exit 0
   fi
   echo "push rejeitado (tentativa $tentativa/3): buscando a main nova e rebaseando o snapshot..."
-  git fetch origin main || exit 1
+  bash "$GIT_AUT" fetch origin main || exit 1
   if ! git rebase -X theirs FETCH_HEAD; then
     # A estratégia não resolveu tudo sozinha (ex.: arquivo alterado no
     # snapshot e apagado na main). Nos caminhos ainda em conflito, vale a
