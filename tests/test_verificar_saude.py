@@ -74,6 +74,56 @@ class VerificarSaude(unittest.TestCase):
         problemas = vs.verificar(AGORA, buscar_velho)
         self.assertTrue(any("coleta parada" in p for p in problemas))
 
+    def test_access_redireciona_raiz_e_api(self):
+        def buscar_access(url, origem=None):
+            if url.startswith(vs.ADMIN):
+                return 302, b"", {
+                    "Location": (
+                        "https://observatorio.cloudflareaccess.com/"
+                        "cdn-cgi/access/login/admin.observatoriodetaxas.tec.br")}
+            return buscar_ok(url, origem)
+        self.assertEqual(vs.verificar(AGORA, buscar_access), [])
+
+    def test_access_pagina_de_login_na_raiz_e_na_api(self):
+        corpo = b"<html><title>Cloudflare Access</title>login</html>"
+
+        def buscar_pagina(url, origem=None):
+            if url.startswith(vs.ADMIN):
+                return 200, corpo, {}
+            return buscar_ok(url, origem)
+        self.assertEqual(vs.verificar(AGORA, buscar_pagina), [])
+
+    def test_access_redirecionamento_para_outro_host_continua_problema(self):
+        def buscar_outro(url, origem=None):
+            if url.startswith(vs.ADMIN + "/api/"):
+                return 302, b"", {"Location": "https://exemplo.com/login"}
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_outro)
+        self.assertTrue(any("API da admin" in p for p in problemas))
+
+    def test_access_host_parecido_nao_passa(self):
+        for destino in (
+                "https://cloudflareaccess.com.exemplo.com/login",
+                "https://exemplo.com/?destino=cloudflareaccess.com"):
+            def buscar_falso(url, origem=None, destino=destino):
+                if url.startswith(vs.ADMIN + "/api/"):
+                    return 302, b"", {"Location": destino}
+                return buscar_ok(url, origem)
+            problemas = vs.verificar(AGORA, buscar_falso)
+            self.assertTrue(
+                any("API da admin" in p for p in problemas), destino)
+
+    def test_admin_aberta_com_conteudo_continua_problema(self):
+        def buscar_aberta(url, origem=None):
+            if url == vs.ADMIN + "/":
+                return 200, b"<html>painel da admin</html>", {}
+            if url.startswith(vs.ADMIN + "/api/"):
+                return 200, b'{"total": 42}', {}
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_aberta)
+        self.assertTrue(any("admin deslogada" in p for p in problemas))
+        self.assertTrue(any("API da admin" in p for p in problemas))
+
     def test_site_fora_e_admin_aberta_aparecem(self):
         def buscar_ruim(url, origem=None):
             if url == vs.SITE + "/":
