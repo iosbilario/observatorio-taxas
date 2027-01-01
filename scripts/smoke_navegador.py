@@ -130,9 +130,10 @@ def subir_servidor(raiz: Path) -> tuple[ThreadingHTTPServer, str]:
 # com overflow: hidden no body (o embed), onde o excesso não vira rolagem e
 # simplesmente some. Elemento dentro de um contêiner com rolagem ou corte
 # próprio que cabe na janela (tabela rolável, carrossel) não conta.
+# Recebe a largura configurada da janela, porque no modo celular o Chromium
+# afasta o zoom quando o conteúdo não cabe e o window.innerWidth cresce junto.
 # Devolve [largura do conteúdo, largura da janela, elemento mais à direita].
-JS_ROLAGEM_LATERAL = """() => {
-  const janela = window.innerWidth;
+JS_ROLAGEM_LATERAL = """(janela) => {
   const descrever = (el, r) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
     + (el.classList.length ? '.' + [...el.classList].join('.') : '')
     + ' (' + Math.round(r.right) + ' px)';
@@ -155,7 +156,8 @@ JS_ROLAGEM_LATERAL = """() => {
     maior = r.right;
     culpado = descrever(el, r);
   }
-  const largura = Math.max(document.scrollingElement.scrollWidth, Math.ceil(maior > janela + 1 ? maior : 0));
+  const largura = Math.max(document.scrollingElement.scrollWidth, window.innerWidth,
+                           Math.ceil(maior > janela + 1 ? maior : 0));
   return [largura, janela, culpado];
 }"""
 
@@ -232,7 +234,8 @@ def rodar_cenario(navegador, raiz: Path, origem: str, cenario: Cenario) -> Resul
         pagina.wait_for_timeout(300)
 
         if cenario.sem_rolagem_lateral:
-            largura, janela, culpado = pagina.evaluate(JS_ROLAGEM_LATERAL)
+            largura, janela, culpado = pagina.evaluate(
+                JS_ROLAGEM_LATERAL, cenario.contexto["viewport"]["width"])
             if largura > janela + 1:
                 problemas.append(f"rolagem lateral: conteúdo com {largura} px numa janela de {janela} px"
                                  + (f", a partir de {culpado}" if culpado else ""))
