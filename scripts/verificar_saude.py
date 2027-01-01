@@ -105,8 +105,11 @@ def _host_access(cabecalhos: dict[str, str]) -> bool:
 
 
 def _pagina_login_access(corpo: bytes) -> bool:
+    # A página de login do Access se anuncia no título e usa o
+    # caminho próprio dele. O domínio em si só é conferido pelo host
+    # parseado, em _host_access, e nunca por trecho solto de texto.
     texto = (corpo or b"").lower()
-    return b"cloudflareaccess.com" in texto or b"cloudflare access" in texto
+    return b"cloudflare access" in texto or b"/cdn-cgi/access/" in texto
 
 
 def _redirecionamento_access(status: int, cabecalhos: dict) -> bool:
