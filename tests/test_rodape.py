@@ -111,6 +111,41 @@ class TestRodape(unittest.TestCase):
             self.assertIn(link, html, rel)
             self.assertNotIn("{{VERSAO}}", html, rel)
 
+    def test_selo_refy_ao_lado_do_credito_na_base_do_rodape(self):
+        # Selo da auditoria de conformidade do Refy (issue #23 do
+        # refy-design, release 1.52.0 dele): imagem servida pelo
+        # refy.design, linkada para o relatório, no mesmo parágrafo do
+        # crédito "Design com refy.design" da base do rodapé. É hotlink
+        # de propósito: a nota muda a cada medição e o selo se atualiza
+        # sozinho; um arquivo local congelaria a nota de hoje.
+        relatorio = ("https://refy.design/en/docs/conformance-audit"
+                     "#observatoriodetaxas")
+        selo = "https://refy.design/auditorias/observatoriodetaxas.svg"
+        alts = {
+            sync_nav.PARTIAL_RODAPE: (
+                "Auditoria de conformidade do Refy: nota C, 2 de 3 "
+                "critérios medidos, 31 de dezembro de 2026, auditado "
+                "com o Refy 1.52.0"),
+            sync_nav.PARTIAL_RODAPE_EN: (
+                "refy conformance audit: grade C, 2 of 3 criteria "
+                "measured, December 31, 2026, audited with refy 1.52.0"),
+        }
+        for partial, alt in alts.items():
+            corpo = sync_nav.corpo_do_partial(partial)
+            self.assertIn(f'href="{relatorio}"', corpo, str(partial))
+            self.assertIn(f'src="{selo}"', corpo, str(partial))
+            self.assertIn(f'alt="{alt}"', corpo, str(partial))
+            self.assertIn('height="20"', corpo, str(partial))
+            # No parágrafo do crédito, não numa linha nova empilhada.
+            base = corpo.split('class="rodape-base"')[1]
+            credito = base.split("</p>")[0]
+            self.assertIn('href="https://refy.design"', credito, str(partial))
+            self.assertIn(selo, credito, str(partial))
+        for rel, html in paginas():
+            footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
+            self.assertIn(selo, footer, rel)
+            self.assertIn(relatorio, footer, rel)
+
     def test_rodape_fora_da_impressao_digital_do_sitemap(self):
         import render_index
         html = (DOCS / "sobre" / "index.html").read_text(encoding="utf-8")
