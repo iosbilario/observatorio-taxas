@@ -728,13 +728,6 @@ html[data-theme] .nav-busca:focus-visible { outline-color: var(--primary); }
   font-size: .78rem;
 }
 .rodape-site .rodape-base p { margin: 0; max-width: none; }
-/* Selo de conformidade do Refy, ao lado do crédito "Design com refy.design"
-   na base do rodapé. A imagem é servida pelo refy.design (hotlink de
-   propósito: ela se atualiza a cada nova medição) e entra na altura do
-   padrão dele, 20px; em tela estreita ela encolhe sem estourar a linha. */
-.rodape-selo-refy { display: inline-block; margin-left: .55rem; vertical-align: middle; }
-.rodape-selo-refy:hover { text-decoration: none; }
-.rodape-selo-refy img { display: block; max-width: 100%; height: auto; }
 
 /* Páginas estreitas (reajuste, correção) e tablets: marca em cima, 4 colunas. */
 @media (max-width: 1020px) {
