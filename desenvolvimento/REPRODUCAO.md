@@ -48,7 +48,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Nas versões seguintes a tag traz a fonte, e o site é gerado dela:
 
 ```bash
-git checkout v1.34.0                    # código, site/ e data/ exatamente como na tag
+git checkout v1.35.0                    # código, site/ e data/ exatamente como na tag
 python scripts/build_site.py            # gera o site em docs/
 python -m unittest discover -s tests -v
 ```
