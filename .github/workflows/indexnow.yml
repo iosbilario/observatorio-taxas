@@ -47,9 +47,12 @@ jobs:
       - name: Checkout (main publicada)
         # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        # Sem credencial gravada no .git/config: o token só entra no push
+        # do estado, via scripts/git_autenticado.sh.
         with:
           ref: main
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Python
         # Mesmo SHA do monitor.yml.
@@ -97,6 +100,7 @@ jobs:
         env:
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
           SHA_ESTADO: ${{ steps.estado.outputs.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           [ -n "$DRY" ] && { echo "dry-run: estado não gravado."; exit 0; }
           [ -f "$RUNNER_TEMP/novo.json" ] || { echo "sem estado novo."; exit 0; }
@@ -118,4 +122,4 @@ jobs:
           git -C "$W" -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "indexnow: estado após main $(git rev-parse --short HEAD)"
-          git -C "$W" push origin HEAD:refs/heads/indexnow-state
+          bash scripts/git_autenticado.sh -C "$W" push origin HEAD:refs/heads/indexnow-state

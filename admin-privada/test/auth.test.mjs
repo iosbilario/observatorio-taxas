@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import worker, { criarSessao, sessaoValida, estatisticaBorda, limparCacheAdmin } from "../src/index.js";
+import worker, { criarSessao, sessaoValida, estatisticaBorda, limparCacheAdmin, siteBingDoObservatorio } from "../src/index.js";
 import { readFileSync } from "node:fs";
 const env = { SESSION_SECRET: "segredo-de-teste", ALLOWED_GITHUB_LOGIN: "iosbilario",
   ASSETS: { fetch: async () => new Response("pagina") },
@@ -47,7 +47,7 @@ test("coleta grava no KV só com credencial válida na fonte", async () => {
     put: async (k, v) => { gravados[k] = v; } } };
   const fetchOriginal = globalThis.fetch;
   globalThis.fetch = async (url) => new URL(String(url)).hostname === "ssl.bing.com"
-      ? Response.json({ d: [{ Url: "https://observatoriodetaxas.tec.br/" }] })
+      ? Response.json({ d: [{ Url: "https://observatoriodetaxas.tec.br/", IsVerified: true }] })
       : new Response("{}", { status: 200 });
   try {
     const ok = await worker.fetch(new Request("https://admin.exemplo/api/coleta/stats",
@@ -188,6 +188,48 @@ test("página e APIs nunca reaproveitam cache do navegador", async () => {
   assert.match(js, /cache: "no-store"/);
   assert.match(js, /Date\.now\(\)/);
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  assert.match(html, /borda:"\/api\/borda"/);
+  // As rotas moram no admin.js (a CSP não aceita script inline).
+  assert.match(js, /borda: "\/api\/borda"/);
   assert.match(html, /admin\.js\?v=/);
+});
+
+test("sessão assinada com id errado não vale quando ALLOWED_GITHUB_ID existe", async () => {
+  const envId = { ...env, ALLOWED_GITHUB_ID: "60041923" };
+  assert.equal(await sessaoValida(envId, await criarSessao(envId, "iosbilario", undefined, 60041923)), "iosbilario");
+  assert.equal(await sessaoValida(envId, await criarSessao(envId, "iosbilario", undefined, 1)), null);
+  assert.equal(await sessaoValida(envId, await criarSessao(envId, "iosbilario")), null);
+});
+
+test("assinatura adulterada não vale", async () => {
+  const s = await criarSessao(env, "iosbilario");
+  const [corpo, ass] = s.split(".");
+  const trocada = ass.slice(0, -1) + (ass.endsWith("A") ? "B" : "A");
+  assert.equal(await sessaoValida(env, `${corpo}.${trocada}`), null);
+});
+
+test("chave do Bing só vale com o site verificado e host exato", () => {
+  assert.equal(siteBingDoObservatorio({ Url: "https://observatoriodetaxas.tec.br/", IsVerified: true }), true);
+  assert.equal(siteBingDoObservatorio({ Url: "https://www.observatoriodetaxas.tec.br", IsVerified: true }), true);
+  assert.equal(siteBingDoObservatorio({ Url: "https://observatoriodetaxas.tec.br/", IsVerified: false }), false);
+  assert.equal(siteBingDoObservatorio({ Url: "https://observatoriodetaxas.tec.br/" }), false);
+  assert.equal(siteBingDoObservatorio({ Url: "https://observatoriodetaxas.tec.br.exemplo.com/", IsVerified: true }), false);
+  assert.equal(siteBingDoObservatorio({ Url: "https://exemplo.com/observatoriodetaxas.tec.br", IsVerified: true }), false);
+});
+
+test("coleta do Bing com site não verificado é recusada", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ d: [{ Url: "https://observatoriodetaxas.tec.br/", IsVerified: false }] });
+  try {
+    const r = await worker.fetch(new Request("https://admin.exemplo/api/coleta/backlinks", {
+      method: "POST", body: "{}", headers: { "X-Coleta-Fonte": "bing", "X-Coleta-Token": "x" } }),
+      { ...env, ADMIN_KV: { get: async () => null, put: async () => { throw new Error("não devia gravar"); } } });
+    assert.equal(r.status, 401);
+  } finally { globalThis.fetch = original; }
+});
+
+test("admin não aceita script inline e não tem script inline", () => {
+  const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /<script>(?!\s*<\/script>)/);
+  const js = readFileSync(new URL("../public/admin.js", import.meta.url), "utf8");
+  assert.doesNotMatch(js, /\.href\s*=\s*(l\.origem|n\.url)/);
 });

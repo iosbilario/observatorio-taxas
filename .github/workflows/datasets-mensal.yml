@@ -62,10 +62,11 @@ jobs:
           pip install --require-hashes -r requirements.txt
           python scripts/build_site.py
 
-      # Dependências só desta publicação, em versões exatas: não entram
-      # no requirements.txt do site, que é o lock do coletor e das páginas.
+      # Dependências só desta publicação, com lock próprio (versões exatas +
+      # hashes): não entram no requirements.txt do site, que é o lock do
+      # coletor e das páginas. O step seguinte recebe KAGGLE_KEY e HF_TOKEN.
       - name: Instalar as dependências de publicação
-        run: pip install "kaggle==2.2.6" "huggingface_hub==2.8.0"
+        run: pip install --require-hashes -r requirements-datasets.txt
 
       - name: Montar o pacote a partir de docs/data/
         env:

@@ -1,0 +1,7 @@
+# Dependência opcional do resumo em linguagem natural (scripts/diff_summary.py),
+# instalada pelo monitor.yml só quando o secret ANTHROPIC_API_KEY existe.
+# O requirements-resumo.txt é o LOCK derivado (versões exatas + hashes), gerado por:
+#   pip-compile --generate-hashes --no-annotate --strip-extras --output-file=requirements-resumo.txt requirements-resumo.in
+# O -c mantém as dependências em comum nas mesmas versões do requirements.txt.
+-c requirements.txt
+anthropic==1.2.0

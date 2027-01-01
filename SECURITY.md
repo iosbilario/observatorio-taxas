@@ -1,7 +1,13 @@
 # Política de segurança
 
-Site 100% estático no GitHub Pages: não há servidor nem headers HTTP sob nosso
-controle, então toda a superfície de segurança vive no HTML/JS. Para relatar uma
+O site é estático no GitHub Pages: ali não há servidor nem headers HTTP sob
+nosso controle, então a superfície de segurança do site vive no HTML/JS. Fora
+do Pages existem três serviços com código neste repositório: a admin privada
+(`admin-privada/`, Cloudflare Worker com login do GitHub), o contador público
+de reações (`reacoes/`, Cloudflare Worker) e o servidor MCP (`servidor_mcp/`,
+no Render). Os dois Workers não são publicados pelo GitHub Actions: uma
+mudança neles só vale depois do `npx wrangler deploy` na pasta de cada um.
+Para relatar uma
 vulnerabilidade, escreva para **leandro.data.eng+observatorio@gmail.com**
 (ver também [`/.well-known/security.txt`](site/.well-known/security.txt)).
 

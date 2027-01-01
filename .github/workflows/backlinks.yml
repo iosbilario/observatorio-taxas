@@ -1,10 +1,8 @@
 # ============================================================================
 # backlinks.yml — Coleta semanal de backlinks (quem cita o Observatório).
 #
-# ESTE ARQUIVO AINDA NÃO ESTÁ ATIVO. Para ativar, copie-o para
-# .github/workflows/backlinks.yml (quem commita precisa de permissão de
-# workflow no repositório) e confira que o secret BING_WEBMASTER_API_KEY
-# existe em Settings, Secrets and variables, Actions.
+# Precisa do secret BING_WEBMASTER_API_KEY em Settings, Secrets and
+# variables, Actions.
 #
 # Uma vez por semana (segunda de manhã, horário de Brasília) e sob demanda,
 # roda scripts/fetch_backlinks.py: lê a API do Bing Webmaster com a chave do
@@ -34,6 +32,9 @@ jobs:
       - name: Checkout
         # Pinado por SHA de commit (supply-chain), mesmo do monitor.yml. Tag: v6.0.3
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        # Sem credencial gravada no .git/config: o token só entra no push.
+        with:
+          persist-credentials: false
 
       - name: Setup Python
         # Pinado por SHA de commit (supply-chain), mesmo do monitor.yml. Tag: v6.3.0
@@ -52,6 +53,8 @@ jobs:
         run: python scripts/fetch_backlinks.py
 
       - name: Commit + push se houver mudança
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,5 +63,5 @@ jobs:
             echo "Nenhuma mudança, nada a commitar."
           else
             git commit -m "chore: backlinks $(date -u +%Y-%m-%d)"
-            git push
+            bash scripts/git_autenticado.sh push
           fi

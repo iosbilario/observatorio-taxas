@@ -1,0 +1,8 @@
+# Dependências só da publicação mensal no Kaggle e no Hugging Face
+# (.github/workflows/datasets-mensal.yml). O requirements-datasets.txt é o
+# LOCK derivado (versões exatas + hashes), gerado por:
+#   pip-compile --generate-hashes --no-annotate --strip-extras --output-file=requirements-datasets.txt requirements-datasets.in
+# O -c mantém as dependências em comum nas mesmas versões do requirements.txt.
+-c requirements.txt
+kaggle==2.2.6
+huggingface_hub==2.8.0

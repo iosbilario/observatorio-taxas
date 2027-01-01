@@ -39,8 +39,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         # Histórico completo: o build_site.py lê no git log em que commit cada
         # série mudou (consulta por data histórica, /historico/).
+        # Sem credencial gravada no .git/config: o token só entra nos
+        # comandos de push, via scripts/git_autenticado.sh.
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Python
         # Pinado por SHA de commit (supply-chain). Tag: v6.3.0
@@ -69,11 +72,12 @@ jobs:
         run: pip install --require-hashes -r requirements.txt
 
       # Dependência opcional do resumo em linguagem natural (diff_summary.py).
-      # Só instala se o secret ANTHROPIC_API_KEY estiver definido. Pinada por
-      # versão exata (fora do lock por ser opcional).
+      # Só instala se o secret ANTHROPIC_API_KEY estiver definido. Lock próprio
+      # com hashes (requirements-resumo.txt), como o requirements.txt: este
+      # job tem contents: write e a chave da Anthropic no ambiente.
       - name: Instalar dependência opcional (resumo NL)
         if: steps.opcionais.outputs.has_anthropic == 'true'
-        run: pip install anthropic==1.2.0
+        run: pip install --require-hashes -r requirements-resumo.txt
 
       - name: Coletar séries do SGS/BACEN
         env:
@@ -106,6 +110,8 @@ jobs:
         run: python scripts/fetch_github.py
 
       - name: Commit + push se houver mudança
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -126,12 +132,15 @@ jobs:
       # com ele. O que muda em data/ (inclusive as datas do sitemap) vai num
       # segundo commit. docs/ fica no runner: é o deploy.yml que publica.
       - name: Gerar o site e atualizar o estado em data/
+        env:
+          TOKEN_PUSH: ${{ github.token }}
         run: |
-          python scripts/build_site.py --gravar-estado
+          # O build roda sem o token; só o push o recebe.
+          env -u TOKEN_PUSH python scripts/build_site.py --gravar-estado
           git add data/
           if git diff --cached --quiet; then
             echo "Estado do site já em dia."
           else
             git commit -m "chore: estado do site (dados do commit $(python -c 'import json;print(json.load(open("docs/data/versao.json"))["curto"])'))"
-            bash scripts/push_snapshot.sh
+            GITHUB_TOKEN="$TOKEN_PUSH" bash scripts/push_snapshot.sh
           fi

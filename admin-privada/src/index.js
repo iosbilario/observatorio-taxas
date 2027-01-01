@@ -5,7 +5,7 @@
 const HEADERS = {
   "Content-Security-Policy":
     "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; " +
-    "img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; " +
+    "img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; " +
     "connect-src 'self'; frame-ancestors 'none'",
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
@@ -35,27 +35,45 @@ const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)))
 const deB64url = (s) => Uint8Array.from(
   atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
-async function assinar(env, texto) {
-  const chave = await crypto.subtle.importKey(
+async function chaveHmac(env) {
+  return crypto.subtle.importKey(
     "raw", new TextEncoder().encode(env.SESSION_SECRET),
-    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return b64url(await crypto.subtle.sign(
-    "HMAC", chave, new TextEncoder().encode(texto)));
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
-export async function criarSessao(env, login, agora = Math.floor(Date.now() / 1000)) {
+async function assinar(env, texto) {
+  return b64url(await crypto.subtle.sign(
+    "HMAC", await chaveHmac(env), new TextEncoder().encode(texto)));
+}
+// verify do WebCrypto compara em tempo constante; comparar strings com
+// !== vaza, pelo tempo de resposta, quantos caracteres já batem.
+async function assinaturaConfere(env, texto, assinatura) {
+  try {
+    return await crypto.subtle.verify("HMAC", await chaveHmac(env),
+      deB64url(assinatura), new TextEncoder().encode(texto));
+  } catch { return false; }
+}
+// O login do GitHub pode ser trocado e o nome antigo volta a ficar livre
+// para outra pessoa registrar. O id numérico da conta não muda: quando
+// ALLOWED_GITHUB_ID está definido, é ele que libera a entrada.
+export function contaPermitida(env, login, id) {
+  if (login !== (env.ALLOWED_GITHUB_LOGIN || "iosbilario")) return false;
+  const idPermitido = String(env.ALLOWED_GITHUB_ID || "").trim();
+  return !idPermitido || String(id ?? "") === idPermitido;
+}
+export async function criarSessao(env, login, agora = Math.floor(Date.now() / 1000), id = null) {
   const corpo = b64url(new TextEncoder().encode(
-    JSON.stringify({ login, exp: agora + DURACAO })));
+    JSON.stringify({ login, id, exp: agora + DURACAO })));
   return `${corpo}.${await assinar(env, corpo)}`;
 }
 export async function sessaoValida(env, valor, agora = Math.floor(Date.now() / 1000)) {
   if (!valor || !env.SESSION_SECRET) return null;
   const [corpo, assinatura] = valor.split(".");
   if (!corpo || !assinatura) return null;
-  if (await assinar(env, corpo) !== assinatura) return null;
+  if (!await assinaturaConfere(env, corpo, assinatura)) return null;
   try {
     const dados = JSON.parse(new TextDecoder().decode(deB64url(corpo)));
     if (dados.exp < agora) return null;
-    if (dados.login !== (env.ALLOWED_GITHUB_LOGIN || "iosbilario")) return null;
+    if (!contaPermitida(env, dados.login, dados.id)) return null;
     return dados.login;
   } catch { return null; }
 }
@@ -74,6 +92,19 @@ const cookieSeguro = (nome, valor, maxAge) =>
 // Cloudflare e sem editar workflow. Eles apresentam a credencial que já
 // têm (token do GoatCounter ou chave do Bing) e o Worker valida na fonte
 // antes de aceitar. O valor nunca é guardado nem logado.
+// A chave do Bing só vale se a conta dela tiver o site do Observatório
+// VERIFICADO. Qualquer um cadastra um site sem verificar, e um endereço
+// como observatoriodetaxas.tec.br.exemplo.com "contém" o domínio: por isso
+// o host tem que ser exatamente o do site e IsVerified tem que ser true.
+const HOSTS_DO_SITE = new Set(["observatoriodetaxas.tec.br", "www.observatoriodetaxas.tec.br"]);
+export function siteBingDoObservatorio(site) {
+  if (site?.IsVerified !== true) return false;
+  try {
+    return HOSTS_DO_SITE.has(new URL(String(site?.Url || "")).hostname.toLowerCase());
+  } catch { return false; }
+}
+const MAX_CORPO_COLETA = 1024 * 1024;
+
 async function coletaAutorizada(request, env, chave, metodo) {
   const fonte = request.headers.get("X-Coleta-Fonte") || "";
   const token = request.headers.get("X-Coleta-Token") || "";
@@ -95,8 +126,7 @@ async function coletaAutorizada(request, env, chave, metodo) {
       const corpo = await r.json().catch(() => ({}));
       const sites = Array.isArray(corpo?.d) ? corpo.d
         : corpo?.d?.Sites || corpo?.d?.sites || [];
-      return Array.isArray(sites) && sites.some((site) =>
-        String(site?.Url || "").includes("observatoriodetaxas.tec.br"));
+      return Array.isArray(sites) && sites.some(siteBingDoObservatorio);
     }
   } catch { return false; }
   return false;
@@ -308,13 +338,14 @@ export default {
       const eu = await fetch("https://api.github.com/user", {
         headers: { Authorization: `Bearer ${token}`, "User-Agent": "observatorio-admin" },
       });
-      const login = (await eu.json()).login;
-      if (login !== (env.ALLOWED_GITHUB_LOGIN || "iosbilario")) {
+      const perfil = await eu.json().catch(() => ({}));
+      const login = perfil.login;
+      if (!contaPermitida(env, login, perfil.id)) {
         return comHeaders(new Response("Acesso negado.", { status: 403 }));
       }
       const resp = new Response(null, { status: 302, headers: { Location: "/" } });
       resp.headers.append("Set-Cookie",
-        cookieSeguro(SESSAO, await criarSessao(env, login), DURACAO));
+        cookieSeguro(SESSAO, await criarSessao(env, login, undefined, perfil.id), DURACAO));
       resp.headers.append("Set-Cookie", cookieSeguro(STATE, "", 0));
       return comHeaders(resp);
     }
@@ -339,7 +370,12 @@ export default {
       }
       if (request.method === "POST") {
         const texto = await request.text();
-        JSON.parse(texto);
+        if (texto.length > MAX_CORPO_COLETA) {
+          return comHeaders(Response.json({ erro: "corpo grande demais" }, { status: 413 }));
+        }
+        try { JSON.parse(texto); } catch {
+          return comHeaders(Response.json({ erro: "JSON inválido" }, { status: 400 }));
+        }
         await env.ADMIN_KV.put(chave, texto);
         limparCacheAdmin(chave);
         return comHeaders(Response.json({ ok: true, chave }));

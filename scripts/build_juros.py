@@ -304,6 +304,16 @@ def dataset_modalidade(m: dict, r: dict, titulo: str, periodo_desc: str) -> dict
     }
 
 
+def sem_marcacao(texto: str) -> str:
+    """Nome de instituição vindo do Banco Central, para o texto do FAQ.
+
+    O FAQ vai cru para o HTML do acordeão e para o JSON-LD (o mesmo texto
+    nos dois), então não dá para escapar aqui sem aparecer &amp; no JSON-LD.
+    Nome de banco não tem < nem >: tirá-los impede que um dado da fonte
+    abra uma tag na página."""
+    return str(texto).replace("<", "").replace(">", "")
+
+
 def pagina_modalidade(m: dict, coletado_em: str) -> str:
     titulo = titulo_curto(m["modalidade"])
     r = resumo(m["instituicoes"])
@@ -328,7 +338,7 @@ def pagina_modalidade(m: dict, coletado_em: str) -> str:
         (titulo, url)])
     perguntas = [
         (f"Qual é a menor taxa média de {titulo.lower()} nesta publicação?",
-         f"A menor é a de {menor['nome']}, {fmt_pct(menor['taxa_mes'])} ao mês "
+         f"A menor é a de {sem_marcacao(menor['nome'])}, {fmt_pct(menor['taxa_mes'])} ao mês "
          f"({fmt_pct(menor['taxa_ano'])} ao ano). É a média dos contratos daquela instituição "
          f"{periodo_desc}, e não uma oferta aberta a qualquer cliente: a taxa de um contrato "
          "novo depende do perfil de quem contrata."),
