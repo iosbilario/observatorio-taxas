@@ -1,0 +1,70 @@
+# ============================================================================
+# backup-reacoes.yml, backup semanal das contagens de reações e plays.
+#
+# As contagens vivem só no KV observatorio-reacoes da Cloudflare. Uma
+# vez por semana (segunda de manhã, horário de Brasília) e sob demanda,
+# roda scripts/backup_reacoes.py e commita data/reacoes-backup.json
+# somente quando algo mudou.
+#
+# Secrets usados, os mesmos que o repositório já tem para o deploy da
+# admin (Settings, Secrets and variables, Actions):
+# CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Com eles, a leitura é
+# pela API de KV e cobre reações e plays. Se o token não tiver
+# permissão de leitura do KV, o script cai para a leitura pública do
+# Worker de reações e o retrato sai marcado como parcial (sem plays),
+# com o motivo no campo aviso do próprio arquivo. Se as duas rotas
+# falharem, o job falha e nenhum arquivo é tocado.
+# ============================================================================
+name: backup-reacoes
+
+on:
+  schedule:
+    - cron: "37 11 * * 1"   # segunda, 11h37 UTC, 08h37 em Brasília
+  workflow_dispatch:        # execução manual pela aba Actions
+
+permissions:
+  contents: write           # necessário para o commit/push automático
+
+concurrency:
+  group: backup-reacoes
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain), mesmo do validate.yml. Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        # Pinado por SHA de commit (supply-chain), mesmo do validate.yml. Tag: v6.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Gravar o retrato das contagens
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python scripts/backup_reacoes.py
+
+      - name: Commit + push se houver mudança
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/reacoes-backup.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança, nada a commitar."
+          else
+            git commit -m "chore: backup das reações $(date -u +%Y-%m-%d)"
+            bash scripts/git_autenticado.sh push
+          fi

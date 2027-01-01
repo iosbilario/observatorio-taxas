@@ -14,3 +14,12 @@ routes = [
 [[kv_namespaces]]
 binding = "REACOES_KV"
 id = "e0e6cbbf49784025b1e18d2534f4484d"
+
+# Workers Logs: mesma forma da admin privada, que já roda com esta
+# configuração no wrangler 4. Sem isto o Worker não guarda log nenhum
+# e um erro em produção some sem deixar rastro. A mudança só entra no
+# ar no próximo deploy deste Worker (ver README.md): mergear este
+# arquivo não publica nada sozinho, porque nenhum workflow do repo
+# faz deploy do Worker de reações.
+[observability]
+enabled = true
