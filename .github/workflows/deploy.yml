@@ -17,7 +17,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["monitor", "combustiveis", "taxas-juros", "backlinks"]
+    workflows: ["monitor", "combustiveis", "taxas-juros", "backlinks", "backup-reacoes"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
