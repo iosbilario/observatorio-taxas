@@ -15,7 +15,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4209,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -37,7 +37,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -72,7 +72,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4211,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -93,7 +93,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4214,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -114,7 +114,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4220,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -136,7 +136,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -171,7 +171,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4225,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -192,7 +192,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4232,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -213,7 +213,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4237,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -235,7 +235,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -270,7 +270,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4242,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -291,7 +291,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4250,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -312,7 +312,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4260,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -334,7 +334,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -369,7 +369,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4264,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -390,7 +390,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4270,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -411,7 +411,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4276,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -433,7 +433,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -468,7 +468,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4282,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -489,7 +489,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4289,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -510,7 +510,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4297,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -532,7 +532,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -567,7 +567,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4302,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -588,7 +588,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4309,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -609,7 +609,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4314,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -631,7 +631,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -666,7 +666,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4321,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -687,7 +687,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4330,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -709,7 +709,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/20739",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -744,7 +744,7 @@
    "estado": "publicado",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4338,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -765,7 +765,7 @@
    "estado": "publicado",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4343,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -786,7 +786,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4349,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -808,7 +808,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -839,7 +839,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4597,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -860,7 +860,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4598,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -881,7 +881,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4602,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -902,7 +902,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4610,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -924,7 +924,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -955,7 +955,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4613,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -976,7 +976,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4619,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -998,7 +998,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1029,7 +1029,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4625,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1050,7 +1050,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4629,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1071,7 +1071,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4638,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1092,7 +1092,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4647,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1114,7 +1114,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1145,7 +1145,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4652,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1166,7 +1166,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4657,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1187,7 +1187,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4664,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1209,7 +1209,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1240,7 +1240,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4668,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1261,7 +1261,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4677,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1282,7 +1282,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4683,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1304,7 +1304,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1335,7 +1335,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4690,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1356,7 +1356,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4695,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1377,7 +1377,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4702,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1399,7 +1399,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1430,7 +1430,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4712,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1451,7 +1451,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4717,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1473,7 +1473,7 @@
    "familia": "copom",
    "fonte": {
     "conferido_em": "2026-11-26",
-    "decisoes_conferidas_em": "2026-12-31",
+    "decisoes_conferidas_em": "2027-01-01",
     "nome": "Calendário de reuniões (notas oficiais do BC) e comunicados do Copom (API do BC)",
     "url": "https://www.bcb.gov.br/api/servico/sitebcb/notasimprensa/21173",
     "url_decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=20"
@@ -1504,7 +1504,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4726,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1525,7 +1525,7 @@
    "estado": "previsto",
    "familia": "ipca15",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4731,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
@@ -1546,7 +1546,7 @@
    "estado": "previsto",
    "familia": "ipca",
    "fonte": {
-    "conferido_em": "2026-12-31",
+    "conferido_em": "2027-01-01",
     "id_fonte": 4736,
     "nome": "Calendário de divulgações do IBGE (API)",
     "url": "https://servicodados.ibge.gov.br/api/v3/calendario/"
