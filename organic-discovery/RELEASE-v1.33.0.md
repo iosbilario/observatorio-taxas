@@ -1,6 +1,6 @@
 # v1.33.0: o site gerado na publicação e os trechos de código copiáveis
 
-Desde a v1.32.0, publicada em 31/12/2026, o Observatório mudou a forma de publicar: o repositório passou a guardar só a fonte, e o site é gerado do zero por um workflow a cada publicação. A pasta `docs/`, com 1.555 arquivos e 187 MB regravados a cada coleta, saiu do Git. Na mesma janela, os trechos de código do site ganharam um bloco único com botão de copiar. Foram 2 PRs mergeados. Para quem visita, os endereços das páginas, a API e o servidor MCP continuam os mesmos.
+Desde a v1.32.0, publicada em 31/12/2026, o Observatório mudou a forma de publicar: o repositório passou a guardar só a fonte, e o site é gerado do zero por um workflow a cada publicação. A pasta `docs/`, com 1.555 arquivos e 187 MB regravados a cada coleta, saiu do Git. Na mesma janela, os trechos de código do site ganharam um bloco único com botão de copiar e saiu uma notícia sobre o desconto federal da gasolina em janeiro. Foram 3 PRs mergeados, além do PR desta release. Para quem visita, os endereços das páginas, a API e o servidor MCP continuam os mesmos.
 
 ## O site gerado na publicação (PR #325)
 
@@ -17,6 +17,10 @@ Os recibos do VAR e os demonstrativos novos apontam para `data/` no commit dos d
 ## Trechos de código copiáveis (PR #324)
 
 O padrão CodeBlock do Refy entrou nos exemplos de código do site: o endereço do servidor em `/mcp/` e em `/en/mcp/`, o trecho de incorporação da Retransmissora e o da home, que não tinha botão de copiar. O bloco tem rótulo, botão de copiar que funciona pelo teclado e a confirmação pelo aviso único que estreou na v1.32.0. A cópia mantém as quebras de linha e os recuos do trecho. Nenhuma página ganhou script novo.
+
+## Notícia do período (PR #327)
+
+O desconto federal de PIS/Pasep e Cofins na gasolina cai de R$ 0,89 para R$ 0,79 por litro em janeiro de 2027, pelo Decreto nº 13.226, de 30/12/2026. A matéria faz a conta do repasse integral na bomba, cerca de R$ 0,07 por litro, e avisa que o preço do posto é livre. Traz o gráfico da coleta semanal da ANP e narração. Foi a primeira notícia publicada no formato novo, com foto e áudio em `site/noticias/`.
 
 ## O que muda para quem contribui
 
@@ -37,4 +41,4 @@ O README, o [CONTRIBUTING.md](../CONTRIBUTING.md) e o [Guia do desenvolvedor](..
 
 ## Verificação
 
-As notas cobrem os 2 PRs mergeados desde a v1.32.0, #324 e #325, que entraram com CI verde e merge do mantenedor. O site gerado foi comparado com o `docs/` que estava versionado: 1.554 arquivos em comum, com diferenças só nos caminhos, versões e datas que a mudança previa e na imagem do resumo do mês, que varia com a versão da biblioteca que a desenha. O primeiro deploy e a primeira coleta no formato novo terminaram com sucesso em 31/12/2026, e o mantenedor conferiu o site no ar.
+As notas cobrem os PRs mergeados desde a v1.32.0, #324, #325 e #327, que entraram com CI verde e merge do mantenedor. O site gerado foi comparado com o `docs/` que estava versionado: 1.554 arquivos em comum, com diferenças só nos caminhos, versões e datas que a mudança previa e na imagem do resumo do mês, que varia com a versão da biblioteca que a desenha. O primeiro deploy e a primeira coleta no formato novo terminaram com sucesso em 31/12/2026, e o mantenedor conferiu o site no ar.

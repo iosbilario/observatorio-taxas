@@ -324,7 +324,9 @@
     }
 
     // ------------------------- templates de copy ------------------------- //
-    // {mes} = "Março de 2025" · {ind} = "o dólar" · {Ind} = "O dólar".
+    // {mes} = "março de 2025" · {ind} = "o dólar" · {Ind} = "O dólar".
+    // O mês entra em minúscula e só a primeira letra da manchete sobe:
+    // "ditou o rumo de dezembro de 2026", mas "Dezembro de 2026: ...".
     const T_MANCH = {
       up: [
         "{mes}: {ind} rouba a cena",
@@ -348,8 +350,8 @@
         "Um {mes} de agenda parada",
       ],
     };
-    function preencheManch(tpl, mesCap, ind) {
-      return tpl.replace("{mes}", mesCap).replace("{Ind}", cap(ind)).replace("{ind}", ind);
+    function preencheManch(tpl, mes, ind) {
+      return cap(tpl.replace("{mes}", mes).replace("{Ind}", cap(ind)).replace("{ind}", ind));
     }
 
     // ------------------------------ estado ------------------------------ //
@@ -436,9 +438,9 @@
         let dir = "estavel";
         if (head.abs >= 0.4) dir = head.d > EPS ? "up" : head.d < -EPS ? "down" : "estavel";
 
-        const mesCap = meses[i].cheio;
+        const mesTxt = MES_CHEIO[meses[i].m - 1] + " de " + meses[i].y;
         const tplList = T_MANCH[dir];
-        const manch = preencheManch(tplList[seed(meses[i].ym) % tplList.length], mesCap, META[head.cod].copy);
+        const manch = preencheManch(tplList[seed(meses[i].ym) % tplList.length], mesTxt, META[head.cod].copy);
 
         // Lide: 2 frases (personagem principal + segundo maior movimento).
         const hp = eff["_prev_" + head.cod][i], hn = eff[head.cod][i];

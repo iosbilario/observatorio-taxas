@@ -403,7 +403,9 @@ def bloco_rebobinar() -> str:
     _, cod, dlast = melhor
     ind = NIVEL[cod]
     y, m = ultimo_mes.split("-")
-    mesCap = f"{cap(MESC[int(m) - 1])} de {y}"
+    # O mês entra em minúscula e só a primeira letra da manchete sobe
+    # ("ditou o rumo de dezembro de 2026", mas "Dezembro de 2026: ...").
+    mes_txt = f"{MESC[int(m) - 1]} de {y}"
     quieto = melhor[0] < 0.4
     direc = "flat" if quieto else ("up" if dlast > 1e-9 else "down" if dlast < -1e-9 else "flat")
     # Templates (sorteio determinístico pelo mês). Sem travessão, sem "ciclo",
@@ -418,7 +420,7 @@ def bloco_rebobinar() -> str:
     for ch in ultimo_mes:
         h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
     tpl = lst[h % len(lst)]
-    manch = tpl.replace("{mes}", mesCap).replace("{Ind}", cap(ind)).replace("{ind}", ind)
+    manch = cap(tpl.replace("{mes}", mes_txt).replace("{Ind}", cap(ind)).replace("{ind}", ind))
 
     # Fita: os 6 meses de calendário terminando no mês de referência.
     base = _ym_num(ultimo_mes)

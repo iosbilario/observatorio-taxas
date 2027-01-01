@@ -53,6 +53,10 @@ setTimeout(() => {
     ["primeiro valor formatado", tabela.includes("<td>01/01/2025</td>") && tabela.includes("13,00% a.a.")],
     ["último valor formatado", tabela.includes("14,15% a.a.")],
     ["gráfico desenhado com o aria-label de resumo", els["wrap"].innerHTML.includes('aria-label="Gráfico de Meta Selic')],
+    // Achados da QA de 31/12/2026: a descrição não troca a unidade pelo
+    // texto do resumo da tabela e não fecha "% a.a." com ponto duplo.
+    ["descrição sem ponto duplo depois de % a.a.", els["graf-desc"].textContent.includes("último valor 14,15% a.a. A tabela") && !els["graf-desc"].textContent.includes("a.a..")],
+    ["descrição aponta a tabela sem virar unidade", els["graf-desc"].textContent.endsWith("A tabela com todos os valores está em “Ver os dados em tabela”.") && !els["graf-desc"].textContent.includes("estão em Ver os dados")],
   ];
   // Teclado: atalhos e rolagem são do navegador até uma seta começar a leitura.
   document.body.classList.contains = () => false;
@@ -70,7 +74,18 @@ setTimeout(() => {
   global.location.search = "?s=20539";
   eval(script);
   checks.push(["unidade do eixo com prefixo e sufixo", els["eixo-y"].textContent.startsWith("valores em R$ mi ")]);
-  let ok = true;
-  for (const [nome, pass] of checks) { console.log((pass ? "OK  " : "FALHA ") + nome); ok = ok && pass; }
-  process.exit(ok ? 0 : 1);
+  // Série que sobe: a linha começa no mínimo à esquerda, então o rótulo do
+  // mínimo vai para a direita (QA de 31/12/2026, saldo de crédito) e o do
+  // máximo fica à esquerda, longe do fim da linha.
+  setTimeout(() => {
+    const rotulos = els["wrap"].innerHTML.match(/<text class="ax"[^>]*>[^<]*<\/text>/g) || [];
+    const rotulo = (txt) => rotulos.find((t) => t.endsWith(">" + txt + "</text>")) || "";
+    checks.push(["mínimo à direita numa série que sobe", rotulo("R$ 13 mi").includes('text-anchor="end"')]);
+    checks.push(["máximo à esquerda numa série que sobe", rotulo("R$ 14 mi") !== "" && !rotulo("R$ 14 mi").includes('text-anchor="end"')]);
+    checks.push(["unidade sem ponto fecha a frase com um ponto", els["graf-desc"].textContent.includes("último valor R$ 14 mi. A tabela")]);
+    checks.push(["sufixo com espaço próprio sem espaço duplo", !els["graf-desc"].textContent.includes("  mi")]);
+    let ok = true;
+    for (const [nome, pass] of checks) { console.log((pass ? "OK  " : "FALHA ") + nome); ok = ok && pass; }
+    process.exit(ok ? 0 : 1);
+  }, 50);
 }, 50);

@@ -216,7 +216,7 @@
     function ymNum(ym) { var a = ym.split("-"); return (+a[0]) * 12 + (+a[1]) - 1; }
     function fmt(x) {
       var s = x.toLocaleString("pt-BR", { minimumFractionDigits: m.casas, maximumFractionDigits: m.casas });
-      return (m.pref || "") + s + (m.suf ? (m.suf[0] === "%" ? m.suf : " " + m.suf) : "");
+      return (m.pref || "") + s + (m.suf ? (m.suf[0] === "%" ? m.suf : " " + m.suf.trim()) : "");
     }
     // Variação entre dois valores. Em séries que já são taxas em % (Meta Selic
     // 14,00% -> 13,75%), a diferença é em pontos percentuais, não em %.
@@ -264,6 +264,18 @@
       var pts = pontos.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p.v).toFixed(1); }).join(" ");
       var last = pontos.length - 1;
       var yMaxL = fmt(max), yMinL = fmt(min);
+      // Os rótulos do máximo e do mínimo vão para o lado em que a linha
+      // está mais longe da própria guia. Numa série que sobe, como o saldo
+      // de crédito, a linha começa no mínimo à esquerda, e o rótulo fixo à
+      // esquerda ficava em cima dela; ele passa para a direita.
+      var vIni = pontos[0].v, vFim = pontos[last].v;
+      var ladoMax = (max - vIni) >= (max - vFim) ? "ini" : "fim";
+      var ladoMin = (vIni - min) >= (vFim - min) ? "ini" : "fim";
+      var rotuloY = function (lado, y, txt) {
+        return lado === "ini"
+          ? '<text class="ax" x="' + padL + '" y="' + y + '">' + esc(txt) + '</text>'
+          : '<text class="ax" x="' + (W - padR) + '" y="' + y + '" text-anchor="end">' + esc(txt) + '</text>';
+      };
       var xDe = rotuloData(pontos[0].d), xAte = rotuloData(pontos[last].d);
 
       var svg =
@@ -274,8 +286,8 @@
         '<circle class="lastdot" cx="' + X(last).toFixed(1) + '" cy="' + Y(pontos[last].v).toFixed(1) + '" r="3"/>' +
         '<line class="cursor" id="cur" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '"/>' +
         '<circle class="cursor-dot" id="curdot" r="3.2"/>' +
-        '<text class="ax" x="' + padL + '" y="' + (padT - 1) + '">' + esc(yMaxL) + '</text>' +
-        '<text class="ax" x="' + padL + '" y="' + (Y(min) - 3).toFixed(1) + '">' + esc(yMinL) + '</text>' +
+        rotuloY(ladoMax, padT - 1, yMaxL) +
+        rotuloY(ladoMin, (Y(min) - 3).toFixed(1), yMinL) +
         '<text class="ax" x="' + padL + '" y="' + (H - 2) + '">' + esc(xDe) + '</text>' +
         '<text class="ax" x="' + (W - padR) + '" y="' + (H - 2) + '" text-anchor="end">' + esc(xAte) + '</text>' +
         '</svg>';
@@ -357,9 +369,12 @@
       pontos.forEach(function (p) { if (p.v < mn.v) mn = p; if (p.v > mx.v) mx = p; });
       $("graf-desc").textContent = "De " + dataBonita(pontos[0].d) + " a " + dataBonita(pontos[pontos.length - 1].d) +
         ": mínimo de " + fmt(mn.v) + " em " + dataBonita(mn.d) + ", máximo de " + fmt(mx.v) + " em " + dataBonita(mx.d) +
-        ", último valor " + fmt(pontos[pontos.length - 1].v) + "." +
-        " Todos os valores estão em Ver os dados em tabela.";
+        ", último valor " + fimDeFrase(fmt(pontos[pontos.length - 1].v)) +
+        " A tabela com todos os valores está em “Ver os dados em tabela”.";
     }
+    // Fecha a frase sem ponto duplo: unidades como "% a.a." já terminam
+    // em ponto ("último valor 13,75% a.a." e não "a.a..").
+    function fimDeFrase(s) { return /\.$/.test(s) ? s : s + "."; }
 
     // --- Segmented: a janela do gráfico -------------------------------
     // Rádios nativos com o mesmo nome: a tabulação para no rádio marcado
