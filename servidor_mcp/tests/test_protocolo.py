@@ -213,6 +213,50 @@ class TestLimiteDeTaxa(unittest.TestCase):
         self.assertFalse(lim.permitido("a")[0])
         self.assertTrue(lim.permitido("b")[0])
 
+    def test_janela_libera_depois_que_a_janela_passa(self):
+        lim = servidor.LimiteDeTaxa(None, por_minuto=2)
+        self.assertTrue(lim.permitido("a")[0])
+        self.assertTrue(lim.permitido("a")[0])
+        self.assertFalse(lim.permitido("a")[0])
+        # Envelhece os registros para além dos 60 s da janela deslizante.
+        lim._janelas["a"] = [t - 61 for t in lim._janelas["a"]]
+        lim._global = [t - 61 for t in lim._global]
+        self.assertTrue(lim.permitido("a")[0], "janela vencida tem de liberar de novo")
+
+    def test_primeiro_salto_do_x_forwarded_for_define_o_cliente(self):
+        lim = servidor.LimiteDeTaxa(None)
+
+        def chave(xff):
+            return lim._cliente({"headers": [(b"x-forwarded-for", xff)], "client": ("10.0.0.1", 1)})
+
+        self.assertEqual(chave(b"203.0.113.9, 10.0.0.1"), chave(b"203.0.113.9, 192.168.0.7"),
+                         "mudar os proxies depois do primeiro salto não muda o cliente")
+        self.assertNotEqual(chave(b"203.0.113.9, 10.0.0.1"), chave(b"198.51.100.7, 10.0.0.1"),
+                            "primeiro salto diferente é cliente diferente")
+
+    def test_ips_diferentes_no_cabecalho_tem_janelas_separadas(self):
+        with TestClient(servidor.criar_app(por_minuto=2)) as c:
+            def chama(xff):
+                return c.post("/mcp", headers={**H, "X-Forwarded-For": xff},
+                              json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}).status_code
+
+            self.assertEqual([chama("203.0.113.10") for _ in range(3)], [200, 200, 429])
+            self.assertEqual(chama("198.51.100.20"), 200, "outro IP do cabeçalho tem janela própria")
+
+    def test_padrao_de_120_e_variavel_de_ambiente(self):
+        anterior = os.environ.pop("OBS_MCP_LIMITE_POR_MINUTO", None)
+        try:
+            self.assertEqual(servidor.LimiteDeTaxa(None).por_minuto, 120)
+            os.environ["OBS_MCP_LIMITE_POR_MINUTO"] = "7"
+            self.assertEqual(servidor.LimiteDeTaxa(None).por_minuto, 7)
+            os.environ["OBS_MCP_LIMITE_POR_MINUTO"] = "abc"
+            self.assertEqual(servidor.LimiteDeTaxa(None).por_minuto, 120, "valor inválido cai no padrão")
+        finally:
+            if anterior is None:
+                os.environ.pop("OBS_MCP_LIMITE_POR_MINUTO", None)
+            else:
+                os.environ["OBS_MCP_LIMITE_POR_MINUTO"] = anterior
+
     def test_ip_nao_e_guardado_em_claro(self):
         lim = servidor.LimiteDeTaxa(None)
         chave = lim._cliente({"headers": [(b"x-forwarded-for", b"203.0.113.9, 10.0.0.1")], "client": ("10.0.0.1", 1)})

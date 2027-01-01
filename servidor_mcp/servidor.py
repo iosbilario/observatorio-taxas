@@ -15,7 +15,7 @@ Variáveis de ambiente (todas opcionais):
   OBS_MCP_DADOS               URL base ou diretório dos JSON (padrão: site público)
   OBS_MCP_CACHE_SEG           cache dos JSON, em segundos (padrão 600)
   OBS_MCP_HOSTS               hosts aceitos, separados por vírgula (proteção DNS rebinding)
-  OBS_MCP_LIMITE_POR_MINUTO   requisições por cliente por minuto (padrão 60)
+  OBS_MCP_LIMITE_POR_MINUTO   requisições por cliente por minuto (padrão 120)
   OBS_MCP_LIBERAR_RESTRITAS   "1" expõe IBGE/FGV (só após confirmar os termos)
   OBS_MCP_OPENAI_CHALLENGE    token mostrado pela OpenAI na verificação de domínio
 """
@@ -182,12 +182,30 @@ async def raiz(_request):
 
 
 # ------------------------------------------------------------------ limites
+LIMITE_PADRAO_POR_MINUTO = 120
+
+
+def _limite_da_env() -> int:
+    """Limite por cliente vindo de OBS_MCP_LIMITE_POR_MINUTO; valor inválido cai no padrão."""
+    bruto = os.environ.get("OBS_MCP_LIMITE_POR_MINUTO", "").strip()
+    if not bruto:
+        return LIMITE_PADRAO_POR_MINUTO
+    try:
+        valor = int(bruto)
+    except ValueError:
+        valor = 0
+    if valor <= 0:
+        log.warning("OBS_MCP_LIMITE_POR_MINUTO invalido (%r); usando o padrao %d", bruto, LIMITE_PADRAO_POR_MINUTO)
+        return LIMITE_PADRAO_POR_MINUTO
+    return valor
+
+
 class LimiteDeTaxa:
     """Janela deslizante de 60 s por cliente (IP com hash, nunca guardado em claro) e um teto global."""
 
     def __init__(self, app, por_minuto: int | None = None, global_por_minuto: int = 1200):
         self.app = app
-        self.por_minuto = int(por_minuto or os.environ.get("OBS_MCP_LIMITE_POR_MINUTO", 60))
+        self.por_minuto = int(por_minuto) if por_minuto else _limite_da_env()
         self.global_por_minuto = global_por_minuto
         self._janelas: dict[str, list[float]] = {}
         self._global: list[float] = []
@@ -196,7 +214,12 @@ class LimiteDeTaxa:
 
     def _cliente(self, scope) -> str:
         cab = dict(scope.get("headers") or [])
-        ip = (cab.get(b"x-forwarded-for", b"").split(b",")[-1].strip()
+        # O serviço roda atrás do proxy do Render, então quem aparece em
+        # scope["client"] é o proxy, não o visitante. O X-Forwarded-For lista
+        # a cadeia a partir do cliente: só o primeiro salto é o IP dele. Os
+        # demais são proxies da cadeia; usar o último agruparia todos os
+        # visitantes atrás do mesmo proxy numa janela só.
+        ip = (cab.get(b"x-forwarded-for", b"").split(b",")[0].strip()
               or (scope.get("client") or ("?",))[0].encode())
         return hashlib.sha256(self._sal + ip).hexdigest()[:16]
 

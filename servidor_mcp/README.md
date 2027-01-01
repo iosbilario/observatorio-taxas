@@ -114,8 +114,8 @@ licença; isso vale para quem redistribuir as respostas.
 - Somente leitura: nenhuma ferramenta grava, envia ou paga nada.
 - Validação por esquema (Pydantic) e nas funções; corpo de requisição até 64 KB.
 - Até 500 pontos por série e 256 KB por resposta.
-- Limite de taxa: 60 requisições/min por cliente e 1.200/min no total; `/health` fica de fora.
-- Cliente identificado por hash do IP com sal aleatório, só em memória, por até 60 s. O IP não é gravado.
+- Limite de taxa: 120 requisições/min por cliente e 1.200/min no total; `/health` fica de fora. Ajustável por `OBS_MCP_LIMITE_POR_MINUTO`.
+- Cliente identificado por hash do IP com sal aleatório, só em memória, por até 60 s. O IP não é gravado. Atrás do proxy do Render, o IP do cliente é o primeiro salto do `X-Forwarded-For`; os demais saltos são proxies e não definem o cliente.
 - Logs: nome da ferramenta, resultado, bytes e tempo. Sem parâmetros, sem IP, sem log de acesso do uvicorn (`--no-access-log`).
 - Proteção contra DNS rebinding quando `OBS_MCP_HOSTS` é definido.
 - Imagem com usuário sem privilégios, dependências com hash (`requirements.txt`).

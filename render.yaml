@@ -27,7 +27,7 @@ services:
       - key: OBS_MCP_CACHE_SEG
         value: "600"
       - key: OBS_MCP_LIMITE_POR_MINUTO
-        value: "60"
+        value: "120"
       # Preencher com o host público depois do primeiro deploy, ex.:
       # observatorio-taxas-mcp.onrender.com
       - key: OBS_MCP_HOSTS
