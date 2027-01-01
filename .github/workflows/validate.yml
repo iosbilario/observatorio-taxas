@@ -123,3 +123,109 @@ jobs:
 
       - name: Testes do servidor MCP
         run: '"$RUNNER_TEMP/mcp/bin/python" -m unittest discover -s servidor_mcp/tests -t . -v'
+
+  # Prévia do site gerado pelo PR. Tenta publicar a geração num projeto de
+  # preview do Cloudflare Pages com os secrets que o repo já tem (os do
+  # deploy-admin.yml); se o token não tiver o escopo de Pages, a prévia
+  # sai como artefato deste run e o comentário no PR aponta para ele.
+  # O job de navegador não gera capturas: ele só aprova ou reprova no log,
+  # por isso a prévia é o site gerado, e não uma galeria de telas.
+  # Job separado de propósito, para a tentativa de publicar a prévia
+  # nunca reprovar a validação do PR.
+  previa:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0       # versao.json e /historico/ saem do git log
+
+      - name: Setup Python
+        # Mesmo SHA do monitor.yml.
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Gerar o site em docs/
+        run: |
+          pip install --require-hashes -r requirements.txt
+          python scripts/build_site.py
+
+      - name: Tentar publicar a prévia no Cloudflare Pages
+        id: nuvem
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          # Cria o projeto de preview se ele ainda não existir; se já
+          # existir, o erro é ignorado e quem decide é o deploy abaixo.
+          npx --yes wrangler@4.177.0 pages project create observatorio-taxas-previa --production-branch main > previa-nuvem.log 2>&1
+          npx --yes wrangler@4.177.0 pages deploy docs --project-name observatorio-taxas-previa --branch "pr-${{ github.event.pull_request.number }}" --commit-dirty=true >> previa-nuvem.log 2>&1
+          status=$?
+          cat previa-nuvem.log
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' previa-nuvem.log | tail -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          if [ "$status" -eq 0 ] && [ -n "$url" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+
+      - name: Guardar o site gerado como artefato da prévia
+        id: artefato
+        if: steps.nuvem.outputs.ok != 'true'
+        # Pinado por SHA de commit (supply-chain). Tag: v4.3.1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-previa-pr-${{ github.event.pull_request.number }}
+          path: docs
+          include-hidden-files: true   # .well-known/security.txt
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Comentar a prévia no PR
+        # Pinado por SHA de commit (supply-chain). Tag: v7.0.1
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          PREVIA_OK: ${{ steps.nuvem.outputs.ok }}
+          PREVIA_URL: ${{ steps.nuvem.outputs.url }}
+          ARTEFATO_URL: ${{ steps.artefato.outputs.artifact-url }}
+        with:
+          script: |
+            const marcador = '<!-- previa-do-pr -->';
+            let corpo;
+            if (process.env.PREVIA_OK === 'true') {
+              corpo = `${marcador}\nPrévia deste PR no Cloudflare Pages: ${process.env.PREVIA_URL}\n\nA prévia mostra o site gerado por este PR. Ela é substituída a cada push novo nesta branch.`;
+            } else {
+              corpo = `${marcador}\nPrévia deste PR: o token da Cloudflare deste repositório não tem o escopo de Pages, então o site gerado saiu como artefato deste run: ${process.env.ARTEFATO_URL}\n\nLimite desta prévia: ela não é navegável no navegador. Baixe o artefato, descompacte e sirva a pasta localmente para conferir as páginas. O job de navegador do validate não gera capturas, ele só aprova ou reprova no log, por isso não há galeria de telas para anexar aqui.`;
+            }
+            const { data: comentarios } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const anterior = comentarios.find((c) => c.body && c.body.includes(marcador));
+            if (anterior) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: anterior.id,
+                body: corpo,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: corpo,
+              });
+            }

@@ -76,6 +76,19 @@ jobs:
           path: docs
           include-hidden-files: true   # .well-known/security.txt
 
+      # Cópia da geração publicada, guardada por 90 dias. É ela que o
+      # workflow rollback.yml baixa e republica quando uma publicação
+      # ruim precisa sair do ar sem esperar uma geração nova.
+      - name: Guardar o site gerado para rollback
+        # Pinado por SHA de commit (supply-chain). Tag: v4.3.1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-publicado
+          path: docs
+          include-hidden-files: true   # .well-known/security.txt
+          retention-days: 90
+          if-no-files-found: error
+
   publicar:
     needs: gerar
     runs-on: ubuntu-latest

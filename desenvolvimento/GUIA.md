@@ -304,6 +304,13 @@ a conta continuarem ativas.
 
 ## Como voltar atrás
 
+**Uma publicação ruim precisa sair do ar já:** em **Actions → rollback → Run
+workflow**, informe o ID do run do `deploy` com a última geração boa. O
+`deploy.yml` guarda o site de cada publicação no artefato `site-publicado`
+daquele run, por 90 dias, e o rollback baixa esse artefato e republica
+exatamente aquela geração, sem gerar o site de novo. Depois corrija a causa
+na `main`, senão o próximo deploy traz o problema de volta.
+
 **Um PR deixou o site errado:** reverta o merge na `main`. O push da reversão
 dispara o `deploy.yml`, que gera e publica o site sem a mudança.
 
