@@ -155,6 +155,34 @@ class TestRodape(unittest.TestCase):
         self.assertLess(secao.index("certificates.theodi.org"),
                         secao.index(selo))
 
+    def test_selo_refy_tem_entrada_completa_na_pagina_de_selos(self):
+        # A página /selos/ reúne as entradas completas de cada selo,
+        # com nota, data e o que a auditoria mede; a da home é só a
+        # fileira dos selos em imagem. A entrada do Refy fecha a seção
+        # Selos, depois da entrada da SMPED, com o mesmo selo em
+        # hotlink da home e o relatório como destino. A origem da
+        # imagem precisa estar no img-src da própria página, senão a
+        # CSP bloqueia o selo como bloqueou no rodapé (PR #328); a
+        # varredura geral dessa regra fica em tests/test_csp.py.
+        relatorio = ("https://refy.design/en/docs/conformance-audit"
+                     "#observatoriodetaxas")
+        selo = "https://refy.design/auditorias/observatoriodetaxas.svg"
+        pagina = (DOCS / "selos" / "index.html").read_text(encoding="utf-8")
+        secao = pagina.split('aria-labelledby="selos-t"')[1]
+        secao = secao.split("</section>")[0]
+        self.assertIn("<h3>Refy, conformidade com o sistema de design</h3>",
+                      secao)
+        self.assertIn(f'src="{selo}"', secao)
+        self.assertIn(f'href="{relatorio}"', secao)
+        self.assertIn("73,6", secao)
+        self.assertLess(secao.index("Selo de Acessibilidade Digital "
+                                    "da SMPED"),
+                        secao.index("Refy, conformidade"))
+        csp = pagina.split('http-equiv="Content-Security-Policy"')[1]
+        csp = csp.split("/>")[0]
+        img_src = csp.split("img-src ")[1].split(";")[0]
+        self.assertIn("https://refy.design", img_src)
+
     def test_rodape_fora_da_impressao_digital_do_sitemap(self):
         import render_index
         html = (DOCS / "sobre" / "index.html").read_text(encoding="utf-8")
