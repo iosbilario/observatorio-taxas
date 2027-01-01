@@ -87,8 +87,12 @@ Feito no código, sem painel:
 
 Health Checks da Cloudflare é recurso de plano pago e fica de fora.
 O substituto gratuito é `scripts/verificar_saude.py`: confere site no
-ar, coleta pelo carimbo público, admin fechada deslogada e reações
-respondendo, e sai com erro quando algo está fora. Quem chama de hora
+ar, coleta pelo carimbo público, admin fechada deslogada, reações
+respondendo e o servidor MCP respondendo no `/health`, e sai com erro
+quando algo está fora. A conferência do MCP espera ele acordar, porque
+ele roda no plano gratuito do Render e dorme sem uso: são até 90
+segundos por chamada, com nova tentativa antes de acusar problema,
+para sono não virar alarme de queda. Quem chama de hora
 em hora é o agendador do Muse ou um workflow do GitHub, e o aviso
 chega ao Leandro pelo chat ou pelo e-mail do GitHub.
 

@@ -50,14 +50,14 @@ a pasta de build, fora do Git.
 ```
 observatorio-taxas/
 ├── .github/workflows/
-│   ├── monitor.yml          # tentativas de hora em hora: coleta → commit de data/
+│   ├── monitor.yml          # tentativas de hora em hora, teto de 15 min: coleta → commit de data/
 │   ├── deploy.yml           # gera o site e publica no Pages (push na main e fim de cada coleta)
 │   ├── validate.yml         # em pull request: gera o site e roda os testes (não toca na coleta)
 │   ├── indexnow.yml         # avisa buscadores das URLs alteradas, após o deploy
-│   ├── taxas-juros.yml      # coleta semanal (quartas): taxas de juros por instituição, do Olinda
-│   ├── combustiveis.yml     # coleta aos sábados e terças: preços de combustíveis, da ANP
+│   ├── taxas-juros.yml      # coleta semanal (quartas), teto de 15 min: taxas de juros por instituição, do Olinda
+│   ├── combustiveis.yml     # coleta aos sábados e terças, teto de 10 min: preços de combustíveis, da ANP
 │   ├── mcp-acordado.yml     # a cada 5 minutos: chama o /health do servidor MCP para ele não dormir
-│   ├── backlinks.yml        # coleta semanal (segundas): quem cita o Observatório, via Bing Webmaster
+│   ├── backlinks.yml        # coleta semanal (segundas), teto de 10 min: quem cita o Observatório, via Bing Webmaster
 │   └── datasets-mensal.yml  # mensal (dia 5): republica o pacote de dados no Kaggle e no Hugging Face
 ├── .github/FUNDING.yml      # botão Sponsor → /apoie/
 ├── config.yml               # séries monitoradas, GoatCounter, IndexNow
