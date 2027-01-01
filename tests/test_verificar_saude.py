@@ -124,6 +124,54 @@ class VerificarSaude(unittest.TestCase):
         self.assertTrue(any("admin deslogada" in p for p in problemas))
         self.assertTrue(any("API da admin" in p for p in problemas))
 
+    def test_mcp_dormindo_acorda_na_segunda_tentativa(self):
+        chamadas = {"mcp": 0}
+
+        def buscar_dormindo(url, origem=None):
+            if url.startswith(vs.MCP):
+                chamadas["mcp"] += 1
+                if chamadas["mcp"] == 1:
+                    # Render gratuito acordando: a primeira chamada
+                    # não responde 200, a segunda já encontra o
+                    # serviço de pé.
+                    return 503, b""
+            return buscar_ok(url, origem)
+        self.assertEqual(vs.verificar(AGORA, buscar_dormindo), [])
+        self.assertEqual(chamadas["mcp"], 2)
+
+    def test_mcp_fora_de_verdade_aparece(self):
+        chamadas = {"mcp": 0}
+
+        def buscar_mcp_fora(url, origem=None):
+            if url.startswith(vs.MCP):
+                chamadas["mcp"] += 1
+                return 503, b""
+            return buscar_ok(url, origem)
+        problemas = vs.verificar(AGORA, buscar_mcp_fora)
+        self.assertTrue(any("servidor MCP" in p for p in problemas))
+        # Falhou nas duas tentativas antes de virar problema.
+        self.assertEqual(chamadas["mcp"], 2)
+
+    def test_busca_do_mcp_usa_timeout_generoso(self):
+        capturado = {}
+        buscar_original = vs.buscar
+
+        def buscar_capturando(url, origem=None, timeout=20, tentativas=3):
+            capturado.update(
+                url=url, timeout=timeout, tentativas=tentativas)
+            return 200, b"ok", {}
+        vs.buscar = buscar_capturando
+        try:
+            status, _corpo, _cab = vs.buscar_mcp(f"{vs.MCP}/health")
+        finally:
+            vs.buscar = buscar_original
+        self.assertEqual(status, 200)
+        self.assertEqual(capturado["url"], f"{vs.MCP}/health")
+        self.assertEqual(capturado["timeout"], vs.TIMEOUT_MCP_SEGUNDOS)
+        # Generoso de verdade: bem acima dos 20 segundos da busca comum,
+        # na ordem do minuto que o Render gratuito leva para acordar.
+        self.assertGreaterEqual(capturado["timeout"], 60)
+
     def test_site_fora_e_admin_aberta_aparecem(self):
         def buscar_ruim(url, origem=None):
             if url == vs.SITE + "/":

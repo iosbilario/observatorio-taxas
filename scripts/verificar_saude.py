@@ -3,9 +3,10 @@
 
 Confere, sem credencial nenhuma, se o site principal responde, se a
 admin privada continua fechada para quem não logou, se as reações
-respondem e se a coleta não parou, pelo carimbo conferido_em do
-meta.json público. Sai com código 1 quando algo está fora do esperado,
-para o agendador que chamar isto poder avisar. Não grava nada.
+respondem, se o servidor MCP responde e se a coleta não parou, pelo
+carimbo conferido_em do meta.json público. Sai com código 1 quando
+algo está fora do esperado, para o agendador que chamar isto poder
+avisar. Não grava nada.
 """
 from __future__ import annotations
 
@@ -21,6 +22,12 @@ from datetime import datetime, timezone
 SITE = "https://observatoriodetaxas.tec.br"
 ADMIN = "https://admin.observatoriodetaxas.tec.br"
 REACOES = "https://reacoes.observatoriodetaxas.tec.br"
+MCP = "https://observatorio-taxas-mcp.onrender.com"
+# O MCP roda no plano gratuito do Render e dorme sem uso: acordar leva
+# cerca de 1 minuto (é o mesmo teto de 90 segundos que o workflow
+# mcp-acordado usa no curl ao /health). Timeout curto ou tentativa
+# única confundiriam sono com queda e a rotina horária apitaria à toa.
+TIMEOUT_MCP_SEGUNDOS = 90
 # A coleta tenta de hora em hora e o carimbo de conferência anda no
 # máximo a cada 6 horas. Passou de 13 horas sem conferência, parou.
 LIMITE_COLETA_HORAS = 13
@@ -52,7 +59,8 @@ def _cabecalhos(resposta) -> dict[str, str]:
     return {str(chave).lower(): str(valor) for chave, valor in itens}
 
 
-def buscar(url: str, origem: str | None = None) -> tuple[int, bytes, dict]:
+def buscar(url: str, origem: str | None = None, timeout: int = 20,
+           tentativas: int = 3) -> tuple[int, bytes, dict]:
     cabecalhos = {"User-Agent": "observatorio-verificar-saude"}
     if origem:
         cabecalhos["Origin"] = origem
@@ -65,17 +73,24 @@ def buscar(url: str, origem: str | None = None) -> tuple[int, bytes, dict]:
     abridor = urllib.request.build_opener(SemRedirecionar)
     # Falha de rede isolada não é queda: tenta de novo antes de acusar,
     # para o alerta de hora em hora não disparar por um soluço.
-    for tentativa in range(3):
+    for tentativa in range(tentativas):
         try:
-            with abridor.open(pedido, timeout=20) as resposta:
+            with abridor.open(pedido, timeout=timeout) as resposta:
                 return resposta.status, ler_comeco(resposta), _cabecalhos(resposta)
         except urllib.error.HTTPError as erro:
             return erro.code, ler_comeco(erro), _cabecalhos(erro)
         except (urllib.error.URLError, TimeoutError, OSError,
                 http.client.HTTPException):
-            if tentativa < 2:
+            if tentativa < tentativas - 1:
                 time.sleep(1)
     return 0, b"", {}
+
+
+def buscar_mcp(url: str, origem: str | None = None) -> tuple[int, bytes, dict]:
+    # Como buscar, mas com o timeout generoso que o Render gratuito
+    # pede para acordar (TIMEOUT_MCP_SEGUNDOS) e só 2 tentativas de
+    # rede, para a espera total continuar comportada.
+    return buscar(url, origem, timeout=TIMEOUT_MCP_SEGUNDOS, tentativas=2)
 
 
 def _desempacotar(resultado) -> tuple[int, bytes, dict[str, str]]:
@@ -208,10 +223,32 @@ def verificar(agora: datetime | None = None, buscar_fn=buscar) -> list[str]:
             return f"reações responderam {status}, esperado 200"
         return None
 
+    # Com a busca padrão, o MCP é chamado pela variante de timeout
+    # generoso (buscar_mcp). Quem injeta uma busca própria (os testes)
+    # a usa para todos os endereços, MCP incluído.
+    buscar_mcp_fn = buscar_mcp if buscar_fn is buscar else buscar_fn
+
+    def servidor_mcp() -> str | None:
+        status, _, _cab = _desempacotar(buscar_mcp_fn(f"{MCP}/health"))
+        if status != 200:
+            return f"servidor MCP respondeu {status}, esperado 200"
+        return None
+
     for avaliar in (site_principal, meta, admin_raiz, admin_api, reacoes):
         problema = checar(avaliar)
         if problema is not None:
             problemas.append(problema)
+
+    # O MCP fora do checar comum de propósito: ele já espera acordando
+    # dentro de cada chamada (timeout generoso na busca), então basta
+    # uma nova tentativa antes de declarar problema. Três rodadas como
+    # as outras checagens multiplicariam a espera à toa.
+    problema_mcp = servidor_mcp()
+    if problema_mcp is not None:
+        time.sleep(1)
+        problema_mcp = servidor_mcp()
+    if problema_mcp is not None:
+        problemas.append(problema_mcp)
 
     return problemas
 
@@ -222,7 +259,7 @@ def main() -> int:
         for problema in problemas:
             print(f"PROBLEMA: {problema}", file=sys.stderr)
         return 1
-    print("Observatório saudável: site, coleta, admin fechada e reações respondendo.")
+    print("Observatório saudável: site, coleta, admin fechada, reações e MCP respondendo.")
     return 0
 
 
