@@ -1,6 +1,6 @@
 # ============================================================================
-# validate.yml — Validação de pull requests (SEO, dados estruturados e
-# regressão dos cálculos).
+# validate.yml — Validação de pull requests (SEO, dados estruturados,
+# regressão dos cálculos, links do site gerado e teste em navegador).
 #
 # Independente do monitor.yml: roda só em PR e sob demanda, com permissão de
 # leitura, sem commit e sem push. Uma falha aqui bloqueia (se você exigir o
@@ -55,6 +55,39 @@ jobs:
 
       - name: Testes sobre o site gerado
         run: python -m unittest discover -s tests -v
+
+  # O site gerado num Chromium headless: erro de console, pedido ao próprio
+  # site com 4xx/5xx, embed estreito, celular e inglês (scripts/smoke_navegador.py).
+  # Lock próprio, para o job de testes não baixar o Playwright.
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        # Pinado por SHA de commit (supply-chain). Tag: v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0       # versao.json e /historico/ saem do git log
+
+      - name: Setup Python
+        # Mesmo SHA do monitor.yml.
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Gerar o site em docs/
+        run: |
+          pip install --require-hashes -r requirements.txt
+          python scripts/build_site.py
+
+      - name: Instalar o Playwright e o Chromium headless
+        run: |
+          pip install --require-hashes -r requirements-navegador.txt
+          python -m playwright install --only-shell chromium
+
+      - name: Testar as páginas principais no navegador
+        run: python scripts/smoke_navegador.py
 
   # Servidor MCP: ambiente próprio (servidor_mcp/requirements.txt), sem rede,
   # sobre data/ do repositório. Não afeta a coleta nem o site.

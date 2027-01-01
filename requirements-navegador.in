@@ -1,0 +1,6 @@
+# Dependências do teste de navegador (scripts/smoke_navegador.py), separadas
+# do lock do site para o build e a coleta não baixarem o Playwright.
+# O requirements-navegador.txt é o LOCK derivado (versões exatas + hashes):
+#   pip-compile --generate-hashes requirements-navegador.in
+# O navegador em si vem de: python -m playwright install --only-shell chromium
+playwright
