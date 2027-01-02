@@ -18,11 +18,12 @@
    Refy (--card-background, --card-radius, --surface, --line) na leitura
    do Tema Vidro que o tema.css faz deles, e a tipografia é a do tema
    (título na fonte de títulos do site, descrição em --ink-2). O slot
-   `leading` da família (avatar ou ícone à esquerda) fica fora: os
-   destinos da página de links não têm avatar, e inventar um ícone por
-   destino seria enfeite, não o padrão. A variante `dashed` (criar novo)
-   também fica fora, porque nenhum destino da página é uma ação de
-   criação.
+   `leading` da família (ícone à esquerda) entrou em 02/01/2027, a
+   pedido do dono: um ícone por destino da página de links, no mesmo
+   desenho dos ícones do site (traço para jornal, globo e calculadora;
+   marca em preenchimento para Flipboard, LinkedIn e Kaggle), sobre um
+   disco na cor de destaque. A variante `dashed` (criar novo) fica
+   fora, porque nenhum destino da página é uma ação de criação.
 
    Validação no Refy (02/01/2027): o componente de referência em TSX
    com as props usadas aqui (title, description, eyebrow, current e
@@ -56,6 +57,19 @@
 .navcard:focus-visible {
   outline: 2px solid var(--carimbo);
   outline-offset: 2px;
+}
+.navcard-leading {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--carimbo) 14%, transparent);
+  color: var(--carimbo);
+}
+.navcard-leading svg {
+  display: block;
 }
 .navcard-texto {
   display: grid;

@@ -37,14 +37,16 @@ def cartoes() -> list[dict]:
     saida = []
     for m in re.finditer(
             r'<a class="(navcard[^"]*)" href="([^"]+)"([^>]*)>'
+            r'<span class="navcard-leading"[^>]*>(.*?)</span>'
             r'<span class="navcard-texto">(.*?)</span>'
             r'<span class="navcard-seta"', html(), re.S):
-        corpo = m.group(4)
+        corpo = m.group(5)
         titulo = re.search(r'navcard-titulo">(.*?)</span>', corpo).group(1)
         desc = re.search(r'navcard-desc">(.*?)</span>', corpo).group(1)
         olho = re.search(r'navcard-eyebrow">(.*?)</span>', corpo)
         saida.append({"classes": m.group(1), "href": m.group(2),
-                      "attrs": m.group(3), "titulo": titulo, "desc": desc,
+                      "attrs": m.group(3), "icone": m.group(4),
+                      "titulo": titulo, "desc": desc,
                       "eyebrow": olho.group(1) if olho else ""})
     return saida
 
@@ -142,6 +144,55 @@ class TestPaginaLinks(unittest.TestCase):
         proprios = [s for s in scripts if "links" in s]
         self.assertEqual(proprios, [])
         self.assertLess(len(corpo.encode("utf-8")), 60_000)
+
+    def test_pagina_limpa_sem_chrome_do_site(self):
+        # Pedido do dono em 02/01/2027: /links/ não renderiza o menu
+        # do cabeçalho nem os links do rodapé. Ficam só o bloco
+        # próprio (marca, nome e descrição), os cartões e o rodapé
+        # próprio com a linha informativa curta. A página entra em
+        # SEM_CHROME do sync_nav, com os marcadores vazios.
+        import sync_nav
+        self.assertIn("links/index.html", sync_nav.SEM_CHROME)
+        corpo = html()
+        self.assertNotIn('class="nav-site"', corpo)
+        self.assertNotIn("nav-itens", corpo)
+        self.assertNotIn("Navegação principal", corpo)
+        self.assertNotIn('class="rodape-site"', corpo)
+        self.assertNotIn("rodape-coluna", corpo)
+        self.assertNotIn("rodape-redes", corpo)
+        bloco_nav = corpo.split("<!-- nav:start -->")[1].split("<!-- nav:end -->")[0]
+        self.assertNotIn("<header", bloco_nav)
+        self.assertNotIn("<a ", bloco_nav)
+        rodape = re.search(r"<footer\b.*?</footer>", corpo, re.S).group(0)
+        self.assertIn("Conteúdo informativo, sem caráter de "
+                      "recomendação financeira.", rodape)
+        self.assertNotIn("<a ", rodape)
+        # E as outras páginas continuam com cabeçalho e rodapé.
+        for rel in ("index.html", "sobre/index.html"):
+            outra = (DOCS / rel).read_text(encoding="utf-8")
+            self.assertIn('class="nav-site"', outra, rel)
+            self.assertIn('class="rodape-site"', outra, rel)
+
+    def test_cada_cartao_tem_o_seu_icone_no_slot_leading(self):
+        cs = cartoes()
+        self.assertEqual(len(cs), len(bl.LINKS_FIXOS) + 1)
+        icones = []
+        for c in cs:
+            with self.subTest(titulo=c["titulo"]):
+                self.assertIn("<svg", c["icone"])
+                self.assertIn('viewBox="0 0 24 24"', c["icone"])
+                icones.append(c["icone"])
+        # Um ícone por destino, todos distintos.
+        self.assertEqual(len(icones), len(set(icones)))
+        por_titulo = {c["titulo"]: c["icone"] for c in cs}
+        # Marcas com o mesmo caminho do conjunto social do rodapé.
+        rodape = (ROOT / "partials" / "rodape.html").read_text(encoding="utf-8")
+        for titulo in ("Revista no Flipboard", "LinkedIn"):
+            caminho = re.search(r'<path d="([^"]+)"', por_titulo[titulo]).group(1)
+            self.assertIn(f'<path d="{caminho}"/>', rodape, titulo)
+        # O Kaggle leva a marca K (caminho em preenchimento próprio).
+        self.assertIn('fill="currentColor"', por_titulo["Dataset no Kaggle"])
+        self.assertIn("<path", por_titulo["Dataset no Kaggle"])
 
     def test_voz_do_projeto(self):
         corpo = html().split('<ul class="links-lista">')[1].split("</ul>")[0]

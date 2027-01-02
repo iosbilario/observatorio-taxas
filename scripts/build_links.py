@@ -17,6 +17,18 @@ Componentes, pelo sistema de desenho do site:
   - o slot da última notícia usa a variante de destaque da família
     (o `current` do NavCard: borda e fundo na cor primária), porque ele
     é o destino em evidência da página;
+  - cada cartão usa o slot `leading` da família, com um ícone por
+    destino em ICONES: jornal para a última notícia, globo para o
+    Site e calculadora para as Calculadoras, em traço, e as marcas
+    do Flipboard, do LinkedIn e do Kaggle (o K), em preenchimento.
+    Os caminhos do Flipboard e do LinkedIn são os mesmos que o
+    conjunto social do rodapé já usa (partials/rodape.html);
+  - a página é limpa, sem o chrome do site: ela entra em SEM_CHROME
+    de scripts/sync_nav.py, então o sincronizador não replica nela
+    nem o bloco do cabeçalho (menu de navegação e controles) nem o
+    bloco de links do rodapé. Ficam só o bloco próprio da página
+    (marca, nome e descrição), os cartões e o rodapé próprio, com a
+    linha informativa curta;
   - o cabeçalho da página usa a marca do site (o mesmo traço do header
     de navegação) e a tipografia que o tema.css entrega a todas as
     páginas (IBM Plex Serif nos títulos, Source Sans 3 no texto, via
@@ -88,6 +100,50 @@ LINKS_FIXOS = [
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho",
          "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 
+# Ícone de cada destino, no slot `leading` do NavCard. Um por chave de
+# destino (a notícia usa a chave "ultima-noticia"). Traço para os
+# genéricos (jornal, globo e calculadora, no mesmo desenho de traço
+# dos ícones do site) e preenchimento para as marcas: os caminhos do
+# Flipboard e do LinkedIn são os do conjunto social do rodapé
+# (partials/rodape.html) e o do Kaggle é a letra K da marca.
+_TRACO = ('fill="none" stroke="currentColor" stroke-width="2" '
+          'stroke-linecap="round" stroke-linejoin="round"')
+ICONES = {
+    "ultima-noticia": (
+        f'<svg viewBox="0 0 24 24" width="22" height="22" {_TRACO} '
+        'aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 '
+        '2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path '
+        'd="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>'),
+    "site": (
+        f'<svg viewBox="0 0 24 24" width="22" height="22" {_TRACO} '
+        'aria-hidden="true" focusable="false"><circle cx="12" cy="12" '
+        'r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 '
+        '0-20"/><path d="M2 12h20"/></svg>'),
+    "calculadoras": (
+        f'<svg viewBox="0 0 24 24" width="22" height="22" {_TRACO} '
+        'aria-hidden="true" focusable="false"><rect width="16" '
+        'height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path '
+        'd="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/>'
+        '<path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/>'
+        '<path d="M12 18h.01"/><path d="M8 18h.01"/></svg>'),
+    "flipboard": (
+        '<svg viewBox="0 0 24 24" width="22" height="22" '
+        'fill="currentColor" aria-hidden="true" focusable="false">'
+        '<path d="M0 0v24h24V0zm19.2 9.6h-4.8v4.8H9.6v4.8H4.8V4.8h14.4z"/></svg>'),
+    "linkedin": (
+        '<svg viewBox="0 0 24 24" width="22" height="22" '
+        'fill="currentColor" aria-hidden="true" focusable="false">'
+        '<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 '
+        '0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 '
+        '3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 '
+        '1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>'),
+    "kaggle": (
+        '<svg viewBox="0 0 24 24" width="22" height="22" '
+        'fill="currentColor" aria-hidden="true" focusable="false">'
+        '<path d="M3.5 3h3.4v6.9L13.6 3h4.1l-6.8 8.6 7.5 9.4h-4l-5.3-7.4'
+        '-2.2 2.8V21H3.5z"/></svg>'),
+}
+
 
 def e(s: str) -> str:
     return html.escape(str(s), quote=True)
@@ -119,7 +175,10 @@ def navcard(titulo: str, descricao: str, href: str, chave: str,
     alvo = ' target="_blank" rel="noopener noreferrer"' if externo else ""
     olho = (f'<span class="navcard-eyebrow">{e(eyebrow)}</span>'
             if eyebrow else "")
+    icone = (f'<span class="navcard-leading" aria-hidden="true">'
+             f'{ICONES[chave]}</span>')
     return (f'<li><a class="{classes}" href="{e(com_utm(href, chave))}"{alvo}>'
+            f'{icone}'
             f'<span class="navcard-texto">{olho}'
             f'<span class="navcard-titulo">{e(titulo)}</span>'
             f'<span class="navcard-desc">{e(descricao)}</span></span>'

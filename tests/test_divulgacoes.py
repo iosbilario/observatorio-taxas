@@ -252,7 +252,10 @@ class Publicado(unittest.TestCase):
         n = 0
         for p in DOCS.rglob("*.html"):
             rel = p.relative_to(DOCS).as_posix()
-            if rel in ("embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html"):
+            # links/index.html fora do link visível: página de bio sem
+            # rodapé (SEM_CHROME do sync_nav); o autodiscovery no
+            # <head> ela mantém, pelo bloco de ícones.
+            if rel in ("embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html", "links/index.html"):
                 continue
             html = p.read_text(encoding="utf-8")
             head = html.split("</head>", 1)[0]

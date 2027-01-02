@@ -86,6 +86,18 @@ IGNORADAS = {
         "redirecionamento para a admin privada; sem nav nem rodapé",
 }
 
+# Sincronizadas, mas sem o chrome do site, e por motivo: recebem as
+# garantias de <head> (tema, ícones, CSP, folhas dos componentes),
+# mas não o bloco do cabeçalho nem o bloco de links do rodapé. Os
+# marcadores das duas regiões ficam vazios nessas páginas.
+SEM_CHROME = {
+    "links/index.html":
+        "página de bio (/links/): página limpa, só com o bloco "
+        "próprio dela e os cartões de destino, sem o menu do "
+        "cabeçalho nem os links do rodapé (pedido do dono em "
+        "02/01/2027)",
+}
+
 
 def chave_ativa(rel: str) -> str | None:
     """Qual item do menu representa esta página. None = nenhum."""
@@ -695,25 +707,45 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = versiona_arquivos(html)
     html = garante_hreflang(html, rel)
 
-    novo_bloco = bloco(corpo, prefixo, chave_ativa(rel), lang_href(rel, prefixo))
-    html = re.sub(
-        re.escape(INICIO) + r".*?" + re.escape(FIM),
-        lambda _: novo_bloco,          # lambda: o bloco tem \1, \g e afins
-        html,
-        count=1,
-        flags=re.S,
-    )
-
-    if rodape is not None:
-        html = garante_marcadores_rodape(html, rel)
-        novo_rodape = bloco_rodape(rodape, prefixo, ano or date.today().year)
+    if rel in SEM_CHROME:
+        # Página limpa: os marcadores ficam, o conteúdo dos dois
+        # blocos não. O rodapé próprio da página (fora dos
+        # marcadores) não é tocado.
         html = re.sub(
-            re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
-            lambda _: novo_rodape,
+            re.escape(INICIO) + r".*?" + re.escape(FIM),
+            lambda _: f"{INICIO}\n{FIM}",
             html,
             count=1,
             flags=re.S,
         )
+        if RODAPE_INICIO in html:
+            html = re.sub(
+                re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
+                lambda _: f"{RODAPE_INICIO}\n{RODAPE_FIM}",
+                html,
+                count=1,
+                flags=re.S,
+            )
+    else:
+        novo_bloco = bloco(corpo, prefixo, chave_ativa(rel), lang_href(rel, prefixo))
+        html = re.sub(
+            re.escape(INICIO) + r".*?" + re.escape(FIM),
+            lambda _: novo_bloco,          # lambda: o bloco tem \1, \g e afins
+            html,
+            count=1,
+            flags=re.S,
+        )
+
+        if rodape is not None:
+            html = garante_marcadores_rodape(html, rel)
+            novo_rodape = bloco_rodape(rodape, prefixo, ano or date.today().year)
+            html = re.sub(
+                re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
+                lambda _: novo_rodape,
+                html,
+                count=1,
+                flags=re.S,
+            )
 
     if html == original:
         return False

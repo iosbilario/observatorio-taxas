@@ -35,7 +35,11 @@ class Cobertura(unittest.TestCase):
         for p in DOCS.rglob("*.html"):
             html = p.read_text(encoding="utf-8")
             rel = p.relative_to(DOCS).as_posix()
-            if "<!-- nav:start -->" in html:
+            if rel == "links/index.html":
+                # Página de bio sem chrome (SEM_CHROME do sync_nav):
+                # os marcadores existem, mas o bloco fica vazio.
+                sem.append(rel)
+            elif "<!-- nav:start -->" in html:
                 com_header.append(rel)
                 self.assertRegex(html, r'nav\.css\?v=[0-9a-f]{10}"', rel)
                 self.assertIn('class="nav-site"', html, rel)
@@ -43,7 +47,7 @@ class Cobertura(unittest.TestCase):
                 sem.append(rel)
         # Fora de propósito: os embeds (o header vazaria para o site de
         # terceiros) e a admin antiga (só redirecionamento).
-        self.assertEqual(sorted(sem), ["admin/index.html", "embed-correcao.html", "embed-indice.html", "embed.html"])
+        self.assertEqual(sorted(sem), ["admin/index.html", "embed-correcao.html", "embed-indice.html", "embed.html", "links/index.html"])
         self.assertGreaterEqual(len(com_header), 900)
         self.assertTrue(any(r.startswith("en/") for r in com_header))
 

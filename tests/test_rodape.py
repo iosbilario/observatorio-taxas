@@ -25,9 +25,12 @@ COLUNAS_EN = ("Product", "Documentation", "For AI assistants", "Project")
 
 
 def paginas():
+    # /links/ fica fora: é SEM_CHROME do sync_nav (página de bio limpa,
+    # sem cabeçalho nem rodapé, pedido do dono em 02/01/2027); a
+    # cobertura dela fica em tests/test_links.py.
     for p in sorted(DOCS.rglob("*.html")):
         rel = p.relative_to(DOCS).as_posix()
-        if rel not in sync_nav.IGNORADAS:
+        if rel not in sync_nav.IGNORADAS and rel not in sync_nav.SEM_CHROME:
             yield rel, p.read_text(encoding="utf-8")
 
 

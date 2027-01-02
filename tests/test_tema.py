@@ -11,7 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-FORA = {"embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html"}
+# links/index.html fora: página de bio sem chrome (SEM_CHROME do
+# sync_nav); ela carrega tema.css e tema.js, mas o botão de tema mora
+# no cabeçalho, que ela não tem.
+FORA = {"embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html", "links/index.html"}
 
 
 def paginas():

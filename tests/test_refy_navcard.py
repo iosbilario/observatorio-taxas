@@ -8,9 +8,10 @@ título (eyebrow), seta de avanço à direita e a variante de destaque
 scripts/sync_nav.py, pela presença do componente na página, nunca por
 lista de caminhos, como o Callout e o CodeBlock.
 
-Fora do recorte, registrado na folha: o slot `leading` (avatar ou ícone
-à esquerda), porque os destinos da página de links não têm avatar, e a
-variante `dashed` (criar novo), porque nenhum destino é ação de criação.
+O slot `leading` (ícone à esquerda) entrou em 02/01/2027, a pedido do
+dono, com um ícone por destino da página de links. Fora do recorte,
+registrado na folha: a variante `dashed` (criar novo), porque nenhum
+destino é ação de criação.
 A família não tem tokens próprios na folha vendorizada, então a folha
 usa os tokens de cartão e de superfície do Refy na leitura do Tema
 Vidro (tema.css).
@@ -41,12 +42,13 @@ class TestFolha(unittest.TestCase):
 
     def test_contrato_da_familia(self):
         for trecho in (".navcard", ".navcard-titulo", ".navcard-desc",
-                       ".navcard-eyebrow", ".navcard-seta", ".navcard-atual"):
+                       ".navcard-eyebrow", ".navcard-seta", ".navcard-atual",
+                       ".navcard-leading"):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, self.css)
 
     def test_fora_do_recorte_nao_existe(self):
-        for proibido in (".navcard-dashed", ".navcard-leading"):
+        for proibido in (".navcard-dashed",):
             with self.subTest(proibido=proibido):
                 self.assertNotIn(proibido, self.css)
 
