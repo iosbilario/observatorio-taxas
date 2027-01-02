@@ -66,7 +66,7 @@ PASSOS = (
 # build falha e o site no ar continua sendo o anterior.
 ESSENCIAIS = (
     "index.html", "404.html", "embed.html", "var.html", "sitemap.xml",
-    "feed.xml", "robots.txt", "ads.txt", ".well-known/security.txt",
+    "feed.xml", "sitemap-noticias.xml", "noticias/feed.xml", "robots.txt", "ads.txt", ".well-known/security.txt",
     "openapi.json", "og-image.png", "data/series.json", "data/versao.json",
     "data/busca.json", "data/versoes/index.json",
     "indicadores/index.html", "reajuste/index.html", "noticias/index.html",

@@ -216,6 +216,7 @@ class Noticias(unittest.TestCase):
             f"noticias/{SLUG_IR}/index.html",
             f"noticias/{SLUG_GASOLINA}/index.html",
             "noticias/feed.xml",
+            "sitemap-noticias.xml",
         }
         # O arquivo paginado (30/12/2026): uma página nova a cada
         # POR_PAGINA matérias, a primeira no próprio hub.
@@ -305,8 +306,8 @@ class Noticias(unittest.TestCase):
         tipos = [json.loads(b)["@type"] for b in blocos]
         self.assertIn("NewsArticle", tipos)
         noticia = next(json.loads(b) for b in blocos if json.loads(b)["@type"] == "NewsArticle")
-        self.assertEqual(noticia["datePublished"], "2026-12-14")
-        self.assertEqual(noticia["dateModified"], "2026-12-17")
+        self.assertEqual(noticia["datePublished"], "2026-12-14T12:00:00-03:00")
+        self.assertEqual(noticia["dateModified"], "2026-12-17T12:00:00-03:00")
         self.assertEqual(noticia["url"], URL)
 
     def test_situacao_conta_fontes_e_aviso(self):
@@ -513,7 +514,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.focus)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.focus)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.focus)
-        self.assertIn(f'"image": ["{foto_url}"]', self.focus)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.focus)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
                      "../../focus/", "../../copom/"):
             self.assertIn(f'href="{href}"', self.focus)
@@ -598,7 +599,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ir)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.ir)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.ir)
-        self.assertIn(f'"image": ["{foto_url}"]', self.ir)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.ir)
         # Narração no ar com a matéria: player, duração de 810 segundos
         # (13 min 30 s) e o arquivo na pasta da notícia.
         self.assertIn('<audio preload="none" src="audio.mp3"', self.ir)
@@ -653,7 +654,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.salario)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.salario)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.salario)
-        self.assertIn(f'"image": ["{foto_url}"]', self.salario)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.salario)
         for href in ("../../indicadores/salario-minimo/", "../../indicadores/inpc/",
                      "../../reajuste/", "../../qual-o-salario-minimo-hoje/"):
             self.assertIn(f'href="{href}"', self.salario)
@@ -691,7 +692,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.igp10)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.igp10)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.igp10)
-        self.assertIn(f'"image": ["{foto_url}"]', self.igp10)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.igp10)
         for href in ("../../indicadores/igp-m/", "../../indicadores/igp-di/",
                      "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/"):
             self.assertIn(f'href="{href}"', self.igp10)
@@ -731,7 +732,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.cesta)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.cesta)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.cesta)
-        self.assertIn(f'"image": ["{foto_url}"]', self.cesta)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.cesta)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
                      "../../reajuste/", "../../guias/ipca-igpm-inpc-igpdi/",
                      "../focus-ipca-2026-5-20-por-cento/"):
@@ -757,7 +758,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.artigo)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.artigo)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.artigo)
-        self.assertIn(f'"image": ["{foto_url}"]', self.artigo)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.artigo)
 
     def test_ptax_com_foto_embed_e_conta_aberta(self):
         for trecho in (
@@ -786,7 +787,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ptax)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.ptax)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.ptax)
-        self.assertIn(f'"image": ["{foto_url}"]', self.ptax)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.ptax)
         for href in ("../../indicadores/dolar/", "../../indicadores/dolar-compra/",
                      "../../guias/dolar-ptax/", "../../reajuste/"):
             self.assertIn(f'href="{href}"', self.ptax)
@@ -824,7 +825,7 @@ class Noticias(unittest.TestCase):
         self.assertTrue((DOCS / "noticias" / SLUG_ESCALA / "foto-relogio.jpg").is_file())
         foto_url = f"https://observatoriodetaxas.tec.br/noticias/{SLUG_ESCALA}/foto-relogio.jpg"
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.escala)
-        self.assertIn(f'"image": ["{foto_url}"]', self.escala)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.escala)
         for href in ("../../indicadores/salario-minimo/", "../../indicadores/inpc/",
                      "../../noticias/salario-minimo-2027-1743-reais/", "../../reajuste/"):
             self.assertIn(f'href="{href}"', self.escala)
@@ -880,7 +881,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.ipcs)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.ipcs)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.ipcs)
-        self.assertIn(f'"image": ["{foto_url}"]', self.ipcs)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.ipcs)
         for href in ("../../indicadores/ipca/", "../../indicadores/ipca-12-meses/",
                      "../ipca-15-dezembro-2026-fecha-2026-em-5-08/",
                      "../nova-cesta-ipca-2027-plano-de-saude-maior-peso/",
@@ -1004,7 +1005,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.rpm)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.rpm)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.rpm)
-        self.assertIn(f'"image": ["{foto_url}"]', self.rpm)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.rpm)
         for href in ("../../indicadores/ipca-12-meses/", "../../indicadores/ipca/",
                      "../../indicadores/meta-selic/", "../../copom/", "../../focus/",
                      "../focus-ipca-2026-5-20-por-cento/",
@@ -1073,7 +1074,7 @@ class Noticias(unittest.TestCase):
         self.assertIn(f'<meta property="og:image" content="{foto_url}"/>', self.paf)
         self.assertIn('<meta property="og:image:width" content="1200"/>', self.paf)
         self.assertIn('<meta property="og:image:height" content="675"/>', self.paf)
-        self.assertIn(f'"image": ["{foto_url}"]', self.paf)
+        self.assertIn(f'"image": [{{"@type": "ImageObject", "url": "{foto_url}", "width": 1200, "height": 675}}]', self.paf)
         for href in ("../../indicadores/meta-selic/", "../../indicadores/divida-bruta/",
                      "../../tesouro-direto/",
                      "../rpm-dezembro-2026-ipca-acima-do-teto-em-2027/",
