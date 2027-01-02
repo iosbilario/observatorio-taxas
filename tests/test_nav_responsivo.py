@@ -55,6 +55,8 @@ class HeaderCompacto(unittest.TestCase):
             html = p.read_text(encoding="utf-8")
             if "<!-- nav:start -->" not in html:
                 continue
+            if p.relative_to(DOCS).as_posix() == "links/index.html":
+                continue  # SEM_CHROME do sync_nav: marcadores vazios, sem header
             prefixo = "../" * p.relative_to(DOCS).as_posix().count("/")
             if not re.search(rf'<script src="{re.escape(prefixo)}nav\.js\?v=[0-9a-f]{{10}}" defer></script>', html) \
                     or "data-nav-menu" not in html:

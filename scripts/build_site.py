@@ -57,7 +57,8 @@ PASSOS = (
     "build_pages.py", "build_correcao.py", "build_indicadores.py",
     "build_ferramentas.py", "build_calculadoras.py", "build_guias.py",
     "build_mudancas.py", "build_divulgacoes.py", "build_calendario.py",
-    "build_historico.py", "build_evolucao.py", "render_index.py",
+    "build_historico.py", "build_evolucao.py", "build_links.py",
+    "render_index.py",
     "build_busca.py", "sync_nav.py", "adsense.py", "csp_hashes.py",
     "build_og.py",
 )
@@ -70,6 +71,7 @@ ESSENCIAIS = (
     "openapi.json", "og-image.png", "data/series.json", "data/versao.json",
     "data/busca.json", "data/versoes/index.json",
     "indicadores/index.html", "reajuste/index.html", "noticias/index.html",
+    "links/index.html",
     "en/index.html",
 )
 MINIMO_DE_PAGINAS = 1000

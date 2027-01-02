@@ -175,7 +175,9 @@ class TestPropagacao(unittest.TestCase):
         faltando = []
         for caminho in paginas():
             rel = caminho.relative_to(DOCS).as_posix()
-            if rel in FORA:
+            # /links/ fora: página de bio sem chrome (SEM_CHROME do
+            # sync_nav), sem gatilho nem paleta, que moram no cabeçalho.
+            if rel in FORA or rel == "links/index.html":
                 continue
             html = caminho.read_text(encoding="utf-8")
             for marco in ("data-busca-botao", "data-busca-fundo",

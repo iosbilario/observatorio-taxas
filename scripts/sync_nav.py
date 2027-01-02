@@ -86,6 +86,18 @@ IGNORADAS = {
         "redirecionamento para a admin privada; sem nav nem rodapé",
 }
 
+# Sincronizadas, mas sem o chrome do site, e por motivo: recebem as
+# garantias de <head> (tema, ícones, CSP, folhas dos componentes),
+# mas não o bloco do cabeçalho nem o bloco de links do rodapé. Os
+# marcadores das duas regiões ficam vazios nessas páginas.
+SEM_CHROME = {
+    "links/index.html":
+        "página de bio (/links/): página limpa, só com o bloco "
+        "próprio dela e os cartões de destino, sem o menu do "
+        "cabeçalho nem os links do rodapé (pedido do dono em "
+        "02/01/2027)",
+}
+
 
 def chave_ativa(rel: str) -> str | None:
     """Qual item do menu representa esta página. None = nenhum."""
@@ -425,6 +437,26 @@ def garante_codeblock(html: str, rel: str, prefixo: str) -> str:
     return html.replace("</head>", link + "</head>", 1)
 
 
+def garante_navcard(html: str, rel: str, prefixo: str) -> str:
+    """Folha do padrão NavCard (docs/navcard.css), só onde há cartão.
+
+    O padrão (família NavCard do Refy, portada para a página de links)
+    mora numa folha própria, ligada só nas páginas que têm o componente
+    (.navcard), pelo mesmo critério do Callout e do CodeBlock: a
+    condição é o conteúdo da página, não uma lista de caminhos, e entrar
+    na folha compartilhada mudaria o hash de cache de todas as páginas.
+    Sem comportamento próprio: o cartão é um link comum, então nenhuma
+    página ganha script novo por causa do padrão. Idempotente."""
+    if "navcard.css" in html:
+        return html
+    if 'class="navcard"' not in html and 'class="navcard ' not in html:
+        return html
+    if "</head>" not in html:
+        raise SystemExit(f"{rel} sem </head>")
+    link = f'  <link rel="stylesheet" href="{prefixo}navcard.css" />\n'
+    return html.replace("</head>", link + "</head>", 1)
+
+
 def garante_csp_vlibras(html: str, rel: str) -> str:
     """CSP das páginas PT com painel libera as origens do VLibras.
 
@@ -667,6 +699,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_callout(html, rel, prefixo)
     html = garante_codeblock(html, rel, prefixo)
+    html = garante_navcard(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
     html = garante_csp_face(html, rel)
     html = garante_fita(html, rel)
@@ -674,25 +707,45 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = versiona_arquivos(html)
     html = garante_hreflang(html, rel)
 
-    novo_bloco = bloco(corpo, prefixo, chave_ativa(rel), lang_href(rel, prefixo))
-    html = re.sub(
-        re.escape(INICIO) + r".*?" + re.escape(FIM),
-        lambda _: novo_bloco,          # lambda: o bloco tem \1, \g e afins
-        html,
-        count=1,
-        flags=re.S,
-    )
-
-    if rodape is not None:
-        html = garante_marcadores_rodape(html, rel)
-        novo_rodape = bloco_rodape(rodape, prefixo, ano or date.today().year)
+    if rel in SEM_CHROME:
+        # Página limpa: os marcadores ficam, o conteúdo dos dois
+        # blocos não. O rodapé próprio da página (fora dos
+        # marcadores) não é tocado.
         html = re.sub(
-            re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
-            lambda _: novo_rodape,
+            re.escape(INICIO) + r".*?" + re.escape(FIM),
+            lambda _: f"{INICIO}\n{FIM}",
             html,
             count=1,
             flags=re.S,
         )
+        if RODAPE_INICIO in html:
+            html = re.sub(
+                re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
+                lambda _: f"{RODAPE_INICIO}\n{RODAPE_FIM}",
+                html,
+                count=1,
+                flags=re.S,
+            )
+    else:
+        novo_bloco = bloco(corpo, prefixo, chave_ativa(rel), lang_href(rel, prefixo))
+        html = re.sub(
+            re.escape(INICIO) + r".*?" + re.escape(FIM),
+            lambda _: novo_bloco,          # lambda: o bloco tem \1, \g e afins
+            html,
+            count=1,
+            flags=re.S,
+        )
+
+        if rodape is not None:
+            html = garante_marcadores_rodape(html, rel)
+            novo_rodape = bloco_rodape(rodape, prefixo, ano or date.today().year)
+            html = re.sub(
+                re.escape(RODAPE_INICIO) + r".*?" + re.escape(RODAPE_FIM),
+                lambda _: novo_rodape,
+                html,
+                count=1,
+                flags=re.S,
+            )
 
     if html == original:
         return False

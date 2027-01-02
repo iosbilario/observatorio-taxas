@@ -1,0 +1,112 @@
+/* =========================================================================
+   Cartão de navegação (padrão da família NavCard do Refy Design,
+   especificação lida pelo MCP do Refy, @refy-design/web 1.59.0:
+   destino mostrado como cartão acionável, com título, uma linha de
+   descrição, um rótulo curto opcional acima do título (a prop
+   `eyebrow`), a seta de avanço à direita (a prop `showChevron`, ligada
+   por padrão) e a variante de destaque `current`, que marca o destino
+   em evidência com borda e fundo na cor primária).
+
+   Folha própria, ligada só nas páginas com o componente (quem garante
+   o link é o garante_navcard de scripts/sync_nav.py), como callout.css
+   e codeblock.css: entrar na folha compartilhada mudaria o hash de
+   cache de todas as páginas do site.
+
+   Recorte da portagem, registrado aqui: a família não tem tokens
+   próprios na folha de tokens vendorizada (site/refy/tokens.css), então
+   cor, fundo, borda e raio vêm dos tokens de cartão e de superfície do
+   Refy (--card-background, --card-radius, --surface, --line) na leitura
+   do Tema Vidro que o tema.css faz deles, e a tipografia é a do tema
+   (título na fonte de títulos do site, descrição em --ink-2). O slot
+   `leading` da família (ícone à esquerda) entrou em 02/01/2027, a
+   pedido do dono: um ícone por destino da página de links, no mesmo
+   desenho dos ícones do site (traço para jornal, globo e calculadora;
+   marca em preenchimento para Flipboard, LinkedIn e Kaggle), sobre um
+   disco na cor de destaque. A variante `dashed` (criar novo) fica
+   fora, porque nenhum destino da página é uma ação de criação.
+
+   Validação no Refy (02/01/2027): o componente de referência em TSX
+   com as props usadas aqui (title, description, eyebrow, current e
+   href) passou no refy_validate com 0 erros. A folha CSS, como nas
+   portagens anteriores (Callout e Acordeão, com 9 achados cada), recebe
+   achados de `appearance-literal` do validador, que espera a forma de
+   framework: é o desencontro conhecido da portagem estática, registrado
+   no estudo do Refy, e não um desvio desta folha.
+
+   Alvo de toque: o cartão inteiro é o link, com altura mínima de 64px
+   e área confortável no celular, acima dos 44px que o site exige dos
+   controles. Sem JavaScript o cartão é só HTML e CSS: nasce visível e
+   legível, e o foco de teclado usa o contorno visível do tema.
+   ========================================================================= */
+.navcard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: .95rem 1.1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--card-radius);
+  background: var(--card-background);
+  color: var(--papel);
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.navcard:hover {
+  border-color: color-mix(in srgb, var(--carimbo) 55%, var(--linha));
+}
+.navcard:focus-visible {
+  outline: 2px solid var(--carimbo);
+  outline-offset: 2px;
+}
+.navcard-leading {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--carimbo) 14%, transparent);
+  color: var(--carimbo);
+}
+.navcard-leading svg {
+  display: block;
+}
+.navcard-texto {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+  flex: 1;
+}
+.navcard-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--carimbo);
+}
+.navcard-titulo {
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--papel);
+}
+.navcard-desc {
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--papel-70);
+}
+.navcard-seta {
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--papel-45);
+}
+/* Variante de destaque (o `current` da família): borda e fundo na cor
+   primária, para o destino em evidência da página. */
+.navcard-atual {
+  border-color: color-mix(in srgb, var(--carimbo) 65%, var(--linha));
+  background: color-mix(in srgb, var(--carimbo) 8%, var(--card-background));
+}
+@media (prefers-reduced-motion: reduce) {
+  .navcard { transition: none; }
+}

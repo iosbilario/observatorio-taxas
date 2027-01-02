@@ -29,7 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-FORA = {"embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html"}
+# links/index.html fora: página de bio sem chrome (SEM_CHROME do
+# sync_nav); o botão e o painel moram no cabeçalho, que ela não tem.
+FORA = {"embed.html", "embed-correcao.html", "embed-indice.html", "admin/index.html", "links/index.html"}
 
 
 def paginas():
@@ -273,6 +275,10 @@ class Fase4TecladoEFace(unittest.TestCase):
         self.assertGreater(n, 500)
         for p in sorted(DOCS.rglob("*.html")):
             rel = p.relative_to(DOCS).as_posix()
+            # /links/ não entra nesta metade: sem o painel no corpo,
+            # mas a CSP dela segue a regra geral do sync_nav.
+            if rel == "links/index.html":
+                continue
             if rel in FORA or rel.startswith("radar/"):
                 html = p.read_text(encoding="utf-8")
                 self.assertNotIn("'wasm-unsafe-eval'",
