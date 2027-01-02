@@ -425,6 +425,26 @@ def garante_codeblock(html: str, rel: str, prefixo: str) -> str:
     return html.replace("</head>", link + "</head>", 1)
 
 
+def garante_navcard(html: str, rel: str, prefixo: str) -> str:
+    """Folha do padrão NavCard (docs/navcard.css), só onde há cartão.
+
+    O padrão (família NavCard do Refy, portada para a página de links)
+    mora numa folha própria, ligada só nas páginas que têm o componente
+    (.navcard), pelo mesmo critério do Callout e do CodeBlock: a
+    condição é o conteúdo da página, não uma lista de caminhos, e entrar
+    na folha compartilhada mudaria o hash de cache de todas as páginas.
+    Sem comportamento próprio: o cartão é um link comum, então nenhuma
+    página ganha script novo por causa do padrão. Idempotente."""
+    if "navcard.css" in html:
+        return html
+    if 'class="navcard"' not in html and 'class="navcard ' not in html:
+        return html
+    if "</head>" not in html:
+        raise SystemExit(f"{rel} sem </head>")
+    link = f'  <link rel="stylesheet" href="{prefixo}navcard.css" />\n'
+    return html.replace("</head>", link + "</head>", 1)
+
+
 def garante_csp_vlibras(html: str, rel: str) -> str:
     """CSP das páginas PT com painel libera as origens do VLibras.
 
@@ -667,6 +687,7 @@ def sincroniza(caminho: Path, corpo: str, rodape: str | None = None, ano: int | 
     html = garante_acessibilidade(html, rel, prefixo)
     html = garante_callout(html, rel, prefixo)
     html = garante_codeblock(html, rel, prefixo)
+    html = garante_navcard(html, rel, prefixo)
     html = garante_csp_vlibras(html, rel)
     html = garante_csp_face(html, rel)
     html = garante_fita(html, rel)
