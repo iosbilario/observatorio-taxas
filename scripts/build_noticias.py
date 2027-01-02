@@ -10,6 +10,9 @@ não fingir atualização quando só a coleta de dados rodou.
 
 O feed da seção é /noticias/feed.xml, separado do /feed.xml das
 divulgações, que continua sendo só o arquivo de competências divulgadas.
+O sitemap de notícias é /sitemap-noticias.xml, no formato do Google
+News (namespace news, nome e idioma da publicação e só matérias das
+últimas 48 horas), gerado aqui junto com as páginas e o feed.
 O sitemap é escrito por render_index.py, que roda depois deste script; o
 menu e o rodapé entram por sync_nav.py.
 
@@ -793,6 +796,19 @@ ARTIGOS = [
 
 def dia(d: date) -> str:
     return d.strftime("%d/%m/%Y")
+
+
+FUSO_BRASILIA = timezone(timedelta(hours=-3))
+NOME_PUBLICACAO = "Observatório de Taxas"
+
+
+def instante(d: date) -> datetime:
+    """Meio-dia em Brasília na data dada, a mesma régua do feed RSS."""
+    return datetime(d.year, d.month, d.day, 12, 0, tzinfo=FUSO_BRASILIA)
+
+
+def instante_iso(d: date) -> str:
+    return instante(d).isoformat()
 
 
 def miniatura(artigo: dict, prefixo: str) -> str:
@@ -5261,10 +5277,20 @@ def pagina_artigo(artigo: dict) -> str:
     ])
     organizacao = {
         "@type": "Organization",
-        "name": "Observatório de Taxas",
+        "name": NOME_PUBLICACAO,
         "url": f"{BASE_URL}/",
-        "logo": {"@type": "ImageObject", "url": f"{BASE_URL}/icon-512.png"},
+        "logo": {"@type": "ImageObject", "url": f"{BASE_URL}/icon-512.png",
+                 "width": 512, "height": 512},
     }
+    if artigo.get("imagem"):
+        imagem_ld = {"@type": "ImageObject",
+                     "url": f"{url}{artigo['imagem']}",
+                     "width": artigo["imagem_largura"],
+                     "height": artigo["imagem_altura"]}
+    else:
+        imagem_ld = {"@type": "ImageObject",
+                     "url": f"{BASE_URL}/og-image.png",
+                     "width": 1200, "height": 630}
     noticia = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -5273,13 +5299,12 @@ def pagina_artigo(artigo: dict) -> str:
         "url": url,
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "inLanguage": "pt-BR",
-        "datePublished": artigo["publicado"].isoformat(),
-        "dateModified": artigo["revisado"].isoformat(),
+        "datePublished": instante_iso(artigo["publicado"]),
+        "dateModified": instante_iso(artigo["revisado"]),
         "author": {"@type": "Person", "name": "Leandro Borges Pereira",
                    "url": f"{BASE_URL}/sobre/"},
         "publisher": organizacao,
-        "image": [f"{url}{artigo['imagem']}" if artigo.get("imagem")
-                  else f"{BASE_URL}/og-image.png"],
+        "image": [imagem_ld],
         "isPartOf": {"@id": f"{BASE_URL}/#website"},
     }
     if artigo.get("audio"):
@@ -5310,7 +5335,7 @@ def pagina_artigo(artigo: dict) -> str:
 {corpo}
 {reacoes(artigo)}
 {compartilhar(artigo, url, "fim")}
-<p class="mut"><a href="../">Todas as notícias</a></p>
+<p class="mut"><a href="../">Todas as notícias</a> · <a href="../../sobre/#correcoes">Política de correções</a></p>
 <script src="../../compartilhar.js" defer></script>
 <script src="../../reacoes.js" defer></script>
 {f'<script src="../../ouvir.js?v=6" defer></script>' if artigo.get("audio") else ""}{f'<script src="../../citacao.js" defer></script>' if 'cit-marca' in corpo else ""}
@@ -5480,8 +5505,50 @@ def feed() -> str:
     )
 
 
-def gerar() -> dict[str, str]:
-    saida = {"noticias/index.html": hub(1), "noticias/feed.xml": feed()}
+def sitemap_noticias(agora: datetime | None = None) -> str:
+    """Sitemap de notícias no formato do Google News.
+
+    Só entram matérias publicadas nas últimas 48 horas contadas de
+    `agora` (padrão, o instante do build em Brasília), cada uma com o
+    nome e o idioma da publicação, a data de publicação com fuso e o
+    título. Fora da janela a matéria continua no sitemap comum e no
+    arquivo de notícias, só sai deste arquivo.
+    """
+    if agora is None:
+        agora = datetime.now(FUSO_BRASILIA)
+    if agora.tzinfo is None:
+        agora = agora.replace(tzinfo=FUSO_BRASILIA)
+    limite = agora - timedelta(hours=48)
+    itens = []
+    for artigo in ARTIGOS:
+        publicado = instante(artigo["publicado"])
+        if not (limite <= publicado <= agora):
+            continue
+        url = f"{URL_HUB}{artigo['slug']}/"
+        itens.append(
+            "  <url>\n"
+            f"    <loc>{xml_escape(url)}</loc>\n"
+            "    <news:news>\n"
+            "      <news:publication>\n"
+            f"        <news:name>{xml_escape(NOME_PUBLICACAO)}</news:name>\n"
+            "        <news:language>pt</news:language>\n"
+            "      </news:publication>\n"
+            f"      <news:publication_date>{publicado.isoformat()}</news:publication_date>\n"
+            f"      <news:title>{xml_escape(artigo['h1'])}</news:title>\n"
+            "    </news:news>\n"
+            "  </url>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "\n".join(itens) + ("\n" if itens else "")
+        + "</urlset>\n"
+    )
+
+
+def gerar(agora: datetime | None = None) -> dict[str, str]:
+    saida = {"noticias/index.html": hub(1), "noticias/feed.xml": feed(),
+             "sitemap-noticias.xml": sitemap_noticias(agora)}
     for n in range(2, _total_paginas() + 1):
         saida[f"noticias/pagina/{n}/index.html"] = hub(n)
     for artigo in ARTIGOS:

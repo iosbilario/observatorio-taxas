@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://observatoriodetaxas.tec.br/sitemap.xml
+Sitemap: https://observatoriodetaxas.tec.br/sitemap-noticias.xml
