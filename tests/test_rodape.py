@@ -79,6 +79,35 @@ class TestRodape(unittest.TestCase):
         for home in (DOCS / "index.html", DOCS / "en" / "index.html"):
             self.assertGreaterEqual(home.read_text(encoding="utf-8").count(atual), 2)
 
+    def test_flipboard_no_conjunto_de_redes_do_rodape(self):
+        # Ícone do Flipboard por último no conjunto de redes dos dois
+        # partials, só ícone com aria-label, SVG inline (sem imagem
+        # externa, para não mexer na CSP) e o endereço atual do perfil.
+        # O nome de usuário saiu truncado pelo próprio Flipboard
+        # (@Observatrio26is) e a troca foi recusada pelo site, então o
+        # link usa o endereço como ele é hoje.
+        url = "https://flipboard.com/@Observatrio26is"
+        for partial, rotulo in (
+            (sync_nav.PARTIAL_RODAPE, "Observatório de Taxas no Flipboard"),
+            (sync_nav.PARTIAL_RODAPE_EN, "Observatório de Taxas on Flipboard"),
+        ):
+            corpo = sync_nav.corpo_do_partial(partial)
+            redes = corpo.split('class="rodape-redes"')[1].split("</div>")[0]
+            self.assertIn(f'href="{url}"', redes, str(partial))
+            self.assertIn(f'aria-label="{rotulo}"', redes, str(partial))
+            self.assertIn("M0 0v24h24V0z", redes, str(partial))
+            self.assertNotIn("<img", redes, str(partial))
+            # Por último: depois de LinkedIn, Instagram e Facebook.
+            self.assertLess(redes.index("linkedin.com"), redes.index(url), str(partial))
+            self.assertLess(redes.index("instagram.com"), redes.index(url), str(partial))
+            self.assertLess(redes.index("facebook.com"), redes.index(url), str(partial))
+        total = 0
+        for rel, html in paginas():
+            footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
+            self.assertIn(url, footer, rel)
+            total += footer.count(url)
+        self.assertGreater(total, 500)
+
     def test_procedencia_continua_no_rodape_das_paginas_de_indice(self):
         html = (DOCS / "reajuste" / "ipca-julho-2026" / "index.html").read_text(encoding="utf-8")
         footer = re.search(r"<footer\b.*?</footer>", html, re.S).group(0)
