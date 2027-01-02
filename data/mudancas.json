@@ -1,6 +1,23 @@
 {
   "coletas": [
     {
+      "base": "9384c2016ba913ed03c358099cb7b611febf1437",
+      "commit": null,
+      "gerado_em": "2027-01-02T00:18:02-03:00",
+      "novas": [
+        {
+          "antes": "13.75",
+          "antes_data": "01/01/2027",
+          "codigo": 432,
+          "data": "02/01/2027",
+          "nome": "Meta Selic (% a.a.)",
+          "valor": "13.75"
+        }
+      ],
+      "revisoes": [],
+      "series_novas": []
+    },
+    {
       "base": "60c95bbd5dd5bd20d1b7e7f8094a40846c393965",
       "commit": "dad9e49966c13b9b27282197dd4f94431cd1ca4d",
       "gerado_em": "2027-01-01T00:18:16-03:00",
@@ -1102,55 +1119,6 @@
         }
       ],
       "revisoes": [],
-      "series_novas": []
-    },
-    {
-      "base": "e1434f40d541c763663c55548be33cfbdb7a990d",
-      "commit": "fb1af85d642e1d7ebb0bdbf50803c33ae4046556",
-      "gerado_em": "2026-12-24T13:31:26-03:00",
-      "novas": [
-        {
-          "antes": "13.65",
-          "antes_data": "23/12/2026",
-          "codigo": 1178,
-          "data": "24/12/2026",
-          "nome": "Selic anualizada (% a.a.)",
-          "valor": "13.65"
-        },
-        {
-          "antes": "5.6568",
-          "antes_data": "23/12/2026",
-          "codigo": 1,
-          "data": "24/12/2026",
-          "nome": "Câmbio USD/BRL - venda",
-          "valor": "5.6779"
-        },
-        {
-          "antes": "5.6562",
-          "antes_data": "23/12/2026",
-          "codigo": 10813,
-          "data": "24/12/2026",
-          "nome": "Câmbio USD/BRL - compra",
-          "valor": "5.6772"
-        },
-        {
-          "antes": "6.0358000",
-          "antes_data": "23/12/2026",
-          "codigo": 21619,
-          "data": "24/12/2026",
-          "nome": "Câmbio EUR/BRL - venda",
-          "valor": "6.0765000"
-        }
-      ],
-      "revisoes": [
-        {
-          "antes": "0.87",
-          "codigo": 4390,
-          "data": "01/12/2026",
-          "depois": "0.92",
-          "nome": "Selic - acumulada no mês (%)"
-        }
-      ],
       "series_novas": []
     }
   ]
