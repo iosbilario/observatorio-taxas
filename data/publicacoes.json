@@ -1419,6 +1419,130 @@
     "curto": "f6c2fb8",
     "sha": "f6c2fb8ed8bee535b237e0ff6f6cbea5aff21a2d"
    }
+  },
+  {
+   "carga_inicial": false,
+   "codigo": 1,
+   "competencia": "2026-W53",
+   "divulgacao_oficial": null,
+   "id": "dolar-2026-W53",
+   "identificado": {
+    "commit": "0582b62009841141250bb5ef314f5cb8d9e35fb6",
+    "gerado_em": "2026-12-31T13:18:11-03:00"
+   },
+   "leitura": {
+    "codigo": 1,
+    "competencia": "2026-W53",
+    "diaria": {
+     "data": "2026-12-31",
+     "data_anterior": "2026-12-30",
+     "valor": 5.6768,
+     "valor_anterior": 5.6768,
+     "variacao_pct": 0.0,
+     "variacao_reais": 0.0
+    },
+    "entradas": {
+     "2026-12-24": 5.6779,
+     "2026-12-31": 5.6768
+    },
+    "fechamento": {
+     "data": "2026-12-31",
+     "data_anterior": "2026-12-24",
+     "semana": "2026-W53",
+     "semana_anterior": "2026-W52",
+     "valor": 5.6768,
+     "valor_anterior": 5.6779,
+     "variacao_pct": -0.019373359868968265,
+     "variacao_reais": -0.001100000000000101
+    },
+    "frases": [
+     "Na cotação de 31/12/2026, a PTAX de venda ficou em R$ 5,6768, R$ 0,0000 (0,00%) em relação à observação anterior, de 30/12/2026 (R$ 5,6768).",
+     "Na semana de 28/12 a 01/01/2027, o dólar caiu: a última cotação, de quinta-feira 31/12/2026, foi R$ 5,6768, −R$ 0,0011 (−0,02%) contra a última da semana anterior, de quinta-feira 24/12/2026 (R$ 5,6779).",
+     "Não houve PTAX na sexta-feira, 01/01/2027; o fechamento usa a última cotação disponível da semana, de quinta-feira 31/12/2026."
+    ],
+    "hoje": "2027-01-02",
+    "kpis": [
+     [
+      "Última cotação",
+      "R$ 5,6768 em 31/12/2026"
+     ],
+     [
+      "Contra a observação anterior",
+      "R$ 0,0000 (0,00%) desde 30/12/2026"
+     ],
+     [
+      "Fechamento da semana",
+      "R$ 5,6768 em 31/12/2026"
+     ],
+     [
+      "Contra a semana anterior",
+      "−R$ 0,0011 (−0,02%) desde 24/12/2026"
+     ]
+    ],
+    "nome": "Dólar PTAX (venda)",
+    "nota": "A PTAX é a taxa de referência calculada pelo Banco Central em cada dia útil. Variação em reais = cotação nova − cotação de comparação; em percentual = cotação nova ÷ cotação de comparação − 1. A explicação mostra só o movimento da cotação: atribuí-lo a juros, fluxo ou notícias exigiria outros dados.",
+    "parcial": null,
+    "regra": "leitura-ptax-semanal-v1",
+    "tabela": {
+     "cab": [
+      "Dia",
+      "Semana",
+      "PTAX de venda (R$)"
+     ],
+     "linhas": [
+      [
+       "segunda-feira 21/12/2026",
+       "anterior",
+       "5,6759"
+      ],
+      [
+       "terça-feira 22/12/2026",
+       "anterior",
+       "5,6635"
+      ],
+      [
+       "quarta-feira 23/12/2026",
+       "anterior",
+       "5,6568"
+      ],
+      [
+       "quinta-feira 24/12/2026",
+       "anterior",
+       "5,6779"
+      ],
+      [
+       "segunda-feira 28/12/2026",
+       "encerrada",
+       "5,6691"
+      ],
+      [
+       "terça-feira 29/12/2026",
+       "encerrada",
+       "5,6797"
+      ],
+      [
+       "quarta-feira 30/12/2026",
+       "encerrada",
+       "5,6768"
+      ],
+      [
+       "quinta-feira 31/12/2026",
+       "encerrada",
+       "5,6768"
+      ]
+     ]
+    },
+    "titulo": "Dólar PTAX na semana de 28/12 a 01/01/2027: R$ 5,6768, −0,02% na semana"
+   },
+   "registrado_em": "2027-01-02T03:18:37Z",
+   "revisa": null,
+   "revisao": 0,
+   "serie": "dolar",
+   "url": "https://observatoriodetaxas.tec.br/divulgacoes/dolar/2026-W53/",
+   "versao_dados": {
+    "curto": "4918839",
+    "sha": "49188395a187ef3f911f4de052cb1b8d56ff6322"
+   }
   }
  ]
 }
